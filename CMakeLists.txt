@@ -17,7 +17,7 @@ include(FetchContent)
 FetchContent_Declare(
     verovio
     GIT_REPOSITORY https://github.com/rism-digital/verovio.git
-    GIT_TAG        master
+    GIT_TAG        version-6.4.1
 )
 set(VEROVIO_BUILD_CLI OFF CACHE INTERNAL "" FORCE)
 set(VEROVIO_BUILD_TESTS OFF CACHE INTERNAL "" FORCE)
@@ -34,7 +34,7 @@ add_subdirectory(${verovio_SOURCE_DIR}/cmake ${CMAKE_CURRENT_BINARY_DIR}/verovio
 FetchContent_Declare(
     nanosvg
     GIT_REPOSITORY https://github.com/memononen/nanosvg.git
-    GIT_TAG        master
+    GIT_TAG        239e102ec2c691f2902e20ace2ed36ee4a35cfe6
 )
 FetchContent_Populate(nanosvg)
 

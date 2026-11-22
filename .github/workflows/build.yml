@@ -44,7 +44,7 @@ jobs:
         run: |
           if [ -f ./dist/AllegroScore-x86_64.AppImage ]; then
             chmod +x ./dist/AllegroScore-x86_64.AppImage
-            APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a ./dist/AllegroScore-x86_64.AppImage --smoke-test -platform offscreen || true
+            APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a ./dist/AllegroScore-x86_64.AppImage --smoke-test -platform offscreen
             file ./dist/AllegroScore-x86_64.AppImage
           else
             echo "AppImage not generated; skipping test"
