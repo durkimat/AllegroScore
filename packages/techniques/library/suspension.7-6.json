@@ -26,10 +26,19 @@
   ],
   "examples": [
     {
-      "title": "7-6 over a moving bass",
+      "title": "7-6 over a rising bass",
       "kind": "good",
-      "notation": "S: E5h~ E5q D5q\nB: C3h D3h",
-      "commentary": "E is held while the bass moves to D (a seventh above), then falls by step to D (a sixth above)."
+      "notation": "S: C5h~ C5q B4q\nA: E4h D4h\nT: G3h G3h\nB: C3h D3h",
+      "commentary": "C is held while the bass moves up to D, so it sounds a seventh above the bass, then falls to B, a sixth above.",
+      "detects": [
+        "nct:suspension"
+      ]
+    },
+    {
+      "title": "7-6 that rises",
+      "kind": "bad",
+      "notation": "S: C5h~ C5q D5q\nA: E4h D4h\nT: G3h G3h\nB: C3h D3h",
+      "commentary": "The suspended C does not fall to B, so there is no resolution."
     }
   ],
   "levels": [

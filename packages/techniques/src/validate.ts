@@ -1,5 +1,5 @@
 import { DEFAULT_REGISTRY, SOURCE_KINDS, parseNotation } from '@allegroscore/core';
-import { CATEGORIES, CONTENT_LICENCES } from './schema';
+import { CATEGORIES, CONTENT_LICENCES, EFFECT_BASES } from './schema';
 import type { Technique } from './schema';
 
 const ID_RE = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/;
@@ -31,6 +31,24 @@ export function validateTechnique(t: Technique): string[] {
     const parsed = parseNotation(`#allegro 0.2\nm1\n${x.notation}`);
     if (parsed.errors.length > 0) at(`example ${i + 1} does not parse: ${parsed.errors.join('; ')}`);
   });
+  if (t.effect) {
+    const ef = t.effect;
+    if (!isString(ef.reason)) at('effect needs a reason (the mechanism)');
+    if (!Array.isArray(ef.emotions) || ef.emotions.length === 0) at('effect needs at least one emotion');
+    ef.emotions?.forEach((m, i) => {
+      if (!isString(m.emotion)) at(`effect emotion ${i + 1} needs a name`);
+      if (m.valence && !['positive', 'negative', 'mixed'].includes(m.valence)) at(`effect emotion ${i + 1} has bad valence '${m.valence}'`);
+      if (m.arousal && !['low', 'medium', 'high'].includes(m.arousal)) at(`effect emotion ${i + 1} has bad arousal '${m.arousal}'`);
+    });
+    if (!isStringArray(ef.dependsOn)) at('effect.dependsOn must be a list of strings');
+    if (!(EFFECT_BASES as readonly string[]).includes(ef.basis)) at(`effect basis '${ef.basis}' is not one of ${EFFECT_BASES.join(', ')}`);
+    if (ef.basis === 'research' && !(ef.sources ?? []).some((s) => s.kind === 'study')) at('an effect based on research must cite at least one study');
+    if (ef.basis === 'survey' && !(ef.survey && ef.survey.responses > 0)) at('an effect based on surveys must give the number of responses');
+    ef.sources?.forEach((s, i) => {
+      if (!isString(s.citation) || !isString(s.licence)) at(`effect source ${i + 1} needs a citation and a licence`);
+      if (s.use === 'content' && !(CONTENT_LICENCES as readonly string[]).includes(s.licence)) at(`effect source ${i + 1} is used as content but its licence '${s.licence}' is not one we can use commercially`);
+    });
+  }
   t.levels?.forEach((l, i) => {
     if (!isString(l.curriculum) || !isString(l.level)) at(`level tag ${i + 1} needs a curriculum and level`);
     if (!['introduced', 'practised', 'assumed'].includes(l.role)) at(`level tag ${i + 1} has bad role '${l.role}'`);

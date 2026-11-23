@@ -31,7 +31,11 @@
       "title": "A short phrase in C",
       "kind": "good",
       "notation": "S: E5q D5q C5q D5q\nA: C5q B4q G4q G4q\nT: G4q G4q E4q F4q\nB: C3q G2q C3q G2q",
-      "commentary": "I - V - I - V: the bass moves between roots, the inner voices move by step."
+      "commentary": "I - V - I - V: the bass moves between roots, the inner voices move by step.",
+      "detects": [
+        "chord:I",
+        "chord:V"
+      ]
     }
   ],
   "levels": [

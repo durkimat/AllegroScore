@@ -29,7 +29,10 @@
       "title": "I to V in C",
       "kind": "good",
       "notation": "S: E5h D5h\nA: C5h B4h\nT: G4h G4h\nB: C3h G2h",
-      "commentary": "The phrase closes on the dominant, G major, and sounds unfinished."
+      "commentary": "The phrase closes on the dominant, G major, and sounds unfinished.",
+      "detects": [
+        "cadence:half"
+      ]
     }
   ],
   "levels": [

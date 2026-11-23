@@ -57,16 +57,25 @@
   "impact": "Adds forward motion and smoothness without changing the harmony; the non-chord note creates a small, brief tension that resolves as the line arrives at the next chord tone.",
   "examples": [
     {
-      "title": "Passing tone between two chord tones",
+      "title": "Before: a plain leap between chord tones",
       "kind": "before",
-      "notation": "S: C5h E5h",
-      "commentary": "C and E are both chord tones of C major, a third apart."
+      "notation": "S: C5h E5h\nA: G4w\nT: E4w\nB: C3w",
+      "commentary": "The line jumps from C to E over a held C major chord."
     },
     {
-      "title": "Passing tone between two chord tones",
+      "title": "After: a passing tone fills the gap",
       "kind": "after",
-      "notation": "S: C5q D5q E5h",
-      "commentary": "D passes between C and E on the weak second beat."
+      "notation": "S: C5q D5q E5h\nA: G4w\nT: E4w\nB: C3w",
+      "commentary": "D is not in the chord. It sits on a weak beat between C and E and moves by step in one direction.",
+      "detects": [
+        "nct:passing"
+      ]
+    },
+    {
+      "title": "Leaping into the dissonance",
+      "kind": "bad",
+      "notation": "S: C5q F#5q G5h\nA: G4w\nT: E4w\nB: C3w",
+      "commentary": "The non-chord note is reached by a tritone leap, not by step, so it sounds awkward instead of smooth."
     }
   ],
   "levels": [

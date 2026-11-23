@@ -62,7 +62,10 @@
       "title": "Perfect authentic cadence in C",
       "kind": "good",
       "notation": "S: D5h C5h\nA: B4h G4h\nT: G4h E4h\nB: G3h C3h",
-      "commentary": "V (G B D) moves to I (C E G); the leading tone B rises to C in the alto line's resolution position."
+      "commentary": "V (G B D) moves to I (C E G); the leading tone B rises to C in the alto line's resolution position.",
+      "detects": [
+        "cadence:authentic"
+      ]
     }
   ],
   "levels": [

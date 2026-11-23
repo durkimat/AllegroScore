@@ -29,7 +29,10 @@
       "title": "Plagal cadence in C",
       "kind": "good",
       "notation": "S: A4h G4h\nA: F4h E4h\nT: C4h C4h\nB: F3h C3h",
-      "commentary": "F major resolves to C major; the A falls to G and the others hold or move by step."
+      "commentary": "F major resolves to C major; the A falls to G and the others hold or move by step.",
+      "detects": [
+        "cadence:plagal"
+      ]
     }
   ],
   "levels": [

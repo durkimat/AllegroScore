@@ -37,6 +37,37 @@ export interface ConstraintRef {
   note?: string;
 }
 
+/** How a listener is likely to feel about a technique, and why. */
+export interface EmotionClaim {
+  /** A plain word or phrase: `tension`, `yearning`, `closure`, `surprise`, `warmth`. */
+  emotion: string;
+  valence?: 'positive' | 'negative' | 'mixed';
+  arousal?: 'low' | 'medium' | 'high';
+  /** A caveat or detail for this emotion. */
+  note?: string;
+}
+
+export const EFFECT_BASES = ['draft', 'practice', 'research', 'survey'] as const;
+export type EffectBasis = (typeof EFFECT_BASES)[number];
+
+/**
+ * The reason a technique has the effect it does, the emotions it tends to create, and how sure we are. `draft` means our own first
+ * reading, `practice` that it is widely taught or documented in composition practice, `research` that published studies support it, and
+ * `survey` that our own listening surveys confirm it (with `survey` giving the numbers).
+ */
+export interface Effect {
+  /** The mechanism: what the music does to expectation, tension, or resolution. */
+  reason: string;
+  emotions: EmotionClaim[];
+  /** What changes the effect: mode, register, tempo, instrument, the chord before it. */
+  dependsOn: string[];
+  basis: EffectBasis;
+  /** Studies and texts behind the claim (citations only; the wording is ours). */
+  sources: Source[];
+  /** Our own surveys of listeners: how many answered and how closely they agreed (0-1). */
+  survey?: { responses: number; agreement: number };
+}
+
 export interface Example {
   title: string;
   /** `before` and `after` show a change; `good` and `bad` show correct and incorrect writing. */
@@ -44,6 +75,8 @@ export interface Example {
   /** The music, in AllegroScore notation (docs/AI-NOTATION.md). */
   notation: string;
   commentary: string;
+  /** What the analysis engine must find in this example, e.g. `nct:suspension`, `cadence:authentic`, `chord:V7`. Checked by the library tests. */
+  detects?: string[];
 }
 
 export interface Technique {
@@ -61,6 +94,8 @@ export interface Technique {
   howToApply: string[];
   /** What it does to the listener and why. This is the field an expert can enrich most. */
   impact: string;
+  /** The structured version of `impact`: why it works and what listeners feel, with evidence. Added over time. */
+  effect?: Effect;
   constraints: ConstraintRef[];
   examples: Example[];
   /** Periods, genres or composers it is characteristic of: `common-practice`, `baroque`, `classical`, `romantic`, `renaissance`... */

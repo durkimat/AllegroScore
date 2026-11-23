@@ -46,6 +46,10 @@
         "maxLeap": 12,
         "warnTritone": true
       }
+    },
+    {
+      "rule": "suspension-resolution",
+      "severity": "warning"
     }
   ],
   "id": "suspension.4-3",
@@ -66,8 +70,17 @@
     {
       "title": "4-3 over a dominant",
       "kind": "good",
-      "notation": "S: C5h~ C5q B4q\nB: C3h G2h",
-      "commentary": "C is held across the change to G in the bass (a fourth above), then resolves down to B (a third above)."
+      "notation": "S: C5h~ C5q B4q\nA: E4h D4h\nT: G3h G3h\nB: C3h G2h",
+      "commentary": "C is held across the change to G in the bass (a fourth above), then resolves down to B (a third above).",
+      "detects": [
+        "nct:suspension"
+      ]
+    },
+    {
+      "title": "A suspension that rises instead of resolving",
+      "kind": "bad",
+      "notation": "S: C5h~ C5q D5q\nA: E4h D4h\nT: G3h G3h\nB: C3h G2h",
+      "commentary": "The held C clashes with the G bass but then goes up, so the tension is never released."
     }
   ],
   "levels": [

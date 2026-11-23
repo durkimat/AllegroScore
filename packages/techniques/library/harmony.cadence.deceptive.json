@@ -61,7 +61,10 @@
       "title": "Deceptive cadence in C",
       "kind": "good",
       "notation": "S: D5h C5h\nA: B4h G4h\nT: G4h E4h\nB: G3h A3h",
-      "commentary": "V (G B D) moves to vi (A C E): the bass rises by a step instead of falling to C."
+      "commentary": "V (G B D) moves to vi (A C E): the bass rises by a step instead of falling to C.",
+      "detects": [
+        "cadence:deceptive"
+      ]
     }
   ],
   "levels": [

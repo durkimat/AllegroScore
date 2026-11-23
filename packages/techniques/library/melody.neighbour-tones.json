@@ -49,8 +49,11 @@
     {
       "title": "Upper neighbour",
       "kind": "after",
-      "notation": "S: E5q F5q E5h",
-      "commentary": "F decorates E and the line returns to E."
+      "notation": "S: E5q F5q E5h\nA: C5w\nT: G4w\nB: C3w",
+      "commentary": "F steps up from E and returns, over a held C major chord.",
+      "detects": [
+        "nct:neighbour"
+      ]
     }
   ],
   "levels": [
