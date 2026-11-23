@@ -51,8 +51,9 @@ export function App({ model }: { model: AppModel }) {
             <div className="menu" role="menu" onClick={() => setMenu(false)}>
               <button role="menuitem" data-testid="file-new" onClick={() => model.openDialog('new')}>New…</button>
               <button role="menuitem" data-testid="file-open" onClick={() => fileInput.current?.click()}>Open…</button>
-              <button role="menuitem" data-testid="file-save" onClick={() => model.saveMusicXml()}>Save (MusicXML)</button>
-              <button role="menuitem" data-testid="file-save-mxl" onClick={() => model.saveMxl()}>Save compressed (.mxl)</button>
+              <button role="menuitem" data-testid="file-save" title="Keeps passages, style and the decision log" onClick={() => model.saveProject()}>Save project</button>
+              <button role="menuitem" data-testid="file-export" title="Plain MusicXML for sharing: no passages, style or AllegroScore IDs" onClick={() => model.exportMusicXml()}>Export MusicXML (clean)</button>
+              <button role="menuitem" data-testid="file-save-mxl" title="Compressed, clean" onClick={() => model.exportMxl()}>Export compressed (.mxl)</button>
               <button role="menuitem" data-testid="file-journal" disabled={model.passages.length === 0} onClick={() => model.exportJournal()}>Export composition journal (Markdown)</button>
               <button role="menuitem" data-testid="file-midi" onClick={() => model.exportMidiFile()}>Export MIDI</button>
               <button role="menuitem" data-testid="file-setup" onClick={() => model.openDialog('setup')}>Score setup…</button>

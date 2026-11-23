@@ -314,11 +314,15 @@ await p.getByTestId('zoom-out').click(); await p.getByTestId('zoom-out').click()
 await p.getByTestId('file-menu').click();
 let [dl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-save').click()]);
 const xmlSaved = readFixture(await dl.path(), 'utf8');
-check('Save writes a MusicXML file named after the title', dl.suggestedFilename() === 'Gloria-draft.musicxml' && xmlSaved.includes('<score-partwise') && xmlSaved.includes('<work-title>Gloria (draft)</work-title>'), dl.suggestedFilename());
+check('Save project writes a MusicXML file named after the title', dl.suggestedFilename() === 'Gloria-draft.allegro.musicxml' && xmlSaved.includes('<score-partwise') && xmlSaved.includes('<work-title>Gloria (draft)</work-title>'), dl.suggestedFilename());
+await p.getByTestId('file-menu').click();
+[dl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-export').click()]);
+const xmlClean = readFixture(await dl.path(), 'utf8');
+check('Export MusicXML is plain: no AllegroScore data or IDs', dl.suggestedFilename() === 'Gloria-draft.musicxml' && !xmlClean.includes('allegroscore') && !/<note id=/.test(xmlClean) && xmlClean.includes('<score-partwise'));
 await p.getByTestId('file-menu').click();
 [dl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-save-mxl').click()]);
 const mxl = readFixture(await dl.path());
-check('Save compressed writes a zip (.mxl)', dl.suggestedFilename().endsWith('.mxl') && mxl[0] === 0x50 && mxl[1] === 0x4b);
+check('Export compressed writes a zip (.mxl)', dl.suggestedFilename().endsWith('.mxl') && mxl[0] === 0x50 && mxl[1] === 0x4b);
 
 // Open a file (plain MusicXML)
 await menu('file-new'); await p.getByTestId('new-title').fill('Scratch'); await p.getByTestId('new-template').selectOption('melody'); await p.getByTestId('dialog-ok').click(); await waitIdle();
@@ -568,6 +572,13 @@ check('the reason box is cleared for the next decision', await ps.evaluate(() =>
 check('the log shows in the panel', (await ps.getByTestId('passage-decisions').textContent()).includes('Accepted B'));
 await ps.getByTestId('undo').click();
 check('undoing the music keeps the log', await ps.evaluate(() => __model.passages[0].decisions.some((d) => d.kind === 'accepted') && !__model.doc.canUndo));
+await ps.getByTestId('file-menu').click();
+const [pd] = await Promise.all([ps.waitForEvent('download'), ps.getByTestId('file-save').click()]);
+const projXml = readFixture(await pd.path(), 'utf8');
+await ps.getByTestId('file-menu').click();
+const [cd] = await Promise.all([ps.waitForEvent('download'), ps.getByTestId('file-export').click()]);
+const cleanXml = readFixture(await cd.path(), 'utf8');
+check('the project file keeps the passages and log; the export has none of it and is smaller', projXml.includes('allegroscore-passages') && projXml.includes('Keeps the line stepwise') && !cleanXml.includes('Keeps the line stepwise') && !cleanXml.includes('allegroscore') && cleanXml.length < projXml.length);
 await ps.getByTestId('passage-note-input').fill('Revisit once the alto is settled');
 await ps.getByTestId('passage-note-add').click();
 check('a free note can be added to the log', (await ps.getByTestId('passage-decisions').textContent()).includes('Revisit once the alto'));

@@ -49,7 +49,7 @@ describe('score style', () => {
     expect(s.style).toBeUndefined();
     s = applyCommand(s, { type: 'setStyle', style: 'baroque' });
     expect(s.style).toBe('baroque');
-    expect(parseMusicXml(writeMusicXml(s), createSequentialIds(1)).score.style).toBe('baroque');
+    expect(parseMusicXml(writeMusicXml(s, { extended: true }), createSequentialIds(1)).score.style).toBe('baroque');
     expect(() => applyCommand(s, { type: 'setStyle', style: 'polka' })).toThrow(/Unknown style/);
     s = applyCommand(s, { type: 'setStyle', style: null });
     expect(s.style).toBeUndefined();

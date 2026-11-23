@@ -28,3 +28,16 @@ Per-passage rule overrides, passage-aware import of notes from other editors, an
 ## On the score
 
 Passages are tinted on the score (blue open, green decided, amber to revisit; dashed edge if the passage sets its own style). A tag at the start of each system gives the style and status, its tooltip is a short summary, and clicking it shows that summary in the panel. "Show on score" switches the overlay off; it is never printed.
+
+## Project file vs. export
+
+Two kinds of file, so our own data never leaks into what is shared and a shared file never grows with it:
+
+| | Save project | Export MusicXML / .mxl |
+| --- | --- | --- |
+| File | `name.allegro.musicxml` | `name.musicxml`, `name.mxl` |
+| Style, passages, notes, decision log | kept (`allegroscore-*` fields) | left out |
+| Note and measure IDs | kept | left out |
+| Used by | File ▸ Save project, autosave | File ▸ Export… |
+
+`writeMusicXml(score, { extended, ids })`: plain by default (also what is sent to the renderer, so the log is never re-sent on each redraw). Opening a project file restores everything; opening an exported file simply has no passages. The Markdown journal is a third, human-readable export.

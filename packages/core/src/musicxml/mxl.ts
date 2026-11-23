@@ -4,6 +4,7 @@ import type { Score } from '../model';
 import { parseMusicXml, MusicXmlImportError } from './import';
 import type { ImportResult } from './import';
 import { writeMusicXml } from './export';
+import type { WriteOptions } from './export';
 import { child, childrenNamed, parseXml } from './xml';
 
 /** Largest decompressed entry we will read. Protects against zip bombs when opening untrusted files. */
@@ -38,11 +39,11 @@ export function parseMusicXmlFile(input: string | Uint8Array, nextId: IdGenerato
 }
 
 /** Writes a compressed `.mxl` (container.xml plus score.musicxml). */
-export function writeMxl(score: Score): Uint8Array {
+export function writeMxl(score: Score, options: WriteOptions = {}): Uint8Array {
   const container =
     '<?xml version="1.0" encoding="UTF-8"?>\n<container><rootfiles><rootfile full-path="score.musicxml" media-type="application/vnd.recordare.musicxml+xml"/></rootfiles></container>';
   return zipSync({
     'META-INF/container.xml': strToU8(container),
-    'score.musicxml': strToU8(writeMusicXml(score)),
+    'score.musicxml': strToU8(writeMusicXml(score, options)),
   });
 }

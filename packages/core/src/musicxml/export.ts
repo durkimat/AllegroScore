@@ -31,6 +31,13 @@ export interface WriteOptions {
    * These rests carry no IDs and are not part of the score; leave this off for saving files.
    */
   fillEmptyBars?: boolean;
+  /**
+   * Keep AllegroScore's own data in the file: the score style and the passages (notes, decision log). Default false, so anything
+   * written for distribution or for the renderer is plain MusicXML. Project saves and autosave turn this on.
+   */
+  extended?: boolean;
+  /** Write note and measure IDs as `id` attributes. Default true (the renderer needs them); distribution exports turn it off. */
+  ids?: boolean;
 }
 
 export function writeMusicXml(score: Score, options: WriteOptions = {}): string {
@@ -39,9 +46,9 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
   out.push('<score-partwise version="3.1">');
   out.push(`<work><work-title>${escapeXml(score.title)}</work-title></work>`);
   const fields: string[] = [];
-  if (score.style) fields.push(`<miscellaneous-field name="allegroscore-style">${escapeXml(score.style)}</miscellaneous-field>`);
+  if (options.extended && score.style) fields.push(`<miscellaneous-field name="allegroscore-style">${escapeXml(score.style)}</miscellaneous-field>`);
   // Passages (notes and decision log) are kept in the file as JSON so they travel with the score.
-  if (score.passages && score.passages.length > 0) fields.push(`<miscellaneous-field name="allegroscore-passages">${escapeXml(JSON.stringify(score.passages))}</miscellaneous-field>`);
+  if (options.extended && score.passages && score.passages.length > 0) fields.push(`<miscellaneous-field name="allegroscore-passages">${escapeXml(JSON.stringify(score.passages))}</miscellaneous-field>`);
   if (fields.length > 0) out.push(`<identification><miscellaneous>${fields.join('')}</miscellaneous></identification>`);
   out.push('<part-list>');
   score.parts.forEach((p, pi) => {
@@ -122,7 +129,9 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
     out.push('</part>');
   }
   out.push('</score-partwise>');
-  return out.join('\n');
+  const xml = out.join('\n');
+  // Distribution exports carry no AllegroScore IDs (part IDs stay: MusicXML needs them).
+  return options.ids === false ? xml.replace(/(<(?:note|measure)\b[^>]*?) id="[^"]*"/g, '$1') : xml;
 }
 
 const WEDGE: Record<NonNullable<ScoreEvent['hairpin']>, string> = { cresc: 'crescendo', dim: 'diminuendo', stop: 'stop' };

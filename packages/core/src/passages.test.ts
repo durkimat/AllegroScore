@@ -114,17 +114,37 @@ describe('persistence', () => {
     let s = mark(satb(), 1, 2, { id: 'p1', style: 'baroque' });
     s = applyCommand(s, { type: 'updatePassage', passageId: 'p1', at: NOW, patch: { notes: 'Quotes "and" <angle> & ampersands\nsecond line' } });
     s = applyCommand(s, { type: 'addDecision', passageId: 'p1', at: NOW, decision: { id: 'd1', at: NOW, kind: 'accepted', summary: 'Accepted B', after: '#allegro 0.2\nm2\nS: C5w', checks: [{ rule: 'parallel-perfects', name: 'x', status: 'pass', messages: [] }] } });
-    const xml = writeMusicXml(s);
+    const xml = writeMusicXml(s, { extended: true });
     const back = parseMusicXml(xml, createSequentialIds(900));
     expect(back.warnings).toEqual([]);
     expect(back.score.passages).toEqual(s.passages);
-    expect(writeMusicXml(back.score)).toBe(xml);
+    expect(writeMusicXml(back.score, { extended: true })).toBe(xml);
     const broken = xml.replace(/(<miscellaneous-field name="allegroscore-passages">)[\s\S]*?(<\/miscellaneous-field>)/, '$1{not json$2');
     const r = parseMusicXml(broken, createSequentialIds(900));
     expect(r.score.passages).toBeUndefined();
     expect(r.warnings.map((w) => w.code)).toEqual(['passages-dropped']);
     const wrongBars = xml.replace(/&quot;fromMeasureId&quot;:&quot;[^&]+&quot;/, '&quot;fromMeasureId&quot;:&quot;gone&quot;');
     expect(parseMusicXml(wrongBars, createSequentialIds(900)).warnings.map((w) => w.code)).toEqual(['passages-dropped']);
+  });
+});
+
+describe('clean export', () => {
+  it('leaves out style, passages and IDs, but keeps the music; the extended file keeps everything', () => {
+    let s = applyCommand(mark(satb(), 1, 2, { id: 'p1' }), { type: 'setStyle', style: 'baroque' });
+    s = applyCommand(s, { type: 'addDecision', passageId: 'p1', at: NOW, decision: { id: 'd1', at: NOW, kind: 'note', summary: 'private reasoning' } });
+    const clean = writeMusicXml(s, { ids: false });
+    expect(clean).not.toMatch(/allegroscore|private reasoning|baroque/);
+    expect(clean).not.toMatch(/<(note|measure)\b[^>]* id=/);
+    expect(clean).toContain('<part id=');
+    const back = parseMusicXml(clean, createSequentialIds(900));
+    expect(back.warnings).toEqual([]);
+    expect(back.score.passages).toBeUndefined();
+    expect(back.score.measures).toHaveLength(s.measures.length);
+    const full = writeMusicXml(s, { extended: true });
+    expect(full).toContain('allegroscore-passages');
+    expect(full.length).toBeGreaterThan(clean.length);
+    expect(writeMusicXml(s)).not.toContain('allegroscore'); // plain by default (the renderer relies on this)
+    expect(writeMusicXml(s)).toMatch(/<measure [^>]* id=/);
   });
 });
 

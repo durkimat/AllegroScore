@@ -156,7 +156,7 @@ export class AppModel {
   }
   #saveNow(): void {
     try {
-      localStorage.setItem(AUTOSAVE_KEY, writeMusicXml(this.doc.score));
+      localStorage.setItem(AUTOSAVE_KEY, writeMusicXml(this.doc.score, { extended: true }));
     } catch (e) {
       this.notice = `Could not autosave (${(e as Error).message}). Use File > Save to keep your work.`;
       this.noticeSeq++;
@@ -175,7 +175,7 @@ export class AppModel {
   #stashCurrent(): void {
     if (!this.#autosave) return;
     try {
-      localStorage.setItem(AUTOSAVE_PREV_KEY, writeMusicXml(this.doc.score));
+      localStorage.setItem(AUTOSAVE_PREV_KEY, writeMusicXml(this.doc.score, { extended: true }));
     } catch {
       /* the previous-version backup is best-effort; the main autosave still works */
     }
@@ -321,11 +321,16 @@ export class AppModel {
   get fileStem(): string {
     return (this.doc.score.title || 'score').replace(/[^\p{L}\p{N}_ -]+/gu, '').trim().replace(/\s+/g, '-') || 'score';
   }
-  saveMusicXml(): void {
-    this.#download(`${this.fileStem}.musicxml`, writeMusicXml(this.doc.score), 'application/vnd.recordare.musicxml+xml');
+  /** The working file: MusicXML plus AllegroScore's own data (style, passages, decision log). Reopens exactly as it was. */
+  saveProject(): void {
+    this.#download(`${this.fileStem}.allegro.musicxml`, writeMusicXml(this.doc.score, { extended: true }), 'application/vnd.recordare.musicxml+xml');
   }
-  saveMxl(): void {
-    this.#download(`${this.fileStem}.mxl`, writeMxl(this.doc.score).slice(), 'application/vnd.recordare.musicxml');
+  /** Plain MusicXML for sharing or other editors: no passages, no style, no AllegroScore IDs. */
+  exportMusicXml(): void {
+    this.#download(`${this.fileStem}.musicxml`, writeMusicXml(this.doc.score, { ids: false }), 'application/vnd.recordare.musicxml+xml');
+  }
+  exportMxl(): void {
+    this.#download(`${this.fileStem}.mxl`, writeMxl(this.doc.score, { ids: false }).slice(), 'application/vnd.recordare.musicxml');
   }
   print(): void {
     window.print();
