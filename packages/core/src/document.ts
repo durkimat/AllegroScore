@@ -20,6 +20,7 @@ export class ScoreDocument {
   #undo: HistoryEntry[] = [];
   #redo: HistoryEntry[] = [];
   #listeners = new Set<DocumentListener>();
+  #revision = 0;
 
   constructor(initial: Score) {
     this.#score = initial;
@@ -27,6 +28,10 @@ export class ScoreDocument {
 
   get score(): Score {
     return this.#score;
+  }
+  /** Increases on every change (execute, undo, redo). Lets other objects detect that the score moved on. */
+  get revision(): number {
+    return this.#revision;
   }
   get canUndo(): boolean {
     return this.#undo.length > 0;
@@ -48,6 +53,7 @@ export class ScoreDocument {
     this.#undo.push({ label: label ?? defaultLabel(command), before, after });
     this.#redo = [];
     this.#score = after;
+    this.#revision++;
     this.#emit();
   }
 
@@ -56,6 +62,7 @@ export class ScoreDocument {
     if (!entry) return false;
     this.#redo.push(entry);
     this.#score = entry.before;
+    this.#revision++;
     this.#emit();
     return true;
   }
@@ -65,6 +72,7 @@ export class ScoreDocument {
     if (!entry) return false;
     this.#undo.push(entry);
     this.#score = entry.after;
+    this.#revision++;
     this.#emit();
     return true;
   }
