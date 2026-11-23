@@ -78,6 +78,9 @@ export interface ScoreEvent {
   /** A slur starts on / ends on this event. (One level of slurs; nested slurs are simplified on import with a warning.) */
   slurStart?: boolean;
   slurStop?: boolean;
+  /** A second, outer slur level (a phrase mark over note-group slurs). MusicXML slur number 2; notation `(2` and `)2`. */
+  slur2Start?: boolean;
+  slur2Stop?: boolean;
   /** Set on every member of a tuplet. `duration` is the written value; the sounding length is scaled by normal/actual. */
   tuplet?: TupletRatio;
   /** First and last member of a tuplet bracket. */

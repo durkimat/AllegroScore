@@ -84,14 +84,20 @@ export function parseLyrics(block: string): Record<number, LyricSyllable> | stri
 function parseEvent(raw: string): ParsedEvent | string {
   // Slur marks wrap the event: `(E4q` starts a slur, `F4q)` ends one. A `)` inside a lyric block is not a slur mark.
   let token = raw;
+  const slur2Start = token.startsWith('(2');
+  if (slur2Start) token = token.slice(2);
   const slurStart = token.startsWith('(');
   if (slurStart) token = token.slice(1);
+  const slur2Stop = token.endsWith(')2') && !/\{[^}]*$/.test(token.slice(0, -2));
+  if (slur2Stop) token = token.slice(0, -2);
   const slurStop = token.endsWith(')') && !/\{[^}]*$/.test(token.slice(0, -1));
   if (slurStop) token = token.slice(0, -1);
   const e = parseBareEvent(token, raw);
   if (typeof e === 'string') return e;
   if (slurStart) e.slurStart = true;
   if (slurStop) e.slurStop = true;
+  if (slur2Start) e.slur2Start = true;
+  if (slur2Stop) e.slur2Stop = true;
   return e;
 }
 

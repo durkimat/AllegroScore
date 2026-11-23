@@ -639,11 +639,11 @@ export class AppModel {
     });
   }
   /** Slur across the selected range, or from the selected note to the next note. */
-  slur(): void {
+  slur(level: 1 | 2 = 1): void {
     this.#onSelected((s, id) => {
       const to = this.rangeEndId ?? nextSingableEvent(s, id)?.id;
       if (!to) throw new Error('There is no following note to slur to.');
-      return toggleSlur(s, id, to);
+      return toggleSlur(s, id, to, level);
     });
   }
   /** Shift-click a second note in the same voice to select the run between them. */

@@ -79,6 +79,7 @@ export function Palette({ model }: { model: AppModel }) {
       {tab === 'marks' && <>
       {btn('tie', 'Tie to next note', Boolean(sel?.tieToNext), () => model.tie(), ICON.tie, !hasNote)}
       {btn('slur', 'Slur (select a second note with shift-click for a longer slur)', Boolean(sel?.slurStart), () => model.slur(), ICON.slur, !hasNote)}
+      {btn('slur2', 'Phrase slur: a second, outer slur over several notes (select a second note with shift-click)', Boolean(sel?.slur2Start), () => model.slur(2), text('⌒⌒'), !hasNote)}
       {btn('cresc', 'Crescendo hairpin', sel?.hairpin === 'cresc', () => model.hairpin('cresc'), <span className="glyph small">&lt;</span>, !hasNote)}
       {btn('dim', 'Diminuendo hairpin', sel?.hairpin === 'dim', () => model.hairpin('dim'), <span className="glyph small">&gt;</span>, !hasNote)}
       <hr />

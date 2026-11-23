@@ -205,3 +205,4 @@ Changes from the v0.1 draft above. The code and its tests are the reference.
 
 - **Ornament marks:** `!trill !mord !imord !turn`, plus `!arp` (rolled chord) and `!trem1 !trem2 !trem3` (single-note tremolo, 1-3 slashes). Like other marks they apply to the next event.
 - **Cross-staff:** `!staff1` / `!staff2` before a note draws it on that staff of the same instrument (for example a right-hand note on the bass staff). The note stays in its own staff's line for bar-length purposes, and the mark must name the other staff.
+- **Phrase slurs (second level):** `(2` before an event and `)2` after one mark an outer slur over note slurs: `(2(C5q D5q) (E5q F5q)2`. The inner slur uses plain `(` and `)`; two levels are supported.

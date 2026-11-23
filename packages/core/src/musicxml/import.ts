@@ -273,7 +273,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           if (c.name === 'notations') {
             for (const n of c.children) {
               if (n.name === 'slur') {
-                if (Number(n.attrs.number ?? 1) > 1) warnOnce('simplified', 'Nested or overlapping slurs are simplified to one level', partId, measureNo);
+                if (Number(n.attrs.number ?? 1) > 2) warnOnce('simplified', 'Slurs nested more than two deep are simplified to two levels', partId, measureNo);
               } else if (!['tied', 'tuplet', 'fermata', 'articulations', 'ornaments', 'arpeggiate'].includes(n.name)) {
                 warnOnce('ignored-element', `Notation <${n.name}> (articulations, ornaments, ...) is not imported yet`, partId, measureNo);
               }
@@ -348,8 +348,15 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
         const notations = child(el, 'notations');
         for (const n of notations?.children ?? []) {
           if (n.name === 'slur') {
-            if (n.attrs.type === 'start') event.slurStart = true;
-            if (n.attrs.type === 'stop') event.slurStop = true;
+            const level = Number(n.attrs.number ?? 1) >= 2 ? 2 : 1;
+            if (n.attrs.type === 'start') {
+              if (level === 2) event.slur2Start = true;
+              else event.slurStart = true;
+            }
+            if (n.attrs.type === 'stop') {
+              if (level === 2) event.slur2Stop = true;
+              else event.slurStop = true;
+            }
           } else if (n.name === 'tuplet') {
             if (n.attrs.type === 'start') event.tupletStart = true;
             if (n.attrs.type === 'stop') event.tupletStop = true;

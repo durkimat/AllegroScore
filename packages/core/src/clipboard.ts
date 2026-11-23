@@ -67,9 +67,13 @@ export function copyRegion(score: Score, selection: Selection): Clip {
 /** Removes links that would dangle once the clip is cut out of its surroundings (open slurs and hairpins, a tie out of the region). */
 function sanitize(voice: ClipVoice): void {
   let slurOpen = false;
+  let slur2Open = false;
   let hairOpen = false;
   const flat = voice.bars.flat();
   for (const e of flat) {
+    if (e.slur2Stop && !slur2Open) delete e.slur2Stop;
+    if (e.slur2Start) slur2Open = true;
+    if (e.slur2Stop) slur2Open = false;
     if (e.slurStop && !slurOpen) delete e.slurStop;
     if (e.slurStart) slurOpen = true;
     if (e.slurStop) slurOpen = false;
@@ -78,6 +82,7 @@ function sanitize(voice: ClipVoice): void {
     if (e.hairpin === 'stop') hairOpen = false;
   }
   // Anything still open at the end has no partner: drop the openers.
+  if (slur2Open) for (const e of [...flat].reverse()) if (e.slur2Start) { delete e.slur2Start; break; }
   if (slurOpen) for (const e of [...flat].reverse()) if (e.slurStart) { delete e.slurStart; break; }
   if (hairOpen) for (const e of [...flat].reverse()) if (e.hairpin === 'cresc' || e.hairpin === 'dim') { delete e.hairpin; break; }
   const last = flat.at(-1);

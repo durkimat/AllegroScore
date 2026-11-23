@@ -145,16 +145,19 @@ export function eventsBetween(score: Score, aId: string, bId: string): ScoreEven
 }
 
 /** Puts a slur from one note to another, or removes it if that exact slur is already there. */
-export function toggleSlur(score: Score, fromId: string, toId: string): Command {
+export function toggleSlur(score: Score, fromId: string, toId: string, level: 1 | 2 = 1): Command {
   if (fromId === toId) throw new CommandError('A slur needs at least two notes.');
   const span = eventsBetween(score, fromId, toId);
   const first = span[0]!;
   const last = span.at(-1)!;
   if (first.pitches.length === 0 || last.pitches.length === 0) throw new CommandError('A slur must start and end on notes.');
-  if (first.slurStart && last.slurStop) {
-    return { type: 'batch', label: 'Remove slur', commands: [updateEvent(score, first.id, { slurStart: undefined }), updateEvent(score, last.id, { slurStop: undefined })] };
+  const start = level === 1 ? 'slurStart' : 'slur2Start';
+  const stop = level === 1 ? 'slurStop' : 'slur2Stop';
+  const what = level === 1 ? 'slur' : 'phrase slur';
+  if (first[start] && last[stop]) {
+    return { type: 'batch', label: `Remove ${what}`, commands: [updateEvent(score, first.id, { [start]: undefined }), updateEvent(score, last.id, { [stop]: undefined })] };
   }
-  return { type: 'batch', label: 'Add slur', commands: [updateEvent(score, first.id, { slurStart: true }), updateEvent(score, last.id, { slurStop: true })] };
+  return { type: 'batch', label: `Add ${what}`, commands: [updateEvent(score, first.id, { [start]: true }), updateEvent(score, last.id, { [stop]: true })] };
 }
 
 /* ---- tuplets ---- */

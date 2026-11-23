@@ -52,6 +52,8 @@ const sameContent = (a: ParsedEvent, b: ScoreEvent): boolean =>
   a.hairpin === b.hairpin &&
   Boolean(a.slurStart) === Boolean(b.slurStart) &&
   Boolean(a.slurStop) === Boolean(b.slurStop) &&
+  Boolean(a.slur2Start) === Boolean(b.slur2Start) &&
+  Boolean(a.slur2Stop) === Boolean(b.slur2Stop) &&
   a.pitches.length === b.pitches.length &&
   a.pitches.every((p, i) => p.step === b.pitches[i]!.step && p.alter === b.pitches[i]!.alter && p.octave === b.pitches[i]!.octave) &&
   JSON.stringify(a.lyrics) === JSON.stringify(b.lyrics);

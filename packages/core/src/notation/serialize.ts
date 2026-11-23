@@ -45,8 +45,8 @@ export function eventToText(e: ScoreEvent): string {
     e.grace ? (e.grace === 'acciaccatura' ? '!grace' : '!appog') : '',
     e.text ? `"${e.text}"` : '',
   ].filter(Boolean).join(' ');
-  const open = e.slurStart ? '(' : '';
-  const close = e.slurStop ? ')' : '';
+  const open = `${e.slur2Start ? '(2' : ''}${e.slurStart ? '(' : ''}`;
+  const close = `${e.slurStop ? ')' : ''}${e.slur2Stop ? ')2' : ''}`;
   let body: string;
   if (e.pitches.length === 0) body = `R${d}`;
   else {
