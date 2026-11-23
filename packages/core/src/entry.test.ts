@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  CommandError, ScoreDocument, applyCommand, createScore, createSequentialIds, deleteToRest, dur, eventPosition, makeEvent, parsePitch, pitchAtStaffPosition,
+  CommandError, ScoreDocument, appendMeasures, beatTicksFor, nextEventInVoice, placeEventAcross, toggleTie, applyCommand, createScore, createSequentialIds, deleteToRest, dur, eventPosition, makeEvent, parsePitch, pitchAtStaffPosition,
   pitchToString, placeEvent, restDurationsFor, setEventDuration, stepPitch, validateScore, voiceKey,
 } from './index';
 import type { Score } from './index';
@@ -20,12 +20,31 @@ describe('restDurationsFor', () => {
     expect(restDurationsFor(2400).map((d) => d.base + d.dots)).toEqual(['half0', 'eighth0']);
     expect(() => restDurationsFor(50)).toThrow(CommandError);
   });
+
+  it('never straddles the middle of the bar and only uses dotted values on a beat', () => {
+    const names = (n: number, at: number, beat = 960) => restDurationsFor(n, at, beat).map((d) => d.base + d.dots);
+    expect(names(1920, 960)).toEqual(['quarter0', 'quarter0']); // beats 2-3 are two quarters, not a half across the midpoint
+    expect(restDurationsFor(2880, 960, 960, 3840).map((d) => d.base + d.dots)).toEqual(['quarter0', 'half0']); // 4/4: nothing crosses the midpoint
+    expect(names(1440, 480)).toEqual(['eighth0', 'quarter0']); // off-beat start: no dotted quarter
+    expect(names(2880, 0)).toEqual(['half1']); // no bar given: a dotted half from beat 1 is fine
+    expect(restDurationsFor(2880, 0, 960, 2880).map((d) => d.base + d.dots)).toEqual(['half1']); // 3/4: whole-bar dotted half
+    expect(restDurationsFor(2880, 0, 960, 3840).map((d) => d.base + d.dots)).toEqual(['half0', 'quarter0']); // 4/4: three beats = half + quarter
+    expect(restDurationsFor(3840, 0, 960, 3840).map((d) => d.base + d.dots)).toEqual(['whole0']);
+    expect(names(1440, 1440, 1440)).toEqual(['quarter1']); // compound beat
+  });
+
+  it('knows the beat of simple and compound time signatures', () => {
+    expect(beatTicksFor({ beats: 4, beatType: 4 })).toBe(960);
+    expect(beatTicksFor({ beats: 6, beatType: 8 })).toBe(1440);
+    expect(beatTicksFor({ beats: 3, beatType: 8 })).toBe(480);
+    expect(beatTicksFor({ beats: 2, beatType: 2 })).toBe(1920);
+  });
 });
 
 describe('placeEvent keeps bars full', () => {
   it('placing the first note in an empty bar fills the rest of the bar with rests', () => {
     const s = place(fresh(), 0, dur('quarter'), ['F#5']);
-    expect(bar(s)).toEqual(['F#5:quarter', 'R:half.']);
+    expect(bar(s)).toEqual(['F#5:quarter', 'R:quarter', 'R:half']);
     expect(validateScore(s)).toEqual([]);
   });
 
@@ -41,7 +60,7 @@ describe('placeEvent keeps bars full', () => {
 
   it('placing in the middle of a rest splits it before and after', () => {
     const s = place(fresh(), 960, dur('eighth'), ['A4']);
-    expect(bar(s)).toEqual(['R:quarter', 'A4:eighth', 'R:half', 'R:eighth']); // 2400 after = half + eighth
+    expect(bar(s)).toEqual(['R:quarter', 'A4:eighth', 'R:eighth', 'R:half']); // the gap after starts off the beat: eighth first, then a half from beat 3
     expect(validateScore(s)).toEqual([]);
   });
 
@@ -67,7 +86,7 @@ describe('placeEvent keeps bars full', () => {
 
   it('works in other time signatures and later bars, and supports chords and explicit rests', () => {
     let s = place(fresh({ beats: 3, beatType: 4 }), 0, dur('quarter'), ['C4', 'E4', 'G4']);
-    expect(bar(s)).toEqual(['C4+E4+G4:quarter', 'R:half']);
+    expect(bar(s)).toEqual(['C4+E4+G4:quarter', 'R:quarter', 'R:quarter']);
     s = place(s, 960, dur('half'), [], 0);
     expect(bar(s)).toEqual(['C4+E4+G4:quarter', 'R:half']);
     s = place(s, 0, dur('half', 1), ['D5'], 1);
@@ -90,7 +109,7 @@ describe('editing existing events', () => {
     const s0 = place(fresh(), 0, dur('quarter'), ['C5']);
     const id = s0.measures[0]!.voices[voiceKey(V)]![0]!.id;
     const s1 = applyCommand(s0, deleteToRest(s0, id));
-    expect(bar(s1)).toEqual(['R:quarter', 'R:half.']);
+    expect(bar(s1)).toEqual(['R:quarter', 'R:quarter', 'R:half']);
     expect(s1.measures[0]!.voices[voiceKey(V)]![0]!.id).toBe(id);
     expect(validateScore(s1)).toEqual([]);
   });
@@ -102,7 +121,7 @@ describe('editing existing events', () => {
     expect(bar(s)).toEqual(['C5:half', 'R:half']);
     expect(s.measures[0]!.voices[voiceKey(V)]![0]!.id).toBe(id);
     s = applyCommand(s, setEventDuration(s, id, dur('eighth'), nextId));
-    expect(bar(s)).toEqual(['C5:eighth', 'R:quarter.', 'R:half']);
+    expect(bar(s)).toEqual(['C5:eighth', 'R:eighth', 'R:quarter', 'R:half']);
     expect(validateScore(s)).toEqual([]);
   });
 
@@ -134,5 +153,74 @@ describe('pitch from staff position and key signature', () => {
     expect(pitchToString(stepPitch(parsePitch('E5'), 1, dMajor))).toBe('F#5');
     expect(pitchToString(stepPitch(parsePitch('C5'), -1, cMajor))).toBe('B4');
     expect(pitchToString(stepPitch(parsePitch('B4'), 1, cMajor))).toBe('C5');
+  });
+});
+
+describe('notes across barlines', () => {
+  const across = (s: Score, startTicks: number, d: ReturnType<typeof dur>, pitches: string[], extendScore = false) =>
+    applyCommand(s, placeEventAcross(s, { measureId: s.measures[0]!.id, voice: V, startTicks, duration: d, pitches: pitches.map(parsePitch), extendScore }, nextId));
+
+  it('splits a long note at the barline into tied notes and fills the following bar', () => {
+    const s = across(fresh(), 2880, dur('half'), ['C5']); // beat 4 of bar 1, a half note: quarter | quarter
+    expect(bar(s, 0)).toEqual(['R:half', 'R:quarter', 'C5:quarter']);
+    expect(bar(s, 1)).toEqual(['C5:quarter', 'R:quarter', 'R:half']);
+    expect(s.measures[0]!.voices[voiceKey(V)]!.at(-1)!.tieToNext).toBe(true);
+    expect(s.measures[1]!.voices[voiceKey(V)]![0]!.tieToNext).toBe(false);
+    expect(validateScore(s)).toEqual([]);
+  });
+
+  it('is one undo step and keeps a single note unsplit when it fits', () => {
+    const doc = new ScoreDocument(fresh());
+    const before = doc.score;
+    doc.execute(placeEventAcross(before, { measureId: before.measures[0]!.id, voice: V, startTicks: 2880, duration: dur('half'), pitches: [parsePitch('C5')] }, nextId));
+    expect(doc.undoLabel).toBe('Enter note');
+    expect(doc.undo() && doc.score === before).toBe(true);
+    expect(bar(across(fresh(), 0, dur('half'), ['C5']))).toEqual(['C5:half', 'R:half']);
+  });
+
+  it('splits across several bars and appends bars on request, but refuses by default', () => {
+    const s = fresh(); // 2 bars
+    expect(() => across(s, 0, dur('whole'), ['C5'], false).measures.length).not.toThrow(); // fits
+    expect(() => placeEventAcross(s, { measureId: s.measures[1]!.id, voice: V, startTicks: 2880, duration: dur('half'), pitches: [parsePitch('C5')] }, nextId)).toThrow(/no next bar/);
+    const grown = applyCommand(s, placeEventAcross(s, { measureId: s.measures[1]!.id, voice: V, startTicks: 2880, duration: dur('half'), pitches: [parsePitch('C5')], extendScore: true }, nextId));
+    expect(grown.measures).toHaveLength(3);
+    expect(bar(grown, 2)).toEqual(['C5:quarter', 'R:quarter', 'R:half']);
+    expect(validateScore(grown)).toEqual([]);
+  });
+
+  it('splits rests without ties and refuses to cut notes in the next bar', () => {
+    const s = across(fresh(), 2880, dur('half'), []);
+    expect(bar(s, 1).every((x) => x.startsWith('R:'))).toBe(true); // rests only, no ties
+    expect(s.measures[0]!.voices[voiceKey(V)]!.every((e) => !e.tieToNext)).toBe(true);
+    const withNote = place(fresh(), 0, dur('half'), ['D5'], 1); // a half note at the start of bar 2
+    expect(() => placeEventAcross(withNote, { measureId: withNote.measures[0]!.id, voice: V, startTicks: 2880, duration: dur('half'), pitches: [parsePitch('C5')] }, nextId)).toThrow(/cut through/);
+  });
+});
+
+describe('ties and adding bars', () => {
+  it('ties a note to a following note of the same pitch (also across a barline) and untied it again', () => {
+    let s = place(fresh(), 2880, dur('quarter'), ['C5']);
+    s = place(s, 0, dur('quarter'), ['C5'], 1);
+    const first = s.measures[0]!.voices[voiceKey(V)]!.at(-1)!;
+    expect(nextEventInVoice(s, first.id)!.id).toBe(s.measures[1]!.voices[voiceKey(V)]![0]!.id);
+    s = applyCommand(s, toggleTie(s, first.id));
+    expect(s.measures[0]!.voices[voiceKey(V)]!.at(-1)!.tieToNext).toBe(true);
+    s = applyCommand(s, toggleTie(s, first.id));
+    expect(s.measures[0]!.voices[voiceKey(V)]!.at(-1)!.tieToNext).toBe(false);
+  });
+
+  it('refuses a tie to a different pitch, to nothing, or from a rest', () => {
+    let s = place(fresh(), 0, dur('quarter'), ['C5']);
+    s = place(s, 960, dur('quarter'), ['D5']);
+    const [c, , rest] = s.measures[0]!.voices[voiceKey(V)]!;
+    expect(() => toggleTie(s, c!.id)).toThrow(/same pitch/);
+    expect(() => toggleTie(s, rest!.id)).toThrow(/Rests cannot be tied/);
+    expect(() => toggleTie(s, 'nope')).toThrow(/Unknown event/);
+  });
+
+  it('appends bars', () => {
+    const s = applyCommand(fresh(), appendMeasures(3, nextId));
+    expect(s.measures).toHaveLength(5);
+    expect(() => appendMeasures(0, nextId)).toThrow();
   });
 });

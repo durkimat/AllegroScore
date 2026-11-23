@@ -1,6 +1,6 @@
-import { CommandError } from './commands';
+import { CommandError, applyCommand } from './commands';
 import type { Command } from './commands';
-import { durationTicks, measureTicks } from './duration';
+import { TICKS_PER_WHOLE, durationTicks, measureTicks } from './duration';
 import type { Duration } from './duration';
 import type { IdGenerator } from './ids';
 import { eventTicks, keyAt, locateEvent, measureIndexById, timeAt, voiceKey } from './model';
@@ -20,15 +20,36 @@ const FILL_DURATIONS: Duration[] = [
   { base: 'eighth', dots: 1 }, { base: 'eighth', dots: 0 }, { base: '16th', dots: 1 }, { base: '16th', dots: 0 }, { base: '32nd', dots: 1 }, { base: '32nd', dots: 0 },
 ];
 
-/** Splits a gap into rest durations (greedy, largest first). Throws if the gap is not a multiple of a dotted 32nd's unit. */
-export function restDurationsFor(ticks: number): Duration[] {
+/** Ticks in one beat of a time signature: a quarter for x/4, a dotted quarter for compound metres (6/8, 9/8, 12/8), else 1/beatType of a whole. */
+export function beatTicksFor(t: { beats: number; beatType: number }): number {
+  return t.beatType === 8 && t.beats % 3 === 0 && t.beats >= 6 ? 1440 : TICKS_PER_WHOLE / t.beatType;
+}
+
+/**
+ * Splits a span into note/rest durations the way an engraver would: each piece starts on a multiple of its own note value
+ * (so nothing straddles the middle of a bar), and dotted values both start and end on a beat. Greedy, largest first.
+ * `startTicks` is where the span begins within the bar; pass `barTicks` so the middle of 4-beat (or longer even) bars is respected.
+ */
+export function restDurationsFor(ticks: number, startTicks = 0, beatTicks = 960, barTicks?: number): Duration[] {
+  // In bars of 4, 6, ... beats the middle of the bar is a boundary that nothing short of a whole-bar value may cross.
+  const beats = barTicks ? barTicks / beatTicks : 0;
+  const mid = barTicks && Number.isInteger(beats) && beats >= 4 && beats % 2 === 0 ? barTicks / 2 : undefined;
   const out: Duration[] = [];
   let left = ticks;
+  let at = startTicks;
   while (left > 0) {
-    const next = FILL_DURATIONS.find((d) => durationTicks(d) <= left);
-    if (!next) throw new CommandError(`Cannot fill a gap of ${left} ticks with rests`);
+    const next = FILL_DURATIONS.find((d) => {
+      const len = durationTicks(d);
+      if (len > left) return false;
+      if (mid !== undefined && at < mid && at + len > mid && !(at === 0 && len === barTicks)) return false;
+      // Plain values start on a multiple of their own length; dotted values must start and end on a beat.
+      if (d.dots === 0) return at % len === 0;
+      return at % beatTicks === 0 && (at + len) % beatTicks === 0;
+    });
+    if (!next) throw new CommandError(`Cannot fill a gap of ${left} ticks starting at ${at}`);
     out.push(next);
     left -= durationTicks(next);
+    at += durationTicks(next);
   }
   return out;
 }
@@ -43,6 +64,8 @@ export interface PlaceOptions {
   pitches: Pitch[];
   /** Reuse this ID for the new event (used when changing an existing event's duration). */
   reuseId?: string;
+  /** Tie the new event to whatever follows it (used when a note is split across a barline). */
+  tieToNext?: boolean;
 }
 
 interface Segment {
@@ -73,10 +96,9 @@ const restEvent = (d: Duration, nextId: IdGenerator): ScoreEvent => ({ id: nextI
  */
 export function placeEvent(score: Score, opts: PlaceOptions, nextId: IdGenerator): Command {
   const mi = measureIndexById(score, opts.measureId);
-  const barLen = (() => {
-    const t = timeAt(score, mi);
-    return measureTicks(t.beats, t.beatType);
-  })();
+  const time = timeAt(score, mi);
+  const barLen = measureTicks(time.beats, time.beatType);
+  const beat = beatTicksFor(time);
   const key = voiceKey(opts.voice);
   const events = score.measures[mi]!.voices[key] ?? [];
   const len = durationTicks(opts.duration);
@@ -104,7 +126,7 @@ export function placeEvent(score: Score, opts: PlaceOptions, nextId: IdGenerator
     if (s.event) commands.push({ type: 'deleteEvent', eventId: s.event.id });
     // Leading remainder, then the new event (once), then trailing remainder: all as rests.
     if (s === overlapped[0] && s.start < start) {
-      for (const d of restDurationsFor(start - s.start)) {
+      for (const d of restDurationsFor(start - s.start, s.start, beat, barLen)) {
         const r = restEvent(d, nextId);
         isNew.add(r);
         final.push(r);
@@ -115,14 +137,14 @@ export function placeEvent(score: Score, opts: PlaceOptions, nextId: IdGenerator
         id: opts.reuseId ?? nextId(opts.pitches.length === 0 ? 'rest' : 'note'),
         duration: opts.duration,
         pitches: opts.pitches,
-        tieToNext: false,
+        tieToNext: Boolean(opts.tieToNext) && opts.pitches.length > 0,
         lyrics: {},
       };
       isNew.add(created);
       final.push(created);
     }
     if (s === overlapped.at(-1) && s.end > end) {
-      for (const d of restDurationsFor(s.end - end)) {
+      for (const d of restDurationsFor(s.end - end, end, beat, barLen)) {
         const r = restEvent(d, nextId);
         isNew.add(r);
         final.push(r);
@@ -221,4 +243,106 @@ export function stepPitch(p: Pitch, steps: number, key: KeySignature): Pitch {
 /** Convenience: the key in force at a measure id. */
 export function keyAtMeasure(score: Score, measureId: string): KeySignature {
   return keyAt(score, measureIndexById(score, measureId));
+}
+
+export interface PlaceAcrossOptions extends Omit<PlaceOptions, 'duration' | 'reuseId' | 'tieToNext'> {
+  duration: Duration;
+  /** If the note runs past the last bar, append bars to hold it (otherwise that is an error). */
+  extendScore?: boolean;
+}
+
+/**
+ * Like `placeEvent`, but a note longer than the rest of the bar is split at the barline into tied notes (rests are split without ties),
+ * carrying on through following bars. Following bars are overwritten under the same rules (whole notes only).
+ */
+export function placeEventAcross(score: Score, opts: PlaceAcrossOptions, nextId: IdGenerator): Command {
+  const startIndex = measureIndexById(score, opts.measureId);
+  const time0 = timeAt(score, startIndex);
+  if (opts.startTicks + durationTicks(opts.duration) <= measureTicks(time0.beats, time0.beatType)) {
+    return placeEvent(score, { ...opts }, nextId);
+  }
+
+  // 1. Work out the pieces: (bar index, start, length) until the whole length is used.
+  let working = score;
+  const commands: Command[] = [];
+  let remaining = durationTicks(opts.duration);
+  let barIndex = startIndex;
+  let at = opts.startTicks;
+  const pieces: { barIndex: number; at: number; durations: Duration[] }[] = [];
+  const newMeasures: { id: string; voices: Record<string, never> }[] = [];
+  while (remaining > 0) {
+    const t = timeAt(working, Math.min(barIndex, working.measures.length - 1));
+    const barLen = measureTicks(t.beats, t.beatType);
+    const room = barLen - at;
+    const take = Math.min(room, remaining);
+    pieces.push({ barIndex, at, durations: restDurationsFor(take, at, beatTicksFor(t), barLen) });
+    remaining -= take;
+    if (remaining > 0) {
+      barIndex++;
+      at = 0;
+      if (barIndex >= score.measures.length + newMeasures.length) {
+        if (!opts.extendScore) throw new CommandError('There is no next bar to carry the note into. Add a bar first.');
+        newMeasures.push({ id: nextId('measure'), voices: {} });
+      }
+    }
+  }
+  if (newMeasures.length > 0) {
+    const cmd: Command = { type: 'insertMeasures', measures: newMeasures };
+    working = applyCommand(working, cmd);
+    commands.push(cmd);
+  }
+
+  // 2. Place each piece in turn on the evolving score; tie all but the last note piece.
+  const flat = pieces.flatMap((p) => {
+    let cursor = p.at;
+    return p.durations.map((d) => {
+      const piece = { barIndex: p.barIndex, at: cursor, duration: d };
+      cursor += durationTicks(d);
+      return piece;
+    });
+  });
+  flat.forEach((piece, i) => {
+    const cmd = placeEvent(
+      working,
+      { measureId: working.measures[piece.barIndex]!.id, voice: opts.voice, startTicks: piece.at, duration: piece.duration, pitches: opts.pitches, tieToNext: i < flat.length - 1 },
+      nextId,
+    );
+    working = applyCommand(working, cmd);
+    commands.push(cmd);
+  });
+  return { type: 'batch', label: opts.pitches.length === 0 ? 'Enter rest' : 'Enter note', commands };
+}
+
+/** The event that follows this one in the same voice, continuing into the next bar if needed. */
+export function nextEventInVoice(score: Score, eventId: string): ScoreEvent | undefined {
+  const loc = locateEvent(score, eventId);
+  if (!loc) return undefined;
+  const sameBar = score.measures[loc.measureIndex]!.voices[loc.voice]![loc.index + 1];
+  if (sameBar) return sameBar;
+  for (let mi = loc.measureIndex + 1; mi < score.measures.length; mi++) {
+    const first = score.measures[mi]!.voices[loc.voice]?.[0];
+    if (first) return first;
+  }
+  return undefined;
+}
+
+const samePitches = (a: Pitch[], b: Pitch[]): boolean => a.length === b.length && a.every((p, i) => p.step === b[i]!.step && p.alter === b[i]!.alter && p.octave === b[i]!.octave);
+
+/** Adds or removes the tie from a note to the next note. A tie needs a following note with the same pitches. */
+export function toggleTie(score: Score, eventId: string): Command {
+  const loc = locateEvent(score, eventId);
+  if (!loc) throw new CommandError(`Unknown event '${eventId}'`);
+  const e = loc.event;
+  if (e.pitches.length === 0) throw new CommandError('Rests cannot be tied');
+  if (!e.tieToNext) {
+    const next = nextEventInVoice(score, eventId);
+    if (!next || !samePitches(e.pitches, next.pitches)) throw new CommandError('Nothing to tie to: the next note must have the same pitch.');
+  }
+  return { type: 'replaceEvent', eventId, event: { ...e, tieToNext: !e.tieToNext } };
+}
+
+/** Appends empty bars to the end of the score. */
+export function appendMeasures(count: number, nextId: IdGenerator): Command {
+  if (!Number.isInteger(count) || count < 1) throw new CommandError('Add at least one bar');
+  return { type: 'insertMeasures', measures: Array.from({ length: count }, () => ({ id: nextId('measure'), voices: {} })) };
 }
