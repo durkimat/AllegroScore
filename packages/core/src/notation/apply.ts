@@ -77,7 +77,7 @@ export function applyNotation(score: Score, text: string, options: ApplyNotation
       errors.push(`m${nm.number}: outside the selected range m${fromMeasure + 1}-m${toMeasure + 1}; do not change other bars`);
       continue;
     }
-    if (nm.key || nm.time || nm.tempo !== undefined || nm.tempoText !== undefined || nm.clefs || nm.repeatStart || nm.repeatEnd || nm.barline || nm.ending || nm.rehearsal !== undefined || nm.length !== undefined) {
+    if (nm.key || nm.time || nm.tempo !== undefined || nm.tempoText !== undefined || nm.clefs || nm.repeatStart || nm.systemBreak || nm.repeatEnd || nm.barline || nm.ending || nm.rehearsal !== undefined || nm.length !== undefined) {
       errors.push(`m${nm.number}: key, time, tempo, clef, repeat, barline, ending, rehearsal and bar length changes are not allowed in a replacement`);
     }
     const measure = score.measures[mi]!;

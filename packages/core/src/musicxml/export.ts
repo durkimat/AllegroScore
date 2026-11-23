@@ -68,6 +68,7 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
       // A pick-up bar is numbered 0 and marked implicit, so the next bar is bar 1.
       const pickup = score.measures[0]!.length !== undefined;
       out.push(`<measure number="${pickup ? mi : mi + 1}"${measure.length !== undefined ? ' implicit="yes"' : ''} id="${escapeXml(measure.id)}">`);
+      if (measure.systemBreak && mi > 0) out.push('<print new-system="yes"/>');
       const attrs: string[] = [];
       if (mi === 0) attrs.push(`<divisions>${TICKS_PER_QUARTER}</divisions>`);
       if (measure.key) attrs.push(`<key><fifths>${measure.key.fifths}</fifths><mode>${measure.key.mode}</mode></key>`);

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { ProposalStore, ScoreDocument, applyCommand, applyNotation, createScore, createSequentialIds, parseMusicXml, serializeNotation } from '@allegroscore/core';
+import { ProposalStore, ScoreDocument, applyCommand, applyNotation, createScore, createSequentialIds, parseMusicXml, serializeNotation, writeMusicXml } from '@allegroscore/core';
 import type { Score } from '@allegroscore/core';
 import { LruCache, ScoreRenderer, VerovioEngine, WorkerBackend, extractEventIds, handleRenderRequest, hashString } from './index';
 import type { RenderBackend, RenderRequest, WorkerLike } from './index';
@@ -66,6 +66,20 @@ describe('VerovioEngine', () => {
 
   it('extractEventIds finds notes, rests and chords only', () => {
     expect(extractEventIds('<g id="a" class="note"></g><g id="b" class="rest"></g><g id="c" class="stem"></g><g id="d" class="chord">')).toEqual(['a', 'b', 'd']);
+  });
+});
+
+describe('system breaks', () => {
+  it('a bar marked "new system" starts a new line, and the break survives MusicXML', async () => {
+    let score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 4 }, createSequentialIds());
+    const systems = async (sc: Score) => ((await new ScoreRenderer(countingBackend().backend).render(sc)).svg.match(/class="system"/g) ?? []).length;
+    expect(await systems(score)).toBe(1);
+    score = applyCommand(score, { type: 'setMeasure', measureId: score.measures[2]!.id, patch: { systemBreak: true } });
+    expect(await systems(score)).toBe(2);
+    const back = parseMusicXml(writeMusicXml(score), createSequentialIds(900)).score;
+    expect(back.measures.map((m) => Boolean(m.systemBreak))).toEqual([false, false, true, false]);
+    // plain MusicXML from elsewhere also works
+    expect(await systems(back)).toBe(2);
   });
 });
 

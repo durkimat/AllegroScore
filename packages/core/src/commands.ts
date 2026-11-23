@@ -17,6 +17,7 @@ export interface MeasurePatch {
   tempo?: Measure['tempo'] | null;
   clefs?: Record<string, ClefSign | null>;
   repeatStart?: boolean | null;
+  systemBreak?: boolean | null;
   repeatEnd?: boolean | null;
   barline?: Barline | null;
   ending?: Ending | null;

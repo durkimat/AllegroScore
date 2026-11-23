@@ -23,6 +23,7 @@ export interface NotationMeasure {
   /** Clef changes by staff label. */
   clefs?: Record<string, ClefSign>;
   repeatStart?: boolean;
+  systemBreak?: boolean;
   repeatEnd?: boolean;
   barline?: 'double' | 'final';
   ending?: { numbers: string; role: 'start' | 'stop' | 'both' };
@@ -167,6 +168,7 @@ export function parseNotation(text: string): ParseResult {
       }
       const rh = /rehearsal="([^"]*)"/.exec(changes);
       if (rh) current.rehearsal = rh[1]!;
+      if (/(^|\s)break=system(\s|$)/.test(changes)) current.systemBreak = true;
       if (/(^|\s)repeat-start(\s|$)/.test(changes)) current.repeatStart = true;
       if (/(^|\s)repeat-end(\s|$)/.test(changes)) current.repeatEnd = true;
       const bl = /barline=(double|final)/.exec(changes);
@@ -178,7 +180,7 @@ export function parseNotation(text: string): ParseResult {
         else errors.push(`m${current.number}: bad clef '${cm[2]}'`);
       }
       const rest = changes
-        .replace(/key=[A-G][#b]? (?:major|minor)|time=\d+\/\d+|tempo=q=\d+|tempo-text="[^"]*"|length=\d+(?:\.\d+)?|rehearsal="[^"]*"|repeat-start|repeat-end|barline=(?:double|final)|ending=[\w,.]+:(?:start|stop|both)|clef\.[A-Za-z][A-Za-z0-9_@-]*=\w+/g, '')
+        .replace(/key=[A-G][#b]? (?:major|minor)|time=\d+\/\d+|tempo=q=\d+|tempo-text="[^"]*"|length=\d+(?:\.\d+)?|rehearsal="[^"]*"|break=system|repeat-start|repeat-end|barline=(?:double|final)|ending=[\w,.]+:(?:start|stop|both)|clef\.[A-Za-z][A-Za-z0-9_@-]*=\w+/g, '')
         .trim();
       if (rest) errors.push(`m${current.number}: unexpected '${rest}'`);
     } else if (current && (m = /^([A-Za-z][A-Za-z0-9_@.-]*):\s*(.*)$/.exec(line))) {

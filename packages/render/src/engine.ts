@@ -31,7 +31,8 @@ export class VerovioEngine {
       scale: options.scale,
       adjustPageHeight: true,
       svgViewBox: true,
-      breaks: 'auto',
+      breaks: 'smart',
+      breaksSmartSb: 0, // always honour a system break the composer asked for
       header: 'none',
       footer: 'none',
     });

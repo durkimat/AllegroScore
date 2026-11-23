@@ -53,7 +53,7 @@ const TICKS_TO_DURATION = new Map<number, Duration>();
 for (const base of BASES) for (const dots of DOTS) TICKS_TO_DURATION.set(durationTicks({ base, dots }), { base, dots });
 
 /** Measure-level elements we knowingly do not import yet; each kind produces one warning per part. */
-const IGNORED_MEASURE_ELEMENTS = new Set(['harmony', 'print', 'figured-bass', 'grouping', 'link', 'bookmark']);
+const IGNORED_MEASURE_ELEMENTS = new Set(['harmony', 'figured-bass', 'grouping', 'link', 'bookmark']);
 
 function clefFrom(el: El | undefined): ClefSign {
   if (!el) return 'treble';
@@ -190,6 +190,8 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
         } else if (el.name === 'direction') {
           const bpm = tempo(child(el, 'sound'));
           if (bpm && partIndex === 0) target.tempo = { bpm, beatUnit: 'quarter' };
+        } else if (el.name === 'print') {
+          if (partIndex === 0 && (el.attrs['new-system'] === 'yes' || el.attrs['new-page'] === 'yes') && mi > 0) target.systemBreak = true;
         } else if (el.name === 'barline') {
           if (partIndex !== 0) continue;
           const location = el.attrs.location ?? 'right';

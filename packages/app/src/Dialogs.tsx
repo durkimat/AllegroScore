@@ -66,6 +66,7 @@ function BarDialog({ model }: { model: AppModel }) {
   const [tempoText, setTempoText] = useState(m.tempo?.text ?? '');
   const [repeatStart, setRepeatStart] = useState(Boolean(m.repeatStart));
   const [repeatEnd, setRepeatEnd] = useState(Boolean(m.repeatEnd));
+  const [systemBreak, setSystemBreak] = useState(Boolean(m.systemBreak));
   const [barline, setBarline] = useState<'' | 'double' | 'final'>(m.barline ?? '');
   const [endNum, setEndNum] = useState(m.ending?.numbers ?? '');
   const [endRole, setEndRole] = useState<'start' | 'stop' | 'both'>(m.ending?.role ?? 'both');
@@ -85,6 +86,7 @@ function BarDialog({ model }: { model: AppModel }) {
     patch.tempo = bpm.trim() && n > 0 ? { bpm: n, beatUnit: 'quarter', ...(tempoText.trim() ? { text: tempoText.trim() } : {}) } : null;
     patch.repeatStart = repeatStart;
     patch.repeatEnd = repeatEnd;
+    patch.systemBreak = info.measureIndex > 0 && systemBreak;
     patch.barline = barline || null;
     patch.ending = endNum.trim() ? { numbers: endNum.trim(), role: endRole } : null;
     close();
@@ -112,6 +114,7 @@ function BarDialog({ model }: { model: AppModel }) {
         <label><input data-testid="bar-repeat-start" type="checkbox" checked={repeatStart} onChange={(e) => setRepeatStart(e.target.checked)} /> Repeat starts here</label>
         <label><input data-testid="bar-repeat-end" type="checkbox" checked={repeatEnd} onChange={(e) => setRepeatEnd(e.target.checked)} /> Repeat ends here</label>
       </div>
+      {info.measureIndex > 0 && <label><input data-testid="bar-system-break" type="checkbox" checked={systemBreak} onChange={(e) => setSystemBreak(e.target.checked)} /> Start a new line (system) at this bar</label>}
       <label>Barline after <select value={barline} onChange={(e) => setBarline(e.target.value as '' | 'double' | 'final')}><option value="">normal</option><option value="double">double</option><option value="final">final</option></select></label>
       <div className="row">
         <label>Ending <input data-testid="bar-ending" className="narrow" placeholder="1 or 1,2" value={endNum} onChange={(e) => setEndNum(e.target.value)} /></label>

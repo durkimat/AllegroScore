@@ -140,6 +140,8 @@ export interface Measure {
   clefs?: Record<string, ClefSign>;
   /** A repeat sign opens at the start of this bar / closes at its end. */
   repeatStart?: boolean;
+  /** Start a new system (line) at this bar. */
+  systemBreak?: boolean;
   repeatEnd?: boolean;
   /** Special barline at the end of this bar (a repeat end draws its own). */
   barline?: Barline;

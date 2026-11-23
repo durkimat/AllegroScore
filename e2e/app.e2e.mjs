@@ -333,10 +333,10 @@ await p.waitForSelector('.sheet svg'); await waitIdle();
 check('the opened score is rendered', (await p.locator('.sheet g.measure').count()) > 0);
 
 // Open a file with unsupported content: the app says what was left out
-const odd = '<?xml version="1.0"?><score-partwise version="3.1"><part-list><score-part id="P1"><part-name>Solo</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>1</divisions></attributes><print new-system="yes"/><note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>whole</type></note></measure></part></score-partwise>';
+const odd = '<?xml version="1.0"?><score-partwise version="3.1"><part-list><score-part id="P1"><part-name>Solo</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>1</divisions></attributes><harmony><root><root-step>C</root-step></root></harmony><note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>whole</type></note></measure></part></score-partwise>';
 await p.getByTestId('file-input').setInputFiles({ name: 'odd.xml', mimeType: 'application/xml', buffer: Buffer.from(odd) });
 await p.waitForSelector('[data-testid="import-warnings"]');
-check('opening a file with unsupported content lists what was left out', (await p.getByTestId('import-warnings').textContent()).includes('<print> is not imported yet'));
+check('opening a file with unsupported content lists what was left out', (await p.getByTestId('import-warnings').textContent()).includes('<harmony> is not imported yet'));
 await p.getByTestId('dialog-ok').click();
 // A broken file is refused with a reason and the current score stays
 await p.getByTestId('file-input').setInputFiles({ name: 'broken.xml', mimeType: 'application/xml', buffer: Buffer.from('<score-timewise/>') });
@@ -625,6 +625,20 @@ await mp.waitForTimeout(500);
 await mp.reload(); await mp.waitForSelector('.sheet svg', { timeout: 30000 });
 check('the model choice is remembered', (await mp.getByTestId('model-open').textContent()).includes('auto'));
 console.log('browser errors (model):', errs.length ? errs : 'none');
+
+// ---------- System breaks ----------
+const sb = await open({ viewport: { width: 1440, height: 900 } });
+await sb.waitForSelector('.sheet svg', { timeout: 30000 });
+const firstSystemBars = () => sb.evaluate(() => document.querySelector('.sheet svg g.system')?.querySelectorAll('g.measure').length ?? 0);
+check('before: the first line holds most of the bars', (await firstSystemBars()) >= 5);
+await sb.evaluate(() => __model.select({ staves: [__model.selection.staves[0]], fromMeasure: 2, toMeasure: 2 }));
+await sb.evaluate(() => __model.openDialog('bar'));
+await sb.getByTestId('bar-system-break').check();
+await sb.getByTestId('dialog-ok').click();
+await sb.waitForFunction(() => document.querySelector('.sheet svg g.system')?.querySelectorAll('g.measure').length === 2, null, { timeout: 15000 });
+check('"Start a new line at this bar" ends the first line after bar 2', true);
+check('the first bar has no such option', await sb.evaluate(() => { __model.select({ staves: [__model.selection.staves[0]], fromMeasure: 0, toMeasure: 0 }); __model.openDialog('bar'); return true; }) && (await sb.getByTestId('bar-system-break').count()) === 0);
+await sb.getByTestId('dialog-ok').click();
 
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
