@@ -26,6 +26,7 @@ Secondary use: learning, because every suggestion cites the technique it applied
    refine a request, not the way in. Prof teaches as it helps: every suggestion says what it did and why.
 
 ## Platform
+- **Intended as a hosted service** with user accounts, cloud save and a server-side AI proxy (see `docs/HOSTED-OFFERING.md`; backlog). Until then the app is local-first.
 - Web app (PWA), TypeScript. Desktop browsers first, then tablets (iPad, Android).
 - Later, if needed: wrap in Tauri/Electron (desktop) or Capacitor (app stores). No separate native codebase.
 - Small backend for authentication, AI proxy (API keys never ship to the client), metering and heavy analysis.
