@@ -33,7 +33,7 @@ export class ScoreRenderer {
   }
 
   async render(score: Score, options: RenderOptions = DEFAULT_RENDER_OPTIONS): Promise<RenderedScore> {
-    return this.renderXml(writeMusicXml(score), options);
+    return this.renderXml(writeMusicXml(score, { fillEmptyBars: true }), options);
   }
 
   /** Renders a range of bars and/or a subset of parts (focus view). */

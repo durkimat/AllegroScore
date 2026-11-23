@@ -1,6 +1,6 @@
-import { TICKS_PER_QUARTER } from '../duration';
+import { TICKS_PER_QUARTER, measureTicks } from '../duration';
 import type { Duration } from '../duration';
-import { eventTicks, parseVoiceKey, findPart } from '../model';
+import { eventTicks, parseVoiceKey, findPart, timeAt } from '../model';
 import type { ClefSign, Score, ScoreEvent } from '../model';
 import { escapeXml } from './xml';
 
@@ -24,7 +24,15 @@ export const xmlVoiceNumber = (staff: number, voice: number): number => staff * 
  * Event IDs are written as `id` attributes on notes so they survive a round trip through the renderer.
  * Empty measures are written as empty `<measure>` elements.
  */
-export function writeMusicXml(score: Score): string {
+export interface WriteOptions {
+  /**
+   * For display only: write a whole-bar rest on every staff that has no music in a bar, so empty bars show as rests.
+   * These rests carry no IDs and are not part of the score; leave this off for saving files.
+   */
+  fillEmptyBars?: boolean;
+}
+
+export function writeMusicXml(score: Score, options: WriteOptions = {}): string {
   const out: string[] = [];
   out.push('<?xml version="1.0" encoding="UTF-8"?>');
   out.push('<score-partwise version="3.1">');
@@ -55,18 +63,28 @@ export function writeMusicXml(score: Score): string {
       }
 
       // Voices belonging to this part, in staff then voice order; backup between them to return to the bar start.
-      const voices = Object.entries(measure.voices)
+      const barLen = (() => {
+        const t = timeAt(score, mi);
+        return measureTicks(t.beats, t.beatType);
+      })();
+      const voices: { ref: ReturnType<typeof parseVoiceKey>; events: ScoreEvent[]; wholeBarRest?: boolean }[] = Object.entries(measure.voices)
         .map(([key, events]) => ({ ref: parseVoiceKey(key), events }))
-        .filter((v) => v.ref.part === part.id && v.events.length > 0)
-        .sort((a, b) => a.ref.staff - b.ref.staff || a.ref.voice - b.ref.voice);
+        .filter((v) => v.ref.part === part.id && v.events.length > 0);
+      if (options.fillEmptyBars) {
+        part.staves.forEach((_, si) => {
+          if (!voices.some((v) => v.ref.staff === si)) voices.push({ ref: { part: part.id, staff: si, voice: 1 }, events: [], wholeBarRest: true });
+        });
+      }
+      voices.sort((a, b) => a.ref.staff - b.ref.staff || a.ref.voice - b.ref.voice);
+      const lengthOf = (v: (typeof voices)[number]) => (v.wholeBarRest ? barLen : v.events.reduce((s, e) => s + eventTicks(e), 0));
       voices.forEach((v, vi) => {
-        if (vi > 0) {
-          const prev = voices[vi - 1]!;
-          const total = prev.events.reduce((s, e) => s + eventTicks(e), 0);
-          out.push(`<backup><duration>${total}</duration></backup>`);
-        }
+        if (vi > 0) out.push(`<backup><duration>${lengthOf(voices[vi - 1]!)}</duration></backup>`);
         const staffTag = findPart(score, part.id).staves.length > 1 ? `<staff>${v.ref.staff + 1}</staff>` : '';
         const voiceNo = xmlVoiceNumber(v.ref.staff, v.ref.voice);
+        if (v.wholeBarRest) {
+          out.push(`<note><rest measure="yes"/><duration>${barLen}</duration><voice>${voiceNo}</voice>${staffTag}</note>`);
+          return;
+        }
         for (const e of v.events) out.push(...writeEvent(e, voiceNo, staffTag));
       });
       out.push('</measure>');

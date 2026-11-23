@@ -96,6 +96,13 @@ describe('rendering marks', () => {
     expect(out.svg).toMatch(/class="fermata"/);
   });
 
+  it('shows empty bars as whole-bar rests on every staff, including piano, without changing the score', async () => {
+    const score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }, { id: 'PNO', name: 'Piano', clefs: ['treble', 'bass'] }], measures: 2, time: { beats: 3, beatType: 4 } }, createSequentialIds());
+    const out = await new ScoreRenderer(countingBackend().backend).render(score);
+    expect((out.svg.match(/class="mRest"/g) ?? []).length).toBe(2 * 3); // 2 bars x (S1 + 2 piano staves)
+    expect(Object.keys(score.measures[0]!.voices)).toEqual([]);
+  });
+
   it('renders a triplet bracket', async () => {
     const score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 1 }, createSequentialIds());
     const range = { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'S1', staff: 0 }] };
