@@ -1,5 +1,5 @@
-import { ProposalStore, applyCommand, applyNotation, checkRules, reportRules, serializeNotation, RULE_LABELS } from '@allegroscore/core';
-import type { IdGenerator, NewProposal, Problem, ProposalRange, RuleSet, Score, ValidationOptions } from '@allegroscore/core';
+import { DEFAULT_REGISTRY, ProposalStore, applyCommand, applyNotation, checkRules, describeRulesForPrompt, reportRules, serializeNotation } from '@allegroscore/core';
+import type { IdGenerator, NewProposal, Problem, ProposalRange, ResolvedRules, RuleSet, Score, ValidationOptions } from '@allegroscore/core';
 import type { Technique } from '@allegroscore/techniques';
 import { renderForPrompt, selectTechniques } from '@allegroscore/techniques';
 import type { ProfOption, ProfProvider, ProfReply } from './provider';
@@ -13,7 +13,12 @@ export interface AskProfOptions {
   contextBars?: number;
   nextId: IdGenerator;
   validation?: ValidationOptions;
-  /** Voice-leading rules every option is checked against. Only problems an option *introduces* count against it. */
+  /**
+   * The checks in force for this score's style and the user's trust settings (from `resolveRules`). Every option is checked against them, and the
+   * model is told the style and which checks apply. Only problems an option *introduces* count against it.
+   */
+  resolved?: ResolvedRules;
+  /** A fixed rule set instead of `resolved` (for tests and simple use). */
   rules?: RuleSet;
   /** The technique library. Relevant entries are put in the prompt, and citations are checked against it. */
   library?: Technique[];
@@ -44,6 +49,7 @@ const key = (p: Problem) => `${p.code}|${p.message}`;
  */
 export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
   const { score, range } = opts;
+  const rules: RuleSet | undefined = opts.resolved?.ruleSet ?? opts.rules;
   const ctx = opts.contextBars ?? 2;
   const from = Math.max(0, range.fromMeasure - ctx);
   const to = Math.min(score.measures.length - 1, range.toMeasure + ctx);
@@ -52,12 +58,19 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
 
   // Problems already in the selection: reported so an option is judged only on what it adds, and used to find relevant techniques.
   const rangeForRules = { fromMeasure: Math.max(0, range.fromMeasure), toMeasure: range.toMeasure, staves: range.staves };
-  const existing = opts.rules ? checkRules(score, opts.rules, rangeForRules) : [];
-  const offered = opts.library ? selectTechniques(opts.library, { text: `${opts.task} ${existing.map((p) => p.message).join(' ')}` }, 3).map((r) => r.technique) : [];
+  const existing = rules ? checkRules(score, rules, rangeForRules) : [];
+  const style = opts.resolved?.style;
+  const offered = opts.library ? selectTechniques(opts.library, { text: `${opts.task} ${existing.map((p) => p.message).join(' ')}`, ...(style ? { styles: [style] } : {}) }, 3).map((r) => r.technique) : [];
   const known = new Set((opts.library ?? []).map((t) => t.id));
   const techniques = offered.length > 0 ? offered.map(renderForPrompt).join('\n\n') : undefined;
-  const checks = opts.rules?.rules.map((r) => RULE_LABELS[r.rule].name);
-  const base = { task: opts.task, notation, ...(techniques ? { techniques } : {}), ...(checks && checks.length > 0 ? { checks } : {}) };
+  const checks = opts.resolved ? describeRulesForPrompt(opts.resolved) : rules?.rules.map((r) => DEFAULT_REGISTRY.get(r.rule).meta.name);
+  const base = {
+    task: opts.task,
+    notation,
+    ...(opts.resolved ? { style: opts.resolved.style } : {}),
+    ...(techniques ? { techniques } : {}),
+    ...(checks && checks.length > 0 ? { checks } : {}),
+  };
 
   const reply = await opts.provider.ask(base);
   const proposals: AskProfResult['proposals'] = [];
@@ -73,11 +86,11 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
       const r = applyNotation(score, attempt.notation, { nextId: opts.nextId, range, ...(opts.validation ? { validation: opts.validation } : {}) });
       errors = r.errors;
       let report: ReturnType<typeof reportRules> = [];
-      if (errors.length === 0 && opts.rules) {
+      if (errors.length === 0 && rules) {
         const preview = applyCommand(score, { type: 'batch', commands: r.commands });
-        const added = checkRules(preview, opts.rules, rangeForRules).filter((p) => !before.has(key(p)));
+        const added = checkRules(preview, rules, rangeForRules).filter((p) => !before.has(key(p)));
         errors = added.filter((p) => p.severity === 'error').map((p) => p.message);
-        report = reportRules(opts.rules, added);
+        report = reportRules(rules, added);
       }
       if (errors.length === 0) {
         const cited = attempt.techniques.filter((t) => known.size === 0 || known.has(t.id));

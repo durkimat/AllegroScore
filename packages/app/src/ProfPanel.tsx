@@ -4,7 +4,7 @@ import { LIBRARY } from '@allegroscore/techniques';
 import type { AppModel } from './model';
 
 const TECHNIQUE_BY_ID = new Map(LIBRARY.map((t) => [t.id, t]));
-const MARK = { pass: '✓', warning: '⚠', error: '✗' } as const;
+const MARK = { pass: '✓', info: 'ℹ', warning: '⚠', error: '✗' } as const;
 
 const ACTIONS = ['Rework this', 'Harmonise', 'Fill empty bars', 'Explain', 'Check for problems', 'Give me options'];
 

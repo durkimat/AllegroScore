@@ -1,0 +1,30 @@
+{
+  "id": "hidden-perfects",
+  "name": "Hidden fifths and octaves",
+  "passed": "No hidden fifths or octaves in the outer voices",
+  "summary": "The outer voices should not move the same way into a perfect fifth or octave with a leap in the top voice.",
+  "description": "Similar motion into a perfect interval between the highest and lowest voices, with a leap in the upper voice, can sound as if the fifth or octave were parallel. Treated as a guideline. Which styles it applies to, and how firmly, is the author's draft judgement; a reviewer should confirm it.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "original",
+        "citation": "AllegroScore draft, written from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+        "licence": "original",
+        "use": "content"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "chorale",
+      "strength": "guideline"
+    },
+    {
+      "style": "common-practice",
+      "strength": "tendency"
+    }
+  ],
+  "params": []
+}

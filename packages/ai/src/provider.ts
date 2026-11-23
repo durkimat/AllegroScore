@@ -9,9 +9,11 @@ export interface ProfRequest {
   errors?: string[];
   /** The previous reply's notation for the failing option, so the model can correct it. */
   previous?: string;
+  /** The musical style the score is in (a key from the style list), so the model knows what applies. */
+  style?: string;
   /** Library techniques relevant to the request, as compact text with their IDs. The model may cite only these IDs. */
   techniques?: string;
-  /** Which checks every option will be run through, in words, so the model can aim to pass them. */
+  /** Which checks every option will be run through (and which do not apply here), in words, so the model can aim to pass them. */
   checks?: string[];
 }
 

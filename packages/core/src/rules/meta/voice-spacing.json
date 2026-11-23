@@ -1,0 +1,39 @@
+{
+  "id": "voice-spacing",
+  "name": "Voice spacing",
+  "passed": "Upper voices are spaced within an octave",
+  "summary": "Soprano and alto, and alto and tenor, should be no more than an octave apart.",
+  "description": "In four-part writing the three upper voices are normally kept within an octave of their neighbours; the tenor and bass may be further apart. Which styles it applies to, and how firmly, is the author's draft judgement; a reviewer should confirm it.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "original",
+        "citation": "AllegroScore draft, written from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+        "licence": "original",
+        "use": "content"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "chorale",
+      "strength": "guideline"
+    },
+    {
+      "style": "common-practice",
+      "strength": "tendency"
+    }
+  ],
+  "params": [
+    {
+      "key": "maxGap",
+      "label": "Widest gap between neighbouring upper voices (semitones)",
+      "type": "number",
+      "default": 12,
+      "min": 7,
+      "max": 19
+    }
+  ]
+}

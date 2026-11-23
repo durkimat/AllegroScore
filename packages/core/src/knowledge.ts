@@ -138,7 +138,7 @@ export interface StyleApplicability {
  * How something applies in `style`: the most specific matching entry wins (`baroque` is checked before `common-practice` before `any`).
  * Returns undefined when it does not apply in that style. The `free` style matches only entries for `free` itself.
  */
-export function strengthIn(applies: StyleApplicability[], style: string): StyleApplicability | undefined {
+export function strengthIn<T extends StyleApplicability>(applies: T[], style: string): T | undefined {
   const chain = style === 'free' ? ['free'] : styleChain(style);
   for (const s of chain) {
     const hit = applies.find((a) => a.style === s);

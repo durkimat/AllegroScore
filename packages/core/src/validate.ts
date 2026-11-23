@@ -2,7 +2,7 @@ import { eventTicks, measureLength, parseVoiceKey } from './model';
 import type { Score } from './model';
 
 export interface Problem {
-  severity: 'error' | 'warning';
+  severity: 'error' | 'warning' | 'info';
   /** `measure-duration`, or the ID of a voice-leading rule (see `rules.ts`). */
   code: string;
   measureId: string;

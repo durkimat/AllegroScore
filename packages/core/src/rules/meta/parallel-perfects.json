@@ -1,0 +1,35 @@
+{
+  "id": "parallel-perfects",
+  "name": "Parallel fifths and octaves",
+  "passed": "No parallel fifths or octaves",
+  "summary": "Two voices should not move in the same direction from one perfect fifth (or octave) to another.",
+  "description": "In traditional part-writing, two voices a perfect fifth or octave apart that both move to another perfect fifth or octave in the same direction make the lines blend into one and lose their independence. Which styles it applies to, and how firmly, is the author's draft judgement; a reviewer should confirm it.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "original",
+        "citation": "AllegroScore draft, written from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+        "licence": "original",
+        "use": "content"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "common-practice",
+      "strength": "rule"
+    },
+    {
+      "style": "renaissance",
+      "strength": "rule"
+    },
+    {
+      "style": "romantic",
+      "strength": "guideline",
+      "note": "Romantic composers break it more freely."
+    }
+  ],
+  "params": []
+}

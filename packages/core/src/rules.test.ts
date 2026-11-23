@@ -89,7 +89,8 @@ describe('ranges, leaps, spacing, crossing', () => {
     expect(msgs.some((m) => /tritone/.test(m))).toBe(true);
     expect(msgs.some((m) => /larger than an octave/.test(m))).toBe(false); // C5 -> C6 is exactly an octave: allowed
     expect(msgs.some((m) => /seventh/.test(m))).toBe(true);
-    expect(checkRules(s, only('melodic-leap', 'warning', { maxLeap: 12 }))).toEqual([]);
+    // parameters left out fall back to the rule's declared defaults (tritones flagged); switching them off flags nothing here
+    expect(checkRules(s, only('melodic-leap', 'warning', { maxLeap: 12, warnTritone: false, warnSevenths: false }))).toEqual([]);
   });
 
   it('flags upper voices more than an octave apart, but not the tenor-bass gap', () => {

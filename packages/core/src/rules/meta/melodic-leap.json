@@ -1,0 +1,67 @@
+{
+  "id": "melodic-leap",
+  "name": "Awkward leaps",
+  "passed": "No awkward melodic leaps",
+  "summary": "Avoid leaps larger than an octave, and awkward ones such as the tritone and sevenths in vocal lines.",
+  "description": "Leaps of more than an octave, tritones and sevenths are hard to pitch and stand out in vocal lines, so they are used sparingly. Which styles it applies to, and how firmly, is the author's draft judgement; a reviewer should confirm it.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "original",
+        "citation": "AllegroScore draft, written from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+        "licence": "original",
+        "use": "content"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "renaissance",
+      "strength": "rule",
+      "params": {
+        "warnTritone": true,
+        "warnSevenths": true
+      }
+    },
+    {
+      "style": "chorale",
+      "strength": "guideline",
+      "params": {
+        "warnTritone": true,
+        "warnSevenths": true
+      }
+    },
+    {
+      "style": "common-practice",
+      "strength": "guideline",
+      "params": {
+        "warnTritone": true,
+        "warnSevenths": false
+      }
+    }
+  ],
+  "params": [
+    {
+      "key": "maxLeap",
+      "label": "Largest comfortable leap (semitones)",
+      "type": "number",
+      "default": 12,
+      "min": 5,
+      "max": 19
+    },
+    {
+      "key": "warnTritone",
+      "label": "Flag tritone leaps",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "warnSevenths",
+      "label": "Flag leaps of a seventh",
+      "type": "boolean",
+      "default": false
+    }
+  ]
+}

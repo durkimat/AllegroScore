@@ -1,0 +1,35 @@
+{
+  "id": "voice-crossing",
+  "name": "Voice crossing",
+  "passed": "No voices cross",
+  "summary": "A lower voice should not sound above the voice that is meant to be higher.",
+  "description": "Voices are kept in their order (soprano above alto above tenor above bass) so each line stays distinct. Crossing is more acceptable in some styles. Which styles it applies to, and how firmly, is the author's draft judgement; a reviewer should confirm it.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "original",
+        "citation": "AllegroScore draft, written from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+        "licence": "original",
+        "use": "content"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "chorale",
+      "strength": "rule"
+    },
+    {
+      "style": "common-practice",
+      "strength": "guideline"
+    },
+    {
+      "style": "renaissance",
+      "strength": "tendency",
+      "note": "Renaissance polyphony often crosses voices."
+    }
+  ],
+  "params": []
+}

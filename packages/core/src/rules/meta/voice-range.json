@@ -1,0 +1,59 @@
+{
+  "id": "voice-range",
+  "name": "Voice ranges",
+  "passed": "Every note is within a comfortable range for its voice",
+  "summary": "Keep each choral voice (soprano, alto, tenor, bass) within its usual comfortable range.",
+  "description": "Each choral voice type has a usual comfortable range; writing outside it is tiring or impossible for typical singers. The tolerance lets notes stray by a few semitones. Which styles it applies to, and how firmly, is the author's draft judgement; a reviewer should confirm it.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "original",
+        "citation": "AllegroScore draft, written from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+        "licence": "original",
+        "use": "content"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "chorale",
+      "strength": "guideline",
+      "params": {
+        "tolerance": 0
+      }
+    },
+    {
+      "style": "common-practice",
+      "strength": "guideline",
+      "params": {
+        "tolerance": 2
+      }
+    },
+    {
+      "style": "renaissance",
+      "strength": "guideline",
+      "params": {
+        "tolerance": 2
+      }
+    },
+    {
+      "style": "romantic",
+      "strength": "tendency",
+      "params": {
+        "tolerance": 3
+      }
+    }
+  ],
+  "params": [
+    {
+      "key": "tolerance",
+      "label": "Allowed distance outside the range (semitones)",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 6
+    }
+  ]
+}
