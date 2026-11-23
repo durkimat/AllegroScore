@@ -114,7 +114,7 @@ See `docs/PROF-DESIGN-NOTES.md` for the extensibility, provenance, expert-review
   a countermelody, explain a cadence), at least 70% of proposals pass validation and are judged musically acceptable
   by the composer. Adjust the target once real numbers exist.
 
-### M7 - Hosted offering (backlog)
+### M7 - Hosted offering (backlog; includes the commercial model-hosting plan in docs/HOSTED-OFFERING.md)
 Accounts, cloud save, billing and metering, hosting and operations, privacy and legal. See `docs/HOSTED-OFFERING.md`. Not scheduled; early design keeps the core storage-agnostic and secrets server-side.
 
 ### M6 - Polish toward a product (ongoing)

@@ -46,3 +46,13 @@ After the editor and Prof are good enough to be worth paying for (playback, Prof
 ## Export tiers
 
 Two export kinds exist: **standard** (plain MusicXML/.mxl, no AllegroScore data or IDs) and **full** (keeps style, passages, decision log, IDs). For now both are open to everyone. In the hosted product full export is expected to be restricted (plan or entitlement); the app already routes it through `AppModel.exportPolicy.full`, so the gate is one flag plus server-side entitlement. Note full files are the user's own data: restricting them needs a clear policy (e.g. cloud project storage remains complete; only file download is limited).
+
+
+## Commercial model hosting (backlog, decided 2026-11-23 to schedule later)
+Users do not bring their own model key. Outline to design when this is scheduled:
+- **Own backend** holds the provider key(s); the app already sends Prof requests through its own `/llm` route, so the key never reaches the browser. The backend adds accounts, per-user rate limits, hard monthly caps and usage metering.
+- **Pricing**: subscription tiers with an included monthly allowance of Prof requests, a small free tier, optional top-up packs; bring-your-own-key only as an optional power-user setting. Set prices from measured cost per request (about 2,000-6,000 tokens per request in the 2026-11-23 benchmark), not guesses.
+- **Cost control**: route simple requests ("explain", "check") to a cheaper model and hard ones (harmonise, fill bars) to a stronger one; cap output length; cache the technique library prompt where the provider supports it; the compact notation already keeps requests small.
+- **Not the free router**: free tiers usually restrict commercial use, have no reliability promises and can vanish.
+- **Privacy and terms**: users' music goes to a third-party model provider. Choose one whose terms exclude training on customer data; privacy notice and terms of service; part of the pen-test and privacy launch gate.
+- **Later option**: self-host an open-weight model if volume justifies renting GPUs (the app talks to one provider interface, so this is a swap).
