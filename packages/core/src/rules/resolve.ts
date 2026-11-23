@@ -92,7 +92,10 @@ export function describeRulesForPrompt(r: ResolvedRules): string[] {
   const styleName = styleInfo(r.style)?.name ?? r.style;
   const lines = [`Style: ${styleName}.`];
   const active = r.status.filter((s) => s.state === 'active');
-  if (active.length > 0) lines.push('Checks in force (every option is checked): ' + active.map((s) => `${s.name} (${s.strength ?? 'user setting'}, ${s.severity}, trust: ${s.levelName})`).join('; ') + '.');
+  if (active.length > 0) {
+    lines.push('Theory rules from the library in force here. Every option you write is checked against them, so write to satisfy them; if you must break one for musical reasons, say so in the explanation:');
+    for (const s of active) lines.push(`- ${s.name} [${s.strength ?? 'user setting'}; flagged as ${s.severity}; trust: ${s.levelName}]: ${s.summary}`);
+  }
   const na = r.status.filter((s) => s.state === 'not-applicable');
   if (na.length > 0) lines.push(`Do not worry about these here, they do not apply in this style: ${na.map((s) => s.name).join(', ')}.`);
   const held = r.status.filter((s) => s.state === 'below-threshold');

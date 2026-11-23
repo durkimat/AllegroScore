@@ -115,7 +115,8 @@ describe('what Prof is told, and what reports show', () => {
   it('describes the style, what is in force, what does not apply and what is held back', () => {
     const text = describeRulesForPrompt(resolveRules(DEFAULT_REGISTRY, 'baroque')).join('\n');
     expect(text).toContain('Style: Baroque.');
-    expect(text).toMatch(/Parallel fifths and octaves \(rule, error, trust: Recognised theory \(draft\)\)/);
+    expect(text).toMatch(/- Parallel fifths and octaves \[rule; flagged as error; trust: Recognised theory \(draft\)\]: /);
+    expect(text).toContain('Two voices should not move in the same direction from one perfect fifth'); // the rule's own summary travels with its name
     expect(text).toMatch(/Not used because they are not yet trusted enough: Static lines \(experimental\)/);
     const jazz = describeRulesForPrompt(resolveRules(DEFAULT_REGISTRY, 'jazz')).join('\n');
     expect(jazz).toMatch(/do not apply in this style: .*Parallel fifths and octaves/);
