@@ -574,6 +574,18 @@ check('a free note can be added to the log', (await ps.getByTestId('passage-deci
 const md = await ps.evaluate(() => __model.passageMarkdown(__model.passages[0].id));
 check('the Markdown record carries style, technique, notes, decision, reason and music', ['# Bridge to the Amen', 'Baroque', 'suspension.4-3', 'surprise', 'Accepted B', 'Keeps the line stepwise.', 'Before:', 'After:', '## The music now'].every((x) => md.includes(x)), md.slice(0, 300));
 check('the journal lists every passage', await ps.evaluate(() => __model.journalMarkdown().includes('Bridge to the Amen')));
+await ps.waitForSelector('#passage-layer .passage-rect');
+check('passages are tinted on the score, coloured by status (revisit = amber)', (await ps.locator('#passage-layer .passage-rect.pass-revisit').count()) === 2);
+const tag = ps.locator('#passage-layer .passage-tag').first();
+check('a tag names the passage style and status, with a summary tooltip', (await tag.textContent()).includes('Baroque') && (await tag.locator('title').textContent()).includes('Bridge to the Amen') && (await tag.locator('title').textContent()).includes('Accepted B'));
+await ps.getByTestId('passage-overlay-toggle').click();
+check('the overlay can be switched off', (await ps.locator('#passage-layer').count()) === 0);
+await ps.getByTestId('passage-overlay-toggle').click();
+await ps.getByTestId('passage-status').selectOption('decided');
+check('the tint follows the status', (await ps.locator('#passage-layer .passage-rect.pass-decided').count()) === 2);
+await ps.locator('#passage-layer .passage-tag').first().dispatchEvent('click');
+check('clicking a tag shows the passage summary', (await ps.getByTestId('passage-summary').textContent()).includes('Accepted B'));
+await ps.getByTestId('passage-edit').click();
 await ps.waitForTimeout(1200);
 await ps.reload(); await ps.waitForSelector('.sheet svg', { timeout: 30000 });
 check('passages (notes, decisions) survive a reload through the saved file', await ps.evaluate(() => __model.passages.length === 1 && __model.passages[0].decisions.length >= 3 && __model.passages[0].style === 'baroque'));

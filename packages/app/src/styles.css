@@ -152,3 +152,16 @@ main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidd
 .passage-list .on { font-weight: 600; }
 .decisions { margin: 0; padding-left: 18px; font-size: 13px; }
 .decisions .rejected { opacity: .7; }
+
+/* passage overlay on the score: status decides the tint; a style tag marks passages that set their own style */
+.passage-rect { stroke: none; pointer-events: none; }
+.passage-rect.pass-open { fill: rgba(59,91,219,.07); }
+.passage-rect.pass-decided { fill: rgba(47,158,68,.10); }
+.passage-rect.pass-revisit { fill: rgba(245,159,0,.16); }
+.passage-rect.has-style { stroke: rgba(127,127,127,.35); stroke-width: 6; stroke-dasharray: 40 30; }
+.passage-tag { cursor: pointer; pointer-events: all; }
+.passage-tag rect { fill: rgba(255,255,255,.92); stroke-width: 8; }
+.passage-tag.pass-open rect { stroke: #3b5bdb; } .passage-tag.pass-decided rect { stroke: #2f9e44; } .passage-tag.pass-revisit rect { stroke: #f59f00; }
+.passage-tag text { font: 220px sans-serif; fill: #333; pointer-events: none; }
+.passages .summary { white-space: pre-wrap; font: inherit; margin: 0; }
+@media print { #passage-layer { display: none !important; } }

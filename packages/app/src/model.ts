@@ -4,7 +4,7 @@ import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
-  CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, resolvePassage, serializeNotation, styleAt,
+  CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
   locateEvent, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
@@ -870,6 +870,30 @@ export class AppModel {
 
   /** Why the next accept/reject was done; entered in Prof's panel, recorded in the decision log, then cleared. */
   pendingReason = '';
+  /** Whether passages are tinted on the score. */
+  passageOverlay = true;
+  /** Shows the short summary (instead of the editor) for the open passage. */
+  summaryOpen = false;
+  setPassageOverlay(on: boolean): void {
+    this.passageOverlay = on;
+    this.#bump();
+  }
+  showSummary(passageId: string): void {
+    this.openPassageId = passageId;
+    this.summaryOpen = true;
+    this.#bump();
+  }
+  /** A short plain-text summary: where, style, status, the first line of the notes, and the latest decisions. */
+  passageSummary(passageId: string): string {
+    const p = this.passages.find((x) => x.id === passageId);
+    if (!p) return '';
+    const lines = [`${p.title} — ${p.style ? styleInfo(p.style)?.name ?? p.style : 'score style'}, ${p.status}`];
+    const note = p.notes.trim().split('\n')[0];
+    if (note) lines.push(note);
+    if (p.techniques.length > 0) lines.push(`Techniques: ${p.techniques.join(', ')}`);
+    for (const d of p.decisions.slice(-4)) lines.push(`• ${d.summary}${d.reason ? ` (${d.reason})` : ''}`);
+    return lines.join('\n');
+  }
   /** The passage open in the Passages panel. */
   openPassageId: string | null = null;
 
@@ -901,6 +925,7 @@ export class AppModel {
     const existing = this.passageHere;
     if (existing) { this.openPassageId = existing.id; this.#bump(); return; }
     const passage = newPassage(this.doc.score, this.nextId('passage'), this.selection, new Date().toISOString());
+    this.summaryOpen = false;
     if (this.#edit(() => this.doc.execute({ type: 'addPassage', passage }, 'Mark passage'))) this.openPassageId = passage.id;
     this.#bump();
   }

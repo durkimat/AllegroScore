@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { eventTicks, eventsBetween, keyAt, lyricToInput, locateEvent, parseVoiceKey, pitchAtStaffPosition, pitchToString, sliceScore } from '@allegroscore/core';
+import { eventTicks, eventsBetween, keyAt, lyricToInput, locateEvent, parseVoiceKey, pitchAtStaffPosition, pitchToString, resolvePassage, sliceScore, styleInfo } from '@allegroscore/core';
 import type { Score, Selection, StaffRef } from '@allegroscore/core';
 import { DEFAULT_RENDER_OPTIONS, FOCUS_RENDER_OPTIONS } from '@allegroscore/render';
 import type { RenderedScore } from '@allegroscore/render';
@@ -63,6 +63,12 @@ function staffLines(staffEl: Element): number[] {
 }
 
 const NS = 'http://www.w3.org/2000/svg';
+
+const STATUS_LABEL = { open: 'Open', decided: 'Decided', revisit: 'To revisit' } as const;
+const passageSpan = (model: AppModel, p: { range: { fromMeasureId: string; toMeasureId: string } }): number => {
+  const r = resolvePassage(model.doc.score, p as never);
+  return r ? r.toMeasure - r.fromMeasure : 0;
+};
 
 export function ScoreView({ model }: { model: AppModel }) {
   const { selection: sel, view } = model;
@@ -159,6 +165,51 @@ export function ScoreView({ model }: { model: AppModel }) {
       for (const id of ids) host.querySelector(`[id="${CSS.escape(id)}"]`)?.classList.add('ev-selected');
     }
 
+    if (model.passageOverlay && model.passages.length > 0) {
+      const pg = document.createElementNS(NS, 'g');
+      pg.setAttribute('id', 'passage-layer');
+      const stop = (e: Event) => e.stopPropagation();
+      // Larger passages first so the narrower ones are painted over them.
+      const ordered = [...model.passages].sort((a, b) => passageSpan(model, b) - passageSpan(model, a));
+      for (const p of ordered) {
+        const r = resolvePassage(model.doc.score, p);
+        if (!r) continue;
+        const mine = cells.current.filter((c) => c.measure >= r.fromMeasure && c.measure <= r.toMeasure && (!p.range.staves || p.range.staves.some((x) => x.part === c.staff.part && x.staff === c.staff.staff)));
+        let lastX = Number.NaN;
+        for (let m = r.fromMeasure; m <= r.toMeasure; m++) {
+          const col = mine.filter((c) => c.measure === m);
+          if (col.length === 0) continue;
+          const x0 = Math.min(...col.map((c) => c.x)), x1 = Math.max(...col.map((c) => c.x + c.w));
+          const y0 = Math.min(...col.map((c) => c.y)), y1 = Math.max(...col.map((c) => c.y + c.h));
+          const rect = document.createElementNS(NS, 'rect');
+          rect.setAttribute('class', `passage-rect pass-${p.status}${p.style ? ' has-style' : ''}`);
+          Object.entries({ x: x0, y: y0, width: x1 - x0, height: y1 - y0 }).forEach(([k, v]) => rect.setAttribute(k, String(v)));
+          pg.appendChild(rect);
+          // A tag at the start of the passage and at the start of each new system.
+          if (m === r.fromMeasure || x0 < lastX) {
+            const tag = document.createElementNS(NS, 'g');
+            tag.setAttribute('class', `passage-tag pass-${p.status}`);
+            tag.setAttribute('data-passage', p.id);
+            const label = `${p.style ? styleInfo(p.style)?.name ?? p.style : ''}${p.style ? ' · ' : ''}${STATUS_LABEL[p.status]}`;
+            const w = Math.max(700, label.length * 140 + 160);
+            const bg = document.createElementNS(NS, 'rect');
+            Object.entries({ x: x0 + 10, y: y0 - 130, width: w, height: 330, rx: 60 }).forEach(([k, v]) => bg.setAttribute(k, String(v)));
+            const t = document.createElementNS(NS, 'text');
+            t.setAttribute('x', String(x0 + 50)); t.setAttribute('y', String(y0 + 110));
+            t.textContent = label;
+            const title = document.createElementNS(NS, 'title');
+            title.textContent = model.passageSummary(p.id);
+            tag.append(bg, t, title);
+            tag.addEventListener('pointerdown', stop);
+            tag.addEventListener('click', (e) => { e.stopPropagation(); model.goToPassage(p.id); model.showSummary(p.id); });
+            pg.appendChild(tag);
+          }
+          lastX = x0;
+        }
+      }
+      margin.appendChild(pg);
+    }
+
     const inSel = cells.current.filter(
       (c) => c.measure >= sel.fromMeasure && c.measure <= sel.toMeasure && sel.staves.some((s) => s.part === c.staff.part && s.staff === c.staff.staff),
     );
@@ -184,7 +235,7 @@ export function ScoreView({ model }: { model: AppModel }) {
         }
       }
     }
-  }, [rendered, sel, model.proposals.visible, model.selectedEventId, model.rangeEndId, model]);
+  }, [rendered, sel, model.passages, model.passageOverlay, model.proposals.visible, model.selectedEventId, model.rangeEndId, model]);
 
   useEffect(() => {
     wantScroll.current = true;

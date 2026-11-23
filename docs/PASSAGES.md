@@ -23,4 +23,8 @@ A selection spanning two styles is split into stretches; each is checked with th
 
 ## Not yet
 
-On-score overlay of passage boundaries, per-passage rule overrides, passage-aware import of notes from other editors, and a diff view of earlier versions from the log's before/after snapshots.
+Per-passage rule overrides, passage-aware import of notes from other editors, and a diff view of earlier versions from the log's before/after snapshots.
+
+## On the score
+
+Passages are tinted on the score (blue open, green decided, amber to revisit; dashed edge if the passage sets its own style). A tag at the start of each system gives the style and status, its tooltip is a short summary, and clicking it shows that summary in the panel. "Show on score" switches the overlay off; it is never printed.

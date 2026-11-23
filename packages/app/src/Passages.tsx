@@ -26,6 +26,17 @@ function PassageEditor({ model, p }: { model: AppModel; p: Passage }) {
   const [note, setNote] = useState('');
   const [tech, setTech] = useState('');
   const set = model.updatePassage.bind(model, p.id);
+  if (model.summaryOpen) {
+    return (
+      <div className="passage" data-testid="passage-summary">
+        <pre className="summary">{model.passageSummary(p.id)}</pre>
+        <div className="row">
+          <button className="btn small" data-testid="passage-edit" onClick={() => { model.summaryOpen = false; model.touch(); }}>Edit passage</button>
+          <button className="btn small" onClick={() => void model.copyMarkdown(model.passageMarkdown(p.id))}>Copy as Markdown</button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="passage" data-testid="passage-editor">
       <Field testId="passage-title" value={p.title} onSave={(title) => set({ title })} />
@@ -79,13 +90,14 @@ export function PassageSection({ model }: { model: AppModel }) {
         <b>Passages</b>
         <span className="spacer" />
         {here ? <span className="muted">This selection is a passage</span> : <button className="btn small" data-testid="passage-mark" onClick={() => model.markPassage()}>Mark selection as passage</button>}
+        {model.passages.length > 0 && <button className={`btn small ${model.passageOverlay ? 'primary' : ''}`} data-testid="passage-overlay-toggle" aria-pressed={model.passageOverlay} title="Tint the passages on the score" onClick={() => model.setPassageOverlay(!model.passageOverlay)}>Show on score</button>}
         {model.passages.length > 0 && <button className="btn small" data-testid="journal-export" onClick={() => model.exportJournal()}>Export journal</button>}
       </div>
       {model.passages.length > 0 && (
         <ul className="passage-list" data-testid="passage-list">
           {model.passages.map((p) => (
             <li key={p.id}>
-              <button className={`btn-link ${open?.id === p.id ? 'on' : ''}`} onClick={() => model.goToPassage(p.id)}>{p.title}</button>
+              <button className={`btn-link ${open?.id === p.id ? 'on' : ''}`} onClick={() => { model.summaryOpen = false; model.goToPassage(p.id); }}>{p.title}</button>
               <span className="muted"> {barsText(model, p)} · {p.style ? styleInfo(p.style)?.name : 'score style'} · {STATUS_TEXT[p.status]}</span>
             </li>
           ))}
