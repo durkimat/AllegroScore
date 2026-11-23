@@ -77,6 +77,8 @@ export interface Example {
   commentary: string;
   /** What the analysis engine must find in this example, e.g. `nct:suspension`, `cadence:authentic`, `chord:V7`. Checked by the library tests. */
   detects?: string[];
+  /** The key the example is written in, such as `A minor`. Default C major. */
+  key?: string;
 }
 
 export interface Technique {
