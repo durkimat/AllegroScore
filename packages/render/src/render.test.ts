@@ -114,7 +114,7 @@ describe('rendering marks', () => {
     score = applyCommand(score, { type: 'batch', commands: r.commands });
     const out = await new ScoreRenderer(countingBackend().backend).render(score);
     // Verovio's own class names: reh = rehearsal mark, tempo = tempo marking, dir = directions such as "dolce", voltaBracket = endings
-    for (const cls of ['reh', 'tempo', 'pedal', 'dir', 'ending', 'voltaBracket', 'barLine']) expect(out.svg, cls).toMatch(new RegExp(`class="${cls}"`));
+    for (const cls of ['reh', 'tempo', 'pedal', 'dir', 'ending', 'voltaBracket', 'barLine']) expect(out.svg, cls).toMatch(new RegExp(`class="([^"]* )?${cls}( [^"]*)?"`));
     expect((out.svg.match(/class="clef"/g) ?? []).length).toBeGreaterThanOrEqual(2); // the opening clef and the change to bass
   });
 
