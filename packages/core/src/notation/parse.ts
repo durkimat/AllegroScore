@@ -229,7 +229,7 @@ export function parseNotation(text: string): ParseResult {
           else if (MARK_ORNAMENT[name]) ornament = MARK_ORNAMENT[name];
           else if (name === 'grace') grace = 'acciaccatura';
           else if (name === 'appog') grace = 'appoggiatura';
-          else errors.push(`m${current.number} ${label}: unknown mark '${token}' (use !pp !p !mp !mf !f !ff !fp !sfz !cresc !dim !end !stacc !acc !ten !marc !ferm !ped !ped-end !ped-change !trill !mord !imord !turn !grace !appog)`);
+          else errors.push(`m${current.number} ${label}: unknown mark '${token}' (use !pp !p !mp !mf !f !ff !fp !sfz !cresc !dim !end !stacc !acc !ten !marc !ferm !ped !ped-end !ped-change !trill !mord !imord !turn !arp !trem1 !trem2 !trem3 !grace !appog)`);
           continue;
         }
         const e = parseEvent(token);

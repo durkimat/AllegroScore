@@ -22,7 +22,7 @@ const ICON = {
 };
 
 const DURATIONS: DurationBase[] = ['whole', 'half', 'quarter', 'eighth', '16th', '32nd'];
-const ORNAMENT_BUTTONS: [Ornament, string, string][] = [['trill', 'tr', 'Trill'], ['mordent', 'mrd', 'Mordent'], ['inverted-mordent', 'imr', 'Inverted mordent'], ['turn', '∞', 'Turn']];
+const ORNAMENT_BUTTONS: [Ornament, string, string][] = [['trill', 'tr', 'Trill'], ['mordent', 'mrd', 'Mordent'], ['inverted-mordent', 'imr', 'Inverted mordent'], ['turn', '∞', 'Turn'], ['arpeggio', '⌇', 'Arpeggio (rolled chord)'], ['tremolo1', '/', 'Tremolo, 1 slash'], ['tremolo2', '//', 'Tremolo, 2 slashes'], ['tremolo3', '///', 'Tremolo, 3 slashes']];
 const DYNAMICS: Dynamic[] = ['pp', 'p', 'mp', 'mf', 'f', 'ff'];
 const ARTICULATION_BUTTONS: [Articulation, string, string][] = [
   ['staccato', '·', 'Staccato'], ['accent', '>', 'Accent'], ['tenuto', '–', 'Tenuto'], ['marcato', '^', 'Marcato'], ['fermata', '𝄐', 'Fermata'],

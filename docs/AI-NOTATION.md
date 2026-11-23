@@ -202,3 +202,5 @@ Changes from the v0.1 draft above. The code and its tests are the reference.
   5. Output is a list of commands to apply as one batch (one undo step), plus the diff for drawing the proposal.
 - **Tested:** serialise -> parse -> apply on the 8-voice choir fixture produces no commands (a faithful round trip); edits produce a minimal diff;
   undo restores the original; guards reject out-of-range, unknown, duplicate and non-adding-up input; empty-bar filling works.
+
+- **Ornament marks:** `!trill !mord !imord !turn`, plus `!arp` (rolled chord) and `!trem1 !trem2 !trem3` (single-note tremolo, 1-3 slashes). Like other marks they apply to the next event.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ScoreDocument, addGraceNote, applyCommand, applyNotation, copyRegion, createScore, createSequentialIds, deleteToRest, dur, enterLyric, eventTicks, nextSingableEvent,
-  parseMusicXml, parseNotation, parsePitch, pasteClip, placeEvent, serializeNotation, setEventDuration, setOrnament, toggleTie, validateScore, voiceKey, writeMusicXml, eventToText,
+  parseMusicXml, parseNotation, parsePitch, pasteClip, placeEvent, serializeNotation, setEventDuration, setOrnament, toggleChordPitch, toggleTie, validateScore, voiceKey, writeMusicXml, eventToText,
 } from './index';
 import type { Score } from './index';
 
@@ -44,10 +44,28 @@ describe('ornaments', () => {
     expect(changed.diff.changed).toHaveLength(1);
   });
 
+  it('arpeggio (rolled chord) and tremolo (1-3 slashes) round-trip through MusicXML and the notation', () => {
+    let s = bar4();
+    s = applyCommand(s, toggleChordPitch(s, evs(s)[0]!.id, parsePitch('E5')));
+    s = applyCommand(s, setOrnament(s, evs(s)[0]!.id, 'arpeggio'));
+    s = applyCommand(s, setOrnament(s, evs(s)[1]!.id, 'tremolo2'));
+    s = applyCommand(s, setOrnament(s, evs(s)[2]!.id, 'tremolo3'));
+    const xml = writeMusicXml(s);
+    expect(xml).toContain('<arpeggiate/>');
+    expect(xml).toContain('<tremolo type="single">2</tremolo>');
+    const back = parseMusicXml(xml, createSequentialIds(1));
+    expect(back.warnings).toEqual([]);
+    expect(back.score.measures[0]!.voices).toEqual(s.measures[0]!.voices);
+    const text = serializeNotation(s, { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'S1', staff: 0 }] });
+    expect(text).toContain('!arp');
+    expect(text).toContain('!trem2 D5q !trem3 E5q');
+    expect(applyNotation(s, text, { nextId, range }).commands).toEqual([]);
+  });
+
   it('warns about ornaments it does not know instead of dropping them silently', () => {
     const xml = `<score-partwise version="3.1"><part-list><score-part id="P1"><part-name>V</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>1</divisions></attributes>
-      <note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>whole</type><notations><ornaments><tremolo/></ornaments></notations></note></measure></part></score-partwise>`;
-    expect(parseMusicXml(xml, createSequentialIds()).warnings.map((w) => w.message)).toEqual(['Ornament <tremolo> is not imported yet']);
+      <note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>whole</type><notations><ornaments><shake/></ornaments></notations></note></measure></part></score-partwise>`;
+    expect(parseMusicXml(xml, createSequentialIds()).warnings.map((w) => w.message)).toEqual(['Ornament <shake> is not imported yet']);
   });
 });
 

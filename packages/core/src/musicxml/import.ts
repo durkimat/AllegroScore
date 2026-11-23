@@ -273,7 +273,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
             for (const n of c.children) {
               if (n.name === 'slur') {
                 if (Number(n.attrs.number ?? 1) > 1) warnOnce('simplified', 'Nested or overlapping slurs are simplified to one level', partId, measureNo);
-              } else if (!['tied', 'tuplet', 'fermata', 'articulations', 'ornaments'].includes(n.name)) {
+              } else if (!['tied', 'tuplet', 'fermata', 'articulations', 'ornaments', 'arpeggiate'].includes(n.name)) {
                 warnOnce('ignored-element', `Notation <${n.name}> (articulations, ornaments, ...) is not imported yet`, partId, measureNo);
               }
             }
@@ -351,10 +351,13 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
             if (n.attrs.type === 'stop') event.tupletStop = true;
           } else if (n.name === 'ornaments') {
             for (const o of n.children) {
-              const mapped: Ornament | undefined = o.name === 'trill-mark' ? 'trill' : (['mordent', 'inverted-mordent', 'turn'] as const).find((x) => x === o.name);
+              const trem = o.name === 'tremolo' && (o.attrs.type ?? 'single') === 'single' ? Number(o.text) : 0;
+              const mapped: Ornament | undefined = trem >= 1 && trem <= 3 ? (`tremolo${trem}` as Ornament) : o.name === 'trill-mark' ? 'trill' : (['mordent', 'inverted-mordent', 'turn'] as const).find((x) => x === o.name);
               if (mapped) event.ornament = mapped;
               else if (o.name !== 'accidental-mark') warnOnce('ignored-element', `Ornament <${o.name}> is not imported yet`, partId, measureNo);
             }
+          } else if (n.name === 'arpeggiate') {
+            if (!event.ornament) event.ornament = 'arpeggio';
           } else if (n.name === 'fermata') {
             (event.articulations ??= []).push('fermata');
           } else if (n.name === 'articulations') {

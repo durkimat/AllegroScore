@@ -38,10 +38,10 @@ export type Articulation = (typeof ARTICULATIONS)[number];
 export const ARTICULATION_MARK: Record<Articulation, string> = { staccato: 'stacc', accent: 'acc', tenuto: 'ten', marcato: 'marc', fermata: 'ferm' };
 export const MARK_ARTICULATION: Record<string, Articulation> = Object.fromEntries(Object.entries(ARTICULATION_MARK).map(([a, m]) => [m, a as Articulation]));
 
-/** Ornaments on a note. Notation marks: `!trill !mord !imord !turn`. */
-export const ORNAMENTS = ['trill', 'mordent', 'inverted-mordent', 'turn'] as const;
+/** Ornaments on a note. Notation marks: `!trill !mord !imord !turn !arp !trem1 !trem2 !trem3` (arpeggio = rolled chord; tremolo N = N slashes on a single note). */
+export const ORNAMENTS = ['trill', 'mordent', 'inverted-mordent', 'turn', 'arpeggio', 'tremolo1', 'tremolo2', 'tremolo3'] as const;
 export type Ornament = (typeof ORNAMENTS)[number];
-export const ORNAMENT_MARK: Record<Ornament, string> = { trill: 'trill', mordent: 'mord', 'inverted-mordent': 'imord', turn: 'turn' };
+export const ORNAMENT_MARK: Record<Ornament, string> = { trill: 'trill', mordent: 'mord', 'inverted-mordent': 'imord', turn: 'turn', arpeggio: 'arp', tremolo1: 'trem1', tremolo2: 'trem2', tremolo3: 'trem3' };
 export const MARK_ORNAMENT: Record<string, Ornament> = Object.fromEntries(Object.entries(ORNAMENT_MARK).map(([o, mk]) => [mk, o as Ornament]));
 
 /** Grace notes take no time in the bar. `acciaccatura` is the slashed (crushed) kind, `appoggiatura` the unslashed leaning note. */

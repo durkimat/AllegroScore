@@ -106,6 +106,19 @@ describe('ornaments and grace notes', () => {
     expect(t).toEqual([77, 76, 74, 76]);
   });
 
+  it('a tremolo repeats the note (1 slash = eighths, 3 = 32nds) and an arpeggio rolls a chord upwards', () => {
+    const t1 = buildPlayback(score('m1\nS1: !trem1 E5h', 1)).notes;
+    const t3 = buildPlayback(score('m1\nS1: !trem3 E5h', 1)).notes;
+    expect(t1).toHaveLength(4);
+    expect(t3).toHaveLength(16);
+    expect(new Set(t3.map((n) => n.midi))).toEqual(new Set([76]));
+    const a = buildPlayback(score('m1\nS1: !arp [C4 E4 G4]h', 1)).notes.sort((x, y) => x.midi - y.midi);
+    expect(a.map((n) => n.midi)).toEqual([60, 64, 67]);
+    expect(a[0]!.startSec).toBeLessThan(a[1]!.startSec);
+    expect(a[1]!.startSec).toBeLessThan(a[2]!.startSec);
+    expect(a[0]!.endSec).toBeCloseTo(a[2]!.endSec, 5);
+  });
+
   it('an acciaccatura sounds just before the beat; an appoggiatura takes half the note', () => {
     const acc = buildPlayback(score('m1\nS1: C5q !grace D5e E5q F5q G5q', 1));
     const graceA = acc.notes.find((n) => n.midi === 74)!;

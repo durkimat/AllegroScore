@@ -338,8 +338,23 @@ export function buildPlayback(score: Score, options: PlaybackOptions = {}): Play
 
       const key0 = keyAt(score, it.bar);
       const top = [...e.pitches].sort((a, b) => toMidi(b) - toMidi(a))[0]!;
+      const sortedUp = [...e.pitches].sort((a, b) => toMidi(a) - toMidi(b));
       e.pitches.forEach((p) => {
-        const orn = e.ornament && p === top ? e.ornament : undefined;
+        const isTop = p === top;
+        const orn = e.ornament && isTop && e.ornament !== 'arpeggio' && !e.ornament.startsWith('tremolo') ? e.ornament : undefined;
+        if (e.ornament === 'arpeggio' && e.pitches.length > 1) {
+          // Rolled chord: lowest note first, each following one a little later, all ending together.
+          const roll = Math.min(120, Math.floor(sounding / (e.pitches.length * 2)));
+          const s = startTick + sortedUp.indexOf(p) * roll;
+          push(e, it.bar, toMidi(p), s, Math.max(s + 1, endTick), velBase, gap);
+          return;
+        }
+        if (e.ornament?.startsWith('tremolo')) {
+          // Repeated notes: one slash = eighths, two = sixteenths, three = thirty-seconds.
+          const every = 480 / 2 ** (Number(e.ornament.slice(-1)) - 1);
+          for (let t = 0; t < sounding; t += every) push(e, it.bar, toMidi(p), startTick + t, Math.min(endTick, startTick + t + every), velBase, false);
+          return;
+        }
         if (!orn) {
           push(e, it.bar, toMidi(p), startTick, endTick, velBase, gap);
           return;
