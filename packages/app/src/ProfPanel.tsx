@@ -76,6 +76,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
                 </div>
                 {level === 'learn' && <p className="why">{p.explanation}</p>}
                 <div className="row">
+                  <button className="btn small" data-testid={`hear-${p.id}`} onClick={() => void model.hearProposal(p.id)}>▶ Hear</button>
                   <button className="btn small" onClick={() => model.proposals.showOnly(on ? null : p.id)}>{on ? 'Show original' : 'Show on score'}</button>
                   <span className="spacer" />
                   {status !== 'fresh' && <span className="muted">{status}</span>}

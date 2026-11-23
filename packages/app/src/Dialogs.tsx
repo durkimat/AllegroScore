@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, staffKey, textToKey } from '@allegroscore/core';
+import { INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, SOUNDS, soundOf, staffKey, textToKey } from '@allegroscore/core';
 import type { ClefSign, IntervalName, MeasurePatch } from '@allegroscore/core';
 import type { AppModel } from './model';
 
@@ -181,7 +181,11 @@ function SetupDialog({ model }: { model: AppModel }) {
         {score.parts.map((p) => (
           <div className="row" key={p.id}>
             <input data-testid={`part-name-${p.id}`} className="wide" defaultValue={p.name} aria-label={`Name of ${p.name}`} onBlur={(e) => e.target.value.trim() && e.target.value !== p.name && model.renameInstrument(p.id, e.target.value)} />
-            <span className="muted">{p.staves.length > 1 ? `${p.staves.length} staves` : ''}</span>
+            <select data-testid={`part-sound-${p.id}`} aria-label={`Sound of ${p.name}`} value={soundOf(p)} onChange={(e) => model.setSound(p.id, e.target.value)}>
+              {SOUNDS.map((s) => <option key={s.key} value={s.key}>{s.name}</option>)}
+            </select>
+            <button className={`btn small ${model.muted.has(p.id) ? 'primary' : ''}`} data-testid={`part-mute-${p.id}`} aria-pressed={model.muted.has(p.id)} title="Mute" onClick={() => model.toggleMute(p.id)}>M</button>
+            <button className={`btn small ${model.soloed.has(p.id) ? 'primary' : ''}`} data-testid={`part-solo-${p.id}`} aria-pressed={model.soloed.has(p.id)} title="Solo" onClick={() => model.toggleSolo(p.id)}>S</button>
             <button className="btn small" data-testid={`part-remove-${p.id}`} disabled={score.parts.length === 1} onClick={() => model.removeInstrument(p.id)}>Remove</button>
           </div>
         ))}

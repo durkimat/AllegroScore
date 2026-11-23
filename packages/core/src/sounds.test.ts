@@ -37,3 +37,16 @@ describe('sounds', () => {
     expect(parseMusicXml(xml, createSequentialIds()).score.parts[0]!.sound).toBeUndefined();
   });
 });
+
+describe('setPartSound', () => {
+  it('changes a part sound (undoable) and it survives MusicXML', async () => {
+    const { ScoreDocument } = await import('./index');
+    const doc = new ScoreDocument(createScoreFromTemplate('satb', { bars: 1 }, createSequentialIds()));
+    doc.execute({ type: 'setPartSound', partId: 'S', sound: 'flute' });
+    expect(doc.score.parts[0]!.sound).toBe('flute');
+    expect(parseMusicXml(writeMusicXml(doc.score), createSequentialIds(1)).score.parts[0]!.sound).toBe('flute');
+    expect(() => doc.execute({ type: 'setPartSound', partId: 'nope', sound: 'flute' })).toThrow(/Unknown part/);
+    doc.undo();
+    expect(doc.score.parts[0]!.sound).toBe('choir');
+  });
+});

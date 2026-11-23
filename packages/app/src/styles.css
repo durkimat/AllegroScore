@@ -123,3 +123,9 @@ main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidd
   .sheet { padding: 0 !important; } .sheet svg { width: 100% !important; max-width: none !important; }
   .sel-rect, #ghost-layer, #sel-layer { display: none !important; }
 }
+
+.transport { display: inline-flex; align-items: center; gap: 4px; }
+.transport select { font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 3px 4px; background: #fff; }
+.ev-playing, .ev-playing * { fill: #d6336c; stroke: #d6336c; }
+.parts-list select { max-width: 150px; }
+@media (max-width: 700px) { .hide-phone { display: none; } }

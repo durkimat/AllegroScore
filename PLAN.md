@@ -78,7 +78,9 @@ Key design rules:
 - Phone-adaptive layout (focus view, bottom-sheet Prof, bottom note bar) from the first UI, not retrofitted.
 - **Exit test:** enter a 16-bar melody with harmony staff using only mouse/touch, add lyrics, save it, reopen it unchanged. Then load the 8-voice + piano test score and confirm it renders and edits acceptably on desktop and on an Android phone (slow is fine).
 
-### M2 - Playback (about 1 month)
+### M2 - Playback (about 1 month) - first version built
+Done (`packages/audio`): playback builder (repeats and numbered endings unrolled, ties merged, dynamics and hairpins to velocity, accents/staccato/slurs, ornaments, grace notes, fermata pauses, tempo changes, pick-up bars, tuplets, mute/solo by part), Standard MIDI File export, a built-in Web Audio synthesiser with 17 sounds, a transport (play, pause, stop, seek, loop, speed 50-150%), notes lighting up as they sound, Space to play, per-instrument sound choice saved in the file (GM program), Hear on Prof options, offline rendering for tests. 214 unit tests; 102 browser checks including the pitch and timing of every sound measured on rendered audio.
+Known limits: the sounds are synthesised, not sampled (clear but not realistic; a licensed sample library can replace them behind the `Instrument` interface); no metronome or count-in; fermata pauses are not in the MIDI file; not tested on iPad Safari or a real Android device (audio start-up rules differ); a person has not yet listened to it for musical quality.
 - Web Audio playback with sampled instruments, tempo, loop, per-staff instruments, MIDI export.
 - **Exit test:** play any M1 score with correct pitch and timing on desktop and iPad Safari.
 

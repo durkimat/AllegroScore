@@ -1,7 +1,8 @@
 import { addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
+import { Player, buildPlayback, exportMidi } from '@allegroscore/audio';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
-  INTERVALS, MusicXmlImportError, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
+  INTERVALS, MusicXmlImportError, SOUNDS, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   locateEvent, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
@@ -44,6 +45,13 @@ export class AppModel {
   doc!: ScoreDocument;
   proposals!: ProposalStore;
   zoom = 1;
+  player = new Player();
+  /** 1 = as written; the tempo selector sets this. */
+  tempoScale = 1;
+  muted = new Set<string>();
+  soloed = new Set<string>();
+  /** What is playing, for the header: the bar being played (0-based) or null. */
+  playingBar: number | null = null;
   /** What could not be imported from the last opened file. */
   importReport: { file: string; warnings: ImportWarning[] } | null = null;
   #unsubscribe: (() => void)[] = [];
@@ -95,6 +103,7 @@ export class AppModel {
     const backend =
       options.backend ?? new WorkerBackend(wrapWorker(new Worker(new URL('../../render/src/worker.ts', import.meta.url), { type: 'module' })));
     this.renderer = new ScoreRenderer(backend);
+    this.player.subscribe(() => this.#bump());
     this.#attach(score);
     // The demo choir opens with Soprano 1, bars 5-6 selected (where the demo Prof has an answer).
     if (score.parts.some((p) => p.id === 'S1') && score.measures.length >= 6 && score.title === 'Gloria (draft)') {
@@ -104,11 +113,13 @@ export class AppModel {
 
   /** Makes `score` the current document: fresh undo history, no proposals, selection at the top-left bar. */
   #attach(score: Score): void {
+    this.player.stop();
     for (const off of this.#unsubscribe) off();
     this.doc = new ScoreDocument(score);
     this.proposals = new ProposalStore(this.doc);
     this.#unsubscribe = [
       this.doc.subscribe(() => {
+        this.player.stop(); // the score changed under the music: stop rather than play something out of date
         this.#scheduleAutosave();
         this.#bump();
       }),
@@ -162,6 +173,100 @@ export class AppModel {
     } catch {
       /* the previous-version backup is best-effort; the main autosave still works */
     }
+  }
+
+  /* ---------- playback ---------- */
+
+  /** Parts that should sound given the mute/solo switches. */
+  get audibleParts(): string[] {
+    const all = this.doc.score.parts.map((p) => p.id);
+    if (this.soloed.size > 0) return all.filter((id) => this.soloed.has(id));
+    return all.filter((id) => !this.muted.has(id));
+  }
+
+  /**
+   * Starts (or resumes) playback. `from`: the start of the score, the selected bar to the end, or just the selected bars (looped if loop is on).
+   * Whatever is on screen is what plays: a previewed proposal sounds as its preview.
+   */
+  async play(from: 'start' | 'cursor' | 'selection' = 'cursor'): Promise<void> {
+    if (this.player.state === 'paused') return this.player.play();
+    const score = this.displayed;
+    const sel = this.selection;
+    const opts = { tempoScale: this.tempoScale, parts: this.audibleParts };
+    const pb =
+      from === 'selection'
+        ? buildPlayback(score, { ...opts, fromBar: sel.fromMeasure, toBar: sel.toMeasure })
+        : from === 'cursor' && sel.fromMeasure > 0
+          ? buildPlayback(score, { ...opts, fromBar: sel.fromMeasure })
+          : buildPlayback(score, opts);
+    if (pb.notes.length === 0) {
+      this.#flash('Nothing to play here yet.');
+      this.#bump();
+      return;
+    }
+    this.player.load(pb, undefined, from === 'selection' && this.player.loop);
+    try {
+      await this.player.play();
+    } catch (e) {
+      this.#flash(`Could not start audio: ${(e as Error).message}`);
+      this.#bump();
+    }
+  }
+  pause(): void {
+    this.player.pause();
+  }
+  stopPlayback(): void {
+    this.player.stop();
+  }
+  togglePlay(): void {
+    if (this.player.state === 'playing') this.pause();
+    else void this.play('cursor');
+  }
+  setLoop(on: boolean): void {
+    this.player.loop = on;
+    this.#bump();
+  }
+  setTempoScale(scale: number): void {
+    this.tempoScale = scale;
+    this.#bump();
+    if (this.player.state === 'playing') void this.play('cursor').catch(() => undefined);
+  }
+  toggleMute(partId: string): void {
+    if (this.muted.has(partId)) this.muted.delete(partId);
+    else this.muted.add(partId);
+    this.#bump();
+  }
+  toggleSolo(partId: string): void {
+    if (this.soloed.has(partId)) this.soloed.delete(partId);
+    else this.soloed.add(partId);
+    this.#bump();
+  }
+  setSound(partId: string, sound: string): void {
+    if (!SOUNDS.some((s) => s.key === sound)) return;
+    const score = this.doc.score;
+    this.#edit(() => {
+      const part = score.parts.find((p) => p.id === partId);
+      if (!part) throw new Error(`Unknown part ${partId}`);
+      // A sound change is part of the score (saved in the file), so it is an undoable step.
+      this.doc.execute({ type: 'setPartSound', partId, sound }, 'Change instrument sound');
+    });
+  }
+  /** Plays a proposal's range (with a bar of lead-in) so options can be compared by ear. */
+  async hearProposal(id: string): Promise<void> {
+    const p = this.proposals.get(id);
+    const from = Math.max(0, p.range.fromMeasure - 1);
+    const to = Math.min(p.preview.measures.length - 1, p.range.toMeasure + 1);
+    const pb = buildPlayback(p.preview, { fromBar: from, toBar: to, tempoScale: this.tempoScale, parts: this.audibleParts });
+    this.player.load(pb, undefined, false);
+    try {
+      await this.player.play();
+    } catch (e) {
+      this.#flash(`Could not start audio: ${(e as Error).message}`);
+      this.#bump();
+    }
+  }
+  exportMidiFile(): void {
+    this.#download(`${this.fileStem}.mid`, exportMidi(this.doc.score, this.audibleParts.length === this.doc.score.parts.length ? {} : { parts: this.audibleParts }).slice(), 'audio/midi');
   }
 
   /* ---------- files, setup, zoom ---------- */

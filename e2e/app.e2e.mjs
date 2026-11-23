@@ -408,6 +408,88 @@ check('Verovio draws the grace note', true);
 await p.getByTestId('pal-grace-acc').click();
 console.log('browser errors (more entry):', errs.length ? errs : 'none');
 
+// ---------- Playback: pitch and timing of every instrument (offline render), then the live transport ----------
+const audioResult = await p.evaluate(async () => {
+  const { createScore, createSequentialIds, applyNotation, applyCommand, SOUNDS } = __core;
+  const { buildPlayback, renderOffline, tonePower } = __audio;
+  const out = [];
+  for (const snd of SOUNDS) {
+    let sc = createScore({ parts: [{ id: 'P', name: 'P', clefs: ['treble'], sound: snd.key }], measures: 2, tempoBpm: 120 }, createSequentialIds());
+    // bar 1: rest (2 s of silence), bar 2: A3 held for the whole bar (2 s)
+    const r = applyNotation(sc, '#allegro 0.2\nm2\nP: A3w', { nextId: createSequentialIds(50), range: { fromMeasure: 1, toMeasure: 1, staves: [{ part: 'P', staff: 0 }] } });
+    sc = applyCommand(sc, { type: 'batch', commands: r.commands });
+    const pb = buildPlayback(sc);
+    const buf = await renderOffline(pb, { sampleRate: 22050, tail: 0.5 });
+    const f = 220;
+    const on = tonePower(buf, f, 2.4, 3.6);
+    const up = tonePower(buf, f * 1.05946, 2.4, 3.6);
+    const down = tonePower(buf, f / 1.05946, 2.4, 3.6);
+    const early = tonePower(buf, f, 0.2, 1.8);
+    out.push({ sound: snd.key, ratioUp: on / (up + 1e-12), ratioDown: on / (down + 1e-12), earlyRatio: early / (on + 1e-12), start: pb.notes[0].startSec });
+  }
+  return out;
+});
+for (const r of audioResult) {
+  check(`sound "${r.sound}": plays the right pitch (A3) clearly above neighbouring semitones, and stays silent before its note`, r.ratioUp > 4 && r.ratioDown > 4 && r.earlyRatio < 0.02 && Math.abs(r.start - 2) < 1e-6, `up x${r.ratioUp.toFixed(1)} down x${r.ratioDown.toFixed(1)} early ${r.earlyRatio.toExponential(1)}`);
+}
+// A scale: each note's own pitch dominates its time window (checks timing and pitch together)
+const scale = await p.evaluate(async () => {
+  const { createScore, createSequentialIds, applyNotation, applyCommand } = __core;
+  const { buildPlayback, renderOffline, tonePower } = __audio;
+  let sc = createScore({ parts: [{ id: 'P', name: 'P', clefs: ['treble'], sound: 'piano' }], measures: 2, tempoBpm: 120 }, createSequentialIds());
+  const r = applyNotation(sc, '#allegro 0.2\nm1\nP: C4q D4q E4q F4q\nm2\nP: G4q A4q B4q C5q', { nextId: createSequentialIds(50), range: { fromMeasure: 0, toMeasure: 1, staves: [{ part: 'P', staff: 0 }] } });
+  sc = applyCommand(sc, { type: 'batch', commands: r.commands });
+  const pb = buildPlayback(sc);
+  const buf = await renderOffline(pb, { tail: 0.5 });
+  const midis = [60, 62, 64, 65, 67, 69, 71, 72];
+  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  return midis.map((m, i) => {
+    const t0 = i * 0.5 + 0.08, t1 = i * 0.5 + 0.42;
+    const powers = midis.map((o) => tonePower(buf, hz(o), t0, t1));
+    const best = powers.indexOf(Math.max(...powers));
+    return { i, best, startSec: pb.notes[i].startSec };
+  });
+});
+check('a C major scale: each half-second window is dominated by its own note, in order', scale.every((s) => s.best === s.i && Math.abs(s.startSec - s.i * 0.5) < 1e-6), JSON.stringify(scale.map((s) => s.best)));
+
+// Live transport on the current score
+await p.getByTestId('pal-tab-notes').click();
+await p.getByTestId('play').click();
+await p.waitForFunction(() => __model.player.state === 'playing' && __model.player.voicesStarted > 0, null, { timeout: 10000 });
+check('Play starts the transport and schedules voices', true);
+await p.waitForFunction(() => document.querySelectorAll('.sheet .ev-playing').length > 0, null, { timeout: 10000 }).catch(() => {});
+console.log('INFO position after play:', await p.evaluate(() => __model.player.position.toFixed(2)), 'ctx time advancing:', await p.evaluate(async () => { const a = __model.player.position; await new Promise((r) => setTimeout(r, 700)); return __model.player.position > a; }));
+await p.getByTestId('play').click();
+check('pressing Play again pauses', await p.evaluate(() => __model.player.state === 'paused'));
+await p.keyboard.press('Space'); await waitIdle();
+check('Space resumes playback', await p.evaluate(() => __model.player.state === 'playing'));
+await p.getByTestId('stop').click();
+check('Stop stops and clears the highlighting', (await p.evaluate(() => __model.player.state)) === 'stopped' && (await p.locator('.sheet .ev-playing').count()) === 0);
+
+// Per-instrument sound, mute and solo via Score setup
+await menu('file-setup');
+await p.getByTestId('part-sound-Mel').selectOption('flute'); await waitIdle();
+check('choosing a sound changes the part and playback uses it', await p.evaluate(() => __model.doc.score.parts[0].sound === 'flute' && __audio.buildPlayback(__model.doc.score).notes.every((n) => n.sound === 'flute')));
+await p.getByTestId('part-mute-Mel').click(); await waitIdle();
+check('muting the only part leaves nothing to play, and says so', await p.evaluate(() => __model.audibleParts.length === 0));
+await p.getByTestId('part-mute-Mel').click();
+await p.getByTestId('dialog-ok').click();
+await p.getByTestId('file-menu').click();
+const [midiDl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-midi').click()]);
+const midiBytes = readFixture(await midiDl.path());
+check('Export MIDI writes a standard MIDI file', midiDl.suggestedFilename().endsWith('.mid') && midiBytes.slice(0, 4).toString('latin1') === 'MThd' && midiBytes.length > 40);
+console.log('browser errors (audio):', errs.length ? errs : 'none');
+
+// Hear a Prof option (fresh page with the demo choir)
+const pp = await open({ viewport: { width: 1440, height: 900 } });
+await pp.waitForSelector('.sheet svg', { timeout: 30000 });
+await pp.getByRole('button', { name: 'Rework this' }).click();
+await pp.waitForSelector('[data-testid="card-B"]', { timeout: 15000 });
+await pp.getByTestId('hear-B').click();
+await pp.waitForFunction(() => __model.player.state === 'playing' && __model.player.voicesStarted > 0, null, { timeout: 10000 });
+check('Hear plays a proposal from its card', true);
+await pp.getByTestId('stop').click();
+
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });

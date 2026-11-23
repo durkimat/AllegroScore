@@ -190,6 +190,47 @@ export function ScoreView({ model }: { model: AppModel }) {
     wantScroll.current = true;
   }, [sel, view]);
 
+  // Light up the notes that are sounding while playback runs, and keep them in view.
+  useEffect(() => {
+    const host = sheetRef.current;
+    if (!host || model.player.state !== 'playing') {
+      host?.querySelectorAll('.ev-playing').forEach((el) => el.classList.remove('ev-playing'));
+      return;
+    }
+    let raf = 0;
+    let lastKey = '';
+    const frame = () => {
+      const ids = [...new Set(model.player.activeNotes().map((n) => n.eventId))];
+      const key = ids.join(',');
+      if (key !== lastKey) {
+        lastKey = key;
+        host.querySelectorAll('.ev-playing').forEach((el) => el.classList.remove('ev-playing'));
+        let first: Element | null = null;
+        for (const id of ids) {
+          const el = host.querySelector(`[id="${CSS.escape(id)}"]`);
+          if (el) {
+            el.classList.add('ev-playing');
+            first ??= el;
+          }
+        }
+        const sc = scoreRef.current;
+        if (first && sc) {
+          const r = first.getBoundingClientRect();
+          const c = sc.getBoundingClientRect();
+          if (r.right > c.right - 30 || r.left < c.left + 30 || r.bottom > c.bottom - 30 || r.top < c.top + 30) {
+            sc.scrollTo({ left: Math.max(0, r.left - c.left + sc.scrollLeft - c.width / 3), top: Math.max(0, r.top - c.top + sc.scrollTop - c.height / 3), behavior: 'smooth' });
+          }
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf);
+      host.querySelectorAll('.ev-playing').forEach((el) => el.classList.remove('ev-playing'));
+    };
+  }, [model.player.state, rendered, model]);
+
   /** Converts a pointer event to SVG user space and finds the staff it is over (nearest staff wins in the gaps between staves). */
   function locate(e: { clientX: number; clientY: number }): { cell: Cell; p: DOMPoint } | undefined {
     const svg = sheetRef.current?.querySelector('svg');

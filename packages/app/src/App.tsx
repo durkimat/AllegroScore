@@ -32,6 +32,7 @@ export function App({ model }: { model: AppModel }) {
       else if (mod && k === 'v') model.paste();
       else if (mod && k === 'z' && !e.shiftKey) model.undo();
       else if (mod && (k === 'y' || (k === 'z' && e.shiftKey))) model.redo();
+      else if (e.key === ' ' && !mod) model.togglePlay();
       else if ((e.key === 'Delete' || e.key === 'Backspace') && model.selectedEventId) model.deleteSelected();
       else return;
       e.preventDefault();
@@ -52,6 +53,7 @@ export function App({ model }: { model: AppModel }) {
               <button role="menuitem" data-testid="file-open" onClick={() => fileInput.current?.click()}>Open…</button>
               <button role="menuitem" data-testid="file-save" onClick={() => model.saveMusicXml()}>Save (MusicXML)</button>
               <button role="menuitem" data-testid="file-save-mxl" onClick={() => model.saveMxl()}>Save compressed (.mxl)</button>
+              <button role="menuitem" data-testid="file-midi" onClick={() => model.exportMidiFile()}>Export MIDI</button>
               <button role="menuitem" data-testid="file-setup" onClick={() => model.openDialog('setup')}>Score setup…</button>
               <button role="menuitem" data-testid="file-print" onClick={() => model.print()}>Print / PDF…</button>
             </div>
@@ -64,6 +66,15 @@ export function App({ model }: { model: AppModel }) {
           <button className="btn small" aria-label="Zoom out" data-testid="zoom-out" onClick={() => model.setZoom(model.zoom - 0.1)}>−</button>
           <span className="muted" data-testid="zoom-level">{Math.round(model.zoom * 100)}%</span>
           <button className="btn small" aria-label="Zoom in" data-testid="zoom-in" onClick={() => model.setZoom(model.zoom + 0.1)}>+</button>
+        </span>
+        <span className="transport" role="group" aria-label="Playback">
+          <button className="btn small primary" data-testid="play" title="Play from the selected bar (Space)" onClick={() => model.togglePlay()}>{model.player.state === 'playing' ? '⏸' : '▶'}</button>
+          <button className="btn small" data-testid="stop" title="Stop" disabled={model.player.state === 'stopped'} onClick={() => model.stopPlayback()}>■</button>
+          <button className="btn small hide-phone" data-testid="play-selection" title="Play just the selected bars" onClick={() => void model.play('selection')}>▶ Sel</button>
+          <button className={`btn small ${model.player.loop ? 'primary' : ''}`} data-testid="loop" aria-pressed={model.player.loop} title="Loop the selected bars" onClick={() => model.setLoop(!model.player.loop)}>↻</button>
+          <select className="hide-phone" data-testid="tempo" aria-label="Playback speed" value={model.tempoScale} onChange={(e) => model.setTempoScale(Number(e.target.value))}>
+            {[0.5, 0.75, 1, 1.25, 1.5].map((v) => <option key={v} value={v}>{Math.round(v * 100)}%</option>)}
+          </select>
         </span>
         <button className="btn small" disabled={!doc.canUndo} title={doc.undoLabel} onClick={() => model.undo()} data-testid="undo"><span aria-hidden>↶</span><span className="label"> Undo</span></button>
         <button className="btn small" disabled={!doc.canRedo} title={doc.redoLabel} onClick={() => model.redo()} data-testid="redo"><span aria-hidden>↷</span><span className="label"> Redo</span></button>

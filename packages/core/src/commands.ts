@@ -36,6 +36,7 @@ export type Command =
   | { type: 'addPart'; part: Part; atIndex?: number }
   | { type: 'removePart'; partId: string }
   | { type: 'renamePart'; partId: string; name: string }
+  | { type: 'setPartSound'; partId: string; sound: string }
   | { type: 'setTitle'; title: string }
   | { type: 'batch'; label?: string; commands: Command[] };
 
@@ -158,6 +159,10 @@ export function applyCommand(score: Score, command: Command): Score {
       const name = command.name.trim();
       if (!name) throw new CommandError('A part needs a name');
       return { ...score, parts: score.parts.map((p) => (p.id === command.partId ? { ...p, name } : p)) };
+    }
+    case 'setPartSound': {
+      findPart(score, command.partId);
+      return { ...score, parts: score.parts.map((p) => (p.id === command.partId ? { ...p, sound: command.sound } : p)) };
     }
     case 'setTitle':
       return { ...score, title: command.title.trim() || 'Untitled' };
