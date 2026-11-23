@@ -56,7 +56,10 @@ Key design rules:
   - [x] Proposals: `ProposalStore` (add/show/hide/edit/accept/reject, colour slots, diff via `diffScores`, staleness by structural-sharing check, accept = one undo step). 45 tests total.
 - `render`: Verovio in a Worker, scrolling/zoom, click to select, cursor, colour overrides.
   - [x] `packages/render`: Verovio engine + Worker protocol (`WorkerBackend`, `worker.ts`), content-addressed LRU render cache with in-flight de-duplication, focus slices (`sliceScore`). Proposal previews are cached like any score. Page-level cache for now; per-system cache with frozen breaks still to do. 12 tests.
-  - [ ] Browser side (needs a real browser): worker wiring in the app, hit-testing/selection overlay, colouring by diff.
+  - [x] Browser side: render Worker wired into the app, hit-testing and selection overlay, proposal colouring by diff, focus view, phone bottom sheet. Verified by `e2e/` (15 checks in headless Chromium).
+  - Known: the Worker bundle is ~8 MB because Verovio's WASM is inlined (needs lazy/streamed loading); focus view is a first cut; no note entry yet.
+- `ai`: [x] provider interface, `askProf` (validate, one retry with errors, report failures), scripted Gloria demo provider. Real LLM provider and technique retrieval are M4/M5.
+- **First vertical slice (done):** open the choir score, select Soprano 1 bars 5-6, ask Prof, preview three options in colour on the real score, accept as one undo step, undo. Prof is scripted for now.
 - `app`: keyboard note entry (pitch, duration, rest, accidental, tie, voices), copy/paste, transpose.
 - **Selection model** in `core` (ranges of bars x parts, including empty bars) and in the UI. Prof is driven by it, so it
   is a first-class feature in M1, not an afterthought.

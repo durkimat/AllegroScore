@@ -11,10 +11,12 @@
 - `npm ci` / `npm install`
 - `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`
 - `npm run dev` starts the web app.
+- `e2e/` holds browser tests (Playwright, not in the workspaces); see `e2e/README.md`.
+- After adding a new workspace package, run a plain `npm install` once before `npm install <dep> -w <pkg>` (otherwise the dependency may not be recorded).
 
 ## Definition of done (every change)
 1. `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` all pass.
-2. New behaviour has tests (unit tests for `core`; rendering/UI behaviour verified in a real browser, not just by compiling).
+2. New behaviour has tests (unit tests for `core`; rendering/UI behaviour verified in a real browser with `e2e/`, not just by compiling).
 3. Commit small, focused changes. CI (`.github/workflows/ci.yml`) runs the same four commands on push and pull request.
 
 ## Architecture rules (see PLAN.md for the reasons)

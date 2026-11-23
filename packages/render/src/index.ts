@@ -1,7 +1,7 @@
 export { VerovioEngine, handleRenderRequest, extractEventIds } from './engine';
 export { ScoreRenderer } from './renderer';
 export type { RenderBackend, ScoreRendererOptions } from './renderer';
-export { WorkerBackend } from './client';
+export { WorkerBackend, wrapWorker } from './client';
 export type { WorkerLike } from './client';
 export { LruCache } from './cache';
 export { hashString } from './hash';

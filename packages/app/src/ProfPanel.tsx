@@ -1,0 +1,97 @@
+import { useState } from 'react';
+import { selectionEvents } from '@allegroscore/core';
+import type { AppModel } from './model';
+
+const ACTIONS = ['Rework this', 'Harmonise', 'Fill empty bars', 'Explain', 'Check for problems', 'Give me options'];
+
+export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () => void }) {
+  const [text, setText] = useState('');
+  const { selection: sel, log, thinking, error, level } = model;
+  const names = sel.staves.map((s) => model.doc.score.parts.find((p) => p.id === s.part)!.name);
+  const partLabel = names.length === 1 ? names[0] : `${names[0]} – ${names.at(-1)}`;
+  const bars = sel.fromMeasure === sel.toMeasure ? `bar ${sel.fromMeasure + 1}` : `bars ${sel.fromMeasure + 1}–${sel.toMeasure + 1}`;
+  const empty = selectionEvents(model.doc.score, sel).length === 0;
+
+  const submit = () => {
+    const t = text.trim();
+    if (!t) return;
+    setText('');
+    void model.ask(t);
+  };
+
+  return (
+    <aside className="prof" data-testid="prof">
+      <div className="prof-head">
+        <div className="avatar">P</div>
+        <div className="who">
+          <div className="name">Prof</div>
+          <div className="sub">Professor of music</div>
+        </div>
+        <span className="spacer" />
+        <span className="seg">
+          <button className={level === 'learn' ? 'on' : ''} onClick={() => model.setLevel('learn')}>Learn</button>
+          <button className={level === 'compose' ? 'on' : ''} onClick={() => model.setLevel('compose')}>Compose</button>
+        </span>
+        {onClose && <button className="btn small close" onClick={onClose}>Close</button>}
+      </div>
+
+      <div className="prof-body">
+        <div>
+          <span className="chip" data-testid="selection-chip">{partLabel} · {bars}</span>{' '}
+          <span className="muted">{empty ? 'empty bars' : 'existing music'}</span>
+        </div>
+        <div className="actions">
+          {ACTIONS.map((a) => (
+            <button key={a} disabled={thinking} onClick={() => void model.ask(a)}>{a}</button>
+          ))}
+        </div>
+
+        {thinking && <div className="bubble muted">Prof is thinking about {partLabel}, {bars}…</div>}
+        {error && <div className="bubble error">{error}</div>}
+        {!thinking && !log && !error && <div className="bubble">Select a passage or empty bars on the score, then choose what you would like help with.</div>}
+
+        {log && (
+          <>
+            <div className="bubble me">{log.task}</div>
+            <div className="bubble" data-testid="prof-message">{log.message}</div>
+            {log.rejected.map((r) => (
+              <div key={r.title} className="bubble error">
+                I could not make <b>{r.title}</b> work: {r.errors.join('; ')}
+              </div>
+            ))}
+          </>
+        )}
+
+        <div className="cards">
+          {model.proposals.proposals.map((p) => {
+            const on = model.proposals.isVisible(p.id);
+            const status = model.proposals.status(p.id);
+            return (
+              <div key={p.id} className={`card slot-${p.slot} ${on ? 'on' : ''}`} data-testid={`card-${p.id}`}>
+                <div className="top">
+                  <span className="dot" />
+                  <h4>{p.id}. {p.title}</h4>
+                  <span className="spacer" />
+                  {p.techniques.map((t) => <span key={t.id} className="chip tech" title={t.applied}>{t.id}</span>)}
+                </div>
+                {level === 'learn' && <p className="why">{p.explanation}</p>}
+                <div className="row">
+                  <button className="btn small" onClick={() => model.proposals.showOnly(on ? null : p.id)}>{on ? 'Show original' : 'Show on score'}</button>
+                  <span className="spacer" />
+                  {status !== 'fresh' && <span className="muted">{status}</span>}
+                  <button className="btn small" onClick={() => model.reject(p.id)}>Reject</button>
+                  <button className="btn small primary" disabled={status !== 'fresh'} onClick={() => model.accept(p.id)}>Accept</button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="compose">
+        <input value={text} placeholder="Ask Prof about the selection…" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && submit()} />
+        <button className="btn primary" onClick={submit}>Ask</button>
+      </div>
+    </aside>
+  );
+}

@@ -1,13 +1,37 @@
-import { createRandomIds } from '@allegroscore/core';
+import { useState, useSyncExternalStore } from 'react';
+import { ProfPanel } from './ProfPanel';
+import { ScoreView } from './ScoreView';
+import type { AppModel } from './model';
 
-const nextId = createRandomIds();
+export function App({ model }: { model: AppModel }) {
+  useSyncExternalStore(model.subscribe, model.getVersion);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const { doc } = model;
 
-export function App() {
   return (
-    <main style={{ fontFamily: 'system-ui', padding: '2rem' }}>
-      <h1>AllegroScore</h1>
-      <p>Web rewrite scaffold. Editor arrives in milestone M1.</p>
-      <p>Sample stable id: <code>{nextId('note')}</code></p>
-    </main>
+    <div className="app" data-sheet={sheetOpen ? 'open' : 'closed'}>
+      <header>
+        <span className="logo">AllegroScore</span>
+        <span className="title">{doc.score.title}</span>
+        <span className="spacer" />
+        <button className="btn small" disabled={!doc.canUndo} title={doc.undoLabel} onClick={() => model.undo()} data-testid="undo"><span aria-hidden>↶</span><span className="label"> Undo</span></button>
+        <button className="btn small" disabled={!doc.canRedo} title={doc.redoLabel} onClick={() => model.redo()} data-testid="redo"><span aria-hidden>↷</span><span className="label"> Redo</span></button>
+        <span className="seg">
+          <button className={model.view === 'full' ? 'on' : ''} onClick={() => model.setView('full')}>Full score</button>
+          <button className={model.view === 'focus' ? 'on' : ''} onClick={() => model.setView('focus')}>Focus</button>
+        </span>
+      </header>
+      <main>
+        <ScoreView model={model} />
+        <div className={`prof-wrap ${sheetOpen ? 'open' : ''}`}>
+          <ProfPanel model={model} onClose={() => setSheetOpen(false)} />
+        </div>
+        <button className="btn primary fab" onClick={() => setSheetOpen(true)}>Ask Prof</button>
+      </main>
+      <div className="status">
+        <span>{doc.undoLabel ? `Last: ${doc.undoLabel}` : 'No changes yet'}</span>
+        <span>{model.displayed === doc.score ? '' : 'Previewing a proposal'}</span>
+      </div>
+    </div>
   );
 }

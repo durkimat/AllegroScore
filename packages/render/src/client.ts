@@ -40,3 +40,16 @@ export class WorkerBackend implements RenderBackend {
     this.#pending.clear();
   }
 }
+
+/** Adapts a real browser `Worker` to `WorkerLike` (the real Worker's event types differ from the minimal interface). */
+export function wrapWorker(worker: Worker): WorkerLike {
+  const like: WorkerLike = {
+    onmessage: null,
+    onerror: null,
+    postMessage: (message) => worker.postMessage(message),
+    terminate: () => worker.terminate(),
+  };
+  worker.addEventListener('message', (e) => like.onmessage?.({ data: (e as MessageEvent<RenderResponse>).data }));
+  worker.addEventListener('error', (e) => like.onerror?.({ message: (e as ErrorEvent).message }));
+  return like;
+}
