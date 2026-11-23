@@ -6,3 +6,5 @@ export type { Instrument, VoiceParams } from './synth';
 export { Player } from './player';
 export type { PlayerOptions, PlayerState } from './player';
 export { renderOffline, tonePower } from './offline';
+export { SampleLibrary, SampledInstrument, findZones, pickZone, playbackRate, sampleGain } from './sampler';
+export type { PackStatus, SampleLibraryOptions, SamplePack, SampleZone } from './sampler';

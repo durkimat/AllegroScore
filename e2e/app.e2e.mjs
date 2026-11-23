@@ -696,6 +696,43 @@ check('the browser prints exactly those two pages, not the app around them', pdf
 await pr.emulateMedia({ media: 'screen' });
 console.log('browser errors (print):', errs.length ? errs : 'none');
 
+// ---------- Sampled piano ----------
+const sp = await open({ viewport: { width: 1440, height: 900 } });
+await sp.waitForSelector('.sheet svg', { timeout: 30000 });
+await sp.waitForFunction(() => __model.samples.sounds.includes('piano'), null, { timeout: 15000 });
+check('the piano pack is known but not downloaded until needed', await sp.evaluate(() => __model.samples.status('piano') === 'none' && __model.samples.instrument('piano') === undefined));
+await sp.evaluate(() => __model.samples.load(['piano']));
+await sp.waitForFunction(() => __model.samples.status('piano') === 'ready', null, { timeout: 120000 });
+check('the piano pack downloads and decodes (56 samples)', await sp.evaluate(() => __model.samples.packFor('piano').zones.length === 56 && __model.samples.progress('piano') === 1));
+const sampledScale = await sp.evaluate(async () => {
+  const { createScore, createSequentialIds, applyNotation, applyCommand } = __core;
+  const { buildPlayback, renderOffline, tonePower } = __audio;
+  let sc = createScore({ parts: [{ id: 'P', name: 'P', clefs: ['treble'], sound: 'piano' }], measures: 2, tempoBpm: 120 }, createSequentialIds());
+  const r = applyNotation(sc, '#allegro 0.2\nm1\nP: C4q D4q E4q F4q\nm2\nP: G4q A4q B4q C5q', { nextId: createSequentialIds(50), range: { fromMeasure: 0, toMeasure: 1, staves: [{ part: 'P', staff: 0 }] } });
+  sc = applyCommand(sc, { type: 'batch', commands: r.commands });
+  const pb = buildPlayback(sc);
+  const synth = await renderOffline(pb, { tail: 0.5 });
+  const sampled = await renderOffline(pb, { tail: 0.5, library: __model.samples });
+  const midis = [60, 62, 64, 65, 67, 69, 71, 72];
+  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const rms = (b) => { const d = b.getChannelData(0); let s = 0; for (const x of d) s += x * x; return Math.sqrt(s / d.length); };
+  let diff = 0;
+  const a = synth.getChannelData(0), b = sampled.getChannelData(0);
+  for (let i = 0; i < a.length; i += 17) diff += Math.abs(a[i] - b[i]);
+  return {
+    // the note's own pitch must clearly beat the semitones either side (a real piano has strong overtones, so compare neighbours, not every note)
+    notes: midis.map((m, i) => { const t0 = i * 0.5 + 0.08, t1 = i * 0.5 + 0.42; const on = tonePower(sampled, hz(m), t0, t1); return on > 3 * tonePower(sampled, hz(m + 1), t0, t1) && on > 3 * tonePower(sampled, hz(m - 1), t0, t1) ? i : -1; }),
+    loud: rms(sampled), differs: diff > 1,
+  };
+});
+check('the sampled piano plays the right notes in time (each window dominated by its own pitch)', sampledScale.notes.every((n, i) => n === i), JSON.stringify(sampledScale.notes));
+check('and it is audible and is a different sound from the synthesiser', sampledScale.loud > 0.003 && sampledScale.differs, JSON.stringify(sampledScale));
+await sp.evaluate(() => __model.openDialog('setup'));
+check('Setup shows the sampled-sound switch and says it is sampled', (await sp.getByTestId('setup-samples').isChecked()) && (await sp.getByTestId('sample-status-piano').textContent()).includes('sampled'));
+await sp.getByTestId('setup-samples').uncheck();
+check('switching it off is remembered', await sp.evaluate(() => __model.useSamples === false && localStorage.getItem('allegroscore:samples') === 'off'));
+console.log('browser errors (samples):', errs.length ? errs : 'none');
+
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });

@@ -4,6 +4,13 @@ Status: **review and options, no decisions.** Playback today (`packages/audio`) 
 under what licence, what the web platform allows, and which techniques separate "a sampler" from "sounds like a real performance". Facts come from web searches on 2026-11-23 (links at the end);
 *general knowledge* items need checking.
 
+## Status (built)
+- **Sampler** (`packages/audio/src/sampler.ts`): pack manifest (`pack.json`: zones with key and velocity ranges, recorded level, optional loop, release time, licence and credit), zone selection with round robin, loudness from velocity and recorded level, release tail. It implements `Instrument`, so the player and the offline renderer treat it like the synthesiser.
+- **Progressive loading**: `SampleLibrary` downloads and decodes a pack the first time a sound that has one is played; until it is ready (or if the download fails) the built-in synthesiser plays. Setup has a switch (default on; off by default on small screens) and shows progress and the credit.
+- **First pack**: Salamander Grand Piano V3 (CC BY 3.0), reduced by `tools/build-piano-pack.mjs` to every minor third, two velocity layers, 22.05 kHz mono 16-bit WAV, decay trimmed: 56 files, 8.4 MB, in `packages/app/public/packs/salamander-piano/` with its CREDITS.md. Verified in the browser: right pitches in time, audible, different from the synthesiser.
+- **Not done**: other instruments (strings, winds, brass from VSCO 2 CE), a compressed format (Ogg/Opus would roughly halve the size), legato and articulation samples, humanisation, convolution reverb, choir. The choir decision below still stands.
+- **Not heard by a person yet**: the checks measure pitch, timing and level, not musical quality.
+
 ## 1. What "realistic" takes: techniques
 **In the sounds themselves (sample libraries):**
 - **Multiple velocity layers**, crossfaded so the tone changes smoothly with loudness (matters most for piano and percussion; strings and winds change character with dynamics too).

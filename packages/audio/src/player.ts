@@ -1,6 +1,7 @@
 import { createInstrument, createMaster } from './synth';
 import type { Instrument } from './synth';
 import type { Playback, PlaybackNote } from './playback';
+import type { SampleLibrary } from './sampler';
 
 export type PlayerState = 'stopped' | 'playing' | 'paused';
 
@@ -9,6 +10,8 @@ export interface PlayerOptions {
   contextFactory?: () => AudioContext;
   /** How far ahead notes are handed to the audio engine, in seconds. */
   lookahead?: number;
+  /** Sampled instruments, used for any sound whose pack has finished loading (otherwise the built-in synthesiser plays). */
+  library?: SampleLibrary;
 }
 
 /**
@@ -34,8 +37,10 @@ export class Player {
   #listeners = new Set<() => void>();
   readonly #lookahead: number;
   readonly #factory: () => AudioContext;
+  #library: SampleLibrary | undefined;
 
   constructor(options: PlayerOptions = {}) {
+    this.#library = options.library;
     this.#lookahead = options.lookahead ?? 0.6;
     this.#factory = options.contextFactory ?? (() => new AudioContext());
   }
@@ -97,7 +102,14 @@ export class Player {
     this.#emit();
   }
 
+  /** Sampled instruments to prefer when ready. */
+  set library(lib: SampleLibrary | undefined) {
+    this.#library = lib;
+  }
+
   #instrument(sound: string): Instrument {
+    const sampled = this.#library?.instrument(sound);
+    if (sampled) return sampled;
     let i = this.#instruments.get(sound);
     if (!i) this.#instruments.set(sound, (i = createInstrument(sound)));
     return i;

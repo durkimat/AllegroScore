@@ -1,5 +1,5 @@
 import { HttpProvider, addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
-import { Player, buildPlayback, exportMidi } from '@allegroscore/audio';
+import { Player, SampleLibrary, buildPlayback, exportMidi } from '@allegroscore/audio';
 import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
@@ -80,6 +80,17 @@ export class AppModel {
   zoom = 1;
   /** How much a rule must be trusted to be used, and per-rule choices. Saved in this browser. */
   ruleSettings: RuleSettings = DEFAULT_RULE_SETTINGS;
+  /** Sampled instruments (downloaded the first time a sound that has a pack is played); the built-in synthesiser plays until then. */
+  readonly samples = new SampleLibrary();
+  /** Use sampled sounds where a pack exists. Kept in this browser; off by default on small screens to save mobile data. */
+  useSamples: boolean = (() => {
+    try {
+      const v = typeof localStorage !== 'undefined' ? localStorage.getItem('allegroscore:samples') : null;
+      return v === null ? !(typeof window !== 'undefined' && window.innerWidth <= 700) : v === 'on';
+    } catch {
+      return true;
+    }
+  })();
   player = new Player();
   /** 1 = as written; the tempo selector sets this. */
   tempoScale = 1;
@@ -143,6 +154,9 @@ export class AppModel {
       options.backend ?? new WorkerBackend(wrapWorker(new Worker(new URL('../../render/src/worker.ts', import.meta.url), { type: 'module' })));
     this.renderer = new ScoreRenderer(backend);
     this.player.subscribe(() => this.#bump());
+    this.player.library = this.useSamples ? this.samples : undefined;
+    this.samples.subscribe(() => this.#bump());
+    if (typeof window !== 'undefined' && this.#autosave) void this.samples.registerFromUrl(`${import.meta.env.BASE_URL}packs/salamander-piano/pack.json`).catch(() => undefined);
     this.ruleSettings = this.#loadRuleSettings();
     this.#attach(score);
     // The demo choir opens with Soprano 1, bars 5-6 selected (where the demo Prof has an answer).
@@ -244,6 +258,8 @@ export class AppModel {
       this.#bump();
       return;
     }
+    // Start downloading sampled sounds for what this score uses; until they are ready the built-in synthesiser plays.
+    if (this.useSamples) void this.samples.load([...new Set(pb.notes.map((n) => n.sound))]);
     this.player.load(pb, undefined, from === 'selection' && this.player.loop);
     try {
       await this.player.play();
@@ -484,6 +500,17 @@ export class AppModel {
     this.error = null;
     this.#bump();
   }
+  setUseSamples(on: boolean): void {
+    this.useSamples = on;
+    this.player.library = on ? this.samples : undefined;
+    try { localStorage.setItem('allegroscore:samples', on ? 'on' : 'off'); } catch { /* ignore */ }
+    this.#bump();
+  }
+  /** What the sampled sounds are doing, for the Setup dialog and the status bar. */
+  get sampleStatus(): { sound: string; status: string; progress: number }[] {
+    return this.samples.sounds.map((sound) => ({ sound, status: this.samples.status(sound), progress: this.samples.progress(sound) }));
+  }
+
   setView(view: ViewMode): void {
     this.view = view;
     this.#bump();

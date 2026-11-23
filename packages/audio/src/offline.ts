@@ -1,12 +1,13 @@
 import { createInstrument, createMaster } from './synth';
 import type { Instrument } from './synth';
 import type { Playback } from './playback';
+import type { SampleLibrary } from './sampler';
 
 /**
  * Renders a playback to an audio buffer faster than real time, using the same voices as live playback.
  * Used for tests (checking pitch and timing) and later for audio export.
  */
-export async function renderOffline(playback: Playback, options: { sampleRate?: number; tail?: number; reverb?: number } = {}): Promise<AudioBuffer> {
+export async function renderOffline(playback: Playback, options: { sampleRate?: number; tail?: number; reverb?: number; library?: SampleLibrary } = {}): Promise<AudioBuffer> {
   const sampleRate = options.sampleRate ?? 22050;
   const tail = options.tail ?? 1.5;
   const length = Math.max(1, Math.ceil((playback.totalSeconds + tail) * sampleRate));
@@ -15,7 +16,7 @@ export async function renderOffline(playback: Playback, options: { sampleRate?: 
   master.output.connect(ctx.destination);
   const instruments = new Map<string, Instrument>();
   for (const n of playback.notes) {
-    let inst = instruments.get(n.sound);
+    let inst = options.library?.instrument(n.sound) ?? instruments.get(n.sound);
     if (!inst) instruments.set(n.sound, (inst = createInstrument(n.sound)));
     inst.play(ctx, master.input, { midi: n.midi, velocity: n.velocity, start: n.startSec, end: n.endSec });
   }
