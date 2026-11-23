@@ -1,0 +1,118 @@
+{
+  "id": "harmony.first-inversion-chords",
+  "version": 1,
+  "name": "First-inversion chords for a smoother bass",
+  "category": "harmony",
+  "summary": "First-inversion chords place the chordal third in the bass, converting potential root leaps into stepwise motion and lightening harmonic weight.",
+  "description": "In common-practice voice leading, placing a triad's third in the bass creates a first-inversion chord (figured as 6). This technique transforms disjoint root-motion leaps (such as fourths or fifths) into smooth, melodic stepwise lines in the lower voice. First-inversion triads also carry less physical weight and stability than root-position chords, making them ideal for phrase continuations where full harmonic closure is not yet desired. Composers must maintain careful voice leading to avoid parallel perfect intervals when moving into or out of inverted positions.",
+  "whenToUse": "Use first-inversion chords during phrase continuations to connect root-position chords via stepwise bass motion. They are especially helpful for preventing repetitive root leaps and softening intermediate tonic arrivals.",
+  "howToApply": [
+    "Identify adjacent chords where root-position movement produces leaps in the bass line.",
+    "Place the third of the chord into the bass voice to create a first inversion (such as I6 or IV6).",
+    "Assign the remaining chord tones (the root and fifth) to the soprano, alto, and tenor.",
+    "Double the root or fifth in the upper voices while avoiding doubling the chordal third in major triads.",
+    "Step into and out of the inverted bass note smoothly while double-checking for parallel fifths and octaves."
+  ],
+  "impact": "Creates a fluid, stepwise bass line that connects harmonies seamlessly while reducing the grounded, decisive weight of root-position triads.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "warning"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Smooth stepwise bass line using I6",
+      "kind": "good",
+      "notation": "S: C5q C5q A4q G4q\nA: G4q G4q F4q D4q\nT: E4q C4q C4q B3q\nB: C3q E3q F3q G3q",
+      "commentary": "The bass moves smoothly by step (C3-E3-F3-G3) through a I-I6-IV-V progression, creating a linear lower voice without root leaps.",
+      "detects": [
+        "chord:I",
+        "chord:I6",
+        "chord:IV",
+        "chord:V"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Parallel octaves when moving to first inversion",
+      "kind": "bad",
+      "notation": "S: C5q E5q F5q G5q\nA: G4q G4q F4q D4q\nT: E4q C4q C4q B3q\nB: C3q E3q F3q G3q",
+      "commentary": "Moving from the I chord to I6 creates parallel octaves between the bass and soprano (C3-C5 leaping in parallel to E3-E5).",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "voice-leading.spacing-and-range"
+  ],
+  "related": [],
+  "tags": [
+    "first-inversion",
+    "smooth-bass",
+    "voice-leading",
+    "common-practice",
+    "figured-bass",
+    "triads",
+    "stepwise-motion"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Stepwise bass movement reduces abrupt tension shifts associated with root leaps, generating continuous forward momentum and moderate stability.",
+    "emotions": [
+      {
+        "emotion": "fluidity",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Linear bass lines soften harmonic arrivals and foster a smooth sense of musical progression (Arthurs)."
+      }
+    ],
+    "dependsOn": [
+      "voice-leading",
+      "harmonic-context"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

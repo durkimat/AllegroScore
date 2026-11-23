@@ -1,0 +1,128 @@
+{
+  "id": "harmony.circle-of-fifths",
+  "version": 1,
+  "name": "Circle-of-fifths progression",
+  "category": "harmony",
+  "summary": "A circle-of-fifths progression moves chord roots downward by fifths (or upward by fourths), creating strong directional momentum and a smooth path toward tonal resolution.",
+  "description": "The circle-of-fifths progression is a foundational harmonic engine in Baroque and common-practice music. By moving root notes down by a fifth at each step (such as vi–ii–V–I), every chord acts as a strong dynamic precursor to the next. Common tones can easily be retained in inner voices, enabling exceptionally smooth voice leading. This creates a compelling sequence of expectation and fulfillment that culminates naturally in the tonic.",
+  "whenToUse": "Use this technique when preparing a strong cadence, constructing a driving phrase sequence, or establishing clear tonal direction in a passage.",
+  "howToApply": [
+    "Select a starting point on the circle of fifths, such as the submediant (vi) or mediant (iii).",
+    "Move the bass line by root position down a fifth (or up a fourth) for each successive chord.",
+    "Retain common tones between adjacent chords in the same inner voice whenever possible.",
+    "Move the remaining upper voices by step to complete each chord's triad.",
+    "Ensure the leading tone in the V chord resolves step-wise up to the tonic in the final I chord.",
+    "Verify outer voice motion to prevent parallel octaves or fifths during root leaps."
+  ],
+  "impact": "Instills a feeling of purposeful forward motion and structural logic, guiding the listener effortlessly toward resolution.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-spacing",
+      "severity": "warning"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Standard vi-ii-V-I Circle Progression",
+      "kind": "good",
+      "notation": "S: C5q D5q B4q C5q\nA: A4q A4q G4q G4q\nT: E4q F4q D4q E4q\nB: A3q D3q G3q C3q",
+      "commentary": "Smooth voice leading through vi-ii-V-I in C major. Inner voices move stepwise or hold common tones, avoiding parallel perfect intervals while keeping voice spacing close and voices uncrossed.",
+      "detects": [
+        "chord:vi",
+        "chord:ii",
+        "chord:V",
+        "chord:I"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Circle Progression with Parallel Octaves and Voice Crossing",
+      "kind": "bad",
+      "notation": "S: A4q D4q G4q C4q\nA: E4q F4q D4q E4q\nT: C4q A3q B3q G3q\nB: A3q D3q G3q C3q",
+      "commentary": "The soprano moves in exact parallel octaves with the bass (A4-D4-G4-C4 above A3-D3-G3-C3), violating parallel-perfects on every step. Additionally, on beat 2 the alto (F4) crosses above the soprano (D4), violating voice-crossing.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [],
+  "tags": [
+    "circle-of-fifths",
+    "harmonic-progression",
+    "baroque",
+    "voice-leading",
+    "root-motion",
+    "cadence",
+    "diatonic"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Descending fifth root motion continuously sets up expected harmonic arrivals, maximizing structural tension and resolution cycles to reinforce stability.",
+    "emotions": [
+      {
+        "emotion": "satisfaction",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Clear resolution to the tonic provides a positive, stable emotional outcome (S1)."
+      }
+    ],
+    "dependsOn": [
+      "cadential motion",
+      "voice leading continuity"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

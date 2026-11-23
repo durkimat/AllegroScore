@@ -1,0 +1,135 @@
+{
+  "id": "harmony.cadential-six-four",
+  "version": 1,
+  "name": "The cadential six-four",
+  "category": "harmony",
+  "summary": "A tonic chord in second inversion placed on a strong beat to create tension, acting as a double suspension that resolves step-by-step into the dominant.",
+  "description": "The cadential six-four occurs when a I6/4 chord appears on a metrically strong beat immediately preceding a dominant V chord. Despite containing the notes of the tonic triad, it functions harmonic-wise as an embellished dominant chord because the bass note is the fifth scale degree. The upper voices forming the sixth and fourth above the bass act as accented suspensions or appoggiaturas that must resolve downward by step to the fifth and third of the dominant chord (6-5 and 4-3 movement). This delayed arrival of the true dominant heightens harmonic expectation at major structural cadences.",
+  "whenToUse": "Use this technique at important structural points such as section endings or phrase terminations to signal a final authentic cadence. It is particularly effective when you want to intensify the harmonic drive toward the tonic resolution.",
+  "howToApply": [
+    "Place the dominant scale degree (scale degree 5) in the bass on a strong metrical beat.",
+    "Form a second-inversion tonic triad above this bass note by adding the sixth and fourth scale degrees in the upper voices, along with a doubled bass note.",
+    "Keep the bass stationary across the bar or beat as the chord shifts from six-four to dominant position.",
+    "Resolve the sixth scale degree downward by step to the fifth scale degree (6-5 motion).",
+    "Resolve the fourth scale degree downward by step to the third scale degree (4-3 motion).",
+    "Follow the resulting dominant chord with a root-position tonic chord on the subsequent beat."
+  ],
+  "impact": "It creates a brief sense of heightened tension and delay; the listener expects the dominant stability, but the dissonant fourth and sixth briefly suspend that arrival before yielding satisfying resolution.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-spacing",
+      "severity": "warning"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Standard Cadential Six-Four Resolution in C Major",
+      "kind": "good",
+      "notation": "S: F5q E5q D5q E5q\nA: C5q C5q B4q C5q\nT: D4q G4q G4q G4q\nB: F3q G3q G3q C3q",
+      "commentary": "The I64 chord on beat 2 features G3 in the bass with E5 (6th) and C5 (4th) in the upper voices. On beat 3, E5 resolves down to D5 and C5 resolves down to B4 over the sustained G bass, creating a clean V chord that resolves to I on beat 4.",
+      "detects": [
+        "chord:I64",
+        "chord:V",
+        "chord:I"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Incorrect Parallel Octaves into Cadential Six-Four",
+      "kind": "bad",
+      "notation": "S: F5q E5q D5q E5q\nA: C5q C5q B4q C5q\nT: F4q G4q G4q G4q\nB: F3q G3q G3q C3q",
+      "commentary": "The tenor moves from F4 to G4 while the bass moves from F3 to G3 on beat 2, creating parallel octaves between the bass and tenor.",
+      "detects": [
+        "chord:I64"
+      ],
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [],
+  "tags": [
+    "cadence",
+    "harmony",
+    "dominant",
+    "suspension",
+    "counterpoint",
+    "common-practice",
+    "voice-leading"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "The fourth above the bass creates harmonic instability and tension; resolving it downward along with the sixth provides acoustic relaxation and psychological closure.",
+    "emotions": [
+      {
+        "emotion": "anticipation",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "The delayed resolution increases focus on the upcoming dominant arrival."
+      },
+      {
+        "emotion": "stability",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "The step-by-step resolution of the suspensions resolves accumulated tension into final harmony."
+      }
+    ],
+    "dependsOn": [
+      "cadence-type",
+      "metric-placement"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

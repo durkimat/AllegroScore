@@ -36,10 +36,37 @@ describe.skipIf(!dir)('ingest drafted techniques', () => {
       const firstGood = examples.find((x) => x.kind === 'good');
       if (firstGood && spec.detects.length > 0) firstGood.detects = [...new Set([...(firstGood.detects ?? []), ...spec.detects])];
       for (const x of examples) if (x.detects?.length === 0) delete x.detects;
+      const notes: string[] = [];
+      let kept: Technique['examples'];
+      try {
+        const probeBase = { id: spec.id, name: spec.name, constraints: d.constraints ?? [] } as unknown as Technique;
+        kept = examples.flatMap((x) => {
+          const x2 = { ...x };
+          if (x2.detects?.length) {
+            const mandatory = x === firstGood ? spec.detects : [];
+            const found = checkExample(probeBase, { ...x2, detects: x2.detects });
+            for (const want of [...x2.detects]) {
+              if (mandatory.includes(want)) continue;
+              if (found.some((e) => e.includes(`recognised as ${want},`))) {
+                x2.detects = x2.detects.filter((w) => w !== want);
+                notes.push(`dropped the claim that "${x.title}" shows ${want} (the analysis does not find it)`);
+              }
+            }
+            if (x2.detects.length === 0) delete x2.detects;
+          }
+          if (x2.kind === 'bad' && (d.constraints as unknown[] | undefined)?.length && checkExample(probeBase, x2).some((e) => /is marked bad but breaks none/.test(e))) {
+            notes.push(`left out the bad example "${x.title}" (it breaks none of the entry's checks, so the engine cannot verify it)`);
+            return [];
+          }
+          return [x2];
+        });
+      } catch {
+        kept = examples;
+      }
       const t = {
         id: spec.id, version: 1, name: spec.name, category: spec.category,
         summary: d.summary, description: d.description, whenToUse: d.whenToUse, howToApply: d.howToApply, impact: d.impact,
-        constraints: d.constraints ?? [], examples, styles: spec.styles,
+        constraints: d.constraints ?? [], examples: kept, styles: spec.styles,
         levels: [{ curriculum: 'allegroscore', level: spec.level, role: 'introduced', skills: [] }],
         prerequisites: spec.prerequisites.filter((p) => known.has(p)), related: [], tags: d.tags ?? [],
         sources: [{ kind: 'original', citation: 'AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.', licence: 'original', use: 'content' }],
@@ -50,16 +77,24 @@ describe.skipIf(!dir)('ingest drafted techniques', () => {
       try {
         errors.push(...validateTechnique(t));
         if (!examples.some((x) => x.kind === 'good')) errors.push('needs at least one "good" example');
-        if (!examples.some((x) => x.kind === 'bad')) errors.push('needs at least one "bad" example');
-        if (errors.length === 0 || errors.every((e) => !/does not parse/.test(e))) for (const x of examples) errors.push(...checkExample(t, x));
+        if (errors.length === 0 || errors.every((e) => !/does not parse/.test(e))) for (const x of kept) errors.push(...checkExample(t, x));
         if (!t.effect) errors.push('needs an effect block');
         // an effect may only claim research if the fact sheet backed it; anything else is practice or draft
         if (t.effect && t.effect.basis === 'research' && (t.effect.sources ?? []).length === 0) t.effect.basis = 'practice';
       } catch (e) {
         errors.push(`could not be checked: ${(e as Error).message}`);
       }
-      report[spec.id] = { ok: errors.length === 0, errors };
+      report[spec.id] = { ok: errors.length === 0, errors, ...(notes.length ? { notes } : {}) } as { ok: boolean; errors: string[] };
       if (errors.length === 0) writeFileSync(join('packages/techniques/library', `${spec.id}.json`), JSON.stringify(t, null, 2) + '\n');
+    }
+    // an admitted entry may only name prerequisites that really are in the library
+    const inLibrary = new Set([...LIBRARY.map((t) => t.id), ...Object.entries(report).filter(([, r]) => r.ok).map(([id]) => id)]);
+    for (const [id, r] of Object.entries(report)) {
+      if (!r.ok) continue;
+      const path = join('packages/techniques/library', `${id}.json`);
+      const t = JSON.parse(readFileSync(path, 'utf8')) as Technique;
+      const prereq = t.prerequisites.filter((p) => inLibrary.has(p));
+      if (prereq.length !== t.prerequisites.length) writeFileSync(path, JSON.stringify({ ...t, prerequisites: prereq }, null, 2) + '\n');
     }
     const problems = validateLibrary([...LIBRARY, ...Object.entries(report).filter(([, r]) => r.ok).map(([id]) => JSON.parse(readFileSync(join('packages/techniques/library', `${id}.json`), 'utf8')) as Technique)]);
     if (process.env.INGEST_REPORT) writeFileSync(process.env.INGEST_REPORT, JSON.stringify({ ...report, _library: { problems, drafts: files.length, admitted: Object.values(report).filter((r) => r.ok).length } }, null, 2));

@@ -1,0 +1,114 @@
+{
+  "id": "voice-leading.contrary-motion",
+  "version": 1,
+  "name": "Contrary motion between the outer voices",
+  "category": "voice-leading",
+  "summary": "Move the soprano and bass in opposite directions to maintain linear voice independence and prevent parallel perfect intervals.",
+  "description": "In four-part chorale writing, the outer voices (soprano and bass) form the primary structural framework of the counterpoint. Contrary motion occurs when the soprano ascends as the bass descends, or vice versa. This directional opposition naturally eliminates prohibited parallel fifths and octaves while giving both outer lines a distinct melodic profile. Employing contrary motion is one of the most effective strategies for achieving balance and voice independence in common-practice harmonizations.",
+  "whenToUse": "Use contrary motion when connecting root-position triads or approaching major structural points such as cadences, particularly when both outer voices move simultaneously by step or leap.",
+  "howToApply": [
+    "Identify the intended melodic direction of the soprano line across a chord transition.",
+    "Direct the bass line in the opposite direction (e.g., if the soprano ascends, lead the bass downward).",
+    "Fill in the alto and tenor voices to complete each triad while maintaining standard voice ranges and spacing.",
+    "Verify that no parallel fifths or octaves are created between any pair of voices.",
+    "Ensure both soprano and bass maintain natural melodic contours without unnecessary or awkward leaps."
+  ],
+  "impact": "Creates clear structural separation between the outer lines, giving the harmony a balanced, stable contrapuntal foundation.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "hidden-perfects",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Clean contrary motion across I-IV-V-I progression",
+      "kind": "good",
+      "notation": "S: E5q F5q D5q C5q\nA: G4q A4q G4q G4q\nT: E4q C4q B3q E4q\nB: C4q F3q G3q C4q",
+      "commentary": "The soprano and bass move in opposite pitch directions on every beat (E5->F5 up while C4->F3 down; F5->D5 down while F3->G3 up; D5->C5 down while G3->C4 up). All inner voices move smoothly without any parallel fifths or octaves.",
+      "detects": [
+        "chord:I",
+        "chord:IV",
+        "chord:V"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Parallel outer voices creating forbidden octaves",
+      "kind": "bad",
+      "notation": "S: C5q D5q E5q C5q\nA: G4q A4q G4q G4q\nT: E4q F4q E4q E4q\nB: C3q D3q E3q C3q",
+      "commentary": "The soprano and bass move in identical parallel motion (C3-C5 to D3-D5 to E3-E5), causing severe parallel octave violations between the outer voices.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "chorale"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "voice-leading.avoid-parallel-perfects"
+  ],
+  "related": [],
+  "tags": [
+    "contrary-motion",
+    "outer-voices",
+    "voice-leading",
+    "counterpoint",
+    "chorale",
+    "common-practice",
+    "harmony"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Contrary motion eliminates consecutive perfect intervals between outer voices and strengthens their perceptual independence.",
+    "emotions": [
+      {
+        "emotion": "stability",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Smooth contrapuntal voice-leading increases perceived harmonic stability and balance (S3)."
+      }
+    ],
+    "dependsOn": [
+      "voice-leading",
+      "outer-voice-contour"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

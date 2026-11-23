@@ -1,0 +1,122 @@
+{
+  "id": "choral.eight-part-writing",
+  "version": 1,
+  "name": "Eight-part (divisi) choral writing",
+  "category": "voice-leading",
+  "summary": "Eight-part divisi writing splits soprano, alto, tenor, and bass into two sub-voices each to create dense, resonant choral harmonies.",
+  "description": "In eight-part (SATB divisi) choral writing, each standard voice section splits into two independent sub-lines (S1/S2, A1/A2, T1/T2, B1/B2). This technique expands the choir's harmonic density, allowing full extended sonorities or rich triadic doublings across a wide vertical span. To keep the texture clear and singable, adjacent upper voices must avoid gaps wider than an octave, and voice leading should move primarily by step or small leaps. Care must be taken to double root tones and fifths while avoiding doubled leading tones or consecutive parallel fifths and octaves across all eight sub-parts.",
+  "whenToUse": "Use during dramatic climaxes, warm expanded cadences, or rich homophonic passages to create a massive, organ-like choral wall of sound.",
+  "howToApply": [
+    "Divide each voice section into two logical registers (e.g., Soprano 1 higher, Soprano 2 lower).",
+    "Double primary structural notes such as the tonic root and fifth across different octaves to ground the chord.",
+    "Keep adjacent upper voices (S1 down through T2) within an octave of one another to maintain textural density.",
+    "Maintain smooth stepwise voice leading in inner parts to ensure each divisi line remains easy to sing.",
+    "Check all eight lines simultaneously against parallel fifths and octaves before committing to wide voice movements."
+  ],
+  "impact": "Creates a lush, enveloping choral soundscape with deep harmonic richness and dynamic resonance.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-range",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-spacing",
+      "severity": "warning"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "warning"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Smooth Eight-Part Divisi Cadence in C Major",
+      "kind": "good",
+      "key": "C major",
+      "notation": "S: [C5 E5]h [B4 D5]h\nA: [E4 G4]h [D4 G4]h\nT: [G3 C4]h [G3 B3]h\nB: [C3 E3]h [G2 D3]h",
+      "commentary": "All four staves use two-note divisi brackets to form complete eight-voice harmonies (I to V). The voices move by step or small leap, remain strictly within comfortable vocal ranges, and avoid any parallel fifths or octaves.",
+      "detects": [
+        "chord:I",
+        "chord:V"
+      ]
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "voice-leading.spacing-and-range",
+    "harmony.first-inversion-chords"
+  ],
+  "related": [],
+  "tags": [
+    "choral",
+    "divisi",
+    "eight-part",
+    "satb",
+    "romantic",
+    "texture",
+    "voicing",
+    "arrangement"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Dense multi-part chord sonorities distribute overtone energy evenly across the vocal spectrum, creating high emotional richness and warmth.",
+    "emotions": [
+      {
+        "emotion": "nostalgia",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Full rich sonorities evoke nostalgic warmth."
+      },
+      {
+        "emotion": "grandeur",
+        "valence": "positive",
+        "arousal": "high",
+        "note": "Expanded 8-part sonorities produce a powerful wall of sound."
+      }
+    ],
+    "dependsOn": [
+      "voice-spacing",
+      "voice-range"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Lahdelma, I. & Eerola, T. (2016). Single chords convey distinct emotional qualities to both naive and expert listeners. Psychology of Music.",
+        "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_48313",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

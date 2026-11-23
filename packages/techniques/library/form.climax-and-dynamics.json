@@ -1,0 +1,142 @@
+{
+  "id": "form.climax-and-dynamics",
+  "version": 1,
+  "name": "Shaping a climax",
+  "category": "form",
+  "summary": "Shaping a climax involves directing pitch, dynamics, harmonic tension, and texture toward a single peak before providing a controlled release.",
+  "description": "A well-crafted climax gives a musical phrase or section its ultimate sense of purpose and destination. The composer builds tension incrementally by elevating the melodic pitch, expanding harmonic dissonance, and thickening the texture. Reaching the peak often coincides with a strong harmonic arrival—such as a subdominant or cadential dominant—that briefly delays final resolution. Once the high point is achieved, the musical energy is gradually released through downward stepwise movement and harmonic relaxation.",
+  "whenToUse": "Use this technique at the emotional peak of a phrase, section, or movement to create a compelling dramatic arc in common-practice or Romantic music.",
+  "howToApply": [
+    "Establish a clear starting point in a lower register to leave headroom for melodic ascension.",
+    "Ascend stepwise or through small, controlled leaps in the primary soprano line toward the target peak note.",
+    "Increase harmonic tension as the peak approaches using subdominant or dominant harmonies.",
+    "Maintain appropriate voice spacing between upper voices (never exceeding an octave between soprano and alto) even as the soprano reaches its high point.",
+    "Step downward gradually after the climax note to release the accumulated tension into a cadence."
+  ],
+  "impact": "Creates a powerful sense of emotional drama and structural arrival. Raising the pitch height increases listener arousal, while building and resolving harmonic tension satisfies psychological expectations of stability.",
+  "constraints": [
+    {
+      "rule": "voice-spacing",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-range",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Smooth gradual ascent to a melodic climax",
+      "kind": "good",
+      "notation": "S: E4q G4q C5q F5q E5q D5q\nA: C4q E4q G4q A4q G4q F4q\nT: C4q C4q E4q C4q C4q B3q\nB: C3q C3q E3q F3q G3q G3q",
+      "commentary": "The soprano line climbs smoothly by small intervals to a high peak on F5 over IV, then steps down over a cadential 6/4 to V7. Voice spacing and ranges remain properly balanced throughout.",
+      "detects": [
+        "chord:I",
+        "chord:I6",
+        "chord:IV",
+        "chord:I64",
+        "chord:V7"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Climax ruined by excessive voice spacing",
+      "kind": "bad",
+      "notation": "S: C4q E4q G4q G5q E5q C5q\nA: C4q C4q C4q C4q C4q C4q\nT: G3q G3q G3q E3q G3q E3q\nB: C3q C3q C3q C3q C3q C3q",
+      "commentary": "On beat 4, the soprano leaps up to G5 while the alto remains static at C4. This creates a gap of a twelfth between soprano and alto, violating proper voice spacing and isolating the peak note from the supporting texture."
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.stepwise-contour"
+  ],
+  "related": [],
+  "tags": [
+    "climax",
+    "melodic-contour",
+    "tension",
+    "romantic",
+    "voice-leading",
+    "common-practice",
+    "phrase-structure"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Higher melodic pitch height directly elevates listener arousal, while introducing and resolving harmonic dissonance creates a dynamic balance between tension and relaxation.",
+    "emotions": [
+      {
+        "emotion": "excitement",
+        "valence": "positive",
+        "arousal": "high",
+        "note": "Elevated pitch height during the ascent increases physical and emotional arousal."
+      },
+      {
+        "emotion": "longing",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "Harmonic tension near the peak creates a poignant sense of yearning."
+      }
+    ],
+    "dependsOn": [
+      "pitch height",
+      "harmonic tension",
+      "voice spacing"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Lahdelma, I. & Eerola, T. (2016). Single chords convey distinct emotional qualities to both naive and expert listeners. Psychology of Music.",
+        "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_48313",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

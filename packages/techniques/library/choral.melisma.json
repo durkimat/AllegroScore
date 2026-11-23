@@ -1,0 +1,133 @@
+{
+  "id": "choral.melisma",
+  "version": 1,
+  "name": "Melisma",
+  "category": "melody",
+  "summary": "A melisma is a vocal technique where a single syllable of text is sung across multiple pitches, creating an expressive melodic flourish over steady harmonic support.",
+  "description": "Originating in plainchant and flowering throughout the Renaissance and Baroque eras, melismata highlight essential words, convey intense emotion, or celebrate structural climaxes. While one voice executes a rapid, decorative run, the supporting voices typically move at a slower tempo to provide clear harmonic stability. Smooth voice-leading—dominated by stepwise motion, passing tones, and neighbour tones—is essential to keep the melisma singing easily and sounding coherent. In common-practice music, melismata frequently lead directly into cadential points to ground the decorative movement.",
+  "whenToUse": "Use melismata to emphasize expressive text (such as 'gloria' or 'joy'), build emotional momentum before a cadence, or contrast an intricate vocal line against a homophonic choir.",
+  "howToApply": [
+    "Select an important word with an open vowel sound to sustain the melismatic run.",
+    "Draft a contoured melodic line for the primary voice using mostly stepwise motion.",
+    "Sustain or slow down the rhythm in the remaining voices to avoid textural clutter.",
+    "Ensure any melodic leaps inside the ornament are small and immediately resolved by step in the opposite direction.",
+    "Keep the active line strictly within the comfortable vocal range to prevent strain during fast motion.",
+    "Direct the melisma toward a clear structural target, such as an authentic cadence."
+  ],
+  "impact": "Creates a sense of virtuosic celebration and heightened emotion, drawing the listener's focus to a single elongated word while increasing perceived musical energy.",
+  "constraints": [
+    {
+      "rule": "melodic-leap",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-range",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Stepwise Soprano Melisma over Sustained Harmony",
+      "kind": "good",
+      "notation": "S: C5q D5e E5e F5e G5e F5e E5e D5h C5h\nA: G4w G4h G4h\nT: E4w D4h E4h\nB: C3w G2h C3h",
+      "commentary": "The soprano carries a fluent eighth-note melisma over stationary lower voices. The line moves strictly by step within the comfortable range, resolving cleanly to an authentic cadence.",
+      "detects": [
+        "chord:I",
+        "chord:V",
+        "nct:passing",
+        "cadence:authentic"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Erratic Leaps and Out-of-Range Melisma",
+      "kind": "bad",
+      "notation": "S: C5q C6e F4e G5e B4e E5e D5e D5h C5h\nA: G4w G4h G4h\nT: E4w D4h E4h\nB: C3w G2h C3h",
+      "commentary": "The soprano melisma features vocal range violations (reaching F4 below and C6 above the comfortable range) and severe unsingable leaps (an octave leap up to C6 followed by a compound leap down to F4), destroying the fluid vocal contour.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "baroque",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "choral.word-setting"
+  ],
+  "related": [],
+  "tags": [
+    "melisma",
+    "vocal",
+    "choral",
+    "flourish",
+    "ornamentation",
+    "baroque",
+    "renaissance",
+    "voice-leading"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Rapid stepwise note changes on a single vowel increase perceived musical energy and pitch height, elevating listener arousal while maintaining high tonal stability through clear underlying harmony.",
+    "emotions": [
+      {
+        "emotion": "joy",
+        "valence": "positive",
+        "arousal": "high",
+        "note": "Extending a major-mode cadence with decorative vocal motion elevates arousal and valence."
+      },
+      {
+        "emotion": "longing",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "Melismatic extensions on expressive pitch contours create tension and release."
+      }
+    ],
+    "dependsOn": [
+      "mode",
+      "pitch height",
+      "melodic contour"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

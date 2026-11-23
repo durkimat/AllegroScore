@@ -34,11 +34,22 @@ export function techniqueFitsStyle(t: Technique, style: string): boolean {
 }
 
 const STOP = new Set('a an and are as at be by for from in into is it of on or that the this to with make more less can you please how what why'.split(' '));
-const words = (s: string): string[] => s.toLowerCase().split(/[^a-z0-9#]+/).filter((w) => w.length > 1 && !STOP.has(w));
+/** A light stemmer so "suspensions", "crossed" and "crossing" meet "suspension" and "cross". */
+const stem = (w: string): string => (w.length > 4 ? w.replace(/(ings|ing|ed|es|s)$/, '') : w);
+const words = (s: string): string[] => s.toLowerCase().split(/[^a-z0-9#]+/).filter((w) => w.length > 1 && !STOP.has(w)).map(stem);
+const fieldWords = (t: Technique): Set<string> => new Set([...words(t.name), ...words(t.tags.join(' ')), ...words(t.summary), ...words(t.id.replace(/[.-]/g, ' '))]);
+/** How rare each word is across the library: a word in nearly every entry ("voice", "bass") says little, one in a few ("suspension") says a lot. */
+function rarity(library: Technique[]): (w: string) => number {
+  const df = new Map<string, number>();
+  for (const t of library) for (const w of fieldWords(t)) df.set(w, (df.get(w) ?? 0) + 1);
+  const n = Math.max(1, library.length);
+  return (w) => Math.max(0.15, Math.log((n + 1) / ((df.get(w) ?? 0) + 0.5)) / Math.log(n + 1));
+}
 
 /** Scores techniques against a query by overlap with name, tags, summary, category and description. Returns the best matches first. */
 export function selectTechniques(library: Technique[], query: Query, limit = 3): { technique: Technique; score: number }[] {
   const q = new Set(words(query.text ?? ''));
+  const rare = rarity(library);
   const scored: { technique: Technique; score: number }[] = [];
   for (const t of library) {
     if (query.includeDrafts === false && t.status === 'draft') continue;
@@ -50,9 +61,10 @@ export function selectTechniques(library: Technique[], query: Query, limit = 3):
     const fields: [string, number][] = [[t.name, 4], [t.tags.join(' '), 4], [t.id.replace(/[.-]/g, ' '), 3], [t.summary, 2], [t.category, 2], [t.description, 1]];
     for (const [text, weight] of fields) {
       const tokens = new Set(words(text));
-      for (const w of q) if (tokens.has(w)) score += weight;
+      for (const w of q) if (tokens.has(w)) score += weight * rare(w);
     }
     for (const tag of query.tags ?? []) if (t.tags.includes(tag)) score += 5;
+    score = Math.round(score * 100) / 100;
     for (const s of query.styles ?? []) if (t.styles.includes(s)) score += 2;
     if (query.style && techniqueFitsStyle(t, query.style)) score += 2;
     if (score > 0) scored.push({ technique: t, score });

@@ -1,0 +1,108 @@
+{
+  "id": "melody.sequence",
+  "version": 1,
+  "name": "Melodic sequence",
+  "category": "melody",
+  "summary": "A composition technique where a short melodic motif is immediately repeated at higher or lower pitch levels, driving harmonic momentum and directional travel.",
+  "description": "A melodic sequence takes an initial musical phrase (the pattern) and transposes it step-by-step upward or downward, establishing a strong sense of continuity and trajectory. Most commonly, the supporting harmony transposes in tandem, such as following a circle-of-fifths progression. Diatonic sequences remain within the host key, while chromatic or modulating sequences push toward new tonal centers. Because the listener quickly grasps the recurring motif, sequences serve as ideal engines for transitional passages, thematic developments, and climactic builds.",
+  "whenToUse": "Use a sequence during developmental sections, modulations, or transitional build-ups to generate momentum and purposeful movement. Avoid overextending sequences past three or four repetitions, as excessive repetition can make the structure feel mechanical.",
+  "howToApply": [
+    "Craft a concise, recognizable melodic motif (typically 1 to 2 beats or bars in length) in the lead voice.",
+    "Choose a transposition interval pattern, such as descending by step or moving around the circle of fifths.",
+    "Harmonize the initial motif using standard counterpoint and voice leading.",
+    "Transpose both the melody and its supporting harmony to the next sequential pitch level.",
+    "Maintain consistent voice-leading intervals between iterations to avoid parallel fifths and octaves.",
+    "Break the sequence after 2-4 iterations by leading into a clear cadential formula."
+  ],
+  "impact": "Gives the listener a strong feeling of purposeful direction, expectation, and momentum as the familiar pattern unfolds predictably across new pitch levels.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A falling-third figure repeated a step higher each time",
+      "kind": "good",
+      "notation": "S: E5q C5q F5q D5q G5q E5q A5q F5q\nA: G4h A4h B4h C5h\nT: C4h E4h D4h F4h\nB: C3h F2h G2h A2h",
+      "commentary": "The soprano figure (down a third, then up a fourth) is heard four times, each one a step higher than the last, while the other voices follow the rising harmony.",
+      "key": "C major"
+    },
+    {
+      "title": "Parallel Sequence with Voice-Leading Errors",
+      "kind": "bad",
+      "notation": "S: E5q F5q D5q E5q C5q D5q B4q C5q\nA: C5q D5q B4q C5q A4q B4q G4q A4q\nT: G4q A4q F4q G4q E4q F4q D4q E4q\nB: C4q D4q B3q C4q A3q B3q G3q A3q",
+      "commentary": "Transposing all four voices in parallel motion creates severe parallel octaves between the Bass and Soprano (C4-E5 to D4-F5) and parallel fifths between the Bass and Tenor (C4-G4 to D4-A4).",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.stepwise-contour"
+  ],
+  "related": [],
+  "tags": [
+    "sequence",
+    "melodic-sequence",
+    "baroque",
+    "counterpoint",
+    "circle-of-fifths",
+    "voice-leading",
+    "motif",
+    "development"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Sequential repetition engages the brain's pattern-recognition mechanisms, allowing the listener to anticipate the next harmonic step and experience a satisfying sense of logical motion.",
+    "emotions": [
+      {
+        "emotion": "momentum",
+        "valence": "positive",
+        "arousal": "high",
+        "note": "Predictable transpositions build architectural drive and energy."
+      },
+      {
+        "emotion": "anticipation",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "The listener quickly forecasts the destination of the repeating pattern."
+      }
+    ],
+    "dependsOn": [
+      "clear melodic motif",
+      "consistent transposition interval"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
+}

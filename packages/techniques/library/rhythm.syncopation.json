@@ -1,0 +1,107 @@
+{
+  "id": "rhythm.syncopation",
+  "version": 1,
+  "name": "Syncopation",
+  "category": "rhythm",
+  "summary": "Syncopation deliberately shifts rhythmic emphasis away from strong beats onto weak beats or offbeats, creating momentum and metric tension.",
+  "description": "Syncopation occurs when an accent, note entrance, or held duration lands off the primary metric pulse. By placing longer notes on weak subdivisions or tying notes across strong downbeats, the anticipated metric pulse is momentarily displaced. This generates an engaging friction between the listener's internal pulse expectation and the actual surface rhythm. When applied in counterpoint, syncopating one voice against steady quarter-note movement in others adds vitality and linear independence.",
+  "whenToUse": "Use syncopation to inject energy into dynamic passages, avoid rhythmic monotony, or build rhythmic drive leading into structural cadence points. It is fundamental in jazz, popular music, romantic dance forms, and lively contrapuntal textures.",
+  "howToApply": [
+    "Maintain a clear, grounding pulse in at least one background voice.",
+    "Initiate an offbeat entrance on a weak subdivision such as an eighth-note offbeat.",
+    "Extend or tie the offbeat note across the next strong beat boundary.",
+    "Ensure syncopated melodic steps or leaps remain smooth and vocal to avoid awkward transitions.",
+    "Resolve the syncopated duration cleanly back onto a steady beat to re-establish metric clarity."
+  ],
+  "impact": "Syncopation creates a psychological feeling of lift and forward momentum by withholding expected strong-beat accents, heightened through active rhythmic tracking by the listener.",
+  "constraints": [
+    {
+      "rule": "melodic-leap",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-range",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Smooth Soprano Offbeat Syncopation",
+      "kind": "good",
+      "notation": "S: C5q E5e G5q~ G5e E5q\nA: G4q C5q B4q C5q\nT: E4q F4q D4q C4q\nB: C3q A2q G2q C3q",
+      "commentary": "The soprano enters on the offbeat of beat 2 (E5e to G5q~) and holds across beat 3 before resolving on beat 4. All voices remain comfortably in range and melodic motion stays within safe vocal leap limits.",
+      "key": "C major"
+    },
+    {
+      "title": "Syncopation with Excessive Leap and Out-of-Range Pitch",
+      "kind": "bad",
+      "notation": "S: C5q E5e C6q~ C6e E5q\nA: G4q C5q B4q C5q\nT: E4q F4q D4q C4q\nB: C3q A2q G2q C3q",
+      "commentary": "The soprano leaps a major 6th off the beat up to C6, violating both melodic-leap guidelines for smooth line writing and exceeding the standard soprano comfortable range (C5-G5).",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "romantic",
+    "jazz",
+    "popular"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [],
+  "tags": [
+    "syncopation",
+    "rhythm",
+    "offbeat",
+    "accent",
+    "tie",
+    "groove",
+    "counterpoint"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Offbeat stresses displace metric expectations, generating rhythmic tension that resolves when the pulse realigns with strong beat arrivals.",
+    "emotions": [
+      {
+        "emotion": "energy",
+        "valence": "positive",
+        "arousal": "high",
+        "note": "Driven by offbeat anticipations and rhythmic momentum."
+      },
+      {
+        "emotion": "playfulness",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Characteristic of syncopated dance and jazz grooves."
+      }
+    ],
+    "dependsOn": [
+      "tempo",
+      "clarity of underlying pulse",
+      "texture density"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
+}

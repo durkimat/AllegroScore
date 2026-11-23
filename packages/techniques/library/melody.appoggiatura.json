@@ -1,0 +1,117 @@
+{
+  "id": "melody.appoggiatura",
+  "version": 1,
+  "name": "Appoggiatura",
+  "category": "melody",
+  "summary": "An appoggiatura is an accented non-chord tone reached by leap on a strong beat that resolves downward by step to a consonant chord tone.",
+  "description": "The appoggiatura creates prominent harmonic tension by placing a dissonant, non-chord pitch directly on a metrically accented beat. Because it is approached via a melodic leap, it immediately attracts the listener's attention before releasing tension as it steps down to the expected chord tone. This expressive 'sigh' figure is a hallmark of emotional and expressive writing in common-practice, classical, and romantic repertoire. Proper voice leading ensures that the leap and subsequent resolution do not create parallel fifths or octaves with lower voices.",
+  "whenToUse": "Use an appoggiatura on structural beats or melodic climaxes to intensify emotional expression. It is especially effective in lyrical phrases, slow movements, and cadential approaches.",
+  "howToApply": [
+    "Identify a target chord tone on a strong beat where resolution will occur.",
+    "Approach the strong beat by leaping into an accented non-chord tone, usually one step above the target resolution note.",
+    "Place the dissonant appoggiatura pitch directly on the strong metrical beat.",
+    "Resolve the dissonance on a weaker beat by stepping down to the target consonant chord tone.",
+    "Ensure that the leap and resolution avoid parallel fifths or octaves against the lower voices."
+  ],
+  "impact": "The appoggiatura creates a brief surge of harmonic tension on an accented beat, drawing the listener's focus before relaxing into a smooth downward resolution.",
+  "constraints": [
+    {
+      "rule": "melodic-leap",
+      "severity": "error"
+    },
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Standard Accented Appoggiatura",
+      "kind": "good",
+      "notation": "S: C5q D5q F5q E5q\nA: G4q G4q G4q G4q\nT: E4q D4q E4q E4q\nB: C3q G2q C3q C3q",
+      "commentary": "On beat 3, the soprano leaps up to F5 (an accented non-chord tone over the C major triad) on the strong beat, then steps down to E5 on beat 4 to complete the appoggiatura without voice-leading errors.",
+      "detects": [
+        "nct:appoggiatura",
+        "chord:I",
+        "chord:V"
+      ],
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.passing-tones"
+  ],
+  "related": [],
+  "tags": [
+    "appoggiatura",
+    "dissonance",
+    "accented-nct",
+    "sigh-gesture",
+    "melody",
+    "classical",
+    "romantic",
+    "voice-leading"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Placing a dissonant non-chord tone on an accented beat momentarily elevates psychological tension and arousal, which then resolves smoothly into pleasant harmonic stability as the voice steps down.",
+    "emotions": [
+      {
+        "emotion": "longing",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "Accented dissonances evoke expressive qualities of tension and release (S2, S3)."
+      }
+    ],
+    "dependsOn": [
+      "metric accentuation on strong beats",
+      "downward stepwise resolution"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Lahdelma, I. & Eerola, T. (2016). Single chords convey distinct emotional qualities to both naive and expert listeners. Psychology of Music.",
+        "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_48313",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

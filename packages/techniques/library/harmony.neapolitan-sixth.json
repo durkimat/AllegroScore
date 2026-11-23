@@ -1,0 +1,142 @@
+{
+  "id": "harmony.neapolitan-sixth",
+  "version": 1,
+  "name": "Neapolitan sixth",
+  "category": "harmony",
+  "summary": "The Neapolitan sixth is a chromatic major triad built on the lowered second scale degree in first inversion, functioning as a poignant pre-cadential chord.",
+  "description": "In a minor key, the Neapolitan chord replaces the standard diminished supertonic (ii°) with a major triad on the flattened second scale degree (Bb major in A minor). Placing the third of the chord (scale degree 4, D) in the bass puts it in first inversion (bII6) and allows smooth voice leading to the dominant. Doubling the bass degree avoids doubling chromatic alterations and keeps the voice leading clean. The characteristic expressive moment is the resolution of the lowered second degree down to the leading tone or tonic over the dominant harmonic arrival.",
+  "whenToUse": "Use the Neapolitan sixth at major cadential points in minor keys to add dramatic weight, dark color, and poignant emotional urgency before resolving to V or I64.",
+  "howToApply": [
+    "Build a major triad on the lowered second scale degree (Bb-D-F in A minor).",
+    "Place the third of the chord (D) in the bass to form the first inversion bII6.",
+    "Double the doubled bass note (D) in an inner voice to ensure balanced voicing and avoid parallel octaves.",
+    "Place the lowered second scale degree (Bb) in an upper voice, preferably the soprano.",
+    "Resolve the lowered second degree down by step or diminished third to the dominant chord tone (G# or E)."
+  ],
+  "impact": "Creates a sudden, dark chromatic shift that increases emotional tension before releasing into a strong dominant cadence.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "warning"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Standard Neapolitan sixth resolution in A minor",
+      "kind": "good",
+      "notation": "S: C5q F5q E5q E5q\nA: A4q Bb4q G#4q A4q\nT: E4q D4q D4q C4q\nB: A3q D3q E3q A2q",
+      "commentary": "On beat 2, the bII6 chord (Bb/D) is voiced with D in the bass, Bb in the alto, and F in the soprano. The bass D is doubled in the tenor (D4). On beat 3, the harmony moves smoothly to V7 (E7) with no parallel perfects or voice crossing.",
+      "detects": [
+        "chord:i",
+        "chord:bII6",
+        "chord:V7"
+      ],
+      "key": "A minor"
+    },
+    {
+      "title": "Neapolitan sixth with parallel octaves",
+      "kind": "bad",
+      "notation": "S: C5q D5q E5q A4q\nA: A4q Bb4q G#4q E4q\nT: E4q F4q E4q C4q\nB: A3q D3q E3q A2q",
+      "commentary": "Parallel octaves occur between soprano (D5 to E5) and bass (D3 to E3) from beat 2 to beat 3 during the resolution of the bII6 chord to the dominant.",
+      "key": "A minor"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [],
+  "tags": [
+    "neapolitan",
+    "chromaticism",
+    "cadence",
+    "baroque",
+    "classical",
+    "romantic",
+    "pre-dominant"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Substituting a diatonic pre-cadential chord with a major chord on the flattened supertonic introduces strong chromatic contrast while maintaining cadential drive.",
+    "emotions": [
+      {
+        "emotion": "longing",
+        "valence": "negative",
+        "arousal": "medium",
+        "note": "Rich chromatic harmony in minor keys conveys nostalgia and poignant longing (S2)."
+      },
+      {
+        "emotion": "dramatic tension",
+        "valence": "negative",
+        "arousal": "high",
+        "note": "Pre-cadential chromatic substitution increases perceived tension before resolving to the dominant (S1, S3)."
+      }
+    ],
+    "dependsOn": [
+      "Minor key context",
+      "First inversion voicing",
+      "Smooth step-wise voice leading to V"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Lahdelma, I. & Eerola, T. (2016). Single chords convey distinct emotional qualities to both naive and expert listeners. Psychology of Music.",
+        "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_48313",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

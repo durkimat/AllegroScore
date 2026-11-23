@@ -1,0 +1,122 @@
+{
+  "id": "melody.anticipation",
+  "version": 1,
+  "name": "Anticipation",
+  "category": "melody",
+  "summary": "An anticipation is an unaccented non-chord tone sounded early on a weak beat that previews a pitch of the incoming chord.",
+  "description": "The anticipation creates a brief, temporary dissonance against the current prevailing harmony before resolving into a consonance when the rest of the ensemble moves to the target chord. Most commonly found at cadences in common-practice voice leading, it typically approaches the target pitch by step and then repeats or holds that same pitch as the harmony changes underneath it. Because it introduces the target note ahead of schedule, it provides rhythmic momentum and signals the upcoming cadence to the listener.",
+  "whenToUse": "Use at phrase endings and cadences to add rhythmic drive and decorative elegance to the primary melodic line just before harmonic resolution.",
+  "howToApply": [
+    "Identify a harmonic arrival point, such as a V to I authentic cadence.",
+    "Sustain the main harmony on the preceding beat across the supporting lower voices.",
+    "In the lead voice (usually soprano), step down or up to the upcoming chord tone on a weak beat or sub-beat.",
+    "Hold or re-strike that same pitch on the strong beat as the other voices resolve into the target chord.",
+    "Ensure the voice leading into the anticipation note is smooth and stepwise to prevent awkward melodic leaps.",
+    "Maintain independent voice leading in the lower parts to avoid parallel fifths or octaves with the anticipated pitch."
+  ],
+  "impact": "It briefly heightens tension by introducing a premature pitch against the old chord, creating forward expectation that resolves cleanly on the structural beat.",
+  "constraints": [
+    {
+      "rule": "melodic-leap",
+      "severity": "error"
+    },
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Standard Stepwise Anticipation at an Authentic Cadence",
+      "kind": "good",
+      "notation": "S: D5q C5q C5h\nA: G4h G4h\nT: D4h E4h\nB: G3h C3h",
+      "commentary": "The soprano steps smoothly down from D5 to C5 on beat 2 over a V harmony. On beat 3, the lower voices resolve to I while the soprano holds the anticipated pitch C5.",
+      "detects": [
+        "cadence:authentic",
+        "chord:V",
+        "chord:I"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Anticipation Creating Parallel Octaves",
+      "kind": "bad",
+      "notation": "S: D5q C5q C5h\nA: G4h G4h\nT: D4h E4h\nB: D3q C3q C3h",
+      "commentary": "The bass moves in parallel octaves with the soprano's anticipation (D3-D5 moving to C3-C5 on beat 2), violating the prohibition against parallel perfect intervals.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.passing-tones"
+  ],
+  "related": [],
+  "tags": [
+    "anticipation",
+    "non-chord-tone",
+    "cadence",
+    "counterpoint",
+    "voice-leading",
+    "common-practice",
+    "ornamentation"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "The unaccented dissonance briefly alters harmonic tension right before the cadence, enhancing the listener's perception of harmonic arrival.",
+    "emotions": [
+      {
+        "emotion": "anticipation",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Creates forward momentum and pleasant expectation at a cadential point."
+      }
+    ],
+    "dependsOn": [
+      "stepwise-approach",
+      "cadential-context"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

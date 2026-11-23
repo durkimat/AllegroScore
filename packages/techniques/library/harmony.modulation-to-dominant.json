@@ -1,0 +1,113 @@
+{
+  "id": "harmony.modulation-to-dominant",
+  "version": 1,
+  "name": "Modulating to the dominant",
+  "category": "harmony",
+  "summary": "A modulation technique where a shared triad between the initial key and the dominant key acts as a bridge, confirmed by an authentic cadence in the new key.",
+  "description": "Modulating to the dominant (a perfect fifth above the tonic) is the central structural modulation in classical tonal music. The transition relies on a pivot chord—a triad that naturally belongs to both the starting key and the target key. Following the pivot chord, the dominant seventh of the new key introduces its chromatic leading tone, driving harmonic motion toward the new tonic. The modulation concludes with an authentic cadence to firmly establish the dominant as the new home key.",
+  "whenToUse": "Use this technique in binary forms, sonata expositions, or section transitions to move from the primary key to a brighter secondary key area.",
+  "howToApply": [
+    "Establish the home key clearly using a tonic harmony.",
+    "Identify a pivot chord common to both keys, such as vi in C major acting as ii in G major.",
+    "Introduce the secondary dominant of the target key (V7/V in the main key) to supply the new key's chromatic leading tone.",
+    "Resolve the newly introduced leading tone upward by half step into the new tonic root or third.",
+    "Confirm the new key center with a standard authentic cadence."
+  ],
+  "impact": "Lifts the tonal center a fifth higher, creating a sense of increased brightness, emotional elevation, and forward momentum.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "leading-tone",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Smooth modulation from C major to G major via pivot chord",
+      "kind": "good",
+      "notation": "S: C5q C5q A4q B4q\nA: G4q A4q F#4q G4q\nT: E4q E4q C4q B3q\nB: C3q A2q D3q G2q",
+      "commentary": "The A minor chord on beat 2 functions as the pivot chord (vi in C major, ii in G major). Beat 3 introduces D7 with F#4 (the new leading tone of G major), which resolves step-wise up to G4 on beat 4, confirming G major.",
+      "detects": [
+        "chord:I",
+        "chord:vi",
+        "chord:V7/V",
+        "chord:V"
+      ],
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.secondary-dominant"
+  ],
+  "related": [],
+  "tags": [
+    "modulation",
+    "dominant",
+    "pivot-chord",
+    "classical",
+    "common-practice",
+    "tonal-structure",
+    "cadence"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Modulating to the dominant raises the harmonic center of gravity and introduces a sharp chromatic pitch, producing a perception of higher energy and positive valence.",
+    "emotions": [
+      {
+        "emotion": "brightening",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Elevating the key by a fifth creates a noticeable boost in musical energy and perceptual brightness."
+      }
+    ],
+    "dependsOn": [
+      "clear pivot chord",
+      "proper resolution of the new leading tone",
+      "confirming cadence"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

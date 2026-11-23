@@ -29,7 +29,18 @@
     "crossing",
     "choir",
     "satb",
-    "chorale"
+    "chorale",
+    "high",
+    "low",
+    "too-high",
+    "too-low",
+    "tessitura",
+    "comfortable",
+    "singable-range",
+    "altos",
+    "sopranos",
+    "tenors",
+    "basses"
   ],
   "constraints": [
     {

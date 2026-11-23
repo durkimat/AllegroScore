@@ -1,0 +1,119 @@
+{
+  "id": "harmony.pedal-point",
+  "version": 1,
+  "name": "Pedal point",
+  "category": "harmony",
+  "summary": "A pedal point sustains or repeats a single pitch in the bass while upper voices move through changing harmonies, building tension that releases when the harmony realigns with the bass note.",
+  "description": "A pedal point holds a foundational pitch—most commonly the dominant or tonic—in the lowest voice while the upper voices navigate a series of changing chords. As upper harmonies move away from the sustained bass note, dissonance accumulates between the upper chords and the stationary foundation. This harmonic friction creates a strong pull toward resolution, which arrives when the upper voices return to a chord consonant with the pedal. Widely used in Baroque organ music and fugal codas as well as Romantic orchestral climaxes, pedal points anchor complex linear motion within a clear tonal framework.",
+  "whenToUse": "Use a pedal point during fugal codas, major section transitions, or climactic approach passages where you want to prolong a single functional harmonic region while maintaining momentum in the upper voices.",
+  "howToApply": [
+    "Choose a sustained bass pitch, typically scale degree 1 (tonic) or scale degree 5 (dominant).",
+    "Assign the pedal pitch a long duration (such as a whole note or tied notes) or a continuous rhythmic pattern.",
+    "Begin upper voices with a chord that is consonant with the pedal note.",
+    "Move upper voices through neighboring or passing harmonies that create controlled dissonance against the static bass.",
+    "Resolve upper voices to a final chord consonant with the pedal pitch to complete the harmonic arc.",
+    "Verify that moving upper voices avoid parallel fifths, parallel octaves, and voice crossing."
+  ],
+  "impact": "It creates a dramatic interplay between grounding stability and harmonic movement. Listeners experience mounting tension as moving upper chords clash against the static bass, followed by satisfying emotional release upon resolution.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Dominant Pedal Point in C Major",
+      "kind": "good",
+      "key": "C major",
+      "notation": "S: C5q D5q B4q C5q\nA: E4q F4q F4q E4q\nT: C4q C4q D4q C4q\nB: G3w",
+      "commentary": "The bass holds a G3 dominant pedal for four beats. Upper voices move away from the initial C major chord into dissonant passing harmonies before resolving smoothly back, maintaining correct voice leading throughout."
+    },
+    {
+      "title": "Pedal Point with Parallel Fifths",
+      "kind": "bad",
+      "key": "C major",
+      "notation": "S: D5q E5q B4q C5q\nA: G4q A4q F4q E4q\nT: B3q C4q D4q C4q\nB: G3w",
+      "commentary": "The soprano and alto voices move in parallel fifths (G4-D5 on beat 1 to A4-E5 on beat 2) over the sustained G3 bass pedal, violating parallel-perfects."
+    }
+  ],
+  "styles": [
+    "baroque",
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [],
+  "tags": [
+    "pedal-point",
+    "dominant-pedal",
+    "tonic-pedal",
+    "bass-line",
+    "counterpoint",
+    "harmony",
+    "baroque",
+    "voice-leading"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Holding a static bass pitch while upper voices shift creates dynamic fluctuations in consonance and dissonance, driving psychological tension until a consonant resolution arrives.",
+    "emotions": [
+      {
+        "emotion": "suspense",
+        "valence": "mixed",
+        "arousal": "high",
+        "note": "Dissonances clashing over the stationary bass heighten anticipation."
+      },
+      {
+        "emotion": "relief",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Realigning the upper harmony with the pedal pitch restores tonal balance."
+      }
+    ],
+    "dependsOn": [
+      "pedal note function",
+      "degree of dissonance in upper voices",
+      "duration of sustained pitch"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

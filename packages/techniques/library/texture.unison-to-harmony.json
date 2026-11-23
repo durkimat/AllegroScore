@@ -1,0 +1,128 @@
+{
+  "id": "texture.unison-to-harmony",
+  "version": 1,
+  "name": "Unison opening into harmony",
+  "category": "texture",
+  "summary": "Voices move in octave unison before fanning out into full multi-part harmony to mark a moment of expansion and dramatic arrival.",
+  "description": "Starting all voices in octave unison strips away harmonic complexity, focusing the listener's attention entirely on a single melodic line. As the melody reaches a key structural pivot, the voices diverge into independent harmonic parts, introducing chordal depth and fullness. This transition from single-dimension monophony to multi-voiced sonority provides a powerful dynamic and textural contrast. It is a standard device in Common-Practice and Romantic choral and orchestral music for launching themes or building climactic resolutions.",
+  "whenToUse": "Use this technique at the opening of a movement to establish a strong central theme, or at major structural transitions where a bare melodic idea expands into a rich chordal resolution.",
+  "howToApply": [
+    "Write a clear, focused melodic line shared across all four voices in octaves for the opening beats.",
+    "Identify the pivot note where the melodic phrase reaches its peak or harmonic turn.",
+    "At the transition point, branch soprano, alto, tenor, and bass into complete chord tones.",
+    "Maintain smooth step-wise motion or small leaps in the inner voices during the divergence.",
+    "Keep adjacent upper voices (soprano, alto, tenor) within an octave of each other to avoid wide gaps.",
+    "Ensure voices remain in register order so inner voices do not cross during the expansion."
+  ],
+  "impact": "The sharp contrast between bare monophony and rich four-part harmony creates a sudden perception of spatial breadth, warmth, and structural arrival.",
+  "constraints": [
+    {
+      "rule": "voice-spacing",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Clean octave unison expanding into plagal resolution",
+      "kind": "good",
+      "notation": "S: C5q D5q E5q F5q E5h\nA: C4q D4q E4q A4q G4h\nT: C4q D4q E4q F4q E4h\nB: C3q D3q E3q F3q C3h",
+      "commentary": "The phrase begins with three beats of octave unison on C-D-E across all four voices. On beat 4, the voices fan out into a complete F major triad (IV) before resolving smoothly into a C major triad (I). Upper voice spacing remains within an octave and no voices cross.",
+      "detects": [
+        "chord:IV",
+        "chord:I",
+        "cadence:plagal"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Unison opening with voice crossing and spacing errors upon expansion",
+      "kind": "bad",
+      "notation": "S: C5q D5q E5q F5q E5h\nA: C4q D4q E4q C4q G4h\nT: C4q D4q E4q F4q E4h\nB: C3q D3q E3q F3q C3h",
+      "commentary": "On beat 4, the alto drops to C4 while the soprano sings F5, creating a gap of 17 semitones that breaks upper voice-spacing rules. Additionally, the tenor (F4) leaps above the alto (C4), causing a voice-crossing error.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [],
+  "tags": [
+    "unison",
+    "texture",
+    "expansion",
+    "monophony",
+    "harmony",
+    "voice-leading",
+    "arrival"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Monophonic octave unison focuses auditory attention on melodic contour and pitch class, making the sudden influx of multi-frequency vertical harmony feel expansive and emotionally grounded.",
+    "emotions": [
+      {
+        "emotion": "awakeness",
+        "valence": "positive",
+        "arousal": "high",
+        "note": "The transition from bare unison to rich chordal harmony creates a striking dynamic boost."
+      },
+      {
+        "emotion": "warmth",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Full major triads following monophonic lines elicit pleasantness and stability (S1, S3)."
+      }
+    ],
+    "dependsOn": [
+      "smooth voice leading",
+      "proper upper-voice spacing",
+      "clear cadence at arrival"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

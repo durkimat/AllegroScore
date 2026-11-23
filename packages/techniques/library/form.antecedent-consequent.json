@@ -1,0 +1,125 @@
+{
+  "id": "form.antecedent-consequent",
+  "version": 1,
+  "name": "Question-and-answer phrases (period)",
+  "category": "form",
+  "summary": "A periodic structure pairs an unresolved antecedent phrase ending on a half cadence with a resolving consequent phrase ending on an authentic cadence.",
+  "description": "The question-and-answer period is a foundational structural unit in common-practice musical form. The first phrase (antecedent) sets up melodic and harmonic expectation, intentionally leaving the harmony open on a half cadence (V). The second phrase (consequent) begins similarly to or identically with the antecedent but modifies its ending to reach a firm authentic cadence (V-I). This symmetry creates a satisfying balance of musical dynamic tension followed by conclusive resolution.",
+  "whenToUse": "Use this structure when crafting main themes, song verses, or structural melodies that need clear phrase division and thematic symmetry. It works best in classical and early romantic styles where balance and clear formal hierarchy are desired.",
+  "howToApply": [
+    "Draft a 4-beat or 8-beat antecedent phrase that establishes a clear melodic profile in the tonic key.",
+    "Harmonize the end of the antecedent phrase with a half cadence (ending on V) to create an open, unresolved feeling.",
+    "Begin the consequent phrase with the same or closely parallel melodic motive as the antecedent.",
+    "Diverge in the final beats of the consequent phrase to lead toward a strong authentic cadence (V to I).",
+    "Check voice leading across both phrases to avoid parallel fifths/octaves and improper voice crossing."
+  ],
+  "impact": "The dynamic creates a narrative arc of expectation and fulfillment. The half cadence creates tension by leaving the dynamic open, while the subsequent authentic cadence satisfies the listener's expectation for tonal stability.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Parallel Period in C Major",
+      "kind": "good",
+      "notation": "S: E5q F5q D5h E5q F5q D5q C5q\nA: C5q C5q B4h C5q C5q B4q C5q\nT: G4q A4q G4h G4q A4q G4q G4q\nB: C3q F3q G3h C3q F3q G3q C3q",
+      "commentary": "The antecedent phrase (beats 1-4) moves I - IV - V, ending on an open half cadence. The consequent phrase (beats 5-8) repeats the initial thematic motive but concludes with a definitive V - I authentic cadence.",
+      "key": "C major"
+    },
+    {
+      "title": "Period with Parallel Octaves",
+      "kind": "bad",
+      "notation": "S: C5q D5q E5h C5q D5q D5q C5q\nA: G4q F4q G4h G4q F4q G4q E4q\nT: E4q D4q C4h E4q D4q B3q C4q\nB: C3q D3q C3h C3q D3q G3q C3q",
+      "commentary": "The outer voices move in parallel octaves between beat 1 (C3/C5) and beat 2 (D3/D5), violating voice-leading principles.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "classical",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.half",
+    "harmony.cadence.authentic"
+  ],
+  "related": [],
+  "tags": [
+    "period",
+    "antecedent",
+    "consequent",
+    "phrase-structure",
+    "cadence",
+    "classical",
+    "form",
+    "melody"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "The half cadence at the end of the antecedent creates an open harmonic state that heightens tension, which is subsequently resolved by the authentic cadence in major mode, boosting perceived stability and valence.",
+    "emotions": [
+      {
+        "emotion": "anticipation",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "Created by the open half cadence ending the antecedent phrase."
+      },
+      {
+        "emotion": "satisfaction",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Achieved when the consequent phrase completes the harmonic cycle with an authentic cadence."
+      }
+    ],
+    "dependsOn": [
+      "clear cadence differentiation",
+      "thematic similarity between phrases"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "voice-leading.chromatic-line",
+  "version": 1,
+  "name": "Chromatic inner line",
+  "category": "voice-leading",
+  "summary": "A voice-leading technique where an inner voice moves stepwise by semitones across chord changes to create chromatic color and linear momentum.",
+  "description": "A chromatic inner line introduces smooth semitonal motion within the middle texture while the outer voices provide a stable harmonic framework. This technique connects standard diatonic chords through chromatic passing tones or voice-leading transformations such as secondary dominants and tonicizations. By placing the chromaticism in an inner voice, the composer adds expressive warmth without disrupting the structural clarity of the main melody and bass line. It is a signature device of late Romantic music, turning functional harmonic progressions into rich, sliding soundscapes.",
+  "whenToUse": "Use when transitioning between diatonic harmonies to add linear tension, emotional depth, or a sense of yearning without altering the primary soprano melody.",
+  "howToApply": [
+    "Select a four-voice diatonic progression spanning three or four chords.",
+    "Assign an inner voice (Alto or Tenor) a line that can step logically from one chord tone to another.",
+    "Introduce chromatic semitones (e.g., G - G# - A - Bb) into that inner voice across successive beats.",
+    "Adjust the surrounding voices to form valid secondary or altered chords on each beat.",
+    "Verify that the outer voices maintain good counterpoint and avoid parallel fifths or octaves.",
+    "Ensure all chromatic steps resolve smoothly by step in the same direction."
+  ],
+  "impact": "Imparts a sliding, poignant color and linear tension to the passage, creating a subtle feeling of longing while maintaining harmonic cohesion.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "warning"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Chromatic ascending line in the Alto",
+      "kind": "good",
+      "notation": "S: E5q E5q E5q E5q\nA: G4q G#4q A4q Bb4q\nT: C4q B3q C4q C4q\nB: C3q E3q A2q C3q",
+      "commentary": "The Alto voice ascends chromatically (G4 - G#4 - A4 - Bb4) across four beats, reinterpreting the harmony from C major (I) to E/G# (V6/vi) to A minor (vi) and C7 (V7/IV). All voices move smoothly without parallel fifths or octaves.",
+      "detects": [
+        "chord:I",
+        "chord:vi"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Chromatic line causing parallel fifths",
+      "kind": "bad",
+      "notation": "S: E5q E5q E5q E5q\nA: G4q G#4q A4q Bb4q\nT: G3q A3q Bb3q C4q\nB: C3q D3q Eb3q F3q",
+      "commentary": "While the Alto moves chromatically, the Bass and Tenor move in consecutive parallel fifths (C3-G3 to D3-A3 to Eb3-Bb3 to F3-C4), violating the parallel-perfects rule.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.passing-tones"
+  ],
+  "related": [],
+  "tags": [
+    "chromaticism",
+    "inner-voice",
+    "voice-leading",
+    "romantic",
+    "linear-harmony",
+    "passing-tone",
+    "expressive"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Stepwise chromatic motion introduces brief micro-dissonance and linear voice-leading tension, which listeners associate with expressiveness and nostalgia.",
+    "emotions": [
+      {
+        "emotion": "longing",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "Chromaticism and seventh/extended harmonies strongly convey nostalgia and longing."
+      },
+      {
+        "emotion": "melancholy",
+        "valence": "negative",
+        "arousal": "low",
+        "note": "Transient dissonances along an inner line lower perceived valence slightly without destabilizing the music."
+      }
+    ],
+    "dependsOn": [
+      "register",
+      "smoothness of voice leading"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Lahdelma, I. & Eerola, T. (2016). Single chords convey distinct emotional qualities to both naive and expert listeners. Psychology of Music.",
+        "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_48313",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

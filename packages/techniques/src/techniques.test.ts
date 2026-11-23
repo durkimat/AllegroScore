@@ -97,10 +97,11 @@ describe('retrieval', () => {
     const harmonyOnly = selectTechniques(LIBRARY, { text: 'cadence', category: 'harmony' }, 10);
     expect(harmonyOnly.length).toBeGreaterThan(0);
     expect(harmonyOnly.every((r) => r.technique.category === 'harmony')).toBe(true);
-    expect(selectTechniques(LIBRARY, { text: 'cadence', category: 'melody' })).toEqual([]);
+    expect(selectTechniques(LIBRARY, { text: 'cadence', category: 'melody' }, 10).every((r) => r.technique.category === 'melody')).toBe(true);
     expect(selectTechniques(LIBRARY, { text: 'cadence', includeDrafts: false })).toEqual([]);
     expect(selectTechniques(LIBRARY, { tags: ['cadence'] }).length).toBeGreaterThan(0);
-    expect(selectTechniques(LIBRARY, { text: 'cadence', level: { curriculum: 'allegroscore', level: 'advanced' } })).toEqual([]);
+    expect(selectTechniques(LIBRARY, { text: 'cadence', level: { curriculum: 'allegroscore', level: 'advanced' } }, 20).every((r) => r.technique.levels.some((l) => l.level === 'advanced'))).toBe(true);
+    expect(selectTechniques(LIBRARY, { text: 'cadence', level: { curriculum: 'allegroscore', level: 'no-such-level' } })).toEqual([]);
   });
   it('renders compact prompt text with the id, version and how-to, and merges constraints with the strictest severity', () => {
     const t = LIBRARY.find((x) => x.id === 'suspension.4-3')!;
@@ -121,7 +122,7 @@ describe('style and trust in retrieval', () => {
     expect(techniqueFitsStyle(cadence, 'jazz')).toBe(false);
     const species = LIBRARY.find((t) => t.id === 'counterpoint.first-species')!;
     expect(techniqueFitsStyle(species, 'renaissance')).toBe(true);
-    expect(selectTechniques(LIBRARY, { text: 'cadence', style: 'jazz', strictStyle: true })).toEqual([]);
+    expect(selectTechniques(LIBRARY, { text: 'cadence', style: 'jazz', strictStyle: true }, 20).every((r) => techniqueFitsStyle(r.technique, 'jazz'))).toBe(true);
     expect(selectTechniques(LIBRARY, { text: 'cadence', style: 'baroque', strictStyle: true }).length).toBeGreaterThan(0);
     // without strictStyle a fit only ranks higher
     expect(selectTechniques(LIBRARY, { text: 'cadence', style: 'jazz' }).length).toBeGreaterThan(0);

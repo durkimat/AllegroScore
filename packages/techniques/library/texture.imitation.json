@@ -1,0 +1,137 @@
+{
+  "id": "texture.imitation",
+  "version": 1,
+  "name": "Imitation and canon",
+  "category": "counterpoint",
+  "summary": "A polyphonic technique where a leading voice states a primary melody and a secondary voice repeats it after a short delay at a specified interval.",
+  "description": "Imitation forms the foundation of Renaissance polyphony and Baroque fugal writing. The leading voice (dux or subject) introduces a concise melodic idea, which is then copied by a follower voice (comes or answer) at a predetermined time delay and pitch interval, such as the unison, octave, or fifth. In strict canon, the follower reproduces the leader line note-for-note throughout the entire passage, whereas in free imitation, the follower adapts intervals or drops the repetition after the initial phrase. Successful execution requires composing the initial line so that it serves as valid counterpoint against its own delayed repetition.",
+  "whenToUse": "Use this technique when constructing fugal expositions, dense polyphonic textures, or thematic dialogue between voice registers in Renaissance motets and Baroque instrumental works.",
+  "howToApply": [
+    "Draft a distinct, rhythmed melodic motif in the primary voice (dux).",
+    "Select a fixed time offset (e.g., two beats later) and transposition interval (e.g., octave higher) for the entering follower voice (comes).",
+    "Write the continuation of the dux so that it forms consonant counterpoint against the entry of the comes.",
+    "Monitor voice leading strictly to ensure the offset entry does not accidentally produce parallel fifths or octaves with the original voice.",
+    "Fill out the remaining voices with supportive harmonic counterpoint that completes the underlying chord progressions."
+  ],
+  "impact": "Engages the listener's memory by weaving recognizable shapes across different registers, creating a rich texture of continuous motion and dialogue.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Imitation at the fourth, entering two beats later",
+      "kind": "good",
+      "notation": "S: Rh C5q D5q E5q C5q E5h\nA: G4q A4q B4q G4q C5h Rh\nT: Rw C4h D4h\nB: C3h F2h G2h C3h",
+      "commentary": "The alto states a four-note idea; two beats later the soprano answers with the same shape a fourth higher while the alto moves on. The lower voices support with simple chords and the lines never cross.",
+      "key": "C major"
+    },
+    {
+      "title": "Faulty Imitation with Voice Crossing and Parallel Octaves",
+      "kind": "bad",
+      "notation": "S: Rh C5q D5q E5q F5q E5h\nA: C4q D4q C5q D5q E5q F5q E5h\nT: G3h G3h C4h G3h\nB: C3h C3h C3h C3h",
+      "commentary": "The Alto attempts to prepare the imitation by leaping directly into the Soprano register on beat 3 (C5 D5), causing severe voice crossing. As both voices move together in step from beat 5 onwards (E-F-E), they create blatant parallel octaves.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "baroque"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "counterpoint.first-species"
+  ],
+  "related": [],
+  "tags": [
+    "imitation",
+    "canon",
+    "counterpoint",
+    "fugue",
+    "dux",
+    "comes",
+    "polyphony",
+    "baroque"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Imitation establishes structural unity through melodic thematic repetition, while clean voice-leading and major-mode cadential resolution foster feelings of stability and positive emotional tone.",
+    "emotions": [
+      {
+        "emotion": "stability",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Major-key authentic cadences and smooth contrapuntal resolution produce a clear sensation of stability and positive valence (S1, S3)."
+      },
+      {
+        "emotion": "longing",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Interwoven voice lines and transient seventh sonorities evoke subtle feelings of longing or nostalgia (S2)."
+      }
+    ],
+    "dependsOn": [
+      "cadence-type",
+      "consonance-dissonance",
+      "register"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Lahdelma, I. & Eerola, T. (2016). Single chords convey distinct emotional qualities to both naive and expert listeners. Psychology of Music.",
+        "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_48313",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

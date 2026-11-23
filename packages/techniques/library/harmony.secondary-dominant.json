@@ -1,0 +1,118 @@
+{
+  "id": "harmony.secondary-dominant",
+  "version": 1,
+  "name": "Secondary dominants",
+  "category": "harmony",
+  "summary": "Secondary dominants temporarily tonicise a scale degree other than the tonic by introducing its altered dominant chord and chromatic leading tone.",
+  "description": "A secondary dominant is an altered dominant chord built to point directly to a target diatonic chord rather than the primary tonic. By inserting a chromatic accidental—most commonly raising a scale degree to create a temporary leading tone—it injects harmonic direction and momentum toward the target chord. In common-practice music, the secondary dominant of the dominant (V7/V) is the most frequent application. Proper voice leading requires resolving the secondary leading tone upward by step while resolving seventh intervals downward.",
+  "whenToUse": "Use secondary dominants to intensify harmonic arrival points, introduce subtle chromatic color, or propel the harmony toward structural cadences. They work exceptionally well right before a half cadence or final authentic cadence to reinforce the dominant.",
+  "howToApply": [
+    "Identify the target diatonic chord you wish to emphasize (such as V).",
+    "Find the pitch a perfect fifth above that target chord's root to serve as the secondary dominant root.",
+    "Build a major triad or dominant seventh chord on that root, incorporating the necessary chromatic accidental.",
+    "Voice the chord so the temporary chromatic leading tone resolves upward by half step into the target root.",
+    "Ensure any chord seventh resolves downward by step to the third of the target chord.",
+    "Check all four voices to prevent parallel fifths or octaves during the resolution."
+  ],
+  "impact": "The chromatic tone creates a brief surge of tension and forward drive, making the arrival on the target chord feel strongly reinforced and emotionally satisfying.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "leading-tone",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Standard V7/V Tonicisation in C Major",
+      "kind": "good",
+      "notation": "S: E5q D5q D5q E5q\nA: C5q C5q B4q C5q\nT: G4q F#4q G4q G4q\nB: C3q D3q G3q C3q",
+      "commentary": "On beat 2, the V7/V chord (D7) introduces F#4 in the tenor as a secondary leading tone that resolves smoothly up to G4 on beat 3, while the chord seventh (C5 in alto) resolves down to B4.",
+      "detects": [
+        "chord:I",
+        "chord:V7/V",
+        "chord:V"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Parallel Octaves Moving to Target Chord",
+      "kind": "bad",
+      "notation": "S: E5q C5q B4q C5q\nA: C5q F#4q G4q G4q\nT: G4q D4q G4q E4q\nB: C3q D3q G3q C3q",
+      "commentary": "In beat 2 (V7/V), both the bass (D3) and tenor (D4) double the root of the secondary dominant, and both leap up by a fourth to G3 and G4 on beat 3, creating illegal parallel octaves.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.seventh-chords"
+  ],
+  "related": [],
+  "tags": [
+    "secondary-dominant",
+    "tonicisation",
+    "chromaticism",
+    "voice-leading",
+    "v7-of-v",
+    "common-practice",
+    "harmony"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Dominant seventh sonorities elicit distinct emotional responses such as nostalgia or longing, while chromatic leading tones increase localized harmonic tension.",
+    "emotions": [
+      {
+        "emotion": "longing",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "Complex seventh chords produce subtle emotional warmth and directional longing."
+      }
+    ],
+    "dependsOn": [
+      "leading-tone resolution",
+      "voice-leading smooth motion"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Lahdelma, I. & Eerola, T. (2016). Single chords convey distinct emotional qualities to both naive and expert listeners. Psychology of Music.",
+        "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_48313",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

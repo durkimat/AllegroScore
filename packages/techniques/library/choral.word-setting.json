@@ -1,0 +1,101 @@
+{
+  "id": "choral.word-setting",
+  "version": 1,
+  "name": "Setting words: stress and rhythm",
+  "category": "melody",
+  "summary": "Align natural spoken word stresses with metrically strong beats or longer note durations to achieve clear, natural vocal declamation.",
+  "description": "Text setting bridges spoken language and musical rhythm by matching linguistic accents with musical emphasis. Accented or primary syllables in speech sound most natural when placed on downbeats, strong beat divisions, or held for longer durations (agogic accents). Unstressed syllables fit best on weak beats or shorter note values, using one note per syllable by default. Distorting these natural speech patterns creates awkward declamation that obscures word meaning for the listener.",
+  "whenToUse": "Use whenever composing vocal or choral music to ensure text intelligibility and natural vocal phrasing across sacred, secular, or dramatic contexts.",
+  "howToApply": [
+    "Speak the text aloud at a normal conversational pace to identify primary stressed and unstressed syllables.",
+    "Assign main stressed syllables to strong downbeats or agogically longer note values.",
+    "Place unstressed passing syllables on weak beats or shorter subdivisions.",
+    "Keep a syllabic baseline (one note per syllable) for narrative clarity before introducing any decorative melismas.",
+    "Ensure vocal lines move in comfortable, step-wise intervals so rhythmic stress is not undermined by erratic vocal leaps."
+  ],
+  "impact": "Improves text intelligibility and vocal comfort, allowing listeners to effortless comprehend the lyrics while feeling an organic synthesis between language and melody.",
+  "constraints": [
+    {
+      "rule": "melodic-leap",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Natural syllabic declamation with correct metric stress",
+      "kind": "good",
+      "notation": "S: C5q D5e B4e C5h\nA: G4q G4q G4h\nT: E4q F4e F4e E4h\nB: C3q G3q C3h",
+      "commentary": "The stressed syllable lands on the strong first beat as a quarter note, unstressed transition syllables take light eighth notes on beat two, and the final tonic resolution holds a long half note on beat three.",
+      "detects": [
+        "chord:I",
+        "chord:V7",
+        "cadence:authentic"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Unnatural stress alignment combined with an awkward vocal leap",
+      "kind": "bad",
+      "notation": "S: C5e B5h A4e G4q\nA: G4e G4h F4e E4q\nT: E4e D4h C4e C4q\nB: C3e G2h A2e C3q",
+      "commentary": "An unstressed weak syllable is forced onto a long half note while the primary stress is rushed on a weak eighth-note upbeat, exacerbated by an awkward major-seventh melodic leap in the soprano voice.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "renaissance",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [],
+  "tags": [
+    "prosody",
+    "text-setting",
+    "vocal-writing",
+    "choral",
+    "rhythm",
+    "declamation",
+    "syllabic"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Aligning linguistic stress with musical accent reinforces cognitive speech perception mechanisms, reducing listener effort needed to decode sung words.",
+    "emotions": [
+      {
+        "emotion": "clarity",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Natural prosody enhances transparency and listener engagement with the text."
+      }
+    ],
+    "dependsOn": [
+      "metric position",
+      "duration",
+      "melodic contour"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
+}

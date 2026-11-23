@@ -1,0 +1,134 @@
+{
+  "id": "texture.antiphonal-writing",
+  "version": 1,
+  "name": "Antiphonal (double-choir) writing",
+  "category": "texture",
+  "summary": "Antiphonal double-choir writing alternates two distinct choral groups in spatial call-and-response dialogue before joining all voices for a grand cadential climax.",
+  "description": "Originating in the Venetian polychoral tradition (cori spezzati), antiphonal writing divides performance forces into two distinct SATB ensembles placed in separate spatial locations. Choir 1 presents a musical statement, Choir 2 answers with a complementary phrase, and both choirs combine to deliver full harmonic density at cadence points. Each choir must maintain voice-leading integrity and harmonic self-sufficiency during its solo passages. When the choirs combine, careful counterpoint prevents parallel fifths and octaves across ensembles.",
+  "whenToUse": "Use antiphonal writing to create spatial depth, build acoustic contrast, and generate cumulative energy leading into major structural cadences in choral or brass works.",
+  "howToApply": [
+    "Assign the opening musical phrase to Choir 1 while Choir 2 rests.",
+    "Write a complementary response in Choir 2 that balances Choir 1 in rhythm and contour.",
+    "Ensure each choir's individual passage is harmonically complete and voice-led correctly on its own.",
+    "Combine all voices from both choirs two to four beats before the structural cadence.",
+    "Verify that joining the ensembles does not create parallel octaves or fifths between corresponding voice parts across choirs.",
+    "Maintain comfortable vocal ranges for all singers to ensure clarity during tutti passages."
+  ],
+  "impact": "Creates physical spatial dialogue and dynamic contrast, building structural tension during call-and-response phrases that releases into majestic fulfillment when all voices coalesce at the cadence.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-range",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "warning"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Antiphonal Dialogue with Authentic Cadence",
+      "kind": "good",
+      "notation": "S: E5q F5q G5q Rq Rq E5q D5q C5q\nA: C5q C5q B4q Rq Rq C5q B4q G4q\nT: Rq Rq Rq E4q F4q G4q F4q E4q\nB: Rq Rq Rq C3q D3q C3q G2q C3q",
+      "commentary": "Choir 1 (Soprano/Alto) opens with a three-beat statement in C major. Choir 2 (Tenor/Bass) answers on beats 4-5. On beat 6, both ensembles join into a C major triad, moving to a G7 dominant on beat 7 and resolving smoothly to C major on beat 8 without voice crossing, range violations, or parallel perfect intervals.",
+      "detects": [
+        "chord:I",
+        "chord:V7"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Antiphonal Cadence with Parallel Octaves",
+      "kind": "bad",
+      "notation": "S: E5q F5q G5q Rq Rq E5q G4q C5q\nA: C5q C5q B4q Rq Rq C5q B4q G4q\nT: Rq Rq Rq E4q F4q G4q F4q E4q\nB: Rq Rq Rq C3q D3q C3q G3q C4q",
+      "commentary": "On beats 7 to 8, the Soprano moves upward from G4 to C5 while the Bass simultaneously moves upward from G3 to C4. This creates illegal parallel octaves between the outer voices as the choirs combine.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "baroque"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "voice-leading.spacing-and-range"
+  ],
+  "related": [],
+  "tags": [
+    "antiphonal",
+    "double-choir",
+    "cori-spezzati",
+    "renaissance",
+    "baroque",
+    "spatial",
+    "tutti",
+    "counterpoint"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Alternating voice textures build tension through spatial suspense, while major-mode cadences provide high positive valence and emotional resolution upon tutti arrival.",
+    "emotions": [
+      {
+        "emotion": "grandeur",
+        "valence": "positive",
+        "arousal": "high",
+        "note": "Full tutti double-choir cadences produce a powerful sense of majesty and resolution."
+      },
+      {
+        "emotion": "anticipation",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Call-and-response phrasing generates suspense as listeners wait for the ensembles to merge."
+      }
+    ],
+    "dependsOn": [
+      "acoustics",
+      "voice-leading",
+      "spatial-placement"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

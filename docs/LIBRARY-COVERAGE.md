@@ -1,7 +1,9 @@
-# Library coverage (2026-11-23)
+# Library coverage (2026-11-23, after the first build-out)
 
-Techniques: 15, all draft. With a "bad" example: 4 (passing tones, 4-3 and 7-6 suspensions; others to add). With an engine-detectable example: 9. With a structured effect block: 15 of 15 (drafted by a model from a short fact sheet of three open studies, then corrected by me: only the authentic cadence's mode-and-valence claim is marked research; the rest are practice, with the studies kept as references and the source notes saying full texts are not yet read). Rules: 10.
+Techniques: 41, all draft and none reviewed by a person. Rules: 10.
+By category: counterpoint 2, form 2, harmony 17, melody 9, rhythm 1, texture 3, voice-leading 7.
+With a "bad" example the engine verifies: 26. With an example the analysis engine must recognise: 30. With an effect block: 41.
 
-Retrieval on 27 covered requests: first choice right 19 (70%), right in the top three 25 (93%). Misses: "is this too high for the altos" (finds the Alberti bass; should find spacing and range) and "avoid the expected resolution to the tonic at the end" (should find the deceptive cadence).
+How the 26 new entries were made: a language model drafted each from a one-paragraph brief and our own rule list; an automatic gate (schema, every example applied by the real engine, "good" examples pass the entry's own rules, "bad" ones break one, claimed detections found by the analysis) admitted them. 24 passed after one or two correction rounds; two (sequence, imitation) failed twice and their good examples were rewritten by hand and re-checked. Claims the engine could not verify were dropped (for example a bad example that breaks no rule) and are listed in the ingest notes. None of this is a substitute for review: the entries are consistent with the engine, not proven musically right.
 
-Uncovered topics (from `retrieval-set.ts`): modulation, secondary dominants, sequences, imitation and canon, pedal point, word setting, melisma, divisi and eight-part writing, climax and dynamics, Picardy third, cadential 6-4, appoggiatura, chromatic voice leading, harmonic progressions, texture contrast, seventh chords.
+Retrieval: 56 realistic requests; 45 are covered by the library. Right technique first for 39 (87%), in the top three for 44 (98%). Uncovered topics (next build list): fugue, ostinato, augmented sixth chords, modal writing, hemiola, jazz harmony, modulation to other keys, bass lines, call and response, countermelody, suspension chains.

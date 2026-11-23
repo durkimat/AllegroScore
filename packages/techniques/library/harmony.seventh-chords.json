@@ -1,0 +1,136 @@
+{
+  "id": "harmony.seventh-chords",
+  "version": 1,
+  "name": "Seventh chords and their resolution",
+  "category": "harmony",
+  "summary": "Adding a chord seventh to a dominant triad creates directional harmonic dissonance that resolves when the seventh falls by step and the leading tone ascends to the tonic.",
+  "description": "In common-practice harmony, introducing the seventh to a dominant triad creates strong dynamic drive toward the tonic. The tendency intervals within the V7 chord dictate strict voice leading: the chord seventh must fall by step to the third of the tonic chord. Concurrently, the leading tone (the third of the V chord) must ascend by step to the tonic root. Following these canonical motion tendencies yields smooth voice leading while fully releasing harmonic tension at cadential points.",
+  "whenToUse": "Apply dominant seventh resolutions at authentic cadences to mark strong structural boundaries. Use them whenever you need clear harmonic direction and unambiguous resolution to the tonic.",
+  "howToApply": [
+    "Build a complete dominant seventh chord containing root, third, fifth, and seventh.",
+    "Position the chord seventh in an upper voice to highlight its downward stepwise resolution.",
+    "Resolve the seventh strictly down by step into the third of the resolving tonic triad.",
+    "Resolve the leading tone strictly up by step to the root of the tonic triad.",
+    "Move the bass root of the V7 chord to the root of the tonic chord by leap of a fourth or fifth."
+  ],
+  "impact": "The inherent dissonance of the chord seventh creates tension and emotional longing, which quickly transforms into stability and satisfaction upon stepwise resolution into the tonic triad.",
+  "constraints": [
+    {
+      "rule": "leading-tone",
+      "severity": "error"
+    },
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-spacing",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Standard V7 to I Voice-Leading in C Major",
+      "kind": "good",
+      "notation": "S: E5q F5q E5h\nA: G4q B4q C5h\nT: C4q D4q C4h\nB: C3q G3q C3h",
+      "commentary": "On beat 2, the complete G7 chord features the chord seventh (F5) in the soprano and the leading tone (B4) in the alto. On beat 3, the seventh falls by step to E5 while the leading tone ascends to C5, resolving cleanly to a stable tonic triad.",
+      "detects": [
+        "chord:I",
+        "chord:V7",
+        "cadence:authentic"
+      ],
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [],
+  "tags": [
+    "harmony",
+    "dominant-seventh",
+    "voice-leading",
+    "resolution",
+    "cadence",
+    "common-practice",
+    "dissonance"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Dissonant seventh chords introduce acoustic tension and longing that transform into stability and valence relief when proper voice leading guides the tendential notes to their resolutions.",
+    "emotions": [
+      {
+        "emotion": "longing",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "The active dissonance of the seventh chord creates emotional longing."
+      },
+      {
+        "emotion": "satisfaction",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Stepwise resolution to the tonic cadence brings clear positive stability."
+      }
+    ],
+    "dependsOn": [
+      "voice-leading",
+      "cadential-context"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Lahdelma, I. & Eerola, T. (2016). Single chords convey distinct emotional qualities to both naive and expert listeners. Psychology of Music.",
+        "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_48313",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

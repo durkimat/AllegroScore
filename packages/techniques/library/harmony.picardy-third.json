@@ -1,0 +1,132 @@
+{
+  "id": "harmony.picardy-third",
+  "version": 1,
+  "name": "Picardy third",
+  "category": "harmony",
+  "summary": "Ending a minor-key phrase or piece on a major tonic triad by raising the minor third chromatically at the final cadence.",
+  "description": "The Picardy third (tierce de Picardie) is a compositional technique widespread in Renaissance polyphony and Baroque music. By raising the tonic chord's third by a half step at the terminal cadence, the composer replaces the expected minor triad with a major triad. This sudden shift from minor to major brings an unexpected sense of light, emotional elevation, and acoustic stability. It serves as a definitive marker of closure, resolving prior thematic darkness into bright finality.",
+  "whenToUse": "Apply at the final authentic or plagal cadence of a minor-key movement, hymn, or section to deliver an uplifting sense of resolution. It is especially suited for solemn sacred works, contrapuntal fugues, and Baroque chorales.",
+  "howToApply": [
+    "Establish the minor mode clearly using standard pre-dominant and dominant harmonies in A minor (such as i - iv - V).",
+    "Set up a strong authentic cadence (V to I) with proper leading-tone resolution (G# resolving up to A).",
+    "At the final tonic chord, chromatically raise the minor third to a major third (alter C to C# in A minor).",
+    "Place the raised third in an upper voice (soprano or alto) to make the bright change prominent and audible.",
+    "Double the root or fifth of the final chord rather than the raised third to preserve smooth voice leading.",
+    "Verify that the approach into the final major triad avoids parallel fifths, octaves, or voice crossing."
+  ],
+  "impact": "The chromatic elevation of the third instantly lifts the emotional mood of the ending. Experimental research shows that cadences ending on major triads are rated with significantly more positive emotional valence than those ending in minor (S1), offering listeners a profound sense of cathartic stability and rest (S3).",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-spacing",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Authentic Cadence with Picardy Third in A Minor",
+      "kind": "good",
+      "notation": "S: C5q D5q B4q C#5q\nA: A4q A4q G#4q A4q\nT: E4q F4q E4q E4q\nB: A3q D3q E3q A3q",
+      "commentary": "The progression moves i - iv - V - I in A minor. On the final beat, the soprano resolves to C#5 instead of C5, transforming the expected A minor chord into a bright A major triad (Picardy third). Voice leading is smooth, keeping spacing under an octave between upper voices and avoiding parallel perfect intervals.",
+      "detects": [
+        "chord:I"
+      ],
+      "key": "A minor"
+    },
+    {
+      "title": "Picardy Third with Parallel Fifths",
+      "kind": "bad",
+      "notation": "S: E5q A5q B4q C#5q\nA: C5q F4q G#4q A4q\nT: A4q D4q E4q E4q\nB: A3q D3q E3q A3q",
+      "commentary": "Although the phrase concludes on an A major triad (with C#5 in the soprano), the soprano leaps from E5 to A5 on beat 2 while the bass moves from A3 to D3. This creates consecutive parallel fifths (E5/A3 to A5/D3), violating the parallel-perfects rule.",
+      "key": "A minor"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "renaissance"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [],
+  "tags": [
+    "picardy third",
+    "tierce de picardie",
+    "cadence",
+    "baroque",
+    "renaissance",
+    "minor key",
+    "harmonic alteration",
+    "voice leading"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Replacing the minor third with a major third at the cadence increases acoustic consonance and shifts the perceived emotional quality from dark to bright.",
+    "emotions": [
+      {
+        "emotion": "serenity",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "The major conclusion resolves minor-key tension into peaceful stability."
+      },
+      {
+        "emotion": "relief",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "The unexpected major triad offers an uplifting release of harmonic tension."
+      }
+    ],
+    "dependsOn": [
+      "cadence:authentic",
+      "minor key context"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

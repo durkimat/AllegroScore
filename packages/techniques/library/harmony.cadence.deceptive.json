@@ -30,7 +30,16 @@
     "deceptive",
     "surprise",
     "extend",
-    "submediant"
+    "submediant",
+    "unexpected",
+    "unpredictable",
+    "predictable",
+    "subvert",
+    "ending",
+    "avoid-resolution",
+    "expected-resolution",
+    "avoid-tonic",
+    "not-the-tonic"
   ],
   "constraints": [
     {

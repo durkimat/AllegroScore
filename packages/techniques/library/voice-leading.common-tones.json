@@ -1,0 +1,126 @@
+{
+  "id": "voice-leading.common-tones",
+  "version": 1,
+  "name": "Keeping common tones",
+  "category": "voice-leading",
+  "summary": "Retain shared pitch classes in the exact same voice when moving between adjacent chords to produce smooth, singable connections.",
+  "description": "When two consecutive chords share one or more pitch classes, keeping those shared notes stationary in the same voice minimizes unnecessary movement. The remaining voices move by step or small leap to complete the new chord. This practice stabilizes the harmonic progression and prevents awkward leaps or parallel motion, forming a foundation of classical four-part chorale writing.",
+  "whenToUse": "Apply this technique during chord transitions that share notes (such as I-IV, I-vi, or ii-V) to maintain smooth, balanced voice leading.",
+  "howToApply": [
+    "Identify any pitch classes shared between the current chord and the next chord.",
+    "Assign each shared note to remain in the exact same voice part (soprano, alto, or tenor).",
+    "Move the remaining upper voices by the smallest step to complete the remaining chord factors.",
+    "Move the bass to the root or intended inverted bass pitch.",
+    "Verify that the stationary notes and moving voices do not create parallel fifths, octaves, or voice crossings."
+  ],
+  "impact": "Creates connected, natural inner voices that reduce harmonic turbulence and maintain melodic clarity.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "warning"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Smooth progression retaining common tones",
+      "kind": "good",
+      "notation": "S: C5q C5q C5q C5q\nA: G4q A4q G4q A4q\nT: E4q F4q E4q E4q\nB: C3q F3q C3q A2q",
+      "commentary": "Across I-IV-I-vi in C major, the soprano retains C5 throughout, while the tenor retains E4 into the final chord. Moving voices step smoothly without leaps or parallel perfect intervals.",
+      "detects": [
+        "chord:I",
+        "chord:IV",
+        "chord:vi"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Ignoring common tones causing parallel perfect intervals",
+      "kind": "bad",
+      "notation": "S: C5q F5q C5q A4q\nA: G4q C5q G4q E4q\nT: E4q A4q E4q C4q\nB: C3q F3q C3q A2q",
+      "commentary": "Instead of holding the shared pitch C5 in the soprano between I and IV, all upper voices leap in parallel motion with the bass. This causes illegal parallel octaves between bass and soprano (C3-C5 to F3-F5) and parallel fifths between bass and alto (C3-G4 to F3-C5), violating the parallel-perfects rule.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "chorale"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "voice-leading.spacing-and-range"
+  ],
+  "related": [],
+  "tags": [
+    "common-tones",
+    "voice-leading",
+    "chorale",
+    "common-practice",
+    "harmony",
+    "smoothness",
+    "counterpoint"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Holding common tones in the same voice minimizes melodic displacement across chord changes, maintaining psychological stability and low tension.",
+    "emotions": [
+      {
+        "emotion": "serenity",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Smooth voice leading with sustained common tones creates a stable, calm harmonic flow."
+      }
+    ],
+    "dependsOn": [
+      "harmonic-context",
+      "voice-leading"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

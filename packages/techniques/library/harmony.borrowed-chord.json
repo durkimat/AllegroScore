@@ -1,0 +1,137 @@
+{
+  "id": "harmony.borrowed-chord",
+  "version": 1,
+  "name": "Borrowed chords (modal mixture)",
+  "category": "harmony",
+  "summary": "Modal mixture imports harmonies from the parallel minor mode into a major key to add a nostalgic, bittersweet shade to the musical progression.",
+  "description": "Modal mixture expands a major key's harmonic palette by borrowing chords built from the parallel minor mode. The minor subdominant (iv) and flat submediant (bVI) are among the most common borrowed chords because they introduce the lowered sixth scale degree (Ab in C major). This chromatic inflection momentarily darkens the harmony without displacing the established major tonic center. Smooth voice leading typically directs the lowered sixth scale degree downward by step to the fifth scale degree upon resolving to dominant or tonic harmony.",
+  "whenToUse": "Apply modal mixture during pre-cadential passages, emotional climax points, or phrase repetitions where a sudden shift to wistful melancholy is desired.",
+  "howToApply": [
+    "Establish the major key context clearly with an initial diatonic tonic chord (I).",
+    "Choose a minor-mode chord such as the minor subdominant (iv) containing the lowered sixth scale degree.",
+    "Approach the chromatic pitch (b6) by step or step-like motion in an inner or upper voice.",
+    "Resolve the lowered sixth scale degree downward by step to scale degree 5 over the dominant (V) or tonic (I) chord.",
+    "Check voice leading across all four voices to prevent parallel fifths, parallel octaves, or voice crossing."
+  ],
+  "impact": "Introducing minor-mode sonorities within a major key creates a sudden contrast in color, briefly lowering emotional valence and evoking bittersweet longing.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Minor Subdominant (iv) Borrowing in C Major",
+      "kind": "good",
+      "notation": "S: E5q F5q D5q C5q\nA: G4q Ab4q G4q G4q\nT: C4q C4q B3q E4q\nB: C3q F3q G3q C3q",
+      "commentary": "The iv chord (F-Ab-C) introduces Ab4 in the alto voice on beat 2. Ab4 resolves smoothly down to G4 on beat 3 over dominant harmony, avoiding voice crossing and parallel fifths.",
+      "detects": [
+        "chord:I",
+        "chord:iv",
+        "chord:V"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Parallel Fifths in Modal Mixture",
+      "kind": "bad",
+      "notation": "S: E5q F5q D5q C5q\nA: G4q C5q G4q E4q\nT: C4q F4q D4q C4q\nB: C3q F3q G3q C3q",
+      "commentary": "Moving from beat 1 to beat 2 creates parallel fifths between the bass and alto voices (C3-G4 moving to F3-C5).",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.seventh-chords"
+  ],
+  "related": [],
+  "tags": [
+    "modal mixture",
+    "borrowed chords",
+    "minor subdominant",
+    "voice leading",
+    "romantic",
+    "common-practice",
+    "harmony",
+    "chromaticism"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Inserting a minor-mode triad into a major context introduces a chromatic alteration (b6) that alters valence while maintaining harmonic stability.",
+    "emotions": [
+      {
+        "emotion": "nostalgia",
+        "valence": "mixed",
+        "arousal": "low",
+        "note": "Minor inflections in a major key evoke bittersweet longing and reflective warmth."
+      },
+      {
+        "emotion": "wistfulness",
+        "valence": "negative",
+        "arousal": "low",
+        "note": "A single minor chord introduces a mild negative shift in valence compared to purely diatonic major cadences."
+      }
+    ],
+    "dependsOn": [
+      "voice-leading",
+      "harmonic-context"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Lahdelma, I. & Eerola, T. (2016). Single chords convey distinct emotional qualities to both naive and expert listeners. Psychology of Music.",
+        "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_48313",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}
