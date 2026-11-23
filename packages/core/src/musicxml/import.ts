@@ -6,6 +6,7 @@ import type { ClefSign, KeySignature, LyricSyllable, Measure, Part, Score, Score
 import { ARTICULATIONS, eventTicks, isDynamic, isSupportedTuplet, measureLength, staffKey, voiceKey } from '../model';
 import type { Articulation, Dynamic, Hairpin, Ornament, TupletRatio } from '../model';
 import { isStep } from '../pitch';
+import { soundForProgram } from '../sounds';
 import type { Pitch } from '../pitch';
 import { child, childText, childrenNamed, parseXml } from './xml';
 import type { El } from './xml';
@@ -87,12 +88,16 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
   };
 
   const partNames = new Map<string, string>();
+  const partSounds = new Map<string, string>();
   const partList = child(root, 'part-list');
   if (!partList) throw new MusicXmlImportError('Missing <part-list>');
   for (const sp of childrenNamed(partList, 'score-part')) {
     const id = sp.attrs.id;
     if (!id) throw new MusicXmlImportError('<score-part> without id');
     partNames.set(id, childText(sp, 'part-name') ?? id);
+    const program = Number(childText(child(sp, 'midi-instrument') ?? { name: '', attrs: {}, children: [], text: '' }, 'midi-program'));
+    const sound = Number.isInteger(program) && program > 0 ? soundForProgram(program) : undefined;
+    if (sound) partSounds.set(id, sound);
   }
   const xmlParts = childrenNamed(root, 'part');
   if (xmlParts.length === 0) throw new MusicXmlImportError('Score has no <part> elements');
@@ -139,6 +144,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
     parts.push({
       id: partId,
       name: partNames.get(partId)!,
+      ...(partSounds.has(partId) ? { sound: partSounds.get(partId)! } : {}),
       staves: Array.from({ length: staffCount }, (_, i) => ({ id: `${partId}.${i}`, clef: clefs.get(i) ?? 'treble' })),
     });
 

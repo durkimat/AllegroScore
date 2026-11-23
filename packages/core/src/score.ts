@@ -8,6 +8,7 @@ export interface PartSpec {
   name: string;
   /** One clef per staff, e.g. ['treble'] or ['treble', 'bass'] for piano. */
   clefs: ClefSign[];
+  sound?: string;
 }
 
 export interface NewScoreOptions {
@@ -25,7 +26,7 @@ export function createScore(options: NewScoreOptions, nextId: IdGenerator): Scor
   if (options.measures < 1) throw new Error('A score needs at least one measure');
   const parts: Part[] = options.parts.map((p) => {
     if (p.clefs.length === 0) throw new Error(`Part '${p.id}' needs at least one staff`);
-    return { id: p.id, name: p.name, staves: p.clefs.map((clef, i) => ({ id: `${p.id}.${i}`, clef })) };
+    return { id: p.id, name: p.name, ...(p.sound ? { sound: p.sound } : {}), staves: p.clefs.map((clef, i) => ({ id: `${p.id}.${i}`, clef })) };
   });
   const measures: Measure[] = Array.from({ length: options.measures }, (_, i): Measure => {
     const m: Measure = { id: nextId('measure'), voices: {} };

@@ -103,6 +103,8 @@ export interface Staff {
 export interface Part {
   id: string;
   name: string;
+  /** Playback sound (a key from `SOUNDS`). Omitted = guessed from the name. */
+  sound?: string;
   /** One staff for most parts, two for piano. */
   staves: Staff[];
 }

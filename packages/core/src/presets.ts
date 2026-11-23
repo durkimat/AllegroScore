@@ -9,28 +9,29 @@ export interface PartPreset {
   name: string;
   idStem: string;
   clefs: ClefSign[];
+  sound: string;
 }
 
 export const PART_PRESETS: readonly PartPreset[] = [
-  { key: 'soprano', name: 'Soprano', idStem: 'S', clefs: ['treble'] },
-  { key: 'alto', name: 'Alto', idStem: 'A', clefs: ['treble'] },
-  { key: 'tenor', name: 'Tenor', idStem: 'T', clefs: ['treble8vb'] },
-  { key: 'bass', name: 'Bass', idStem: 'B', clefs: ['bass'] },
-  { key: 'piano', name: 'Piano', idStem: 'Pno', clefs: ['treble', 'bass'] },
-  { key: 'organ', name: 'Organ', idStem: 'Org', clefs: ['treble', 'bass'] },
-  { key: 'violin', name: 'Violin', idStem: 'Vln', clefs: ['treble'] },
-  { key: 'viola', name: 'Viola', idStem: 'Vla', clefs: ['alto'] },
-  { key: 'cello', name: 'Cello', idStem: 'Vc', clefs: ['bass'] },
-  { key: 'double-bass', name: 'Double bass', idStem: 'Cb', clefs: ['bass'] },
-  { key: 'flute', name: 'Flute', idStem: 'Fl', clefs: ['treble'] },
-  { key: 'oboe', name: 'Oboe', idStem: 'Ob', clefs: ['treble'] },
-  { key: 'clarinet', name: 'Clarinet', idStem: 'Cl', clefs: ['treble'] },
-  { key: 'bassoon', name: 'Bassoon', idStem: 'Bn', clefs: ['bass'] },
-  { key: 'horn', name: 'Horn', idStem: 'Hn', clefs: ['treble'] },
-  { key: 'trumpet', name: 'Trumpet', idStem: 'Tpt', clefs: ['treble'] },
-  { key: 'trombone', name: 'Trombone', idStem: 'Tbn', clefs: ['bass'] },
-  { key: 'guitar', name: 'Guitar', idStem: 'Gtr', clefs: ['treble8vb'] },
-  { key: 'melody', name: 'Melody', idStem: 'Mel', clefs: ['treble'] },
+  { key: 'soprano', name: 'Soprano', idStem: 'S', clefs: ['treble'], sound: 'choir' },
+  { key: 'alto', name: 'Alto', idStem: 'A', clefs: ['treble'], sound: 'choir' },
+  { key: 'tenor', name: 'Tenor', idStem: 'T', clefs: ['treble8vb'], sound: 'choir' },
+  { key: 'bass', name: 'Bass', idStem: 'B', clefs: ['bass'], sound: 'choir' },
+  { key: 'piano', name: 'Piano', idStem: 'Pno', clefs: ['treble', 'bass'], sound: 'piano' },
+  { key: 'organ', name: 'Organ', idStem: 'Org', clefs: ['treble', 'bass'], sound: 'organ' },
+  { key: 'violin', name: 'Violin', idStem: 'Vln', clefs: ['treble'], sound: 'violin' },
+  { key: 'viola', name: 'Viola', idStem: 'Vla', clefs: ['alto'], sound: 'viola' },
+  { key: 'cello', name: 'Cello', idStem: 'Vc', clefs: ['bass'], sound: 'cello' },
+  { key: 'double-bass', name: 'Double bass', idStem: 'Cb', clefs: ['bass'], sound: 'bass' },
+  { key: 'flute', name: 'Flute', idStem: 'Fl', clefs: ['treble'], sound: 'flute' },
+  { key: 'oboe', name: 'Oboe', idStem: 'Ob', clefs: ['treble'], sound: 'oboe' },
+  { key: 'clarinet', name: 'Clarinet', idStem: 'Cl', clefs: ['treble'], sound: 'clarinet' },
+  { key: 'bassoon', name: 'Bassoon', idStem: 'Bn', clefs: ['bass'], sound: 'bassoon' },
+  { key: 'horn', name: 'Horn', idStem: 'Hn', clefs: ['treble'], sound: 'horn' },
+  { key: 'trumpet', name: 'Trumpet', idStem: 'Tpt', clefs: ['treble'], sound: 'trumpet' },
+  { key: 'trombone', name: 'Trombone', idStem: 'Tbn', clefs: ['bass'], sound: 'trombone' },
+  { key: 'guitar', name: 'Guitar', idStem: 'Gtr', clefs: ['treble8vb'], sound: 'guitar' },
+  { key: 'melody', name: 'Melody', idStem: 'Mel', clefs: ['treble'], sound: 'piano' },
 ];
 
 /** An ID not used by any part in the score, starting from the stem (S, S2, S3, ...). */
@@ -54,6 +55,7 @@ export function addPartFromPreset(score: Score, key: string, name?: string): Com
   const part: Part = {
     id,
     name: name ?? (number > 1 ? `${preset.name} ${number}` : preset.name),
+    sound: preset.sound,
     staves: preset.clefs.map((clef, i) => ({ id: `${id}.${i}`, clef })),
   };
   return { type: 'addPart', part };
@@ -99,7 +101,7 @@ export function createScoreFromTemplate(templateKey: string, options: NewFromTem
     let id = n === 1 ? preset.idStem : `${preset.idStem}${n}`;
     while (used.has(id)) id += '_';
     used.add(id);
-    return { id, name: (counts.get(k) ?? 1) > 1 ? `${preset.name} ${n}` : preset.name, clefs: preset.clefs };
+    return { id, name: (counts.get(k) ?? 1) > 1 ? `${preset.name} ${n}` : preset.name, clefs: preset.clefs, sound: preset.sound };
   });
   return createScore(
     {

@@ -1,6 +1,7 @@
 import { TICKS_PER_QUARTER } from '../duration';
 import type { Duration } from '../duration';
 import { clefAt, eventTicks, measureLength, parseVoiceKey, findPart, staffKey } from '../model';
+import { soundInfo } from '../sounds';
 import type { ClefSign, Score, ScoreEvent } from '../model';
 import { escapeXml } from './xml';
 
@@ -38,7 +39,15 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
   out.push('<score-partwise version="3.1">');
   out.push(`<work><work-title>${escapeXml(score.title)}</work-title></work>`);
   out.push('<part-list>');
-  for (const p of score.parts) out.push(`<score-part id="${escapeXml(p.id)}"><part-name>${escapeXml(p.name)}</part-name></score-part>`);
+  score.parts.forEach((p, pi) => {
+    const info = p.sound ? soundInfo(p.sound) : undefined;
+    // MIDI channels run 1-16 and channel 10 is percussion, so skip it; parts beyond 15 share channels (fine for playback).
+    const channel = ((pi % 15) + 1 >= 10 ? (pi % 15) + 2 : (pi % 15) + 1);
+    const instrument = info
+      ? `<score-instrument id="${escapeXml(p.id)}-I1"><instrument-name>${escapeXml(info.name)}</instrument-name></score-instrument><midi-instrument id="${escapeXml(p.id)}-I1"><midi-channel>${channel}</midi-channel><midi-program>${info.program}</midi-program></midi-instrument>`
+      : '';
+    out.push(`<score-part id="${escapeXml(p.id)}"><part-name>${escapeXml(p.name)}</part-name>${instrument}</score-part>`);
+  });
   out.push('</part-list>');
 
   for (const part of score.parts) {
