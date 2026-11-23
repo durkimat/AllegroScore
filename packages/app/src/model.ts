@@ -1,13 +1,14 @@
 import { addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
 import { Player, buildPlayback, exportMidi } from '@allegroscore/audio';
-import { LIBRARY } from '@allegroscore/techniques';
+import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
+  CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, resolvePassage, serializeNotation, styleAt,
   locateEvent, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
-import type { ImportWarning } from '@allegroscore/core';
+import type { ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
 import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
 import type { AccidentalChoice, Articulation, Clip, ClefSign, Command, Dots, Dynamic, DurationBase, IntervalName, MeasurePatch, Score, ScoreEvent, Selection } from '@allegroscore/core';
 import { ScoreRenderer, WorkerBackend, wrapWorker } from '@allegroscore/render';
@@ -781,7 +782,7 @@ export class AppModel {
         range: { fromMeasure: sel.fromMeasure, toMeasure: sel.toMeasure, staves: sel.staves },
         nextId: this.nextId,
         // The checks that apply to this score's style, at the trust level the user has chosen.
-        resolved: this.resolvedRules,
+        settings: this.ruleSettings,
         library: LIBRARY,
       });
       this.log = { task, message: result.message, rejected: result.rejected };
@@ -841,18 +842,145 @@ export class AppModel {
   }
 
   accept(id: string): void {
+    const p = this.proposals.proposals.find((x) => x.id === id);
+    const before = p ? serializeNotation(this.doc.score, p.range) : '';
+    const others = this.proposals.proposals.map((x) => ({ id: x.id, title: x.title, techniques: x.techniques.map((t) => ({ id: t.id })) }));
     try {
       this.proposals.accept(id);
       this.error = null;
+      if (p) this.#recordProposal('accepted', p, before, others);
       // Options made against the old score are stale now; keep only those that still apply cleanly.
-      for (const p of [...this.proposals.proposals]) if (this.proposals.status(p.id) !== 'fresh') this.proposals.reject(p.id);
+      for (const q of [...this.proposals.proposals]) if (this.proposals.status(q.id) !== 'fresh') this.proposals.reject(q.id);
     } catch (e) {
       this.error = (e as Error).message;
     }
     this.#bump();
   }
   reject(id: string): void {
+    const p = this.proposals.proposals.find((x) => x.id === id);
+    if (p && this.proposals.status(id) === 'fresh') {
+      const others = this.proposals.proposals.map((x) => ({ id: x.id, title: x.title, techniques: x.techniques.map((t) => ({ id: t.id })) }));
+      this.#recordProposal('rejected', p, '', others, false);
+    }
     this.proposals.reject(id);
+    this.#bump();
+  }
+
+  /* ---------- passages: marked stretches with their own style, notes and decision log ---------- */
+
+  /** Why the next accept/reject was done; entered in Prof's panel, recorded in the decision log, then cleared. */
+  pendingReason = '';
+  /** The passage open in the Passages panel. */
+  openPassageId: string | null = null;
+
+  get passages(): Passage[] {
+    return this.doc.score.passages ?? [];
+  }
+  /** The passage whose range is exactly the current selection. */
+  get passageHere(): Passage | undefined {
+    return findPassageFor(this.doc.score, this.selection);
+  }
+  /** Passages that touch the current selection, most specific first. */
+  get passagesTouching(): Passage[] {
+    const sel = this.selection;
+    const out = new Map<string, Passage>();
+    for (let m = sel.fromMeasure; m <= sel.toMeasure; m++) for (const p of passagesAt(this.doc.score, m, sel.staves)) out.set(p.id, p);
+    const span = (p: Passage) => { const r = resolvePassage(this.doc.score, p); return r ? r.toMeasure - r.fromMeasure : Infinity; };
+    return [...out.values()].sort((a, b) => span(a) - span(b));
+  }
+  get markdownContext(): MarkdownContext {
+    const byId = new Map(LIBRARY.map((t) => [t.id, t]));
+    return {
+      technique: (id) => { const t = byId.get(id); return t ? { name: t.name, version: t.version, status: t.status, level: techniqueLevel(t) } : undefined; },
+      levelName: (n) => CERTAINTY_LEVELS[n as CertaintyLevel]?.name ?? `level ${n}`,
+    };
+  }
+
+  /** Marks the selection as a passage (or opens the one already there). */
+  markPassage(): void {
+    const existing = this.passageHere;
+    if (existing) { this.openPassageId = existing.id; this.#bump(); return; }
+    const passage = newPassage(this.doc.score, this.nextId('passage'), this.selection, new Date().toISOString());
+    if (this.#edit(() => this.doc.execute({ type: 'addPassage', passage }, 'Mark passage'))) this.openPassageId = passage.id;
+    this.#bump();
+  }
+  updatePassage(passageId: string, patch: PassagePatch): void {
+    const old = this.passages.find((x) => x.id === passageId);
+    if (!old) return;
+    const at = new Date().toISOString();
+    this.#edit(() => {
+      this.doc.execute({ type: 'updatePassage', passageId, patch, at }, 'Edit passage');
+      // Changes of style or technique are decisions too.
+      if (patch.style !== undefined && (patch.style ?? undefined) !== old.style) this.#log(passageId, 'style', `Style: ${patch.style ?? 'follows the score'}`, { style: patch.style ?? this.style });
+      const added = (patch.techniques ?? []).filter((t) => !old.techniques.includes(t));
+      if (added.length > 0) this.#log(passageId, 'technique', `Pinned technique${added.length > 1 ? 's' : ''}: ${added.join(', ')}`, { techniques: added.map((id) => this.#techniqueRef(id)) });
+    });
+  }
+  removePassage(passageId: string): void {
+    this.#edit(() => this.doc.execute({ type: 'removePassage', passageId }, 'Remove passage'));
+    if (this.openPassageId === passageId) this.openPassageId = null;
+    this.#bump();
+  }
+  addNoteDecision(passageId: string, summary: string): void {
+    if (summary.trim()) this.#edit(() => this.#log(passageId, 'note', summary.trim()));
+  }
+  /** Moves the selection to a passage's bars. */
+  goToPassage(passageId: string): void {
+    const p = this.passages.find((x) => x.id === passageId);
+    const r = p && resolvePassage(this.doc.score, p);
+    if (!p || !r) return;
+    this.select({ staves: p.range.staves ?? staffList(this.doc.score), fromMeasure: r.fromMeasure, toMeasure: r.toMeasure });
+    this.openPassageId = passageId;
+    this.#bump();
+  }
+  passageMarkdown(passageId: string): string {
+    const p = this.passages.find((x) => x.id === passageId);
+    return p ? passageToMarkdown(this.doc.score, p, this.markdownContext) : '';
+  }
+  journalMarkdown(): string {
+    return journalToMarkdown(this.doc.score, this.markdownContext);
+  }
+  async copyMarkdown(text: string): Promise<void> {
+    try { await navigator.clipboard.writeText(text); this.notice = 'Copied as Markdown'; } catch { this.notice = 'Could not copy; use Export journal instead'; }
+    this.noticeSeq++;
+    this.#bump();
+  }
+  exportJournal(): void {
+    this.#download(`${this.fileStem}-journal.md`, this.journalMarkdown(), 'text/markdown');
+  }
+
+  #techniqueRef(id: string) {
+    const t = LIBRARY.find((x) => x.id === id);
+    return { id, version: t?.version ?? 0, name: t?.name ?? id, status: t?.status ?? 'unknown', level: t ? techniqueLevel(t) : 0 };
+  }
+  #log(passageId: string, kind: DecisionKind, summary: string, extra: Partial<Decision> = {}): void {
+    const at = new Date().toISOString();
+    const decision: Decision = { id: this.nextId('decision'), at, kind, summary, ...extra };
+    this.doc.execute({ type: 'addDecision', passageId, decision, at }, 'Log decision');
+  }
+  /** Records an accepted or rejected proposal in the most specific passage that covers it (making one when an accept has none). */
+  #recordProposal(kind: 'accepted' | 'rejected', p: { id: string; title: string; explanation: string; techniques: { id: string }[]; checks: { rule: string; label: string; status: string; level?: number; strength?: string; messages: string[] }[]; range: { fromMeasure: number; toMeasure: number; staves: { part: string; staff: number }[] } }, before: string, options: { id: string; title: string; techniques: { id: string }[] }[], create = true): void {
+    const score = this.doc.score;
+    const covering = passagesAt(score, p.range.fromMeasure, p.range.staves).filter((x) => { const r = resolvePassage(score, x); return r && r.toMeasure >= p.range.toMeasure; });
+    const span = (x: Passage) => { const r = resolvePassage(score, x)!; return r.toMeasure - r.fromMeasure; };
+    let target = covering.sort((a, b) => span(a) - span(b))[0];
+    if (!target && create) {
+      target = newPassage(score, this.nextId('passage'), p.range, new Date().toISOString());
+      this.doc.execute({ type: 'addPassage', passage: target }, 'Mark passage');
+    }
+    if (!target) { this.pendingReason = ''; return; }
+    const reason = this.pendingReason.trim();
+    this.pendingReason = '';
+    this.#log(target.id, kind, `${kind === 'accepted' ? 'Accepted' : 'Rejected'} ${p.id}: ${p.title}`, {
+      ...(this.log?.task ? { request: this.log.task } : {}),
+      chosen: p.id,
+      ...(reason ? { reason } : {}),
+      style: styleAt(score, p.range.fromMeasure, p.range.staves).style,
+      options: options.map((o) => ({ id: o.id, title: o.title, techniques: o.techniques.map((t) => ({ id: t.id, version: LIBRARY.find((x) => x.id === t.id)?.version ?? 0 })) })),
+      techniques: p.techniques.map((t) => this.#techniqueRef(t.id)),
+      checks: p.checks.map((c) => ({ rule: c.rule, name: c.label, status: c.status, ...(c.level !== undefined ? { level: c.level } : {}), ...(c.strength ? { strength: c.strength } : {}), messages: c.messages })),
+      ...(kind === 'accepted' ? { before, after: serializeNotation(this.doc.score, p.range) } : {}),
+    });
   }
   undo(): void {
     this.doc.undo();
@@ -864,6 +992,11 @@ export class AppModel {
   }
   #dropMissingSelection(): void {
     if (this.selectedEventId && !locateEvent(this.doc.score, this.selectedEventId)) this.selectedEventId = null;
+    this.#bump();
+  }
+
+  /** Tells the UI something changed that is not a score edit (a text box in the panel). */
+  touch(): void {
     this.#bump();
   }
 

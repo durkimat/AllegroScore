@@ -3,7 +3,7 @@
  * IDs are written into MusicXML (`<note id="...">`) so they survive a round trip through the renderer.
  * Must be valid XML IDs: start with a letter, only letters, digits, '-' and '_'.
  */
-export type EntityKind = 'note' | 'rest' | 'measure' | 'part' | 'proposal';
+export type EntityKind = 'note' | 'rest' | 'measure' | 'part' | 'proposal' | 'passage' | 'decision';
 
 const PREFIX: Record<EntityKind, string> = {
   note: 'n',
@@ -11,6 +11,8 @@ const PREFIX: Record<EntityKind, string> = {
   measure: 'm',
   part: 'p',
   proposal: 'x',
+  passage: 'g',
+  decision: 'd',
 };
 
 export type IdGenerator = (kind: EntityKind) => string;

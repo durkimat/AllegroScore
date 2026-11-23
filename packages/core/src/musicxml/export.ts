@@ -38,7 +38,11 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
   out.push('<?xml version="1.0" encoding="UTF-8"?>');
   out.push('<score-partwise version="3.1">');
   out.push(`<work><work-title>${escapeXml(score.title)}</work-title></work>`);
-  if (score.style) out.push(`<identification><miscellaneous><miscellaneous-field name="allegroscore-style">${escapeXml(score.style)}</miscellaneous-field></miscellaneous></identification>`);
+  const fields: string[] = [];
+  if (score.style) fields.push(`<miscellaneous-field name="allegroscore-style">${escapeXml(score.style)}</miscellaneous-field>`);
+  // Passages (notes and decision log) are kept in the file as JSON so they travel with the score.
+  if (score.passages && score.passages.length > 0) fields.push(`<miscellaneous-field name="allegroscore-passages">${escapeXml(JSON.stringify(score.passages))}</miscellaneous-field>`);
+  if (fields.length > 0) out.push(`<identification><miscellaneous>${fields.join('')}</miscellaneous></identification>`);
   out.push('<part-list>');
   score.parts.forEach((p, pi) => {
     const info = p.sound ? soundInfo(p.sound) : undefined;

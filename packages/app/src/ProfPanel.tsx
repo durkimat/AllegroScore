@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { selectionEvents } from '@allegroscore/core';
-import { CERTAINTY_LEVELS, styleInfo } from '@allegroscore/core';
+import { CERTAINTY_LEVELS, styleAt, styleInfo } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
 import type { AppModel } from './model';
+import { PassageSection } from './Passages';
 
 const TECHNIQUE_BY_ID = new Map(LIBRARY.map((t) => [t.id, t]));
 const MARK = { pass: '✓', info: 'ℹ', warning: '⚠', error: '✗' } as const;
@@ -46,8 +47,9 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           <span className="muted">{empty ? 'empty bars' : 'existing music'}</span>
         </div>
         <div>
-          <button className="chip link" data-testid="style-chip" title="Change the style or which theory checks are used" onClick={() => model.openDialog('checks')}>Style: {styleInfo(model.style)?.name ?? model.style} · Checks…</button>
+          <button className="chip link" data-testid="style-chip" title="Change the style or which theory checks are used" onClick={() => model.openDialog('checks')}>Style: {styleInfo(styleAt(model.doc.score, sel.fromMeasure, sel.staves).style)?.name} · Checks…</button>
         </div>
+        <PassageSection model={model} />
         <div className="actions">
           {ACTIONS.map((a) => (
             <button key={a} disabled={thinking} onClick={() => void model.ask(a)}>{a}</button>
@@ -70,6 +72,9 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           </>
         )}
 
+        {model.proposals.proposals.length > 0 && (
+          <input className="reason" data-testid="decision-reason" value={model.pendingReason} placeholder="Why (optional, kept in the passage log)…" onChange={(e) => { model.pendingReason = e.target.value; model.touch(); }} />
+        )}
         <div className="cards">
           {model.proposals.proposals.map((p) => {
             const on = model.proposals.isVisible(p.id);

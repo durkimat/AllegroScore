@@ -8,6 +8,8 @@ import type { Articulation, Dynamic, Hairpin, Ornament, TupletRatio } from '../m
 import { isStep } from '../pitch';
 import { soundForProgram } from '../sounds';
 import { styleInfo } from '../knowledge';
+import { sanitizePassages } from '../passages';
+import type { Passage } from '../passages';
 import type { Pitch } from '../pitch';
 import { child, childText, childrenNamed, parseXml } from './xml';
 import type { El } from './xml';
@@ -391,7 +393,14 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
   const title = (work ? childText(work, 'work-title') : undefined) ?? childText(root, 'movement-title') ?? 'Untitled';
   const styleField = childrenNamed(child(child(root, 'identification') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous-field').find((f) => f.attrs.name === 'allegroscore-style');
   const style = styleField && styleInfo(styleField.text) ? styleField.text : undefined;
-  const score: Score = { id: takeId(undefined, 'part'), title, ...(style ? { style } : {}), parts, measures };
+  const passageField = childrenNamed(child(child(root, 'identification') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous-field').find((f) => f.attrs.name === 'allegroscore-passages');
+  let passages: Passage[] | undefined;
+  if (passageField) {
+    const { kept, dropped } = sanitizePassages(passageField.text, new Set(measures.map((m) => m.id)));
+    if (kept.length > 0) passages = kept;
+    if (dropped > 0) warnings.push({ code: 'passages-dropped', message: `${dropped} saved passage${dropped > 1 ? 's' : ''} could not be restored (damaged, or their bars are missing)` });
+  }
+  const score: Score = { id: takeId(undefined, 'part'), title, ...(style ? { style } : {}), ...(passages ? { passages } : {}), parts, measures };
   return { score, warnings };
 }
 

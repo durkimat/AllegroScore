@@ -538,6 +538,48 @@ check('and Prof checks its options against them again', baroqueChecks.some((l) =
 check('each check line carries its trust level and strength as a tooltip', (await cp.locator('[data-testid="checks-A"] li').first().getAttribute('title')).includes('Trust: Recognised theory (draft)'));
 console.log('browser errors (rules):', errs.length ? errs : 'none');
 
+// ---------- Passages: own style, pinned techniques, notes, decision log ----------
+const ps = await open({ viewport: { width: 1440, height: 900 } });
+await ps.waitForSelector('.sheet svg', { timeout: 30000 });
+await ps.getByTestId('passage-mark').click();
+await ps.waitForSelector('[data-testid="passage-editor"]');
+check('marking the selection creates a passage that follows the score style', await ps.evaluate(() => __model.passages.length === 1 && !__model.passages[0].style));
+check('marking a passage is not an undo step', await ps.evaluate(() => !__model.doc.canUndo));
+await ps.getByTestId('passage-title').fill('Bridge to the Amen');
+await ps.getByTestId('passage-title').blur();
+await ps.getByTestId('passage-style').selectOption('baroque');
+await ps.getByTestId('passage-status').selectOption('revisit');
+await ps.getByTestId('passage-add-technique').selectOption('suspension.4-3');
+await ps.getByTestId('passage-notes').fill('Wanted a **surprise** here, but not too sweet.');
+await ps.getByTestId('passage-notes').blur();
+check('the passage can have its own style, status, pinned technique and notes', await ps.evaluate(() => { const g = __model.passages[0]; return g.title === 'Bridge to the Amen' && g.style === 'baroque' && g.status === 'revisit' && g.techniques[0] === 'suspension.4-3' && g.notes.includes('surprise'); }));
+check('the Prof panel shows the style in force on the selection (the passage\'s, not the score\'s)', (await ps.getByTestId('style-chip').textContent()).includes('Baroque'));
+check('the score itself is still in its own style', await ps.evaluate(() => __model.style === 'common-practice'));
+check('style and technique changes are in the decision log', (await ps.locator('[data-testid="passage-decisions"] li').count()) === 2);
+
+await ps.getByRole('button', { name: 'Rework this' }).click();
+await ps.waitForSelector('[data-testid="card-B"]', { timeout: 15000 });
+await ps.getByTestId('decision-reason').fill('Keeps the line stepwise.');
+await ps.locator('[data-testid="card-B"]').getByRole('button', { name: 'Accept' }).click();
+await ps.waitForFunction(() => __model.passages[0].decisions.some((d) => d.kind === 'accepted'), null, { timeout: 5000 });
+const dec = await ps.evaluate(() => __model.passages[0].decisions.find((d) => d.kind === 'accepted'));
+check('accepting an option logs it with the request, reason, options, checks, style and before/after music', dec.chosen === 'B' && dec.reason === 'Keeps the line stepwise.' && dec.request === 'Rework this' && dec.options.length === 3 && dec.checks.length > 0 && dec.style === 'baroque' && dec.before.includes('#allegro') && dec.after.includes('#allegro') && dec.before !== dec.after);
+check('the reason box is cleared for the next decision', await ps.evaluate(() => __model.pendingReason === ''));
+check('the log shows in the panel', (await ps.getByTestId('passage-decisions').textContent()).includes('Accepted B'));
+await ps.getByTestId('undo').click();
+check('undoing the music keeps the log', await ps.evaluate(() => __model.passages[0].decisions.some((d) => d.kind === 'accepted') && !__model.doc.canUndo));
+await ps.getByTestId('passage-note-input').fill('Revisit once the alto is settled');
+await ps.getByTestId('passage-note-add').click();
+check('a free note can be added to the log', (await ps.getByTestId('passage-decisions').textContent()).includes('Revisit once the alto'));
+const md = await ps.evaluate(() => __model.passageMarkdown(__model.passages[0].id));
+check('the Markdown record carries style, technique, notes, decision, reason and music', ['# Bridge to the Amen', 'Baroque', 'suspension.4-3', 'surprise', 'Accepted B', 'Keeps the line stepwise.', 'Before:', 'After:', '## The music now'].every((x) => md.includes(x)), md.slice(0, 300));
+check('the journal lists every passage', await ps.evaluate(() => __model.journalMarkdown().includes('Bridge to the Amen')));
+await ps.waitForTimeout(1200);
+await ps.reload(); await ps.waitForSelector('.sheet svg', { timeout: 30000 });
+check('passages (notes, decisions) survive a reload through the saved file', await ps.evaluate(() => __model.passages.length === 1 && __model.passages[0].decisions.length >= 3 && __model.passages[0].style === 'baroque'));
+await ps.getByTestId('passage-mark').waitFor({ state: 'detached', timeout: 3000 }).catch(() => {});
+console.log('browser errors (passages):', errs.length ? errs : 'none');
+
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });

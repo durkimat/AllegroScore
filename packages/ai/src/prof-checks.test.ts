@@ -103,3 +103,48 @@ describe('Prof and the technique library', () => {
     for (const p of store.proposals) expect(p.checks.length).toBe(RULE_SETS['chorale-lenient']!.rules.length);
   });
 });
+
+describe('Prof and passages', () => {
+  const par = () => new ScriptedProvider(() => reply('Parallel', 'm2\nA: A4w\nB: D3w'));
+  const withPassage = (score: Score, style: string, techniques: string[] = [], notes = ''): Score => {
+    const all = score.parts.map((p) => ({ part: p.id, staff: 0 }));
+    return applyCommand(score, { type: 'addPassage', passage: {
+      id: 'g1', title: 'Bridge', range: { fromMeasureId: score.measures[1]!.id, toMeasureId: score.measures[1]!.id, staves: all },
+      style, techniques, notes, status: 'open', decisions: [], createdAt: '2026-11-23T10:00:00.000Z', updatedAt: '2026-11-23T10:00:00.000Z',
+    } });
+  };
+  const base = () => satb(bar1, 'm2\nS: D5w\nA: E4w\nT: B3w\nB: C3w');
+  const SETTINGS = { minLevel: 1, overrides: {} };
+
+  it('checks each option under the style of the passage it is in: parallel fifths are refused in a baroque passage and allowed in a jazz one', async () => {
+    const baroque = withPassage(base(), 'baroque');
+    const p1 = par();
+    const r1 = await askProf({ provider: p1, score: baroque, task: 'raise the alto', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, settings: SETTINGS, library: LIBRARY });
+    expect(p1.requests[0]!.style).toBe('baroque');
+    expect(p1.requests).toHaveLength(2); // the one retry
+    expect(r1.proposals).toEqual([]);
+
+    const jazz = withPassage(base(), 'jazz');
+    const p2 = par();
+    const r2 = await askProf({ provider: p2, score: jazz, task: 'raise the alto', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, settings: SETTINGS, library: LIBRARY });
+    expect(p2.requests).toHaveLength(1);
+    expect(r2.proposals).toHaveLength(1);
+  });
+
+  it('always offers techniques pinned to the passage, and passes the composer\'s notes to the model', async () => {
+    const s = withPassage(base(), 'baroque', ['accompaniment.alberti-bass'], 'Keep the bass moving; no suspensions here.');
+    const provider = new ScriptedProvider(() => reply('Same', 'm2\nA: E4w'));
+    const r = await askProf({ provider, score: s, task: 'make this better', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, settings: SETTINGS, library: LIBRARY });
+    expect(r.offeredTechniques[0]).toBe('accompaniment.alberti-bass');
+    expect(provider.requests[0]!.techniques).toContain('[accompaniment.alberti-bass@');
+    expect(provider.requests[0]!.notes).toEqual(['Bridge: Keep the bass moving; no suspensions here.']);
+  });
+
+  it('tells the model when the style changes inside the selection', async () => {
+    const s = withPassage(base(), 'jazz');
+    const provider = new ScriptedProvider(() => reply('Same', 'm2\nA: E4w'));
+    await askProf({ provider, score: s, task: 'tidy', range: { fromMeasure: 0, toMeasure: 1, staves: AB }, nextId, settings: SETTINGS, library: LIBRARY });
+    expect(provider.requests[0]!.style).toBe('common-practice / jazz');
+    expect(provider.requests[0]!.checks!.join('\n')).toContain('The style changes within this selection');
+  });
+});

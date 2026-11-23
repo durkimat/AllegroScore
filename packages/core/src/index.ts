@@ -19,3 +19,4 @@ export * from './presets';
 export * from './sounds';
 export * from './rules';
 export * from './knowledge';
+export * from './passages';

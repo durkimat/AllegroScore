@@ -1,4 +1,5 @@
 import { durationTicks, measureTicks } from './duration';
+import type { Passage } from './passages';
 import type { Duration } from './duration';
 import type { Pitch } from './pitch';
 
@@ -154,6 +155,8 @@ export interface Score {
   title: string;
   /** The musical style the score is written in (a key from `STYLES`). It decides which theory checks apply. Omitted = common practice. */
   style?: string;
+  /** Marked stretches of the score with their own style, notes and decision log. Not part of undo/redo. */
+  passages?: Passage[];
   parts: Part[];
   measures: Measure[];
 }

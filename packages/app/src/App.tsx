@@ -53,6 +53,7 @@ export function App({ model }: { model: AppModel }) {
               <button role="menuitem" data-testid="file-open" onClick={() => fileInput.current?.click()}>Open…</button>
               <button role="menuitem" data-testid="file-save" onClick={() => model.saveMusicXml()}>Save (MusicXML)</button>
               <button role="menuitem" data-testid="file-save-mxl" onClick={() => model.saveMxl()}>Save compressed (.mxl)</button>
+              <button role="menuitem" data-testid="file-journal" disabled={model.passages.length === 0} onClick={() => model.exportJournal()}>Export composition journal (Markdown)</button>
               <button role="menuitem" data-testid="file-midi" onClick={() => model.exportMidiFile()}>Export MIDI</button>
               <button role="menuitem" data-testid="file-setup" onClick={() => model.openDialog('setup')}>Score setup…</button>
               <button role="menuitem" data-testid="file-print" onClick={() => model.print()}>Print / PDF…</button>

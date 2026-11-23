@@ -1,5 +1,5 @@
-import { DEFAULT_REGISTRY, ProposalStore, applyCommand, applyNotation, checkRules, describeRulesForPrompt, reportRules, serializeNotation } from '@allegroscore/core';
-import type { IdGenerator, NewProposal, Problem, ProposalRange, ResolvedRules, RuleSet, Score, ValidationOptions } from '@allegroscore/core';
+import { DEFAULT_REGISTRY, ProposalStore, applyCommand, applyNotation, checkRules, checkScoreRules, describeRulesForPrompt, describeSegmentsForPrompt, passagesAt, pinnedTechniques, reportRules, reportSegments, serializeNotation } from '@allegroscore/core';
+import type { IdGenerator, NewProposal, Problem, ProposalRange, ResolvedRules, RuleSet, RuleSettings, Score, ValidationOptions } from '@allegroscore/core';
 import type { Technique } from '@allegroscore/techniques';
 import { renderForPrompt, selectTechniques } from '@allegroscore/techniques';
 import type { ProfOption, ProfProvider, ProfReply } from './provider';
@@ -18,6 +18,11 @@ export interface AskProfOptions {
    * model is told the style and which checks apply. Only problems an option *introduces* count against it.
    */
   resolved?: ResolvedRules;
+  /**
+   * The user's trust settings. Preferred over `resolved`: the checks are then chosen per stretch of bars, because passages can set their own
+   * style, and techniques pinned to passages are always offered.
+   */
+  settings?: RuleSettings;
   /** A fixed rule set instead of `resolved` (for tests and simple use). */
   rules?: RuleSet;
   /** The technique library. Relevant entries are put in the prompt, and citations are checked against it. */
@@ -49,7 +54,8 @@ const key = (p: Problem) => `${p.code}|${p.message}`;
  */
 export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
   const { score, range } = opts;
-  const rules: RuleSet | undefined = opts.resolved?.ruleSet ?? opts.rules;
+  const settings = opts.settings;
+  const rules: RuleSet | undefined = settings ? undefined : opts.resolved?.ruleSet ?? opts.rules;
   const ctx = opts.contextBars ?? 2;
   const from = Math.max(0, range.fromMeasure - ctx);
   const to = Math.min(score.measures.length - 1, range.toMeasure + ctx);
@@ -58,18 +64,29 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
 
   // Problems already in the selection: reported so an option is judged only on what it adds, and used to find relevant techniques.
   const rangeForRules = { fromMeasure: Math.max(0, range.fromMeasure), toMeasure: range.toMeasure, staves: range.staves };
-  const existing = rules ? checkRules(score, rules, rangeForRules) : [];
-  const style = opts.resolved?.style;
-  const offered = opts.library ? selectTechniques(opts.library, { text: `${opts.task} ${existing.map((p) => p.message).join(' ')}`, ...(style ? { style, strictStyle: true } : {}) }, 3).map((r) => r.technique) : [];
-  const known = new Set((opts.library ?? []).map((t) => t.id));
+  const scored = settings ? checkScoreRules(score, rangeForRules, settings) : undefined;
+  const existing = scored ? scored.problems : rules ? checkRules(score, rules, rangeForRules) : [];
+  const style = scored ? (scored.segments.length === 1 ? scored.segments[0]!.style : undefined) : opts.resolved?.style;
+  const strict = scored ? scored.segments.length === 1 : Boolean(opts.resolved);
+  const library = opts.library ?? [];
+  const pinned = scored ? pinnedTechniques(score, rangeForRules).flatMap((id) => library.filter((t) => t.id === id)) : [];
+  const found = library.length > 0 ? selectTechniques(library, { text: `${opts.task} ${existing.map((p) => p.message).join(' ')}`, ...(style ? { style, ...(strict ? { strictStyle: true } : {}) } : {}) }, 3).map((r) => r.technique) : [];
+  const offered = [...pinned, ...found.filter((t) => !pinned.some((x) => x.id === t.id))];
+  const known = new Set(library.map((t) => t.id));
   const techniques = offered.length > 0 ? offered.map(renderForPrompt).join('\n\n') : undefined;
-  const checks = opts.resolved ? describeRulesForPrompt(opts.resolved) : rules?.rules.map((r) => DEFAULT_REGISTRY.get(r.rule).meta.name);
+  const checks = scored ? describeSegmentsForPrompt(scored.segments) : opts.resolved ? describeRulesForPrompt(opts.resolved) : rules?.rules.map((r) => DEFAULT_REGISTRY.get(r.rule).meta.name);
+  // What the composer has written down about the bars in question travels with the request.
+  const notes = scored
+    ? passagesAt(score, range.fromMeasure, range.staves).concat(passagesAt(score, range.toMeasure, range.staves)).filter((p, i, a) => a.indexOf(p) === i && p.notes.trim()).map((p) => `${p.title}: ${p.notes.trim()}`)
+    : [];
+  const styleText = scored && scored.segments.length > 1 ? scored.segments.map((x) => x.style).join(' / ') : style;
   const base = {
     task: opts.task,
     notation,
-    ...(opts.resolved ? { style: opts.resolved.style } : {}),
+    ...(styleText ? { style: styleText } : {}),
     ...(techniques ? { techniques } : {}),
     ...(checks && checks.length > 0 ? { checks } : {}),
+    ...(notes.length > 0 ? { notes } : {}),
   };
 
   const reply = await opts.provider.ask(base);
@@ -86,11 +103,18 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
       const r = applyNotation(score, attempt.notation, { nextId: opts.nextId, range, ...(opts.validation ? { validation: opts.validation } : {}) });
       errors = r.errors;
       let report: ReturnType<typeof reportRules> = [];
-      if (errors.length === 0 && rules) {
+      if (errors.length === 0 && (rules || settings)) {
         const preview = applyCommand(score, { type: 'batch', commands: r.commands });
-        const added = checkRules(preview, rules, rangeForRules).filter((p) => !before.has(key(p)));
-        errors = added.filter((p) => p.severity === 'error').map((p) => p.message);
-        report = reportRules(rules, added);
+        if (settings) {
+          const after = checkScoreRules(preview, rangeForRules, settings);
+          const added = after.problems.filter((p) => !before.has(key(p)));
+          errors = added.filter((p) => p.severity === 'error').map((p) => p.message);
+          report = reportSegments(after.segments, added);
+        } else {
+          const added = checkRules(preview, rules!, rangeForRules).filter((p) => !before.has(key(p)));
+          errors = added.filter((p) => p.severity === 'error').map((p) => p.message);
+          report = reportRules(rules!, added);
+        }
       }
       if (errors.length === 0) {
         const cited = attempt.techniques.filter((t) => known.size === 0 || known.has(t.id));

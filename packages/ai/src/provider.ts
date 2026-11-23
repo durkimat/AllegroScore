@@ -15,6 +15,8 @@ export interface ProfRequest {
   techniques?: string;
   /** Which checks every option will be run through (and which do not apply here), in words, so the model can aim to pass them. */
   checks?: string[];
+  /** The composer's own notes on the passages these bars belong to (decisions already made, intentions). Treat as instructions about intent. */
+  notes?: string[];
 }
 
 

@@ -1,6 +1,8 @@
 import type { Barline, ClefSign, Ending, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature, KeySignature, VoiceRef } from './model';
 import { parseVoiceKey } from './model';
 import { styleInfo } from './knowledge';
+import type { Decision, Passage, PassageRange, PassageStatus } from './passages';
+import { PASSAGE_STATUSES } from './passages';
 import { findPart, locateEvent, measureIndexById, voiceKey } from './model';
 import type { Pitch } from './pitch';
 
@@ -23,6 +25,19 @@ export interface MeasurePatch {
   rehearsal?: string | null;
 }
 
+/** Changes to a passage. `style: null` makes it follow the score again. */
+export interface PassagePatch {
+  title?: string;
+  style?: string | null;
+  techniques?: string[];
+  notes?: string;
+  status?: PassageStatus;
+  range?: PassageRange;
+}
+
+/** True for commands that only change notes about the music (passages), not the music. They do not take part in undo and redo. */
+export const isMetadataCommand = (c: Command): boolean => c.type === 'addPassage' || c.type === 'updatePassage' || c.type === 'removePassage' || c.type === 'addDecision';
+
 export type Command =
   | { type: 'insertEvent'; measureId: string; voice: VoiceRef; event: ScoreEvent; index?: number }
   | { type: 'deleteEvent'; eventId: string }
@@ -40,6 +55,10 @@ export type Command =
   | { type: 'setPartSound'; partId: string; sound: string }
   | { type: 'setTitle'; title: string }
   | { type: 'setStyle'; style: string | null }
+  | { type: 'addPassage'; passage: Passage }
+  | { type: 'updatePassage'; passageId: string; patch: PassagePatch; at: string }
+  | { type: 'removePassage'; passageId: string }
+  | { type: 'addDecision'; passageId: string; decision: Decision; at: string }
   | { type: 'batch'; label?: string; commands: Command[] };
 
 export class CommandError extends Error {
@@ -165,6 +184,49 @@ export function applyCommand(score: Score, command: Command): Score {
     case 'setPartSound': {
       findPart(score, command.partId);
       return { ...score, parts: score.parts.map((p) => (p.id === command.partId ? { ...p, sound: command.sound } : p)) };
+    }
+    case 'addPassage': {
+      if ((score.passages ?? []).some((p) => p.id === command.passage.id)) throw new CommandError(`Passage '${command.passage.id}' already exists`);
+      for (const id of [command.passage.range.fromMeasureId, command.passage.range.toMeasureId]) measureIndexById(score, id);
+      if (command.passage.style && !styleInfo(command.passage.style)) throw new CommandError(`Unknown style '${command.passage.style}'`);
+      return { ...score, passages: [...(score.passages ?? []), command.passage] };
+    }
+    case 'updatePassage': {
+      const passages = score.passages ?? [];
+      if (!passages.some((p) => p.id === command.passageId)) throw new CommandError(`Unknown passage '${command.passageId}'`);
+      const { patch } = command;
+      if (typeof patch.style === 'string' && !styleInfo(patch.style)) throw new CommandError(`Unknown style '${patch.style}'`);
+      if (patch.status && !PASSAGE_STATUSES.includes(patch.status)) throw new CommandError(`Unknown passage status '${patch.status}'`);
+      if (patch.range) for (const id of [patch.range.fromMeasureId, patch.range.toMeasureId]) measureIndexById(score, id);
+      return {
+        ...score,
+        passages: passages.map((p) => {
+          if (p.id !== command.passageId) return p;
+          const next: Passage = { ...p, updatedAt: command.at };
+          if (patch.title !== undefined) next.title = patch.title.trim() || p.title;
+          if (patch.notes !== undefined) next.notes = patch.notes;
+          if (patch.techniques) next.techniques = [...new Set(patch.techniques)];
+          if (patch.status) next.status = patch.status;
+          if (patch.range) next.range = patch.range;
+          if (patch.style === null) delete next.style;
+          else if (patch.style) next.style = patch.style;
+          return next;
+        }),
+      };
+    }
+    case 'removePassage': {
+      const passages = score.passages ?? [];
+      if (!passages.some((p) => p.id === command.passageId)) throw new CommandError(`Unknown passage '${command.passageId}'`);
+      const rest = passages.filter((p) => p.id !== command.passageId);
+      if (rest.length > 0) return { ...score, passages: rest };
+      const { passages: _gone, ...others } = score;
+      void _gone;
+      return others;
+    }
+    case 'addDecision': {
+      const passages = score.passages ?? [];
+      if (!passages.some((p) => p.id === command.passageId)) throw new CommandError(`Unknown passage '${command.passageId}'`);
+      return { ...score, passages: passages.map((p) => (p.id === command.passageId ? { ...p, decisions: [...p.decisions, command.decision], updatedAt: command.at } : p)) };
     }
     case 'setStyle': {
       if (command.style === null) {

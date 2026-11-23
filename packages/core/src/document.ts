@@ -1,4 +1,4 @@
-import { applyCommand } from './commands';
+import { applyCommand, isMetadataCommand } from './commands';
 import type { Command } from './commands';
 import type { Score } from './model';
 
@@ -46,12 +46,18 @@ export class ScoreDocument {
     return this.#redo.at(-1)?.label;
   }
 
-  /** Applies a command as one undo step. If the command throws, the document is unchanged. */
+  /**
+   * Applies a command as one undo step. If the command throws, the document is unchanged.
+   * Commands that only change passage notes (`isMetadataCommand`) are applied without an undo step: undoing a music edit must never erase
+   * the composer's notes or the decision log.
+   */
   execute(command: Command, label?: string): void {
     const before = this.#score;
     const after = applyCommand(before, command);
-    this.#undo.push({ label: label ?? defaultLabel(command), before, after });
-    this.#redo = [];
+    if (!isMetadataCommand(command)) {
+      this.#undo.push({ label: label ?? defaultLabel(command), before, after });
+      this.#redo = [];
+    }
     this.#score = after;
     this.#revision++;
     this.#emit();
@@ -61,7 +67,7 @@ export class ScoreDocument {
     const entry = this.#undo.pop();
     if (!entry) return false;
     this.#redo.push(entry);
-    this.#score = entry.before;
+    this.#score = keepPassages(entry.before, this.#score);
     this.#revision++;
     this.#emit();
     return true;
@@ -71,7 +77,7 @@ export class ScoreDocument {
     const entry = this.#redo.pop();
     if (!entry) return false;
     this.#undo.push(entry);
-    this.#score = entry.after;
+    this.#score = keepPassages(entry.after, this.#score);
     this.#revision++;
     this.#emit();
     return true;
@@ -89,4 +95,12 @@ export class ScoreDocument {
 
 function defaultLabel(c: Command): string {
   return c.type === 'batch' ? (c.label ?? 'Edit') : c.type;
+}
+
+/** Takes the music of `next` but the passages (notes, decisions) of `current`: passages are not part of undo. */
+function keepPassages(next: Score, current: Score): Score {
+  if (next.passages === current.passages) return next;
+  const { passages: _drop, ...rest } = next;
+  void _drop;
+  return current.passages ? { ...rest, passages: current.passages } : rest;
 }

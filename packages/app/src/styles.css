@@ -140,3 +140,15 @@ main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidd
 .rule-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .badge { font-size: 11px; border-radius: 999px; padding: 1px 8px; background: #eef2ff; border: 1px solid #d3dcff; }
 .badge.level-0 { background: #fef3c7; border-color: #fcd34d; } .badge.level-3, .badge.level-4 { background: #dcfce7; border-color: #86efac; } .badge.state { background: #f3f4f6; border-color: #d1d5db; }
 .override { display: flex; gap: 8px; align-items: center; margin-top: 4px; font-size: 12px; }
+
+/* passages */
+.passages { border-top: 1px solid var(--line, #ddd); padding: 8px 0; display: grid; gap: 6px; }
+.passages .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.passages .row label { display: grid; font-size: 12px; gap: 2px; }
+.passages textarea, .passages input, .reason { width: 100%; box-sizing: border-box; font: inherit; }
+.passage { display: grid; gap: 6px; background: rgba(127,127,127,.08); padding: 8px; border-radius: 8px; }
+.passage .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.passage-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 13px; }
+.passage-list .on { font-weight: 600; }
+.decisions { margin: 0; padding-left: 18px; font-size: 13px; }
+.decisions .rejected { opacity: .7; }
