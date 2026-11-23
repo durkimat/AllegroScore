@@ -33,7 +33,11 @@ Secondary use: learning, because every suggestion cites the technique it applied
 ## Core features (target)
 
 ### Editor
-- Keyboard-driven note entry (pitch, duration, rest, accidental, tie, chord, voice), mouse/touch and MIDI keyboard input.
+- **Pointer and touch note entry first**: choose a duration/rest/accidental from a palette, tap or click the staff to place a note (ghost-note preview;
+  on touch, a cursor with pitch up/down buttons so the finger never hides the notation), tap to select, drag to change pitch.
+  Pitch, duration, rest, accidental, tie, chord and voice are all covered.
+- Optional accelerators on the same commands, added later: QWERTY typing (letters = pitch, numbers = duration) and a MIDI keyboard
+  (Web MIDI; not available in Safari/iOS, so never required).
 - Clef, key, time, tempo, dynamics, articulations, slurs, **lyrics (syllable entry, hyphens, melismas)**, repeats (v1 subset is defined in PLAN.md).
 - Divisi and multi-voice staves, grand staff (piano), choir bracket grouping, show/hide staves.
 - Multiple staves and instruments, with transposing instruments.

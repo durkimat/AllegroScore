@@ -63,14 +63,14 @@ Key design rules:
   - [x] Notation gap 1: dynamics, hairpins and slurs (model, MusicXML in/out, notation, diff, renders in Verovio). 71 tests total.
 - `ai`: [x] provider interface, `askProf` (validate, one retry with errors, report failures), scripted Gloria demo provider. Real LLM provider and technique retrieval are M4/M5.
 - **First vertical slice (done):** open the choir score, select Soprano 1 bars 5-6, ask Prof, preview three options in colour on the real score, accept as one undo step, undo. Prof is scripted for now.
-- `app`: keyboard note entry (pitch, duration, rest, accidental, tie, voices), copy/paste, transpose.
+- `app`: pointer/touch note entry (palette, ghost-note preview, tap-to-select, drag to change pitch, touch cursor with pitch buttons; pitch, duration, rest, accidental, tie, chord, voices), copy/paste, transpose. QWERTY and MIDI entry are later accelerators on the same commands.
 - **Selection model** in `core` (ranges of bars x parts, including empty bars) and in the UI. Prof is driven by it, so it
   is a first-class feature in M1, not an afterthought.
 - Save/load MusicXML. Key, time and clef changes, dynamics, slurs.
 - **Lyrics** (syllable entry, hyphens, melismas) and **multi-staff scores** (8 voices + piano grand staff, staff grouping, show/hide
   staves, focus view). These come from the first test piece, so they are in M1, not later.
 - Phone-adaptive layout (focus view, bottom-sheet Prof, bottom note bar) from the first UI, not retrofitted.
-- **Exit test:** enter a 16-bar melody with harmony staff using only the keyboard, add lyrics, save it, reopen it unchanged. Then load the 8-voice + piano test score and confirm it renders and edits acceptably on desktop and on an Android phone (slow is fine).
+- **Exit test:** enter a 16-bar melody with harmony staff using only mouse/touch, add lyrics, save it, reopen it unchanged. Then load the 8-voice + piano test score and confirm it renders and edits acceptably on desktop and on an Android phone (slow is fine).
 
 ### M2 - Playback (about 1 month)
 - Web Audio playback with sampled instruments, tempo, loop, per-staff instruments, MIDI export.
