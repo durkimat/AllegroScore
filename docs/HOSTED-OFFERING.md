@@ -16,6 +16,14 @@ with an account, and their scores and Prof usage live on our infrastructure. Tod
 | Licences | Verovio (LGPL), soundfonts, technique-library sources and every dependency must allow commercial hosting. Record each licence (see AGENTS.md). Get legal review before launch. |
 | Support | A way for users to report problems and get help; analytics that respect privacy. |
 
+## Security testing (required before a public cloud release)
+Backlog, but a hard gate for launch:
+- **Independent penetration testing** of the application (web app, API, authentication and session handling, file upload/import paths, the AI proxy) and of the infrastructure, by a qualified third party, with fixes retested.
+- **Code security review** and automated checks in CI (dependency and licence scanning, static analysis, secret scanning).
+- Specific areas to cover from the start of design: untrusted file import (MusicXML/.mxl parsing already has size limits and loud failures; fuzz it), access control between users' scores, rate limiting and abuse of the AI endpoint (including prompt-injection through score content), account takeover and password reset flows, payment/webhook integrity, and data export/deletion.
+- A vulnerability-reporting process, and a re-test cadence after major changes.
+Until then: keep imports strict, never trust client data on the server, and treat all file content and AI replies as untrusted input (already how `applyNotation` and the importers behave).
+
 ## Design constraints to honour from now on
 1. **Keep the core UI-free and storage-agnostic.** The score model, commands, MusicXML I/O and validator already run in a browser, a Worker and Node. Cloud save should plug in
    behind a small storage interface (local autosave today, server later), not be woven into the editor.
