@@ -6,6 +6,7 @@
  *
  * Optional: PROF_TASKS=1,3 (task numbers), PROF_RUNS=3 (repeats per task and model), PROF_DELAY_MS=3000 (pause between calls, to be kind to free tiers),
  * PROF_OUT=/path/results.json (also writes results.md, a summary table), PROF_MAX_TOKENS.
+ * Budget: PROF_MAX_REQUESTS=60 is a hard cap on requests sent (retries count); a tally line is printed after every task and written to PROF_OUT's .tally.json.
  * Routing: PROF_STRONG=<model> makes every model in PROF_MODELS the FAST model and PROF_STRONG the careful one (as the app does); PROF_QUALITY=quick|auto|careful.
  * Key: PROF_API_KEY, or PROF_API_KEY_FILE=/path/to/file holding just the key (read only here, never printed).
  * Each task goes through the real askProf: parse, bar lengths, range guard, theory checks, and one retry.
@@ -15,7 +16,7 @@ import { afterAll, describe, it } from 'vitest';
 import { DEFAULT_RULE_SETTINGS, applyCommand, applyNotation, createScore, createSequentialIds, parseMusicXml } from '@allegroscore/core';
 import type { Score } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
-import { HttpProvider, RoutedProvider, askProf } from './index';
+import { HttpProvider, RoutedProvider, UsageMeter, askProf } from './index';
 import type { Quality } from './index';
 import type { ProfProvider, ProfReply, ProfRequest } from './index';
 
@@ -25,6 +26,8 @@ const models = (process.env.PROF_MODELS ?? 'auto').split(',').map((s) => s.trim(
 const wanted = process.env.PROF_TASKS?.split(',').map(Number);
 const runs = Number(process.env.PROF_RUNS ?? 1);
 const delay = Number(process.env.PROF_DELAY_MS ?? 0);
+/** Every live request is counted here, and the run stops sending at PROF_MAX_REQUESTS (default 60). */
+const meter = new UsageMeter(Number(process.env.PROF_MAX_REQUESTS ?? 60));
 
 const gloria = (): Score => parseMusicXml(readFileSync(new URL('../../core/fixtures/choir-gloria.musicxml', import.meta.url), 'utf8'), createSequentialIds(5000)).score;
 function satb(bars: string): Score {
@@ -107,12 +110,12 @@ describe.skipIf(!live)('live Prof benchmark', () => {
     for (const t of tasks.filter((x) => !wanted || wanted.includes(x.n))) for (let run = 1; run <= runs; run++) {
       it(`${model} :: ${t.n}. ${t.name} (run ${run})`, { timeout: 900_000 }, async () => {
         if (delay) await new Promise((r) => setTimeout(r, delay));
-        const make = (m: string) => new HttpProvider({ baseUrl: process.env.PROF_BASE_URL!, apiKey: apiKey(), model: m, ...(process.env.PROF_MAX_TOKENS ? { maxTokens: Number(process.env.PROF_MAX_TOKENS) } : {}), timeoutMs: 400_000 });
+        const make = (m: string) => new HttpProvider({ baseUrl: process.env.PROF_BASE_URL!, apiKey: apiKey(), model: m, meter, ...(process.env.PROF_MAX_TOKENS ? { maxTokens: Number(process.env.PROF_MAX_TOKENS) } : {}), timeoutMs: 400_000 });
         const strong = process.env.PROF_STRONG;
-        const meter = new Metered(strong ? new RoutedProvider(make(model), make(strong)) : make(model));
+        const metered = new Metered(strong ? new RoutedProvider(make(model), make(strong)) : make(model));
         const row: Record<string, unknown> = { model, task: t.n, name: t.name, run };
         try {
-          const r = await askProf({ provider: meter, score: t.score(), task: t.text, range: { fromMeasure: t.from, toMeasure: t.to, staves: t.staves }, nextId: createSequentialIds(90000), settings: DEFAULT_RULE_SETTINGS, library: LIBRARY, quality: (process.env.PROF_QUALITY as Quality | undefined) ?? 'auto' });
+          const r = await askProf({ provider: metered, score: t.score(), task: t.text, range: { fromMeasure: t.from, toMeasure: t.to, staves: t.staves }, nextId: createSequentialIds(90000), settings: DEFAULT_RULE_SETTINGS, library: LIBRARY, quality: (process.env.PROF_QUALITY as Quality | undefined) ?? 'auto' });
           Object.assign(row, {
             ok: r.proposals.length > 0 || (r.message.length > 0 && t.n === 5),
             proposals: r.proposals.length, rejected: r.rejected.length, unknownCitations: r.unknownCitations.length,
@@ -122,9 +125,11 @@ describe.skipIf(!live)('live Prof benchmark', () => {
         } catch (e) {
           Object.assign(row, { ok: false, failure: (e as Error).message.slice(0, 200) });
         }
-        Object.assign(row, { calls: meter.calls, seconds: Math.round(meter.ms / 1000), tokens: meter.tokens });
+        Object.assign(row, { calls: metered.calls, seconds: Math.round(metered.ms / 1000), tokens: metered.tokens });
         results.push(row);
         console.log('RESULT ' + JSON.stringify(row));
+        console.log('TALLY ' + meter.line());
+        if (process.env.PROF_OUT) writeFileSync(process.env.PROF_OUT.replace(/\.json$/, '') + '.tally.json', JSON.stringify({ requests: meter.requests, limit: meter.limit, promptTokens: meter.promptTokens, completionTokens: meter.completionTokens, byModel: meter.byModel }, null, 2));
         if (process.env.PROF_OUT) writeFileSync(process.env.PROF_OUT, JSON.stringify(results, null, 2));
       });
     }

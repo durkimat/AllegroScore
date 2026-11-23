@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HttpProvider, buildUserPrompt, extractJson, toReply } from './index';
+import { UsageMeter, HttpProvider, buildUserPrompt, extractJson, toReply } from './index';
 
 const reply = { message: 'hi', options: [{ title: 'A', explanation: 'e', techniques: [{ id: 'x', applied: 'bar 1' }, 'y', { id: '[suspension.4-3@1]', applied: '' }], notation: 'm1\nS1: C5w' }] };
 const fakeFetch = (content: string, status = 200, finish = 'stop') => (async (_u: unknown, init: { body: string }) => {
@@ -71,5 +71,33 @@ describe('HttpProvider', () => {
     await expect(make(fakeFetch('oops', 500)).ask({ task: 't', notation: 'n' })).rejects.toThrow(/answered 500/);
     await expect(make(fakeFetch('', 200, 'length')).ask({ task: 't', notation: 'n' })).rejects.toThrow(/ran out of room/);
     await expect(make(fakeFetch('{"message":"cut', 200, 'length')).ask({ task: 't', notation: 'n' })).rejects.toThrow(/raise the token limit/);
+  });
+});
+
+describe('UsageMeter', () => {
+  const ok = (usage?: object) => (async () => new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: 'stop' }], ...(usage ? { usage } : {}) }))) as unknown as typeof fetch;
+
+  it('counts requests and tokens per model, retries included', async () => {
+    const meter = new UsageMeter(10);
+    let n = 0;
+    const busyOnce = (async () => (++n === 1 ? new Response('busy', { status: 429 }) : new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) } }], usage: { prompt_tokens: 100, completion_tokens: 40 } })))) as unknown as typeof fetch;
+    await new HttpProvider({ baseUrl: 'http://x/v1', apiKey: 'k', model: 'a', fetch: busyOnce, meter, retryWaitMs: 1 }).ask({ task: 't', notation: 'n' });
+    await new HttpProvider({ baseUrl: 'http://x/v1', apiKey: 'k', model: 'b', fetch: ok({ prompt_tokens: 10, completion_tokens: 5 }), meter }).ask({ task: 't', notation: 'n' });
+    expect(meter.requests).toBe(3); // the busy attempt counts
+    expect(meter.promptTokens).toBe(110);
+    expect(meter.completionTokens).toBe(45);
+    expect(meter.byModel['a']).toEqual({ requests: 2, promptTokens: 100, completionTokens: 40 });
+    expect(meter.line()).toBe('requests 3/10, prompt tokens 110, completion tokens 45');
+  });
+
+  it('refuses to send once the limit is reached, and nothing more goes out', async () => {
+    const meter = new UsageMeter(2);
+    let sent = 0;
+    const counting = (async () => { sent++; return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) } }] })); }) as unknown as typeof fetch;
+    const p = new HttpProvider({ baseUrl: 'http://x/v1', apiKey: 'k', model: 'a', fetch: counting, meter });
+    await p.ask({ task: 't', notation: 'n' });
+    await p.ask({ task: 't', notation: 'n' });
+    await expect(p.ask({ task: 't', notation: 'n' })).rejects.toThrow(/limit of 2 reached/);
+    expect(sent).toBe(2);
   });
 });

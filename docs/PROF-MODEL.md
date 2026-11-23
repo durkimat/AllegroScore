@@ -16,6 +16,9 @@ How a request is routed (`packages/ai/src/router.ts`, plain rules, no model invo
 - **Your say:** the Effort switch in the Prof panel: Quick (never careful), Auto (the rules, plus escalation), Careful (always careful); and a "Think harder" link after a fast answer.
 - The thresholds are a first guess from the 2026-11-23 benchmark and should be tuned with per-tier results (`PROF_STRONG=<model>` runs the benchmark routed and reports how often it escalated).
 
+## Keeping a paid benchmark on budget
+The live benchmark counts every request it sends (retries included) and every token the service reports, and stops sending at `PROF_MAX_REQUESTS` (default 60). It prints `TALLY requests n/limit, prompt tokens, completion tokens` after every task and writes a `.tally.json` next to its results. The tally gives requests and tokens, not money: an API key cannot read its own spend, so cost is read from the provider's usage page (Google AI Studio / Cloud billing) or worked out as tokens x price.
+
 ## Benchmark
 
 `PROF_LIVE=1 PROF_BASE_URL=... PROF_API_KEY=... PROF_MODELS=auto,gemini-3.5-flash npx vitest run packages/ai/src/prof-live.test.ts` runs six tasks (rework, fill empty bars, harmonise, avoid parallels, explain, more interesting line) through the real pipeline and prints one result line per task (proposals, rejected, calls, seconds, tokens). Skipped in normal test runs.

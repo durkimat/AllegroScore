@@ -1,6 +1,35 @@
 import type { ProfOption, ProfProvider, ProfReply, ProfRequest } from './provider';
 
+/** Counts requests and tokens across providers, and refuses to send more than `limit` requests. Used to keep paid test runs on a budget. */
+export class UsageMeter {
+  requests = 0;
+  promptTokens = 0;
+  completionTokens = 0;
+  readonly byModel: Record<string, { requests: number; promptTokens: number; completionTokens: number }> = {};
+  constructor(readonly limit: number = Number.POSITIVE_INFINITY) {}
+  /** Call before sending a request: counts it, or throws if the limit is already reached. */
+  take(model: string): void {
+    if (this.requests >= this.limit) throw new Error(`Request limit of ${this.limit} reached; nothing more was sent`);
+    this.requests++;
+    (this.byModel[model] ??= { requests: 0, promptTokens: 0, completionTokens: 0 }).requests++;
+  }
+  /** Adds the token counts a response reported (OpenAI-style `usage`). */
+  add(model: string, usage: unknown): void {
+    const u = usage as { prompt_tokens?: number; completion_tokens?: number } | undefined;
+    const m = (this.byModel[model] ??= { requests: 0, promptTokens: 0, completionTokens: 0 });
+    m.promptTokens += u?.prompt_tokens ?? 0;
+    m.completionTokens += u?.completion_tokens ?? 0;
+    this.promptTokens += u?.prompt_tokens ?? 0;
+    this.completionTokens += u?.completion_tokens ?? 0;
+  }
+  line(): string {
+    return `requests ${this.requests}/${Number.isFinite(this.limit) ? this.limit : 'unlimited'}, prompt tokens ${this.promptTokens}, completion tokens ${this.completionTokens}`;
+  }
+}
+
 export interface HttpProviderOptions {
+  /** Counts every request sent (retries included) and enforces a request limit. */
+  meter?: UsageMeter;
   /** Base URL of an OpenAI-compatible API, up to and including `/v1` (for example `http://freellmapi:3001/v1`). */
   baseUrl: string;
   apiKey: string;
@@ -129,7 +158,7 @@ export class HttpProvider implements ProfProvider {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), this.o.timeoutMs ?? 240_000);
     try {
-      const send = () => f(`${this.o.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
+      const send = () => (this.o.meter?.take(this.o.model), f)(`${this.o.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', authorization: `Bearer ${this.o.apiKey}` },
         body: JSON.stringify({
@@ -150,6 +179,7 @@ export class HttpProvider implements ProfProvider {
       if (!res.ok) throw new Error(`The model service answered ${res.status}: ${text.slice(0, 200)}`);
       const body = JSON.parse(text) as ChatResponse & { usage?: unknown };
       this.lastUsage = body.usage;
+      this.o.meter?.add(this.o.model, body.usage);
       const choice = body.choices?.[0];
       this.lastText = choice?.message?.content ?? '';
       if (!this.lastText) throw new Error(`The model returned nothing${choice?.finish_reason === 'length' ? ' (it ran out of room while thinking; try a larger token limit)' : ''}`);
