@@ -8,8 +8,8 @@
   ],
   "scripts": {
     "dev": "npm run dev -w @allegroscore/app",
-    "build": "npm run build -w @allegroscore/core && npm run build -w @allegroscore/render && npm run build -w @allegroscore/app",
-    "typecheck": "tsc -b packages/core packages/render packages/app",
+    "build": "npm run build -w @allegroscore/core && npm run build -w @allegroscore/render && npm run build -w @allegroscore/ai && npm run build -w @allegroscore/app",
+    "typecheck": "tsc -b packages/core packages/render packages/ai packages/app",
     "lint": "eslint .",
     "test": "vitest run"
   },

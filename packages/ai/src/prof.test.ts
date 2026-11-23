@@ -1,0 +1,69 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { ProposalStore, ScoreDocument, createSequentialIds, parseMusicXml, voiceKey } from '@allegroscore/core';
+import { ScriptedProvider, addProposals, askProf, gloriaDemoProvider } from './index';
+
+const choir = () => parseMusicXml(readFileSync(new URL('../../core/fixtures/choir-gloria.musicxml', import.meta.url), 'utf8'), createSequentialIds(5000)).score;
+const range = { fromMeasure: 4, toMeasure: 5, staves: [{ part: 'S1', staff: 0 }] };
+const S1 = voiceKey({ part: 'S1', staff: 0, voice: 1 });
+
+describe('askProf with the Gloria demo provider', () => {
+  it('turns three scripted options into validated proposals that can be previewed and accepted', async () => {
+    const doc = new ScoreDocument(choir());
+    const store = new ProposalStore(doc);
+    const r = await askProf({ provider: gloriaDemoProvider(), score: doc.score, task: 'Rework this', range, nextId: createSequentialIds(9000) });
+    expect(r.rejected).toEqual([]);
+    expect(r.proposals.map((p) => p.title)).toEqual(['Passing notes', 'Suspension (4-3)', 'Smoother contour']);
+    const ids = addProposals(store, r);
+    expect(ids).toEqual(['A', 'B', 'C']);
+    expect(store.get('B').techniques[0]!.id).toBe('suspension.4-3');
+    expect(store.get('A').preview.measures[4]!.voices[S1]).toHaveLength(5);
+    store.accept('C');
+    expect(doc.score.measures[4]!.voices[S1]!.map((e) => e.pitches[0]!.step)).toEqual(['D', 'F']);
+    expect(doc.score.measures[5]!.voices[S1]![1]!.lyrics[1]).toEqual({ text: 'a', syllabic: 'end' });
+  });
+
+  it('declines politely for selections it has no answer for', async () => {
+    const r = await askProf({
+      provider: gloriaDemoProvider(),
+      score: choir(),
+      task: 'Rework this',
+      range: { fromMeasure: 0, toMeasure: 1, staves: [{ part: 'B1', staff: 0 }] },
+      nextId: createSequentialIds(9000),
+    });
+    expect(r.proposals).toEqual([]);
+    expect(r.message).toMatch(/demo answer/);
+  });
+});
+
+describe('askProf retry loop', () => {
+  const good = '#allegro 0.2\nm5\nS1: D5h{-o} F#5h{Glo-}\nm6\nS1: E5h{-ri-} C#5h{-a}';
+  const bad = '#allegro 0.2\nm5\nS1: D5h{-o} F#5q{Glo-}\nm6\nS1: E5h{-ri-} C#5h{-a}'; // bar 5 is 3 beats
+
+  it('retries once with the validator errors and accepts the corrected option', async () => {
+    const provider = new ScriptedProvider((req) => ({
+      message: req.errors ? 'fixed' : 'first try',
+      options: [{ title: 'Smoother', explanation: '', techniques: [], notation: req.errors ? good : bad }],
+    }));
+    const r = await askProf({ provider, score: choir(), task: 'x', range, nextId: createSequentialIds(9000) });
+    expect(provider.requests).toHaveLength(2);
+    expect(provider.requests[1]!.errors).toEqual(['m5 S1: duration 3 beats (quarter=1), expected 4']);
+    expect(provider.requests[1]!.previous).toBe(bad);
+    expect(r.proposals).toHaveLength(1);
+    expect(r.rejected).toEqual([]);
+  });
+
+  it('reports an option that still fails after the retry instead of showing it', async () => {
+    const provider = new ScriptedProvider(() => ({ message: 'm', options: [{ title: 'Broken', explanation: '', techniques: [], notation: bad }] }));
+    const r = await askProf({ provider, score: choir(), task: 'x', range, nextId: createSequentialIds(9000) });
+    expect(provider.requests).toHaveLength(2); // exactly one retry
+    expect(r.proposals).toEqual([]);
+    expect(r.rejected).toEqual([{ title: 'Broken', errors: ['m5 S1: duration 3 beats (quarter=1), expected 4'] }]);
+  });
+
+  it('rejects an option that edits outside the selection, with the guard message', async () => {
+    const provider = new ScriptedProvider(() => ({ message: 'm', options: [{ title: 'Greedy', explanation: '', techniques: [], notation: '#allegro 0.2\nm1\nS1: C5w' }] }));
+    const r = await askProf({ provider, score: choir(), task: 'x', range, nextId: createSequentialIds(9000) });
+    expect(r.rejected[0]!.errors).toEqual(['m1: outside the selected range m5-m6; do not change other bars']);
+  });
+});

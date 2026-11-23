@@ -1,0 +1,31 @@
+import type { TechniqueCitation } from '@allegroscore/core';
+
+/** What the app asks Prof. `notation` is the serialised selection plus context; the user never sees it. */
+export interface ProfRequest {
+  /** What the user asked for, in their words or a quick-action label ("Rework this"). */
+  task: string;
+  notation: string;
+  /** Set on the single automatic retry: the validator's complaints about the previous attempt, one per line. */
+  errors?: string[];
+  /** The previous reply's notation for the failing option, so the model can correct it. */
+  previous?: string;
+}
+
+export interface ProfOption {
+  title: string;
+  explanation: string;
+  techniques: TechniqueCitation[];
+  /** Replacement notation for the selected range (see docs/AI-NOTATION.md). */
+  notation: string;
+}
+
+export interface ProfReply {
+  /** Prof's message to the user (what it noticed, how to choose). */
+  message: string;
+  options: ProfOption[];
+}
+
+/** Any model backend: an OpenAI-compatible endpoint, a local model, or a scripted stand-in for demos and tests. */
+export interface ProfProvider {
+  ask(request: ProfRequest): Promise<ProfReply>;
+}
