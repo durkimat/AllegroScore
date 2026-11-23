@@ -1,0 +1,84 @@
+import { applyCommand } from './commands';
+import type { Command } from './commands';
+import type { Score } from './model';
+
+interface HistoryEntry {
+  label: string;
+  before: Score;
+  after: Score;
+}
+
+export type DocumentListener = (score: Score) => void;
+
+/**
+ * The live document: the current score plus undo/redo history.
+ * Scores are immutable and share structure, so history is a cheap list of snapshots.
+ * A batch command is one history entry (this is what accepting a proposal uses).
+ */
+export class ScoreDocument {
+  #score: Score;
+  #undo: HistoryEntry[] = [];
+  #redo: HistoryEntry[] = [];
+  #listeners = new Set<DocumentListener>();
+
+  constructor(initial: Score) {
+    this.#score = initial;
+  }
+
+  get score(): Score {
+    return this.#score;
+  }
+  get canUndo(): boolean {
+    return this.#undo.length > 0;
+  }
+  get canRedo(): boolean {
+    return this.#redo.length > 0;
+  }
+  get undoLabel(): string | undefined {
+    return this.#undo.at(-1)?.label;
+  }
+  get redoLabel(): string | undefined {
+    return this.#redo.at(-1)?.label;
+  }
+
+  /** Applies a command as one undo step. If the command throws, the document is unchanged. */
+  execute(command: Command, label?: string): void {
+    const before = this.#score;
+    const after = applyCommand(before, command);
+    this.#undo.push({ label: label ?? defaultLabel(command), before, after });
+    this.#redo = [];
+    this.#score = after;
+    this.#emit();
+  }
+
+  undo(): boolean {
+    const entry = this.#undo.pop();
+    if (!entry) return false;
+    this.#redo.push(entry);
+    this.#score = entry.before;
+    this.#emit();
+    return true;
+  }
+
+  redo(): boolean {
+    const entry = this.#redo.pop();
+    if (!entry) return false;
+    this.#undo.push(entry);
+    this.#score = entry.after;
+    this.#emit();
+    return true;
+  }
+
+  subscribe(listener: DocumentListener): () => void {
+    this.#listeners.add(listener);
+    return () => this.#listeners.delete(listener);
+  }
+
+  #emit(): void {
+    for (const l of this.#listeners) l(this.#score);
+  }
+}
+
+function defaultLabel(c: Command): string {
+  return c.type === 'batch' ? (c.label ?? 'Edit') : c.type;
+}

@@ -1,0 +1,127 @@
+import type { Duration } from './duration';
+import type { Pitch } from './pitch';
+
+export type ClefSign = 'treble' | 'bass' | 'alto' | 'tenor' | 'treble8vb' | 'treble8va' | 'percussion';
+
+export interface TimeSignature {
+  beats: number;
+  beatType: number;
+}
+
+export interface KeySignature {
+  /** Sharps (positive) or flats (negative): -7..7. */
+  fifths: number;
+  mode: 'major' | 'minor';
+}
+
+export interface LyricSyllable {
+  text: string;
+  /** Position of the syllable within its word. */
+  syllabic: 'single' | 'begin' | 'middle' | 'end';
+  /** True if the syllable is held over following notes (melisma). */
+  melisma?: boolean;
+}
+
+/** A note, chord or rest. `pitches` empty means rest. */
+export interface ScoreEvent {
+  id: string;
+  duration: Duration;
+  pitches: Pitch[];
+  tieToNext: boolean;
+  /** Verse number (1-based) to syllable. */
+  lyrics: Record<number, LyricSyllable>;
+}
+
+export interface Staff {
+  id: string;
+  clef: ClefSign;
+}
+
+export interface Part {
+  id: string;
+  name: string;
+  /** One staff for most parts, two for piano. */
+  staves: Staff[];
+}
+
+/** Addresses one voice on one staff of one part, e.g. soprano 1 or the piano's left hand. */
+export interface VoiceRef {
+  part: string;
+  staff: number;
+  voice: number;
+}
+
+export interface Measure {
+  id: string;
+  /** Changes take effect from this measure; omitted means "same as before". */
+  time?: TimeSignature;
+  key?: KeySignature;
+  tempo?: { bpm: number; beatUnit: 'quarter' };
+  /** Events per voice, keyed by `voiceKey()`. Missing voice = empty. */
+  voices: Record<string, ScoreEvent[]>;
+}
+
+export interface Score {
+  id: string;
+  title: string;
+  parts: Part[];
+  measures: Measure[];
+}
+
+export function voiceKey(v: VoiceRef): string {
+  return `${v.part}:${v.staff}:${v.voice}`;
+}
+
+export function parseVoiceKey(key: string): VoiceRef {
+  const [part, staff, voice] = key.split(':');
+  if (part === undefined || staff === undefined || voice === undefined) throw new Error(`Invalid voice key '${key}'`);
+  return { part, staff: Number(staff), voice: Number(voice) };
+}
+
+export function findPart(score: Score, partId: string): Part {
+  const part = score.parts.find((p) => p.id === partId);
+  if (!part) throw new Error(`Unknown part '${partId}'`);
+  return part;
+}
+
+export function measureIndexById(score: Score, measureId: string): number {
+  const i = score.measures.findIndex((m) => m.id === measureId);
+  if (i < 0) throw new Error(`Unknown measure '${measureId}'`);
+  return i;
+}
+
+export interface EventLocation {
+  measureIndex: number;
+  voice: string;
+  index: number;
+  event: ScoreEvent;
+}
+
+/** Finds an event by ID anywhere in the score. Returns undefined if absent. */
+export function locateEvent(score: Score, eventId: string): EventLocation | undefined {
+  for (let measureIndex = 0; measureIndex < score.measures.length; measureIndex++) {
+    const measure = score.measures[measureIndex]!;
+    for (const [voice, events] of Object.entries(measure.voices)) {
+      const index = events.findIndex((e) => e.id === eventId);
+      if (index >= 0) return { measureIndex, voice, index, event: events[index]! };
+    }
+  }
+  return undefined;
+}
+
+/** Time signature in force at a measure (walks back to the last change). Defaults to 4/4 if none is set. */
+export function timeAt(score: Score, measureIndex: number): TimeSignature {
+  for (let i = Math.min(measureIndex, score.measures.length - 1); i >= 0; i--) {
+    const t = score.measures[i]?.time;
+    if (t) return t;
+  }
+  return { beats: 4, beatType: 4 };
+}
+
+export function keyAt(score: Score, measureIndex: number): KeySignature {
+  for (let i = Math.min(measureIndex, score.measures.length - 1); i >= 0; i--) {
+    const k = score.measures[i]?.key;
+    if (k) return k;
+  }
+  return { fifths: 0, mode: 'major' };
+}
