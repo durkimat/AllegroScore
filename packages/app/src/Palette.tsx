@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Articulation, Dynamic, DurationBase } from '@allegroscore/core';
+import type { Articulation, Dynamic, DurationBase, Ornament } from '@allegroscore/core';
 import type { AppModel, Tool } from './model';
 
 const SV = (inner: string) => (
@@ -22,6 +22,7 @@ const ICON = {
 };
 
 const DURATIONS: DurationBase[] = ['whole', 'half', 'quarter', 'eighth', '16th', '32nd'];
+const ORNAMENT_BUTTONS: [Ornament, string, string][] = [['trill', 'tr', 'Trill'], ['mordent', 'mrd', 'Mordent'], ['inverted-mordent', 'imr', 'Inverted mordent'], ['turn', '∞', 'Turn']];
 const DYNAMICS: Dynamic[] = ['pp', 'p', 'mp', 'mf', 'f', 'ff'];
 const ARTICULATION_BUTTONS: [Articulation, string, string][] = [
   ['staccato', '·', 'Staccato'], ['accent', '>', 'Accent'], ['tenuto', '–', 'Tenuto'], ['marcato', '^', 'Marcato'], ['fermata', '𝄐', 'Fermata'],
@@ -53,6 +54,7 @@ export function Palette({ model }: { model: AppModel }) {
       {tool('note', 'Enter notes', ICON.note)}
       {tool('rest', 'Enter rests', ICON.rest)}
       {tool('lyrics', 'Type lyrics', ICON.lyrics)}
+      {model.tool === 'lyrics' && [1, 2, 3, 4].map((v) => btn(`verse${v}`, `Verse ${v}`, model.lyricVerse === v, () => model.setVerse(v), text(`V${v}`)))}
       <hr />
       {DURATIONS.map((d) => btn(d, `${d} note`, model.entryDuration === d, () => model.setEntryDuration(d), ICON[d]))}
       {btn('dot', 'Dotted', model.entryDots === 1, () => model.toggleDot(), <span className="glyph">.</span>)}
@@ -61,8 +63,9 @@ export function Palette({ model }: { model: AppModel }) {
       {btn('flat', 'Flat', model.entryAccidental === 'b', () => model.setAccidental('b'), <span className="glyph">♭</span>)}
       {btn('natural', 'Natural', model.entryAccidental === 'n', () => model.setAccidental('n'), <span className="glyph">♮</span>)}
       <hr />
-      {btn('voice1', 'Voice 1', model.voice === 1, () => model.setVoice(1), text('1'))}
-      {btn('voice2', 'Voice 2', model.voice === 2, () => model.setVoice(2), text('2'))}
+      {[1, 2, 3, 4].map((v) => btn(`voice${v}`, `Voice ${v}`, model.voice === v, () => model.setVoice(v), text(String(v))))}
+      {btn('grace-acc', 'Grace note (slashed): click above a note to add one before it', model.graceMode === 'acciaccatura', () => model.toggleGrace('acciaccatura'), text('gr/'))}
+      {btn('grace-app', 'Grace note (leaning): click above a note to add one before it', model.graceMode === 'appoggiatura', () => model.toggleGrace('appoggiatura'), text('gr'))}
       {btn('chord', 'Chord: add or remove a note in a chord', model.chordMode, () => model.toggleChordMode(), ICON.chord)}
       {([3, 5, 6] as const).map((n) => btn(`tuplet${n}`, `Tuplet ${n}`, model.tuplet === n, () => model.setTuplet(n), text(String(n), true)))}
       <hr />
@@ -80,6 +83,8 @@ export function Palette({ model }: { model: AppModel }) {
       {btn('dim', 'Diminuendo hairpin', sel?.hairpin === 'dim', () => model.hairpin('dim'), <span className="glyph small">&gt;</span>, !hasNote)}
       <hr />
       {DYNAMICS.map((d) => btn(`dyn-${d}`, `Dynamic ${d}`, sel?.dynamic === d, () => model.dynamic(d), text(d, true), !hasNote))}
+      <hr />
+      {ORNAMENT_BUTTONS.map(([o, glyph, label]) => btn(`orn-${o}`, label, sel?.ornament === o, () => model.ornament(o), text(glyph, true), !hasNote))}
       <hr />
       {ARTICULATION_BUTTONS.map(([a, glyph, label]) => btn(`art-${a}`, label, sel?.articulations?.includes(a) ?? false, () => model.articulate(a), text(glyph), !hasNote))}
       <hr />

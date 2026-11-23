@@ -59,6 +59,7 @@ function BarDialog({ model }: { model: AppModel }) {
   const [mode, setMode] = useState<'major' | 'minor'>(info.key.mode);
   const [tonic, setTonic] = useState(KEY_TONICS[info.key.mode][info.key.fifths + 7]!);
   const [clef, setClef] = useState<ClefSign>(info.clef);
+  const [lengthBeats, setLengthBeats] = useState(m.length !== undefined ? String(m.length / 960) : '');
   const [rehearsal, setRehearsal] = useState(m.rehearsal ?? '');
   const [bpm, setBpm] = useState(m.tempo ? String(m.tempo.bpm) : '');
   const [tempoText, setTempoText] = useState(m.tempo?.text ?? '');
@@ -77,6 +78,8 @@ function BarDialog({ model }: { model: AppModel }) {
     patch.key = key && (first || key.fifths !== info.prevKey!.fifths || key.mode !== info.prevKey!.mode) ? key : null;
     patch.clefs = { [staffKey(info.staff.part, info.staff.staff)]: first || clef !== info.prevClef ? clef : null };
     patch.rehearsal = rehearsal.trim() || null;
+    const lb = Number(lengthBeats);
+    patch.length = lengthBeats.trim() && lb > 0 && Math.round(lb * 960) % 120 === 0 ? Math.round(lb * 960) : null;
     const n = Number(bpm);
     patch.tempo = bpm.trim() && n > 0 ? { bpm: n, beatUnit: 'quarter', ...(tempoText.trim() ? { text: tempoText.trim() } : {}) } : null;
     patch.repeatStart = repeatStart;
@@ -97,6 +100,7 @@ function BarDialog({ model }: { model: AppModel }) {
         <label>Key <select data-testid="bar-tonic" value={tonic} onChange={(e) => setTonic(e.target.value)}>{KEY_TONICS[mode].map((t) => <option key={t}>{t}</option>)}</select></label>
         <select data-testid="bar-mode" value={mode} onChange={(e) => { const mm = e.target.value as 'major' | 'minor'; setMode(mm); setTonic(KEY_TONICS[mm][info.key.fifths + 7]!); }}><option>major</option><option>minor</option></select>
       </div>
+      <label>Bar length <input data-testid="bar-length" className="narrow" inputMode="decimal" placeholder="full" value={lengthBeats} onChange={(e) => setLengthBeats(e.target.value)} /> quarter-note beats (for a pick-up bar)</label>
       <label>Clef (selected staff) <select data-testid="bar-clef" value={clef} onChange={(e) => setClef(e.target.value as ClefSign)}>{CLEFS.map((c) => <option key={c}>{c}</option>)}</select></label>
       <div className="row">
         <label>Tempo <input data-testid="bar-bpm" className="narrow" inputMode="numeric" placeholder="bpm" value={bpm} onChange={(e) => setBpm(e.target.value)} /></label>

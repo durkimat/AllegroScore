@@ -363,6 +363,51 @@ check('Score setup removes an instrument', await p.evaluate(() => __model.doc.sc
 await p.getByTestId('dialog-ok').click();
 console.log('browser errors (files):', errs.length ? errs : 'none');
 
+// ---------- Pick-up bar, voices 3, verses, ornaments, grace notes ----------
+await menu('file-new'); await p.getByTestId('new-title').fill('Tune'); await p.getByTestId('new-template').selectOption('melody'); await p.getByTestId('new-bars').fill('4'); await p.getByTestId('dialog-ok').click(); await waitIdle();
+await p.waitForSelector('.sheet svg'); await waitIdle();
+await editTab(); await p.getByTestId('pal-barprops').click();
+await p.getByTestId('bar-length').fill('1'); await p.getByTestId('dialog-ok').click(); await waitIdle();
+check('bar dialog makes bar 1 a one-beat pick-up bar', await p.evaluate(() => __model.doc.score.measures[0].length === 960));
+await p.getByTestId('pal-tab-notes').click(); await p.getByTestId('pal-note').click(); await p.getByTestId('pal-quarter').click();
+await clickAt(await inBar(0, 0, 3));
+check('one quarter note completes the pick-up bar (no rests added)', (await voiceEvents(0, 'Mel:0:1')).length === 1);
+await clickAt(await inBar(1, 0, 3));
+check('the next bar is a normal 4-beat bar', (await voiceEvents(1, 'Mel:0:1')).length === 3);
+
+// Voice 3
+await p.getByTestId('pal-voice3').click();
+await clickAt(await inBar(1, 0, 0));
+check('voice 3 is available and gets its own notes', (await voiceEvents(1, 'Mel:0:3')).length >= 2);
+await p.getByTestId('pal-voice1').click();
+
+// Verse 2 lyrics
+await p.getByTestId('pal-lyrics').click(); await p.getByTestId('pal-verse2').click();
+await clickAt(await onEvent((await voiceEvents(0, 'Mel:0:1'))[0].id, 0, true));
+await p.waitForSelector('[data-testid="lyric-input"]');
+await p.keyboard.type('Lux'); await p.keyboard.press('Enter'); await waitIdle();
+check('lyrics typed with verse 2 selected go to verse 2', await p.evaluate(() => { const l = __model.doc.score.measures[0].voices['Mel:0:1'][0].lyrics; return l[2]?.text === 'Lux' && l[1] === undefined; }));
+
+// Ornament
+await p.getByTestId('pal-select').click();
+const bar2 = (await voiceEvents(1, 'Mel:0:1'))[0];
+await clickAt(await onEvent(bar2.id, 0, true));
+await p.getByTestId('pal-tab-marks').click(); await p.getByTestId('pal-orn-trill').click(); await waitIdle();
+check('trill is set on the selected note and drawn', (await p.evaluate((id) => __model.doc.score.measures[1].voices['Mel:0:1'].find((e) => e.id === id).ornament, bar2.id)) === 'trill');
+await p.waitForFunction(() => document.querySelectorAll('.sheet .trill').length > 0, null, { timeout: 15000 });
+check('Verovio draws the trill', true);
+
+// Grace note before a note
+await p.getByTestId('pal-tab-notes').click(); await p.getByTestId('pal-note').click(); await p.getByTestId('pal-grace-acc').click();
+const noteCount = () => p.evaluate(() => document.querySelectorAll('.sheet g.note').length);
+const notesBefore = await noteCount();
+await clickAt(await onEvent(bar2.id, 6));
+check('a grace note is added before the note and takes no time', await p.evaluate((id) => { const e = __model.doc.score.measures[1].voices['Mel:0:1']; return e[0].grace === 'acciaccatura' && e[1].id === id; }, bar2.id));
+await p.waitForFunction((n) => document.querySelectorAll('.sheet g.note').length === n + 1, notesBefore, { timeout: 15000 });
+check('Verovio draws the grace note', true);
+await p.getByTestId('pal-grace-acc').click();
+console.log('browser errors (more entry):', errs.length ? errs : 'none');
+
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });

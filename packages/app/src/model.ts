@@ -1,11 +1,12 @@
 import { addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
-  INTERVALS, MusicXmlImportError, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
+  INTERVALS, MusicXmlImportError, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   locateEvent, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
 import type { ImportWarning } from '@allegroscore/core';
+import type { GraceKind, Ornament } from '@allegroscore/core';
 import type { AccidentalChoice, Articulation, Clip, ClefSign, Command, Dots, Dynamic, DurationBase, IntervalName, MeasurePatch, Score, ScoreEvent, Selection } from '@allegroscore/core';
 import { ScoreRenderer, WorkerBackend, wrapWorker } from '@allegroscore/render';
 import choirXml from '../../core/fixtures/choir-gloria.musicxml?raw';
@@ -69,6 +70,8 @@ export class AppModel {
   /** In the Note/Rest tools, clicking creates a tuplet group of this many notes. */
   tuplet: TupletChoice | null = null;
   lyricVerse = 1;
+  /** In the Note tool, a click adds a grace note of this kind before the note it is on. */
+  graceMode: GraceKind | null = null;
   /** What was last copied (or cut). */
   clip: Clip | null = null;
   dialog: DialogName = null;
@@ -367,6 +370,17 @@ export class AppModel {
     this.chordMode = !this.chordMode;
     this.#bump();
   }
+  setVerse(n: number): void {
+    this.lyricVerse = n;
+    this.#bump();
+  }
+  toggleGrace(kind: GraceKind): void {
+    this.graceMode = this.graceMode === kind ? null : kind;
+    this.#bump();
+  }
+  ornament(o: Ornament): void {
+    this.#onSelected((s, id) => setOrnament(s, id, locateEvent(s, id)!.event.ornament === o ? null : o));
+  }
   setTuplet(n: TupletChoice | null): void {
     this.tuplet = this.tuplet === n ? null : n;
     this.#bump();
@@ -399,6 +413,13 @@ export class AppModel {
       const key = voiceKey(voice);
       const hit = this.#eventAt(score, t.measure, key, t.startTicks);
 
+      if (this.graceMode && pitch) {
+        if (!hit) throw new Error('Place a note first; grace notes are added before an existing note.');
+        const cmd = addGraceNote(score, hit.id, pitch, this.graceMode, this.nextId);
+        this.doc.execute(cmd, 'Add grace note');
+        if (cmd.type === 'insertEvent') this.selectedEventId = cmd.event.id;
+        return;
+      }
       if (hit?.tuplet) {
         this.doc.execute(setTupletSlot(score, hit.id, pitch ? [pitch] : []));
         this.selectedEventId = hit.id;
