@@ -18,6 +18,9 @@ await p.waitForSelector('[data-testid="card-A"]', { timeout: 15000 });
 check('three proposal cards appear', (await p.locator('[data-testid^="card-"]').count()) === 3);
 await p.waitForFunction(() => document.querySelectorAll('.prop-0').length > 0, null, { timeout: 15000 });
 check('option A previewed in colour (prop-0 notes)', (await p.locator('.prop-0').count()) > 0);
+const checkLines = await p.locator('[data-testid="checks-A"] li').allTextContents();
+check('each option shows computed rule checks (one line per rule)', checkLines.length === 4 && checkLines.every((l) => /^[✓⚠✗]/.test(l)), JSON.stringify(checkLines));
+check('cited techniques come from the library and show their draft status', (await p.getByTestId('tech-melody.passing-tones').getAttribute('title')).includes('Passing tones (draft: not yet reviewed'));
 check('real score untouched while previewing', await p.evaluate(() => __model.doc.score.measures[4].voices['S1:0:1'].length === 2));
 await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-2-proposals.png' });
 

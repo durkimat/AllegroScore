@@ -14,7 +14,8 @@
     "react-dom": "^19.3.1",
     "@allegroscore/render": "*",
     "@allegroscore/ai": "*",
-    "@allegroscore/audio": "*"
+    "@allegroscore/audio": "*",
+    "@allegroscore/techniques": "*"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",

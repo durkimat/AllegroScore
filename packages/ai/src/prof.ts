@@ -1,5 +1,7 @@
-import { ProposalStore, applyNotation, serializeNotation } from '@allegroscore/core';
-import type { IdGenerator, NewProposal, ProposalRange, Score, ValidationOptions } from '@allegroscore/core';
+import { ProposalStore, applyCommand, applyNotation, checkRules, reportRules, serializeNotation, RULE_LABELS } from '@allegroscore/core';
+import type { IdGenerator, NewProposal, Problem, ProposalRange, RuleSet, Score, ValidationOptions } from '@allegroscore/core';
+import type { Technique } from '@allegroscore/techniques';
+import { renderForPrompt, selectTechniques } from '@allegroscore/techniques';
 import type { ProfOption, ProfProvider, ProfReply } from './provider';
 
 export interface AskProfOptions {
@@ -11,6 +13,10 @@ export interface AskProfOptions {
   contextBars?: number;
   nextId: IdGenerator;
   validation?: ValidationOptions;
+  /** Voice-leading rules every option is checked against. Only problems an option *introduces* count against it. */
+  rules?: RuleSet;
+  /** The technique library. Relevant entries are put in the prompt, and citations are checked against it. */
+  library?: Technique[];
 }
 
 export interface RejectedOption {
@@ -23,11 +29,18 @@ export interface AskProfResult {
   proposals: Omit<NewProposal, 'id'>[];
   /** Options that still failed validation after the one retry. Shown to the user as "Prof couldn't make this work". */
   rejected: RejectedOption[];
+  /** Technique IDs the model cited that are not in the library; they were removed from the proposals. */
+  unknownCitations: string[];
+  /** The technique IDs that were offered to the model. */
+  offeredTechniques: string[];
 }
 
+const key = (p: Problem) => `${p.code}|${p.message}`;
+
 /**
- * Asks Prof for options and turns each reply into a validated proposal. Options that fail validation get exactly one retry
- * with the validator's errors; if they still fail they are reported, never shown as proposals.
+ * Asks Prof for options and turns each reply into a validated proposal:
+ * the notation must parse and fit the range and bar lengths; the voice-leading rules must find no new errors; citations must exist.
+ * Options that fail get exactly one retry with the complaints; if they still fail they are reported, never shown as proposals.
  */
 export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
   const { score, range } = opts;
@@ -37,9 +50,21 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
   // Selection staves only; surrounding bars are context but the AI may only change the selection (applyNotation enforces it).
   const notation = serializeNotation(score, { fromMeasure: from, toMeasure: to, staves: range.staves });
 
-  const reply = await opts.provider.ask({ task: opts.task, notation });
+  // Problems already in the selection: reported so an option is judged only on what it adds, and used to find relevant techniques.
+  const rangeForRules = { fromMeasure: Math.max(0, range.fromMeasure), toMeasure: range.toMeasure, staves: range.staves };
+  const existing = opts.rules ? checkRules(score, opts.rules, rangeForRules) : [];
+  const offered = opts.library ? selectTechniques(opts.library, { text: `${opts.task} ${existing.map((p) => p.message).join(' ')}` }, 3).map((r) => r.technique) : [];
+  const known = new Set((opts.library ?? []).map((t) => t.id));
+  const techniques = offered.length > 0 ? offered.map(renderForPrompt).join('\n\n') : undefined;
+  const checks = opts.rules?.rules.map((r) => RULE_LABELS[r.rule].name);
+  const base = { task: opts.task, notation, ...(techniques ? { techniques } : {}), ...(checks && checks.length > 0 ? { checks } : {}) };
+
+  const reply = await opts.provider.ask(base);
   const proposals: AskProfResult['proposals'] = [];
   const rejected: RejectedOption[] = [];
+  const unknownCitations: string[] = [];
+
+  const before = new Set(existing.map(key));
 
   for (const option of reply.options) {
     let attempt: ProfOption = option;
@@ -47,12 +72,21 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
     for (let tries = 0; tries < 2; tries++) {
       const r = applyNotation(score, attempt.notation, { nextId: opts.nextId, range, ...(opts.validation ? { validation: opts.validation } : {}) });
       errors = r.errors;
+      let report: ReturnType<typeof reportRules> = [];
+      if (errors.length === 0 && opts.rules) {
+        const preview = applyCommand(score, { type: 'batch', commands: r.commands });
+        const added = checkRules(preview, opts.rules, rangeForRules).filter((p) => !before.has(key(p)));
+        errors = added.filter((p) => p.severity === 'error').map((p) => p.message);
+        report = reportRules(opts.rules, added);
+      }
       if (errors.length === 0) {
-        proposals.push({ title: attempt.title, explanation: attempt.explanation, techniques: attempt.techniques, source: 'prof', range, commands: r.commands });
+        const cited = attempt.techniques.filter((t) => known.size === 0 || known.has(t.id));
+        for (const t of attempt.techniques) if (known.size > 0 && !known.has(t.id)) unknownCitations.push(t.id);
+        proposals.push({ title: attempt.title, explanation: attempt.explanation, techniques: cited, source: 'prof', range, commands: r.commands, checks: report });
         break;
       }
       if (tries === 0) {
-        const retry: ProfReply = await opts.provider.ask({ task: opts.task, notation, errors, previous: attempt.notation });
+        const retry: ProfReply = await opts.provider.ask({ ...base, errors, previous: attempt.notation });
         const fixed = retry.options[0];
         if (!fixed) break;
         attempt = fixed;
@@ -60,7 +94,7 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
     }
     if (errors.length > 0) rejected.push({ title: option.title, errors });
   }
-  return { message: reply.message, proposals, rejected };
+  return { message: reply.message, proposals, rejected, unknownCitations, offeredTechniques: offered.map((t) => t.id) };
 }
 
 /** Convenience for the UI: add every proposal from a result to the store with sequential letters A, B, C... */

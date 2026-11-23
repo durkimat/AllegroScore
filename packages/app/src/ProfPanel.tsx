@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { selectionEvents } from '@allegroscore/core';
+import { LIBRARY } from '@allegroscore/techniques';
 import type { AppModel } from './model';
+
+const TECHNIQUE_BY_ID = new Map(LIBRARY.map((t) => [t.id, t]));
+const MARK = { pass: '✓', warning: '⚠', error: '✗' } as const;
 
 const ACTIONS = ['Rework this', 'Harmonise', 'Fill empty bars', 'Explain', 'Check for problems', 'Give me options'];
 
@@ -72,9 +76,22 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
                   <span className="dot" />
                   <h4>{p.id}. {p.title}</h4>
                   <span className="spacer" />
-                  {p.techniques.map((t) => <span key={t.id} className="chip tech" title={t.applied}>{t.id}</span>)}
+                  {p.techniques.map((t) => {
+                    const entry = TECHNIQUE_BY_ID.get(t.id);
+                    return <span key={t.id} className="chip tech" data-testid={`tech-${t.id}`} title={`${entry?.name ?? t.id}${entry ? ` (${entry.status}: ${entry.status === 'draft' ? 'not yet reviewed by a music theorist' : 'reviewed'})` : ''}. ${t.applied}`}>{t.id}</span>;
+                  })}
                 </div>
                 {level === 'learn' && <p className="why">{p.explanation}</p>}
+                {p.checks.length > 0 && (
+                  <ul className="checks" data-testid={`checks-${p.id}`} aria-label="Checks">
+                    {p.checks.map((c) => (
+                      <li key={c.rule} className={c.status}>
+                        {MARK[c.status]} {c.label}
+                        {c.messages.map((m) => <div key={m} className="muted">{m}</div>)}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <div className="row">
                   <button className="btn small" data-testid={`hear-${p.id}`} onClick={() => void model.hearProposal(p.id)}>▶ Hear</button>
                   <button className="btn small" onClick={() => model.proposals.showOnly(on ? null : p.id)}>{on ? 'Show original' : 'Show on score'}</button>

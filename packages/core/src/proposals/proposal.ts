@@ -5,6 +5,7 @@ import type { Score } from '../model';
 import type { EventDiff } from '../notation/apply';
 import { diffScores, rangeUnchanged } from './diff';
 import type { ProposalRange } from './diff';
+import type { RuleReport } from '../rules';
 
 export interface TechniqueCitation {
   /** ID in the technique library, e.g. `suspension.4-3`. */
@@ -32,6 +33,8 @@ export interface Proposal {
   diff: EventDiff;
   /** Colour slot, assigned in the order proposals are added (0 = A, 1 = B, ...). */
   slot: number;
+  /** What the rule checker found for this proposal (computed, not claimed by the AI). */
+  checks: RuleReport[];
 }
 
 export type ProposalStatus = 'fresh' | 'stale' | 'invalid';
@@ -44,6 +47,7 @@ export interface NewProposal {
   source?: ProposalSource;
   range: ProposalRange;
   commands: Command[];
+  checks?: RuleReport[];
 }
 
 type Listener = () => void;
@@ -93,6 +97,7 @@ export class ProposalStore {
       preview,
       diff: diffScores(base, preview, input.range),
       slot: this.#nextSlot++,
+      checks: input.checks ?? [],
     };
     this.#items.push(proposal);
     this.#emit();

@@ -9,7 +9,12 @@ export interface ProfRequest {
   errors?: string[];
   /** The previous reply's notation for the failing option, so the model can correct it. */
   previous?: string;
+  /** Library techniques relevant to the request, as compact text with their IDs. The model may cite only these IDs. */
+  techniques?: string;
+  /** Which checks every option will be run through, in words, so the model can aim to pass them. */
+  checks?: string[];
 }
+
 
 export interface ProfOption {
   title: string;

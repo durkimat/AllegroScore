@@ -1,8 +1,9 @@
 import { addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
 import { Player, buildPlayback, exportMidi } from '@allegroscore/audio';
+import { LIBRARY } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
-  INTERVALS, MusicXmlImportError, SOUNDS, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
+  INTERVALS, MusicXmlImportError, RULE_SETS, SOUNDS, voiceTypeOf, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   locateEvent, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
@@ -774,6 +775,9 @@ export class AppModel {
         task,
         range: { fromMeasure: sel.fromMeasure, toMeasure: sel.toMeasure, staves: sel.staves },
         nextId: this.nextId,
+        // Choral parts get voice-leading checks; other instruments are only checked for bar lengths for now.
+        rules: this.#rulesFor(sel),
+        library: LIBRARY,
       });
       this.log = { task, message: result.message, rejected: result.rejected };
       const ids = addProposals(this.proposals, result);
@@ -784,6 +788,16 @@ export class AppModel {
       this.thinking = false;
       this.#bump();
     }
+  }
+
+  /** The rule set for a selection: choral writing is checked with the lenient chorale rules; anything else only for bar lengths. */
+  #rulesFor(sel: Selection) {
+    const score = this.doc.score;
+    const choral = sel.staves.some((s) => {
+      const part = score.parts.find((p) => p.id === s.part);
+      return part ? voiceTypeOf(part) !== undefined : false;
+    });
+    return choral ? RULE_SETS['chorale-lenient']! : RULE_SETS['free']!;
   }
 
   accept(id: string): void {

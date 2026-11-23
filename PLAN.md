@@ -89,7 +89,10 @@ Known limits: the sounds are synthesised, not sampled (clear but not realistic; 
 - Hand-written proposal generators (transpose third, invert, retrograde, change rhythm) to prove the mechanics.
 - **Exit test:** create three alternative harmonisations by hand, audition them live, accept one, undo it.
 
-### M4 - Validation and the technique library
+### M4 - Validation and the technique library - groundwork built
+Done: `core` rule engine (parallel and hidden fifths/octaves, voice ranges, awkward leaps, spacing, crossing; rule sets `chorale-strict`, `chorale-lenient`, `free`; reports per rule), `packages/techniques` (schema with provenance, review gating, level/prerequisite/exercise-ready metadata, constraints that point at rules; library validator; retrieval and learning paths; 10 original *draft* techniques, none yet reviewed by a music theorist), Prof integration (options are checked for the problems they *introduce*, retried once on errors, citations must exist in the library, retrieved techniques and the checks are given to the model; cards show computed checks and draft status). `docs/PROF-SOURCES-SURVEY.md` and `docs/SAMPLES-AND-REALISM.md` record what open sources and sample content exist and under what licence.
+Still to do: literature review and expert review of the entries (and growing past 10); more rules (dissonance resolution, leading-tone handling, harmonic analysis); exercises-as-data; measuring Prof against a benchmark; a real model provider (model/hosting choice still open).
+### M4 (original scope)
 Library schema must include curriculum/level tags, prerequisites and exercises-as-data from the start (backlog: mentored learning for graded exams, GCSE, A level; see notes).
 See `docs/PROF-DESIGN-NOTES.md` for the extensibility, provenance, expert-review and future-analysis constraints, and the open model/hosting question. (about 1.5-2 months)
 - Rule engine in `core` (ranges, spacing, doubling, parallels, resolutions, measure duration) with style rule sets.
