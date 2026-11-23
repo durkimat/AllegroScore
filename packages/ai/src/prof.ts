@@ -60,7 +60,7 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
   const rangeForRules = { fromMeasure: Math.max(0, range.fromMeasure), toMeasure: range.toMeasure, staves: range.staves };
   const existing = rules ? checkRules(score, rules, rangeForRules) : [];
   const style = opts.resolved?.style;
-  const offered = opts.library ? selectTechniques(opts.library, { text: `${opts.task} ${existing.map((p) => p.message).join(' ')}`, ...(style ? { styles: [style] } : {}) }, 3).map((r) => r.technique) : [];
+  const offered = opts.library ? selectTechniques(opts.library, { text: `${opts.task} ${existing.map((p) => p.message).join(' ')}`, ...(style ? { style, strictStyle: true } : {}) }, 3).map((r) => r.technique) : [];
   const known = new Set((opts.library ?? []).map((t) => t.id));
   const techniques = offered.length > 0 ? offered.map(renderForPrompt).join('\n\n') : undefined;
   const checks = opts.resolved ? describeRulesForPrompt(opts.resolved) : rules?.rules.map((r) => DEFAULT_REGISTRY.get(r.rule).meta.name);

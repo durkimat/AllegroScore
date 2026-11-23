@@ -13,20 +13,9 @@ export type Category = (typeof CATEGORIES)[number];
 export const CONTENT_LICENCES = ['original', 'public-domain', 'cc0', 'cc-by', 'mit', 'bsd'] as const;
 export type ContentLicence = (typeof CONTENT_LICENCES)[number];
 
-export const SOURCE_KINDS = ['original', 'treatise', 'textbook', 'corpus', 'study', 'expert'] as const;
-export type SourceKind = (typeof SOURCE_KINDS)[number];
-
-export interface Source {
-  kind: SourceKind;
-  /** Author, title, year (and edition). */
-  citation: string;
-  url?: string;
-  /** The source's licence as found, e.g. `cc0`, `cc-by-sa-4.0`, `cc-by-nc-sa-4.0`, `public-domain`, `unknown`. */
-  licence: string;
-  /** `content`: wording, examples or data were taken from it (licence must be in CONTENT_LICENCES). `reference`: only ideas were learned from it. */
-  use: 'content' | 'reference';
-  note?: string;
-}
+export { SOURCE_KINDS } from '@allegroscore/core';
+export type { Review, Source, SourceKind } from '@allegroscore/core';
+import type { Review, Source } from '@allegroscore/core';
 
 export type LevelRole = 'introduced' | 'practised' | 'assumed';
 
@@ -55,16 +44,6 @@ export interface Example {
   /** The music, in AllegroScore notation (docs/AI-NOTATION.md). */
   notation: string;
   commentary: string;
-}
-
-export interface Review {
-  reviewer: string;
-  /** Why this person is qualified to judge, e.g. "Lecturer in music theory". */
-  qualification: string;
-  /** ISO date. */
-  date: string;
-  verdict: 'approve' | 'changes' | 'reject';
-  comment: string;
 }
 
 export interface Technique {

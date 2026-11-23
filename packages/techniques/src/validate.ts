@@ -1,10 +1,10 @@
-import { RULE_LABELS, parseNotation } from '@allegroscore/core';
-import { CATEGORIES, CONTENT_LICENCES, SOURCE_KINDS } from './schema';
+import { DEFAULT_REGISTRY, SOURCE_KINDS, parseNotation } from '@allegroscore/core';
+import { CATEGORIES, CONTENT_LICENCES } from './schema';
 import type { Technique } from './schema';
 
 const ID_RE = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const KNOWN_RULES = new Set(Object.keys(RULE_LABELS));
+const KNOWN_RULES = new Set(DEFAULT_REGISTRY.list().map((d) => d.meta.id));
 
 const isString = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
 const isStringArray = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');

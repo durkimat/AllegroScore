@@ -1,3 +1,5 @@
+import { certaintyLevel, styleChain } from '@allegroscore/core';
+import type { CertaintyLevel } from '@allegroscore/core';
 import type { ConstraintRef, Technique } from './schema';
 
 export interface Query {
@@ -10,6 +12,25 @@ export interface Query {
   level?: { curriculum: string; level: string };
   /** Include drafts? Default true while the library has no reviewed content; set false once it does. */
   includeDrafts?: boolean;
+  /** Only techniques at or above this certainty level (see `techniqueLevel`). */
+  minLevel?: CertaintyLevel;
+  /**
+   * The score's style. Techniques are matched through the style hierarchy (a technique for `common-practice` fits `baroque`). With
+   * `strictStyle`, techniques that do not fit the style are left out entirely; otherwise a fit only ranks higher.
+   */
+  style?: string;
+  strictStyle?: boolean;
+}
+
+/** How much we trust a technique, from its sources and reviews (the same scale as rules). Our own drafts are recognised theory at level 1. */
+export function techniqueLevel(t: Technique): CertaintyLevel {
+  return certaintyLevel({ basis: 'recognised-theory', sources: t.sources, reviews: t.reviews });
+}
+
+/** Does a technique apply in a style? Techniques list the styles they are characteristic of; `any` or an ancestor style counts. */
+export function techniqueFitsStyle(t: Technique, style: string): boolean {
+  const chain = styleChain(style);
+  return t.styles.some((s) => chain.includes(s));
 }
 
 const STOP = new Set('a an and are as at be by for from in into is it of on or that the this to with make more less can you please how what why'.split(' '));
@@ -21,6 +42,8 @@ export function selectTechniques(library: Technique[], query: Query, limit = 3):
   const scored: { technique: Technique; score: number }[] = [];
   for (const t of library) {
     if (query.includeDrafts === false && t.status === 'draft') continue;
+    if (query.minLevel !== undefined && techniqueLevel(t) < query.minLevel) continue;
+    if (query.style && query.strictStyle && !techniqueFitsStyle(t, query.style)) continue;
     if (query.category && t.category !== query.category) continue;
     if (query.level && !t.levels.some((l) => l.curriculum === query.level!.curriculum && l.level === query.level!.level)) continue;
     let score = 0;
@@ -31,6 +54,7 @@ export function selectTechniques(library: Technique[], query: Query, limit = 3):
     }
     for (const tag of query.tags ?? []) if (t.tags.includes(tag)) score += 5;
     for (const s of query.styles ?? []) if (t.styles.includes(s)) score += 2;
+    if (query.style && techniqueFitsStyle(t, query.style)) score += 2;
     if (score > 0) scored.push({ technique: t, score });
   }
   return scored.sort((a, b) => b.score - a.score || a.technique.id.localeCompare(b.technique.id)).slice(0, limit);

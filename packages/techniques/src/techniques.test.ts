@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LIBRARY, constraintsOf, learningPath, renderForPrompt, selectTechniques, validateLibrary, validateTechnique } from './index';
+import { LIBRARY, constraintsOf, learningPath, renderForPrompt, selectTechniques, techniqueFitsStyle, techniqueLevel, validateLibrary, validateTechnique } from './index';
 import type { Technique } from './index';
 
 const clone = (t: Technique): Technique => JSON.parse(JSON.stringify(t)) as Technique;
@@ -111,5 +111,26 @@ describe('retrieval', () => {
     const merged = constraintsOf(LIBRARY.filter((x) => ['voice-leading.avoid-parallel-perfects', 'voice-leading.spacing-and-range'].includes(x.id)));
     expect(merged.find((c) => c.rule === 'parallel-perfects')!.severity).toBe('error');
     expect(merged.map((c) => c.rule).sort()).toEqual(['hidden-perfects', 'parallel-perfects', 'voice-crossing', 'voice-range', 'voice-spacing']);
+  });
+});
+
+describe('style and trust in retrieval', () => {
+  it('matches techniques through the style hierarchy, and can exclude ones that do not fit', () => {
+    const cadence = LIBRARY.find((t) => t.id === 'harmony.cadence.authentic')!;
+    expect(techniqueFitsStyle(cadence, 'baroque')).toBe(true); // common-practice is a parent of baroque
+    expect(techniqueFitsStyle(cadence, 'jazz')).toBe(false);
+    const species = LIBRARY.find((t) => t.id === 'counterpoint.first-species')!;
+    expect(techniqueFitsStyle(species, 'renaissance')).toBe(true);
+    expect(selectTechniques(LIBRARY, { text: 'cadence', style: 'jazz', strictStyle: true })).toEqual([]);
+    expect(selectTechniques(LIBRARY, { text: 'cadence', style: 'baroque', strictStyle: true }).length).toBeGreaterThan(0);
+    // without strictStyle a fit only ranks higher
+    expect(selectTechniques(LIBRARY, { text: 'cadence', style: 'jazz' }).length).toBeGreaterThan(0);
+  });
+  it('techniques have a certainty level on the same scale as rules, and a threshold can filter on it', () => {
+    expect(LIBRARY.every((t) => techniqueLevel(t) === 1)).toBe(true); // all drafts from our own writing
+    expect(selectTechniques(LIBRARY, { text: 'cadence', minLevel: 3 })).toEqual([]);
+    expect(selectTechniques(LIBRARY, { text: 'cadence', minLevel: 1 }).length).toBeGreaterThan(0);
+    const reviewed = { ...LIBRARY[0]!, reviews: [{ reviewer: 'R', qualification: 'Lecturer', date: '2027-01-01', verdict: 'approve' as const, comment: 'ok' }] };
+    expect(techniqueLevel(reviewed)).toBe(4);
   });
 });
