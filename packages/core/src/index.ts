@@ -18,3 +18,4 @@ export * from './transpose';
 export * from './presets';
 export * from './sounds';
 export * from './rules';
+export * from './knowledge';

@@ -7,6 +7,7 @@ import { ARTICULATIONS, eventTicks, isDynamic, isSupportedTuplet, measureLength,
 import type { Articulation, Dynamic, Hairpin, Ornament, TupletRatio } from '../model';
 import { isStep } from '../pitch';
 import { soundForProgram } from '../sounds';
+import { styleInfo } from '../knowledge';
 import type { Pitch } from '../pitch';
 import { child, childText, childrenNamed, parseXml } from './xml';
 import type { El } from './xml';
@@ -388,7 +389,9 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
   });
   const work = child(root, 'work');
   const title = (work ? childText(work, 'work-title') : undefined) ?? childText(root, 'movement-title') ?? 'Untitled';
-  const score: Score = { id: takeId(undefined, 'part'), title, parts, measures };
+  const styleField = childrenNamed(child(child(root, 'identification') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous-field').find((f) => f.attrs.name === 'allegroscore-style');
+  const style = styleField && styleInfo(styleField.text) ? styleField.text : undefined;
+  const score: Score = { id: takeId(undefined, 'part'), title, ...(style ? { style } : {}), parts, measures };
   return { score, warnings };
 }
 

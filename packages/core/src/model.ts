@@ -152,6 +152,8 @@ export interface Measure {
 export interface Score {
   id: string;
   title: string;
+  /** The musical style the score is written in (a key from `STYLES`). It decides which theory checks apply. Omitted = common practice. */
+  style?: string;
   parts: Part[];
   measures: Measure[];
 }

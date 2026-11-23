@@ -1,5 +1,6 @@
 import type { Barline, ClefSign, Ending, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature, KeySignature, VoiceRef } from './model';
 import { parseVoiceKey } from './model';
+import { styleInfo } from './knowledge';
 import { findPart, locateEvent, measureIndexById, voiceKey } from './model';
 import type { Pitch } from './pitch';
 
@@ -38,6 +39,7 @@ export type Command =
   | { type: 'renamePart'; partId: string; name: string }
   | { type: 'setPartSound'; partId: string; sound: string }
   | { type: 'setTitle'; title: string }
+  | { type: 'setStyle'; style: string | null }
   | { type: 'batch'; label?: string; commands: Command[] };
 
 export class CommandError extends Error {
@@ -163,6 +165,15 @@ export function applyCommand(score: Score, command: Command): Score {
     case 'setPartSound': {
       findPart(score, command.partId);
       return { ...score, parts: score.parts.map((p) => (p.id === command.partId ? { ...p, sound: command.sound } : p)) };
+    }
+    case 'setStyle': {
+      if (command.style === null) {
+        const { style: _style, ...rest } = score;
+        void _style;
+        return rest;
+      }
+      if (!styleInfo(command.style)) throw new CommandError(`Unknown style '${command.style}'`);
+      return { ...score, style: command.style };
     }
     case 'setTitle':
       return { ...score, title: command.title.trim() || 'Untitled' };
