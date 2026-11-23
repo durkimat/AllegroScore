@@ -125,3 +125,12 @@ export function keyAt(score: Score, measureIndex: number): KeySignature {
   }
   return { fifths: 0, mode: 'major' };
 }
+
+/** Tempo (quarter-note BPM) in force at a measure, if any has been set. */
+export function tempoAt(score: Score, measureIndex: number): number | undefined {
+  for (let i = Math.min(measureIndex, score.measures.length - 1); i >= 0; i--) {
+    const t = score.measures[i]?.tempo;
+    if (t) return t.bpm;
+  }
+  return undefined;
+}

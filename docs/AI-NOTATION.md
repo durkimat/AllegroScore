@@ -1,6 +1,6 @@
-# AllegroScore Text Notation (draft v0.1)
+# AllegroScore Text Notation (v0.2, implemented)
 
-Status: **draft for review.** A compact text format used to show score excerpts to the AI and to receive music back.
+Status: **v0.2 is implemented and tested in `packages/core/src/notation`** (serialiser, parser, and `applyNotation`). Sections below describe v0.1 concepts; the v0.2 section at the end is authoritative where they differ. A compact text format used to show score excerpts to the AI and to receive music back.
 It is an interchange format for the AI boundary only. **Users never see or write it.** They select music on the
 score (a passage, or empty bars) and the app serialises the selection into this format behind the scenes, then turns the
 reply into proposals shown on the notation. The canonical document is the core model; MusicXML stays the
@@ -172,3 +172,27 @@ m3 B: voice missing
    to express "write a melody here" so the reply is constrained to the selected bars.
 6. **Round trip:** core model -> notation -> core model must be lossless for the supported subset; add property tests when
    the parser moves into `packages/core`.
+
+## v0.2 (as implemented)
+Changes from the v0.1 draft above. The code and its tests are the reference.
+
+- **Voice labels** are `PART`, `PART@STAFF`, optionally `.VOICE`: `S1:`, `PNO@1:`, `PNO@2.2:` (staff numbers 1-based; required for
+  parts with more than one staff; voice defaults to 1). Header: `parts: S1=treble PNO@1=treble PNO@2=bass`.
+- **Lyrics** are a brace block after the note: `D5h{Glo-}`. One segment per verse separated by `|`; an empty segment means no
+  lyric on that verse. Leading `-` means the syllable continues from the previous one, trailing `-` means the word continues, a trailing
+  `_` marks a melisma: `{Glo-}` begin, `{-ri-}` middle, `{-a}` end, `{in}` single, `{Lux_}` held. Spaces are not allowed inside.
+  Lyrics in the reply are authoritative: omitting them removes them from changed notes.
+- **Empty bars** are written as an empty voice line (`S1:`). In a reply, an empty voice line clears that voice in that bar;
+  voices not mentioned are left untouched.
+- **Header** has `key`, `time`, optional `tempo: q=72`, and `parts`. `m<N>` lines may carry `key=`, `time=`, `tempo=q=` changes when
+  serialising, but a reply may not change them (error).
+- **Dynamics (`!mf`) and slurs (`( )`) are rejected** with a clear error until the score model supports them.
+- **Applying a reply** (`applyNotation`):
+  1. Parse; every error is a prompt-ready line (`m3 T1: bad token 'H4q'`).
+  2. Everything outside the allowed range of bars or staves is an error ("do not change other bars").
+  3. Events are matched by position in each voice and bar. Identical ones keep their ID and produce no command; differing ones are replaced in
+     place (same ID, reported as `changed`); extras are inserted (`added`) or deleted (`removed`).
+  4. The result must satisfy the bar-duration rule on the touched bars (strict by default, configurable).
+  5. Output is a list of commands to apply as one batch (one undo step), plus the diff for drawing the proposal.
+- **Tested:** serialise -> parse -> apply on the 8-voice choir fixture produces no commands (a faithful round trip); edits produce a minimal diff;
+  undo restores the original; guards reject out-of-range, unknown, duplicate and non-adding-up input; empty-bar filling works.

@@ -52,7 +52,8 @@ Key design rules:
 - `core`: model, commands, undo, MusicXML import/export with stable IDs, unit tests.
   - [x] Model (parts, staves, voices, events, lyrics), immutable commands incl. atomic batch, undo/redo document, selection, measure-duration validation, 16 tests.
   - [x] MusicXML import/export (partwise; IDs, voices, chords, ties, lyrics, key/time/clef/tempo) with warnings for ignored content and errors for tuplets/odd rhythms. Verified: exported choir fixture renders in Verovio with IDs intact. Not yet: compressed `.mxl`, dynamics, slurs, tuplets.
-  - [ ] AI notation parser/serialiser; proposals.
+  - [x] AI notation v0.2: serialiser, parser, `applyNotation` (range guards, ID-preserving diff, bar validation, one-batch result). See `docs/AI-NOTATION.md`.
+  - [ ] Proposals (pending change-sets, stacking/visibility, accept/reject) built on the above.
 - `render`: Verovio in a Worker, scrolling/zoom, click to select, cursor, colour overrides.
 - `app`: keyboard note entry (pitch, duration, rest, accidental, tie, voices), copy/paste, transpose.
 - **Selection model** in `core` (ranges of bars x parts, including empty bars) and in the UI. Prof is driven by it, so it
