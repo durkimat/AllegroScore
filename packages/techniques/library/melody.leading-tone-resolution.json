@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "styles": [
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [],
+  "prerequisites": [
+    "voice-leading.avoid-parallel-perfects"
+  ],
+  "examples": [
+    {
+      "title": "Leading tone rises",
+      "kind": "good",
+      "notation": "S: B4h C5h\nA: D4h E4h\nT: G3h G3h\nB: G2h C3h",
+      "commentary": "B rises to C; G and the others move by the smallest steps."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "id": "melody.leading-tone-resolution",
+  "name": "Resolving the leading tone",
+  "category": "voice-leading",
+  "tags": [
+    "voice-leading",
+    "melody",
+    "leading-tone",
+    "resolution",
+    "tonic",
+    "semitone",
+    "dominant"
+  ],
+  "summary": "Take the leading tone up a semitone to the tonic, and do not double it.",
+  "description": "The leading tone is the note a semitone below the tonic. It is a very active note that wants to rise to the tonic, especially in the outer voices at a cadence. In inner voices it may drop a third to the dominant instead when that keeps the chord complete. It is not doubled, because two voices would then both rise to the same note.",
+  "whenToUse": "Whenever the dominant chord (V or V7) or the leading-tone chord (vii\u00b0) leads to the tonic, and at cadences.",
+  "howToApply": [
+    "Find the leading tone in the dominant chord.",
+    "Move it up by a semitone to the tonic in the next chord, especially if it is in the soprano or bass.",
+    "If it is in an inner voice and the next chord would lack a note, it may fall a third to the dominant.",
+    "Make sure no other voice sounds the leading tone at the same time.",
+    "Check the resolution for parallel octaves."
+  ],
+  "impact": "Gives a cadence its strong sense of arrival and avoids awkward leaps.",
+  "constraints": [
+    {
+      "rule": "leading-tone",
+      "severity": "warning"
+    },
+    {
+      "rule": "doubled-leading-tone",
+      "severity": "warning"
+    },
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    }
+  ]
+}

@@ -21,6 +21,8 @@ export interface ProfRequest {
   scope?: string;
   /** One line per editable bar: its time signature and exactly how long every voice must be. */
   bars?: string[];
+  /** Facts about the passage worked out by the music engine (key, chords, cadences, non-chord tones, lines), as lines of text. */
+  analysis?: string[];
   /** Routing hint for a provider that has more than one model: which one should answer. Never sent to a model. */
   tier?: 'fast' | 'strong';
 }

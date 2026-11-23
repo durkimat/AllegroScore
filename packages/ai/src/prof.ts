@@ -1,8 +1,9 @@
-import { DEFAULT_REGISTRY, ProposalStore, applyCommand, applyNotation, checkRules, checkScoreRules, describeRulesForPrompt, describeSegmentsForPrompt, passagesAt, pinnedTechniques, reportRules, reportSegments, measureLength, selectionEvents, serializeNotation, timeAt } from '@allegroscore/core';
+import { DEFAULT_REGISTRY, ProposalStore, applyCommand, applyNotation, checkRules, checkScoreRules, describeRulesForPrompt, describeSegmentsForPrompt, passagesAt, pinnedTechniques, reportRules, reportSegments, analyse, analysisToPrompt, measureLength, selectionEvents, serializeNotation, timeAt } from '@allegroscore/core';
 import type { IdGenerator, NewProposal, Problem, ProposalRange, ResolvedRules, RuleSet, RuleSettings, Score, ValidationOptions } from '@allegroscore/core';
 import type { Technique } from '@allegroscore/techniques';
-import { renderForPrompt, selectTechniques } from '@allegroscore/techniques';
+import { constraintsOf, renderForPrompt, selectTechniques } from '@allegroscore/techniques';
 import { annotateDurationErrors, padShortBars } from './durations';
+import { groundingTags } from './grounding';
 import { chooseTier } from './router';
 import type { Quality, Tier } from './router';
 import type { ProfOption, ProfProvider, ProfReply } from './provider';
@@ -32,6 +33,8 @@ export interface AskProfOptions {
   library?: Technique[];
   /** How much effort: `quick` always uses the fast model, `careful` the strong one, `auto` (default) chooses by the task and escalates if the fast model fails. */
   quality?: Quality;
+  /** Give the model the library's rules, techniques and the engine's analysis (default true). `false` asks the bare question, for measuring what the library adds; every option is still checked the same way. */
+  grounding?: boolean;
 }
 
 export interface RejectedOption {
@@ -105,15 +108,18 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
   const existing = scored ? scored.problems : rules ? checkRules(score, rules, rangeForRules) : [];
   const style = scored ? (scored.segments.length === 1 ? scored.segments[0]!.style : undefined) : opts.resolved?.style;
   const strict = scored ? scored.segments.length === 1 : Boolean(opts.resolved);
-  const library = opts.library ?? [];
+  const grounded = opts.grounding !== false;
+  const analysis = grounded ? analyse(score, { fromMeasure: from, toMeasure: to, staves: range.staves }) : undefined;
+  const partName = (id: string) => score.parts.find((p) => p.id === id)?.name ?? id;
+  const library = grounded ? (opts.library ?? []) : [];
   const pinned = scored ? pinnedTechniques(score, rangeForRules).flatMap((id) => library.filter((t) => t.id === id)) : [];
-  const found = library.length > 0 ? selectTechniques(library, { text: `${opts.task} ${existing.map((p) => p.message).join(' ')}`, ...(style ? { style, ...(strict ? { strictStyle: true } : {}) } : {}) }, 3).map((r) => r.technique) : [];
+  const found = library.length > 0 ? selectTechniques(library, { text: `${opts.task} ${existing.map((p) => p.message).join(' ')}`, tags: groundingTags(analysis, existing, opts.task), ...(style ? { style, ...(strict ? { strictStyle: true } : {}) } : {}) }, 3).map((r) => r.technique) : [];
   const offered = [...pinned, ...found.filter((t) => !pinned.some((x) => x.id === t.id))];
-  const known = new Set(library.map((t) => t.id));
+  const known = new Set((opts.library ?? []).map((t) => t.id));
   const techniques = offered.length > 0 ? offered.map(renderForPrompt).join('\n\n') : undefined;
-  const checks = scored ? describeSegmentsForPrompt(scored.segments) : opts.resolved ? describeRulesForPrompt(opts.resolved) : rules?.rules.map((r) => DEFAULT_REGISTRY.get(r.rule).meta.name);
+  const checks = !grounded ? undefined : scored ? describeSegmentsForPrompt(scored.segments) : opts.resolved ? describeRulesForPrompt(opts.resolved) : rules?.rules.map((r) => DEFAULT_REGISTRY.get(r.rule).meta.name);
   // What the composer has written down about the bars in question travels with the request.
-  const notes = scored
+  const notes = scored && grounded
     ? passagesAt(score, range.fromMeasure, range.staves).concat(passagesAt(score, range.toMeasure, range.staves)).filter((p, i, a) => a.indexOf(p) === i && p.notes.trim()).map((p) => `${p.title}: ${p.notes.trim()}`)
     : [];
   const styleText = scored && scored.segments.length > 1 ? scored.segments.map((x) => x.style).join(' / ') : style;
@@ -128,7 +134,8 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
     }),
     tier,
     scope: `Change only bars ${range.fromMeasure + 1}${range.toMeasure > range.fromMeasure ? `-${range.toMeasure + 1}` : ''}. Any other bars shown are read-only context.`,
-    ...(styleText ? { style: styleText } : {}),
+    ...(styleText && grounded ? { style: styleText } : {}),
+    ...(analysis ? { analysis: analysisToPrompt(analysis, partName) } : {}),
     ...(techniques ? { techniques } : {}),
     ...(checks && checks.length > 0 ? { checks } : {}),
     ...(notes.length > 0 ? { notes } : {}),
@@ -170,6 +177,30 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
           const added = checkRules(preview, rules!, rangeForRules).filter((p) => !before.has(key(p)));
           errors = added.filter((p) => p.severity === 'error').map((p) => p.message);
           report = reportRules(rules!, added);
+        }
+      }
+      // A technique the option cites brings its own checks: the rules its entry names must hold, whatever the style settings say.
+      if (errors.length === 0 && attempt.techniques.length > 0 && (opts.library ?? []).length > 0) {
+        const citedTechniques = attempt.techniques.flatMap((c) => (opts.library ?? []).filter((t) => t.id === c.id));
+        const constraints = constraintsOf(citedTechniques);
+        if (constraints.length > 0) {
+          const techRules: RuleSet = {
+            id: 'technique', name: 'Technique checks',
+            rules: constraints.map((c) => ({ rule: c.rule, severity: c.severity ?? 'warning', params: { ...Object.fromEntries(DEFAULT_REGISTRY.get(c.rule).meta.params.map((p) => [p.key, p.default])), ...(c.params ?? {}) } })),
+          };
+          const preview = applyCommand(score, { type: 'batch', commands: r.commands });
+          const had = new Set(checkRules(score, techRules, rangeForRules).map(key));
+          const added = checkRules(preview, techRules, rangeForRules).filter((p) => !had.has(key(p)));
+          const techErrors = added.filter((p) => p.severity === 'error').map((p) => `${p.message} (required by the technique you cited)`);
+          if (techErrors.length > 0) errors = techErrors;
+          else {
+            for (const x of reportRules(techRules, added)) {
+              const entry = { ...x, label: `Technique: ${x.label}` };
+              const i = report.findIndex((y) => y.rule === x.rule);
+              if (i < 0) report = [...report, entry];
+              else if (x.status !== 'pass' && report[i]!.status === 'pass') report = report.map((y, j) => (j === i ? entry : y));
+            }
+          }
         }
       }
       if (errors.length === 0) {

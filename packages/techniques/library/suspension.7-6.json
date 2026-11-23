@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "styles": [
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [
+    "suspension.4-3"
+  ],
+  "prerequisites": [
+    "suspension.4-3"
+  ],
+  "examples": [
+    {
+      "title": "7-6 over a moving bass",
+      "kind": "good",
+      "notation": "S: E5h~ E5q D5q\nB: C3h D3h",
+      "commentary": "E is held while the bass moves to D (a seventh above), then falls by step to D (a sixth above)."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "id": "suspension.7-6",
+  "name": "7-6 suspension",
+  "category": "harmony",
+  "tags": [
+    "harmony",
+    "suspension",
+    "dissonance",
+    "7-6",
+    "resolution",
+    "tension",
+    "sequence"
+  ],
+  "summary": "Hold a note that forms a seventh above the bass, then let it fall a step to a sixth.",
+  "description": "In a 7-6 suspension the upper voice holds a note while the bass moves, so the held note forms a seventh above the new bass. It then resolves down by step to a sixth. It is common in a chain of suspensions and in inner and upper voices where the 4-3 is not available.",
+  "whenToUse": "To add tension inside a phrase, for a chain of suspensions (7-6, 7-6, ...), or when the 4-3 is already used elsewhere.",
+  "howToApply": [
+    "Pick a note in an upper voice that is a consonance with the first bass note.",
+    "Hold it (or tie it) as the bass moves up or down so it becomes a seventh above the new bass.",
+    "Put the dissonance on a strong beat.",
+    "Resolve the held note down by step to a sixth above the bass.",
+    "Keep the other voices consonant and avoid parallel fifths and octaves."
+  ],
+  "impact": "Gives a gentle, flowing tension that moves the music forward.",
+  "constraints": [
+    {
+      "rule": "suspension-resolution",
+      "severity": "warning"
+    },
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    }
+  ]
+}

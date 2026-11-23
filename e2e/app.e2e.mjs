@@ -20,6 +20,7 @@ await p.waitForFunction(() => document.querySelectorAll('.prop-0').length > 0, n
 check('option A previewed in colour (prop-0 notes)', (await p.locator('.prop-0').count()) > 0);
 const checkLines = await p.locator('[data-testid="checks-A"] li').allTextContents();
 check('each option shows computed rule checks (one line per rule)', checkLines.length === 9 && checkLines.every((l) => /^[✓ℹ⚠✗]/.test(l)), JSON.stringify(checkLines));
+check('an option that cites the library says so, with the library entry beneath the explanation', (await p.getByTestId('lib-A-melody.passing-tones').textContent()).includes('From the library: Passing tones'));
 check('cited techniques come from the library and show their draft status', (await p.getByTestId('tech-melody.passing-tones').getAttribute('title')).includes('Passing tones (draft: not yet reviewed'));
 check('real score untouched while previewing', await p.evaluate(() => __model.doc.score.measures[4].voices['S1:0:1'].length === 2));
 await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-2-proposals.png' });
@@ -524,7 +525,7 @@ check('the style is stored in the score', await cp.evaluate(() => __model.doc.sc
 await cp.getByRole('button', { name: 'Rework this' }).click();
 await cp.waitForSelector('[data-testid="card-A"]', { timeout: 15000 }).catch(() => {});
 const jazzChecks = await cp.locator('[data-testid="checks-A"] li').allTextContents();
-check('in jazz only the rule the user forced on is applied to Prof\'s options', jazzChecks.length === 1 && jazzChecks[0].includes('cross'), JSON.stringify(jazzChecks));
+check('in jazz only the rule the user forced on is applied to Prof\'s options', jazzChecks.length <= 2 && jazzChecks[0].includes('cross') && jazzChecks.slice(1).every((l) => l.startsWith('✓ Technique:') || l.startsWith('⚠ Technique:') || l.startsWith('ℹ Technique:')), JSON.stringify(jazzChecks));
 // settings survive a reload; the score style survives too (autosave)
 await cp.waitForTimeout(1200);
 await cp.reload(); await cp.waitForSelector('.sheet svg', { timeout: 30000 });
@@ -619,6 +620,7 @@ await mp.getByTestId('dialog-ok').click();
 check('the chosen model shows in the Prof header', (await mp.getByTestId('model-open').textContent()).includes('auto'));
 await mp.getByRole('button', { name: 'Rework this' }).click();
 await mp.waitForSelector('[data-testid="card-A"]', { timeout: 15000 });
+check('a cited technique (its id normalised) shows its library entry', (await mp.getByTestId('lib-A-melody.stepwise-contour').textContent()).includes('From the library'));
 check('a reply from the service becomes a proposal (fenced JSON tolerated, citation normalised)', (await mp.locator('[data-testid^="card-"]').count()) === 1 && (await mp.getByTestId('tech-melody.stepwise-contour').count()) === 1);
 check('the request carried the task, scope and notation, and the key stayed out of the body', sentBody.messages[1].content.includes('TASK: Rework this') && sentBody.messages[1].content.includes('SCOPE: Change only bars 5-6') && !JSON.stringify(sentBody).includes('secret-key'));
 await mp.waitForTimeout(500);
@@ -764,6 +766,7 @@ await rp.getByTestId('quality-quick').click();
 await rp.getByRole('button', { name: 'Rework this' }).click();
 await rp.waitForFunction(() => document.querySelector('[data-testid="prof-message"]')?.textContent?.includes('fast-model'), null, { timeout: 15000 });
 check('Quick mode always uses the fast model', modelsAsked.at(-1) === 'fast-model');
+check('an option that cites no library technique is labelled as Prof\'s own idea', (await rp.getByTestId('own-A').textContent()).includes('not from the library'));
 console.log('browser errors (two models):', errs.length ? errs : 'none');
 
 // ---------- Note entry (phone) ----------

@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "styles": [
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [
+    "harmony.cadence.authentic"
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "examples": [
+    {
+      "title": "I to V in C",
+      "kind": "good",
+      "notation": "S: E5h D5h\nA: C5h B4h\nT: G4h G4h\nB: C3h G2h",
+      "commentary": "The phrase closes on the dominant, G major, and sounds unfinished."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "id": "harmony.cadence.half",
+  "name": "Half cadence (ending on V)",
+  "category": "harmony",
+  "tags": [
+    "harmony",
+    "cadence",
+    "half",
+    "dominant",
+    "open",
+    "question",
+    "phrase-end"
+  ],
+  "summary": "End a phrase on the dominant (V) so it sounds unfinished, like a question awaiting an answer.",
+  "description": "A half cadence is any phrase ending that stops on the dominant chord. It leaves the music open and expecting continuation, so it often ends the first phrase of a pair, with an authentic cadence answering it.",
+  "whenToUse": "At the end of a first phrase or an antecedent, or whenever the music should pause without closing.",
+  "howToApply": [
+    "Choose a chord such as I, ii or IV that leads naturally to V.",
+    "Move to the dominant chord (V or V7) on a strong beat and let it last long enough to be heard as an ending.",
+    "Keep the leading tone in an outer voice and avoid doubling it.",
+    "Do not resolve to the tonic; let the next phrase begin from there.",
+    "Avoid parallel fifths and octaves into the dominant."
+  ],
+  "impact": "Creates a feeling of suspense and openness; the next phrase supplies the answer.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "doubled-leading-tone",
+      "severity": "warning"
+    }
+  ]
+}

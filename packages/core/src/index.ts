@@ -21,3 +21,4 @@ export * from './rules';
 export * from './knowledge';
 export * from './passages';
 export * from './parts';
+export * from './analysis';

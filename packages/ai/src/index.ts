@@ -6,3 +6,4 @@ export { HttpProvider, UsageMeter, PROF_SYSTEM_PROMPT, NOTATION_GUIDE, buildUser
 export type { HttpProviderOptions } from './http';
 export { RoutedProvider, chooseTier, STRONG_CELLS } from './router';
 export type { Quality, TaskInfo, Tier, TierChoice } from './router';
+export { groundingTags } from './grounding';

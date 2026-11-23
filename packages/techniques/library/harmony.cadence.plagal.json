@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "styles": [
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [
+    "harmony.cadence.authentic"
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "examples": [
+    {
+      "title": "Plagal cadence in C",
+      "kind": "good",
+      "notation": "S: A4h G4h\nA: F4h E4h\nT: C4h C4h\nB: F3h C3h",
+      "commentary": "F major resolves to C major; the A falls to G and the others hold or move by step."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "id": "harmony.cadence.plagal",
+  "name": "Plagal cadence (IV - I)",
+  "category": "harmony",
+  "tags": [
+    "harmony",
+    "cadence",
+    "plagal",
+    "subdominant",
+    "tonic",
+    "amen",
+    "closure"
+  ],
+  "summary": "Close a phrase by moving from the subdominant (IV) to the tonic (I), the 'Amen' cadence.",
+  "description": "The plagal cadence moves from the chord on the fourth degree to the tonic. It is gentler and less final than an authentic cadence because there is no leading tone pulling to the tonic, and it is often used after an authentic cadence as an 'Amen', or to end a hymn softly.",
+  "whenToUse": "To close a phrase gently, to follow an authentic cadence with an afterthought, or when you want a warm, restful ending rather than a strong one.",
+  "howToApply": [
+    "Put the subdominant chord (IV, or iv in minor) on the penultimate chord, keeping the tonic note in one voice if you can.",
+    "Move the bass up a fourth (or down a fifth) from the fourth degree to the tonic.",
+    "Let the upper voices move by the smallest steps: the sixth above the bass falls to the fifth, the tonic stays.",
+    "Land on the tonic chord on a strong beat in root position.",
+    "Check for parallel fifths and octaves between the outer voices."
+  ],
+  "impact": "Sounds warm and settled rather than decisive; it softens the end of a phrase.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ]
+}

@@ -69,7 +69,7 @@ export const PROF_SYSTEM_PROMPT = `You are Prof, a professor of music who helps 
 You reply with ONE JSON object and nothing else (no markdown fences, no commentary):
 {"message": "<what you noticed, 1-3 sentences>",
  "options": [ {"title": "<short name>", "explanation": "<why this works, 1-3 sentences>", "techniques": [{"id": "<technique id>", "applied": "<where, e.g. bar 6 beat 3>"}], "notation": "<replacement notation, see below, with \\n for line breaks>"} ] }
-Give 2 or 3 genuinely different options unless the task is a question (then "options" may be empty and the answer goes in "message"). Cite only technique ids you were offered; use an empty list if none apply. Respect the style, the composer's notes, and the checks you are told about: avoid anything the checks would flag.
+Give 2 or 3 genuinely different options unless the task is a question (then "options" may be empty and the answer goes in "message"). You work from the AllegroScore theory library: prefer the techniques you are offered (apply their steps, cite their ids, and base your explanation on them), follow the theory rules you are given, and use the engine's analysis as fact. You may use your own musical ideas where the library has nothing suitable; then leave "techniques" empty and begin the explanation with "My own idea:". Never cite a technique id you were not offered. Respect the style and the composer's notes, and avoid anything the checks would flag.
 
 ${NOTATION_GUIDE}`;
 
@@ -81,6 +81,7 @@ export function buildUserPrompt(r: ProfRequest): string {
   if (r.notes?.length) parts.push(`THE COMPOSER'S NOTES ON THIS PASSAGE:\n${r.notes.join('\n')}`);
   if (r.techniques) parts.push(`TECHNIQUES YOU MAY CITE (by id):\n${r.techniques}`);
   if (r.checks?.length) parts.push(`CHECKS YOUR OPTIONS WILL BE RUN THROUGH:\n${r.checks.join('\n')}`);
+  if (r.analysis?.length) parts.push(`ANALYSIS (computed by the music engine, not guessed):\n${r.analysis.join('\n')}`);
   if (r.scope) parts.push(`SCOPE: ${r.scope}`);
   if (r.bars?.length) parts.push(`BAR LENGTHS (count your notes against these):\n${r.bars.join('\n')}`);
   parts.push(`SCORE:\n${r.notation}`);

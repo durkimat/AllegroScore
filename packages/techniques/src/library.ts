@@ -1,6 +1,11 @@
 import type { Technique } from './schema';
 import accompanimentAlbertiBass from '../library/accompaniment.alberti-bass.json';
 import counterpointFirstSpecies from '../library/counterpoint.first-species.json';
+import harmonyCadenceHalf from '../library/harmony.cadence.half.json';
+import harmonyCadencePlagal from '../library/harmony.cadence.plagal.json';
+import harmonyHarmonise from '../library/harmony.harmonise-chorale-melody.json';
+import melodyLeadingTone from '../library/melody.leading-tone-resolution.json';
+import suspension76 from '../library/suspension.7-6.json';
 import harmonyCadenceAuthentic from '../library/harmony.cadence.authentic.json';
 import harmonyCadenceDeceptive from '../library/harmony.cadence.deceptive.json';
 import melodyNeighbourTones from '../library/melody.neighbour-tones.json';
@@ -15,6 +20,11 @@ export const LIBRARY: Technique[] = [
   accompanimentAlbertiBass,
   counterpointFirstSpecies,
   harmonyCadenceAuthentic,
+  harmonyCadenceHalf,
+  harmonyCadencePlagal,
+  harmonyHarmonise,
+  melodyLeadingTone,
+  suspension76,
   harmonyCadenceDeceptive,
   melodyNeighbourTones,
   melodyPassingTones,

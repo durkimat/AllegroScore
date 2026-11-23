@@ -6,6 +6,14 @@ Prof talks to any **OpenAI-compatible** chat-completions service (`POST {base}/c
 
 **What is sent:** a system prompt with the notation guide, then the task, style, the composer's passage notes, offered techniques, the checks, the scope (which bars may change) and the selected staves with two bars of context. Replies are one JSON object; every option is parsed, bar-length checked, range checked, run through the theory checks and given one retry before the user sees it.
 
+## How Prof uses the theory library (guided)
+Every request carries the library's knowledge, and every answer is held to it:
+- **Rules:** each active rule is sent with its name, how firmly it applies in this style, and its explanation, and the model is told its options are checked against them (and to say so if it must break one).
+- **Analysis:** AllegroScore's own engine (`packages/core/src/analysis`) works out the key, the chord on each beat (with Roman numerals and inversions, secondary dominants), the cadences, the non-chord tones (passing, neighbour, suspension, appoggiatura, with whether a suspension resolves down), and the range, scale degrees and leaps of each line, and sends it as fact.
+- **Techniques:** chosen from the analysis (a cadence in the music, an unresolved suspension, a leap, a rule that failed) as well as from the words of the request, plus any pinned to the passage. The model applies the steps and cites the id; each cited technique's own checks are then run at the severity its entry names, even in a style where the rule is otherwise off.
+- **Guided, not strict:** the model may add its own ideas, but must leave `techniques` empty and begin the explanation "My own idea:". The panel labels such options "Prof's own idea, not from the library", and shows the library entry beneath the explanation of any option that cites one.
+- **Measuring the difference:** `askProf({ grounding: false })` (benchmark: `PROF_GROUNDING=off`) asks the bare question with the same checking, to compare rule-violation rates with and without the library.
+
 ## Two models: fast and careful
 Prof can use two models behind one address and key: a **fast** one for questions and small changes and a **careful** one for hard writing. Set both in the model dialog (the careful one is optional; leave it empty to use one model for everything).
 
