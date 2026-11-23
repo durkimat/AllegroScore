@@ -1,0 +1,123 @@
+{
+  "id": "style.lullaby",
+  "version": 1,
+  "name": "Lullaby character",
+  "category": "style",
+  "summary": "Lullaby character creates a soothing, hypnotic atmosphere using a rocking rhythm, narrow stepwise melody, soft dynamics, and simple tonic-dominant harmony.",
+  "description": "Lullabies evoke comfort, tender warmth, and sleep through simple, predictable musical structures. The rhythm typically employs a swaying compound meter (such as 6/8) or a lilt in triple meter that mimics the rocking of a cradle. Melodies remain predominantly conjunct within a small pitch range, avoiding sudden dramatic leaps or harsh dissonances. Harmonies move smoothly between tonic and dominant chords, establishing stability and low emotional tension.",
+  "whenToUse": "Use this technique to compose soothing background cues, depict peaceful night or childhood scenes, or create moments of gentle emotional warmth and low arousal.",
+  "howToApply": [
+    "Choose a swaying compound meter such as 6/8 or a lilt in 3/4 time.",
+    "Establish a calm, rocking lower-voice foundation with steady repeating rhythmic values.",
+    "Write a gentle soprano melody that moves primarily by step within a narrow compass.",
+    "Limit harmonic vocabulary mainly to tonic (I) and dominant (V or V7) chords to minimize tension.",
+    "Keep dynamics soft and consistent throughout the phrase."
+  ],
+  "impact": "Hypnotizes and calms the listener by combining predictable swaying rhythms with highly consonant, low-tension harmonies that lower psychological arousal.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Gentle 6/8 Swaying Lullaby in C Major",
+      "kind": "good",
+      "notation": "S: E5q. D5q. C5q. D5q.\nA: G4q. G4q. G4q. G4q.\nT: E4q. F4q. E4q. F4q.\nB: C4q. B3q. C4q. G3q.",
+      "commentary": "The soprano moves smoothly by step in a narrow compass over a rocking I-V7-I-V7 harmonic foundation in 6/8 compound meter, maintaining smooth voice leading.",
+      "detects": [
+        "chord:I",
+        "chord:V7"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Jarring Melodic Leaps Disrupting Lullaby Character",
+      "kind": "bad",
+      "notation": "S: C5q. C6q. F4q. C5q.\nA: G4q. G4q. G4q. G4q.\nT: E4q. F4q. E4q. F4q.\nB: C4q. B3q. C4q. G3q.",
+      "commentary": "The sudden octave and octave-plus-fifth leaps in the soprano line destroy the calm, rocking motion required for a lullaby, violating the melodic-leap constraint.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "romantic",
+    "popular"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [],
+  "tags": [
+    "lullaby",
+    "rocking",
+    "compound-meter",
+    "stepwise-melody",
+    "tonic-dominant",
+    "soothing",
+    "berceuse"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Simple major tonic-dominant harmonies combined with a narrow melodic pitch height reduce perceptual complexity and emotional arousal, promoting a sense of positive tranquility.",
+    "emotions": [
+      {
+        "emotion": "tranquility",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Smooth stepwise motion in major mode fosters feeling of safety."
+      },
+      {
+        "emotion": "tenderness",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Predictable lilting rhythms evoke rocking movements."
+      }
+    ],
+    "dependsOn": [
+      "soft dynamics",
+      "steady swaying tempo",
+      "consonant harmony"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

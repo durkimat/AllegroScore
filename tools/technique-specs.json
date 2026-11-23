@@ -875,5 +875,102 @@
       "chord:I6"
     ],
     "brief": "Staying on the tonic harmony for a while using neighbouring and passing chords (I - V6 - I6, or I - IV6 - I) to establish the key before moving on."
+  },
+  {
+    "id": "form.coda-and-endings",
+    "name": "Codas and endings that wind down",
+    "category": "form",
+    "level": "intermediate",
+    "prerequisites": [
+      "harmony.cadence.authentic",
+      "harmony.cadence.plagal"
+    ],
+    "styles": [
+      "common-practice",
+      "romantic"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "voice-spacing",
+      "voice-crossing"
+    ],
+    "detects": [],
+    "brief": "Closing a piece with an extra section after the final cadence: repeat the tonic, add a plagal 'amen', slow the harmonic rhythm, thin the texture and fade the dynamics so the music settles rather than stops."
+  },
+  {
+    "id": "form.transition",
+    "name": "Transitions between sections",
+    "category": "form",
+    "level": "intermediate",
+    "prerequisites": [
+      "harmony.cadence.half",
+      "harmony.modulation-to-dominant"
+    ],
+    "styles": [
+      "common-practice",
+      "classical"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "voice-crossing"
+    ],
+    "detects": [],
+    "brief": "Linking two sections: end the first on the dominant (half cadence) or a pivot chord, use a short linking idea from earlier music, and let the harmony lead naturally into the key or character of the next section."
+  },
+  {
+    "id": "style.lullaby",
+    "name": "Lullaby character",
+    "category": "style",
+    "level": "foundation",
+    "prerequisites": [],
+    "styles": [
+      "common-practice",
+      "romantic",
+      "popular"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "voice-crossing",
+      "melodic-leap"
+    ],
+    "detects": [],
+    "brief": "A gentle rocking feel: a steady lilting rhythm (compound time or a swaying pattern), a narrow-range stepwise melody, simple tonic and dominant harmony, soft dynamics, and repeated phrases."
+  },
+  {
+    "id": "style.march",
+    "name": "March character",
+    "category": "style",
+    "level": "foundation",
+    "prerequisites": [],
+    "styles": [
+      "common-practice",
+      "romantic"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "voice-crossing"
+    ],
+    "detects": [],
+    "brief": "A strong duple pulse with the bass on the beat, dotted and repeated-note rhythms in the melody, clear four-bar phrases, simple harmony built on tonic, subdominant and dominant, and a firm cadence."
+  },
+  {
+    "id": "texture.voice-and-piano",
+    "name": "Writing for solo voice with piano",
+    "category": "texture",
+    "level": "intermediate",
+    "prerequisites": [
+      "accompaniment.alberti-bass"
+    ],
+    "styles": [
+      "romantic",
+      "common-practice"
+    ],
+    "rules": [
+      "voice-range",
+      "voice-crossing",
+      "melodic-leap"
+    ],
+    "detects": [],
+    "brief": "The piano supports the voice without covering it: keep the accompaniment below or around the vocal line, avoid doubling the melody throughout, leave space where the singer breathes, and let the piano carry the harmony and rhythm."
   }
 ]

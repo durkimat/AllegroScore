@@ -48,7 +48,12 @@
     "resolution",
     "tonic",
     "semitone",
-    "dominant"
+    "dominant",
+    "leaps",
+    "leaps-down",
+    "leaps-away",
+    "what-should-it-do",
+    "seventh-degree"
   ],
   "summary": "Take the leading tone up a semitone to the tonic, and do not double it.",
   "description": "The leading tone is the note a semitone below the tonic. It is a very active note that wants to rise to the tonic, especially in the outer voices at a cadence. In inner voices it may drop a third to the dominant instead when that keeps the chord complete. It is not doubled, because two voices would then both rise to the same note.",

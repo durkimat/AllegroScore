@@ -57,7 +57,13 @@
     "part-writing",
     "melody",
     "chord-choice",
-    "voice-leading"
+    "voice-leading",
+    "under",
+    "tune",
+    "soprano-tune",
+    "alto-tenor-bass",
+    "add-voices",
+    "below"
   ],
   "summary": "Choose a chord for each melody note, then voice alto, tenor and bass smoothly under it.",
   "description": "To harmonise a melody, first decide the chords: each melody note must be a note of the chord (or a clear non-chord tone), the first and last chords are normally the tonic, and the phrase end needs a cadence. Then write the bass as a good line of its own, and fill in the inner voices so each moves as little as possible while keeping every chord complete and the spacing even.",

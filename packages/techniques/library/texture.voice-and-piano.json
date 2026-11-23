@@ -1,0 +1,115 @@
+{
+  "id": "texture.voice-and-piano",
+  "version": 1,
+  "name": "Writing for solo voice with piano",
+  "category": "texture",
+  "summary": "Balance a solo vocal melody with a piano accompaniment by managing registration, avoiding constant melody doubling, and giving the voice acoustic space to lead.",
+  "description": "Writing for solo voice with piano requires establishing a clear textural separation between the singer's melody and the keyboard accompaniment. To prevent the piano from overwhelming the vocal line, keep the primary accompaniment registers below or neatly around the vocal pitch space, avoiding continuous unison or octave doubling of the vocal melody. Incorporate brief rests or sustained harmonic holds in the piano texture to allow room for natural vocal phrasing and breathing. The piano takes primary responsibility for harmonic progression and rhythmic momentum, freeing the vocal line to focus on expressive text delivery.",
+  "whenToUse": "Use when writing art songs, Lieder, or solo vocal settings with piano accompaniment in common-practice or Romantic styles.",
+  "howToApply": [
+    "Place the solo vocal line in a clear, comfortable tessitura (such as C5–G5 for soprano) with manageable stepwise motion or smooth leaps.",
+    "Assign the accompaniment's upper line below the voice to avoid register collision and voice crossing.",
+    "Avoid doubling the vocal melody line continuously in the piano part, keeping the piano's top voice independent.",
+    "Sustain or rest piano figures at phrase edges to give the singer natural breathing room.",
+    "Use the middle and lower registers of the piano to carry harmonic progressions and rhythmic momentum."
+  ],
+  "impact": "Keeps the vocal line acoustically prominent and textually legible while maintaining rich harmonic support and rhythmic forward motion in the piano.",
+  "constraints": [
+    {
+      "rule": "voice-range",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "warning"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Well-balanced vocal line over lower piano accompaniment",
+      "kind": "good",
+      "notation": "S: C5q D5q E5h\nA: G4q F4q G4h\nT: E4q B3q C4h\nB: C3q G2q C3h",
+      "commentary": "The vocal line (S) stays clearly above the piano accompaniment voices (A, T, B) without any voice crossing or octave doubling. The piano carries the harmonic cadence (I - V7 - I) below the voice.",
+      "detects": [
+        "chord:I",
+        "chord:V7",
+        "cadence:authentic"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Voice crossing with accompaniment smothering the vocal line",
+      "kind": "bad",
+      "notation": "S: C4q D4q E4h\nA: G4q F4q G4h\nT: E4q B3q C4h\nB: C3q G2q C3h",
+      "commentary": "The solo voice (S) is written below the accompaniment's upper line (A), creating voice crossing. The piano part sits on top of the voice, masking the melody.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "accompaniment.alberti-bass"
+  ],
+  "related": [],
+  "tags": [
+    "vocal",
+    "piano",
+    "art-song",
+    "lieder",
+    "accompaniment",
+    "texture",
+    "voice-leading"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Placing the accompaniment below the vocal line prevents acoustic masking and frequency conflict, ensuring vocal clarity and independence.",
+    "emotions": [
+      {
+        "emotion": "clarity",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Transparent texture makes the text and melody easily intelligible to the listener."
+      },
+      {
+        "emotion": "intimacy",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Subtle piano support fosters a expressive relationship between singer and accompaniment."
+      }
+    ],
+    "dependsOn": [
+      "vocal-register",
+      "dynamic-balance"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
+}

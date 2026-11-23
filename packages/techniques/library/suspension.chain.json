@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "styles": [
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft written by hand from standard common-practice theory and machine-checked. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft; hand-written, engine-checked)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [
+    "suspension.4-3",
+    "suspension.7-6"
+  ],
+  "prerequisites": [
+    "suspension.7-6"
+  ],
+  "examples": [
+    {
+      "title": "Three linked 7-6 suspensions over a stepping bass",
+      "kind": "good",
+      "notation": "S: C5h~ C5q B4q~ B4q A4q~ A4q G4q\nA: G4w G4h F4h\nT: E4w D4h D4h\nB: E3h D3h C3h B2h",
+      "commentary": "The bass steps down every two beats. C is held over D (a seventh) and falls to B; B is held over C and falls to A; A is held over B and falls to G. Each resolution prepares the next suspension.",
+      "detects": [
+        "nct:suspension"
+      ]
+    },
+    {
+      "title": "A chain whose line rises instead of resolving",
+      "kind": "bad",
+      "notation": "S: C5h~ C5q D5q~ D5q E5q~ E5q F5q\nA: E4h F4h F4h D4h\nT: G3h A3h A3h B3h\nB: E3h D3h C3h B2h",
+      "commentary": "The held notes clash with the bass but then step up, so the tension is never released and the chain does not work."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "id": "suspension.chain",
+  "name": "Chains of suspensions",
+  "category": "harmony",
+  "tags": [
+    "suspension",
+    "chain",
+    "sequence",
+    "descending-bass",
+    "7-6",
+    "tension",
+    "baroque",
+    "continuous-tension"
+  ],
+  "summary": "Link suspensions one after another so each resolution becomes the preparation of the next.",
+  "description": "In a chain, an upper voice moves down by step while the bass also steps down: the voice holds a note over the new bass note so it clashes (a seventh above the bass), then falls to a consonant sixth; that sixth note is held over the next bass note and clashes in turn, and so on. The result is a continuous run of gentle tension and release, common in Baroque slow movements and sequences.",
+  "whenToUse": "To sustain expressive tension across several chords, typically over a descending bass in a slow tempo, or to prolong the approach to a cadence.",
+  "howToApply": [
+    "Write the bass to move down by step, one note every two beats.",
+    "Place the upper voice so its first note is consonant with the first bass note.",
+    "Hold or tie that note over the next bass note so it forms a seventh above the bass on the strong beat.",
+    "Resolve it down by step to a sixth above the bass on the weak beat, and tie that note over the following bass note to make the next suspension.",
+    "Fill in the inner voices with simple chord notes, avoiding parallel fifths and octaves, and end the chain with a cadence."
+  ],
+  "impact": "A chain keeps the listener in a state of mild unrest that never fully settles until the chain ends, so each small resolution feels like a sigh rather than an arrival.",
+  "constraints": [
+    {
+      "rule": "suspension-resolution",
+      "severity": "warning"
+    },
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "effect": {
+    "reason": "Each resolution is also the preparation of the next clash, so expectation is renewed just as it is satisfied; the tension never fully drains until the chain ends.",
+    "emotions": [
+      {
+        "emotion": "yearning",
+        "valence": "mixed",
+        "arousal": "low",
+        "note": "Strongest at slow tempos in minor or on strings."
+      },
+      {
+        "emotion": "poignancy",
+        "valence": "mixed",
+        "arousal": "medium"
+      },
+      {
+        "emotion": "continuous tension",
+        "valence": "negative",
+        "arousal": "medium",
+        "note": "Eases only when the chain ends in a cadence."
+      }
+    ],
+    "dependsOn": [
+      "tempo",
+      "mode",
+      "instrumentation",
+      "number of links in the chain"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
+}

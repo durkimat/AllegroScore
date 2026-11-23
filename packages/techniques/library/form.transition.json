@@ -1,0 +1,125 @@
+{
+  "id": "form.transition",
+  "version": 1,
+  "name": "Transitions between sections",
+  "category": "form",
+  "summary": "Connect musical sections smoothly by ending the first section on a half cadence or pivot chord and using a brief melodic or harmonic link to bridge into the next key or character.",
+  "description": "Sectional transitions prevent abrupt structural breaks by creating expectation at the boundary of a phrase or section. Halting on a half cadence (dominant chord) creates harmonic open-endedness, signaling to the listener that more music is to follow. Inserting a short melodic link or prolonging the dominant harmony provides a bridge that prepares the tempo, key, or thematic character of the upcoming section. This technique maintains momentum across major formal divisions in classical and common-practice styles.",
+  "whenToUse": "Use when moving between formal sections, such as from Section A to Section B in ternary form, or during the transition phrase in sonata form. It is ideal whenever a piece needs to shift keys or emotional tone without breaking continuity.",
+  "howToApply": [
+    "Approach the section boundary using a standard pre-dominant harmony such as ii6 or IV.",
+    "Arrive on the dominant triad (V) to form a clear half cadence, leaving the phrase harmonically open.",
+    "Extend the dominant into a dominant seventh (V7) or add a brief melodic linking motif in an upper voice.",
+    "Ensure smooth voice leading into the dominant without parallel fifths or octaves.",
+    "Resolve the dominant into the tonic of the new section key or character on the downbeat of the next phrase."
+  ],
+  "impact": "Creates a sense of anticipation and natural continuity for the listener, transforming a structural division into an engaging musical bridge rather than a jarring stop.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Half-Cadence Transition with Dominant 7th Extension",
+      "kind": "good",
+      "notation": "S: C5q D5q B4q B4q\nA: G4q A4q G4q F4q\nT: E4q D4q D4q D4q\nB: C3q F3q G3q G3q",
+      "commentary": "The phrase moves from I (C major) to ii6 (D minor/F) and arrives on a V half cadence on beat 3. On beat 4, the alto moves to F4 to turn the chord into V7, creating an active bridge that leads naturally into the next section while maintaining flawless voice leading.",
+      "detects": [
+        "cadence:half",
+        "chord:I",
+        "chord:ii6",
+        "chord:V",
+        "chord:V7"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Transition with Parallel Octaves",
+      "kind": "bad",
+      "notation": "S: C5q F5q G5q G5q\nA: G4q F4q G4q G4q\nT: E4q C4q D4q D4q\nB: C3q F3q G3q G3q",
+      "commentary": "The transition moves outer voices in parallel octaves between Bass and Soprano from beat 1 to 2 (C3-C5 to F3-F5) and beat 2 to 3 (F3-F5 to G3-G5). This destroys voice independence at the structural cadence.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.half",
+    "harmony.modulation-to-dominant"
+  ],
+  "related": [],
+  "tags": [
+    "transition",
+    "half-cadence",
+    "pivot-chord",
+    "form",
+    "classical",
+    "modulation",
+    "voice-leading"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Ending a section on an unresolved dominant creates harmonic tension and expectation, which the listener anticipates resolving in the next section.",
+    "emotions": [
+      {
+        "emotion": "anticipation",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Half cadences build forward momentum and tension."
+      }
+    ],
+    "dependsOn": [
+      "cadence-type",
+      "harmonic-context"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "style.march",
+  "version": 1,
+  "name": "March character",
+  "category": "style",
+  "summary": "A martial and energetic style defined by steady duple bass accents, dotted melodic motifs, simple primary harmonies, and balanced phrase endings.",
+  "description": "March character projects order, vigor, and physical movement through crisp rhythmic patterning and straightforward tonal architecture. The bass provides an unwavering metric ground on principal beats, while upper voices feature dotted figures and repeated notes. Tonal harmony stays centered on tonic, subdominant, and dominant functions to maintain clear directional drive. Balanced four-bar phrase structures culminate in decisive cadences, locking in the formal clarity typical of military and processional music.",
+  "whenToUse": "Use this technique when writing processional openings, festive fanfares, or energetic climaxes. It is particularly effective for establishing clear duple momentum and an uplifting, structured tone.",
+  "howToApply": [
+    "Set up a steady duple or quadruple meter with bass beats marking the main downbeats.",
+    "Craft a soprano melody driven by dotted rhythms (such as dotted quarter to eighth) and repeated pitch motifs.",
+    "Harmonize using fundamental primary triads: tonic (I), subdominant (IV), and dominant (V).",
+    "Arrange the voices into clear, symmetrical four-bar phrase lengths.",
+    "Maintain clean voice leading between inner parts to avoid voice-crossing or parallel perfect intervals.",
+    "Conclude the phrase with a decisive authentic cadence to reinforce structural stability."
+  ],
+  "impact": "Engages the listener with high physical arousal and a sense of triumphant order through strong metric downbeats and crisp dotted rhythms.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Triumphant March Phrase in C Major",
+      "kind": "good",
+      "notation": "S: C5q. D5e C5q A4q B4q. C5e C5h\nA: G4h A4h G4h G4h\nT: E4h F4h D4h E4h\nB: C4h F3h G3h C3h",
+      "commentary": "The soprano features crisp dotted rhythms while the bass provides steady downbeat support across a clear I-IV-V-I progression ending in an authentic cadence. Voice leading is clean with no parallel fifths or voice-crossing.",
+      "detects": [
+        "cadence:authentic",
+        "chord:I",
+        "chord:IV",
+        "chord:V"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "March Phrase with Parallel Fifths",
+      "kind": "bad",
+      "notation": "S: C5q. D5e E5h D5h C5h\nA: G4h G4h F4h E4h\nT: E4h E4h D4h C4h\nB: F3q. G3e A3h G3h C3h",
+      "commentary": "The soprano line (C5-D5-E5) and bass line (F3-G3-A3) move in parallel fifths across the first two bars, violating smooth voice-leading rules and weakening the independent contrapuntal texture.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [],
+  "tags": [
+    "march",
+    "duple-meter",
+    "dotted-rhythm",
+    "processional",
+    "military",
+    "cadence",
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "The clear duple pulse and crisp dotted rhythms drive a strong sense of physical movement and high arousal, while simple major-mode primary triads create high positive valence.",
+    "emotions": [
+      {
+        "emotion": "triumph",
+        "valence": "positive",
+        "arousal": "high",
+        "note": "Major-key cadences combined with firm rhythmic drive evoke celebration and victory."
+      },
+      {
+        "emotion": "resoluteness",
+        "valence": "positive",
+        "arousal": "high",
+        "note": "Steady bass accents on main beats convey stability and purposeful motion."
+      }
+    ],
+    "dependsOn": [
+      "duple meter",
+      "dotted rhythms",
+      "authentic cadence",
+      "major key"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

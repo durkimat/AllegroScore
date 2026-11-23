@@ -31,7 +31,14 @@
     "dominant",
     "tonic",
     "closure",
-    "phrase-end"
+    "phrase-end",
+    "strong",
+    "strong-cadence",
+    "perfect",
+    "perfect-cadence",
+    "final",
+    "finish",
+    "conclusive"
   ],
   "constraints": [
     {

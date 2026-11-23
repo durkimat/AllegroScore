@@ -1,0 +1,130 @@
+{
+  "id": "form.coda-and-endings",
+  "version": 1,
+  "name": "Codas and endings that wind down",
+  "category": "form",
+  "summary": "A coda extension winds down a movement post-cadence by repeating tonic harmony, introducing plagal motions, slowing harmonic rhythm, and reducing texture and dynamics.",
+  "description": "After reaching the main structural cadence, a winding-down coda provides an emotional dissipation phase before final silence. This technique often employs a plagal ('amen') IV–I progression over a tonic bass, gradually expanding note durations to slow down harmonic momentum. Inner voices move by smooth step while common tones are sustained in the upper voice. The result transforms what could be an abrupt stop into a calm, gentle fade.",
+  "whenToUse": "Use at the end of a major-key common-practice or Romantic piece after the main authentic cadence has landed. It is ideal for serene, sacred, or contemplative conclusions where an immediate pause would sound too abrupt.",
+  "howToApply": [
+    "Confirm the primary tonic cadence on a strong beat to fulfill the main harmonic goal.",
+    "Introduce a plagal IV chord following the tonic to begin the extension.",
+    "Decelerate the harmonic rhythm by shifting from moving beats to sustained half and whole notes.",
+    "Keep common tones static (such as C in soprano) while inner voices resolve smoothly by step (F to E, A to G).",
+    "Avoid voice-leading errors like parallel fifths when moving simultaneously between subdominant and tonic chords.",
+    "Allow dynamics to fade gently as the final tonic chord holds into silence."
+  ],
+  "impact": "It lowers the listener's psychological arousal, settling tension smoothly into a state of peaceful resolution and emotional completion.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-spacing",
+      "severity": "warning"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Serene Plagal Wind-Down Coda",
+      "kind": "good",
+      "key": "C major",
+      "notation": "S: C5h C5h C5w\nA: F4h E4h E4w\nT: A3h G3h G3w\nB: F3h C3h C3w",
+      "commentary": "The IV-I plagal extension smoothly resolves with step-wise motion in tenor and alto while soprano holds the tonic C5. Harmonic rhythm slows to a sustained whole note, creating a peaceful ending free of voice-leading errors.",
+      "detects": [
+        "cadence:plagal",
+        "chord:IV",
+        "chord:I"
+      ]
+    },
+    {
+      "title": "Coda Extension with Parallel Fifths",
+      "kind": "bad",
+      "key": "C major",
+      "notation": "S: C5h C5h C5w\nA: F4h E4h E4w\nT: C4h G3h G3w\nB: F3h C3h C3w",
+      "commentary": "The tenor moves from C4 to G3 while the bass moves from F3 to C3. This creates consecutive perfect fifths (F3-C4 to C3-G3) between bass and tenor on the plagal resolution, breaking the parallel-perfects rule."
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic",
+    "harmony.cadence.plagal"
+  ],
+  "related": [],
+  "tags": [
+    "coda",
+    "plagal",
+    "ending",
+    "wind-down",
+    "amen-cadence",
+    "tonic-pedal",
+    "common-practice",
+    "romantic"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Plagal resolutions in major keys lower emotional arousal and reinforce harmonic stability, releasing residual tension after structural climaxes.",
+    "emotions": [
+      {
+        "emotion": "serenity",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Major-key plagal cadences lower arousal while maintaining positive valence."
+      }
+    ],
+    "dependsOn": [
+      "major key",
+      "slowed harmonic rhythm",
+      "tonic pedal"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

@@ -29,7 +29,12 @@
     "broken-chord",
     "keyboard",
     "classical",
-    "piano"
+    "piano",
+    "accompaniment-pattern",
+    "piano-pattern",
+    "left-hand",
+    "figure",
+    "pattern"
   ],
   "constraints": [],
   "id": "accompaniment.alberti-bass",

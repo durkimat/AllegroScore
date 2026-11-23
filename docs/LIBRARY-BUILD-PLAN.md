@@ -13,7 +13,7 @@ The value of Prof is the library. This note records how it is built, tested and 
 - Later: harmoniser rule errors over a corpus (done for 60 melodies), analysis accuracy against labelled chorales, and small capped live runs with the library on and off.
 
 ## Status after the first build-out
-58 techniques (15 seed entries plus 43 model-drafted and engine-checked ones), retrieval right-first 92% and top-three 100% on 62 covered requests. See `LIBRARY-COVERAGE.md`. The drafting pipeline is `tools/technique-specs.json` (the build list) -> `tools/draft-effects.mjs --specs` (drafting, with a request cap) -> `packages/techniques/src/ingest.test.ts` (the gate) -> `tools/update-library-index.mjs`.
+64 techniques (15 seed entries plus 49 drafted and engine-checked ones), retrieval right-first about 90% and top-three 100% on 70 covered requests. See `LIBRARY-COVERAGE.md`. The drafting pipeline is `tools/technique-specs.json` (the build list) -> `tools/draft-effects.mjs --specs` (drafting, with a request cap) -> `packages/techniques/src/ingest.test.ts` (the gate) -> `tools/update-library-index.mjs`.
 
 ## What to build first (choral piece), from the retrieval gaps (original list; now mostly done)
 modulation; secondary dominants; sequences; imitation and canon; pedal point; word setting (stress on strong beats, melismas); divisi and eight-part writing (double choir, antiphony, doubling and spacing); climax and dynamics; Picardy third; cadential 6-4; appoggiatura; chromatic voice leading; common progressions (circle of fifths); texture contrast (unison to harmony); seventh chords.

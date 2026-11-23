@@ -10,6 +10,8 @@ import e_counterpointFirstSpecies from '../library/counterpoint.first-species.js
 import e_counterpointFugalExposition from '../library/counterpoint.fugal-exposition.json';
 import e_formAntecedentConsequent from '../library/form.antecedent-consequent.json';
 import e_formClimaxAndDynamics from '../library/form.climax-and-dynamics.json';
+import e_formCodaAndEndings from '../library/form.coda-and-endings.json';
+import e_formTransition from '../library/form.transition.json';
 import e_harmonyAugmentedSixth from '../library/harmony.augmented-sixth.json';
 import e_harmonyBorrowedChord from '../library/harmony.borrowed-chord.json';
 import e_harmonyCadenceAuthentic from '../library/harmony.cadence.authentic.json';
@@ -44,14 +46,18 @@ import e_melodySequence from '../library/melody.sequence.json';
 import e_melodyStepwiseContour from '../library/melody.stepwise-contour.json';
 import e_rhythmHemiola from '../library/rhythm.hemiola.json';
 import e_rhythmSyncopation from '../library/rhythm.syncopation.json';
+import e_styleLullaby from '../library/style.lullaby.json';
+import e_styleMarch from '../library/style.march.json';
 import e_suspension43 from '../library/suspension.4-3.json';
 import e_suspension76 from '../library/suspension.7-6.json';
+import e_suspensionChain from '../library/suspension.chain.json';
 import e_textureAntiphonalWriting from '../library/texture.antiphonal-writing.json';
 import e_textureCallAndResponse from '../library/texture.call-and-response.json';
 import e_textureCountermelody from '../library/texture.countermelody.json';
 import e_textureImitation from '../library/texture.imitation.json';
 import e_textureOstinato from '../library/texture.ostinato.json';
 import e_textureUnisonToHarmony from '../library/texture.unison-to-harmony.json';
+import e_textureVoiceAndPiano from '../library/texture.voice-and-piano.json';
 import e_voiceLeadingAvoidParallelPerfects from '../library/voice-leading.avoid-parallel-perfects.json';
 import e_voiceLeadingChromaticLine from '../library/voice-leading.chromatic-line.json';
 import e_voiceLeadingCommonTones from '../library/voice-leading.common-tones.json';
@@ -71,6 +77,8 @@ export const LIBRARY: Technique[] = [
   e_counterpointFugalExposition,
   e_formAntecedentConsequent,
   e_formClimaxAndDynamics,
+  e_formCodaAndEndings,
+  e_formTransition,
   e_harmonyAugmentedSixth,
   e_harmonyBorrowedChord,
   e_harmonyCadenceAuthentic,
@@ -105,14 +113,18 @@ export const LIBRARY: Technique[] = [
   e_melodyStepwiseContour,
   e_rhythmHemiola,
   e_rhythmSyncopation,
+  e_styleLullaby,
+  e_styleMarch,
   e_suspension43,
   e_suspension76,
+  e_suspensionChain,
   e_textureAntiphonalWriting,
   e_textureCallAndResponse,
   e_textureCountermelody,
   e_textureImitation,
   e_textureOstinato,
   e_textureUnisonToHarmony,
+  e_textureVoiceAndPiano,
   e_voiceLeadingAvoidParallelPerfects,
   e_voiceLeadingChromaticLine,
   e_voiceLeadingCommonTones,
