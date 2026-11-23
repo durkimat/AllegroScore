@@ -1,14 +1,16 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 
 // Same-origin route to a model service, so the browser needs no cross-origin permission from it.
-// Point it somewhere else with LLM_TARGET (default: a FreeLLMAPI on the local network).
-const proxy = { '/llm': { target: process.env.LLM_TARGET ?? 'http://freellmapi:3001', changeOrigin: true, rewrite: (p: string) => p.replace(/^\/llm/, '') } };
-
-export default defineConfig({
-  plugins: [react()],
-  worker: { format: 'es' },
-  build: { target: 'es2022' },
-  server: { proxy },
-  preview: { proxy },
+// Set LLM_TARGET (environment or packages/app/.env.local, which is not committed) to your service, for example http://192.168.1.138:3001.
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  const proxy = { '/llm': { target: process.env.LLM_TARGET ?? env.LLM_TARGET ?? 'http://freellmapi:3001', changeOrigin: true, rewrite: (p: string) => p.replace(/^\/llm/, '') } };
+  return {
+    plugins: [react()],
+    worker: { format: 'es' },
+    build: { target: 'es2022' },
+    server: { proxy },
+    preview: { proxy },
+  };
 });

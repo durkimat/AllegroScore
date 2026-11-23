@@ -27,7 +27,7 @@ Nothing to install. In the app, click the model name under **Prof** (it says *De
 | Key | your FreeLLMAPI key (the same one `opencode` uses) |
 | Model | `auto` (or a model name from the service's model list) |
 
-- The forwarding target is `http://freellmapi:3001`. If the computer running the app cannot resolve that name, start it with `LLM_TARGET=http://<address>:3001 npm run dev ...`.
+- The forwarding target comes from `LLM_TARGET`. Put it in `packages/app/.env.local` (not committed), for example `LLM_TARGET=http://192.168.1.138:3001`, or set it in the environment when starting the app. With neither set it defaults to `http://freellmapi:3001`, which only works where that name resolves; the IP address works from anywhere on your network.
 - The key and model are saved in that browser only, never in a score file. Enter them once on each device.
 - A phone does not need to reach the model service itself, only the computer running the app.
 - Without a model Prof is a one-answer demo (Soprano 1, bars 5-6 of the Gloria example only).
