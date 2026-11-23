@@ -53,6 +53,7 @@ export function buildUserPrompt(r: ProfRequest): string {
   if (r.techniques) parts.push(`TECHNIQUES YOU MAY CITE (by id):\n${r.techniques}`);
   if (r.checks?.length) parts.push(`CHECKS YOUR OPTIONS WILL BE RUN THROUGH:\n${r.checks.join('\n')}`);
   if (r.scope) parts.push(`SCOPE: ${r.scope}`);
+  if (r.bars?.length) parts.push(`BAR LENGTHS (count your notes against these):\n${r.bars.join('\n')}`);
   parts.push(`SCORE:\n${r.notation}`);
   if (r.errors?.length) {
     parts.push(`YOUR PREVIOUS ATTEMPT WAS REJECTED:\n${r.errors.join('\n')}\n\nPrevious notation:\n${r.previous ?? ''}\n\nFix every problem and reply with a single option in the same JSON shape.`);

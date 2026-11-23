@@ -19,6 +19,8 @@ export interface ProfRequest {
   notes?: string[];
   /** Which bars the reply may change (1-based), in words. The notation above also holds read-only context bars. */
   scope?: string;
+  /** One line per editable bar: its time signature and exactly how long every voice must be. */
+  bars?: string[];
 }
 
 

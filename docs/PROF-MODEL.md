@@ -16,4 +16,6 @@ First results on FreeLLMAPI (free tiers; small sample, one run each):
 - Free routes are frequently rate limited (429), so results vary run to run; the provider waits and retries.
 - Models copy the technique reference format `[id@1]` into citations; ids are now normalised.
 
-Ideas, not built: a larger sample per model; a per-bar duration hint in the prompt; auto-repair of a bar that is one note too long; a stronger model for "harmonise".
+After the bar-length changes (per-bar length lines in the prompt, a running-total hint in the retry, and silent padding of bars that are only too short), `auto` passed the two hardest tasks (fill empty bars, harmonise) in 6 of 6 runs, against 0 of 2 for harmonise before. Small sample; the remaining rejections were genuine theory problems (parallel octaves) that the checks caught.
+
+Ideas, not built: a larger sample per model; auto-repair of a bar that is too long; a stronger model for "harmonise".

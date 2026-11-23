@@ -38,7 +38,8 @@ describe('askProf with the Gloria demo provider', () => {
 
 describe('askProf retry loop', () => {
   const good = '#allegro 0.2\nm5\nS1: D5h{-o} F#5h{Glo-}\nm6\nS1: E5h{-ri-} C#5h{-a}';
-  const bad = '#allegro 0.2\nm5\nS1: D5h{-o} F#5q{Glo-}\nm6\nS1: E5h{-ri-} C#5h{-a}'; // bar 5 is 3 beats
+  const bad = '#allegro 0.2\nm5\nS1: D5h{-o} F#5h{Glo-} C5q\nm6\nS1: E5h{-ri-} C#5h{-a}'; // bar 5 is 5 beats
+  const short = '#allegro 0.2\nm5\nS1: D5h{-o} F#5q{Glo-}\nm6\nS1: E5h{-ri-} C#5h{-a}'; // bar 5 is 3 beats
 
   it('retries once with the validator errors and accepts the corrected option', async () => {
     const provider = new ScriptedProvider((req) => ({
@@ -47,10 +48,22 @@ describe('askProf retry loop', () => {
     }));
     const r = await askProf({ provider, score: choir(), task: 'x', range, nextId: createSequentialIds(9000) });
     expect(provider.requests).toHaveLength(2);
-    expect(provider.requests[1]!.errors).toEqual(['m5 S1: duration 3 beats (quarter=1), expected 4']);
+    expect(provider.requests[1]!.errors).toHaveLength(1);
+    expect(provider.requests[1]!.errors![0]).toContain('m5 S1: duration 5 beats (quarter=1), expected 4');
+    expect(provider.requests[1]!.errors![0]).toContain('Running total of your line: D5h=2 F#5h=4 C5q=5');
     expect(provider.requests[1]!.previous).toBe(bad);
     expect(r.proposals).toHaveLength(1);
     expect(r.rejected).toEqual([]);
+  });
+
+  it('completes a bar that is merely too short with a rest, without asking the model again, and says so', async () => {
+    const provider = new ScriptedProvider(() => ({ message: 'm', options: [{ title: 'Short', explanation: 'A line.', techniques: [], notation: short }] }));
+    const r = await askProf({ provider, score: choir(), task: 'x', range, nextId: createSequentialIds(9000) });
+    expect(provider.requests).toHaveLength(1);
+    expect(r.rejected).toEqual([]);
+    expect(r.proposals).toHaveLength(1);
+    expect(r.proposals[0]!.explanation).toContain('rests were added to fill the bar');
+    expect(provider.requests[0]!.bars![0]).toBe('Bar 5: 4/4, every voice must total exactly 4 quarter-note beats');
   });
 
   it('reports an option that still fails after the retry instead of showing it', async () => {
@@ -58,7 +71,7 @@ describe('askProf retry loop', () => {
     const r = await askProf({ provider, score: choir(), task: 'x', range, nextId: createSequentialIds(9000) });
     expect(provider.requests).toHaveLength(2); // exactly one retry
     expect(r.proposals).toEqual([]);
-    expect(r.rejected).toEqual([{ title: 'Broken', errors: ['m5 S1: duration 3 beats (quarter=1), expected 4'] }]);
+    expect(r.rejected).toEqual([{ title: 'Broken', errors: ['m5 S1: duration 5 beats (quarter=1), expected 4'] }]);
   });
 
   it('rejects an option that edits outside the selection, with the guard message', async () => {

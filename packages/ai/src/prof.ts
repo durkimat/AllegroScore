@@ -1,7 +1,8 @@
-import { DEFAULT_REGISTRY, ProposalStore, applyCommand, applyNotation, checkRules, checkScoreRules, describeRulesForPrompt, describeSegmentsForPrompt, passagesAt, pinnedTechniques, reportRules, reportSegments, serializeNotation } from '@allegroscore/core';
+import { DEFAULT_REGISTRY, ProposalStore, applyCommand, applyNotation, checkRules, checkScoreRules, describeRulesForPrompt, describeSegmentsForPrompt, passagesAt, pinnedTechniques, reportRules, reportSegments, measureLength, serializeNotation, timeAt } from '@allegroscore/core';
 import type { IdGenerator, NewProposal, Problem, ProposalRange, ResolvedRules, RuleSet, RuleSettings, Score, ValidationOptions } from '@allegroscore/core';
 import type { Technique } from '@allegroscore/techniques';
 import { renderForPrompt, selectTechniques } from '@allegroscore/techniques';
+import { annotateDurationErrors, padShortBars } from './durations';
 import type { ProfOption, ProfProvider, ProfReply } from './provider';
 
 export interface AskProfOptions {
@@ -83,6 +84,12 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
   const base = {
     task: opts.task,
     notation,
+    bars: Array.from({ length: range.toMeasure - range.fromMeasure + 1 }, (_, i) => {
+      const mi = range.fromMeasure + i;
+      const t = timeAt(score, mi);
+      const beats = measureLength(score, mi) / 960;
+      return `Bar ${mi + 1}: ${t.beats}/${t.beatType}, every voice must total exactly ${beats} quarter-note beats`;
+    }),
     scope: `Change only bars ${range.fromMeasure + 1}${range.toMeasure > range.fromMeasure ? `-${range.toMeasure + 1}` : ''}. Any other bars shown are read-only context.`,
     ...(styleText ? { style: styleText } : {}),
     ...(techniques ? { techniques } : {}),
@@ -103,6 +110,17 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
     for (let tries = 0; tries < 2; tries++) {
       const r = applyNotation(score, attempt.notation, { nextId: opts.nextId, range, ...(opts.validation ? { validation: opts.validation } : {}) });
       errors = r.errors;
+      let padNote = '';
+      // A bar that is merely too short can be completed with silence without a second trip to the model.
+      const padded = errors.length > 0 ? padShortBars(attempt.notation, errors) : undefined;
+      if (padded) {
+        const r2 = applyNotation(score, padded.notation, { nextId: opts.nextId, range, ...(opts.validation ? { validation: opts.validation } : {}) });
+        if (r2.errors.length === 0) {
+          Object.assign(r, r2);
+          errors = [];
+          padNote = ` (Prof's notation was short in ${padded.padded.join(', ')}, so rests were added to fill the bar.)`;
+        }
+      }
       let report: ReturnType<typeof reportRules> = [];
       if (errors.length === 0 && (rules || settings)) {
         const preview = applyCommand(score, { type: 'batch', commands: r.commands });
@@ -120,11 +138,11 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
       if (errors.length === 0) {
         const cited = attempt.techniques.filter((t) => known.size === 0 || known.has(t.id));
         for (const t of attempt.techniques) if (known.size > 0 && !known.has(t.id)) unknownCitations.push(t.id);
-        proposals.push({ title: attempt.title, explanation: attempt.explanation, techniques: cited, source: 'prof', range, commands: r.commands, checks: report });
+        proposals.push({ title: attempt.title, explanation: attempt.explanation + padNote, techniques: cited, source: 'prof', range, commands: r.commands, checks: report });
         break;
       }
       if (tries === 0) {
-        const retry: ProfReply = await opts.provider.ask({ ...base, errors, previous: attempt.notation });
+        const retry: ProfReply = await opts.provider.ask({ ...base, errors: annotateDurationErrors(attempt.notation, errors), previous: attempt.notation });
         const fixed = retry.options[0];
         if (!fixed) break;
         attempt = fixed;
