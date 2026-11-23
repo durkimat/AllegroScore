@@ -1,6 +1,6 @@
 import type { Duration } from '../duration';
-import { isDynamic, isSupportedTuplet } from '../model';
-import type { ClefSign, Dynamic, Hairpin, KeySignature, LyricSyllable, ScoreEvent, TimeSignature, TupletRatio } from '../model';
+import { ARTICULATIONS, MARK_ARTICULATION, isDynamic, isSupportedTuplet } from '../model';
+import type { Articulation, ClefSign, Dynamic, Hairpin, KeySignature, LyricSyllable, ScoreEvent, TimeSignature, TupletRatio } from '../model';
 import { parsePitch } from '../pitch';
 import type { Pitch } from '../pitch';
 import { CLEFS, LETTER_DURATION, textToKey } from './shared';
@@ -155,6 +155,7 @@ export function parseNotation(text: string): ParseResult {
       let dynamic: Dynamic | undefined;
       let hairpin: Hairpin | undefined;
       let tuplet: { ratio: TupletRatio; members: ParsedEvent[] } | undefined;
+      let articulations: Articulation[] = [];
       for (const token of m[2]!.match(TOKEN) ?? []) {
         // Tuplets: `3:2<` opens a group (3 notes in the time of 2), `>` closes it. Durations inside are written values.
         const open = /^(\d+):(\d+)<$/.exec(token);
@@ -178,7 +179,8 @@ export function parseNotation(text: string): ParseResult {
           if (isDynamic(name)) dynamic = name;
           else if (name === 'cresc' || name === 'dim') hairpin = name;
           else if (name === 'end') hairpin = 'stop';
-          else errors.push(`m${current.number} ${label}: unknown mark '${token}' (use !pp !p !mp !mf !f !ff !fp !sfz !cresc !dim !end)`);
+          else if (MARK_ARTICULATION[name]) articulations.push(MARK_ARTICULATION[name]!);
+          else errors.push(`m${current.number} ${label}: unknown mark '${token}' (use !pp !p !mp !mf !f !ff !fp !sfz !cresc !dim !end !stacc !acc !ten !marc !ferm)`);
           continue;
         }
         const e = parseEvent(token);
@@ -187,8 +189,10 @@ export function parseNotation(text: string): ParseResult {
         } else {
           if (dynamic) e.dynamic = dynamic;
           if (hairpin) e.hairpin = hairpin;
+          if (articulations.length > 0) e.articulations = ARTICULATIONS.filter((a) => articulations.includes(a));
           dynamic = undefined;
           hairpin = undefined;
+          articulations = [];
           if (tuplet) {
             e.tuplet = tuplet.ratio;
             if (tuplet.members.length === 0) e.tupletStart = true;
@@ -198,7 +202,7 @@ export function parseNotation(text: string): ParseResult {
         }
       }
       if (tuplet) errors.push(`m${current.number} ${label}: tuplet '${tuplet.ratio.actual}:${tuplet.ratio.normal}<' is never closed with '>'`);
-      if (dynamic || hairpin) errors.push(`m${current.number} ${label}: a !mark at the end of the bar has no note to attach to`);
+      if (dynamic || hairpin || articulations.length > 0) errors.push(`m${current.number} ${label}: a !mark at the end of the bar has no note to attach to`);
       current.voices.push({ label, events });
     } else {
       errors.push(`${at}: cannot parse '${line}'`);

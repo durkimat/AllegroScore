@@ -3,8 +3,8 @@ import type { Dots, Duration, DurationBase } from '../duration';
 import type { IdGenerator } from '../ids';
 import { isValidId } from '../ids';
 import type { ClefSign, KeySignature, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature } from '../model';
-import { isDynamic, isSupportedTuplet, voiceKey } from '../model';
-import type { Dynamic, Hairpin, TupletRatio } from '../model';
+import { ARTICULATIONS, isDynamic, isSupportedTuplet, voiceKey } from '../model';
+import type { Articulation, Dynamic, Hairpin, TupletRatio } from '../model';
 import { isStep } from '../pitch';
 import type { Pitch } from '../pitch';
 import { child, childText, childrenNamed, parseXml } from './xml';
@@ -213,7 +213,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
             for (const n of c.children) {
               if (n.name === 'slur') {
                 if (Number(n.attrs.number ?? 1) > 1) warnOnce('simplified', 'Nested or overlapping slurs are simplified to one level', partId, measureNo);
-              } else if (n.name !== 'tied' && n.name !== 'tuplet') {
+              } else if (!['tied', 'tuplet', 'fermata', 'articulations'].includes(n.name)) {
                 warnOnce('ignored-element', `Notation <${n.name}> (articulations, ornaments, ...) is not imported yet`, partId, measureNo);
               }
             }
@@ -276,6 +276,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           event.lyrics[verse] = l;
         }
         if (tuplet) event.tuplet = tuplet;
+        // (articulations are collected below, then put in canonical order)
         const notations = child(el, 'notations');
         for (const n of notations?.children ?? []) {
           if (n.name === 'slur') {
@@ -284,8 +285,17 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           } else if (n.name === 'tuplet') {
             if (n.attrs.type === 'start') event.tupletStart = true;
             if (n.attrs.type === 'stop') event.tupletStop = true;
+          } else if (n.name === 'fermata') {
+            (event.articulations ??= []).push('fermata');
+          } else if (n.name === 'articulations') {
+            for (const a of n.children) {
+              const mapped: Articulation | undefined = a.name === 'strong-accent' ? 'marcato' : (['staccato', 'accent', 'tenuto'] as const).find((x) => x === a.name);
+              if (mapped) (event.articulations ??= []).push(mapped);
+              else warnOnce('ignored-element', `Articulation <${a.name}> is not imported yet`, partId, measureNo);
+            }
           }
         }
+        if (event.articulations) event.articulations = ARTICULATIONS.filter((a) => event.articulations!.includes(a));
         // Attach every pending dynamic/hairpin for this staff (and voice, when the direction names one).
         for (let i = pending.length - 1; i >= 0; i--) {
           const p = pending[i]!;

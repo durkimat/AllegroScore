@@ -38,6 +38,7 @@ const sameContent = (a: ParsedEvent, b: ScoreEvent): boolean =>
   a.duration.base === b.duration.base &&
   a.duration.dots === b.duration.dots &&
   a.tieToNext === b.tieToNext &&
+  (a.articulations ?? []).join() === (b.articulations ?? []).join() &&
   a.dynamic === b.dynamic &&
   a.tuplet?.actual === b.tuplet?.actual &&
   a.tuplet?.normal === b.tuplet?.normal &&

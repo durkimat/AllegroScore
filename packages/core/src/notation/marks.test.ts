@@ -104,3 +104,38 @@ describe('dynamics, hairpins and slurs in MusicXML', () => {
     expect(parseMusicXml(xml, createSequentialIds()).warnings.map((w) => w.message)).toEqual(['Dynamic <rfz> is not imported yet']);
   });
 });
+
+describe('articulations and fermata', () => {
+  const rangeA = { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'S1', staff: 0 }] };
+
+  it('parse, serialise and re-parse identically, in canonical order regardless of input order', () => {
+    const [a, b] = events('!ferm !stacc !acc C5h !ten D5h');
+    expect(a!.articulations).toEqual(['staccato', 'accent', 'fermata']);
+    expect(b!.articulations).toEqual(['tenuto']);
+    const printed = [a!, b!].map((e) => eventToText({ id: 'x', ...e })).join(' ');
+    expect(printed).toBe('!stacc !acc !ferm C5h !ten D5h');
+    expect(events(printed)).toEqual([a, b]);
+  });
+
+  it('diff sees a changed articulation, and they survive MusicXML round trip and render', () => {
+    const doc = new ScoreDocument(empty());
+    const first = applyNotation(doc.score, '#allegro 0.2\nm1\nS1: !stacc C5h !marc !ferm D5h', { nextId: createSequentialIds(100), range: rangeA });
+    expect(first.errors).toEqual([]);
+    doc.execute({ type: 'batch', commands: first.commands });
+    const none = applyNotation(doc.score, '#allegro 0.2\nm1\nS1: !stacc C5h !marc !ferm D5h', { nextId: createSequentialIds(200), range: rangeA });
+    expect(none.commands).toEqual([]);
+    const changed = applyNotation(doc.score, '#allegro 0.2\nm1\nS1: !acc C5h !marc !ferm D5h', { nextId: createSequentialIds(200), range: rangeA });
+    expect(changed.diff.changed).toHaveLength(1);
+
+    const xml = writeMusicXml(doc.score);
+    expect(xml).toContain('<articulations><staccato/></articulations>');
+    expect(xml).toContain('<articulations><strong-accent/></articulations><fermata/>');
+    const back = parseMusicXml(xml, createSequentialIds(1000));
+    expect(back.warnings).toEqual([]);
+    expect(back.score.measures[0]!.voices).toEqual(doc.score.measures[0]!.voices);
+  });
+
+  it('rejects a mark with nothing to attach to', () => {
+    expect(parseNotation('#allegro 0.2\nm1\nS1: C5w !ferm').errors).toEqual(['m1 S1: a !mark at the end of the bar has no note to attach to']);
+  });
+});

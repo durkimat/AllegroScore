@@ -51,13 +51,14 @@ Key design rules:
 ### M1 - A usable melody editor (about 2-3 months)
 - `core`: model, commands, undo, MusicXML import/export with stable IDs, unit tests.
   - [x] Model (parts, staves, voices, events, lyrics), immutable commands incl. atomic batch, undo/redo document, selection, measure-duration validation, 16 tests.
-  - [x] MusicXML import/export (partwise; IDs, voices, chords, ties, lyrics, key/time/clef/tempo) with warnings for ignored content and errors for tuplets/odd rhythms. Verified: exported choir fixture renders in Verovio with IDs intact. Not yet: compressed `.mxl`, tuplets, articulations, ornaments, repeats, text/pedal directions, grace notes.
+  - [x] MusicXML import/export (partwise; IDs, voices, chords, ties, lyrics, key/time/clef/tempo) with warnings for ignored content and errors for tuplets/odd rhythms. Verified: exported choir fixture renders in Verovio with IDs intact. Not yet: ornaments, repeats/endings/barlines, text and pedal directions, rehearsal marks, grace notes, multiple slur levels, multi-verse alignment tools.
   - [x] AI notation v0.2: serialiser, parser, `applyNotation` (range guards, ID-preserving diff, bar validation, one-batch result). See `docs/AI-NOTATION.md`.
   - [x] Proposals: `ProposalStore` (add/show/hide/edit/accept/reject, colour slots, diff via `diffScores`, staleness by structural-sharing check, accept = one undo step). 45 tests total.
 - `render`: Verovio in a Worker, scrolling/zoom, click to select, cursor, colour overrides.
   - [x] `packages/render`: Verovio engine + Worker protocol (`WorkerBackend`, `worker.ts`), content-addressed LRU render cache with in-flight de-duplication, focus slices (`sliceScore`). Proposal previews are cached like any score. Page-level cache for now; per-system cache with frozen breaks still to do. 12 tests.
   - [x] Browser side: render Worker wired into the app, hit-testing and selection overlay, proposal colouring by diff, focus view, phone bottom sheet. Verified by `e2e/` (15 checks in headless Chromium).
   - Known: the Worker bundle is ~8 MB because Verovio's WASM is inlined (needs lazy/streamed loading); focus view is a first cut; no note entry yet.
+  - [x] Notation gap 3: compressed `.mxl` (container.xml, fflate MIT, zip-bomb limit) and articulations/fermata (stacc, acc, ten, marc, ferm). 92 tests.
   - [x] Notation gap 2: tuplets (3:2, 5:4, 6:4, 2:3, 4:3; written duration + ratio, bar sums by sounding length; MusicXML time-modification; renders in Verovio). 83 tests.
   - [x] Notation gap 1: dynamics, hairpins and slurs (model, MusicXML in/out, notation, diff, renders in Verovio). 71 tests total.
 - `ai`: [x] provider interface, `askProf` (validate, one retry with errors, report failures), scripted Gloria demo provider. Real LLM provider and technique retrieval are M4/M5.

@@ -31,6 +31,12 @@ export const isDynamic = (v: string): v is Dynamic => (DYNAMICS as readonly stri
 export const HAIRPINS = ['cresc', 'dim', 'stop'] as const;
 export type Hairpin = (typeof HAIRPINS)[number];
 
+/** Articulations and fermata. Notation marks: `!stacc !acc !ten !marc !ferm`. */
+export const ARTICULATIONS = ['staccato', 'accent', 'tenuto', 'marcato', 'fermata'] as const;
+export type Articulation = (typeof ARTICULATIONS)[number];
+export const ARTICULATION_MARK: Record<Articulation, string> = { staccato: 'stacc', accent: 'acc', tenuto: 'ten', marcato: 'marc', fermata: 'ferm' };
+export const MARK_ARTICULATION: Record<string, Articulation> = Object.fromEntries(Object.entries(ARTICULATION_MARK).map(([a, m]) => [m, a as Articulation]));
+
 /** A tuplet ratio: `actual` notes in the time of `normal` (3:2 = triplet, 5:4 = quintuplet). */
 export interface TupletRatio {
   actual: number;
@@ -45,6 +51,8 @@ export interface ScoreEvent {
   tieToNext: boolean;
   /** Verse number (1-based) to syllable. */
   lyrics: Record<number, LyricSyllable>;
+  /** Articulations on this event, in the canonical order of `ARTICULATIONS`. */
+  articulations?: Articulation[];
   /** A dynamic marking that takes effect at this event. */
   dynamic?: Dynamic;
   hairpin?: Hairpin;

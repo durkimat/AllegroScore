@@ -1,4 +1,4 @@
-import { eventTicks, keyAt, tempoAt, timeAt, voiceKey } from '../model';
+import { ARTICULATION_MARK, eventTicks, keyAt, tempoAt, timeAt, voiceKey } from '../model';
 import type { LyricSyllable, Score, ScoreEvent } from '../model';
 import { pitchToString } from '../pitch';
 import type { StaffRef } from '../selection';
@@ -34,7 +34,7 @@ const HAIRPIN_TOKEN = { cresc: '!cresc', dim: '!dim', stop: '!end' } as const;
 
 export function eventToText(e: ScoreEvent): string {
   const d = `${DURATION_LETTER[e.duration.base]}${DOT_TEXT[e.duration.dots]}`;
-  const marks = [e.hairpin ? HAIRPIN_TOKEN[e.hairpin] : '', e.dynamic ? `!${e.dynamic}` : ''].filter(Boolean).join(' ');
+  const marks = [e.hairpin ? HAIRPIN_TOKEN[e.hairpin] : '', e.dynamic ? `!${e.dynamic}` : '', ...(e.articulations ?? []).map((a) => `!${ARTICULATION_MARK[a]}`)].filter(Boolean).join(' ');
   const open = e.slurStart ? '(' : '';
   const close = e.slurStop ? ')' : '';
   let body: string;

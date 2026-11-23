@@ -84,6 +84,18 @@ describe('rendering marks', () => {
     expect(out.svg).toMatch(/class="slur"/);
   });
 
+  it('renders articulations and a fermata', async () => {
+    const score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 1 }, createSequentialIds());
+    const range = { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'S1', staff: 0 }] };
+    const r = applyNotation(score, '#allegro 0.2\nm1\nS1: !stacc C5h !acc !ferm D5h', { nextId: createSequentialIds(100), range });
+    expect(r.errors).toEqual([]);
+    const doc = new ScoreDocument(score);
+    doc.execute({ type: 'batch', commands: r.commands });
+    const out = await new ScoreRenderer(countingBackend().backend).render(doc.score);
+    expect(out.svg).toMatch(/class="artic"/);
+    expect(out.svg).toMatch(/class="fermata"/);
+  });
+
   it('renders a triplet bracket', async () => {
     const score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 1 }, createSequentialIds());
     const range = { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'S1', staff: 0 }] };

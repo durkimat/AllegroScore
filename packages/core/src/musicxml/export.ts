@@ -104,7 +104,10 @@ function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string): string[] 
     const id = i === 0 ? e.id : `${e.id}-c${i}`;
     const alter = p.alter !== 0 ? `<alter>${p.alter}</alter>` : '';
     const tie = e.tieToNext ? '<tie type="start"/>' : '';
-    const marks = [e.tieToNext ? '<tied type="start"/>' : '', i === 0 && e.slurStop ? '<slur type="stop" number="1"/>' : '', i === 0 && e.slurStart ? '<slur type="start" number="1"/>' : '', i === 0 ? tupletMarks : ''].join('');
+    const arts = i === 0 ? (e.articulations ?? []) : [];
+    const artXml = arts.filter((a) => a !== 'fermata').map((a) => `<${a === 'marcato' ? 'strong-accent' : a}/>`).join('');
+    const articulationXml = `${artXml ? `<articulations>${artXml}</articulations>` : ''}${arts.includes('fermata') ? '<fermata/>' : ''}`;
+    const marks = [articulationXml, e.tieToNext ? '<tied type="start"/>' : '', i === 0 && e.slurStop ? '<slur type="stop" number="1"/>' : '', i === 0 && e.slurStart ? '<slur type="start" number="1"/>' : '', i === 0 ? tupletMarks : ''].join('');
     const notations = marks ? `<notations>${marks}</notations>` : '';
     const lyrics =
       i === 0
