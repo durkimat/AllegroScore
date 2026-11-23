@@ -194,6 +194,9 @@ export function keyAlter(key: KeySignature, step: Step): number {
 export type AccidentalChoice = '' | '#' | 'b' | 'n' | '##' | 'bb';
 const ACCIDENTAL_ALTER: Record<AccidentalChoice, number | undefined> = { '': undefined, '#': 1, b: -1, n: 0, '##': 2, bb: -2 };
 
+/** The alteration an accidental choice stands for (undefined for `''`, meaning "use the key signature"). */
+export const accidentalAlter = (a: AccidentalChoice): number | undefined => ACCIDENTAL_ALTER[a];
+
 const diatonic = (p: { step: Step; octave: number }): number => p.octave * 7 + STEPS.indexOf(p.step);
 function fromDiatonic(index: number): { step: Step; octave: number } {
   const octave = Math.floor(index / 7);

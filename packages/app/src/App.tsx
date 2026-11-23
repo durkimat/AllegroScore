@@ -1,4 +1,5 @@
 import { useState, useSyncExternalStore } from 'react';
+import { Palette } from './Palette';
 import { ProfPanel } from './ProfPanel';
 import { ScoreView } from './ScoreView';
 import type { AppModel } from './model';
@@ -22,15 +23,18 @@ export function App({ model }: { model: AppModel }) {
         </span>
       </header>
       <main>
+        <Palette model={model} />
         <ScoreView model={model} />
         <div className={`prof-wrap ${sheetOpen ? 'open' : ''}`}>
           <ProfPanel model={model} onClose={() => setSheetOpen(false)} />
         </div>
         <button className="btn primary fab" onClick={() => setSheetOpen(true)}>Ask Prof</button>
+        {model.notice && <div key={model.noticeSeq} className="toast" role="status" data-testid="notice">{model.notice}</div>}
       </main>
       <div className="status">
         <span>{doc.undoLabel ? `Last: ${doc.undoLabel}` : 'No changes yet'}</span>
         <span>{model.displayed === doc.score ? '' : 'Previewing a proposal'}</span>
+
       </div>
     </div>
   );

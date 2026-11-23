@@ -57,6 +57,7 @@ Key design rules:
 - `render`: Verovio in a Worker, scrolling/zoom, click to select, cursor, colour overrides.
   - [x] `packages/render`: Verovio engine + Worker protocol (`WorkerBackend`, `worker.ts`), content-addressed LRU render cache with in-flight de-duplication, focus slices (`sliceScore`). Proposal previews are cached like any score. Page-level cache for now; per-system cache with frozen breaks still to do. 12 tests.
   - [x] Browser side: render Worker wired into the app, hit-testing and selection overlay, proposal colouring by diff, focus view, phone bottom sheet. Verified by `e2e/` (15 checks in headless Chromium).
+  - [x] Pointer/touch note entry: palette (select/note/rest, durations, dot, accidentals, up/down, delete), hover ghost with pitch name, click/tap to place, bars kept full with auto rests, overwrite-whole-notes rule with clear refusal messages, duration change, delete-to-rest, undoable. Core rules in `entry.ts` (107 unit tests); browser-verified (27 checks).
   - Known: the Worker bundle is ~8 MB because Verovio's WASM is inlined (needs lazy/streamed loading); focus view is a first cut; no note entry yet.
   - [x] Notation gap 3: compressed `.mxl` (container.xml, fflate MIT, zip-bomb limit) and articulations/fermata (stacc, acc, ten, marc, ferm). 92 tests.
   - [x] Notation gap 2: tuplets (3:2, 5:4, 6:4, 2:3, 4:3; written duration + ratio, bar sums by sounding length; MusicXML time-modification; renders in Verovio). 83 tests.

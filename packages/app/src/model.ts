@@ -1,12 +1,25 @@
 import { addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
-import { ProposalStore, ScoreDocument, createRandomIds, createSequentialIds, normalizeSelection, parseMusicXml } from '@allegroscore/core';
-import type { Score, Selection } from '@allegroscore/core';
+import {
+  ProposalStore, ScoreDocument, accidentalAlter, createRandomIds, createSequentialIds, deleteToRest, eventTicks, keyAlter, keyAt, locateEvent,
+  normalizeSelection, parseMusicXml, pitchAtStaffPosition, placeEvent, setEventDuration, stepPitch, voiceKey,
+} from '@allegroscore/core';
+import type { AccidentalChoice, Command, Dots, DurationBase, Score, Selection } from '@allegroscore/core';
 import { ScoreRenderer, WorkerBackend, wrapWorker } from '@allegroscore/render';
 import choirXml from '../../core/fixtures/choir-gloria.musicxml?raw';
 
 export type ViewMode = 'full' | 'focus';
 export type Level = 'learn' | 'compose';
+export type Tool = 'select' | 'note' | 'rest';
+
+/** Where a pointer landed on a staff, as the editor sees it. */
+export interface EntryTarget {
+  part: string;
+  staff: number;
+  measure: number;
+  startTicks: number;
+  halfSpaces: number;
+}
 
 export interface ProfLog {
   task: string;
@@ -28,6 +41,16 @@ export class AppModel {
   view: ViewMode = typeof window !== 'undefined' && window.innerWidth <= 700 ? 'focus' : 'full';
   level: Level = 'learn';
   thinking = false;
+  // Note entry state
+  tool: Tool = 'select';
+  entryDuration: DurationBase = 'quarter';
+  entryDots: Dots = 0;
+  entryAccidental: AccidentalChoice = '';
+  selectedEventId: string | null = null;
+  /** A short message about the last edit that did not work (shown in the status bar). */
+  notice: string | null = null;
+  /** Changes with every new notice so the UI can restart its fade-out. */
+  noticeSeq = 0;
   log: ProfLog | null = null;
   error: string | null = null;
   #version = 0;
@@ -77,6 +100,113 @@ export class AppModel {
     this.#bump();
   }
 
+  /* ---------- note entry (pointer / touch) ---------- */
+
+  /** Runs an edit; on failure shows the reason instead of changing anything. Drops proposals the edit made stale. */
+  #edit(fn: () => void): boolean {
+    try {
+      fn();
+      this.notice = null;
+      for (const p of [...this.proposals.proposals]) if (this.proposals.status(p.id) !== 'fresh') this.proposals.reject(p.id);
+      this.#bump();
+      return true;
+    } catch (e) {
+      this.notice = (e as Error).message;
+      this.noticeSeq++;
+      this.#bump();
+      return false;
+    }
+  }
+
+  #guardPreview(): void {
+    if (this.proposals.visible.length > 0) throw new Error('Accept or reject the proposal you are previewing before editing.');
+  }
+
+  setTool(tool: Tool): void {
+    this.tool = tool;
+    if (tool !== 'select') this.selectedEventId = null;
+    this.notice = null;
+    this.#bump();
+  }
+  selectEvent(id: string | null): void {
+    this.selectedEventId = id && locateEvent(this.doc.score, id) ? id : null;
+    this.#bump();
+    if (this.selectedEventId && this.tool === 'select') {
+      const e = locateEvent(this.doc.score, this.selectedEventId)!.event;
+      this.entryDuration = e.duration.base;
+      this.entryDots = e.duration.dots;
+    }
+  }
+  get selectedEvent() {
+    return this.selectedEventId ? locateEvent(this.doc.score, this.selectedEventId)?.event : undefined;
+  }
+
+  setEntryDuration(base: DurationBase): void {
+    this.entryDuration = base;
+    const id = this.tool === 'select' ? this.selectedEventId : null;
+    if (id) this.#edit(() => { this.#guardPreview(); this.doc.execute(setEventDuration(this.doc.score, id, { base, dots: this.entryDots }, this.nextId)); });
+    else this.#bump();
+  }
+  toggleDot(): void {
+    this.entryDots = this.entryDots === 0 ? 1 : 0;
+    const id = this.tool === 'select' ? this.selectedEventId : null;
+    if (id) this.#edit(() => { this.#guardPreview(); this.doc.execute(setEventDuration(this.doc.score, id, { base: this.entryDuration, dots: this.entryDots }, this.nextId)); });
+    else this.#bump();
+  }
+  setAccidental(a: AccidentalChoice): void {
+    const next: AccidentalChoice = this.entryAccidental === a ? '' : a;
+    this.entryAccidental = next;
+    const sel = this.tool === 'select' ? this.selectedEvent : undefined;
+    if (sel && sel.pitches.length > 0) {
+      this.#edit(() => {
+        this.#guardPreview();
+        const loc = locateEvent(this.doc.score, sel.id)!;
+        const key = keyAt(this.doc.score, loc.measureIndex);
+        const pitches = sel.pitches.map((p) => ({ ...p, alter: accidentalAlter(next) ?? keyAlter(key, p.step) }));
+        this.doc.execute({ type: 'setPitches', eventId: sel.id, pitches }, 'Change accidental');
+      });
+    } else this.#bump();
+  }
+  /** Moves the selected note up or down by a letter step. */
+  stepSelected(direction: 1 | -1): void {
+    const sel = this.selectedEvent;
+    if (!sel || sel.pitches.length === 0) return;
+    this.#edit(() => {
+      this.#guardPreview();
+      const key = keyAt(this.doc.score, locateEvent(this.doc.score, sel.id)!.measureIndex);
+      this.doc.execute({ type: 'setPitches', eventId: sel.id, pitches: sel.pitches.map((p) => stepPitch(p, direction, key)) }, direction > 0 ? 'Move up' : 'Move down');
+    });
+  }
+  deleteSelected(): void {
+    const id = this.selectedEventId;
+    if (!id) return;
+    this.#edit(() => { this.#guardPreview(); this.doc.execute(deleteToRest(this.doc.score, id), 'Delete note'); });
+  }
+
+  /** Places a note or rest where the pointer landed, then selects it so it can be nudged. */
+  placeAt(t: EntryTarget): void {
+    this.#edit(() => {
+      this.#guardPreview();
+      const score = this.doc.score;
+      const part = score.parts.find((p) => p.id === t.part)!;
+      const clef = part.staves[t.staff]!.clef;
+      const pitches = this.tool === 'rest' ? [] : [pitchAtStaffPosition(clef, t.halfSpaces, keyAt(score, t.measure), this.entryAccidental)];
+      const measureId = score.measures[t.measure]!.id;
+      const voice = { part: t.part, staff: t.staff, voice: 1 };
+      const cmd: Command = placeEvent(score, { measureId, voice, startTicks: t.startTicks, duration: { base: this.entryDuration, dots: this.entryDots }, pitches }, this.nextId);
+      this.doc.execute(cmd);
+      // Select what we just placed.
+      let at = 0;
+      for (const e of this.doc.score.measures[t.measure]!.voices[voiceKey(voice)] ?? []) {
+        if (at === t.startTicks) {
+          this.selectedEventId = e.id;
+          break;
+        }
+        at += eventTicks(e);
+      }
+    });
+  }
+
   async ask(task: string): Promise<void> {
     this.thinking = true;
     this.error = null;
@@ -118,9 +248,15 @@ export class AppModel {
   }
   undo(): void {
     this.doc.undo();
+    this.#dropMissingSelection();
   }
   redo(): void {
     this.doc.redo();
+    this.#dropMissingSelection();
+  }
+  #dropMissingSelection(): void {
+    if (this.selectedEventId && !locateEvent(this.doc.score, this.selectedEventId)) this.selectedEventId = null;
+    this.#bump();
   }
 
   #bump(): void {

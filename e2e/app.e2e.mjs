@@ -65,5 +65,78 @@ const staves = await p.evaluate(() => document.querySelector('.sheet g.measure')
 check('phone focus view renders fewer staves than the 10 of the full score', staves > 0 && staves < 10, `staves=${staves} width=${Math.round(svgW)}`);
 await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-5-phone-focus.png' });
 
+
+// ---------- Note entry (desktop) ----------
+p = await open({ viewport: { width: 1440, height: 900 } });
+await p.waitForSelector('.sheet svg', { timeout: 30000 });
+// screen position of (bar index, staff index, half-spaces above the bottom staff line) at the x of a given event
+const at = (bar, staff, hs, eventId) => p.evaluate(({ bar, staff, hs, eventId }) => {
+  const svg = document.querySelector('.sheet svg'); const margin = svg.querySelector('g.page-margin');
+  const st = svg.querySelectorAll('g.measure')[bar].querySelectorAll(':scope > g.staff')[staff];
+  const ys = [...st.querySelectorAll(':scope > path')].slice(0, 5).map((q) => +/^M\s*[-\d.]+[ ,]+([-\d.]+)/.exec(q.getAttribute('d'))[1]);
+  const bottom = Math.max(...ys), top = Math.min(...ys), sp = (bottom - top) / 4;
+  const ev = document.getElementById(eventId); const head = ev.querySelector('.notehead') ?? ev; const b = head.getBBox();
+  const pt = svg.createSVGPoint(); pt.x = b.x + b.width / 2; pt.y = bottom - (hs * sp) / 2;
+  const sc = pt.matrixTransform(margin.getScreenCTM()); return { x: sc.x, y: sc.y };
+}, { bar, staff, hs, eventId });
+const bar3 = () => p.evaluate(() => __model.doc.score.measures[2].voices['S1:0:1'].map((e) => (e.pitches.length ? e.pitches.map((q) => q.step + (q.alter > 0 ? '#' : q.alter < 0 ? 'b' : '') + q.octave).join('+') : 'R') + ':' + e.duration.base));
+const original = await bar3();
+
+// Select a note with the select tool, delete it: it becomes a rest and the bar stays full.
+let pos = await at(2, 0, 4, 'm3-S1-1');
+await p.mouse.click(pos.x, pos.y);
+await p.waitForFunction(() => document.querySelectorAll('.ev-selected').length > 0);
+check('select tool: clicking a note selects it (highlighted)', true);
+await p.getByTestId('pal-delete').click();
+check('delete turns the note into a rest of the same length', JSON.stringify(await bar3()) === JSON.stringify(['R:half', original[1]]), JSON.stringify(await bar3()));
+
+// Note tool: hover shows a ghost with the pitch name; click places a quarter note on the A space.
+await p.getByTestId('pal-note').click();
+await p.getByTestId('pal-quarter').click();
+pos = await at(2, 0, 3, 'm3-S1-1');
+await p.mouse.move(pos.x, pos.y);
+await p.waitForSelector('#ghost-layer .ghost-label');
+check('hover ghost shows the pitch it will place (A4)', (await p.locator('.ghost-label').textContent()) === 'A4');
+await p.mouse.click(pos.x, pos.y);
+await p.waitForFunction(() => __model.doc.score.measures[2].voices['S1:0:1'].length === 3);
+check('click places a quarter note and refills the rest of the bar', JSON.stringify(await bar3()) === JSON.stringify(['A4:quarter', 'R:quarter', original[1]]), JSON.stringify(await bar3()));
+await p.waitForSelector('.ev-selected');
+check('the placed note is selected (highlighted)', (await p.locator('.ev-selected').count()) > 0);
+
+// Up arrow moves the selected note one step. Duration and accidental buttons edit the selection only in the Select tool.
+await p.getByTestId('pal-up').click();
+await p.getByTestId('pal-select').click();
+check('up button moves A4 to B4', (await bar3())[0] === 'B4:quarter');
+// Sharp applies to the selected note.
+await p.getByTestId('pal-sharp').click();
+check('sharp button alters the selected note', (await bar3())[0] === 'B#4:quarter', (await bar3())[0]);
+// Longer duration overwrites the following rest.
+await p.getByTestId('pal-half').click();
+check('half button lengthens the note over the rest', (await bar3()).join(',') === ['B#4:half', original[1]].join(','), (await bar3()).join(','));
+
+// Refuses to cut through an existing note, and says why.
+await p.getByTestId('pal-note').click();
+await p.getByTestId('pal-quarter').click();
+pos = await at(2, 0, 4, 'm3-S1-2');
+await p.mouse.click(pos.x, pos.y);
+await p.waitForSelector('[data-testid="notice"]');
+check('placing over an existing note is refused with a reason', (await p.getByTestId('notice').textContent()).includes('cut through an existing note'));
+
+// Undo everything: back to the original bar in as many steps as edits.
+let steps = 0;
+while (await p.evaluate(() => __model.doc.canUndo) && steps < 12) { await p.getByTestId('undo').click(); steps++; }
+check('undo restores the original bar', JSON.stringify(await bar3()) === JSON.stringify(original), `${steps} undo steps`);
+
+// ---------- Note entry (phone) ----------
+p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+await p.waitForSelector('.sheet svg', { timeout: 30000 });
+check('phone: palette visible at the bottom', await p.getByTestId('pal-note').isVisible());
+await p.getByTestId('pal-rest').tap();
+const rect = await p.evaluate(() => { const r = document.querySelector('.sel-rect').getBoundingClientRect(); return { x: r.x + r.width * 0.8, y: r.y + r.height * 0.3 }; });
+await p.touchscreen.tap(rect.x, rect.y);
+await p.waitForTimeout(600);
+check('phone: tapping with the rest tool edits the score or explains why not', await p.evaluate(() => __model.doc.canUndo || !!__model.notice));
+await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-6-phone-entry.png' });
+
 console.log('browser errors:', errs.length ? errs : 'none');
 await b.close();

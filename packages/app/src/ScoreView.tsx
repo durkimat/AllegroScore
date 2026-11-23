@@ -1,9 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { sliceScore } from '@allegroscore/core';
+import { eventTicks, pitchToString, pitchAtStaffPosition, keyAt, sliceScore, voiceKey } from '@allegroscore/core';
 import type { Score, Selection, StaffRef } from '@allegroscore/core';
 import { DEFAULT_RENDER_OPTIONS, FOCUS_RENDER_OPTIONS } from '@allegroscore/render';
 import type { RenderedScore } from '@allegroscore/render';
-import type { AppModel } from './model';
+import type { AppModel, EntryTarget } from './model';
+
+interface EventBox {
+  id: string;
+  /** Start of the event within its bar, in ticks. */
+  start: number;
+  cx: number;
+  /** Half the element's width: a click within cx +/- halfW counts as on this event. */
+  halfW: number;
+}
 
 interface Cell {
   measure: number;
@@ -13,6 +22,10 @@ interface Cell {
   y: number;
   w: number;
   h: number;
+  /** y of the bottom and top staff lines, and the gap between lines, in SVG units. */
+  bottomLine: number;
+  spacing: number;
+  events: EventBox[];
 }
 
 interface ViewFrame {
@@ -36,6 +49,19 @@ function frameFor(score: Score, sel: Selection, focus: boolean): ViewFrame {
   const staves = score.parts.filter((p) => parts.includes(p.id)).flatMap((p) => p.staves.map((_, i) => ({ part: p.id, staff: i })));
   return { fromMeasure: from, parts, staves };
 }
+
+/** y of each staff line, read from the SVG (Verovio draws the five lines as the first paths of the staff group). */
+function staffLines(staffEl: Element): number[] {
+  const ys: number[] = [];
+  for (const p of staffEl.querySelectorAll(':scope > path')) {
+    const m = /^M\s*[-\d.]+[ ,]+([-\d.]+)/.exec(p.getAttribute('d') ?? '');
+    if (m) ys.push(Number(m[1]));
+    if (ys.length === 5) break;
+  }
+  return ys;
+}
+
+const NS = 'http://www.w3.org/2000/svg';
 
 export function ScoreView({ model }: { model: AppModel }) {
   const { selection: sel, view } = model;
@@ -74,7 +100,7 @@ export function ScoreView({ model }: { model: AppModel }) {
     };
   }, [displayed, renderKey]);
 
-  // After the SVG is in the DOM: measure cells, colour proposal notes, draw the selection.
+  // After the SVG is in the DOM: measure cells, colour proposal notes, mark the selected note, draw the selection.
   useLayoutEffect(() => {
     const host = sheetRef.current;
     if (!host || !rendered) return;
@@ -86,16 +112,37 @@ export function ScoreView({ model }: { model: AppModel }) {
     const measureEls = [...svg.querySelectorAll('g.measure')];
     cells.current = [];
     measureEls.forEach((m, mi) => {
+      const measureIndex = rendered.frame.fromMeasure + mi;
       [...m.querySelectorAll(':scope > g.staff')].forEach((st, si) => {
-        const bb = (st as SVGGraphicsElement).getBBox();
         const staff = rendered.frame.staves[si];
-        if (staff) cells.current.push({ measure: rendered.frame.fromMeasure + mi, staffIndex: si, staff, x: bb.x, y: bb.y - 120, w: bb.width, h: bb.height + 240 });
+        if (!staff) return;
+        const bb = (st as SVGGraphicsElement).getBBox();
+        const lines = staffLines(st);
+        const top = Math.min(...lines);
+        const bottom = Math.max(...lines);
+        const spacing = lines.length === 5 ? (bottom - top) / 4 : 90;
+        const events: EventBox[] = [];
+        let start = 0;
+        for (const e of displayed.measures[measureIndex]?.voices[voiceKey({ part: staff.part, staff: staff.staff, voice: 1 })] ?? []) {
+          const el = host.querySelector(`[id="${CSS.escape(e.id)}"]`) as SVGGraphicsElement | null;
+          if (el) {
+            const b = el.getBBox();
+            events.push({ id: e.id, start, cx: b.x + b.width / 2, halfW: b.width / 2 });
+          }
+          start += eventTicks(e);
+        }
+        cells.current.push({
+          measure: measureIndex, staffIndex: si, staff,
+          x: bb.x, y: bb.y - 120, w: bb.width, h: bb.height + 240,
+          bottomLine: lines.length === 5 ? bottom : bb.y + bb.height, spacing, events,
+        });
       });
     });
 
     for (const p of model.proposals.visible) {
       for (const id of [...p.diff.changed, ...p.diff.added]) host.querySelector(`[id="${CSS.escape(id)}"]`)?.classList.add(`prop-${p.slot}`);
     }
+    if (model.selectedEventId) host.querySelector(`[id="${CSS.escape(model.selectedEventId)}"]`)?.classList.add('ev-selected');
 
     const inSel = cells.current.filter(
       (c) => c.measure >= sel.fromMeasure && c.measure <= sel.toMeasure && sel.staves.some((s) => s.part === c.staff.part && s.staff === c.staff.staff),
@@ -105,10 +152,9 @@ export function ScoreView({ model }: { model: AppModel }) {
       const x1 = Math.max(...inSel.map((c) => c.x + c.w));
       const y0 = Math.min(...inSel.map((c) => c.y));
       const y1 = Math.max(...inSel.map((c) => c.y + c.h));
-      const ns = 'http://www.w3.org/2000/svg';
-      const g = document.createElementNS(ns, 'g');
+      const g = document.createElementNS(NS, 'g');
       g.setAttribute('id', 'sel-layer');
-      const r = document.createElementNS(ns, 'rect');
+      const r = document.createElementNS(NS, 'rect');
       r.setAttribute('class', 'sel-rect');
       Object.entries({ x: x0, y: y0, width: x1 - x0, height: y1 - y0 }).forEach(([k, v]) => r.setAttribute(k, String(v)));
       g.appendChild(r);
@@ -123,38 +169,119 @@ export function ScoreView({ model }: { model: AppModel }) {
         }
       }
     }
-  }, [rendered, sel, model.proposals.visible, model]);
+  }, [rendered, sel, model.proposals.visible, model.selectedEventId, model]);
 
   useEffect(() => {
     wantScroll.current = true;
   }, [sel, view]);
 
-  function onClick(e: React.MouseEvent) {
+  /** Converts a pointer event to SVG user space and finds the staff it is over (nearest staff wins in the gaps between staves). */
+  function locate(e: { clientX: number; clientY: number }): { cell: Cell; p: DOMPoint } | undefined {
     const svg = sheetRef.current?.querySelector('svg');
     const margin = svg?.querySelector('g.page-margin') as SVGGraphicsElement | null | undefined;
-    if (!svg || !margin) return;
+    if (!svg || !margin) return undefined;
     const pt = svg.createSVGPoint();
     pt.x = e.clientX;
     pt.y = e.clientY;
     const p = pt.matrixTransform(margin.getScreenCTM()!.inverse());
-    const hit = cells.current.find((c) => p.x >= c.x && p.x <= c.x + c.w && p.y >= c.y && p.y <= c.y + c.h);
+    let best: Cell | undefined;
+    let bestDist = Infinity;
+    for (const c of cells.current) {
+      if (p.x < c.x || p.x > c.x + c.w) continue;
+      const mid = c.bottomLine - 2 * c.spacing;
+      const d = Math.abs(p.y - mid);
+      if (d < bestDist && d <= 5 * c.spacing) {
+        best = c;
+        bestDist = d;
+      }
+    }
+    return best ? { cell: best, p } : undefined;
+  }
+
+  function entryTarget(e: { clientX: number; clientY: number }): EntryTarget | undefined {
+    const hit = locate(e);
+    if (!hit) return undefined;
+    const { cell, p } = hit;
+    const halfSpaces = Math.max(-10, Math.min(18, Math.round((cell.bottomLine - p.y) / (cell.spacing / 2))));
+    let target: EventBox | undefined;
+    for (const ev of cell.events) if (!target || Math.abs(ev.cx - p.x) < Math.abs(target.cx - p.x)) target = ev;
+    return { part: cell.staff.part, staff: cell.staff.staff, measure: cell.measure, startTicks: target?.start ?? 0, halfSpaces };
+  }
+
+  function clearGhost() {
+    sheetRef.current?.querySelector('#ghost-layer')?.remove();
+  }
+
+  /** Hover preview of the note about to be placed: a faint notehead snapped to the staff, with its pitch name. */
+  function onMove(e: React.MouseEvent) {
+    clearGhost();
+    if (model.tool !== 'note') return;
+    const t = entryTarget(e);
+    const hit = locate(e);
+    const margin = sheetRef.current?.querySelector('g.page-margin');
+    if (!t || !hit || !margin) return;
+    const { cell } = hit;
+    const ev = cell.events.find((x) => x.start === t.startTicks);
+    const cx = ev ? ev.cx : cell.x + cell.w * 0.3;
+    const cy = cell.bottomLine - (t.halfSpaces * cell.spacing) / 2;
+    const clef = model.doc.score.parts.find((p) => p.id === t.part)!.staves[t.staff]!.clef;
+    const pitch = pitchAtStaffPosition(clef, t.halfSpaces, keyAt(model.doc.score, t.measure), model.entryAccidental);
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('id', 'ghost-layer');
+    g.setAttribute('pointer-events', 'none');
+    const head = document.createElementNS(NS, 'ellipse');
+    Object.entries({ cx, cy, rx: cell.spacing * 0.7, ry: cell.spacing * 0.5, class: 'ghost-head' }).forEach(([k, v]) => head.setAttribute(k, String(v)));
+    const label = document.createElementNS(NS, 'text');
+    Object.entries({ x: cx + cell.spacing * 1.2, y: cy + cell.spacing * 0.4, class: 'ghost-label', 'font-size': cell.spacing * 1.3 }).forEach(([k, v]) => label.setAttribute(k, String(v)));
+    label.textContent = pitchToString(pitch);
+    g.append(head, label);
+    margin.appendChild(g);
+  }
+
+  function onClick(e: React.MouseEvent) {
+    clearGhost();
+    if (model.tool === 'note' || model.tool === 'rest') {
+      const t = entryTarget(e);
+      if (t) model.placeAt(t);
+      return;
+    }
+    // Select tool: pick the event under the pointer (walk up from the click target to an element whose id is an event), and the bar.
+    const hit = locate(e);
     if (!hit) return;
+    const ids = new Set(hit.cell.events.map((x) => x.id));
+    let el: Element | null = e.target as Element;
+    let picked: string | null = null;
+    while (el && el !== sheetRef.current) {
+      if (el.id && ids.has(el.id)) {
+        picked = el.id;
+        break;
+      }
+      el = el.parentElement;
+    }
+    if (!picked) {
+      // Not exactly on a glyph (e.g. on the stem or just beside the note): take the event whose extent contains the click.
+      const near = hit.cell.events.filter((x) => Math.abs(x.cx - hit.p.x) <= x.halfW).sort((a, b) => Math.abs(a.cx - hit.p.x) - Math.abs(b.cx - hit.p.x))[0];
+      picked = near?.id ?? null;
+    }
+    model.selectEvent(picked);
+    const c = hit.cell;
     if (e.shiftKey) {
       const order = rendered!.frame.staves;
       const idx = (s: StaffRef) => order.findIndex((o) => o.part === s.part && o.staff === s.staff);
-      const all = [...sel.staves.map(idx), hit.staffIndex];
+      const all = [...sel.staves.map(idx), c.staffIndex];
       const staves = order.slice(Math.min(...all), Math.max(...all) + 1);
-      model.select({ staves, fromMeasure: Math.min(sel.fromMeasure, hit.measure), toMeasure: Math.max(sel.toMeasure, hit.measure) });
+      model.select({ staves, fromMeasure: Math.min(sel.fromMeasure, c.measure), toMeasure: Math.max(sel.toMeasure, c.measure) });
     } else {
-      model.select({ staves: [hit.staff], fromMeasure: hit.measure, toMeasure: hit.measure });
+      model.select({ staves: [c.staff], fromMeasure: c.measure, toMeasure: c.measure });
+      if (picked) model.selectEvent(picked); // select() clears nothing about notes, but keep it explicit
     }
   }
 
   return (
-    <div className="score" ref={scoreRef} data-testid="score">
+    <div className="score" ref={scoreRef} data-testid="score" data-tool={model.tool}>
       {error && <div className="render-error">Could not render: {error}</div>}
       {!rendered && !error && <div className="loading">Laying out the score…</div>}
-      <div className="sheet" ref={sheetRef} onClick={onClick} data-view={view} />
+      <div className="sheet" ref={sheetRef} onClick={onClick} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} />
     </div>
   );
 }

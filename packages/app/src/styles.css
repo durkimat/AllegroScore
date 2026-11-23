@@ -49,12 +49,45 @@ main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidd
 .status { height: 26px; display: flex; align-items: center; gap: 14px; padding: 0 12px; background: var(--panel); border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; flex: none; }
 .fab { display: none; }
 
+/* ---- note entry ---- */
+.palette { width: 52px; flex: none; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; overflow-y: auto; }
+.palette button { width: 38px; height: 34px; flex: none; border: 1px solid transparent; border-radius: 8px; background: transparent; display: grid; place-items: center; padding: 0; }
+.palette button:hover:not(:disabled) { background: #f1efe9; }
+.palette button.on { background: #e8edff; border-color: #c5d0ff; }
+.palette button svg { width: 22px; height: 22px; pointer-events: none; }
+.palette .glyph { font-size: 18px; line-height: 1; }
+.palette hr { width: 30px; border: 0; border-top: 1px solid var(--line); margin: 4px 0; flex: none; }
+.score[data-tool="note"] .sheet, .score[data-tool="rest"] .sheet { cursor: crosshair; }
+.ghost-head { fill: rgba(59,91,219,.45); stroke: #3b5bdb; stroke-width: 6; }
+.ghost-label { fill: #3b5bdb; font-family: system-ui, sans-serif; font-weight: 600; }
+.ev-selected, .ev-selected * { fill: #3b5bdb; stroke: #3b5bdb; }
+.toast { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); max-width: min(520px, 92%); background: #1f2328; color: #fff; padding: 9px 14px; border-radius: 10px; font-size: 13px; z-index: 30; pointer-events: none; animation: toast-fade 6s forwards; }
+@keyframes toast-fade { 0%, 80% { opacity: .95; } 100% { opacity: 0; } }
+
 @media (max-width: 700px) {
   header { height: 44px; padding: 0 8px; gap: 6px; } .title { display: none; } header .label { display: none; } .prof-head .close { display: inline-block; } .who .sub { display: none; }
   .prof-wrap { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 46%; z-index: 20; transform: translateY(100%); transition: transform .25s; box-shadow: 0 -8px 30px rgba(0,0,0,.2); border-radius: 18px 18px 0 0; overflow: hidden; }
   .prof-wrap.open { transform: none; }
   .fab { display: inline-block; position: absolute; right: 12px; bottom: 16px; z-index: 15; border-radius: 999px; padding: 10px 16px; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
   .app[data-sheet="open"] .fab { display: none; }
+
+/* ---- note entry ---- */
+.palette { width: 52px; flex: none; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; overflow-y: auto; }
+.palette button { width: 38px; height: 34px; flex: none; border: 1px solid transparent; border-radius: 8px; background: transparent; display: grid; place-items: center; padding: 0; }
+.palette button:hover:not(:disabled) { background: #f1efe9; }
+.palette button.on { background: #e8edff; border-color: #c5d0ff; }
+.palette button svg { width: 22px; height: 22px; pointer-events: none; }
+.palette .glyph { font-size: 18px; line-height: 1; }
+.palette hr { width: 30px; border: 0; border-top: 1px solid var(--line); margin: 4px 0; flex: none; }
+.score[data-tool="note"] .sheet, .score[data-tool="rest"] .sheet { cursor: crosshair; }
+.ghost-head { fill: rgba(59,91,219,.45); stroke: #3b5bdb; stroke-width: 6; }
+.ghost-label { fill: #3b5bdb; font-family: system-ui, sans-serif; font-weight: 600; }
+.ev-selected, .ev-selected * { fill: #3b5bdb; stroke: #3b5bdb; }
+.notice { color: #b42318; margin-left: auto; }
+  .palette { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 52px; z-index: 18; flex-direction: row; align-items: center; padding: 6px 8px; gap: 6px; overflow-x: auto; overflow-y: hidden; border-right: 0; border-top: 1px solid var(--line); }
+  .palette button { width: 44px; height: 40px; border-color: var(--line); } .palette hr { width: 0; height: 28px; border: 0; border-left: 1px solid var(--line); margin: 0 2px; }
+  .fab { bottom: 64px !important; }
+  .toast { bottom: 66px; }
   .sheet { padding-bottom: 50%; }
   .sheet[data-view="full"] svg { width: 1100px; max-width: none; } .sheet[data-view="focus"] svg { width: 760px; max-width: none; }
 }
