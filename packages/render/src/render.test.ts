@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ProposalStore, ScoreDocument, applyCommand, applyNotation, createScore, createSequentialIds, parseMusicXml, serializeNotation, setCrossStaff, writeMusicXml } from '@allegroscore/core';
 import type { Score } from '@allegroscore/core';
-import { LruCache, ScoreRenderer, VerovioEngine, WorkerBackend, extractEventIds, handleRenderRequest, hashString } from './index';
+import { DEFAULT_RENDER_OPTIONS, LruCache, ScoreRenderer, VerovioEngine, WorkerBackend, extractEventIds, handleRenderRequest, hashString } from './index';
 import type { RenderBackend, RenderRequest, WorkerLike } from './index';
 
 const choir = (): Score => parseMusicXml(readFileSync(new URL('../../core/fixtures/choir-gloria.musicxml', import.meta.url), 'utf8'), createSequentialIds(5000)).score;
@@ -111,6 +111,43 @@ describe('nested slurs', () => {
     doc.execute({ type: 'batch', commands: r.commands });
     const out = await new ScoreRenderer(countingBackend().backend).render(doc.score);
     expect((out.svg.match(/class="slur"/g) ?? []).length).toBe(3);
+  });
+});
+
+describe('print layout', () => {
+  it('paginates to real pages, honours page breaks and heads the first page with the title; the editing view ignores page breaks', async () => {
+    let score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 6, title: 'Printed piece' } as never, createSequentialIds());
+    score = { ...score, title: 'Printed piece' };
+    const renderer = new ScoreRenderer(countingBackend().backend);
+    const a4 = { pageWidth: 4200, pageHeight: 5940, scale: 50 };
+    const one = await renderer.render(score, a4);
+    expect(one.pageCount).toBe(1);
+    expect(one.pages).toHaveLength(1);
+    expect(one.pages![0]).toContain('Printed piece');
+    const broken = applyCommand(score, { type: 'setMeasure', measureId: score.measures[3]!.id, patch: { pageBreak: true } });
+    const two = await renderer.render(broken, a4);
+    expect(two.pageCount).toBe(2);
+    expect(two.pages).toHaveLength(2);
+    // the continuous editing view shows everything on one page whatever the page breaks say
+    const edit = await renderer.render(broken);
+    expect(edit.pageCount).toBe(1);
+    expect(edit.pages).toBeUndefined();
+    expect((edit.svg.match(/class="measure"/g) ?? []).length).toBe(6);
+  });
+});
+
+describe('multi-bar rests', () => {
+  it('collapses silent bars of a part into one rest with a number when asked', async () => {
+    const score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 6 }, createSequentialIds());
+    const r = applyNotation(score, '#allegro 0.2\nm1\nS1: C5w\nm6\nS1: C5w', { nextId: createSequentialIds(100), range: { fromMeasure: 0, toMeasure: 5, staves: [{ part: 'S1', staff: 0 }] } });
+    const doc = new ScoreDocument(score);
+    doc.execute({ type: 'batch', commands: r.commands });
+    const renderer = new ScoreRenderer(countingBackend().backend);
+    const plain = await renderer.render(doc.score);
+    const collapsed = await renderer.render(doc.score, { ...DEFAULT_RENDER_OPTIONS, multiRests: true });
+    expect((plain.svg.match(/class="measure"/g) ?? []).length).toBe(6);
+    expect(collapsed.svg).toMatch(/class="multiRest"/);
+    expect((collapsed.svg.match(/class="measure"/g) ?? []).length).toBeLessThan(6);
   });
 });
 

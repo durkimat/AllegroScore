@@ -5,7 +5,7 @@ import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
-  locateEvent, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
+  extractParts, locateEvent, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
 import type { ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
@@ -18,7 +18,23 @@ export type ViewMode = 'full' | 'focus';
 export type Level = 'learn' | 'compose';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
-export type DialogName = 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | null;
+export type DialogName = 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | null;
+
+export const PAPER_MM = { A4: [210, 297], A3: [297, 420], Letter: [215.9, 279.4] } as const;
+export interface PrintSettings {
+  paper: keyof typeof PAPER_MM;
+  landscape: boolean;
+  /** Staff size as a percentage of the standard size. */
+  staffSize: number;
+  /** Page margin in millimetres. */
+  margin: number;
+  /** Draw runs of silent bars as one multi-bar rest. */
+  multiRests: boolean;
+  /** Instruments to print (all if empty). */
+  parts: string[];
+}
+const PRINT_SETTINGS_KEY = 'allegroscore:print-settings';
+const DEFAULT_PRINT_SETTINGS: PrintSettings = { paper: 'A4', landscape: false, staffSize: 50, margin: 12, multiRests: true, parts: [] };
 
 /** Which model answers Prof. Kept in this browser only (the key never goes into a score file). */
 export interface ModelSettings {
@@ -356,8 +372,62 @@ export class AppModel {
   exportMxl(): void {
     this.#download(`${this.fileStem}.mxl`, writeMxl(this.doc.score, { ids: false }).slice(), 'application/vnd.recordare.musicxml');
   }
-  print(): void {
-    window.print();
+  /** The score (or chosen instruments) as it will print: pages of SVG. Set while the print view is shown. */
+  printPages: string[] | null = null;
+  printSettings: PrintSettings = (() => {
+    try {
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(PRINT_SETTINGS_KEY) : null;
+      return raw ? { ...DEFAULT_PRINT_SETTINGS, ...(JSON.parse(raw) as Partial<PrintSettings>), parts: [] } : DEFAULT_PRINT_SETTINGS;
+    } catch {
+      return DEFAULT_PRINT_SETTINGS;
+    }
+  })();
+  /** The instruments' own score: a new score holding only them (no passages). With nothing chosen, the whole score. */
+  #printScore(settings: PrintSettings): Score {
+    const all = this.doc.score.parts.map((p) => p.id);
+    const ids = settings.parts.length > 0 ? settings.parts : all;
+    return extractParts(this.doc.score, ids, ids.length === all.length ? { title: this.doc.score.title } : {});
+  }
+  /** Lays the score out on real pages and opens the browser's print dialog (which also saves a PDF). `open: false` only prepares the pages (for tests). */
+  async print(settings: PrintSettings = this.printSettings, open = true): Promise<void> {
+    this.printSettings = settings;
+    try { localStorage.setItem(PRINT_SETTINGS_KEY, JSON.stringify({ ...settings, parts: [] })); } catch { /* ignore */ }
+    const [w, h] = PAPER_MM[settings.paper];
+    const [pw, ph] = settings.landscape ? [h, w] : [w, h];
+    const unit = 100 / settings.staffSize; // Verovio units are 0.1 mm at 100%
+    this.notice = 'Laying out pages…';
+    this.noticeSeq++;
+    this.#bump();
+    try {
+      const out = await this.renderer.render(this.#printScore(settings), {
+        pageWidth: Math.round((pw - 2 * settings.margin) * 10 * unit),
+        pageHeight: Math.round((ph - 2 * settings.margin) * 10 * unit),
+        scale: settings.staffSize,
+        multiRests: settings.multiRests,
+      });
+      this.printPages = out.pages ?? [out.svg];
+      this.notice = null;
+      this.#bump();
+      if (open) {
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+        const done = () => { this.printPages = null; this.#bump(); window.removeEventListener('afterprint', done); };
+        window.addEventListener('afterprint', done);
+        window.print();
+      }
+    } catch (e) {
+      this.printPages = null;
+      this.#flash(`Could not lay out the pages: ${(e as Error).message}`);
+    }
+    this.#bump();
+  }
+  clearPrint(): void {
+    this.printPages = null;
+    this.#bump();
+  }
+  /** The chosen instruments as their own MusicXML file (standard export: no passages, style or IDs). */
+  exportParts(parts: string[], multiRests: boolean): void {
+    const score = this.#printScore({ ...this.printSettings, parts });
+    this.#download(`${this.fileStem}${parts.length > 0 && parts.length < this.doc.score.parts.length ? '-' + parts.map((id) => this.doc.score.parts.find((p) => p.id === id)!.name).join('-').replace(/[^\p{L}\p{N}_-]+/gu, '') : ''}.musicxml`, writeMusicXml(score, { ids: false, ...(multiRests ? { multiRests: true } : {}) }), 'application/vnd.recordare.musicxml+xml');
   }
   setZoom(z: number): void {
     this.zoom = Math.max(0.5, Math.min(2.5, Math.round(z * 100) / 100));

@@ -192,7 +192,10 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           const bpm = tempo(child(el, 'sound'));
           if (bpm && partIndex === 0) target.tempo = { bpm, beatUnit: 'quarter' };
         } else if (el.name === 'print') {
-          if (partIndex === 0 && (el.attrs['new-system'] === 'yes' || el.attrs['new-page'] === 'yes') && mi > 0) target.systemBreak = true;
+          if (partIndex === 0 && mi > 0) {
+            if (el.attrs['new-page'] === 'yes') target.pageBreak = true;
+            else if (el.attrs['new-system'] === 'yes') target.systemBreak = true;
+          }
         } else if (el.name === 'barline') {
           if (partIndex !== 0) continue;
           const location = el.attrs.location ?? 'right';

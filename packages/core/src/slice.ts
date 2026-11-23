@@ -1,4 +1,4 @@
-import { keyAt, parseVoiceKey, tempoAt, timeAt } from './model';
+import { clefAt, keyAt, parseVoiceKey, staffKey, tempoAt, timeAt } from './model';
 import type { Measure, Score } from './model';
 
 export interface SliceOptions {
@@ -7,6 +7,8 @@ export interface SliceOptions {
   toMeasure: number;
   /** Part IDs to keep (in score order). Default: all parts. */
   parts?: string[];
+  /** Put the tempo in force at the start on the first bar (default true). Print sections turn it off so it is not repeated on every page. */
+  carryTempo?: boolean;
 }
 
 /**
@@ -29,7 +31,13 @@ export function sliceScore(score: Score, options: SliceOptions): Score {
       out.key = keyAt(score, fromMeasure);
       out.time = timeAt(score, fromMeasure);
       const bpm = tempoAt(score, fromMeasure);
-      if (bpm !== undefined) out.tempo = { bpm, beatUnit: 'quarter' };
+      if (bpm !== undefined && options.carryTempo !== false) out.tempo = { bpm, beatUnit: 'quarter' };
+      // Clefs in force at the start (a clef change before this point would otherwise be lost).
+      if (fromMeasure > 0) {
+        const clefs: Record<string, ReturnType<typeof clefAt>> = { ...(m.clefs ?? {}) };
+        for (const p of parts) p.staves.forEach((_, si) => { clefs[staffKey(p.id, si)] ??= clefAt(score, p.id, si, fromMeasure); });
+        out.clefs = clefs;
+      }
     }
     return out;
   });

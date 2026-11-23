@@ -25,21 +25,23 @@ export class VerovioEngine {
   render(xml: string, options: RenderOptions): Omit<RenderedScore, 'fromCache'> {
     const key = hashString(`${JSON.stringify(options)}\n${xml}`);
     const t0 = performance.now();
+    const print = options.pageHeight !== undefined;
     this.toolkit.setOptions({
       pageWidth: options.pageWidth,
-      pageHeight: 60000,
+      pageHeight: print ? options.pageHeight! : 60000,
       scale: options.scale,
-      adjustPageHeight: true,
+      adjustPageHeight: !print,
       svgViewBox: true,
       breaks: 'smart',
       breaksSmartSb: 0, // always honour a system break the composer asked for
-      header: 'none',
+      header: print ? 'auto' : 'none',
       footer: 'none',
     });
     if (!this.toolkit.loadData(xml)) throw new Error('Verovio could not load the score');
     const pageCount = this.toolkit.getPageCount();
-    const svg = this.toolkit.renderToSVG(1);
-    return { svg, pageCount, eventIds: extractEventIds(svg), key, ms: Math.round(performance.now() - t0) };
+    const pages = print ? Array.from({ length: pageCount }, (_, i) => this.toolkit.renderToSVG(i + 1)) : undefined;
+    const svg = pages ? pages[0]! : this.toolkit.renderToSVG(1);
+    return { svg, pageCount, ...(pages ? { pages } : {}), eventIds: extractEventIds(svg), key, ms: Math.round(performance.now() - t0) };
   }
 }
 

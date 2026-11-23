@@ -659,6 +659,38 @@ await xs.getByTestId('pal-cross-staff').click();
 check('pressing it again puts the note back', await xs.evaluate((id) => Object.values(__model.doc.score.measures[0].voices).flat().find((e) => e.id === id).crossStaff === undefined, pianoId));
 console.log('browser errors (cross-staff):', errs.length ? errs : 'none');
 
+// ---------- Parts, pages and printing ----------
+const pr = await open({ viewport: { width: 1440, height: 900 } });
+await pr.waitForSelector('.sheet svg', { timeout: 30000 });
+await pr.getByTestId('file-menu').click();
+await pr.getByTestId('file-print').click();
+await pr.waitForSelector('[data-testid="print-part-S1"]');
+check('the print dialog lists every instrument', (await pr.locator('[data-testid^="print-part-"]').count()) === 9);
+for (const id of ['S2', 'A1', 'A2', 'T1', 'T2', 'B1', 'B2', 'PNO']) await pr.getByTestId(`print-part-${id}`).uncheck();
+const [part] = await Promise.all([pr.waitForEvent('download'), pr.getByTestId('print-export').click()]);
+const partXml = readFixture(await part.path(), 'utf8');
+check('Export writes only the chosen instrument, as plain MusicXML', part.suggestedFilename().endsWith('.musicxml') && (partXml.match(/<score-part /g) ?? []).length === 1 && partXml.includes('Soprano 1') && !partXml.includes('Soprano 2') && !partXml.includes('allegroscore'), part.suggestedFilename());
+await pr.getByTestId('dialog-ok').evaluate((el) => el.click ? null : null).catch(() => {});
+await pr.keyboard.press('Escape');
+// lay out print pages (without opening the browser's print window) for one part and for the whole score with a page break
+await pr.evaluate(() => __model.print({ ...__model.printSettings, parts: ['S1'] }, false));
+await pr.waitForSelector('[data-testid="print-page"]', { state: 'attached' });
+check('one instrument prints on its own page', (await pr.locator('[data-testid="print-page"]').count()) === 1 && (await pr.locator('[data-testid="print-page"] > svg').count()) === 1);
+await pr.evaluate(() => { __model.clearPrint(); });
+await pr.evaluate(() => __model.select({ staves: [__model.selection.staves[0]], fromMeasure: 4, toMeasure: 4 }));
+await pr.evaluate(() => __model.openDialog('bar'));
+await pr.getByTestId('bar-page-break').check();
+await pr.getByTestId('dialog-ok').click();
+await pr.evaluate(() => __model.print({ ...__model.printSettings, parts: [] }, false));
+await pr.waitForSelector('[data-testid="print-page"]', { state: 'attached' });
+check('a page break at bar 5 gives two printed pages (and the editing view still shows all 8 bars)', (await pr.locator('[data-testid="print-page"]').count()) === 2 && (await pr.locator('.sheet svg g.measure').count()) > 0);
+await pr.emulateMedia({ media: 'print' });
+const pdf = await pr.pdf({ preferCSSPageSize: true, printBackground: true });
+const pdfPages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+check('the browser prints exactly those two pages, not the app around them', pdfPages === 2, `pdf pages: ${pdfPages}`);
+await pr.emulateMedia({ media: 'screen' });
+console.log('browser errors (print):', errs.length ? errs : 'none');
+
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });

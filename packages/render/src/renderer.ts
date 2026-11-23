@@ -33,7 +33,22 @@ export class ScoreRenderer {
   }
 
   async render(score: Score, options: RenderOptions = DEFAULT_RENDER_OPTIONS): Promise<RenderedScore> {
-    return this.renderXml(writeMusicXml(score, { fillEmptyBars: true }), options);
+    if (options.pageHeight !== undefined) {
+      // Print layout: the engine cannot both fill lines automatically and honour page breaks, so each stretch between page breaks is laid out on
+      // its own (starting on a fresh page) and the pages are joined up.
+      const starts = [0, ...score.measures.flatMap((m, i) => (i > 0 && m.pageBreak ? [i] : []))];
+      if (starts.length > 1) {
+        const sections = await Promise.all(
+          starts.map((from, k) =>
+            this.renderXml(writeMusicXml(sliceScore(score, { fromMeasure: from, toMeasure: (starts[k + 1] ?? score.measures.length) - 1, carryTempo: k === 0 }), { fillEmptyBars: true, credits: k === 0, ...(options.multiRests ? { multiRests: true } : {}), pageBreaks: false }), options),
+          ),
+        );
+        const pages = sections.flatMap((s) => s.pages ?? [s.svg]);
+        const first = sections[0]!;
+        return { ...first, svg: pages[0]!, pages, pageCount: pages.length, fromCache: sections.every((s) => s.fromCache) };
+      }
+    }
+    return this.renderXml(writeMusicXml(score, { fillEmptyBars: true, pageBreaks: options.pageHeight !== undefined, credits: options.pageHeight !== undefined, ...(options.multiRests ? { multiRests: true } : {}) }), options);
   }
 
   /** Renders a range of bars and/or a subset of parts (focus view). */

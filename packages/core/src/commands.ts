@@ -18,6 +18,7 @@ export interface MeasurePatch {
   clefs?: Record<string, ClefSign | null>;
   repeatStart?: boolean | null;
   systemBreak?: boolean | null;
+  pageBreak?: boolean | null;
   repeatEnd?: boolean | null;
   barline?: Barline | null;
   ending?: Ending | null;

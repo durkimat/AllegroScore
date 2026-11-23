@@ -147,6 +147,8 @@ export interface Measure {
   repeatStart?: boolean;
   /** Start a new system (line) at this bar. */
   systemBreak?: boolean;
+  /** Start a new page at this bar (print layout; the editing view stays one continuous page). */
+  pageBreak?: boolean;
   repeatEnd?: boolean;
   /** Special barline at the end of this bar (a repeat end draws its own). */
   barline?: Barline;

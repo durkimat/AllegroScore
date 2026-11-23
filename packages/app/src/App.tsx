@@ -3,6 +3,7 @@ import { Dialogs } from './Dialogs';
 import { Palette } from './Palette';
 import { ProfPanel } from './ProfPanel';
 import { ScoreView } from './ScoreView';
+import { PAPER_MM } from './model';
 import type { AppModel } from './model';
 
 export function App({ model }: { model: AppModel }) {
@@ -42,6 +43,7 @@ export function App({ model }: { model: AppModel }) {
   }, [model]);
 
   return (
+    <>
     <div className="app" data-sheet={sheetOpen ? 'open' : 'closed'}>
       <header>
         <span className="logo">AllegroScore</span>
@@ -59,7 +61,7 @@ export function App({ model }: { model: AppModel }) {
               <button role="menuitem" data-testid="file-save-mxl" onClick={() => model.exportMxl()}>Export standard, compressed (.mxl)</button>
               <button role="menuitem" data-testid="file-midi" onClick={() => model.exportMidiFile()}>Export MIDI</button>
               <button role="menuitem" data-testid="file-setup" onClick={() => model.openDialog('setup')}>Score setup…</button>
-              <button role="menuitem" data-testid="file-print" onClick={() => model.print()}>Print / PDF…</button>
+              <button role="menuitem" data-testid="file-print" onClick={() => model.openDialog('print')}>Print and parts…</button>
             </div>
           )}
           <input ref={fileInput} type="file" accept=".musicxml,.xml,.mxl" hidden data-testid="file-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFile(f); e.target.value = ''; }} />
@@ -102,6 +104,27 @@ export function App({ model }: { model: AppModel }) {
         <span>{model.displayed === doc.score ? '' : 'Previewing a proposal'}</span>
 
       </div>
+    </div>
+    {model.printPages && <PrintRoot model={model} />}
+    </>
+  );
+}
+
+/** The pages to print: shown only by the browser's print layout (see the print rules in styles.css). */
+function PrintRoot({ model }: { model: AppModel }) {
+  const s = model.printSettings;
+  const [w, h] = PAPER_MM[s.paper];
+  const [pw, ph] = s.landscape ? [h, w] : [w, h];
+  useEffect(() => {
+    document.body.classList.add('printing');
+    return () => document.body.classList.remove('printing');
+  }, []);
+  return (
+    <div id="print-root" data-testid="print-root">
+      <style>{`@page { size: ${s.paper} ${s.landscape ? 'landscape' : 'portrait'}; margin: ${s.margin}mm; }`}</style>
+      {(model.printPages ?? []).map((svg, i) => (
+        <div key={i} className="print-page" data-testid="print-page" style={{ width: `${pw - 2 * s.margin}mm`, height: `${ph - 2 * s.margin - 1}mm` }} dangerouslySetInnerHTML={{ __html: svg }} />
+      ))}
     </div>
   );
 }

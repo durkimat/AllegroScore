@@ -1,3 +1,4 @@
+import { multiRestRuns } from '../parts';
 import { TICKS_PER_QUARTER } from '../duration';
 import type { Duration } from '../duration';
 import { clefAt, eventTicks, measureLength, parseVoiceKey, findPart, staffKey } from '../model';
@@ -38,6 +39,15 @@ export interface WriteOptions {
   extended?: boolean;
   /** Write note and measure IDs as `id` attributes. Default true (the renderer needs them); distribution exports turn it off. */
   ids?: boolean;
+  /**
+   * Write runs of silent bars (per part) as multi-bar rests (`<multiple-rest>`), as printed parts do. For display and print of an extracted part;
+   * the bars still exist, they are just drawn as one.
+   */
+  multiRests?: boolean;
+  /** Write page breaks (`<print new-page>`). Default true; the continuous editing view turns it off so one page shows everything. */
+  pageBreaks?: boolean;
+  /** Write the title as a page heading (for printing). */
+  credits?: boolean;
 }
 
 export function writeMusicXml(score: Score, options: WriteOptions = {}): string {
@@ -45,6 +55,7 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
   out.push('<?xml version="1.0" encoding="UTF-8"?>');
   out.push('<score-partwise version="3.1">');
   out.push(`<work><work-title>${escapeXml(score.title)}</work-title></work>`);
+  if (options.credits) out.push(`<credit page="1"><credit-type>title</credit-type><credit-words default-x="600" default-y="1500" justify="center" valign="top" font-size="22">${escapeXml(score.title)}</credit-words></credit>`);
   const fields: string[] = [];
   if (options.extended && score.style) fields.push(`<miscellaneous-field name="allegroscore-style">${escapeXml(score.style)}</miscellaneous-field>`);
   // Passages (notes and decision log) are kept in the file as JSON so they travel with the score.
@@ -62,13 +73,15 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
   });
   out.push('</part-list>');
 
+  const runsByPart = new Map(score.parts.map((p) => [p.id, options.multiRests ? multiRestRuns(score, p.id) : []]));
   for (const part of score.parts) {
     out.push(`<part id="${escapeXml(part.id)}">`);
     score.measures.forEach((measure, mi) => {
       // A pick-up bar is numbered 0 and marked implicit, so the next bar is bar 1.
       const pickup = score.measures[0]!.length !== undefined;
       out.push(`<measure number="${pickup ? mi : mi + 1}"${measure.length !== undefined ? ' implicit="yes"' : ''} id="${escapeXml(measure.id)}">`);
-      if (measure.systemBreak && mi > 0) out.push('<print new-system="yes"/>');
+      if (measure.pageBreak && mi > 0 && options.pageBreaks !== false) out.push('<print new-page="yes"/>');
+      else if (measure.systemBreak && mi > 0) out.push('<print new-system="yes"/>');
       const attrs: string[] = [];
       if (mi === 0) attrs.push(`<divisions>${TICKS_PER_QUARTER}</divisions>`);
       if (measure.key) attrs.push(`<key><fifths>${measure.key.fifths}</fifths><mode>${measure.key.mode}</mode></key>`);
@@ -81,6 +94,8 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
         const number = part.staves.length > 1 ? ` number="${si + 1}"` : '';
         attrs.push(`<clef${number}><sign>${c.sign}</sign><line>${c.line}</line>${c.octave ? `<clef-octave-change>${c.octave}</clef-octave-change>` : ''}</clef>`);
       });
+      const run = options.multiRests ? runsByPart.get(part.id)?.find((r) => r.from === mi) : undefined;
+      if (run) attrs.push(`<measure-style><multiple-rest>${run.to - run.from + 1}</multiple-rest></measure-style>`);
       if (attrs.length) out.push(`<attributes>${attrs.join('')}</attributes>`);
       if (measure.rehearsal && part === score.parts[0]) {
         out.push(`<direction placement="above"><direction-type><rehearsal>${escapeXml(measure.rehearsal)}</rehearsal></direction-type></direction>`);
@@ -101,7 +116,7 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
       const voices: { ref: ReturnType<typeof parseVoiceKey>; events: ScoreEvent[]; wholeBarRest?: boolean }[] = Object.entries(measure.voices)
         .map(([key, events]) => ({ ref: parseVoiceKey(key), events }))
         .filter((v) => v.ref.part === part.id && v.events.length > 0);
-      if (options.fillEmptyBars) {
+      if (options.fillEmptyBars || (options.multiRests && runsByPart.get(part.id)?.some((r) => mi >= r.from && mi <= r.to))) {
         part.staves.forEach((_, si) => {
           if (!voices.some((v) => v.ref.staff === si)) voices.push({ ref: { part: part.id, staff: si, voice: 1 }, events: [], wholeBarRest: true });
         });

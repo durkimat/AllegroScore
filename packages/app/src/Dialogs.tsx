@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { CERTAINTY_LEVELS, DEFAULT_STYLE, INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, SOUNDS, STYLES, soundOf, staffKey, textToKey } from '@allegroscore/core';
 import type { CertaintyLevel, Severity } from '@allegroscore/core';
 import type { ClefSign, IntervalName, MeasurePatch } from '@allegroscore/core';
-import type { AppModel } from './model';
+import { PAPER_MM } from './model';
+import type { AppModel, PrintSettings } from './model';
 
 function Modal({ title, onClose, children, onOk, okLabel = 'Apply' }: { title: string; onClose: () => void; children: React.ReactNode; onOk: () => void; okLabel?: string }) {
   useEffect(() => {
@@ -67,6 +68,7 @@ function BarDialog({ model }: { model: AppModel }) {
   const [repeatStart, setRepeatStart] = useState(Boolean(m.repeatStart));
   const [repeatEnd, setRepeatEnd] = useState(Boolean(m.repeatEnd));
   const [systemBreak, setSystemBreak] = useState(Boolean(m.systemBreak));
+  const [pageBreak, setPageBreak] = useState(Boolean(m.pageBreak));
   const [barline, setBarline] = useState<'' | 'double' | 'final'>(m.barline ?? '');
   const [endNum, setEndNum] = useState(m.ending?.numbers ?? '');
   const [endRole, setEndRole] = useState<'start' | 'stop' | 'both'>(m.ending?.role ?? 'both');
@@ -86,7 +88,8 @@ function BarDialog({ model }: { model: AppModel }) {
     patch.tempo = bpm.trim() && n > 0 ? { bpm: n, beatUnit: 'quarter', ...(tempoText.trim() ? { text: tempoText.trim() } : {}) } : null;
     patch.repeatStart = repeatStart;
     patch.repeatEnd = repeatEnd;
-    patch.systemBreak = info.measureIndex > 0 && systemBreak;
+    patch.systemBreak = info.measureIndex > 0 && systemBreak && !pageBreak;
+    patch.pageBreak = info.measureIndex > 0 && pageBreak;
     patch.barline = barline || null;
     patch.ending = endNum.trim() ? { numbers: endNum.trim(), role: endRole } : null;
     close();
@@ -115,6 +118,7 @@ function BarDialog({ model }: { model: AppModel }) {
         <label><input data-testid="bar-repeat-end" type="checkbox" checked={repeatEnd} onChange={(e) => setRepeatEnd(e.target.checked)} /> Repeat ends here</label>
       </div>
       {info.measureIndex > 0 && <label><input data-testid="bar-system-break" type="checkbox" checked={systemBreak} onChange={(e) => setSystemBreak(e.target.checked)} /> Start a new line (system) at this bar</label>}
+      {info.measureIndex > 0 && <label><input data-testid="bar-page-break" type="checkbox" checked={pageBreak} onChange={(e) => setPageBreak(e.target.checked)} /> Start a new page (when printing) at this bar</label>}
       <label>Barline after <select value={barline} onChange={(e) => setBarline(e.target.value as '' | 'double' | 'final')}><option value="">normal</option><option value="double">double</option><option value="final">final</option></select></label>
       <div className="row">
         <label>Ending <input data-testid="bar-ending" className="narrow" placeholder="1 or 1,2" value={endNum} onChange={(e) => setEndNum(e.target.value)} /></label>
@@ -259,6 +263,34 @@ function ChecksDialog({ model }: { model: AppModel }) {
   );
 }
 
+function PrintDialog({ model }: { model: AppModel }) {
+  const [s, setS] = useState(model.printSettings);
+  const parts = model.doc.score.parts;
+  const chosen = s.parts.length === 0 ? parts.map((p) => p.id) : s.parts;
+  const toggle = (id: string) => setS({ ...s, parts: chosen.includes(id) ? chosen.filter((x) => x !== id) : [...chosen, id] });
+  const close = () => model.openDialog(null);
+  const some = chosen.length > 0;
+  return (
+    <Modal title="Print and parts" onClose={close} onOk={() => { close(); void model.print({ ...s, parts: chosen.length === parts.length ? [] : chosen }); }} okLabel="Print / PDF">
+      <div className="muted">Instruments (choose one for a player's own part)</div>
+      <div className="parts-list">
+        {parts.map((p) => <label key={p.id}><input type="checkbox" data-testid={`print-part-${p.id}`} checked={chosen.includes(p.id)} onChange={() => toggle(p.id)} /> {p.name}</label>)}
+      </div>
+      <div className="row">
+        <label>Paper <select data-testid="print-paper" value={s.paper} onChange={(e) => setS({ ...s, paper: e.target.value as PrintSettings['paper'] })}>{Object.keys(PAPER_MM).map((k) => <option key={k}>{k}</option>)}</select></label>
+        <label><input type="checkbox" data-testid="print-landscape" checked={s.landscape} onChange={(e) => setS({ ...s, landscape: e.target.checked })} /> Landscape</label>
+      </div>
+      <label>Staff size {s.staffSize}% <input data-testid="print-size" type="range" min={25} max={100} step={5} value={s.staffSize} onChange={(e) => setS({ ...s, staffSize: Number(e.target.value) })} /></label>
+      <label>Margin {s.margin} mm <input type="range" min={5} max={30} step={1} value={s.margin} onChange={(e) => setS({ ...s, margin: Number(e.target.value) })} /></label>
+      <label><input type="checkbox" data-testid="print-multirests" checked={s.multiRests} onChange={(e) => setS({ ...s, multiRests: e.target.checked })} /> Show silent bars as one multi-bar rest</label>
+      <div className="row">
+        <button className="btn" data-testid="print-export" disabled={!some} onClick={() => model.exportParts(chosen.length === parts.length ? [] : chosen, s.multiRests)}>Export as MusicXML</button>
+      </div>
+      <p className="muted">Line and page breaks set in the Bar dialog are used. The browser's print window can also save a PDF.</p>
+    </Modal>
+  );
+}
+
 function ModelDialog({ model }: { model: AppModel }) {
   const [m, setM] = useState(model.modelSettings);
   const close = () => model.openDialog(null);
@@ -283,6 +315,7 @@ function ModelDialog({ model }: { model: AppModel }) {
 }
 
 export function Dialogs({ model }: { model: AppModel }) {
+  if (model.dialog === 'print') return <PrintDialog model={model} />;
   if (model.dialog === 'model') return <ModelDialog model={model} />;
   if (model.dialog === 'checks') return <ChecksDialog model={model} />;
   if (model.dialog === 'new') return <NewDialog model={model} />;
