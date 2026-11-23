@@ -118,6 +118,22 @@ describe('rendering marks', () => {
     expect((out.svg.match(/class="clef"/g) ?? []).length).toBeGreaterThanOrEqual(2); // the opening clef and the change to bass
   });
 
+  it('renders ornaments, grace notes and a pick-up bar', async () => {
+    let score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 3, time: { beats: 4, beatType: 4 } }, createSequentialIds());
+    score = applyCommand(score, { type: 'setMeasure', measureId: score.measures[0]!.id, patch: { length: 960 } });
+    const range = { fromMeasure: 0, toMeasure: 1, staves: [{ part: 'S1', staff: 0 }] };
+    const r = applyNotation(score, '#allegro 0.2\nm1\nS1: G4q\nm2\nS1: !trill C5q !mord D5q !grace C#5e E5q !turn F5q', { nextId: createSequentialIds(100), range });
+    expect(r.errors).toEqual([]);
+    score = applyCommand(score, { type: 'batch', commands: r.commands });
+    const out = await new ScoreRenderer(countingBackend().backend).render(score);
+    for (const cls of ['trill', 'mordent', 'turn']) expect(out.svg, cls).toMatch(new RegExp(`class="([^"]* )?${cls}( [^"]*)?"`));
+    // Verovio draws grace notes as ordinary note groups (smaller), so check that every grace event ID made it into the SVG
+    const graceIds = score.measures.flatMap((m) => Object.values(m.voices).flat()).filter((e) => e.grace).map((e) => e.id);
+    expect(graceIds).toHaveLength(1);
+    for (const id of graceIds) expect(out.eventIds).toContain(id);
+    expect(out.pageCount).toBe(1);
+  });
+
   it('renders a triplet bracket', async () => {
     const score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 1 }, createSequentialIds());
     const range = { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'S1', staff: 0 }] };

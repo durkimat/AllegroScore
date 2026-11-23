@@ -42,6 +42,8 @@ const sameContent = (a: ParsedEvent, b: ScoreEvent): boolean =>
   a.dynamic === b.dynamic &&
   a.text === b.text &&
   a.pedal === b.pedal &&
+  a.ornament === b.ornament &&
+  a.grace === b.grace &&
   a.tuplet?.actual === b.tuplet?.actual &&
   a.tuplet?.normal === b.tuplet?.normal &&
   Boolean(a.tupletStart) === Boolean(b.tupletStart) &&

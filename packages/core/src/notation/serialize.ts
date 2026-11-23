@@ -1,4 +1,4 @@
-import { ARTICULATION_MARK, clefAt, eventTicks, keyAt, staffKey, tempoAt, timeAt, voiceKey } from '../model';
+import { ARTICULATION_MARK, ORNAMENT_MARK, clefAt, eventTicks, keyAt, staffKey, tempoAt, timeAt, voiceKey } from '../model';
 import type { LyricSyllable, Score, ScoreEvent } from '../model';
 import { pitchToString } from '../pitch';
 import type { StaffRef } from '../selection';
@@ -40,6 +40,8 @@ export function eventToText(e: ScoreEvent): string {
     e.dynamic ? `!${e.dynamic}` : '',
     e.pedal ? PEDAL_TOKEN[e.pedal] : '',
     ...(e.articulations ?? []).map((a) => `!${ARTICULATION_MARK[a]}`),
+    e.ornament ? `!${ORNAMENT_MARK[e.ornament]}` : '',
+    e.grace ? (e.grace === 'acciaccatura' ? '!grace' : '!appog') : '',
     e.text ? `"${e.text}"` : '',
   ].filter(Boolean).join(' ');
   const open = e.slurStart ? '(' : '';

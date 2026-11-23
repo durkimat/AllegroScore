@@ -37,6 +37,15 @@ export type Articulation = (typeof ARTICULATIONS)[number];
 export const ARTICULATION_MARK: Record<Articulation, string> = { staccato: 'stacc', accent: 'acc', tenuto: 'ten', marcato: 'marc', fermata: 'ferm' };
 export const MARK_ARTICULATION: Record<string, Articulation> = Object.fromEntries(Object.entries(ARTICULATION_MARK).map(([a, m]) => [m, a as Articulation]));
 
+/** Ornaments on a note. Notation marks: `!trill !mord !imord !turn`. */
+export const ORNAMENTS = ['trill', 'mordent', 'inverted-mordent', 'turn'] as const;
+export type Ornament = (typeof ORNAMENTS)[number];
+export const ORNAMENT_MARK: Record<Ornament, string> = { trill: 'trill', mordent: 'mord', 'inverted-mordent': 'imord', turn: 'turn' };
+export const MARK_ORNAMENT: Record<string, Ornament> = Object.fromEntries(Object.entries(ORNAMENT_MARK).map(([o, mk]) => [mk, o as Ornament]));
+
+/** Grace notes take no time in the bar. `acciaccatura` is the slashed (crushed) kind, `appoggiatura` the unslashed leaning note. */
+export type GraceKind = 'acciaccatura' | 'appoggiatura';
+
 /** A tuplet ratio: `actual` notes in the time of `normal` (3:2 = triplet, 5:4 = quintuplet). */
 export interface TupletRatio {
   actual: number;
@@ -51,6 +60,9 @@ export interface ScoreEvent {
   tieToNext: boolean;
   /** Verse number (1-based) to syllable. */
   lyrics: Record<number, LyricSyllable>;
+  /** A grace note: its `duration` is only how it is written; it takes no time in the bar. */
+  grace?: GraceKind;
+  ornament?: Ornament;
   /** A word or phrase above the note ("dolce", "rit."). */
   text?: string;
   /** Piano pedal mark at this event. */
@@ -77,7 +89,8 @@ export function isSupportedTuplet(t: TupletRatio): boolean {
 }
 
 /** Sounding length of an event in ticks, taking any tuplet into account. */
-export function eventTicks(e: Pick<ScoreEvent, 'duration' | 'tuplet'>): number {
+export function eventTicks(e: Pick<ScoreEvent, 'duration' | 'tuplet'> & { grace?: GraceKind }): number {
+  if (e.grace) return 0;
   const written = durationTicks(e.duration);
   return e.tuplet ? (written * e.tuplet.normal) / e.tuplet.actual : written;
 }

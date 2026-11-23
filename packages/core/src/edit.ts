@@ -1,7 +1,7 @@
 import { CommandError } from './commands';
 import type { Command } from './commands';
 import { eventTicks, locateEvent, ARTICULATIONS } from './model';
-import type { Articulation, Dynamic, Hairpin, LyricSyllable, Score, ScoreEvent, TupletRatio } from './model';
+import type { Articulation, Dynamic, GraceKind, Hairpin, LyricSyllable, Ornament, Score, ScoreEvent, TupletRatio } from './model';
 import { isSupportedTuplet } from './model';
 import type { IdGenerator } from './ids';
 import { toMidi } from './pitch';
@@ -35,6 +35,32 @@ export function updateEvent(score: Score, eventId: string, patch: Partial<Record
 
 function mustBeNote(e: ScoreEvent, what: string): void {
   if (e.pitches.length === 0) throw new CommandError(`${what} can only go on a note, not a rest.`);
+}
+
+/* ---- ornaments and grace notes ---- */
+
+export function setOrnament(score: Score, eventId: string, ornament: Ornament | null): Command {
+  const e = mustLocate(score, eventId).event;
+  mustBeNote(e, 'An ornament');
+  return updateEvent(score, eventId, { ornament: ornament ?? undefined }, ornament ? 'Set ornament' : 'Remove ornament');
+}
+
+/**
+ * Adds a grace note just before an event (after any grace notes it already has). The grace note takes no time, so the bar stays correct.
+ * `written` is only how it is drawn (an eighth by default).
+ */
+export function addGraceNote(score: Score, beforeEventId: string, pitch: Pitch, kind: GraceKind, nextId: IdGenerator, written: Duration = { base: 'eighth', dots: 0 }): Command {
+  const loc = mustLocate(score, beforeEventId);
+  if (loc.event.grace) throw new CommandError('Add grace notes before a normal note, not before another grace note.');
+  const event: ScoreEvent = { id: nextId('note'), duration: written, pitches: [pitch], tieToNext: false, lyrics: {}, grace: kind };
+  const [part, staff, voice] = loc.voice.split(':');
+  return {
+    type: 'insertEvent',
+    measureId: score.measures[loc.measureIndex]!.id,
+    voice: { part: part!, staff: Number(staff), voice: Number(voice) },
+    event,
+    index: loc.index,
+  };
 }
 
 /* ---- text and pedal ---- */
@@ -176,7 +202,7 @@ export function removeTuplet(score: Score, eventId: string, nextId: IdGenerator)
 /** The next event in the voice that has pitches (rests are skipped), crossing barlines. */
 export function nextSingableEvent(score: Score, eventId: string): ScoreEvent | undefined {
   let e = nextEventInVoice(score, eventId);
-  while (e && e.pitches.length === 0) e = nextEventInVoice(score, e.id);
+  while (e && (e.pitches.length === 0 || e.grace)) e = nextEventInVoice(score, e.id);
   return e;
 }
 
@@ -186,7 +212,7 @@ export function previousSingableEvent(score: Score, eventId: string): ScoreEvent
   let i = loc.index - 1;
   while (mi >= 0) {
     const events = score.measures[mi]!.voices[loc.voice] ?? [];
-    for (; i >= 0; i--) if (events[i]!.pitches.length > 0) return events[i];
+    for (; i >= 0; i--) if (events[i]!.pitches.length > 0 && !events[i]!.grace) return events[i];
     mi--;
     i = mi >= 0 ? (score.measures[mi]!.voices[loc.voice]?.length ?? 0) - 1 : -1;
   }

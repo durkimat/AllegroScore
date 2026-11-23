@@ -184,6 +184,7 @@ export function deleteToRest(score: Score, eventId: string): Command {
   const loc = locateEvent(score, eventId);
   if (!loc) throw new CommandError(`Unknown event '${eventId}'`);
   const e = loc.event;
+  if (e.grace) return { type: 'deleteEvent', eventId }; // a grace note takes no time, so deleting it leaves no rest
   const rest: ScoreEvent = { id: e.id, duration: e.duration, pitches: [], tieToNext: false, lyrics: {} };
   if (e.tuplet) rest.tuplet = e.tuplet;
   if (e.tupletStart) rest.tupletStart = true;
@@ -196,6 +197,7 @@ export function setEventDuration(score: Score, eventId: string, duration: Durati
   const loc = locateEvent(score, eventId);
   if (!loc) throw new CommandError(`Unknown event '${eventId}'`);
   if (loc.event.tuplet) throw new CommandError('Changing the duration of tuplet notes is not supported yet');
+  if (loc.event.grace) throw new CommandError('Grace notes have no duration to change.');
   const pos = eventPosition(score, eventId);
   const placed = placeEvent(score, { ...pos, duration, pitches: loc.event.pitches, reuseId: eventId }, nextId);
   return { ...placed, label: 'Change duration' } as Command;
@@ -343,6 +345,7 @@ export function toggleTie(score: Score, eventId: string): Command {
   if (!loc) throw new CommandError(`Unknown event '${eventId}'`);
   const e = loc.event;
   if (e.pitches.length === 0) throw new CommandError('Rests cannot be tied');
+  if (e.grace) throw new CommandError('Grace notes cannot be tied.');
   if (!e.tieToNext) {
     const next = nextEventInVoice(score, eventId);
     if (!next || !samePitches(e.pitches, next.pitches)) throw new CommandError('Nothing to tie to: the next note must have the same pitch.');

@@ -56,7 +56,7 @@ S1: F#5h.~{Glo-|Lux_} Bb4q [C4 E4 G4]e RS
     const { errors } = parseNotation('#allegro 0.2\nm1\nS1: C4q H4q !zz !mf\nm2 key=Z major\nS1: C4q{a b}');
     expect(errors).toEqual([
       "m1 S1: bad token 'H4q'",
-      "m1 S1: unknown mark '!zz' (use !pp !p !mp !mf !f !ff !fp !sfz !cresc !dim !end !stacc !acc !ten !marc !ferm !ped !ped-end !ped-change)",
+      "m1 S1: unknown mark '!zz' (use !pp !p !mp !mf !f !ff !fp !sfz !cresc !dim !end !stacc !acc !ten !marc !ferm !ped !ped-end !ped-change !trill !mord !imord !turn !grace !appog)",
       "m1 S1: a !mark at the end of the bar has no note to attach to",
       "m2: unexpected 'key=Z major'",
       "m2 S1: bad lyric 'a b' in 'C4q{a b}'",

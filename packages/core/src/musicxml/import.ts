@@ -4,7 +4,7 @@ import type { IdGenerator } from '../ids';
 import { isValidId } from '../ids';
 import type { ClefSign, KeySignature, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature } from '../model';
 import { ARTICULATIONS, eventTicks, isDynamic, isSupportedTuplet, measureLength, staffKey, voiceKey } from '../model';
-import type { Articulation, Dynamic, Hairpin, TupletRatio } from '../model';
+import type { Articulation, Dynamic, Hairpin, Ornament, TupletRatio } from '../model';
 import { isStep } from '../pitch';
 import type { Pitch } from '../pitch';
 import { child, childText, childrenNamed, parseXml } from './xml';
@@ -42,6 +42,7 @@ export interface ImportResult {
   warnings: ImportWarning[];
 }
 
+const TYPE_TO_BASE: Record<string, DurationBase | undefined> = { whole: 'whole', half: 'half', quarter: 'quarter', eighth: 'eighth', '16th': '16th', '32nd': '32nd' };
 const BASES: DurationBase[] = ['whole', 'half', 'quarter', 'eighth', '16th', '32nd'];
 const DOTS: Dots[] = [0, 1, 2];
 const TICKS_TO_DURATION = new Map<number, Duration>();
@@ -251,8 +252,9 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
         if (el.name === 'forward') warnOnce('ignored-element', '<forward> (invisible spacing) is not imported', partId, measureNo);
         if (el.name !== 'note') continue;
         if (!divisions) throw new MusicXmlImportError(`Missing <divisions> before first note (part ${partId}, measure ${measureNo})`);
-        if (child(el, 'grace')) {
-          warnOnce('ignored-element', 'Grace notes are not imported yet', partId, measureNo);
+        const graceEl = child(el, 'grace');
+        if (graceEl && (!child(el, 'pitch') || child(el, 'chord'))) {
+          warnOnce('ignored-element', 'Grace chords and grace rests are not imported yet', partId, measureNo);
           continue;
         }
         for (const c of el.children) {
@@ -260,7 +262,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
             for (const n of c.children) {
               if (n.name === 'slur') {
                 if (Number(n.attrs.number ?? 1) > 1) warnOnce('simplified', 'Nested or overlapping slurs are simplified to one level', partId, measureNo);
-              } else if (!['tied', 'tuplet', 'fermata', 'articulations'].includes(n.name)) {
+              } else if (!['tied', 'tuplet', 'fermata', 'articulations', 'ornaments'].includes(n.name)) {
                 warnOnce('ignored-element', `Notation <${n.name}> (articulations, ornaments, ...) is not imported yet`, partId, measureNo);
               }
             }
@@ -286,8 +288,11 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           continue;
         }
 
-        const rawDuration = Number(childText(el, 'duration'));
-        const ticks = (rawDuration * TICKS_PER_QUARTER) / divisions;
+        // A grace note has no <duration>: its written value comes from <type> and <dot/>.
+        const graceBase = graceEl ? TYPE_TO_BASE[childText(el, 'type') ?? 'eighth'] : undefined;
+        if (graceEl && !graceBase) throw new MusicXmlImportError(`Unsupported grace note type (part ${partId}, measure ${measureNo})`);
+        const rawDuration = graceEl ? 0 : Number(childText(el, 'duration'));
+        const ticks = graceEl ? 0 : (rawDuration * TICKS_PER_QUARTER) / divisions;
         const tm = child(el, 'time-modification');
         let tuplet: TupletRatio | undefined;
         if (tm) {
@@ -297,7 +302,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           }
         }
         const writtenTicks = tuplet ? (ticks * tuplet.actual) / tuplet.normal : ticks;
-        const duration = TICKS_TO_DURATION.get(writtenTicks);
+        const duration = graceEl ? { base: graceBase!, dots: Math.min(2, childrenNamed(el, 'dot').length) as Dots } : TICKS_TO_DURATION.get(writtenTicks);
         if (!Number.isFinite(ticks) || !duration) {
           throw new MusicXmlImportError(`Unsupported duration ${rawDuration}/${divisions} quarter notes (part ${partId}, measure ${measureNo})`);
         }
@@ -323,6 +328,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           event.lyrics[verse] = l;
         }
         if (tuplet) event.tuplet = tuplet;
+        if (graceEl) event.grace = graceEl.attrs.slash === 'yes' ? 'acciaccatura' : 'appoggiatura';
         // (articulations are collected below, then put in canonical order)
         const notations = child(el, 'notations');
         for (const n of notations?.children ?? []) {
@@ -332,6 +338,12 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           } else if (n.name === 'tuplet') {
             if (n.attrs.type === 'start') event.tupletStart = true;
             if (n.attrs.type === 'stop') event.tupletStop = true;
+          } else if (n.name === 'ornaments') {
+            for (const o of n.children) {
+              const mapped: Ornament | undefined = o.name === 'trill-mark' ? 'trill' : (['mordent', 'inverted-mordent', 'turn'] as const).find((x) => x === o.name);
+              if (mapped) event.ornament = mapped;
+              else if (o.name !== 'accidental-mark') warnOnce('ignored-element', `Ornament <${o.name}> is not imported yet`, partId, measureNo);
+            }
           } else if (n.name === 'fermata') {
             (event.articulations ??= []).push('fermata');
           } else if (n.name === 'articulations') {

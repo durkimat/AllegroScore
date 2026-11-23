@@ -128,9 +128,10 @@ function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string): string[] 
 }
 
 function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string): string[] {
-  const common = () => `<duration>${eventTicks(e)}</duration>`;
+  const common = () => (e.grace ? '' : `<duration>${eventTicks(e)}</duration>`);
   const timeMod = e.tuplet ? `<time-modification><actual-notes>${e.tuplet.actual}</actual-notes><normal-notes>${e.tuplet.normal}</normal-notes></time-modification>` : '';
   const typeAndDots = `<type>${TYPE[e.duration.base]}</type>${'<dot/>'.repeat(e.duration.dots)}${timeMod}`;
+  const graceTag = e.grace ? `<grace${e.grace === 'acciaccatura' ? ' slash="yes"' : ''}/>` : '';
   const tupletMarks = `${e.tupletStop ? '<tuplet type="stop" number="1"/>' : ''}${e.tupletStart ? '<tuplet type="start" number="1" bracket="yes"/>' : ''}`;
   if (e.pitches.length === 0) {
     const restNotations = tupletMarks ? `<notations>${tupletMarks}</notations>` : '';
@@ -141,8 +142,9 @@ function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string): string[] 
     const alter = p.alter !== 0 ? `<alter>${p.alter}</alter>` : '';
     const tie = e.tieToNext ? '<tie type="start"/>' : '';
     const arts = i === 0 ? (e.articulations ?? []) : [];
+    const ornamentXml = i === 0 && e.ornament ? `<ornaments><${e.ornament === 'trill' ? 'trill-mark' : e.ornament}/></ornaments>` : '';
     const artXml = arts.filter((a) => a !== 'fermata').map((a) => `<${a === 'marcato' ? 'strong-accent' : a}/>`).join('');
-    const articulationXml = `${artXml ? `<articulations>${artXml}</articulations>` : ''}${arts.includes('fermata') ? '<fermata/>' : ''}`;
+    const articulationXml = `${artXml ? `<articulations>${artXml}</articulations>` : ''}${ornamentXml}${arts.includes('fermata') ? '<fermata/>' : ''}`;
     const marks = [articulationXml, e.tieToNext ? '<tied type="start"/>' : '', i === 0 && e.slurStop ? '<slur type="stop" number="1"/>' : '', i === 0 && e.slurStart ? '<slur type="start" number="1"/>' : '', i === 0 ? tupletMarks : ''].join('');
     const notations = marks ? `<notations>${marks}</notations>` : '';
     const lyrics =
@@ -151,6 +153,6 @@ function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string): string[] 
             .map(([verse, l]) => `<lyric number="${verse}"><syllabic>${l.syllabic}</syllabic><text>${escapeXml(l.text)}</text>${l.melisma ? '<extend/>' : ''}</lyric>`)
             .join('')
         : '';
-    return `<note id="${escapeXml(id)}">${i > 0 ? '<chord/>' : ''}<pitch><step>${p.step}</step>${alter}<octave>${p.octave}</octave></pitch>${common()}${tie}<voice>${voiceNo}</voice>${typeAndDots}${staffTag}${notations}${lyrics}</note>`;
+    return `<note id="${escapeXml(id)}">${i === 0 ? graceTag : ''}${i > 0 ? '<chord/>' : ''}<pitch><step>${p.step}</step>${alter}<octave>${p.octave}</octave></pitch>${common()}${tie}<voice>${voiceNo}</voice>${typeAndDots}${staffTag}${notations}${lyrics}</note>`;
   });
 }
