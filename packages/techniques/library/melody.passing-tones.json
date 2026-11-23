@@ -95,5 +95,37 @@
         "embellish a melody"
       ]
     }
-  ]
+  ],
+  "effect": {
+    "reason": "Stepwise melodic movement creates clear expectations for pitch direction, introducing brief, transient tension as the non-chord tone sounds that resolves instantly upon landing on the target chord tone.",
+    "emotions": [
+      {
+        "emotion": "satisfaction",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Felt when the fleeting non-harmonic dissonance resolves cleanly into a stable chord tone."
+      },
+      {
+        "emotion": "momentum",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Driven by the continuous scalar movement filling in static gaps between leaps."
+      },
+      {
+        "emotion": "mild tension",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "Occurs transiently during the brief instant the non-chord note clashes with the prevailing harmony."
+      }
+    ],
+    "dependsOn": [
+      "metric position (accented vs. unaccented)",
+      "tempo",
+      "rhythmic duration",
+      "interval distance between chord tones",
+      "register"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
 }

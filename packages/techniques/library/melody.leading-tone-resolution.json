@@ -74,5 +74,36 @@
       "rule": "parallel-perfects",
       "severity": "error"
     }
-  ]
+  ],
+  "effect": {
+    "reason": "The unstable leading tone creates strong melodic expectation to move up to the tonic. Satisfying this drive releases tonal tension, producing a clear sensation of structural completion and rest.",
+    "emotions": [
+      {
+        "emotion": "satisfaction",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Arises from fulfilling the listener's expectation of step-wise resolution."
+      },
+      {
+        "emotion": "relief",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Occurs as active harmonic tension dissolves into a stable tonic chord."
+      },
+      {
+        "emotion": "finality",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Strongest when the leading tone resolves to the tonic in the highest voice at a cadence."
+      }
+    ],
+    "dependsOn": [
+      "voice placement",
+      "cadence type",
+      "mode",
+      "tempo"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
 }

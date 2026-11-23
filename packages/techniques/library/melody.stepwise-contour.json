@@ -79,5 +79,37 @@
         "write a melody"
       ]
     }
-  ]
+  ],
+  "effect": {
+    "reason": "Stepwise motion sets clear expectational trajectories that are easy to follow, while a leap briefly creates tension by disrupting melodic continuity. Reversing direction by step immediately resolves this tension, delivering a balanced and purposeful gesture.",
+    "emotions": [
+      {
+        "emotion": "ease",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Predominantly stepwise motion allows the listener to follow the line effortlessly."
+      },
+      {
+        "emotion": "satisfaction",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "The immediate stepwise reversal fulfills the expectation of balance after a sudden leap."
+      },
+      {
+        "emotion": "expressiveness",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "The leap introduces a brief moment of dramatic intent without causing jarred instability."
+      }
+    ],
+    "dependsOn": [
+      "tempo",
+      "interval size of the leap",
+      "register",
+      "instrument",
+      "underlying harmony"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
 }

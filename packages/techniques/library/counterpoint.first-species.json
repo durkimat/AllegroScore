@@ -91,5 +91,37 @@
         "write two-part counterpoint"
       ]
     }
-  ]
+  ],
+  "effect": {
+    "reason": "By maintaining continuous consonant intervals without rhythmic contrast or dissonant tension, the music consistently fulfills expectations of stability. The absence of unresolved dissonance creates a smooth, highly predictable progression with minimal dramatic tension.",
+    "emotions": [
+      {
+        "emotion": "serenity",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Exclusive use of consonant intervals generates a calm, transparent texture."
+      },
+      {
+        "emotion": "stability",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Perfect consonances at structural boundaries and careful voice leading provide a strong sense of balance."
+      },
+      {
+        "emotion": "restraint",
+        "valence": "mixed",
+        "arousal": "low",
+        "note": "Strict note-against-note motion without rhythmic variety can feel formal or static over extended passages."
+      }
+    ],
+    "dependsOn": [
+      "tempo",
+      "mode",
+      "register",
+      "instrumentation",
+      "melodic contour"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
 }

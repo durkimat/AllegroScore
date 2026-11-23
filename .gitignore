@@ -21,3 +21,6 @@ appdir/
 Thumbs.db
 logs/
 *.log
+
+# Personal Claude Code settings (permissions), not shared
+.claude/settings.local.json

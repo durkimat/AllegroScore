@@ -88,5 +88,36 @@
         "harmonise a melody in four parts"
       ]
     }
-  ]
+  ],
+  "effect": {
+    "reason": "Avoiding parallel perfect intervals prevents voice fusion, allowing the listener to track multiple distinct melodic lines simultaneously. This preserves the expected polyphonic texture without sudden perceived drops in voice independence or hollow blending.",
+    "emotions": [
+      {
+        "emotion": "clarity",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "distinct voice leading allows individual lines to be clearly distinguished"
+      },
+      {
+        "emotion": "stability",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "smooth contrapuntal motion creates a sense of balanced harmonic structure"
+      },
+      {
+        "emotion": "coherence",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "fulfills common-practice expectations for independent part-writing"
+      }
+    ],
+    "dependsOn": [
+      "musical style and historical context",
+      "voice positioning (outer vs. inner voices)",
+      "instrumentation and timbre",
+      "number of voices in the texture"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
 }

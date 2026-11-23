@@ -87,5 +87,30 @@
         "write for SATB"
       ]
     }
-  ]
+  ],
+  "effect": {
+    "reason": "Proper voice spacing and maintaining strict voice order allow listeners to easily parse individual voices without perceptual confusion. This acoustic balance minimizes unnecessary auditory tension, fulfilling cognitive expectations for smooth and stable musical textures.",
+    "emotions": [
+      {
+        "emotion": "calmness",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Balanced upper voices and natural spacing create a stable, low-tension soundscape."
+      },
+      {
+        "emotion": "satisfaction",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Clear, uncrossed voice leading satisfies listener expectations for acoustic clarity and harmonic order."
+      }
+    ],
+    "dependsOn": [
+      "register",
+      "instrumentation",
+      "tempo",
+      "dynamic level"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
 }

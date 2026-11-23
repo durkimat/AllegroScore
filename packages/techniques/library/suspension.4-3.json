@@ -93,5 +93,54 @@
         "identify non-chord tones"
       ]
     }
-  ]
+  ],
+  "effect": {
+    "reason": "Holding a consonant note into a new chord creates temporary dissonance on a strong beat, generating harmonic tension that resolves into stability when the pitch steps down to a consonant third.",
+    "emotions": [
+      {
+        "emotion": "tension",
+        "valence": "negative",
+        "arousal": "medium",
+        "note": "The brief dissonance creates instability and a slight negative effect on valence before resolving (partly supported: a study found a single dissonant chord lowered perceived positivity slightly)."
+      },
+      {
+        "emotion": "relief",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Felt when the suspended fourth moves down to the consonant third, releasing the harmonic tension."
+      },
+      {
+        "emotion": "satisfaction",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Occurs as the listener's expectation for stepwise downward resolution is fulfilled."
+      }
+    ],
+    "dependsOn": [
+      "mode",
+      "pitch height",
+      "instrumentation",
+      "cadential context",
+      "tempo"
+    ],
+    "basis": "practice",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read. Cited as a reference, wording is ours."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read. Cited as a reference, wording is ours."
+      }
+    ]
+  }
 }

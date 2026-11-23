@@ -109,7 +109,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
                 {p.techniques.length === 0 && p.source !== 'library' && <div className="muted own-idea" data-testid={`own-${p.id}`}>Prof's own idea, not from the library</div>}
                 {level === 'learn' && p.techniques.map((t) => {
                   const entry = TECHNIQUE_BY_ID.get(t.id);
-                  return entry ? <div key={t.id} className="muted lib-note" data-testid={`lib-${p.id}-${t.id}`}>From the library: <b>{entry.name}</b> ({entry.status === 'draft' ? 'draft, not yet reviewed' : entry.status}). {entry.summary}</div> : null;
+                  return entry ? <div key={t.id} className="muted lib-note" data-testid={`lib-${p.id}-${t.id}`}>From the library: <b>{entry.name}</b> ({entry.status === 'draft' ? 'draft, not yet reviewed' : entry.status}). {entry.summary}{entry.effect ? <> <i>Effect ({entry.effect.basis === 'draft' || entry.effect.basis === 'practice' ? 'not yet backed by listener evidence' : entry.effect.basis}):</i> {entry.effect.emotions.map((m) => m.emotion).join(', ')}. {entry.effect.reason}</> : null}</div> : null;
                 })}
                 {p.checks.length > 0 && (
                   <ul className="checks" data-testid={`checks-${p.id}`} aria-label="Checks">

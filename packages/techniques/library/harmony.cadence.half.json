@@ -75,5 +75,45 @@
       "rule": "doubled-leading-tone",
       "severity": "warning"
     }
-  ]
+  ],
+  "effect": {
+    "reason": "Stopping on the dominant chord leaves harmonic expectations unresolved, creating a temporary buildup of tension that signals an unfinished thought.",
+    "emotions": [
+      {
+        "emotion": "Suspense",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "Driven by the open-ended, unstable nature of the pause on the dominant chord."
+      },
+      {
+        "emotion": "Anticipation",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Half cadences in major keys evoke distinctly more positive valence than in minor keys (supported by a study of cadences in major and minor)."
+      },
+      {
+        "emotion": "Unrest",
+        "valence": "negative",
+        "arousal": "medium",
+        "note": "Minor mode contexts or added chordal dissonances impart a more negative valence (supported by a study of cadences in major and minor)."
+      }
+    ],
+    "dependsOn": [
+      "mode (major vs. minor)",
+      "pitch height",
+      "preceding chord progression",
+      "instrumentation"
+    ],
+    "basis": "practice",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read. Cited as a reference, wording is ours."
+      }
+    ]
+  }
 }

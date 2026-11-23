@@ -81,5 +81,37 @@
       "rule": "parallel-perfects",
       "severity": "error"
     }
-  ]
+  ],
+  "effect": {
+    "reason": "Holding a dissonant seventh against the moving bass creates temporary acoustic tension and heightened expectation, which releases into a smooth sense of resolution when the upper voice steps down to a sixth.",
+    "emotions": [
+      {
+        "emotion": "longing",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "The held dissonant seventh creates a gentle emotional pull while awaiting resolution."
+      },
+      {
+        "emotion": "relief",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Occurs when the voice steps down smoothly into the consonant sixth interval."
+      },
+      {
+        "emotion": "tension",
+        "valence": "negative",
+        "arousal": "medium",
+        "note": "A mild, momentary friction caused by the non-chord tone sounding above the new bass note."
+      }
+    ],
+    "dependsOn": [
+      "tempo",
+      "instrumentation",
+      "register",
+      "whether suspensions are chained sequentially",
+      "harmonic context"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
 }

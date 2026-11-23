@@ -77,5 +77,45 @@
         "write cadences"
       ]
     }
-  ]
+  ],
+  "effect": {
+    "reason": "By substituting the expected tonic with the submediant, the deceptive cadence subverts the listener's anticipation of final resolution. This maintains harmonic tension and extends the musical phrase rather than granting full closure.",
+    "emotions": [
+      {
+        "emotion": "Surprise",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "Arises when the expected dominant-to-tonic resolution turns unexpectedly to the submediant."
+      },
+      {
+        "emotion": "Suspense",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "Extends phrase tension; a study of cadences notes that arousal in cadences is driven primarily by pitch height rather than cadence type."
+      },
+      {
+        "emotion": "Bittersweetness",
+        "valence": "mixed",
+        "arousal": "low",
+        "note": "Moving to a minor submediant softens the resolution; a study of cadences found cadences in major modes are rated more positively than in minor modes."
+      }
+    ],
+    "dependsOn": [
+      "mode (major vs minor)",
+      "pitch height (register)",
+      "rhythmic placement",
+      "voice leading"
+    ],
+    "basis": "practice",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read. Cited as a reference, wording is ours."
+      }
+    ]
+  }
 }

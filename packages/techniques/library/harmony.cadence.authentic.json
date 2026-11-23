@@ -78,5 +78,54 @@
         "write cadences"
       ]
     }
-  ]
+  ],
+  "effect": {
+    "reason": "The unstable dominant chord builds expectation and harmonic tension, which is released upon resolving to the tonic chord. This movement provides a definitive sense of tonal closure and stability.",
+    "emotions": [
+      {
+        "emotion": "Satisfaction",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Cadences in major keys convey a distinctly more positive valence than those in minor keys (S1)."
+      },
+      {
+        "emotion": "Resolution",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Tension created in the dominant chord resolves into relaxation and stability on the tonic (S3)."
+      },
+      {
+        "emotion": "Nostalgia",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "A different study found seventh chords on strings can sound nostalgic (S2 tested single chords, not cadences), so this is likely, not shown, for a dominant seventh at a cadence."
+      }
+    ],
+    "dependsOn": [
+      "mode",
+      "pitch height",
+      "use of seventh chords",
+      "instrumentation",
+      "voice leading"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read. Cited as a reference, wording is ours."
+      },
+      {
+        "kind": "study",
+        "citation": "Lahdelma, I. & Eerola, T. (2016). Single chords convey distinct emotional qualities to both naive and expert listeners. Psychology of Music.",
+        "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_48313",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read. Cited as a reference, wording is ours."
+      }
+    ]
+  }
 }

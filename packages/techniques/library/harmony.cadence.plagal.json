@@ -75,5 +75,45 @@
       "rule": "voice-crossing",
       "severity": "error"
     }
-  ]
+  ],
+  "effect": {
+    "reason": "By resolving from the subdominant to the tonic without relying on a leading tone, the progression releases harmonic tension smoothly and gradually rather than driving forcefully toward the home key.",
+    "emotions": [
+      {
+        "emotion": "Restfulness",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Provides a gentle sense of arrival; major mode cadences are rated positively (supported by a study of cadences in major and minor)."
+      },
+      {
+        "emotion": "Serenity",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "The absence of strong chromatic pull creates a peaceful, warm ending."
+      },
+      {
+        "emotion": "Melancholy",
+        "valence": "mixed",
+        "arousal": "low",
+        "note": "Perception shifts to significantly less positive valence when performed in a minor key (supported by a study of cadences in major and minor)."
+      }
+    ],
+    "dependsOn": [
+      "mode (major vs. minor)",
+      "pitch height / register",
+      "preceding chord context",
+      "instrumentation"
+    ],
+    "basis": "practice",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read. Cited as a reference, wording is ours."
+      }
+    ]
+  }
 }

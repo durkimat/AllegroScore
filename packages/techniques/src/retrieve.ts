@@ -80,7 +80,8 @@ export function learningPath(library: Technique[], id: string): Technique[] {
 /** Compact text for a model prompt: enough to apply and cite the technique, not the whole entry. */
 export function renderForPrompt(t: Technique): string {
   const checks = t.constraints.map((c) => c.rule + (c.note ? ` (${c.note})` : '')).join('; ');
-  return [`[${t.id}@${t.version}] ${t.name}: ${t.summary}`, `When: ${t.whenToUse}`, `How: ${t.howToApply.map((s, i) => `${i + 1}. ${s}`).join(' ')}`, checks ? `Checks: ${checks}` : '']
+  const effect = t.effect ? `Effect (${t.effect.basis}): ${t.effect.reason} Feels: ${t.effect.emotions.map((e) => e.emotion).join(', ')}.` : '';
+  return [`[${t.id}@${t.version}] ${t.name}: ${t.summary}`, `When: ${t.whenToUse}`, effect, `How: ${t.howToApply.map((s, i) => `${i + 1}. ${s}`).join(' ')}`, checks ? `Checks: ${checks}` : '']
     .filter(Boolean)
     .join('\n');
 }

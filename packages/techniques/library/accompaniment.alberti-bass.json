@@ -62,5 +62,37 @@
         "write an accompaniment"
       ]
     }
-  ]
+  ],
+  "effect": {
+    "reason": "The continuous, predictable pattern of low-high-middle-high notes distributes harmonic changes evenly over a steady rhythmic pulse, satisfying listener expectations and keeping tension low so the main melody remains prominent.",
+    "emotions": [
+      {
+        "emotion": "calmness",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Most pronounced at moderate tempos and in major keys where the gentle motion creates a smooth background."
+      },
+      {
+        "emotion": "elegance",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Strongly associated with Classical-era keyboard textures and formal balance."
+      },
+      {
+        "emotion": "comfort",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "The repetitive arpeggiated structure minimizes harmonic surprise and reduces cognitive friction."
+      }
+    ],
+    "dependsOn": [
+      "tempo",
+      "mode",
+      "register",
+      "dynamics",
+      "overlying melody"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
 }

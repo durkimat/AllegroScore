@@ -96,5 +96,30 @@
       "rule": "doubled-leading-tone",
       "severity": "warning"
     }
-  ]
+  ],
+  "effect": {
+    "reason": "Harmonising a melody with logical progressions establishes clear tonal expectations, creating balanced cycles of tension and relaxation through cadences and voice leading.",
+    "emotions": [
+      {
+        "emotion": "satisfaction",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Cadential resolutions provide tension relaxation and a sense of stability ."
+      },
+      {
+        "emotion": "positivity",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Cadential endings in major modes evoke significantly more positive valence than in minor modes ."
+      }
+    ],
+    "dependsOn": [
+      "mode",
+      "pitch height",
+      "instrumentation",
+      "use of seventh chords"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
 }
