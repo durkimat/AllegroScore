@@ -1,4 +1,5 @@
-import type { Barline, ClefSign, Ending, LyricSyllable, Measure, Score, ScoreEvent, TimeSignature, KeySignature, VoiceRef } from './model';
+import type { Barline, ClefSign, Ending, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature, KeySignature, VoiceRef } from './model';
+import { parseVoiceKey } from './model';
 import { findPart, locateEvent, measureIndexById, voiceKey } from './model';
 import type { Pitch } from './pitch';
 
@@ -30,6 +31,10 @@ export type Command =
   | { type: 'insertMeasures'; measures: Measure[]; atIndex?: number }
   | { type: 'setMeasure'; measureId: string; patch: MeasurePatch }
   | { type: 'deleteMeasures'; measureIds: string[] }
+  | { type: 'addPart'; part: Part; atIndex?: number }
+  | { type: 'removePart'; partId: string }
+  | { type: 'renamePart'; partId: string; name: string }
+  | { type: 'setTitle'; title: string }
   | { type: 'batch'; label?: string; commands: Command[] };
 
 export class CommandError extends Error {
@@ -123,6 +128,37 @@ export function applyCommand(score: Score, command: Command): Score {
         return next;
       });
     }
+    case 'addPart': {
+      if (score.parts.some((p) => p.id === command.part.id)) throw new CommandError(`Part id '${command.part.id}' already exists`);
+      if (command.part.staves.length === 0) throw new CommandError('A part needs at least one staff');
+      const at = command.atIndex ?? score.parts.length;
+      if (at < 0 || at > score.parts.length) throw new CommandError(`Part position ${at} out of range`);
+      return { ...score, parts: [...score.parts.slice(0, at), command.part, ...score.parts.slice(at)] };
+    }
+    case 'removePart': {
+      findPart(score, command.partId);
+      if (score.parts.length === 1) throw new CommandError('A score needs at least one part.');
+      const measures = score.measures.map((m) => {
+        const voices: Measure['voices'] = {};
+        for (const [k, v] of Object.entries(m.voices)) if (parseVoiceKey(k).part !== command.partId) voices[k] = v;
+        const next: Measure = { ...m, voices };
+        if (m.clefs) {
+          const clefs = Object.fromEntries(Object.entries(m.clefs).filter(([k]) => k.split(':')[0] !== command.partId));
+          if (Object.keys(clefs).length > 0) next.clefs = clefs;
+          else delete next.clefs;
+        }
+        return next;
+      });
+      return { ...score, parts: score.parts.filter((p) => p.id !== command.partId), measures };
+    }
+    case 'renamePart': {
+      findPart(score, command.partId);
+      const name = command.name.trim();
+      if (!name) throw new CommandError('A part needs a name');
+      return { ...score, parts: score.parts.map((p) => (p.id === command.partId ? { ...p, name } : p)) };
+    }
+    case 'setTitle':
+      return { ...score, title: command.title.trim() || 'Untitled' };
     case 'setMeasure': {
       const mi = measureIndexById(score, command.measureId);
       return withMeasure(score, mi, (m) => {
