@@ -10,8 +10,11 @@ export const DOT_TEXT: Record<Dots, string> = { 0: '', 1: '.', 2: '..' };
 
 export const CLEFS: readonly ClefSign[] = ['treble', 'bass', 'alto', 'tenor', 'treble8vb', 'treble8va', 'percussion'];
 
+export const KEY_TONICS = {} as { major: string[]; minor: string[] };
 const MAJOR = ['Cb', 'Gb', 'Db', 'Ab', 'Eb', 'Bb', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#'];
 const MINOR = ['Ab', 'Eb', 'Bb', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#', 'G#', 'D#', 'A#'];
+KEY_TONICS.major = MAJOR;
+KEY_TONICS.minor = MINOR;
 
 export function keyToText(k: KeySignature): string {
   const table = k.mode === 'major' ? MAJOR : MINOR;

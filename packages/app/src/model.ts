@@ -1,11 +1,11 @@
 import { addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
-  ProposalStore, ScoreDocument, accidentalAlter, appendMeasures, createRandomIds, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
+  INTERVALS, ProposalStore, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   locateEvent, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
-import type { AccidentalChoice, Articulation, Command, Dots, Dynamic, DurationBase, Score, ScoreEvent, Selection } from '@allegroscore/core';
+import type { AccidentalChoice, Articulation, Clip, ClefSign, Command, Dots, Dynamic, DurationBase, IntervalName, MeasurePatch, Score, ScoreEvent, Selection } from '@allegroscore/core';
 import { ScoreRenderer, WorkerBackend, wrapWorker } from '@allegroscore/render';
 import choirXml from '../../core/fixtures/choir-gloria.musicxml?raw';
 
@@ -13,6 +13,7 @@ export type ViewMode = 'full' | 'focus';
 export type Level = 'learn' | 'compose';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
+export type DialogName = 'transpose' | 'bar' | 'text' | null;
 const TUPLET_RATIO = { 3: { actual: 3, normal: 2 }, 5: { actual: 5, normal: 4 }, 6: { actual: 6, normal: 4 } } as const;
 
 /** Where a pointer landed on a staff, as the editor sees it. */
@@ -58,6 +59,9 @@ export class AppModel {
   /** In the Note/Rest tools, clicking creates a tuplet group of this many notes. */
   tuplet: TupletChoice | null = null;
   lyricVerse = 1;
+  /** What was last copied (or cut). */
+  clip: Clip | null = null;
+  dialog: DialogName = null;
   /** The note whose lyric is being typed (Lyrics tool). */
   lyricEditId: string | null = null;
   /** A short message about the last edit that did not work (shown in the status bar). */
@@ -355,6 +359,126 @@ export class AppModel {
   cancelLyric(): void {
     this.lyricEditId = null;
     this.#bump();
+  }
+
+  /* ---------- clipboard, transpose, bars (act on the bar/staff selection) ---------- */
+
+  openDialog(name: DialogName): void {
+    this.dialog = name;
+    this.#bump();
+  }
+
+  #flash(message: string): void {
+    this.notice = message;
+    this.noticeSeq++;
+  }
+
+  copy(): void {
+    try {
+      this.clip = copyRegion(this.doc.score, this.selection);
+      this.#flash(`Copied ${this.clip.barLengths.length} bar${this.clip.barLengths.length > 1 ? 's' : ''} of ${this.clip.staves.length} staff${this.clip.staves.length > 1 ? 'es' : ''}.`);
+    } catch (e) {
+      this.#flash((e as Error).message);
+    }
+    this.#bump();
+  }
+  cut(): void {
+    this.copy();
+    if (this.clip) this.#edit(() => { this.#guardPreview(); this.doc.execute(clearRegion(this.doc.score, this.selection), 'Cut'); });
+  }
+  clear(): void {
+    this.#edit(() => { this.#guardPreview(); this.doc.execute(clearRegion(this.doc.score, this.selection)); });
+  }
+  /** Pastes at the first selected staff and bar. The selection then covers what was pasted. */
+  paste(): void {
+    const clip = this.clip;
+    if (!clip) {
+      this.#flash('Nothing copied yet.');
+      this.#bump();
+      return;
+    }
+    this.#edit(() => {
+      this.#guardPreview();
+      const all = staffList(this.doc.score);
+      const sel = this.selection;
+      const first = [...sel.staves].sort((x, y) => all.findIndex((s) => s.part === x.part && s.staff === x.staff) - all.findIndex((s) => s.part === y.part && s.staff === y.staff))[0]!;
+      const target = { staff: first, measure: sel.fromMeasure };
+      this.doc.execute(pasteClip(this.doc.score, clip, target, this.nextId));
+      const at = staffList(this.doc.score);
+      const start = at.findIndex((s) => s.part === first.part && s.staff === first.staff);
+      this.selection = { staves: at.slice(start, start + clip.staves.length), fromMeasure: target.measure, toMeasure: target.measure + clip.barLengths.length - 1 };
+      this.selectedEventId = null;
+    });
+  }
+
+  /** Transposes the selection or the whole score by an interval (named, up or down). */
+  transpose(name: IntervalName, direction: 1 | -1, scope: 'selection' | 'score', changeKeys: boolean): void {
+    this.#edit(() => {
+      this.#guardPreview();
+      const base = INTERVALS[name];
+      const interval = direction === 1 ? base : invertDirection(base);
+      const cmd = scope === 'score' ? transposeScore(this.doc.score, interval, { keys: changeKeys }) : transposeRegion(this.doc.score, this.selection, interval);
+      this.doc.execute(cmd);
+    });
+  }
+
+  /** Inserts a bar before or after the selected bars. */
+  insertBar(where: 'before' | 'after'): void {
+    this.#edit(() => {
+      this.#guardPreview();
+      const at = where === 'before' ? this.selection.fromMeasure : this.selection.toMeasure + 1;
+      this.doc.execute(insertBarsAt(this.doc.score, at, 1, this.nextId));
+      const m = where === 'before' ? this.selection.fromMeasure : this.selection.toMeasure + 1;
+      this.selection = { staves: this.selection.staves, fromMeasure: m, toMeasure: m };
+    });
+  }
+  /** Deletes the selected bars (not allowed if it would remove them all). */
+  deleteBars(): void {
+    this.#edit(() => {
+      this.#guardPreview();
+      const { fromMeasure, toMeasure } = this.selection;
+      this.doc.execute(deleteBarsAt(this.doc.score, fromMeasure, toMeasure));
+      const last = this.doc.score.measures.length - 1;
+      const m = Math.min(fromMeasure, last);
+      this.selection = { staves: this.selection.staves, fromMeasure: m, toMeasure: m };
+      this.selectedEventId = null;
+    });
+  }
+
+  /** Applies bar properties to the first selected bar. Values equal to what is already in force are removed rather than repeated. */
+  setBarProps(patch: MeasurePatch): void {
+    this.#edit(() => {
+      this.#guardPreview();
+      const mi = this.selection.fromMeasure;
+      const measure = this.doc.score.measures[mi]!;
+      this.doc.execute({ type: 'setMeasure', measureId: measure.id, patch }, 'Bar properties');
+      const bad = validateScore(this.doc.score).filter((p) => p.severity === 'error' && Math.abs(p.measureNumber - 1 - mi) <= 0);
+      if (bad.length > 0) this.#flash(`${bad.length} voice${bad.length > 1 ? 's' : ''} no longer fill${bad.length > 1 ? '' : 's'} this bar. Fix the notes or undo.`);
+    });
+  }
+  /** What is in force at the first selected bar, for the bar dialog. */
+  barInfo(): { measureIndex: number; time: { beats: number; beatType: number }; key: { fifths: number; mode: 'major' | 'minor' }; prevTime: { beats: number; beatType: number } | null; prevKey: { fifths: number; mode: 'major' | 'minor' } | null; clef: ClefSign; prevClef: ClefSign | null; staff: { part: string; staff: number } } {
+    const score = this.doc.score;
+    const mi = this.selection.fromMeasure;
+    const staff = this.selection.staves[0]!;
+    return {
+      measureIndex: mi,
+      time: timeAt(score, mi),
+      key: keyAtBar(score, mi),
+      prevTime: mi > 0 ? timeAt(score, mi - 1) : null,
+      prevKey: mi > 0 ? keyAtBar(score, mi - 1) : null,
+      clef: clefAt(score, staff.part, staff.staff, mi),
+      prevClef: mi > 0 ? clefAt(score, staff.part, staff.staff, mi - 1) : null,
+      staff,
+    };
+  }
+
+  /** Text above the selected note. Empty clears it. */
+  setNoteText(text: string): void {
+    this.#onSelected((s, id) => setEventText(s, id, text));
+  }
+  pedal(kind: 'start' | 'stop' | 'change'): void {
+    this.#onSelected((s, id) => setPedal(s, id, locateEvent(s, id)!.event.pedal === kind ? null : kind));
   }
 
   async ask(task: string): Promise<void> {

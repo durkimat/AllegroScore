@@ -213,6 +213,28 @@ export function ScoreView({ model }: { model: AppModel }) {
     return best ? { cell: best, p } : undefined;
   }
 
+  /** The pointer position in SVG user space. */
+  function pointOf(e: { clientX: number; clientY: number }): DOMPoint | undefined {
+    const svg = sheetRef.current?.querySelector('svg');
+    const margin = svg?.querySelector('g.page-margin') as SVGGraphicsElement | null | undefined;
+    if (!svg || !margin) return undefined;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    return pt.matrixTransform(margin.getScreenCTM()!.inverse());
+  }
+
+  /** The cell (staff in one bar) that a clicked SVG element belongs to, found from its ancestors. Works far from the staff, e.g. on ledger lines. */
+  function cellOfElement(target: Element): Cell | undefined {
+    const staffEl = target.closest('g.staff');
+    const measureEl = target.closest('g.measure');
+    const svg = sheetRef.current?.querySelector('svg');
+    if (!staffEl || !measureEl || !svg || !rendered) return undefined;
+    const mi = [...svg.querySelectorAll('g.measure')].indexOf(measureEl);
+    const si = [...measureEl.querySelectorAll(':scope > g.staff')].indexOf(staffEl);
+    return cells.current.find((c) => c.measure === rendered.frame.fromMeasure + mi && c.staffIndex === si);
+  }
+
   function entryTarget(e: { clientX: number; clientY: number }): EntryTarget | undefined {
     const hit = locate(e);
     if (!hit) return undefined;
@@ -268,21 +290,26 @@ export function ScoreView({ model }: { model: AppModel }) {
       return;
     }
     // Select tool: pick the event under the pointer (walk up from the click target to an element whose id is an event), and the bar.
-    const hit = locate(e);
-    if (!hit) return;
-    const ids = new Set(hit.cell.events.map((x) => x.id));
+    // A click directly on a note's own graphic always selects it, even if the note is far above or below its staff (many ledger lines).
+    const owner = new Map<string, Cell>();
+    for (const cell of cells.current) for (const ev of cell.events) owner.set(ev.id, cell);
     let el: Element | null = e.target as Element;
     let picked: string | null = null;
     while (el && el !== sheetRef.current) {
-      if (el.id && ids.has(el.id)) {
+      if (el.id && owner.has(el.id)) {
         picked = el.id;
         break;
       }
       el = el.parentElement;
     }
-    if (!picked) {
+    const p0 = pointOf(e);
+    const viaElement = picked ? owner.get(picked) : cellOfElement(e.target as Element);
+    const hit = locate(e) ?? (viaElement && p0 ? { cell: viaElement, p: p0 } : undefined);
+    if (!hit) return;
+    if (!picked && hit.p) {
       // Not exactly on a glyph (e.g. on the stem or just beside the note): take the event whose extent contains the click.
-      const near = hit.cell.events.filter((x) => Math.abs(x.cx - hit.p.x) <= x.halfW).sort((a, b) => Math.abs(a.cx - hit.p.x) - Math.abs(b.cx - hit.p.x))[0];
+      const p = hit.p;
+      const near = hit.cell.events.filter((x) => Math.abs(x.cx - p.x) <= x.halfW).sort((a, b) => Math.abs(a.cx - p.x) - Math.abs(b.cx - p.x))[0];
       picked = near?.id ?? null;
     }
     if (e.shiftKey && picked && model.selectedEventId) {

@@ -1,4 +1,5 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { Dialogs } from './Dialogs';
 import { Palette } from './Palette';
 import { ProfPanel } from './ProfPanel';
 import { ScoreView } from './ScoreView';
@@ -8,6 +9,26 @@ export function App({ model }: { model: AppModel }) {
   useSyncExternalStore(model.subscribe, model.getVersion);
   const [sheetOpen, setSheetOpen] = useState(false);
   const { doc } = model;
+
+  // Keyboard shortcuts (not while typing in a field or with a dialog open).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (model.dialog || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      const mod = e.ctrlKey || e.metaKey;
+      const k = e.key.toLowerCase();
+      if (mod && k === 'c') model.copy();
+      else if (mod && k === 'x') model.cut();
+      else if (mod && k === 'v') model.paste();
+      else if (mod && k === 'z' && !e.shiftKey) model.undo();
+      else if (mod && (k === 'y' || (k === 'z' && e.shiftKey))) model.redo();
+      else if ((e.key === 'Delete' || e.key === 'Backspace') && model.selectedEventId) model.deleteSelected();
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [model]);
 
   return (
     <div className="app" data-sheet={sheetOpen ? 'open' : 'closed'}>
@@ -24,6 +45,7 @@ export function App({ model }: { model: AppModel }) {
       </header>
       <main>
         <Palette model={model} />
+        <Dialogs model={model} />
         <ScoreView model={model} />
         <div className={`prof-wrap ${sheetOpen ? 'open' : ''}`}>
           <ProfPanel model={model} onClose={() => setSheetOpen(false)} />

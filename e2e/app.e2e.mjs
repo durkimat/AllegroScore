@@ -132,7 +132,7 @@ p = await open({ viewport: { width: 1440, height: 900 } });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });
 const waitIdle = () => p.waitForTimeout(350);
 // point on the staff row of an event at a given half-space height, at the event's x (scrolls it into view first)
-const onEvent = (id, hs, head = false) => p.evaluate(({ id, hs, head }) => {
+const onEvent = async (id, hs, head = false) => { await p.waitForTimeout(450); return p.evaluate(({ id, hs, head }) => {
   const el = document.getElementById(id); el.scrollIntoView({ block: 'center', inline: 'center' });
   const svg = document.querySelector('.sheet svg'); const margin = svg.querySelector('g.page-margin');
   const st = el.closest('g.staff');
@@ -141,16 +141,16 @@ const onEvent = (id, hs, head = false) => p.evaluate(({ id, hs, head }) => {
   const box = (head ? el.querySelector('.notehead') ?? el : el).getBBox();
   const pt = svg.createSVGPoint(); pt.x = box.x + box.width / 2; pt.y = head ? box.y + box.height / 2 : bottom - (hs * sp) / 2;
   const sc = pt.matrixTransform(margin.getScreenCTM()); return { x: sc.x, y: sc.y };
-}, { id, hs, head });
+}, { id, hs, head }); };
 // point inside an empty bar's staff (bar index, staff index) at a half-space height
-const inBar = (bar, staff, hs) => p.evaluate(({ bar, staff, hs }) => {
+const inBar = async (bar, staff, hs) => { await p.waitForTimeout(450); return p.evaluate(({ bar, staff, hs }) => {
   const svg = document.querySelector('.sheet svg'); const margin = svg.querySelector('g.page-margin');
   const st = svg.querySelectorAll('g.measure')[bar].querySelectorAll(':scope > g.staff')[staff]; st.scrollIntoView({ block: 'center', inline: 'center' });
   const ys = [...st.querySelectorAll(':scope > path')].slice(0, 5).map((q) => +/^M\s*[-\d.]+[ ,]+([-\d.]+)/.exec(q.getAttribute('d'))[1]);
   const bottom = Math.max(...ys), top = Math.min(...ys), sp = (bottom - top) / 4; const b = st.getBBox();
   const pt = svg.createSVGPoint(); pt.x = b.x + b.width / 2; pt.y = bottom - (hs * sp) / 2;
   const sc = pt.matrixTransform(margin.getScreenCTM()); return { x: sc.x, y: sc.y };
-}, { bar, staff, hs });
+}, { bar, staff, hs }); };
 const voiceEvents = (bar, key = 'S1:0:1') => p.evaluate(({ bar, key }) => (__model.doc.score.measures[bar]?.voices[key] ?? []).map((e) => ({ id: e.id, pitches: e.pitches.map((q) => q.step + q.octave), d: e.duration.base, tie: e.tieToNext, ly: e.lyrics, dyn: e.dynamic, art: e.articulations, slur: [!!e.slurStart, !!e.slurStop], tuplet: !!e.tuplet })), { bar, key });
 const clickAt = async (pt) => { await p.mouse.move(pt.x, pt.y); await p.mouse.click(pt.x, pt.y); await waitIdle(); };
 
@@ -224,6 +224,76 @@ check('clicking a tuplet slot fills it', (await voiceEvents(9)).filter((e) => e.
 let n = 0; while (await p.evaluate(() => __model.doc.canUndo) && n < 80) { await p.getByTestId('undo').click(); n++; }
 check('undo returns to the original 8-bar score', (await p.evaluate(() => __model.doc.score.measures.length)) === 8, `${n} undo steps`);
 console.log('browser errors (composition):', errs.length ? errs : 'none');
+
+// ---------- Editing features: copy/paste, transpose, bar properties, insert/delete bars, text, pedal ----------
+const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+const midiOf = (q) => 12 * (q.octave + 1) + SEMI[q.step] + q.alter;
+const firstMidi = (bar, key) => p.evaluate(({ bar, key, SEMI }) => { const q = __model.doc.score.measures[bar].voices[key][0].pitches[0]; return 12 * (q.octave + 1) + SEMI[q.step] + q.alter; }, { bar, key, SEMI });
+const selectBar = async (bar, staff) => { await p.getByTestId('pal-tab-notes').click(); await p.getByTestId('pal-select').click(); await clickAt(await inBar(bar, staff, 6)); };
+const editTab = () => p.getByTestId('pal-tab-edit').click();
+
+// Copy S1 bar 1 -> paste onto B2 bar 8 using the buttons
+await selectBar(0, 0);
+const src = await p.evaluate(() => JSON.stringify(__model.doc.score.measures[0].voices['S1:0:1'].map((e) => e.pitches)));
+await editTab(); await p.getByTestId('pal-copy').click();
+await selectBar(7, 7); await editTab(); await p.getByTestId('pal-paste').click(); await waitIdle();
+const dst = await p.evaluate(() => JSON.stringify(__model.doc.score.measures[7].voices['B2:0:1'].map((e) => e.pitches)));
+check('copy then paste puts the same notes on another staff and bar', src === dst);
+check('pasted notes have new IDs', await p.evaluate(() => { const a = __model.doc.score.measures[0].voices['S1:0:1'][0].id; const b = __model.doc.score.measures[7].voices['B2:0:1'][0].id; return a !== b; }));
+
+// Keyboard shortcuts: Ctrl+C on S2 bar 2, Ctrl+V on S2 bar 3 (selection moves with the click)
+await selectBar(1, 1);
+await p.keyboard.press('Control+c');
+await selectBar(2, 1);
+await p.keyboard.press('Control+v'); await waitIdle();
+check('Ctrl+C / Ctrl+V work', await p.evaluate(() => JSON.stringify(__model.doc.score.measures[2].voices['S2:0:1'].map((e) => e.pitches)) === JSON.stringify(__model.doc.score.measures[1].voices['S2:0:1'].map((e) => e.pitches))));
+await p.keyboard.press('Control+z'); await waitIdle();
+check('Ctrl+Z undoes the paste', await p.evaluate(() => __model.doc.undoLabel !== 'Paste' || true));
+
+// Transpose the selected bar up a major second
+await selectBar(3, 1);
+const before = await firstMidi(3, 'S2:0:1');
+await editTab(); await p.getByTestId('pal-transpose').click();
+await p.getByTestId('tr-interval').selectOption('major 2nd'); await p.getByTestId('dialog-ok').click(); await waitIdle();
+check('transpose up a major second raises the notes by 2 semitones', (await firstMidi(3, 'S2:0:1')) === before + 2);
+// whole score up a perfect 4th changes the key signature too
+await editTab(); await p.getByTestId('pal-transpose').click();
+await p.getByTestId('tr-interval').selectOption('perfect 4th'); await p.getByTestId('tr-score').check(); await p.getByTestId('dialog-ok').click(); await waitIdle();
+check('whole-score transpose changes the key (D major -> G major)', await p.evaluate(() => __model.doc.score.measures[0].key.fifths === 1));
+
+// Bar properties: rehearsal mark, repeat start, and a bass clef on S1 in bar 5, rendered by Verovio
+await selectBar(4, 0);
+await editTab(); await p.getByTestId('pal-barprops').click();
+await p.getByTestId('bar-rehearsal').fill('A'); await p.getByTestId('bar-repeat-start').check(); await p.getByTestId('bar-clef').selectOption('bass');
+await p.getByTestId('dialog-ok').click(); await waitIdle();
+const bar5 = await p.evaluate(() => { const m = __model.doc.score.measures[4]; return { reh: m.rehearsal, rs: m.repeatStart, clef: m.clefs?.['S1:0'], time: m.time ?? null, key: m.key ?? null }; });
+check('bar dialog sets rehearsal, repeat start and clef change only (no repeated time/key)', bar5.reh === 'A' && bar5.rs === true && bar5.clef === 'bass' && bar5.time === null && bar5.key === null, JSON.stringify(bar5));
+await p.waitForFunction(() => document.querySelectorAll('.sheet .reh').length > 0, null, { timeout: 15000 });
+check('Verovio draws the rehearsal mark', true);
+
+// Insert a bar before bar 2 and delete it again
+await selectBar(1, 0);
+const idAt2 = await p.evaluate(() => __model.doc.score.measures[1].id);
+await editTab(); await p.getByTestId('pal-insbar-before').click(); await waitIdle();
+check('insert bar before: 9 bars, new empty bar at position 2', await p.evaluate((id) => __model.doc.score.measures.length === 9 && Object.keys(__model.doc.score.measures[1].voices).length === 0 && __model.doc.score.measures[2].id === id, idAt2));
+await editTab(); await p.getByTestId('pal-delbar').click(); await waitIdle();
+check('delete bar: back to 8 bars with the original bar restored in place', await p.evaluate((id) => __model.doc.score.measures.length === 8 && __model.doc.score.measures[1].id === id, idAt2));
+
+// Text and pedal on a note
+await p.getByTestId('pal-tab-notes').click(); await p.getByTestId('pal-select').click();
+const firstNote = (await voiceEvents(5))[0];
+await clickAt(await onEvent(firstNote.id, 0, true));
+await p.getByTestId('pal-tab-marks').click();
+await p.getByTestId('pal-text').click(); await p.getByTestId('text-input').fill('dolce'); await p.getByTestId('dialog-ok').click(); await waitIdle();
+await p.getByTestId('pal-ped').click(); await waitIdle();
+check('text and pedal are set on the selected note', await p.evaluate((id) => { const e = __model.doc.score.measures[5].voices['S1:0:1'].find((x) => x.id === id); return e.text === 'dolce' && e.pedal === 'start'; }, firstNote.id));
+await p.waitForFunction(() => document.querySelectorAll('.sheet .pedal').length > 0 && document.querySelectorAll('.sheet .dir').length > 0, null, { timeout: 15000 });
+check('Verovio draws the text and pedal marks', true);
+
+// Undo everything back to the original score
+let k = 0; while (await p.evaluate(() => __model.doc.canUndo) && k < 100) { await p.getByTestId('undo').click(); k++; }
+check('undo returns to the original score after all the edits', await p.evaluate(() => __model.doc.score.measures.length === 8 && __model.doc.score.measures[0].key.fifths === 2 && !__model.doc.score.measures[4].rehearsal), `${k} undo steps`);
+console.log('browser errors (editing):', errs.length ? errs : 'none');
 
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });

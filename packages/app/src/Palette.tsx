@@ -29,7 +29,7 @@ const ARTICULATION_BUTTONS: [Articulation, string, string][] = [
 
 /** Note-entry palette: a vertical rail on desktop, a scrolling bar at the bottom on phones (see styles.css). */
 export function Palette({ model }: { model: AppModel }) {
-  const [tab, setTab] = useState<'notes' | 'marks'>('notes');
+  const [tab, setTab] = useState<'notes' | 'marks' | 'edit'>('notes');
   const sel = model.selectedEvent;
   const hasNote = Boolean(sel && sel.pitches.length > 0);
   const hasSel = Boolean(sel);
@@ -46,6 +46,7 @@ export function Palette({ model }: { model: AppModel }) {
       <div className="tabs" role="tablist">
         <button role="tab" aria-selected={tab === 'notes'} className={tab === 'notes' ? 'on' : ''} data-testid="pal-tab-notes" onClick={() => setTab('notes')}>Notes</button>
         <button role="tab" aria-selected={tab === 'marks'} className={tab === 'marks' ? 'on' : ''} data-testid="pal-tab-marks" onClick={() => setTab('marks')}>Marks</button>
+        <button role="tab" aria-selected={tab === 'edit'} className={tab === 'edit' ? 'on' : ''} data-testid="pal-tab-edit" onClick={() => setTab('edit')}>Edit</button>
       </div>
       {tab === 'notes' && <>
       {tool('select', 'Select', ICON.select)}
@@ -81,6 +82,24 @@ export function Palette({ model }: { model: AppModel }) {
       {DYNAMICS.map((d) => btn(`dyn-${d}`, `Dynamic ${d}`, sel?.dynamic === d, () => model.dynamic(d), text(d, true), !hasNote))}
       <hr />
       {ARTICULATION_BUTTONS.map(([a, glyph, label]) => btn(`art-${a}`, label, sel?.articulations?.includes(a) ?? false, () => model.articulate(a), text(glyph), !hasNote))}
+      <hr />
+      {btn('text', 'Text above the note', Boolean(sel?.text), () => model.openDialog('text'), text('Txt'), !hasNote)}
+      {btn('ped', 'Pedal down', sel?.pedal === 'start', () => model.pedal('start'), text('Ped'), !hasNote)}
+      {btn('ped-end', 'Pedal up', sel?.pedal === 'stop', () => model.pedal('stop'), text('✱'), !hasNote)}
+      {btn('ped-change', 'Pedal change', sel?.pedal === 'change', () => model.pedal('change'), text('P✱'), !hasNote)}
+      </>}
+      {tab === 'edit' && <>
+      {btn('copy', 'Copy the selected bars', false, () => model.copy(), text('Copy'))}
+      {btn('cut', 'Cut the selected bars', false, () => model.cut(), text('Cut'))}
+      {btn('paste', 'Paste at the selected bar and staff', false, () => model.paste(), text('Paste'), !model.clip)}
+      {btn('clear', 'Clear the selected bars', false, () => model.clear(), text('Clear'))}
+      <hr />
+      {btn('transpose', 'Transpose…', false, () => model.openDialog('transpose'), text('Trans'))}
+      {btn('barprops', 'Bar properties: time, key, clef, repeats, endings…', false, () => model.openDialog('bar'), text('Bar…'))}
+      <hr />
+      {btn('insbar-before', 'Insert a bar before the selection', false, () => model.insertBar('before'), text('+ ◂'))}
+      {btn('insbar-after', 'Insert a bar after the selection', false, () => model.insertBar('after'), text('▸ +'))}
+      {btn('delbar', 'Delete the selected bars', false, () => model.deleteBars(), text('− Bar'))}
       </>}
     </nav>
   );
