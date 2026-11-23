@@ -1,6 +1,6 @@
 import type { Duration } from '../duration';
-import { isDynamic } from '../model';
-import type { ClefSign, Dynamic, Hairpin, KeySignature, LyricSyllable, ScoreEvent, TimeSignature } from '../model';
+import { isDynamic, isSupportedTuplet } from '../model';
+import type { ClefSign, Dynamic, Hairpin, KeySignature, LyricSyllable, ScoreEvent, TimeSignature, TupletRatio } from '../model';
 import { parsePitch } from '../pitch';
 import type { Pitch } from '../pitch';
 import { CLEFS, LETTER_DURATION, textToKey } from './shared';
@@ -154,7 +154,24 @@ export function parseNotation(text: string): ParseResult {
       const events: ParsedEvent[] = [];
       let dynamic: Dynamic | undefined;
       let hairpin: Hairpin | undefined;
+      let tuplet: { ratio: TupletRatio; members: ParsedEvent[] } | undefined;
       for (const token of m[2]!.match(TOKEN) ?? []) {
+        // Tuplets: `3:2<` opens a group (3 notes in the time of 2), `>` closes it. Durations inside are written values.
+        const open = /^(\d+):(\d+)<$/.exec(token);
+        if (open) {
+          const ratio = { actual: Number(open[1]), normal: Number(open[2]) };
+          if (tuplet) errors.push(`m${current.number} ${label}: tuplets cannot be nested ('${token}' inside an open tuplet)`);
+          else if (!isSupportedTuplet(ratio)) errors.push(`m${current.number} ${label}: tuplet ${ratio.actual}:${ratio.normal} is not supported (use e.g. 3:2, 5:4, 6:4, 2:3, 4:3)`);
+          else tuplet = { ratio, members: [] };
+          continue;
+        }
+        if (token === '>') {
+          if (!tuplet) errors.push(`m${current.number} ${label}: '>' closes a tuplet that was not opened`);
+          else if (tuplet.members.length === 0) errors.push(`m${current.number} ${label}: empty tuplet`);
+          else tuplet.members.at(-1)!.tupletStop = true;
+          tuplet = undefined;
+          continue;
+        }
         // Marks like `!mf`, `!cresc`, `!dim`, `!end` apply to the next event in the voice.
         if (token.startsWith('!')) {
           const name = token.slice(1);
@@ -172,9 +189,15 @@ export function parseNotation(text: string): ParseResult {
           if (hairpin) e.hairpin = hairpin;
           dynamic = undefined;
           hairpin = undefined;
+          if (tuplet) {
+            e.tuplet = tuplet.ratio;
+            if (tuplet.members.length === 0) e.tupletStart = true;
+            tuplet.members.push(e);
+          }
           events.push(e);
         }
       }
+      if (tuplet) errors.push(`m${current.number} ${label}: tuplet '${tuplet.ratio.actual}:${tuplet.ratio.normal}<' is never closed with '>'`);
       if (dynamic || hairpin) errors.push(`m${current.number} ${label}: a !mark at the end of the bar has no note to attach to`);
       current.voices.push({ label, events });
     } else {

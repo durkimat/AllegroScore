@@ -1,6 +1,6 @@
-import { TICKS_PER_QUARTER, durationTicks } from '../duration';
+import { TICKS_PER_QUARTER } from '../duration';
 import type { Duration } from '../duration';
-import { parseVoiceKey, findPart } from '../model';
+import { eventTicks, parseVoiceKey, findPart } from '../model';
 import type { ClefSign, Score, ScoreEvent } from '../model';
 import { escapeXml } from './xml';
 
@@ -62,7 +62,7 @@ export function writeMusicXml(score: Score): string {
       voices.forEach((v, vi) => {
         if (vi > 0) {
           const prev = voices[vi - 1]!;
-          const total = prev.events.reduce((s, e) => s + durationTicks(e.duration), 0);
+          const total = prev.events.reduce((s, e) => s + eventTicks(e), 0);
           out.push(`<backup><duration>${total}</duration></backup>`);
         }
         const staffTag = findPart(score, part.id).staves.length > 1 ? `<staff>${v.ref.staff + 1}</staff>` : '';
@@ -92,17 +92,19 @@ function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string): string[] 
 }
 
 function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string): string[] {
-  const common = (d: Duration) =>
-    `<duration>${durationTicks(d)}</duration>`;
-  const typeAndDots = `<type>${TYPE[e.duration.base]}</type>${'<dot/>'.repeat(e.duration.dots)}`;
+  const common = () => `<duration>${eventTicks(e)}</duration>`;
+  const timeMod = e.tuplet ? `<time-modification><actual-notes>${e.tuplet.actual}</actual-notes><normal-notes>${e.tuplet.normal}</normal-notes></time-modification>` : '';
+  const typeAndDots = `<type>${TYPE[e.duration.base]}</type>${'<dot/>'.repeat(e.duration.dots)}${timeMod}`;
+  const tupletMarks = `${e.tupletStop ? '<tuplet type="stop" number="1"/>' : ''}${e.tupletStart ? '<tuplet type="start" number="1" bracket="yes"/>' : ''}`;
   if (e.pitches.length === 0) {
-    return [`<note id="${escapeXml(e.id)}"><rest/>${common(e.duration)}<voice>${voiceNo}</voice>${typeAndDots}${staffTag}</note>`];
+    const restNotations = tupletMarks ? `<notations>${tupletMarks}</notations>` : '';
+    return [`<note id="${escapeXml(e.id)}"><rest/>${common()}<voice>${voiceNo}</voice>${typeAndDots}${staffTag}${restNotations}</note>`];
   }
   return e.pitches.map((p, i) => {
     const id = i === 0 ? e.id : `${e.id}-c${i}`;
     const alter = p.alter !== 0 ? `<alter>${p.alter}</alter>` : '';
     const tie = e.tieToNext ? '<tie type="start"/>' : '';
-    const marks = [e.tieToNext ? '<tied type="start"/>' : '', i === 0 && e.slurStop ? '<slur type="stop" number="1"/>' : '', i === 0 && e.slurStart ? '<slur type="start" number="1"/>' : ''].join('');
+    const marks = [e.tieToNext ? '<tied type="start"/>' : '', i === 0 && e.slurStop ? '<slur type="stop" number="1"/>' : '', i === 0 && e.slurStart ? '<slur type="start" number="1"/>' : '', i === 0 ? tupletMarks : ''].join('');
     const notations = marks ? `<notations>${marks}</notations>` : '';
     const lyrics =
       i === 0
@@ -110,6 +112,6 @@ function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string): string[] 
             .map(([verse, l]) => `<lyric number="${verse}"><syllabic>${l.syllabic}</syllabic><text>${escapeXml(l.text)}</text>${l.melisma ? '<extend/>' : ''}</lyric>`)
             .join('')
         : '';
-    return `<note id="${escapeXml(id)}">${i > 0 ? '<chord/>' : ''}<pitch><step>${p.step}</step>${alter}<octave>${p.octave}</octave></pitch>${common(e.duration)}${tie}<voice>${voiceNo}</voice>${typeAndDots}${staffTag}${notations}${lyrics}</note>`;
+    return `<note id="${escapeXml(id)}">${i > 0 ? '<chord/>' : ''}<pitch><step>${p.step}</step>${alter}<octave>${p.octave}</octave></pitch>${common()}${tie}<voice>${voiceNo}</voice>${typeAndDots}${staffTag}${notations}${lyrics}</note>`;
   });
 }

@@ -80,7 +80,9 @@ Examples: `E5q`, `Bb3e.`, `F#4h~`, `Rq` (quarter rest), `Rw` (whole rest).
 
 **Dynamics:** `!pp !p !mp !mf !f !ff !fp !sfz` and `!cresc`/`!dim` hairpins as standalone tokens, applying from that point.
 
-**Reserved for later (do not emit):** tuplets (`3:2{...}`), grace notes, articulations (`'` staccato, `>` accent),
+**Tuplets:** `3:2< D5e E5e F5e >` — `a:n<` opens a group of `a` notes in the time of `n` (3:2, 5:4, 6:4, 2:3, 4:3 supported), `>` closes it. Durations inside are the *written* values; bar sums use the sounding length. Groups cannot nest.
+
+**Reserved for later (do not emit):** grace notes, articulations (`'` staccato, `>` accent),
 repeats, ornaments, pedal, chord symbols.
 
 **Analysis lines (optional, ignored by the score):** `% I  V6  vi  IV` is a harmony annotation line under a measure's voices.

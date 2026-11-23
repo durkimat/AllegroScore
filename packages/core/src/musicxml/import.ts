@@ -3,8 +3,8 @@ import type { Dots, Duration, DurationBase } from '../duration';
 import type { IdGenerator } from '../ids';
 import { isValidId } from '../ids';
 import type { ClefSign, KeySignature, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature } from '../model';
-import { isDynamic, voiceKey } from '../model';
-import type { Dynamic, Hairpin } from '../model';
+import { isDynamic, isSupportedTuplet, voiceKey } from '../model';
+import type { Dynamic, Hairpin, TupletRatio } from '../model';
 import { isStep } from '../pitch';
 import type { Pitch } from '../pitch';
 import { child, childText, childrenNamed, parseXml } from './xml';
@@ -209,14 +209,11 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           continue;
         }
         for (const c of el.children) {
-          if (c.name === 'time-modification') {
-            throw new MusicXmlImportError(`Tuplets are not supported yet (part ${partId}, measure ${measureNo})`);
-          }
           if (c.name === 'notations') {
             for (const n of c.children) {
               if (n.name === 'slur') {
                 if (Number(n.attrs.number ?? 1) > 1) warnOnce('simplified', 'Nested or overlapping slurs are simplified to one level', partId, measureNo);
-              } else if (n.name !== 'tied') {
+              } else if (n.name !== 'tied' && n.name !== 'tuplet') {
                 warnOnce('ignored-element', `Notation <${n.name}> (articulations, ornaments, ...) is not imported yet`, partId, measureNo);
               }
             }
@@ -244,7 +241,16 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
 
         const rawDuration = Number(childText(el, 'duration'));
         const ticks = (rawDuration * TICKS_PER_QUARTER) / divisions;
-        const duration = TICKS_TO_DURATION.get(ticks);
+        const tm = child(el, 'time-modification');
+        let tuplet: TupletRatio | undefined;
+        if (tm) {
+          tuplet = { actual: Number(childText(tm, 'actual-notes')), normal: Number(childText(tm, 'normal-notes')) };
+          if (!isSupportedTuplet(tuplet)) {
+            throw new MusicXmlImportError(`Unsupported tuplet ${tuplet.actual}:${tuplet.normal} (part ${partId}, measure ${measureNo})`);
+          }
+        }
+        const writtenTicks = tuplet ? (ticks * tuplet.actual) / tuplet.normal : ticks;
+        const duration = TICKS_TO_DURATION.get(writtenTicks);
         if (!Number.isFinite(ticks) || !duration) {
           throw new MusicXmlImportError(`Unsupported duration ${rawDuration}/${divisions} quarter notes (part ${partId}, measure ${measureNo})`);
         }
@@ -269,9 +275,16 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           if (child(lyric, 'extend')) l.melisma = true;
           event.lyrics[verse] = l;
         }
-        for (const n of childrenNamed(child(el, 'notations') ?? { children: [] } as unknown as El, 'slur')) {
-          if (n.attrs.type === 'start') event.slurStart = true;
-          if (n.attrs.type === 'stop') event.slurStop = true;
+        if (tuplet) event.tuplet = tuplet;
+        const notations = child(el, 'notations');
+        for (const n of notations?.children ?? []) {
+          if (n.name === 'slur') {
+            if (n.attrs.type === 'start') event.slurStart = true;
+            if (n.attrs.type === 'stop') event.slurStop = true;
+          } else if (n.name === 'tuplet') {
+            if (n.attrs.type === 'start') event.tupletStart = true;
+            if (n.attrs.type === 'stop') event.tupletStop = true;
+          }
         }
         // Attach every pending dynamic/hairpin for this staff (and voice, when the direction names one).
         for (let i = pending.length - 1; i >= 0; i--) {

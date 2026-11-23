@@ -124,8 +124,8 @@ describe('MusicXML import of external files', () => {
   it('fails loudly on things it cannot represent', () => {
     const wrap = (note: string, extra = '') =>
       `<score-partwise version="3.1"><part-list><score-part id="P1"><part-name>V</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>3</divisions></attributes>${note}${extra}</measure></part></score-partwise>`;
-    const triplet = wrap('<note><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification></note>');
-    expect(() => parseMusicXml(triplet, createSequentialIds())).toThrow(/Tuplets/);
+    const septuplet = wrap('<note><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><type>eighth</type><time-modification><actual-notes>7</actual-notes><normal-notes>4</normal-notes></time-modification></note>');
+    expect(() => parseMusicXml(septuplet, createSequentialIds())).toThrow(/Unsupported tuplet 7:4/);
     const odd = wrap('<note><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration><type>quarter</type></note>');
     expect(() => parseMusicXml(odd, createSequentialIds())).toThrow(MusicXmlImportError);
     expect(() => parseMusicXml('<score-timewise/>', createSequentialIds())).toThrow(/Timewise/);

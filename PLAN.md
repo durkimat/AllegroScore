@@ -58,6 +58,7 @@ Key design rules:
   - [x] `packages/render`: Verovio engine + Worker protocol (`WorkerBackend`, `worker.ts`), content-addressed LRU render cache with in-flight de-duplication, focus slices (`sliceScore`). Proposal previews are cached like any score. Page-level cache for now; per-system cache with frozen breaks still to do. 12 tests.
   - [x] Browser side: render Worker wired into the app, hit-testing and selection overlay, proposal colouring by diff, focus view, phone bottom sheet. Verified by `e2e/` (15 checks in headless Chromium).
   - Known: the Worker bundle is ~8 MB because Verovio's WASM is inlined (needs lazy/streamed loading); focus view is a first cut; no note entry yet.
+  - [x] Notation gap 2: tuplets (3:2, 5:4, 6:4, 2:3, 4:3; written duration + ratio, bar sums by sounding length; MusicXML time-modification; renders in Verovio). 83 tests.
   - [x] Notation gap 1: dynamics, hairpins and slurs (model, MusicXML in/out, notation, diff, renders in Verovio). 71 tests total.
 - `ai`: [x] provider interface, `askProf` (validate, one retry with errors, report failures), scripted Gloria demo provider. Real LLM provider and technique retrieval are M4/M5.
 - **First vertical slice (done):** open the choir score, select Soprano 1 bars 5-6, ask Prof, preview three options in colour on the real score, accept as one undo step, undo. Prof is scripted for now.

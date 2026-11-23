@@ -1,3 +1,4 @@
+import { durationTicks } from './duration';
 import type { Duration } from './duration';
 import type { Pitch } from './pitch';
 
@@ -30,6 +31,12 @@ export const isDynamic = (v: string): v is Dynamic => (DYNAMICS as readonly stri
 export const HAIRPINS = ['cresc', 'dim', 'stop'] as const;
 export type Hairpin = (typeof HAIRPINS)[number];
 
+/** A tuplet ratio: `actual` notes in the time of `normal` (3:2 = triplet, 5:4 = quintuplet). */
+export interface TupletRatio {
+  actual: number;
+  normal: number;
+}
+
 /** A note, chord or rest. `pitches` empty means rest. */
 export interface ScoreEvent {
   id: string;
@@ -44,6 +51,23 @@ export interface ScoreEvent {
   /** A slur starts on / ends on this event. (One level of slurs; nested slurs are simplified on import with a warning.) */
   slurStart?: boolean;
   slurStop?: boolean;
+  /** Set on every member of a tuplet. `duration` is the written value; the sounding length is scaled by normal/actual. */
+  tuplet?: TupletRatio;
+  /** First and last member of a tuplet bracket. */
+  tupletStart?: boolean;
+  tupletStop?: boolean;
+}
+
+/** Tuplet ratios whose members have a whole number of ticks at every supported written duration. */
+export function isSupportedTuplet(t: TupletRatio): boolean {
+  if (!Number.isInteger(t.actual) || !Number.isInteger(t.normal) || t.actual < 2 || t.normal < 1 || t.actual === t.normal) return false;
+  return (['whole', 'half', 'quarter', 'eighth', '16th', '32nd'] as const).every((base) => (durationTicks({ base, dots: 0 }) * t.normal) % t.actual === 0);
+}
+
+/** Sounding length of an event in ticks, taking any tuplet into account. */
+export function eventTicks(e: Pick<ScoreEvent, 'duration' | 'tuplet'>): number {
+  const written = durationTicks(e.duration);
+  return e.tuplet ? (written * e.tuplet.normal) / e.tuplet.actual : written;
 }
 
 export interface Staff {

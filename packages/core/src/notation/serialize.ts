@@ -1,5 +1,4 @@
-import { durationTicks } from '../duration';
-import { keyAt, tempoAt, timeAt, voiceKey } from '../model';
+import { eventTicks, keyAt, tempoAt, timeAt, voiceKey } from '../model';
 import type { LyricSyllable, Score, ScoreEvent } from '../model';
 import { pitchToString } from '../pitch';
 import type { StaffRef } from '../selection';
@@ -45,7 +44,9 @@ export function eventToText(e: ScoreEvent): string {
     const lyr = lyricsToText(e.lyrics);
     body = e.pitches.length === 1 ? `${pitchToString(e.pitches[0]!)}${d}${tie}${lyr}` : `[${e.pitches.map(pitchToString).join(' ')}]${d}${tie}${lyr}`;
   }
-  return `${marks ? marks + ' ' : ''}${open}${body}${close}`;
+  const text = `${marks ? marks + ' ' : ''}${open}${body}${close}`;
+  const opener = e.tuplet && e.tupletStart ? `${e.tuplet.actual}:${e.tuplet.normal}< ` : '';
+  return `${opener}${text}${e.tuplet && e.tupletStop ? ' >' : ''}`;
 }
 
 /** Serialises a range of the score into the notation sent to the AI (and shown nowhere else). */
@@ -94,4 +95,4 @@ export function serializeNotation(score: Score, options: SerializeOptions): stri
 }
 
 /** Total ticks of an event list (exported for callers that build prompts or checks). */
-export const eventsTicks = (events: ScoreEvent[]): number => events.reduce((s, e) => s + durationTicks(e.duration), 0);
+export const eventsTicks = (events: ScoreEvent[]): number => events.reduce((s, e) => s + eventTicks(e), 0);

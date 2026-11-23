@@ -83,6 +83,17 @@ describe('rendering marks', () => {
     expect(out.svg).toMatch(/class="hairpin"/);
     expect(out.svg).toMatch(/class="slur"/);
   });
+
+  it('renders a triplet bracket', async () => {
+    const score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 1 }, createSequentialIds());
+    const range = { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'S1', staff: 0 }] };
+    const r = applyNotation(score, '#allegro 0.2\nm1\nS1: 3:2< C5q D5q E5q > G5h', { nextId: createSequentialIds(100), range });
+    expect(r.errors).toEqual([]);
+    const doc = new ScoreDocument(score);
+    doc.execute({ type: 'batch', commands: r.commands });
+    const out = await new ScoreRenderer(countingBackend().backend).render(doc.score);
+    expect(out.svg).toMatch(/class="tuplet"/);
+  });
 });
 
 describe('ScoreRenderer caching', () => {
