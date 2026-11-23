@@ -51,7 +51,8 @@ Key design rules:
 ### M1 - A usable melody editor (about 2-3 months)
 - `core`: model, commands, undo, MusicXML import/export with stable IDs, unit tests.
   - [x] Model (parts, staves, voices, events, lyrics), immutable commands incl. atomic batch, undo/redo document, selection, measure-duration validation, 16 tests.
-  - [ ] MusicXML import/export with stable IDs; AI notation parser/serialiser; proposals.
+  - [x] MusicXML import/export (partwise; IDs, voices, chords, ties, lyrics, key/time/clef/tempo) with warnings for ignored content and errors for tuplets/odd rhythms. Verified: exported choir fixture renders in Verovio with IDs intact. Not yet: compressed `.mxl`, dynamics, slurs, tuplets.
+  - [ ] AI notation parser/serialiser; proposals.
 - `render`: Verovio in a Worker, scrolling/zoom, click to select, cursor, colour overrides.
 - `app`: keyboard note entry (pitch, duration, rest, accidental, tie, voices), copy/paste, transpose.
 - **Selection model** in `core` (ranges of bars x parts, including empty bars) and in the UI. Prof is driven by it, so it

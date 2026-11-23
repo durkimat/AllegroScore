@@ -1,0 +1,100 @@
+import { TICKS_PER_QUARTER, durationTicks } from '../duration';
+import type { Duration } from '../duration';
+import { parseVoiceKey, findPart } from '../model';
+import type { ClefSign, Score, ScoreEvent } from '../model';
+import { escapeXml } from './xml';
+
+const CLEF: Record<ClefSign, { sign: string; line: number; octave?: number }> = {
+  treble: { sign: 'G', line: 2 },
+  bass: { sign: 'F', line: 4 },
+  alto: { sign: 'C', line: 3 },
+  tenor: { sign: 'C', line: 4 },
+  treble8vb: { sign: 'G', line: 2, octave: -1 },
+  treble8va: { sign: 'G', line: 2, octave: 1 },
+  percussion: { sign: 'percussion', line: 2 },
+};
+
+const TYPE: Record<Duration['base'], string> = { whole: 'whole', half: 'half', quarter: 'quarter', eighth: 'eighth', '16th': '16th', '32nd': '32nd' };
+
+/** MusicXML voice number for a model voice: staff 0 -> 1..4, staff 1 -> 5..8 (the common convention for piano). */
+export const xmlVoiceNumber = (staff: number, voice: number): number => staff * 4 + voice;
+
+/**
+ * Writes a score as MusicXML 3.1 (partwise). Divisions are 960 per quarter, so durations are exact.
+ * Event IDs are written as `id` attributes on notes so they survive a round trip through the renderer.
+ * Empty measures are written as empty `<measure>` elements.
+ */
+export function writeMusicXml(score: Score): string {
+  const out: string[] = [];
+  out.push('<?xml version="1.0" encoding="UTF-8"?>');
+  out.push('<score-partwise version="3.1">');
+  out.push(`<work><work-title>${escapeXml(score.title)}</work-title></work>`);
+  out.push('<part-list>');
+  for (const p of score.parts) out.push(`<score-part id="${escapeXml(p.id)}"><part-name>${escapeXml(p.name)}</part-name></score-part>`);
+  out.push('</part-list>');
+
+  for (const part of score.parts) {
+    out.push(`<part id="${escapeXml(part.id)}">`);
+    score.measures.forEach((measure, mi) => {
+      out.push(`<measure number="${mi + 1}" id="${escapeXml(measure.id)}">`);
+      const attrs: string[] = [];
+      if (mi === 0) attrs.push(`<divisions>${TICKS_PER_QUARTER}</divisions>`);
+      if (measure.key) attrs.push(`<key><fifths>${measure.key.fifths}</fifths><mode>${measure.key.mode}</mode></key>`);
+      if (measure.time) attrs.push(`<time><beats>${measure.time.beats}</beats><beat-type>${measure.time.beatType}</beat-type></time>`);
+      if (mi === 0) {
+        if (part.staves.length > 1) attrs.push(`<staves>${part.staves.length}</staves>`);
+        part.staves.forEach((staff, si) => {
+          const c = CLEF[staff.clef];
+          const number = part.staves.length > 1 ? ` number="${si + 1}"` : '';
+          attrs.push(`<clef${number}><sign>${c.sign}</sign><line>${c.line}</line>${c.octave ? `<clef-octave-change>${c.octave}</clef-octave-change>` : ''}</clef>`);
+        });
+      }
+      if (attrs.length) out.push(`<attributes>${attrs.join('')}</attributes>`);
+      if (measure.tempo) {
+        out.push(`<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${measure.tempo.bpm}</per-minute></metronome></direction-type><sound tempo="${measure.tempo.bpm}"/></direction>`);
+      }
+
+      // Voices belonging to this part, in staff then voice order; backup between them to return to the bar start.
+      const voices = Object.entries(measure.voices)
+        .map(([key, events]) => ({ ref: parseVoiceKey(key), events }))
+        .filter((v) => v.ref.part === part.id && v.events.length > 0)
+        .sort((a, b) => a.ref.staff - b.ref.staff || a.ref.voice - b.ref.voice);
+      voices.forEach((v, vi) => {
+        if (vi > 0) {
+          const prev = voices[vi - 1]!;
+          const total = prev.events.reduce((s, e) => s + durationTicks(e.duration), 0);
+          out.push(`<backup><duration>${total}</duration></backup>`);
+        }
+        const staffTag = findPart(score, part.id).staves.length > 1 ? `<staff>${v.ref.staff + 1}</staff>` : '';
+        const voiceNo = xmlVoiceNumber(v.ref.staff, v.ref.voice);
+        for (const e of v.events) out.push(...writeEvent(e, voiceNo, staffTag));
+      });
+      out.push('</measure>');
+    });
+    out.push('</part>');
+  }
+  out.push('</score-partwise>');
+  return out.join('\n');
+}
+
+function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string): string[] {
+  const common = (d: Duration) =>
+    `<duration>${durationTicks(d)}</duration>`;
+  const typeAndDots = `<type>${TYPE[e.duration.base]}</type>${'<dot/>'.repeat(e.duration.dots)}`;
+  if (e.pitches.length === 0) {
+    return [`<note id="${escapeXml(e.id)}"><rest/>${common(e.duration)}<voice>${voiceNo}</voice>${typeAndDots}${staffTag}</note>`];
+  }
+  return e.pitches.map((p, i) => {
+    const id = i === 0 ? e.id : `${e.id}-c${i}`;
+    const alter = p.alter !== 0 ? `<alter>${p.alter}</alter>` : '';
+    const tie = e.tieToNext ? '<tie type="start"/>' : '';
+    const notations = e.tieToNext ? '<notations><tied type="start"/></notations>' : '';
+    const lyrics =
+      i === 0
+        ? Object.entries(e.lyrics)
+            .map(([verse, l]) => `<lyric number="${verse}"><syllabic>${l.syllabic}</syllabic><text>${escapeXml(l.text)}</text>${l.melisma ? '<extend/>' : ''}</lyric>`)
+            .join('')
+        : '';
+    return `<note id="${escapeXml(id)}">${i > 0 ? '<chord/>' : ''}<pitch><step>${p.step}</step>${alter}<octave>${p.octave}</octave></pitch>${common(e.duration)}${tie}<voice>${voiceNo}</voice>${typeAndDots}${staffTag}${notations}${lyrics}</note>`;
+  });
+}

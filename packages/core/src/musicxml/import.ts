@@ -1,0 +1,276 @@
+import { TICKS_PER_QUARTER, durationTicks } from '../duration';
+import type { Dots, Duration, DurationBase } from '../duration';
+import type { IdGenerator } from '../ids';
+import { isValidId } from '../ids';
+import type { ClefSign, KeySignature, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature } from '../model';
+import { voiceKey } from '../model';
+import { isStep } from '../pitch';
+import type { Pitch } from '../pitch';
+import { child, childText, childrenNamed, parseXml } from './xml';
+import type { El } from './xml';
+
+export interface ImportWarning {
+  /** Short machine-readable category, e.g. `ignored-element`. */
+  code: string;
+  message: string;
+  /** Where in the score: part id and 1-based measure number when known. */
+  part?: string;
+  measure?: number;
+}
+
+export class MusicXmlImportError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'MusicXmlImportError';
+  }
+}
+
+export interface ImportResult {
+  score: Score;
+  /** Things in the file that the model cannot represent (yet) and were therefore dropped. Never silent. */
+  warnings: ImportWarning[];
+}
+
+const BASES: DurationBase[] = ['whole', 'half', 'quarter', 'eighth', '16th', '32nd'];
+const DOTS: Dots[] = [0, 1, 2];
+const TICKS_TO_DURATION = new Map<number, Duration>();
+for (const base of BASES) for (const dots of DOTS) TICKS_TO_DURATION.set(durationTicks({ base, dots }), { base, dots });
+
+/** Measure-level elements we knowingly do not import yet; each kind produces one warning per part. */
+const IGNORED_MEASURE_ELEMENTS = new Set(['direction', 'harmony', 'barline', 'print', 'figured-bass', 'grouping', 'link', 'bookmark']);
+
+function clefFrom(el: El | undefined): ClefSign {
+  if (!el) return 'treble';
+  const sign = childText(el, 'sign');
+  const octave = Number(childText(el, 'clef-octave-change') ?? 0);
+  if (sign === 'G') return octave < 0 ? 'treble8vb' : octave > 0 ? 'treble8va' : 'treble';
+  if (sign === 'F') return 'bass';
+  if (sign === 'C') return childText(el, 'line') === '4' ? 'tenor' : 'alto';
+  if (sign === 'percussion') return 'percussion';
+  return 'treble';
+}
+
+/**
+ * Imports partwise MusicXML into the score model.
+ * - Supported: parts, staves, voices, notes, chords, rests, ties, dots, lyrics, key/time/clef, tempo (`<sound tempo>`).
+ * - Unsupported content is reported in `warnings`. Rhythms that cannot be represented (tuplets, odd durations) are an error:
+ *   the import fails loudly rather than corrupting the rhythm.
+ * - Compressed `.mxl` must be unzipped by the caller first.
+ */
+export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
+  const root = parseXml(xml);
+  if (root.name === 'score-timewise') throw new MusicXmlImportError('Timewise MusicXML is not supported; export as partwise');
+  if (root.name !== 'score-partwise') throw new MusicXmlImportError(`Expected <score-partwise>, found <${root.name}>`);
+
+  const warnings: ImportWarning[] = [];
+  const warned = new Set<string>();
+  const warnOnce = (code: string, message: string, part?: string, measure?: number) => {
+    const key = `${code}|${part ?? ''}|${message}`;
+    if (warned.has(key)) return;
+    warned.add(key);
+    const w: ImportWarning = { code, message };
+    if (part !== undefined) w.part = part;
+    if (measure !== undefined) w.measure = measure;
+    warnings.push(w);
+  };
+
+  const partNames = new Map<string, string>();
+  const partList = child(root, 'part-list');
+  if (!partList) throw new MusicXmlImportError('Missing <part-list>');
+  for (const sp of childrenNamed(partList, 'score-part')) {
+    const id = sp.attrs.id;
+    if (!id) throw new MusicXmlImportError('<score-part> without id');
+    partNames.set(id, childText(sp, 'part-name') ?? id);
+  }
+  const xmlParts = childrenNamed(root, 'part');
+  if (xmlParts.length === 0) throw new MusicXmlImportError('Score has no <part> elements');
+  const measureCount = Math.max(...xmlParts.map((p) => childrenNamed(p, 'measure').length));
+  if (measureCount === 0) throw new MusicXmlImportError('Score has no measures');
+
+  const measures: Measure[] = Array.from({ length: measureCount }, () => ({ id: '', voices: {} }));
+  const parts: Part[] = [];
+  const usedIds = new Set<string>();
+  const takeId = (candidate: string | undefined, kind: Parameters<IdGenerator>[0]): string => {
+    if (candidate && isValidId(candidate) && !usedIds.has(candidate)) {
+      usedIds.add(candidate);
+      return candidate;
+    }
+    let id = nextId(kind);
+    while (usedIds.has(id)) id = nextId(kind);
+    usedIds.add(id);
+    return id;
+  };
+
+  const tempo = (el: El | undefined) => (el?.attrs.tempo ? Number(el.attrs.tempo) : undefined);
+
+  xmlParts.forEach((xp, partIndex) => {
+    const partId = xp.attrs.id;
+    if (!partId) throw new MusicXmlImportError('<part> without id');
+    if (!partNames.has(partId)) throw new MusicXmlImportError(`<part id="${partId}"> is not declared in <part-list>`);
+    const xmlMeasures = childrenNamed(xp, 'measure');
+
+    // Pass 1: staves/clefs from the first measure's attributes.
+    let staffCount = 1;
+    const clefs = new Map<number, ClefSign>();
+    for (const m of xmlMeasures) {
+      for (const attr of childrenNamed(m, 'attributes')) {
+        const s = childText(attr, 'staves');
+        if (s) staffCount = Math.max(staffCount, Number(s));
+        for (const c of childrenNamed(attr, 'clef')) {
+          const n = Number(c.attrs.number ?? 1) - 1;
+          if (!clefs.has(n)) clefs.set(n, clefFrom(c));
+        }
+      }
+      if (clefs.size > 0) break;
+    }
+    parts.push({
+      id: partId,
+      name: partNames.get(partId)!,
+      staves: Array.from({ length: staffCount }, (_, i) => ({ id: `${partId}.${i}`, clef: clefs.get(i) ?? 'treble' })),
+    });
+
+    // Voice number mapping per staff (see xmlVoiceNumber): use convention if the file follows it, else rank.
+    const voiceMap = buildVoiceMap(xmlMeasures);
+
+    let divisions = 0;
+    xmlMeasures.forEach((xm, mi) => {
+      const target = measures[mi]!;
+      if (partIndex === 0) target.id = takeId(xm.attrs.id, 'measure');
+      const measureNo = mi + 1;
+
+      for (const el of xm.children) {
+        if (el.name === 'attributes') {
+          const d = childText(el, 'divisions');
+          if (d) divisions = Number(d);
+          const key = child(el, 'key');
+          if (key && partIndex === 0) {
+            const fifths = Number(childText(key, 'fifths') ?? 0);
+            const mode = childText(key, 'mode') === 'minor' ? 'minor' : 'major';
+            target.key = { fifths, mode } satisfies KeySignature;
+          }
+          const time = child(el, 'time');
+          if (time && partIndex === 0) {
+            target.time = { beats: Number(childText(time, 'beats')), beatType: Number(childText(time, 'beat-type')) } satisfies TimeSignature;
+          }
+        } else if (el.name === 'direction') {
+          const bpm = tempo(child(el, 'sound'));
+          if (bpm && partIndex === 0) target.tempo = { bpm, beatUnit: 'quarter' };
+          else if (!bpm) warnOnce('ignored-element', 'Directions (dynamics, text, etc.) are not imported yet', partId, measureNo);
+        } else if (IGNORED_MEASURE_ELEMENTS.has(el.name)) {
+          warnOnce('ignored-element', `<${el.name}> is not imported yet`, partId, measureNo);
+        }
+      }
+
+      // Notes: track the previous event per voice for chords.
+      const lastByVoice = new Map<string, ScoreEvent>();
+      for (const el of xm.children) {
+        if (el.name === 'forward') warnOnce('ignored-element', '<forward> (invisible spacing) is not imported', partId, measureNo);
+        if (el.name !== 'note') continue;
+        if (!divisions) throw new MusicXmlImportError(`Missing <divisions> before first note (part ${partId}, measure ${measureNo})`);
+        if (child(el, 'grace')) {
+          warnOnce('ignored-element', 'Grace notes are not imported yet', partId, measureNo);
+          continue;
+        }
+        for (const c of el.children) {
+          if (c.name === 'time-modification') {
+            throw new MusicXmlImportError(`Tuplets are not supported yet (part ${partId}, measure ${measureNo})`);
+          }
+          if (c.name === 'notations') {
+            for (const n of c.children) {
+              if (n.name !== 'tied') warnOnce('ignored-element', `Notation <${n.name}> (slurs, articulations, ...) is not imported yet`, partId, measureNo);
+            }
+          }
+        }
+
+        const staff = Number(childText(el, 'staff') ?? 1) - 1;
+        if (staff < 0 || staff >= staffCount) throw new MusicXmlImportError(`Note on unknown staff ${staff + 1} (part ${partId}, measure ${measureNo})`);
+        const xmlVoice = childText(el, 'voice') ?? '1';
+        const voice = voiceMap.get(`${staff}:${xmlVoice}`) ?? 1;
+        const key = voiceKey({ part: partId, staff, voice });
+
+        const isChord = Boolean(child(el, 'chord'));
+        const pitchEl = child(el, 'pitch');
+        const pitch = pitchEl ? readPitch(pitchEl, partId, measureNo) : undefined;
+        const tieStart = childrenNamed(el, 'tie').some((t) => t.attrs.type === 'start');
+
+        if (isChord) {
+          const prev = lastByVoice.get(key);
+          if (!prev || !pitch) throw new MusicXmlImportError(`<chord/> without a preceding note (part ${partId}, measure ${measureNo})`);
+          prev.pitches.push(pitch);
+          if (tieStart !== prev.tieToNext) warnOnce('partial-tie', 'Chords with only some notes tied are imported with the first note\'s tie', partId, measureNo);
+          continue;
+        }
+
+        const rawDuration = Number(childText(el, 'duration'));
+        const ticks = (rawDuration * TICKS_PER_QUARTER) / divisions;
+        const duration = TICKS_TO_DURATION.get(ticks);
+        if (!Number.isFinite(ticks) || !duration) {
+          throw new MusicXmlImportError(`Unsupported duration ${rawDuration}/${divisions} quarter notes (part ${partId}, measure ${measureNo})`);
+        }
+
+        const event: ScoreEvent = {
+          id: takeId(el.attrs.id, pitch ? 'note' : 'rest'),
+          duration,
+          pitches: pitch ? [pitch] : [],
+          tieToNext: tieStart,
+          lyrics: {},
+        };
+        for (const lyric of childrenNamed(el, 'lyric')) {
+          const verse = Number(lyric.attrs.number ?? 1);
+          if (!Number.isInteger(verse) || verse < 1) {
+            warnOnce('ignored-element', `Lyric with non-numeric verse '${lyric.attrs.number}' is not imported`, partId, measureNo);
+            continue;
+          }
+          const text = childText(lyric, 'text');
+          if (text === undefined) continue;
+          const syllabic = (childText(lyric, 'syllabic') ?? 'single') as LyricSyllable['syllabic'];
+          const l: LyricSyllable = { text, syllabic };
+          if (child(lyric, 'extend')) l.melisma = true;
+          event.lyrics[verse] = l;
+        }
+        (target.voices[key] ??= []).push(event);
+        lastByVoice.set(key, event);
+      }
+    });
+  });
+
+  for (const m of measures) if (!m.id) m.id = takeId(undefined, 'measure');
+  const work = child(root, 'work');
+  const title = (work ? childText(work, 'work-title') : undefined) ?? childText(root, 'movement-title') ?? 'Untitled';
+  const score: Score = { id: takeId(undefined, 'part'), title, parts, measures };
+  return { score, warnings };
+}
+
+function readPitch(el: El, part: string, measure: number): Pitch {
+  const step = childText(el, 'step') ?? '';
+  const octave = Number(childText(el, 'octave'));
+  const alter = Number(childText(el, 'alter') ?? 0);
+  if (!isStep(step) || !Number.isInteger(octave) || !Number.isInteger(alter)) {
+    // Microtonal alter (e.g. 0.5) is not representable.
+    throw new MusicXmlImportError(`Unsupported pitch '${step}' alter=${childText(el, 'alter')} octave=${childText(el, 'octave')} (part ${part}, measure ${measure})`);
+  }
+  return { step, alter, octave };
+}
+
+/**
+ * Maps (staff, xml voice number) to a model voice number (1-based, per staff).
+ * If every voice follows the convention staff*4 + voice, that convention is inverted exactly (round-trips our own export).
+ * Otherwise voices are ranked within each staff by their XML number.
+ */
+function buildVoiceMap(measures: El[]): Map<string, number> {
+  const perStaff = new Map<number, Set<number>>();
+  for (const m of measures) {
+    for (const n of childrenNamed(m, 'note')) {
+      const staff = Number(childText(n, 'staff') ?? 1) - 1;
+      const v = Number(childText(n, 'voice') ?? 1);
+      (perStaff.get(staff) ?? perStaff.set(staff, new Set()).get(staff)!).add(v);
+    }
+  }
+  const result = new Map<string, number>();
+  for (const [staff, voices] of perStaff) {
+    const sorted = [...voices].sort((a, b) => a - b);
+    const conventional = sorted.every((v) => Math.floor((v - 1) / 4) === staff);
+    sorted.forEach((v, rank) => result.set(`${staff}:${v}`, conventional ? ((v - 1) % 4) + 1 : rank + 1));
+  }
+  return result;
+}
