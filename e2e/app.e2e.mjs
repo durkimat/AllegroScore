@@ -802,5 +802,32 @@ await p.waitForTimeout(600);
 check('phone: tapping with the rest tool edits the score or explains why not', await p.evaluate(() => __model.doc.canUndo || !!__model.notice));
 await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-6-phone-entry.png' });
 
+// ---------- Listening test ----------
+const lp = await open({ viewport: { width: 1000, height: 900 } });
+await lp.waitForSelector('.sheet svg', { timeout: 30000 });
+await lp.getByTestId('file-menu').click();
+await lp.getByTestId('file-listening').click();
+check('listening test opens with a start button', await lp.getByTestId('lt-start').isVisible());
+await lp.getByTestId('lt-start').click();
+let trials = 0;
+for (let i = 0; i < 12; i++) {
+  if (await lp.getByTestId('lt-done').count()) break;
+  trials++;
+  check('trial ' + trials + ' has play buttons and next disabled until answered', (await lp.getByTestId('lt-play-A').isVisible()) && (await lp.getByTestId('lt-next').isDisabled()));
+  const isPair = (await lp.getByTestId('lt-tense-A').count()) > 0;
+  if (isPair) { for (const id of ['tense-A', 'finished-A', 'preference-same', 'mood-calm', 'intensity-3']) await lp.getByTestId('lt-' + id).check(); }
+  else {
+    // controls: answer correctly by reading the model-free rule: loudness and height are B, sameness is yes
+    const ids = await lp.locator('[data-testid^="lt-answer-"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
+    await lp.getByTestId(ids.includes('lt-answer-yes') ? 'lt-answer-yes' : 'lt-answer-B').check();
+  }
+  await lp.getByTestId('lt-next').click();
+}
+check('a session of seven trials finishes with a thank-you', trials === 7 && (await lp.getByTestId('lt-done').count()) === 1);
+check('answers are saved in the browser', await lp.evaluate(() => JSON.parse(localStorage.getItem('allegroscore.listening.v1')).length === 1));
+await lp.getByTestId('lt-results').click();
+check('results view lists predictions', (await lp.locator('.lt-table tbody tr').count()) > 0);
+await lp.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-7-listening.png' });
+
 console.log('browser errors:', errs.length ? errs : 'none');
 await b.close();

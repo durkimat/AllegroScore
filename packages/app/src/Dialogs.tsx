@@ -4,6 +4,7 @@ import type { CertaintyLevel, Severity } from '@allegroscore/core';
 import type { ClefSign, IntervalName, MeasurePatch } from '@allegroscore/core';
 import { PAPER_MM } from './model';
 import type { AppModel, PrintSettings } from './model';
+import { ListeningTest } from './ListeningTest';
 
 function Modal({ title, onClose, children, onOk, okLabel = 'Apply' }: { title: string; onClose: () => void; children: React.ReactNode; onOk: () => void; okLabel?: string }) {
   useEffect(() => {
@@ -322,7 +323,17 @@ function ModelDialog({ model }: { model: AppModel }) {
   );
 }
 
+function ListeningDialog({ model }: { model: AppModel }) {
+  const close = () => model.openDialog(null);
+  return (
+    <Modal title="Listening test" onClose={close} onOk={close} okLabel="Done">
+      <ListeningTest onClose={close} />
+    </Modal>
+  );
+}
+
 export function Dialogs({ model }: { model: AppModel }) {
+  if (model.dialog === 'listening') return <ListeningDialog model={model} />;
   if (model.dialog === 'print') return <PrintDialog model={model} />;
   if (model.dialog === 'model') return <ModelDialog model={model} />;
   if (model.dialog === 'checks') return <ChecksDialog model={model} />;

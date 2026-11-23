@@ -19,7 +19,7 @@ export type ViewMode = 'full' | 'focus';
 export type Level = 'learn' | 'compose';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
-export type DialogName = 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | null;
+export type DialogName = 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | null;
 
 export const PAPER_MM = { A4: [210, 297], A3: [297, 420], Letter: [215.9, 279.4] } as const;
 export interface PrintSettings {

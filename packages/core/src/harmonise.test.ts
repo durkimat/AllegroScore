@@ -151,3 +151,27 @@ describe('over many melodies', () => {
     expect(failures).toEqual([]);
   });
 });
+
+describe('forced chords', () => {
+  const phrase = (chords: string[], key: { fifths: number; mode: 'major' | 'minor' }, melody: string) => {
+    const s = applyCommand(withMelody(melody, 2, key), { type: 'setStyle', style: 'chorale' });
+    const h = harmonise(s, { melody: ALL[0]!, targets: TARGETS, fromMeasure: 0, toMeasure: 1, forceChords: chords });
+    if ('error' in h) throw new Error(h.error);
+    return h;
+  };
+
+  it('uses the chords asked for, so two versions of a phrase differ only in harmony', () => {
+    const m = 'm1\nS: E5h F5h\nm2\nS: D5h C5h';
+    const authentic = phrase(['I', 'I', 'IV', 'IV', 'V', 'V', 'I', 'I'], { fifths: 0, mode: 'major' }, m);
+    const deceptive = phrase(['I', 'I', 'IV', 'IV', 'V', 'V', 'vi', 'vi'], { fifths: 0, mode: 'major' }, m);
+    expect(authentic.chords.at(-1)!.roman).toBe('I');
+    expect(deceptive.chords.at(-1)!.roman).toBe('vi');
+  });
+
+  it('writes a Picardy third: a major tonic chord at the end of a minor phrase', () => {
+    const m = 'm1\nS: C5h D5h\nm2\nS: B4h A4h';
+    const h = phrase(['i', 'i', 'iv', 'iv', 'V', 'V', 'I', 'I'], { fifths: 0, mode: 'minor' }, m);
+    expect(h.notation).toMatch(/C#/); // the major third above A
+    expect(h.chords.at(-1)!.roman).toBe('I');
+  });
+});

@@ -61,6 +61,7 @@ export function App({ model }: { model: AppModel }) {
               <button role="menuitem" data-testid="file-save-mxl" onClick={() => model.exportMxl()}>Export standard, compressed (.mxl)</button>
               <button role="menuitem" data-testid="file-midi" onClick={() => model.exportMidiFile()}>Export MIDI</button>
               <button role="menuitem" data-testid="file-setup" onClick={() => model.openDialog('setup')}>Score setup…</button>
+              <button role="menuitem" data-testid="file-listening" onClick={() => model.openDialog('listening')}>Listening test…</button>
               <button role="menuitem" data-testid="file-print" onClick={() => model.openDialog('print')}>Print and parts…</button>
             </div>
           )}

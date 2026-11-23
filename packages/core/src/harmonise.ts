@@ -22,6 +22,12 @@ export interface HarmoniseRequest {
   targets: [StaffRef, StaffRef, StaffRef];
   fromMeasure: number;
   toMeasure: number;
+  /**
+   * Force the chord for each beat that has a melody note, in order, by Roman numeral (`I`, `IV`, `V7`, `vi`, or in minor `i`, `iv`, `V`).
+   * `I` in a minor key means the major tonic (a Picardy third). A beat's chord must contain its melody note or the search falls back to the usual choice.
+   * Used to build listening-test stimuli that differ only in the chords.
+   */
+  forceChords?: string[];
 }
 
 export interface ChosenChord {
@@ -70,6 +76,7 @@ const MAJOR_CHORDS: ChordDef[] = [
 ];
 const MINOR_CHORDS: ChordDef[] = [
   { degree: 0, quality: 'minor', tones: [0, 3, 7], fn: 'T', cost: 0 },
+  { degree: 0, quality: 'major', tones: [0, 4, 7], fn: 'T', cost: 3 }, // Picardy third: only when asked for
   { degree: 2, quality: 'diminished', tones: [0, 3, 6], fn: 'S', cost: 1.5 },
   { degree: 3, quality: 'major', tones: [0, 4, 7], fn: 'M', cost: 0.8 },
   { degree: 5, quality: 'minor', tones: [0, 3, 7], fn: 'S', cost: 0.3 },
@@ -78,6 +85,14 @@ const MINOR_CHORDS: ChordDef[] = [
   { degree: 8, quality: 'major', tones: [0, 4, 7], fn: 'M', cost: 0.6 },
   { degree: 11, quality: 'diminished', tones: [0, 3, 6], fn: 'D', cost: 2.5 },
 ];
+
+/** The Roman numeral a chord definition goes by in a key (the same spelling `forceChords` uses). */
+function defLabel(d: ChordDef, minor: boolean): string {
+  const names: Record<number, string> = minor ? { 0: 'I', 2: 'II', 3: 'III', 5: 'IV', 7: 'V', 8: 'VI', 11: 'VII' } : { 0: 'I', 2: 'II', 4: 'III', 5: 'IV', 7: 'V', 9: 'VI', 11: 'VII' };
+  const n = names[d.degree] ?? '?';
+  const lower = d.quality === 'minor' || d.quality === 'diminished';
+  return `${lower ? n.toLowerCase() : n}${d.quality === 'diminished' ? '°' : ''}${d.quality === 'dominant7' ? '7' : ''}`;
+}
 
 const FN_COST: Record<string, Record<string, number>> = {
   T: { T: 0.4, S: 0.5, D: 0.6, M: 0.8 },
@@ -162,7 +177,9 @@ export function harmonise(score: Score, req: HarmoniseRequest): HarmoniseResult 
     const s = slot.melody;
     const idx = states.length;
     const defs = (minor ? MINOR_CHORDS : MAJOR_CHORDS).map((d) => ({ def: d, root: (tonic + d.degree) % 12, tones: d.tones.map((x) => (tonic + d.degree + x) % 12) }));
-    let candidates = defs.filter((c) => c.tones.includes(pc(s)));
+    const forced = req.forceChords?.[sounding.findIndex((x) => x.i === idx)];
+    let candidates = defs.filter((c) => c.tones.includes(pc(s)) && (forced === undefined || defLabel(c.def, minor) === forced));
+    if (candidates.length === 0 && forced !== undefined) candidates = defs.filter((c) => c.tones.includes(pc(s)));
     const chromatic = candidates.length === 0;
     if (chromatic) candidates = defs; // a chromatic melody note: any chord, at a price
     const next: State[] = [];
@@ -201,6 +218,7 @@ export function harmonise(score: Score, req: HarmoniseRequest): HarmoniseResult 
         }
         const bassPc = pc(b);
         unary += bassPc === chord.root ? 0 : bassPc === chord.tones[1] ? 0.7 : 2.5;
+        if (idx === lastSounding && bassPc !== chord.root) unary += 6; // a final chord is in root position
         if (bassPc === lt) unary += 8; // the leading tone makes a poor bass note
         next.push({ chord, v: { a, t, b }, unary, cost: Infinity, back: -1 });
       }
