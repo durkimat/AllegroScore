@@ -14,3 +14,4 @@ export * from './slice';
 export * from './entry';
 export * from './edit';
 export * from './clipboard';
+export * from './transpose';
