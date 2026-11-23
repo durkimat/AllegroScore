@@ -361,7 +361,7 @@ export function ScoreView({ model }: { model: AppModel }) {
     <div className="score" ref={scoreRef} data-testid="score" data-tool={model.tool}>
       {error && <div className="render-error">Could not render: {error}</div>}
       {!rendered && !error && <div className="loading">Laying out the score…</div>}
-      <div className="sheet" ref={sheetRef} onClick={onClick} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} />
+      <div className="sheet" ref={sheetRef} onClick={onClick} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} style={{ '--zoom': model.zoom } as React.CSSProperties} />
       {lyricBox && (
         <div className="lyric-editor" style={{ left: lyricBox.left, top: lyricBox.top }}>
           <input

@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Dialogs } from './Dialogs';
 import { Palette } from './Palette';
 import { ProfPanel } from './ProfPanel';
@@ -8,7 +8,17 @@ import type { AppModel } from './model';
 export function App({ model }: { model: AppModel }) {
   useSyncExternalStore(model.subscribe, model.getVersion);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
   const { doc } = model;
+
+  // Keep work safe if the tab is closed or the phone switches apps.
+  useEffect(() => {
+    const flush = () => model.flushAutosave();
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && flush());
+    return () => window.removeEventListener('pagehide', flush);
+  }, [model]);
 
   // Keyboard shortcuts (not while typing in a field or with a dialog open).
   useEffect(() => {
@@ -34,8 +44,27 @@ export function App({ model }: { model: AppModel }) {
     <div className="app" data-sheet={sheetOpen ? 'open' : 'closed'}>
       <header>
         <span className="logo">AllegroScore</span>
-        <span className="title">{doc.score.title}</span>
+        <div className="file-menu">
+          <button className="btn small" data-testid="file-menu" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>File ▾</button>
+          {menu && (
+            <div className="menu" role="menu" onClick={() => setMenu(false)}>
+              <button role="menuitem" data-testid="file-new" onClick={() => model.openDialog('new')}>New…</button>
+              <button role="menuitem" data-testid="file-open" onClick={() => fileInput.current?.click()}>Open…</button>
+              <button role="menuitem" data-testid="file-save" onClick={() => model.saveMusicXml()}>Save (MusicXML)</button>
+              <button role="menuitem" data-testid="file-save-mxl" onClick={() => model.saveMxl()}>Save compressed (.mxl)</button>
+              <button role="menuitem" data-testid="file-setup" onClick={() => model.openDialog('setup')}>Score setup…</button>
+              <button role="menuitem" data-testid="file-print" onClick={() => model.print()}>Print / PDF…</button>
+            </div>
+          )}
+          <input ref={fileInput} type="file" accept=".musicxml,.xml,.mxl" hidden data-testid="file-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFile(f); e.target.value = ''; }} />
+        </div>
+        <button className="title btn-link" title="Score setup" onClick={() => model.openDialog('setup')} data-testid="score-title">{doc.score.title}</button>
         <span className="spacer" />
+        <span className="zoom">
+          <button className="btn small" aria-label="Zoom out" data-testid="zoom-out" onClick={() => model.setZoom(model.zoom - 0.1)}>−</button>
+          <span className="muted" data-testid="zoom-level">{Math.round(model.zoom * 100)}%</span>
+          <button className="btn small" aria-label="Zoom in" data-testid="zoom-in" onClick={() => model.setZoom(model.zoom + 0.1)}>+</button>
+        </span>
         <button className="btn small" disabled={!doc.canUndo} title={doc.undoLabel} onClick={() => model.undo()} data-testid="undo"><span aria-hidden>↶</span><span className="label"> Undo</span></button>
         <button className="btn small" disabled={!doc.canRedo} title={doc.redoLabel} onClick={() => model.redo()} data-testid="redo"><span aria-hidden>↷</span><span className="label"> Redo</span></button>
         <span className="seg">

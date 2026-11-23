@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { INTERVALS, KEY_TONICS, staffKey, textToKey } from '@allegroscore/core';
+import { INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, staffKey, textToKey } from '@allegroscore/core';
 import type { ClefSign, IntervalName, MeasurePatch } from '@allegroscore/core';
 import type { AppModel } from './model';
 
@@ -129,7 +129,84 @@ function TextDialog({ model }: { model: AppModel }) {
   );
 }
 
+function NewDialog({ model }: { model: AppModel }) {
+  const [template, setTemplate] = useState('satb');
+  const [title, setTitle] = useState('Untitled');
+  const [bars, setBars] = useState(16);
+  const [beats, setBeats] = useState(4);
+  const [beatType, setBeatType] = useState(4);
+  const [mode, setMode] = useState<'major' | 'minor'>('major');
+  const [tonic, setTonic] = useState('C');
+  const [bpm, setBpm] = useState('');
+  const close = () => model.openDialog(null);
+  const ok = () => {
+    const key = textToKey(tonic, mode) ?? { fifths: 0, mode };
+    const n = Number(bpm);
+    close();
+    model.newScore(template, { title: title.trim() || 'Untitled', bars: Math.max(1, Math.min(400, bars)), time: { beats, beatType }, key, ...(n > 0 ? { tempoBpm: n } : {}) });
+  };
+  return (
+    <Modal title="New score" onClose={close} onOk={ok} okLabel="Create">
+      <label>Title <input data-testid="new-title" className="wide" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+      <label>Instruments
+        <select data-testid="new-template" value={template} onChange={(e) => setTemplate(e.target.value)}>{SCORE_TEMPLATES.map((t) => <option key={t.key} value={t.key}>{t.name}</option>)}</select>
+      </label>
+      <div className="row">
+        <label>Bars <input data-testid="new-bars" type="number" min={1} max={400} value={bars} onChange={(e) => setBars(Number(e.target.value))} /></label>
+        <label>Time <input type="number" min={1} max={32} value={beats} onChange={(e) => setBeats(Number(e.target.value))} /> / <select value={beatType} onChange={(e) => setBeatType(Number(e.target.value))}>{[2, 4, 8, 16].map((b) => <option key={b}>{b}</option>)}</select></label>
+      </div>
+      <div className="row">
+        <label>Key <select data-testid="new-tonic" value={tonic} onChange={(e) => setTonic(e.target.value)}>{KEY_TONICS[mode].map((t) => <option key={t}>{t}</option>)}</select></label>
+        <select value={mode} onChange={(e) => { setMode(e.target.value as 'major' | 'minor'); setTonic(e.target.value === 'major' ? 'C' : 'A'); }}><option>major</option><option>minor</option></select>
+        <label>Tempo <input className="narrow" inputMode="numeric" placeholder="bpm" value={bpm} onChange={(e) => setBpm(e.target.value)} /></label>
+      </div>
+      <p className="muted">Your current score is kept as a backup for this browser until you create or open another.</p>
+    </Modal>
+  );
+}
+
+function SetupDialog({ model }: { model: AppModel }) {
+  const score = model.doc.score;
+  const [title, setTitle] = useState(score.title);
+  const [add, setAdd] = useState('soprano');
+  const close = () => model.openDialog(null);
+  return (
+    <Modal title="Score setup" onClose={close} onOk={() => { if (title !== score.title) model.setTitle(title); close(); }} okLabel="Done">
+      <label>Title <input data-testid="setup-title" className="wide" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+      <div className="parts-list">
+        {score.parts.map((p) => (
+          <div className="row" key={p.id}>
+            <input data-testid={`part-name-${p.id}`} className="wide" defaultValue={p.name} aria-label={`Name of ${p.name}`} onBlur={(e) => e.target.value.trim() && e.target.value !== p.name && model.renameInstrument(p.id, e.target.value)} />
+            <span className="muted">{p.staves.length > 1 ? `${p.staves.length} staves` : ''}</span>
+            <button className="btn small" data-testid={`part-remove-${p.id}`} disabled={score.parts.length === 1} onClick={() => model.removeInstrument(p.id)}>Remove</button>
+          </div>
+        ))}
+      </div>
+      <div className="row">
+        <select data-testid="setup-add-select" value={add} onChange={(e) => setAdd(e.target.value)}>{PART_PRESETS.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}</select>
+        <button className="btn" data-testid="setup-add" onClick={() => model.addInstrument(add)}>Add instrument</button>
+      </div>
+    </Modal>
+  );
+}
+
+function ImportDialog({ model }: { model: AppModel }) {
+  const r = model.importReport;
+  const close = () => model.openDialog(null);
+  return (
+    <Modal title={`Opened ${r?.file ?? 'file'}`} onClose={close} onOk={close} okLabel="OK">
+      <p>Some things in this file are not supported yet and were left out:</p>
+      <ul className="warnings" data-testid="import-warnings">
+        {(r?.warnings ?? []).map((w, i) => <li key={i}>{w.message}{w.part ? ` (${w.part}${w.measure ? `, bar ${w.measure}` : ''})` : ''}</li>)}
+      </ul>
+    </Modal>
+  );
+}
+
 export function Dialogs({ model }: { model: AppModel }) {
+  if (model.dialog === 'new') return <NewDialog model={model} />;
+  if (model.dialog === 'setup') return <SetupDialog model={model} />;
+  if (model.dialog === 'import') return <ImportDialog model={model} />;
   if (model.dialog === 'transpose') return <TransposeDialog model={model} />;
   if (model.dialog === 'bar') return <BarDialog model={model} />;
   if (model.dialog === 'text') return <TextDialog model={model} />;

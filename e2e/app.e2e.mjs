@@ -295,6 +295,74 @@ let k = 0; while (await p.evaluate(() => __model.doc.canUndo) && k < 100) { awai
 check('undo returns to the original score after all the edits', await p.evaluate(() => __model.doc.score.measures.length === 8 && __model.doc.score.measures[0].key.fifths === 2 && !__model.doc.score.measures[4].rehearsal), `${k} undo steps`);
 console.log('browser errors (editing):', errs.length ? errs : 'none');
 
+// ---------- Files, setup, zoom, autosave ----------
+import { readFileSync as readFixture } from 'node:fs';
+// FIXTURE can point at the choir file when this script is run from another folder.
+const fixtureXml = readFixture(process.env.FIXTURE ?? new URL('../packages/core/fixtures/choir-gloria.musicxml', import.meta.url));
+const menu = async (id) => { await p.getByTestId('file-menu').click(); await p.getByTestId(id).click(); };
+
+const widthBefore = await p.evaluate(() => document.querySelector('.sheet svg').getBoundingClientRect().width);
+await p.getByTestId('zoom-in').click(); await p.getByTestId('zoom-in').click(); await waitIdle();
+const widthAfter = await p.evaluate(() => document.querySelector('.sheet svg').getBoundingClientRect().width);
+check('zoom in makes the score larger', widthAfter > widthBefore * 1.15 && (await p.getByTestId('zoom-level').textContent()) === '120%', `${Math.round(widthBefore)} -> ${Math.round(widthAfter)}`);
+await p.getByTestId('zoom-out').click(); await p.getByTestId('zoom-out').click();
+
+// Save downloads: MusicXML and compressed
+await p.getByTestId('file-menu').click();
+let [dl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-save').click()]);
+const xmlSaved = readFixture(await dl.path(), 'utf8');
+check('Save writes a MusicXML file named after the title', dl.suggestedFilename() === 'Gloria-draft.musicxml' && xmlSaved.includes('<score-partwise') && xmlSaved.includes('<work-title>Gloria (draft)</work-title>'), dl.suggestedFilename());
+await p.getByTestId('file-menu').click();
+[dl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-save-mxl').click()]);
+const mxl = readFixture(await dl.path());
+check('Save compressed writes a zip (.mxl)', dl.suggestedFilename().endsWith('.mxl') && mxl[0] === 0x50 && mxl[1] === 0x4b);
+
+// Open a file (plain MusicXML)
+await menu('file-new'); await p.getByTestId('new-title').fill('Scratch'); await p.getByTestId('new-template').selectOption('melody'); await p.getByTestId('dialog-ok').click(); await waitIdle();
+await p.getByTestId('file-input').setInputFiles({ name: 'gloria.musicxml', mimeType: 'application/xml', buffer: fixtureXml });
+await p.waitForFunction(() => __model.doc.score.title === 'Gloria (draft)', null, { timeout: 15000 });
+check('Open loads a MusicXML file (title, 9 parts, 8 bars)', await p.evaluate(() => __model.doc.score.parts.length === 9 && __model.doc.score.measures.length === 8));
+await p.waitForSelector('.sheet svg'); await waitIdle();
+check('the opened score is rendered', (await p.locator('.sheet g.measure').count()) > 0);
+
+// Open a file with unsupported content: the app says what was left out
+const odd = '<?xml version="1.0"?><score-partwise version="3.1"><part-list><score-part id="P1"><part-name>Solo</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>1</divisions></attributes><print new-system="yes"/><note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>whole</type></note></measure></part></score-partwise>';
+await p.getByTestId('file-input').setInputFiles({ name: 'odd.xml', mimeType: 'application/xml', buffer: Buffer.from(odd) });
+await p.waitForSelector('[data-testid="import-warnings"]');
+check('opening a file with unsupported content lists what was left out', (await p.getByTestId('import-warnings').textContent()).includes('<print> is not imported yet'));
+await p.getByTestId('dialog-ok').click();
+// A broken file is refused with a reason and the current score stays
+await p.getByTestId('file-input').setInputFiles({ name: 'broken.xml', mimeType: 'application/xml', buffer: Buffer.from('<score-timewise/>') });
+await waitIdle();
+check('a file that cannot be opened gives a reason and keeps the current score', (await p.getByTestId('notice').textContent()).includes('Timewise') && (await p.evaluate(() => __model.doc.score.parts[0].id)) === 'P1');
+
+// New score from a template, then autosave survives a reload
+await menu('file-new');
+await p.getByTestId('new-title').fill('My motet'); await p.getByTestId('new-template').selectOption('satb-piano'); await p.getByTestId('new-bars').fill('6'); await p.getByTestId('new-tonic').selectOption('G');
+await p.getByTestId('dialog-ok').click(); await waitIdle();
+check('New creates the chosen instruments, bars, title and key', await p.evaluate(() => { const s = __model.doc.score; return s.title === 'My motet' && s.parts.length === 5 && s.measures.length === 6 && s.measures[0].key.fifths === 1; }));
+await p.waitForSelector('.sheet svg'); await waitIdle();
+check('an empty new score shows rests in every staff', (await p.locator('.sheet .mRest').count()) >= 6 * 6);
+// write a note so there is something to restore
+await p.getByTestId('pal-tab-notes').click(); await p.getByTestId('pal-note').click(); await p.getByTestId('pal-quarter').click();
+await clickAt(await inBar(0, 0, 3));
+await p.waitForTimeout(1200);
+check('autosave stores the score in the browser', await p.evaluate(() => (localStorage.getItem('allegroscore:autosave') ?? '').includes('<work-title>My motet</work-title>')));
+check('the previous score is kept as a backup', await p.evaluate(() => (localStorage.getItem('allegroscore:autosave:previous') ?? '').includes('<work-title>Gloria (draft)</work-title>') || (localStorage.getItem('allegroscore:autosave:previous') ?? '').length > 0));
+await p.reload(); await p.waitForSelector('.sheet svg', { timeout: 30000 });
+check('after a reload the work is restored', await p.evaluate(() => __model.doc.score.title === 'My motet' && __model.doc.score.measures[0].voices['S:0:1']?.[0]?.pitches.length === 1));
+
+// Score setup: add, rename and remove instruments
+await menu('file-setup');
+await p.getByTestId('setup-add-select').selectOption('cello'); await p.getByTestId('setup-add').click(); await waitIdle();
+check('Score setup adds an instrument', await p.evaluate(() => __model.doc.score.parts.at(-1).name === 'Cello'));
+await p.getByTestId('part-name-Vc').fill('Violoncello'); await p.getByTestId('part-name-Vc').blur(); await waitIdle();
+check('Score setup renames an instrument', await p.evaluate(() => __model.doc.score.parts.at(-1).name === 'Violoncello'));
+await p.getByTestId('part-remove-Vc').click(); await waitIdle();
+check('Score setup removes an instrument', await p.evaluate(() => __model.doc.score.parts.length === 5));
+await p.getByTestId('dialog-ok').click();
+console.log('browser errors (files):', errs.length ? errs : 'none');
+
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });

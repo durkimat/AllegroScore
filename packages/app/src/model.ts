@@ -1,10 +1,11 @@
 import { addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
-  INTERVALS, ProposalStore, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
+  INTERVALS, MusicXmlImportError, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   locateEvent, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
+import type { ImportWarning } from '@allegroscore/core';
 import type { AccidentalChoice, Articulation, Clip, ClefSign, Command, Dots, Dynamic, DurationBase, IntervalName, MeasurePatch, Score, ScoreEvent, Selection } from '@allegroscore/core';
 import { ScoreRenderer, WorkerBackend, wrapWorker } from '@allegroscore/render';
 import choirXml from '../../core/fixtures/choir-gloria.musicxml?raw';
@@ -13,7 +14,10 @@ export type ViewMode = 'full' | 'focus';
 export type Level = 'learn' | 'compose';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
-export type DialogName = 'transpose' | 'bar' | 'text' | null;
+export type DialogName = 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | null;
+
+const AUTOSAVE_KEY = 'allegroscore:autosave';
+const AUTOSAVE_PREV_KEY = 'allegroscore:autosave:previous';
 const TUPLET_RATIO = { 3: { actual: 3, normal: 2 }, 5: { actual: 5, normal: 4 }, 6: { actual: 6, normal: 4 } } as const;
 
 /** Where a pointer landed on a staff, as the editor sees it. */
@@ -36,12 +40,18 @@ export interface ProfLog {
  * Core objects (document, proposals) stay UI-free; this class only coordinates them.
  */
 export class AppModel {
-  readonly doc: ScoreDocument;
-  readonly proposals: ProposalStore;
+  doc!: ScoreDocument;
+  proposals!: ProposalStore;
+  zoom = 1;
+  /** What could not be imported from the last opened file. */
+  importReport: { file: string; warnings: ImportWarning[] } | null = null;
+  #unsubscribe: (() => void)[] = [];
+  #autosaveTimer: ReturnType<typeof setTimeout> | undefined;
+  readonly #autosave: boolean;
   readonly renderer: ScoreRenderer;
   readonly provider: ProfProvider;
   readonly nextId = createRandomIds();
-  selection: Selection;
+  selection!: Selection;
   view: ViewMode = typeof window !== 'undefined' && window.innerWidth <= 700 ? 'focus' : 'full';
   level: Level = 'learn';
   thinking = false;
@@ -73,17 +83,161 @@ export class AppModel {
   #version = 0;
   #listeners = new Set<() => void>();
 
-  constructor(options: { score?: Score; provider?: ProfProvider; backend?: ConstructorParameters<typeof ScoreRenderer>[0] } = {}) {
-    const score = options.score ?? parseMusicXml(choirXml, createSequentialIds()).score;
-    this.doc = new ScoreDocument(score);
-    this.proposals = new ProposalStore(this.doc);
+  constructor(options: { score?: Score; provider?: ProfProvider; backend?: ConstructorParameters<typeof ScoreRenderer>[0]; autosave?: boolean } = {}) {
+    this.#autosave = options.autosave ?? options.score === undefined;
+    let score = options.score;
+    if (!score && this.#autosave) score = this.#restore();
+    score ??= parseMusicXml(choirXml, createSequentialIds()).score;
     this.provider = options.provider ?? gloriaDemoProvider();
     const backend =
       options.backend ?? new WorkerBackend(wrapWorker(new Worker(new URL('../../render/src/worker.ts', import.meta.url), { type: 'module' })));
     this.renderer = new ScoreRenderer(backend);
-    this.selection = { staves: [{ part: 'S1', staff: 0 }], fromMeasure: 4, toMeasure: 5 };
-    this.doc.subscribe(() => this.#bump());
-    this.proposals.subscribe(() => this.#bump());
+    this.#attach(score);
+    // The demo choir opens with Soprano 1, bars 5-6 selected (where the demo Prof has an answer).
+    if (score.parts.some((p) => p.id === 'S1') && score.measures.length >= 6 && score.title === 'Gloria (draft)') {
+      this.selection = { staves: [{ part: 'S1', staff: 0 }], fromMeasure: 4, toMeasure: 5 };
+    }
+  }
+
+  /** Makes `score` the current document: fresh undo history, no proposals, selection at the top-left bar. */
+  #attach(score: Score): void {
+    for (const off of this.#unsubscribe) off();
+    this.doc = new ScoreDocument(score);
+    this.proposals = new ProposalStore(this.doc);
+    this.#unsubscribe = [
+      this.doc.subscribe(() => {
+        this.#scheduleAutosave();
+        this.#bump();
+      }),
+      this.proposals.subscribe(() => this.#bump()),
+    ];
+    this.selection = { staves: [staffList(score)[0]!], fromMeasure: 0, toMeasure: 0 };
+    this.selectedEventId = null;
+    this.rangeEndId = null;
+    this.lyricEditId = null;
+    this.log = null;
+    this.error = null;
+  }
+
+  #restore(): Score | undefined {
+    try {
+      const saved = localStorage.getItem(AUTOSAVE_KEY);
+      if (!saved) return undefined;
+      return parseMusicXml(saved, createSequentialIds()).score;
+    } catch {
+      return undefined; // a damaged autosave must never stop the app from starting
+    }
+  }
+
+  #scheduleAutosave(): void {
+    if (!this.#autosave) return;
+    clearTimeout(this.#autosaveTimer);
+    this.#autosaveTimer = setTimeout(() => this.#saveNow(), 600);
+  }
+  #saveNow(): void {
+    try {
+      localStorage.setItem(AUTOSAVE_KEY, writeMusicXml(this.doc.score));
+    } catch (e) {
+      this.notice = `Could not autosave (${(e as Error).message}). Use File > Save to keep your work.`;
+      this.noticeSeq++;
+      this.#bump();
+    }
+  }
+  /** Saves immediately (used before the page closes). */
+  flushAutosave(): void {
+    if (this.#autosave && this.#autosaveTimer !== undefined) {
+      clearTimeout(this.#autosaveTimer);
+      this.#autosaveTimer = undefined;
+      this.#saveNow();
+    }
+  }
+  /** Keeps the autosave of the score that is about to be replaced, so an accidental New/Open can be recovered by hand. */
+  #stashCurrent(): void {
+    if (!this.#autosave) return;
+    try {
+      localStorage.setItem(AUTOSAVE_PREV_KEY, writeMusicXml(this.doc.score));
+    } catch {
+      /* the previous-version backup is best-effort; the main autosave still works */
+    }
+  }
+
+  /* ---------- files, setup, zoom ---------- */
+
+  newScore(template: string, options: { title: string; bars: number; time: { beats: number; beatType: number }; key: { fifths: number; mode: 'major' | 'minor' }; tempoBpm?: number }): void {
+    try {
+      const score = createScoreFromTemplate(template, options, this.nextId);
+      this.#stashCurrent();
+      this.#attach(score);
+      this.#flash('New score created.');
+      this.#scheduleAutosave();
+    } catch (e) {
+      this.#flash((e as Error).message);
+    }
+    this.#bump();
+  }
+
+  /** Opens a MusicXML (.musicxml, .xml) or compressed (.mxl) file. Things that could not be imported are listed in `importReport`. */
+  async openFile(file: File): Promise<void> {
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const { score, warnings } = parseMusicXmlFile(bytes, this.nextId);
+      this.#stashCurrent();
+      this.#attach(score);
+      this.#scheduleAutosave();
+      this.importReport = { file: file.name, warnings };
+      if (warnings.length > 0) this.dialog = 'import';
+      else this.#flash(`Opened ${file.name}.`);
+    } catch (e) {
+      this.#flash(e instanceof MusicXmlImportError ? `Could not open ${file.name}: ${e.message}` : `Could not open ${file.name}: ${(e as Error).message}`);
+    }
+    this.#bump();
+  }
+
+  #download(name: string, data: BlobPart, type: string): void {
+    const url = URL.createObjectURL(new Blob([data], { type }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  get fileStem(): string {
+    return (this.doc.score.title || 'score').replace(/[^\p{L}\p{N}_ -]+/gu, '').trim().replace(/\s+/g, '-') || 'score';
+  }
+  saveMusicXml(): void {
+    this.#download(`${this.fileStem}.musicxml`, writeMusicXml(this.doc.score), 'application/vnd.recordare.musicxml+xml');
+  }
+  saveMxl(): void {
+    this.#download(`${this.fileStem}.mxl`, writeMxl(this.doc.score).slice(), 'application/vnd.recordare.musicxml');
+  }
+  print(): void {
+    window.print();
+  }
+  setZoom(z: number): void {
+    this.zoom = Math.max(0.5, Math.min(2.5, Math.round(z * 100) / 100));
+    this.#bump();
+  }
+
+  setTitle(title: string): void {
+    this.#edit(() => this.doc.execute({ type: 'setTitle', title }, 'Rename score'));
+  }
+  addInstrument(presetKey: string): void {
+    this.#edit(() => this.doc.execute(addPartFromPreset(this.doc.score, presetKey), 'Add instrument'));
+  }
+  removeInstrument(partId: string): void {
+    this.#edit(() => {
+      this.doc.execute({ type: 'removePart', partId }, 'Remove instrument');
+      const all = staffList(this.doc.score);
+      if (!this.selection.staves.every((s) => all.some((a) => a.part === s.part && a.staff === s.staff))) {
+        this.selection = { staves: [all[0]!], fromMeasure: this.selection.fromMeasure, toMeasure: this.selection.toMeasure };
+      }
+      this.selectedEventId = null;
+    });
+  }
+  renameInstrument(partId: string, name: string): void {
+    this.#edit(() => this.doc.execute({ type: 'renamePart', partId, name }, 'Rename instrument'));
   }
 
   get version(): number {

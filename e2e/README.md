@@ -10,5 +10,5 @@ cd e2e && npm install && npx playwright install chromium
 npm test                                        # prints PASS/FAIL per check, saves screenshots to $SHOT_DIR (default /tmp)
 ```
 
-Set `APP_URL` to test another address. On a minimal Linux image Chromium may need system libraries (`npx playwright install-deps`).
+Set `APP_URL` to test another address, and `FIXTURE` to the path of `packages/core/fixtures/choir-gloria.musicxml` if you run the script from another folder. On a minimal Linux image Chromium may need system libraries (`npx playwright install-deps`).
 Not part of `npm test` at the root (it needs a browser); run it before milestone sign-off.
