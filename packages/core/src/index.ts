@@ -17,3 +17,4 @@ export * from './clipboard';
 export * from './transpose';
 export * from './presets';
 export * from './sounds';
+export * from './rules';

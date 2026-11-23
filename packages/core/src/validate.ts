@@ -3,11 +3,15 @@ import type { Score } from './model';
 
 export interface Problem {
   severity: 'error' | 'warning';
-  code: 'measure-duration';
+  /** `measure-duration`, or the ID of a voice-leading rule (see `rules.ts`). */
+  code: string;
   measureId: string;
   measureNumber: number;
+  /** The voice key, or for rules between two lines the keys joined with `+`. */
   voice: string;
   message: string;
+  /** Events involved, when the problem concerns particular notes. */
+  eventIds?: string[];
 }
 
 export interface ValidationOptions {
