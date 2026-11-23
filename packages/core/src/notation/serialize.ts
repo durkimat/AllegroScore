@@ -89,6 +89,7 @@ export function serializeNotation(score: Score, options: SerializeOptions): stri
       }
     }
     if (m.tempo?.text && mi >= fromMeasure) changes.push(`tempo-text="${m.tempo.text}"`);
+    if (m.length !== undefined) changes.push(`length=${m.length / 960}`);
     if (m.rehearsal) changes.push(`rehearsal="${m.rehearsal}"`);
     if (m.repeatStart) changes.push('repeat-start');
     if (m.repeatEnd) changes.push('repeat-end');

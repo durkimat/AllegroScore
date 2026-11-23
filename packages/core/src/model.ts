@@ -1,4 +1,4 @@
-import { durationTicks } from './duration';
+import { durationTicks, measureTicks } from './duration';
 import type { Duration } from './duration';
 import type { Pitch } from './pitch';
 
@@ -118,6 +118,8 @@ export interface Measure {
   time?: TimeSignature;
   key?: KeySignature;
   tempo?: { bpm: number; beatUnit: 'quarter'; /** A tempo word such as "Allegro". */ text?: string };
+  /** The bar's length in ticks when it differs from the time signature: a pick-up (anacrusis) or a short last bar. */
+  length?: number;
   /** Clef changes at the start of this bar, per staff (`staffKey`). */
   clefs?: Record<string, ClefSign>;
   /** A repeat sign opens at the start of this bar / closes at its end. */
@@ -214,4 +216,12 @@ export function clefAt(score: Score, partId: string, staffIndex: number, measure
     if (c) return c;
   }
   return findPart(score, partId).staves[staffIndex]!.clef;
+}
+
+/** Length of a bar in ticks: its own `length` if it has one (pick-up bars), otherwise from the time signature in force. */
+export function measureLength(score: Score, measureIndex: number): number {
+  const own = score.measures[measureIndex]?.length;
+  if (own !== undefined) return own;
+  const t = timeAt(score, measureIndex);
+  return measureTicks(t.beats, t.beatType);
 }

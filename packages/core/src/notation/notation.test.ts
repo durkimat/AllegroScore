@@ -127,7 +127,7 @@ describe('applyNotation guards (what the AI may not do)', () => {
   });
 
   it('rejects key/time changes inside a replacement', () => {
-    expect(run('#allegro 0.2\nm5 time=3/4\nS1: C5h.').errors).toEqual(['m5: key, time, tempo, clef, repeat, barline, ending and rehearsal changes are not allowed in a replacement']);
+    expect(run('#allegro 0.2\nm5 time=3/4\nS1: C5h.').errors).toEqual(['m5: key, time, tempo, clef, repeat, barline, ending, rehearsal and bar length changes are not allowed in a replacement']);
   });
 
   it('rejects bars that do not add up, with the exact bar and voice', () => {

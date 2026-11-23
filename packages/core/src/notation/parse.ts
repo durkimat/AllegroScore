@@ -27,6 +27,8 @@ export interface NotationMeasure {
   barline?: 'double' | 'final';
   ending?: { numbers: string; role: 'start' | 'stop' | 'both' };
   rehearsal?: string;
+  /** Bar length in ticks when it differs from the time signature (pick-up bars). */
+  length?: number;
   voices: NotationVoice[];
 }
 
@@ -157,6 +159,12 @@ export function parseNotation(text: string): ParseResult {
       if (tp) current.tempo = Number(tp[1]);
       const tt = /tempo-text="([^"]*)"/.exec(changes);
       if (tt) current.tempoText = tt[1]!;
+      const ln = /length=(\d+(?:\.\d+)?)/.exec(changes);
+      if (ln) {
+        const ticks = Math.round(Number(ln[1]) * 960);
+        if (ticks > 0 && ticks % 120 === 0) current.length = ticks;
+        else errors.push(`m${current.number}: bad bar length '${ln[1]}' (in quarter notes, a multiple of a 32nd note)`);
+      }
       const rh = /rehearsal="([^"]*)"/.exec(changes);
       if (rh) current.rehearsal = rh[1]!;
       if (/(^|\s)repeat-start(\s|$)/.test(changes)) current.repeatStart = true;
@@ -170,7 +178,7 @@ export function parseNotation(text: string): ParseResult {
         else errors.push(`m${current.number}: bad clef '${cm[2]}'`);
       }
       const rest = changes
-        .replace(/key=[A-G][#b]? (?:major|minor)|time=\d+\/\d+|tempo=q=\d+|tempo-text="[^"]*"|rehearsal="[^"]*"|repeat-start|repeat-end|barline=(?:double|final)|ending=[\w,.]+:(?:start|stop|both)|clef\.[A-Za-z][A-Za-z0-9_@-]*=\w+/g, '')
+        .replace(/key=[A-G][#b]? (?:major|minor)|time=\d+\/\d+|tempo=q=\d+|tempo-text="[^"]*"|length=\d+(?:\.\d+)?|rehearsal="[^"]*"|repeat-start|repeat-end|barline=(?:double|final)|ending=[\w,.]+:(?:start|stop|both)|clef\.[A-Za-z][A-Za-z0-9_@-]*=\w+/g, '')
         .trim();
       if (rest) errors.push(`m${current.number}: unexpected '${rest}'`);
     } else if (current && (m = /^([A-Za-z][A-Za-z0-9_@.-]*):\s*(.*)$/.exec(line))) {

@@ -1,9 +1,9 @@
 import { CommandError, applyCommand } from './commands';
 import type { Command } from './commands';
-import { TICKS_PER_WHOLE, durationTicks, measureTicks } from './duration';
+import { TICKS_PER_WHOLE, durationTicks } from './duration';
 import type { Duration } from './duration';
 import type { IdGenerator } from './ids';
-import { eventTicks, keyAt, locateEvent, measureIndexById, timeAt, voiceKey } from './model';
+import { eventTicks, keyAt, locateEvent, measureIndexById, measureLength, timeAt, voiceKey } from './model';
 import type { ClefSign, KeySignature, Score, ScoreEvent, VoiceRef } from './model';
 import { STEPS } from './pitch';
 import type { Pitch, Step } from './pitch';
@@ -99,7 +99,7 @@ export function replaceSpan(
 ): Command {
   const mi = measureIndexById(score, span.measureId);
   const time = timeAt(score, mi);
-  const barLen = measureTicks(time.beats, time.beatType);
+  const barLen = measureLength(score, mi);
   const beat = beatTicksFor(time);
   const { start, end } = span;
   if (!Number.isInteger(start) || start < 0) throw new CommandError(`Invalid position ${start}`);
@@ -267,8 +267,7 @@ export interface PlaceAcrossOptions extends Omit<PlaceOptions, 'duration' | 'reu
  */
 export function placeEventAcross(score: Score, opts: PlaceAcrossOptions, nextId: IdGenerator): Command {
   const startIndex = measureIndexById(score, opts.measureId);
-  const time0 = timeAt(score, startIndex);
-  if (opts.startTicks + durationTicks(opts.duration) <= measureTicks(time0.beats, time0.beatType)) {
+  if (opts.startTicks + durationTicks(opts.duration) <= measureLength(score, startIndex)) {
     return placeEvent(score, { ...opts }, nextId);
   }
 
@@ -282,7 +281,7 @@ export function placeEventAcross(score: Score, opts: PlaceAcrossOptions, nextId:
   const newMeasures: { id: string; voices: Record<string, never> }[] = [];
   while (remaining > 0) {
     const t = timeAt(working, Math.min(barIndex, working.measures.length - 1));
-    const barLen = measureTicks(t.beats, t.beatType);
+    const barLen = measureLength(working, barIndex);
     const room = barLen - at;
     const take = Math.min(room, remaining);
     pieces.push({ barIndex, at, durations: restDurationsFor(take, at, beatTicksFor(t), barLen) });

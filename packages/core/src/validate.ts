@@ -1,5 +1,4 @@
-import { measureTicks } from './duration';
-import { eventTicks, timeAt, parseVoiceKey } from './model';
+import { eventTicks, measureLength, parseVoiceKey } from './model';
 import type { Score } from './model';
 
 export interface Problem {
@@ -24,8 +23,7 @@ export function validateScore(score: Score, options: ValidationOptions = {}): Pr
   const strict = options.strictMeasureDuration ?? true;
   const problems: Problem[] = [];
   score.measures.forEach((measure, mi) => {
-    const t = timeAt(score, mi);
-    const expected = measureTicks(t.beats, t.beatType);
+    const expected = measureLength(score, mi);
     for (const [voice, events] of Object.entries(measure.voices)) {
       if (events.length === 0) continue;
       const actual = events.reduce((sum, e) => sum + eventTicks(e), 0);

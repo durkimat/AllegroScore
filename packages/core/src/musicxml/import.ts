@@ -3,7 +3,7 @@ import type { Dots, Duration, DurationBase } from '../duration';
 import type { IdGenerator } from '../ids';
 import { isValidId } from '../ids';
 import type { ClefSign, KeySignature, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature } from '../model';
-import { ARTICULATIONS, isDynamic, isSupportedTuplet, staffKey, voiceKey } from '../model';
+import { ARTICULATIONS, eventTicks, isDynamic, isSupportedTuplet, measureLength, staffKey, voiceKey } from '../model';
 import type { Articulation, Dynamic, Hairpin, TupletRatio } from '../model';
 import { isStep } from '../pitch';
 import type { Pitch } from '../pitch';
@@ -99,6 +99,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
   if (measureCount === 0) throw new MusicXmlImportError('Score has no measures');
 
   const measures: Measure[] = Array.from({ length: measureCount }, () => ({ id: '', voices: {} }));
+  const implicitBars = new Set<number>();
   const parts: Part[] = [];
   const usedIds = new Set<string>();
   const takeId = (candidate: string | undefined, kind: Parameters<IdGenerator>[0]): string => {
@@ -150,6 +151,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
       const target = measures[mi]!;
       if (partIndex === 0) target.id = takeId(xm.attrs.id, 'measure');
       const measureNo = mi + 1;
+      if (xm.attrs.implicit === 'yes') implicitBars.add(mi);
 
       for (const el of xm.children) {
         if (el.name === 'attributes') {
@@ -358,6 +360,14 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
   });
 
   for (const m of measures) if (!m.id) m.id = takeId(undefined, 'measure');
+  // Pick-up and short bars: an implicit bar (or a short first/last bar) whose voices all have the same shorter length keeps that length.
+  const probe: Score = { id: '', title: '', parts, measures };
+  measures.forEach((m, mi) => {
+    if (!(implicitBars.has(mi) || mi === 0 || mi === measures.length - 1)) return;
+    const totals = Object.values(m.voices).filter((v) => v.length > 0).map((v) => v.reduce((s, e) => s + eventTicks(e), 0));
+    if (totals.length === 0 || totals.some((t) => t !== totals[0])) return;
+    if (totals[0]! < measureLength(probe, mi)) m.length = totals[0]!;
+  });
   const work = child(root, 'work');
   const title = (work ? childText(work, 'work-title') : undefined) ?? childText(root, 'movement-title') ?? 'Untitled';
   const score: Score = { id: takeId(undefined, 'part'), title, parts, measures };

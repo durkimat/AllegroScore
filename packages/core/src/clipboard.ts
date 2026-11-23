@@ -1,8 +1,7 @@
 import { CommandError } from './commands';
 import type { Command } from './commands';
-import { measureTicks } from './duration';
 import type { IdGenerator } from './ids';
-import { eventTicks, parseVoiceKey, timeAt, voiceKey } from './model';
+import { eventTicks, measureLength, parseVoiceKey, timeAt, voiceKey } from './model';
 import type { Score, ScoreEvent } from './model';
 import { normalizeSelection } from './selection';
 import type { Selection, StaffRef } from './selection';
@@ -43,10 +42,7 @@ export function copyRegion(score: Score, selection: Selection): Clip {
   const sel = normalizeSelection(score, selection);
   const staves = orderedStaves(score, sel);
   const bars = sel.toMeasure - sel.fromMeasure + 1;
-  const barLengths = Array.from({ length: bars }, (_, b) => {
-    const t = timeAt(score, sel.fromMeasure + b);
-    return measureTicks(t.beats, t.beatType);
-  });
+  const barLengths = Array.from({ length: bars }, (_, b) => measureLength(score, sel.fromMeasure + b));
   return {
     version: 1,
     barLengths,
@@ -135,8 +131,8 @@ export function pasteClip(score: Score, clip: Clip, target: PasteTarget, nextId:
   }
   for (let b = 0; b < bars; b++) {
     const t = timeAt(working, target.measure + b);
-    if (measureTicks(t.beats, t.beatType) !== clip.barLengths[b]) {
-      throw new CommandError(`Bar ${target.measure + b + 1} has a different length from the bar that was copied (${t.beats}/${t.beatType}). Change the time signature first.`);
+    if (measureLength(working, target.measure + b) !== clip.barLengths[b]) {
+      throw new CommandError(`Bar ${target.measure + b + 1} has a different length from the bar that was copied (${t.beats}/${t.beatType}). Change the time signature or bar length first.`);
     }
   }
 

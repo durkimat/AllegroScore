@@ -1,6 +1,6 @@
-import { TICKS_PER_QUARTER, measureTicks } from '../duration';
+import { TICKS_PER_QUARTER } from '../duration';
 import type { Duration } from '../duration';
-import { clefAt, eventTicks, parseVoiceKey, findPart, staffKey, timeAt } from '../model';
+import { clefAt, eventTicks, measureLength, parseVoiceKey, findPart, staffKey } from '../model';
 import type { ClefSign, Score, ScoreEvent } from '../model';
 import { escapeXml } from './xml';
 
@@ -44,7 +44,9 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
   for (const part of score.parts) {
     out.push(`<part id="${escapeXml(part.id)}">`);
     score.measures.forEach((measure, mi) => {
-      out.push(`<measure number="${mi + 1}" id="${escapeXml(measure.id)}">`);
+      // A pick-up bar is numbered 0 and marked implicit, so the next bar is bar 1.
+      const pickup = score.measures[0]!.length !== undefined;
+      out.push(`<measure number="${pickup ? mi : mi + 1}"${measure.length !== undefined ? ' implicit="yes"' : ''} id="${escapeXml(measure.id)}">`);
       const attrs: string[] = [];
       if (mi === 0) attrs.push(`<divisions>${TICKS_PER_QUARTER}</divisions>`);
       if (measure.key) attrs.push(`<key><fifths>${measure.key.fifths}</fifths><mode>${measure.key.mode}</mode></key>`);
@@ -73,10 +75,7 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
       if (leftBar) out.push(`<barline location="left">${leftBar}</barline>`);
 
       // Voices belonging to this part, in staff then voice order; backup between them to return to the bar start.
-      const barLen = (() => {
-        const t = timeAt(score, mi);
-        return measureTicks(t.beats, t.beatType);
-      })();
+      const barLen = measureLength(score, mi);
       const voices: { ref: ReturnType<typeof parseVoiceKey>; events: ScoreEvent[]; wholeBarRest?: boolean }[] = Object.entries(measure.voices)
         .map(([key, events]) => ({ ref: parseVoiceKey(key), events }))
         .filter((v) => v.ref.part === part.id && v.events.length > 0);

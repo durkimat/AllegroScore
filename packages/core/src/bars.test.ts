@@ -158,7 +158,7 @@ describe('notation for bar properties and text/pedal', () => {
     doc.execute({ type: 'batch', commands: ok.commands });
     expect(applyNotation(doc.score, '#allegro 0.2\nm1\nS1: !ped "dolce" C5w', { nextId, range }).commands).toEqual([]);
     const bad = applyNotation(doc.score, '#allegro 0.2\nm1 repeat-start\nS1: C5w', { nextId, range });
-    expect(bad.errors).toEqual(['m1: key, time, tempo, clef, repeat, barline, ending and rehearsal changes are not allowed in a replacement']);
+    expect(bad.errors).toEqual(['m1: key, time, tempo, clef, repeat, barline, ending, rehearsal and bar length changes are not allowed in a replacement']);
     expect(parseNotation('#allegro 0.2\nm1\nS1: "unterminated C5w').errors.length).toBeGreaterThan(0);
     expect(eventToText({ id: 'x', duration: dur('half'), pitches: [parsePitch('C4')], tieToNext: false, lyrics: {}, text: 'rit.', pedal: 'start' })).toBe('!ped "rit." C4h');
     expect(validateScore(doc.score)).toEqual([]);

@@ -17,6 +17,8 @@ export interface MeasurePatch {
   repeatEnd?: boolean | null;
   barline?: Barline | null;
   ending?: Ending | null;
+  /** Bar length in ticks (pick-up bars); null returns to the time signature's length. */
+  length?: number | null;
   rehearsal?: string | null;
 }
 
