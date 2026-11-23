@@ -82,6 +82,7 @@ export function buildUserPrompt(r: ProfRequest): string {
   if (r.techniques) parts.push(`TECHNIQUES YOU MAY CITE (by id):\n${r.techniques}`);
   if (r.checks?.length) parts.push(`CHECKS YOUR OPTIONS WILL BE RUN THROUGH:\n${r.checks.join('\n')}`);
   if (r.analysis?.length) parts.push(`ANALYSIS (computed by the music engine, not guessed):\n${r.analysis.join('\n')}`);
+  if (r.draft) parts.push(`A DRAFT worked out by the library's harmoniser (every rule in force already holds). Improve it musically while keeping the rules, or write something different:\n${r.draft}`);
   if (r.scope) parts.push(`SCOPE: ${r.scope}`);
   if (r.bars?.length) parts.push(`BAR LENGTHS (count your notes against these):\n${r.bars.join('\n')}`);
   parts.push(`SCORE:\n${r.notation}`);

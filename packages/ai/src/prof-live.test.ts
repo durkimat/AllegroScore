@@ -6,6 +6,7 @@
  *
  * Optional: PROF_TASKS=1,3 (task numbers), PROF_RUNS=3 (repeats per task and model), PROF_DELAY_MS=3000 (pause between calls, to be kind to free tiers),
  * PROF_OUT=/path/results.json (also writes results.md, a summary table), PROF_MAX_TOKENS.
+ * Library: PROF_GROUNDING=off asks the bare question (no rules text, analysis or techniques) with the same checking, to measure what the library adds.
  * Budget: PROF_MAX_REQUESTS=60 is a hard cap on requests sent (retries count); a tally line is printed after every task and written to PROF_OUT's .tally.json.
  * Routing: PROF_STRONG=<model> makes every model in PROF_MODELS the FAST model and PROF_STRONG the careful one (as the app does); PROF_QUALITY=quick|auto|careful.
  * Key: PROF_API_KEY, or PROF_API_KEY_FILE=/path/to/file holding just the key (read only here, never printed).
@@ -115,10 +116,11 @@ describe.skipIf(!live)('live Prof benchmark', () => {
         const metered = new Metered(strong ? new RoutedProvider(make(model), make(strong)) : make(model));
         const row: Record<string, unknown> = { model, task: t.n, name: t.name, run };
         try {
-          const r = await askProf({ provider: metered, score: t.score(), task: t.text, range: { fromMeasure: t.from, toMeasure: t.to, staves: t.staves }, nextId: createSequentialIds(90000), settings: DEFAULT_RULE_SETTINGS, library: LIBRARY, quality: (process.env.PROF_QUALITY as Quality | undefined) ?? 'auto' });
+          const r = await askProf({ provider: metered, score: t.score(), task: t.text, range: { fromMeasure: t.from, toMeasure: t.to, staves: t.staves }, nextId: createSequentialIds(90000), settings: DEFAULT_RULE_SETTINGS, library: LIBRARY, quality: (process.env.PROF_QUALITY as Quality | undefined) ?? 'auto', grounding: process.env.PROF_GROUNDING !== 'off' });
+          const modelOptions = r.proposals.filter((p) => p.source === 'prof');
           Object.assign(row, {
-            ok: r.proposals.length > 0 || (r.message.length > 0 && t.n === 5),
-            proposals: r.proposals.length, rejected: r.rejected.length, unknownCitations: r.unknownCitations.length,
+            ok: modelOptions.length > 0 || (r.message.length > 0 && t.n === 5),
+            proposals: modelOptions.length, engineOptions: r.proposals.length - modelOptions.length, repaired: modelOptions.filter((p) => /rules engine moved/.test(p.explanation)).length, rejected: r.rejected.length, unknownCitations: r.unknownCitations.length,
             errorsSeen: r.rejected.flatMap((x) => x.errors).slice(0, 3),
             tier: r.tier, escalated: r.escalated,
           });

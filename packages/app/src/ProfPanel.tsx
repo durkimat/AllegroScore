@@ -105,7 +105,8 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
                   })}
                 </div>
                 {level === 'learn' && <p className="why">{p.explanation}</p>}
-                {p.techniques.length === 0 && <div className="muted own-idea" data-testid={`own-${p.id}`}>Prof's own idea, not from the library</div>}
+                {p.source === 'library' && <div className="muted lib-source" data-testid={`library-${p.id}`}>Built by the library's own harmoniser, no AI model used</div>}
+                {p.techniques.length === 0 && p.source !== 'library' && <div className="muted own-idea" data-testid={`own-${p.id}`}>Prof's own idea, not from the library</div>}
                 {level === 'learn' && p.techniques.map((t) => {
                   const entry = TECHNIQUE_BY_ID.get(t.id);
                   return entry ? <div key={t.id} className="muted lib-note" data-testid={`lib-${p.id}-${t.id}`}>From the library: <b>{entry.name}</b> ({entry.status === 'draft' ? 'draft, not yet reviewed' : entry.status}). {entry.summary}</div> : null;

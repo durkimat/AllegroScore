@@ -30,7 +30,7 @@ describe('Prof checks every option with the rules', () => {
     const score = satb(bar1, 'm2\nS: D5w\nA: E4w\nT: B3w\nB: C3w');
     const provider = new ScriptedProvider((req) =>
       reply(req.errors ? 'Fixed' : 'Parallel', req.errors ? 'm2\nA: B4w\nB: G2w' : 'm2\nA: A4w\nB: D3w'));
-    const r = await askProf({ provider, score, task: 'raise the alto', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, rules: RULE_SETS['chorale-strict']!, library: LIBRARY });
+    const r = await askProf({ provider, score, task: 'raise the alto', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, rules: RULE_SETS['chorale-strict']!, library: LIBRARY, repair: false });
     expect(provider.requests).toHaveLength(2);
     expect(provider.requests[1]!.errors).toEqual(['m2 A/B: parallel fifths (G4-C3 to A4-D3)']);
     expect(r.rejected).toEqual([]);
@@ -43,7 +43,7 @@ describe('Prof checks every option with the rules', () => {
   it('reports an option that still breaks a rule after the retry', async () => {
     const score = satb(bar1, 'm2\nS: D5w\nA: E4w\nT: B3w\nB: C3w');
     const provider = new ScriptedProvider(() => reply('Stubborn', 'm2\nA: A4w\nB: D3w'));
-    const r = await askProf({ provider, score, task: 'x', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, rules: RULE_SETS['chorale-strict']!, library: LIBRARY });
+    const r = await askProf({ provider, score, task: 'x', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, rules: RULE_SETS['chorale-strict']!, library: LIBRARY, repair: false });
     expect(r.proposals).toEqual([]);
     expect(r.rejected).toEqual([{ title: 'Stubborn', errors: ['m2 A/B: parallel fifths (G4-C3 to A4-D3)'] }]);
   });
@@ -52,7 +52,7 @@ describe('Prof checks every option with the rules', () => {
     // Bar 1 to bar 2 already has parallel fifths between A and B.
     const score = satb(bar1, 'm2\nS: D5w\nA: A4w\nT: B3w\nB: D3w');
     const provider = new ScriptedProvider(() => reply('Change the soprano only', 'm2\nA: A4w\nB: D3w'));
-    const r = await askProf({ provider, score, task: 'x', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, rules: RULE_SETS['chorale-strict']!, library: LIBRARY });
+    const r = await askProf({ provider, score, task: 'x', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, rules: RULE_SETS['chorale-strict']!, library: LIBRARY, repair: false });
     expect(r.rejected).toEqual([]);
     expect(r.proposals).toHaveLength(1);
     expect(r.proposals[0]!.checks!.every((c) => c.status === 'pass')).toBe(true);
@@ -119,7 +119,7 @@ describe('Prof and passages', () => {
   it('checks each option under the style of the passage it is in: parallel fifths are refused in a baroque passage and allowed in a jazz one', async () => {
     const baroque = withPassage(base(), 'baroque');
     const p1 = par();
-    const r1 = await askProf({ provider: p1, score: baroque, task: 'raise the alto', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, settings: SETTINGS, library: LIBRARY });
+    const r1 = await askProf({ provider: p1, score: baroque, task: 'raise the alto', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, settings: SETTINGS, library: LIBRARY, repair: false });
     expect(p1.requests[0]!.style).toBe('baroque');
     expect(p1.requests).toHaveLength(2); // the one retry
     expect(r1.proposals).toEqual([]);
@@ -146,5 +146,68 @@ describe('Prof and passages', () => {
     await askProf({ provider, score: s, task: 'tidy', range: { fromMeasure: 0, toMeasure: 1, staves: AB }, nextId, settings: SETTINGS, library: LIBRARY });
     expect(provider.requests[0]!.style).toBe('common-practice / jazz');
     expect(provider.requests[0]!.checks!.join('\n')).toContain('The style changes within this selection');
+  });
+});
+
+describe('the rules engine fixes what it can before the model is asked again', () => {
+  const settings = { minLevel: 1, overrides: {} };
+  it('moves the offending notes so the option passes, says so, and does not spend a second model call', async () => {
+    const score = applyCommand(satb(bar1, 'm2\nS: D5w\nA: E4w\nT: B3w\nB: C3w'), { type: 'setStyle', style: 'chorale' });
+    const provider = new ScriptedProvider(() => reply('Parallel', 'm2\nA: A4w\nB: D3w')); // G4-C3 to A4-D3: parallel fifths
+    const r = await askProf({ provider, score, task: 'raise the alto', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, settings, library: LIBRARY });
+    expect(provider.requests).toHaveLength(1);
+    expect(r.rejected).toEqual([]);
+    expect(r.proposals).toHaveLength(1);
+    expect(r.proposals[0]!.explanation).toMatch(/The rules engine moved \d notes? to fix: .*parallel fifths/);
+    expect(r.proposals[0]!.checks.find((c) => c.rule === 'parallel-perfects')!.status).toBe('pass');
+  });
+  it('can be switched off', async () => {
+    const score = applyCommand(satb(bar1, 'm2\nS: D5w\nA: E4w\nT: B3w\nB: C3w'), { type: 'setStyle', style: 'chorale' });
+    const provider = new ScriptedProvider(() => reply('Parallel', 'm2\nA: A4w\nB: D3w'));
+    const r = await askProf({ provider, score, task: 'raise the alto', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, settings, library: LIBRARY, repair: false });
+    expect(provider.requests).toHaveLength(2);
+    expect(r.proposals).toEqual([]);
+  });
+});
+
+describe('harmonising with the library', () => {
+  const ALL4 = ['S', 'A', 'T', 'B'].map((part) => ({ part, staff: 0 }));
+  function melodyScore(): Score {
+    let s = createScore({ parts: ['S', 'A', 'T', 'B'].map((id, i) => ({ id, name: ['Soprano', 'Alto', 'Tenor', 'Bass'][i]!, clefs: [id === 'B' ? 'bass' : id === 'T' ? 'treble8vb' : 'treble'] as never, sound: 'choir' })), measures: 4 }, createSequentialIds());
+    const r = applyNotation(s, '#allegro 0.2\nm1\nS: E5q E5q D5q C5q\nm2\nS: G4q A4q G4q F4q\nm3\nS: E4q G4q F4q D4q\nm4\nS: D4h C4h', { nextId, range: { fromMeasure: 0, toMeasure: 3, staves: [ALL4[0]!] } });
+    s = applyCommand(s, { type: 'batch', commands: r.commands });
+    return applyCommand(s, { type: 'setStyle', style: 'chorale' });
+  }
+  const range = { fromMeasure: 0, toMeasure: 3, staves: ALL4.slice(1) };
+  const settings = { minLevel: 1, overrides: {} };
+
+  it('offers the engine-built harmonisation first (no model needed), gives the model that draft, and lists the model options after it', async () => {
+    const provider = new ScriptedProvider(() => ({ message: 'Here is my idea.', options: [] }));
+    const r = await askProf({ provider, score: melodyScore(), task: 'Harmonise', range, nextId, settings, library: LIBRARY });
+    expect(r.proposals).toHaveLength(1);
+    expect(r.proposals[0]).toMatchObject({ source: 'library', title: 'Library harmonisation (rule-checked)' });
+    expect(r.proposals[0]!.techniques.map((t) => t.id)).toEqual(['harmony.harmonise-chorale-melody']);
+    expect(r.proposals[0]!.explanation).toMatch(/m1 I /);
+    expect(r.proposals[0]!.checks.every((c) => c.status !== 'error')).toBe(true);
+    expect(provider.requests[0]!.draft).toContain('#allegro 0.2');
+    expect(provider.requests[0]!.techniques).toContain('harmony.harmonise-chorale-melody');
+  });
+
+  it('still returns the engine harmonisation when the model cannot be reached', async () => {
+    const provider = new ScriptedProvider(() => { throw new Error('rate limited'); });
+    const r = await askProf({ provider, score: melodyScore(), task: 'Harmonise this', range, nextId, settings, library: LIBRARY });
+    expect(r.proposals).toHaveLength(1);
+    expect(r.proposals[0]!.source).toBe('library');
+    expect(r.message).toMatch(/could not be reached \(rate limited\)/);
+  });
+
+  it('is not offered for other requests, other selections, or in plain mode', async () => {
+    const p1 = new ScriptedProvider(() => ({ message: 'm', options: [] }));
+    expect((await askProf({ provider: p1, score: melodyScore(), task: 'Explain', range, nextId, settings, library: LIBRARY })).proposals).toEqual([]);
+    expect(p1.requests[0]!.draft).toBeUndefined();
+    const p2 = new ScriptedProvider(() => ({ message: 'm', options: [] }));
+    expect((await askProf({ provider: p2, score: melodyScore(), task: 'Harmonise', range: { ...range, staves: ALL4.slice(2) }, nextId, settings, library: LIBRARY })).proposals).toEqual([]);
+    const p3 = new ScriptedProvider(() => ({ message: 'm', options: [] }));
+    expect((await askProf({ provider: p3, score: melodyScore(), task: 'Harmonise', range, nextId, settings, library: LIBRARY, grounding: false })).proposals).toEqual([]);
   });
 });

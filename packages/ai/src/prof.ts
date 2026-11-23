@@ -1,11 +1,13 @@
-import { DEFAULT_REGISTRY, ProposalStore, applyCommand, applyNotation, checkRules, checkScoreRules, describeRulesForPrompt, describeSegmentsForPrompt, passagesAt, pinnedTechniques, reportRules, reportSegments, analyse, analysisToPrompt, measureLength, selectionEvents, serializeNotation, timeAt } from '@allegroscore/core';
-import type { IdGenerator, NewProposal, Problem, ProposalRange, ResolvedRules, RuleSet, RuleSettings, Score, ValidationOptions } from '@allegroscore/core';
+import { DEFAULT_REGISTRY, ProposalStore, applyCommand, applyNotation, checkRules, checkScoreRules, describeRulesForPrompt, describeSegmentsForPrompt, passagesAt, pinnedTechniques, reportRules, reportSegments, analyse, analysisToPrompt, harmonisationFor, harmonise, measureLength, selectionEvents, serializeNotation, timeAt } from '@allegroscore/core';
+import type { Command, IdGenerator, NewProposal, Problem, ProposalRange, ResolvedRules, RuleSet, RuleSettings, Score, ValidationOptions } from '@allegroscore/core';
 import type { Technique } from '@allegroscore/techniques';
 import { constraintsOf, renderForPrompt, selectTechniques } from '@allegroscore/techniques';
 import { annotateDurationErrors, padShortBars } from './durations';
 import { groundingTags } from './grounding';
 import { chooseTier } from './router';
 import type { Quality, Tier } from './router';
+import { repairErrors } from './repair';
+import type { Judgement } from './repair';
 import type { ProfOption, ProfProvider, ProfReply } from './provider';
 
 export interface AskProfOptions {
@@ -35,6 +37,8 @@ export interface AskProfOptions {
   quality?: Quality;
   /** Give the model the library's rules, techniques and the engine's analysis (default true). `false` asks the bare question, for measuring what the library adds; every option is still checked the same way. */
   grounding?: boolean;
+  /** Let the rules engine try to fix a broken rule itself before the model is asked again (default true). */
+  repair?: boolean;
 }
 
 export interface RejectedOption {
@@ -141,17 +145,53 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
     ...(notes.length > 0 ? { notes } : {}),
   };
 
-  const reply = await opts.provider.ask(base);
+  // The engine's own harmonisation (no AI): offered as an option and also given to the model as a draft to improve on.
+  const harmRequest = grounded && /harmoni[sz]e/i.test(opts.task) ? harmonisationFor(score, { fromMeasure: range.fromMeasure, toMeasure: range.toMeasure, staves: range.staves }) : undefined;
+  const harmResult = harmRequest ? harmonise(score, harmRequest) : undefined;
+  const engine = harmResult && 'notation' in harmResult ? harmResult : undefined;
+  const engineOption: ProfOption | undefined = engine
+    ? {
+        title: 'Library harmonisation (rule-checked)',
+        explanation: `The library's harmoniser chose the chords from the melody (${[...new Set(engine.chords.map((c) => c.bar))].map((bar) => `m${bar + 1} ${engine.chords.filter((c) => c.bar === bar).map((c) => c.roman).join(' ')}`).join('; ')}) and voiced alto, tenor and bass so the rules in force hold. Built by search, not by an AI model: a sound starting point to refine.`,
+        techniques: [{ id: 'harmony.harmonise-chorale-melody', applied: 'whole passage' }],
+        notation: engine.notation,
+      }
+    : undefined;
+  const withDraft = engine ? { ...base, draft: engine.notation } : base;
+
+  let reply: ProfReply;
+  try {
+    reply = await opts.provider.ask(withDraft);
+  } catch (e) {
+    if (!engineOption) throw e;
+    reply = { message: `The model could not be reached (${(e as Error).message}), but the library's harmoniser built this.`, options: [] };
+  }
   const proposals: AskProfResult['proposals'] = [];
   const rejected: RejectedOption[] = [];
   const unknownCitations: string[] = [];
 
   const before = new Set(existing.map(key));
 
-  for (const option of reply.options) {
+  /** Judges a set of commands against the rules in force: the errors it introduces, and a report line per rule. */
+  const judge = (commands: Command[]): Judgement & { report: ReturnType<typeof reportRules> } => {
+    if (!(rules || settings)) return { errors: [], problems: [], report: [] };
+    const preview = applyCommand(score, { type: 'batch', commands });
+    if (settings) {
+      const after = checkScoreRules(preview, rangeForRules, settings);
+      const added = after.problems.filter((p) => !before.has(key(p)));
+      const bad = added.filter((p) => p.severity === 'error');
+      return { errors: bad.map((p) => p.message), problems: bad, report: reportSegments(after.segments, added) };
+    }
+    const added = checkRules(preview, rules!, rangeForRules).filter((p) => !before.has(key(p)));
+    const bad = added.filter((p) => p.severity === 'error');
+    return { errors: bad.map((p) => p.message), problems: bad, report: reportRules(rules!, added) };
+  };
+
+  for (const option of engineOption ? [engineOption, ...reply.options] : reply.options) {
+    const isEngine = option === engineOption;
     let attempt: ProfOption = option;
     let errors: string[] = [];
-    for (let tries = 0; tries < 2; tries++) {
+    for (let tries = 0; tries < (isEngine ? 1 : 2); tries++) {
       const r = applyNotation(score, attempt.notation, { nextId: opts.nextId, range, ...(opts.validation ? { validation: opts.validation } : {}) });
       errors = r.errors;
       let padNote = '';
@@ -165,19 +205,21 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
           padNote = ` (Prof's notation was short in ${padded.padded.join(', ')}, so rests were added to fill the bar.)`;
         }
       }
+      let commands = r.commands;
       let report: ReturnType<typeof reportRules> = [];
-      if (errors.length === 0 && (rules || settings)) {
-        const preview = applyCommand(score, { type: 'batch', commands: r.commands });
-        if (settings) {
-          const after = checkScoreRules(preview, rangeForRules, settings);
-          const added = after.problems.filter((p) => !before.has(key(p)));
-          errors = added.filter((p) => p.severity === 'error').map((p) => p.message);
-          report = reportSegments(after.segments, added);
-        } else {
-          const added = checkRules(preview, rules!, rangeForRules).filter((p) => !before.has(key(p)));
-          errors = added.filter((p) => p.severity === 'error').map((p) => p.message);
-          report = reportRules(rules!, added);
+      if (errors.length === 0) {
+        let judged = judge(commands);
+        // The rules engine tries its own fix before the model is asked again.
+        if (judged.errors.length > 0 && !isEngine && commands.length > 0 && opts.repair !== false) {
+          const fix = repairErrors(score, commands, new Set([...r.diff.changed, ...r.diff.added]), judge);
+          if (fix) {
+            padNote += ` (The rules engine moved ${fix.moved} note${fix.moved > 1 ? 's' : ''} to fix: ${judged.errors.slice(0, 2).join('; ')}.)`;
+            commands = fix.commands;
+            judged = judge(commands);
+          }
         }
+        errors = judged.errors;
+        report = judged.report;
       }
       // A technique the option cites brings its own checks: the rules its entry names must hold, whatever the style settings say.
       if (errors.length === 0 && attempt.techniques.length > 0 && (opts.library ?? []).length > 0) {
@@ -188,7 +230,7 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
             id: 'technique', name: 'Technique checks',
             rules: constraints.map((c) => ({ rule: c.rule, severity: c.severity ?? 'warning', params: { ...Object.fromEntries(DEFAULT_REGISTRY.get(c.rule).meta.params.map((p) => [p.key, p.default])), ...(c.params ?? {}) } })),
           };
-          const preview = applyCommand(score, { type: 'batch', commands: r.commands });
+          const preview = applyCommand(score, { type: 'batch', commands });
           const had = new Set(checkRules(score, techRules, rangeForRules).map(key));
           const added = checkRules(preview, techRules, rangeForRules).filter((p) => !had.has(key(p)));
           const techErrors = added.filter((p) => p.severity === 'error').map((p) => `${p.message} (required by the technique you cited)`);
@@ -206,17 +248,18 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
       if (errors.length === 0) {
         const cited = attempt.techniques.filter((t) => known.size === 0 || known.has(t.id));
         for (const t of attempt.techniques) if (known.size > 0 && !known.has(t.id)) unknownCitations.push(t.id);
-        proposals.push({ title: attempt.title, explanation: attempt.explanation + padNote, techniques: cited, source: 'prof', range, commands: r.commands, checks: report });
+        proposals.push({ title: attempt.title, explanation: attempt.explanation + padNote, techniques: cited, source: isEngine ? 'library' : 'prof', range, commands, checks: report });
         break;
       }
+      if (isEngine) break;
       if (tries === 0) {
-        const retry: ProfReply = await opts.provider.ask({ ...base, errors: annotateDurationErrors(attempt.notation, errors), previous: attempt.notation });
+        const retry: ProfReply = await opts.provider.ask({ ...withDraft, errors: annotateDurationErrors(attempt.notation, errors), previous: attempt.notation });
         const fixed = retry.options[0];
         if (!fixed) break;
         attempt = fixed;
       }
     }
-    if (errors.length > 0) rejected.push({ title: option.title, errors });
+    if (errors.length > 0 && !isEngine) rejected.push({ title: option.title, errors });
   }
   return { message: reply.message, proposals, rejected, unknownCitations, offeredTechniques: offered.map((t) => t.id), tier, tierReason, escalated: false };
 }

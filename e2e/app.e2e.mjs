@@ -769,6 +769,28 @@ check('Quick mode always uses the fast model', modelsAsked.at(-1) === 'fast-mode
 check('an option that cites no library technique is labelled as Prof\'s own idea', (await rp.getByTestId('own-A').textContent()).includes('not from the library'));
 console.log('browser errors (two models):', errs.length ? errs : 'none');
 
+// ---------- Harmonise with the library (no model needed) ----------
+const hp = await open({ viewport: { width: 1440, height: 900 } });
+await hp.waitForSelector('.sheet svg', { timeout: 30000 });
+const parts = await hp.evaluate(() => {
+  __model.newScore('satb', { title: 'Tune', bars: 4, time: { beats: 4, beatType: 4 }, key: { fifths: 0, mode: 'major' }, style: 'chorale' });
+  const sc = __model.doc.score;
+  const staves = sc.parts.map((p) => ({ part: p.id, staff: 0 }));
+  const r = __core.applyNotation(sc, '#allegro 0.2\nm1\n' + staves[0].part + ': E5q E5q D5q C5q\nm2\n' + staves[0].part + ': G4q A4q G4q F4q\nm3\n' + staves[0].part + ': E4q G4q F4q D4q\nm4\n' + staves[0].part + ': D4h C4h', { nextId: __core.createSequentialIds(5000), range: { fromMeasure: 0, toMeasure: 3, staves: [staves[0]] } });
+  __model.doc.execute({ type: 'batch', commands: r.commands });
+  __model.select({ staves: staves.slice(1), fromMeasure: 0, toMeasure: 3 });
+  return staves.map((s) => s.part);
+});
+await hp.getByRole('button', { name: 'Harmonise' }).click();
+await hp.waitForSelector('[data-testid="card-A"]', { timeout: 15000 });
+check('Harmonise offers the library\'s own harmonisation with no model configured, labelled as such', (await hp.getByTestId('library-A').textContent()).includes('no AI model used') && (await hp.locator('[data-testid="card-A"]').textContent()).includes('Library harmonisation'));
+check('its explanation names the chords and its checks all pass', (await hp.locator('[data-testid="card-A"] .why').textContent()).includes('m1 I') && (await hp.locator('[data-testid="checks-A"] li.error').count()) === 0);
+await hp.locator('[data-testid="card-A"]').getByRole('button', { name: 'Accept' }).click();
+await hp.waitForFunction(() => Object.keys(__model.doc.score.measures[3].voices).length >= 4, null, { timeout: 5000 });
+check('accepting writes alto, tenor and bass into every bar', await hp.evaluate(() => __model.doc.score.measures.every((m) => Object.keys(m.voices).length === 4)));
+check('and the result passes the rules', await hp.evaluate(() => __core.checkRules(__model.doc.score, __core.resolveRules(__core.DEFAULT_REGISTRY, 'chorale').ruleSet, { fromMeasure: 0, toMeasure: 3 }).filter((p) => p.severity === 'error').length === 0));
+console.log('browser errors (harmonise):', errs.length ? errs : 'none');
+
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });

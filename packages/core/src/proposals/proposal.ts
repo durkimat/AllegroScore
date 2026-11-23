@@ -14,7 +14,8 @@ export interface TechniqueCitation {
   applied: string;
 }
 
-export type ProposalSource = 'prof' | 'user';
+/** `library` is built by the engine's own harmoniser (no AI involved). */
+export type ProposalSource = 'prof' | 'user' | 'library';
 
 export interface Proposal {
   id: string;
