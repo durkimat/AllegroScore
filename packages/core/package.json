@@ -9,6 +9,7 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "fast-xml-parser": "^5.12.1"
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.3"
   }
 }
