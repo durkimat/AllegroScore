@@ -41,3 +41,8 @@ Until then: keep imports strict, never trust client data on the server, and trea
 
 ## When to schedule it
 After the editor and Prof are good enough to be worth paying for (playback, Prof proposals with the technique library, a stable file format). A thin first step could be: accounts plus cloud save plus the AI proxy on one provider, with generous limits for a closed beta.
+
+
+## Export tiers
+
+Two export kinds exist: **standard** (plain MusicXML/.mxl, no AllegroScore data or IDs) and **full** (keeps style, passages, decision log, IDs). For now both are open to everyone. In the hosted product full export is expected to be restricted (plan or entitlement); the app already routes it through `AppModel.exportPolicy.full`, so the gate is one flag plus server-side entitlement. Note full files are the user's own data: restricting them needs a clear policy (e.g. cloud project storage remains complete; only file download is limited).

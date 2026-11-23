@@ -33,11 +33,11 @@ Passages are tinted on the score (blue open, green decided, amber to revisit; da
 
 Two kinds of file, so our own data never leaks into what is shared and a shared file never grows with it:
 
-| | Save project | Export MusicXML / .mxl |
+| | Full export (project) | Standard export |
 | --- | --- | --- |
-| File | `name.allegro.musicxml` | `name.musicxml`, `name.mxl` |
+| File | `name.allegro.musicxml`, `name.allegro.mxl` | `name.musicxml`, `name.mxl` |
 | Style, passages, notes, decision log | kept (`allegroscore-*` fields) | left out |
 | Note and measure IDs | kept | left out |
-| Used by | File ▸ Save project, autosave | File ▸ Export… |
+| Used by | File ▸ Full… (and autosave) | File ▸ Standard… |
 
 `writeMusicXml(score, { extended, ids })`: plain by default (also what is sent to the renderer, so the log is never re-sent on each redraw). Opening a project file restores everything; opening an exported file simply has no passages. The Markdown journal is a third, human-readable export.

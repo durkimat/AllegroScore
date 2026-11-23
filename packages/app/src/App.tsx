@@ -51,10 +51,12 @@ export function App({ model }: { model: AppModel }) {
             <div className="menu" role="menu" onClick={() => setMenu(false)}>
               <button role="menuitem" data-testid="file-new" onClick={() => model.openDialog('new')}>New…</button>
               <button role="menuitem" data-testid="file-open" onClick={() => fileInput.current?.click()}>Open…</button>
-              <button role="menuitem" data-testid="file-save" title="Keeps passages, style and the decision log" onClick={() => model.saveProject()}>Save project</button>
-              <button role="menuitem" data-testid="file-export" title="Plain MusicXML for sharing: no passages, style or AllegroScore IDs" onClick={() => model.exportMusicXml()}>Export MusicXML (clean)</button>
-              <button role="menuitem" data-testid="file-save-mxl" title="Compressed, clean" onClick={() => model.exportMxl()}>Export compressed (.mxl)</button>
-              <button role="menuitem" data-testid="file-journal" disabled={model.passages.length === 0} onClick={() => model.exportJournal()}>Export composition journal (Markdown)</button>
+              <div className="menu-label">Full (keeps passages, style, decision log)</div>
+              <button role="menuitem" data-testid="file-save" disabled={!model.exportPolicy.full} title="Reopens exactly as it was" onClick={() => model.saveProject()}>Save project / export full MusicXML</button>
+              <button role="menuitem" data-testid="file-save-full-mxl" disabled={!model.exportPolicy.full} onClick={() => model.exportFullMxl()}>Export full, compressed (.mxl)</button>
+              <div className="menu-label">Standard (plain music only, for sharing)</div>
+              <button role="menuitem" data-testid="file-export" title="No passages, style or AllegroScore IDs" onClick={() => model.exportMusicXml()}>Export standard MusicXML</button>
+              <button role="menuitem" data-testid="file-save-mxl" onClick={() => model.exportMxl()}>Export standard, compressed (.mxl)</button>
               <button role="menuitem" data-testid="file-midi" onClick={() => model.exportMidiFile()}>Export MIDI</button>
               <button role="menuitem" data-testid="file-setup" onClick={() => model.openDialog('setup')}>Score setup…</button>
               <button role="menuitem" data-testid="file-print" onClick={() => model.print()}>Print / PDF…</button>

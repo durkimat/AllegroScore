@@ -321,11 +321,21 @@ export class AppModel {
   get fileStem(): string {
     return (this.doc.score.title || 'score').replace(/[^\p{L}\p{N}_ -]+/gu, '').trim().replace(/\s+/g, '-') || 'score';
   }
-  /** The working file: MusicXML plus AllegroScore's own data (style, passages, decision log). Reopens exactly as it was. */
+  /**
+   * What this user may export. Full exports carry AllegroScore's own data (style, passages, decision log, IDs). They are allowed for now;
+   * the hosted product is expected to restrict them (see docs/HOSTED-OFFERING.md), which is one flag here.
+   */
+  exportPolicy: { full: boolean } = { full: true };
+  /** Full: MusicXML plus AllegroScore's own data. Reopens exactly as it was. This is also the working/project file. */
   saveProject(): void {
+    if (!this.exportPolicy.full) { this.#flash('Full export is not available on this plan.'); return; }
     this.#download(`${this.fileStem}.allegro.musicxml`, writeMusicXml(this.doc.score, { extended: true }), 'application/vnd.recordare.musicxml+xml');
   }
-  /** Plain MusicXML for sharing or other editors: no passages, no style, no AllegroScore IDs. */
+  exportFullMxl(): void {
+    if (!this.exportPolicy.full) { this.#flash('Full export is not available on this plan.'); return; }
+    this.#download(`${this.fileStem}.allegro.mxl`, writeMxl(this.doc.score, { extended: true }).slice(), 'application/vnd.recordare.musicxml');
+  }
+  /** Standard: plain MusicXML for sharing or other editors: no passages, no style, no AllegroScore IDs. */
   exportMusicXml(): void {
     this.#download(`${this.fileStem}.musicxml`, writeMusicXml(this.doc.score, { ids: false }), 'application/vnd.recordare.musicxml+xml');
   }

@@ -165,3 +165,5 @@ main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidd
 .passage-tag text { font: 220px sans-serif; fill: #333; pointer-events: none; }
 .passages .summary { white-space: pre-wrap; font: inherit; margin: 0; }
 @media print { #passage-layer { display: none !important; } }
+.menu-label { font-size: 11px; color: var(--muted, #777); padding: 6px 12px 2px; text-transform: uppercase; letter-spacing: .04em; }
+.menu button:disabled { opacity: .5; }

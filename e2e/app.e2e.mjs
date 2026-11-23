@@ -314,11 +314,11 @@ await p.getByTestId('zoom-out').click(); await p.getByTestId('zoom-out').click()
 await p.getByTestId('file-menu').click();
 let [dl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-save').click()]);
 const xmlSaved = readFixture(await dl.path(), 'utf8');
-check('Save project writes a MusicXML file named after the title', dl.suggestedFilename() === 'Gloria-draft.allegro.musicxml' && xmlSaved.includes('<score-partwise') && xmlSaved.includes('<work-title>Gloria (draft)</work-title>'), dl.suggestedFilename());
+check('Full export writes a MusicXML file named after the title', dl.suggestedFilename() === 'Gloria-draft.allegro.musicxml' && xmlSaved.includes('<score-partwise') && xmlSaved.includes('<work-title>Gloria (draft)</work-title>'), dl.suggestedFilename());
 await p.getByTestId('file-menu').click();
 [dl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-export').click()]);
 const xmlClean = readFixture(await dl.path(), 'utf8');
-check('Export MusicXML is plain: no AllegroScore data or IDs', dl.suggestedFilename() === 'Gloria-draft.musicxml' && !xmlClean.includes('allegroscore') && !/<note id=/.test(xmlClean) && xmlClean.includes('<score-partwise'));
+check('Standard export is plain: no AllegroScore data or IDs', dl.suggestedFilename() === 'Gloria-draft.musicxml' && !xmlClean.includes('allegroscore') && !/<note id=/.test(xmlClean) && xmlClean.includes('<score-partwise'));
 await p.getByTestId('file-menu').click();
 [dl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-save-mxl').click()]);
 const mxl = readFixture(await dl.path());
