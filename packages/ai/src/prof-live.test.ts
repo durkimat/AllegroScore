@@ -6,6 +6,8 @@
  *
  * Optional: PROF_TASKS=1,3 (task numbers), PROF_RUNS=3 (repeats per task and model), PROF_DELAY_MS=3000 (pause between calls, to be kind to free tiers),
  * PROF_OUT=/path/results.json (also writes results.md, a summary table), PROF_MAX_TOKENS.
+ * Routing: PROF_STRONG=<model> makes every model in PROF_MODELS the FAST model and PROF_STRONG the careful one (as the app does); PROF_QUALITY=quick|auto|careful.
+ * Key: PROF_API_KEY, or PROF_API_KEY_FILE=/path/to/file holding just the key (read only here, never printed).
  * Each task goes through the real askProf: parse, bar lengths, range guard, theory checks, and one retry.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -13,10 +15,12 @@ import { afterAll, describe, it } from 'vitest';
 import { DEFAULT_RULE_SETTINGS, applyCommand, applyNotation, createScore, createSequentialIds, parseMusicXml } from '@allegroscore/core';
 import type { Score } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
-import { HttpProvider, askProf } from './index';
+import { HttpProvider, RoutedProvider, askProf } from './index';
+import type { Quality } from './index';
 import type { ProfProvider, ProfReply, ProfRequest } from './index';
 
 const live = Boolean(process.env.PROF_LIVE);
+const apiKey = (): string => process.env.PROF_API_KEY ?? (process.env.PROF_API_KEY_FILE ? readFileSync(process.env.PROF_API_KEY_FILE, 'utf8').trim() : '');
 const models = (process.env.PROF_MODELS ?? 'auto').split(',').map((s) => s.trim()).filter(Boolean);
 const wanted = process.env.PROF_TASKS?.split(',').map(Number);
 const runs = Number(process.env.PROF_RUNS ?? 1);
@@ -55,11 +59,14 @@ function piano(): Score {
 
 /** Counts calls, time and tokens around a provider. */
 class Metered implements ProfProvider {
+  get tiers(): boolean | undefined {
+    return this.inner.tiers;
+  }
   calls = 0;
   ms = 0;
   tokens = 0;
   errors: string[] = [];
-  constructor(private readonly inner: HttpProvider) {}
+  constructor(private readonly inner: ProfProvider & { lastUsage?: unknown }) {}
   async ask(r: ProfRequest): Promise<ProfReply> {
     this.calls++;
     const t = Date.now();
@@ -81,14 +88,14 @@ describe.skipIf(!live)('live Prof benchmark', () => {
   const results: Record<string, unknown>[] = [];
   afterAll(() => {
     if (!process.env.PROF_OUT || results.length === 0) return;
-    const rows: string[] = ['| model | runs | worked | first try | service errors | proposals/run | seconds/run | tokens/run |', '|---|---|---|---|---|---|---|---|'];
+    const rows: string[] = ['| model | runs | worked | first try | service errors | escalated to careful | proposals/run | seconds/run | tokens/run |', '|---|---|---|---|---|---|---|---|---|'];
     for (const model of models) {
       const r = results.filter((x) => x.model === model);
       if (r.length === 0) continue;
       const svc = r.filter((x) => /answered (429|502|503)|too long/.test(String(x.failure ?? ''))).length;
       const counted = r.filter((x) => !/answered (429|502|503)|too long/.test(String(x.failure ?? '')));
       const mean = (f: (x: Record<string, unknown>) => number) => (counted.length ? (counted.reduce((a, x) => a + f(x), 0) / counted.length).toFixed(1) : '-');
-      rows.push(`| ${model} | ${r.length} | ${counted.filter((x) => x.ok).length}/${counted.length} | ${counted.filter((x) => x.ok && x.calls === 1).length}/${counted.length} | ${svc} | ${mean((x) => Number(x.proposals ?? 0))} | ${mean((x) => Number(x.seconds ?? 0))} | ${mean((x) => Number(x.tokens ?? 0))} |`);
+      rows.push(`| ${model} | ${r.length} | ${counted.filter((x) => x.ok).length}/${counted.length} | ${counted.filter((x) => x.ok && x.calls === 1).length}/${counted.length} | ${svc} | ${counted.filter((x) => x.escalated).length} | ${mean((x) => Number(x.proposals ?? 0))} | ${mean((x) => Number(x.seconds ?? 0))} | ${mean((x) => Number(x.tokens ?? 0))} |`);
     }
     const byTask = ['', '| task | ' + models.join(' | ') + ' |', '|---|' + models.map(() => '---').join('|') + '|'];
     for (const t of tasks.filter((x) => !wanted || wanted.includes(x.n))) {
@@ -100,15 +107,17 @@ describe.skipIf(!live)('live Prof benchmark', () => {
     for (const t of tasks.filter((x) => !wanted || wanted.includes(x.n))) for (let run = 1; run <= runs; run++) {
       it(`${model} :: ${t.n}. ${t.name} (run ${run})`, { timeout: 900_000 }, async () => {
         if (delay) await new Promise((r) => setTimeout(r, delay));
-        const http = new HttpProvider({ baseUrl: process.env.PROF_BASE_URL!, apiKey: process.env.PROF_API_KEY!, model, ...(process.env.PROF_MAX_TOKENS ? { maxTokens: Number(process.env.PROF_MAX_TOKENS) } : {}), timeoutMs: 400_000 });
-        const meter = new Metered(http);
+        const make = (m: string) => new HttpProvider({ baseUrl: process.env.PROF_BASE_URL!, apiKey: apiKey(), model: m, ...(process.env.PROF_MAX_TOKENS ? { maxTokens: Number(process.env.PROF_MAX_TOKENS) } : {}), timeoutMs: 400_000 });
+        const strong = process.env.PROF_STRONG;
+        const meter = new Metered(strong ? new RoutedProvider(make(model), make(strong)) : make(model));
         const row: Record<string, unknown> = { model, task: t.n, name: t.name, run };
         try {
-          const r = await askProf({ provider: meter, score: t.score(), task: t.text, range: { fromMeasure: t.from, toMeasure: t.to, staves: t.staves }, nextId: createSequentialIds(90000), settings: DEFAULT_RULE_SETTINGS, library: LIBRARY });
+          const r = await askProf({ provider: meter, score: t.score(), task: t.text, range: { fromMeasure: t.from, toMeasure: t.to, staves: t.staves }, nextId: createSequentialIds(90000), settings: DEFAULT_RULE_SETTINGS, library: LIBRARY, quality: (process.env.PROF_QUALITY as Quality | undefined) ?? 'auto' });
           Object.assign(row, {
             ok: r.proposals.length > 0 || (r.message.length > 0 && t.n === 5),
             proposals: r.proposals.length, rejected: r.rejected.length, unknownCitations: r.unknownCitations.length,
             errorsSeen: r.rejected.flatMap((x) => x.errors).slice(0, 3),
+            tier: r.tier, escalated: r.escalated,
           });
         } catch (e) {
           Object.assign(row, { ok: false, failure: (e as Error).message.slice(0, 200) });

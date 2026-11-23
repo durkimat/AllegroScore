@@ -6,6 +6,16 @@ Prof talks to any **OpenAI-compatible** chat-completions service (`POST {base}/c
 
 **What is sent:** a system prompt with the notation guide, then the task, style, the composer's passage notes, offered techniques, the checks, the scope (which bars may change) and the selected staves with two bars of context. Replies are one JSON object; every option is parsed, bar-length checked, range checked, run through the theory checks and given one retry before the user sees it.
 
+## Two models: fast and careful
+Prof can use two models behind one address and key: a **fast** one for questions and small changes and a **careful** one for hard writing. Set both in the model dialog (the careful one is optional; leave it empty to use one model for everything).
+
+How a request is routed (`packages/ai/src/router.ts`, plain rules, no model involved):
+- **Fast:** questions and checks ("explain", "why", "check for problems"), and small focused changes (up to about 2 bars on one staff).
+- **Careful:** writing new music into empty bars, large selections (bars x staves of 8 or more), composing words (harmonise, continue, write, accompaniment) across 4+ cells, and anything on 3 or more staves at once.
+- **Escalation:** if the fast model fails (every option rejected after the one retry, or it errors out or is cut off), the careful model is asked automatically. The panel says which model answered and why.
+- **Your say:** the Effort switch in the Prof panel: Quick (never careful), Auto (the rules, plus escalation), Careful (always careful); and a "Think harder" link after a fast answer.
+- The thresholds are a first guess from the 2026-11-23 benchmark and should be tuned with per-tier results (`PROF_STRONG=<model>` runs the benchmark routed and reports how often it escalated).
+
 ## Benchmark
 
 `PROF_LIVE=1 PROF_BASE_URL=... PROF_API_KEY=... PROF_MODELS=auto,gemini-3.5-flash npx vitest run packages/ai/src/prof-live.test.ts` runs six tasks (rework, fill empty bars, harmonise, avoid parallels, explain, more interesting line) through the real pipeline and prints one result line per task (proposals, rejected, calls, seconds, tokens). Skipped in normal test runs.

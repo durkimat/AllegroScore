@@ -25,7 +25,8 @@ Nothing to install. In the app, click the model name under **Prof** (it says *De
 | Model source | An OpenAI-compatible service |
 | Address | `/llm/v1` (the app's own server forwards `/llm` to your model service, so the browser needs no cross-origin permission) |
 | Key | your FreeLLMAPI key (the same one `opencode` uses) |
-| Model | `auto` (or a model name from the service's model list) |
+| Fast model | `auto` (or a model name from the service's model list) |
+| Careful model | optional: a stronger model on the same service, for hard writing (see docs/PROF-MODEL.md) |
 
 - The forwarding target comes from `LLM_TARGET`. Put it in `packages/app/.env.local` (not committed), for example `LLM_TARGET=http://192.168.1.138:3001`, or set it in the environment when starting the app. With neither set it defaults to `http://freellmapi:3001`, which only works where that name resolves; the IP address works from anywhere on your network.
 - The key and model are saved in that browser only, never in a score file. Enter them once on each device.
@@ -44,3 +45,7 @@ Nothing to install. In the app, click the model name under **Prof** (it says *De
 4. Try touch entry (Notes tab), lyrics, tuplets, ties, cross-staff piano notes (Marks tab).
 5. File ▸ **Print and parts…**: pick one instrument and print or save a PDF.
 6. File ▸ **Save project** (keeps passages) versus **Export standard MusicXML** (plain file for other programs).
+
+## 7. Using Gemini (or any other key) and where the key goes
+- **In the app (daily use):** paste the key into the *Key* field of the model dialog. It is kept in that browser only. For Gemini, set the address to Google's OpenAI-compatible address (check Google's current documentation; it has been `https://generativelanguage.googleapis.com/v1beta/openai`) and give model names it lists. Because that address is on another site, either let the app's server forward it (set `LLM_TARGET` in `packages/app/.env.local` to that address without the `/v1beta/openai` part and keep `/llm/v1beta/openai` as the in-app address) or use it directly if the browser allows it.
+- **For me to run the benchmark:** put the key, alone on one line, in `~/.config/allegroscore/gemini.key` (`mkdir -p ~/.config/allegroscore && chmod 700 ~/.config/allegroscore`, then create the file with `chmod 600`). Nothing reads it until you tell me to run the benchmark, and it never goes in the repository.

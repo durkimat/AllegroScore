@@ -1,8 +1,10 @@
-import { DEFAULT_REGISTRY, ProposalStore, applyCommand, applyNotation, checkRules, checkScoreRules, describeRulesForPrompt, describeSegmentsForPrompt, passagesAt, pinnedTechniques, reportRules, reportSegments, measureLength, serializeNotation, timeAt } from '@allegroscore/core';
+import { DEFAULT_REGISTRY, ProposalStore, applyCommand, applyNotation, checkRules, checkScoreRules, describeRulesForPrompt, describeSegmentsForPrompt, passagesAt, pinnedTechniques, reportRules, reportSegments, measureLength, selectionEvents, serializeNotation, timeAt } from '@allegroscore/core';
 import type { IdGenerator, NewProposal, Problem, ProposalRange, ResolvedRules, RuleSet, RuleSettings, Score, ValidationOptions } from '@allegroscore/core';
 import type { Technique } from '@allegroscore/techniques';
 import { renderForPrompt, selectTechniques } from '@allegroscore/techniques';
 import { annotateDurationErrors, padShortBars } from './durations';
+import { chooseTier } from './router';
+import type { Quality, Tier } from './router';
 import type { ProfOption, ProfProvider, ProfReply } from './provider';
 
 export interface AskProfOptions {
@@ -28,6 +30,8 @@ export interface AskProfOptions {
   rules?: RuleSet;
   /** The technique library. Relevant entries are put in the prompt, and citations are checked against it. */
   library?: Technique[];
+  /** How much effort: `quick` always uses the fast model, `careful` the strong one, `auto` (default) chooses by the task and escalates if the fast model fails. */
+  quality?: Quality;
 }
 
 export interface RejectedOption {
@@ -44,6 +48,10 @@ export interface AskProfResult {
   unknownCitations: string[];
   /** The technique IDs that were offered to the model. */
   offeredTechniques: string[];
+  /** Which model tier answered, why, and whether a fast answer failed and the strong model was asked instead. */
+  tier: Tier;
+  tierReason: string;
+  escalated: boolean;
 }
 
 const key = (p: Problem) => `${p.code}|${p.message}`;
@@ -54,6 +62,34 @@ const key = (p: Problem) => `${p.code}|${p.message}`;
  * Options that fail get exactly one retry with the complaints; if they still fail they are reported, never shown as proposals.
  */
 export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
+  const { score, range } = opts;
+  const quality = opts.quality ?? 'auto';
+  const empty = selectionEvents(score, { staves: range.staves, fromMeasure: range.fromMeasure, toMeasure: range.toMeasure }).length === 0;
+  const choice = chooseTier({ text: opts.task, bars: range.toMeasure - range.fromMeasure + 1, staves: range.staves.length, empty, quality });
+  const tiers = opts.provider.tiers === true;
+  const first = tiers ? choice.tier : 'fast';
+  let result: AskProfResult | undefined;
+  let failure: unknown;
+  try {
+    result = await askProfWith(opts, first, tiers ? choice.reason : 'single model');
+  } catch (e) {
+    failure = e;
+  }
+  const failed = failure !== undefined || (result !== undefined && result.proposals.length === 0 && result.rejected.length > 0);
+  if (tiers && first === 'fast' && quality !== 'quick' && failed) {
+    try {
+      const second = await askProfWith(opts, 'strong', 'the fast model could not make this work');
+      return { ...second, escalated: true };
+    } catch (e) {
+      if (result) return result;
+      throw e;
+    }
+  }
+  if (failure !== undefined) throw failure;
+  return result!;
+}
+
+async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string): Promise<AskProfResult> {
   const { score, range } = opts;
   const settings = opts.settings;
   const rules: RuleSet | undefined = settings ? undefined : opts.resolved?.ruleSet ?? opts.rules;
@@ -90,6 +126,7 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
       const beats = measureLength(score, mi) / 960;
       return `Bar ${mi + 1}: ${t.beats}/${t.beatType}, every voice must total exactly ${beats} quarter-note beats`;
     }),
+    tier,
     scope: `Change only bars ${range.fromMeasure + 1}${range.toMeasure > range.fromMeasure ? `-${range.toMeasure + 1}` : ''}. Any other bars shown are read-only context.`,
     ...(styleText ? { style: styleText } : {}),
     ...(techniques ? { techniques } : {}),
@@ -150,7 +187,7 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
     }
     if (errors.length > 0) rejected.push({ title: option.title, errors });
   }
-  return { message: reply.message, proposals, rejected, unknownCitations, offeredTechniques: offered.map((t) => t.id) };
+  return { message: reply.message, proposals, rejected, unknownCitations, offeredTechniques: offered.map((t) => t.id), tier, tierReason, escalated: false };
 }
 
 /** Convenience for the UI: add every proposal from a result to the store with sequential letters A, B, C... */

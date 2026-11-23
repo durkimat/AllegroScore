@@ -49,6 +49,14 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
         <div>
           <button className="chip link" data-testid="style-chip" title="Change the style or which theory checks are used" onClick={() => model.openDialog('checks')}>Style: {styleInfo(styleAt(model.doc.score, sel.fromMeasure, sel.staves).style)?.name} · Checks…</button>
         </div>
+        {model.hasCarefulModel && (
+          <div className="quality" data-testid="quality">
+            <span className="muted">Effort</span>
+            <span className="seg">
+              {(['quick', 'auto', 'careful'] as const).map((q) => <button key={q} data-testid={`quality-${q}`} className={model.quality === q ? 'on' : ''} title={{ quick: 'Always the fast model', auto: 'Fast for easy requests, careful for hard ones, and careful if fast fails', careful: 'Always the careful model' }[q]} onClick={() => model.setQuality(q)}>{q[0]!.toUpperCase() + q.slice(1)}</button>)}
+            </span>
+          </div>
+        )}
         <PassageSection model={model} />
         <div className="actions">
           {ACTIONS.map((a) => (
@@ -64,6 +72,12 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           <>
             <div className="bubble me">{log.task}</div>
             <div className="bubble" data-testid="prof-message">{log.message}</div>
+            {log.tier && (
+              <div className="muted tier-note" data-testid="tier-note">
+                Answered by the {log.tier === 'strong' ? 'careful' : 'fast'} model ({log.escalated ? 'the fast model could not make this work' : log.tierReason}).
+                {log.tier === 'fast' && <> <button className="btn-link" data-testid="think-harder" onClick={() => void model.askHarder()}>Think harder</button></>}
+              </div>
+            )}
             {log.rejected.map((r) => (
               <div key={r.title} className="bubble error">
                 I could not make <b>{r.title}</b> work: {r.errors.join('; ')}

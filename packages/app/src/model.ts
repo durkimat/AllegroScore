@@ -1,4 +1,5 @@
-import { HttpProvider, addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
+import { HttpProvider, RoutedProvider, addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
+import type { Quality } from '@allegroscore/ai';
 import { Player, SampleLibrary, buildPlayback, exportMidi } from '@allegroscore/audio';
 import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
@@ -45,10 +46,13 @@ export interface ModelSettings {
   kind: 'demo' | 'http';
   baseUrl: string;
   apiKey: string;
+  /** The fast model: answers questions and small changes. */
   model: string;
+  /** The careful model for hard writing (same address and key). Empty = use the one model for everything. */
+  strongModel: string;
 }
 const MODEL_SETTINGS_KEY = 'allegroscore:model-settings';
-const DEFAULT_MODEL_SETTINGS: ModelSettings = { kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto' };
+const DEFAULT_MODEL_SETTINGS: ModelSettings = { kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '' };
 
 const AUTOSAVE_KEY = 'allegroscore:autosave';
 const AUTOSAVE_PREV_KEY = 'allegroscore:autosave:previous';
@@ -65,6 +69,10 @@ export interface EntryTarget {
 }
 
 export interface ProfLog {
+  /** Which model tier answered and why (only when there are two models). */
+  tier?: 'fast' | 'strong';
+  tierReason?: string;
+  escalated?: boolean;
   task: string;
   message: string;
   rejected: RejectedOption[];
@@ -919,7 +927,30 @@ export class AppModel {
     this.#onSelected((s, id) => setPedal(s, id, locateEvent(s, id)!.event.pedal === kind ? null : kind));
   }
 
-  async ask(task: string): Promise<void> {
+  /** Quick never uses the careful model, Careful always does, Auto chooses by the task. Kept in this browser. */
+  quality: Quality = ((): Quality => {
+    try {
+      const v = typeof localStorage !== 'undefined' ? localStorage.getItem('allegroscore:quality') : null;
+      return v === 'quick' || v === 'careful' ? v : 'auto';
+    } catch {
+      return 'auto';
+    }
+  })();
+  setQuality(q: Quality): void {
+    this.quality = q;
+    try { localStorage.setItem('allegroscore:quality', q); } catch { /* ignore */ }
+    this.#bump();
+  }
+  /** Does Prof have a separate careful model to hand hard requests to? */
+  get hasCarefulModel(): boolean {
+    return this.provider.tiers === true;
+  }
+  /** Asks the same question again with the careful model. */
+  askHarder(): Promise<void> {
+    return this.ask(this.log?.task ?? 'Give me options', 'careful');
+  }
+
+  async ask(task: string, quality: Quality = this.quality): Promise<void> {
     this.thinking = true;
     this.error = null;
     this.proposals.clear();
@@ -935,8 +966,9 @@ export class AppModel {
         // The checks that apply to this score's style, at the trust level the user has chosen.
         settings: this.ruleSettings,
         library: LIBRARY,
+        quality,
       });
-      this.log = { task, message: result.message, rejected: result.rejected };
+      this.log = { task, message: result.message, rejected: result.rejected, ...(this.hasCarefulModel ? { tier: result.tier, tierReason: result.tierReason, escalated: result.escalated } : {}) };
       const ids = addProposals(this.proposals, result);
       if (ids[0]) this.proposals.showOnly(ids[0]);
     } catch (e) {
@@ -1058,7 +1090,10 @@ export class AppModel {
   }
   #applyModelSettings(m: ModelSettings): void {
     this.modelSettings = m;
-    this.provider = m.kind === 'http' && m.baseUrl && m.model ? new HttpProvider({ baseUrl: m.baseUrl, apiKey: m.apiKey, model: m.model }) : gloriaDemoProvider();
+    if (m.kind === 'http' && m.baseUrl && m.model) {
+      const make = (model: string) => new HttpProvider({ baseUrl: m.baseUrl, apiKey: m.apiKey, model });
+      this.provider = m.strongModel && m.strongModel !== m.model ? new RoutedProvider(make(m.model), make(m.strongModel)) : make(m.model);
+    } else this.provider = gloriaDemoProvider();
   }
   setModelSettings(m: ModelSettings): void {
     this.#applyModelSettings(m);

@@ -733,6 +733,39 @@ await sp.getByTestId('setup-samples').uncheck();
 check('switching it off is remembered', await sp.evaluate(() => __model.useSamples === false && localStorage.getItem('allegroscore:samples') === 'off'));
 console.log('browser errors (samples):', errs.length ? errs : 'none');
 
+// ---------- Two models: fast and careful (mocked) ----------
+const rp = await open({ viewport: { width: 1440, height: 900 } });
+await rp.waitForSelector('.sheet svg', { timeout: 30000 });
+const modelsAsked = [];
+await rp.route('**/llm/v1/chat/completions', async (route) => {
+  const body = JSON.parse(route.request().postData());
+  modelsAsked.push(body.model);
+  const reply = { message: `Answer from ${body.model}.`, options: [{ title: 'Idea', explanation: 'x', techniques: [], notation: 'm5\nS1: B4h{-o} D5h{Glo-}\nm6\nS1: C#5w{-ri-}' }] };
+  await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: 'stop' }] }) });
+});
+await rp.getByTestId('model-open').click();
+await rp.getByTestId('model-kind').selectOption('http');
+await rp.getByTestId('model-key').fill('k');
+await rp.getByTestId('model-name').fill('fast-model');
+await rp.getByTestId('model-strong').fill('careful-model');
+await rp.getByTestId('dialog-ok').click();
+check('with two models the Prof panel offers an effort switch', await rp.getByTestId('quality').isVisible());
+await rp.getByRole('button', { name: 'Explain' }).click();
+await rp.waitForSelector('[data-testid="tier-note"]', { timeout: 15000 });
+check('a question goes to the fast model, and the panel says so', modelsAsked.at(-1) === 'fast-model' && (await rp.getByTestId('tier-note').textContent()).includes('fast model'));
+await rp.getByTestId('think-harder').click();
+await rp.waitForFunction(() => document.querySelector('[data-testid="tier-note"]')?.textContent?.includes('careful model'), null, { timeout: 15000 });
+check('"Think harder" asks the same thing of the careful model', modelsAsked.at(-1) === 'careful-model');
+await rp.getByTestId('quality-careful').click();
+await rp.getByRole('button', { name: 'Explain' }).click();
+await rp.waitForFunction(() => document.querySelector('[data-testid="prof-message"]')?.textContent?.includes('careful-model'), null, { timeout: 15000 });
+check('Careful mode always uses the careful model', modelsAsked.at(-1) === 'careful-model' && await rp.evaluate(() => __model.quality === 'careful'));
+await rp.getByTestId('quality-quick').click();
+await rp.getByRole('button', { name: 'Rework this' }).click();
+await rp.waitForFunction(() => document.querySelector('[data-testid="prof-message"]')?.textContent?.includes('fast-model'), null, { timeout: 15000 });
+check('Quick mode always uses the fast model', modelsAsked.at(-1) === 'fast-model');
+console.log('browser errors (two models):', errs.length ? errs : 'none');
+
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });

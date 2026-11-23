@@ -313,7 +313,8 @@ function ModelDialog({ model }: { model: AppModel }) {
         <>
           <label>Address (up to /v1)<input data-testid="model-url" value={m.baseUrl} placeholder="/llm/v1 or http://host:3001/v1" onChange={(e) => setM({ ...m, baseUrl: e.target.value })} /></label>
           <label>Key<input data-testid="model-key" type="password" value={m.apiKey} onChange={(e) => setM({ ...m, apiKey: e.target.value })} /></label>
-          <label>Model<input data-testid="model-name" value={m.model} placeholder="auto" onChange={(e) => setM({ ...m, model: e.target.value })} /></label>
+          <label>Fast model (answers questions and small changes)<input data-testid="model-name" value={m.model} placeholder="auto" onChange={(e) => setM({ ...m, model: e.target.value })} /></label>
+          <label>Careful model for hard writing (optional, same address and key)<input data-testid="model-strong" value={m.strongModel} placeholder="leave empty to use one model for everything" onChange={(e) => setM({ ...m, strongModel: e.target.value })} /></label>
           <p className="muted">The key is kept in this browser only. Use an address starting with /llm to go through the app's own server (see docs/PROF-MODEL.md), which avoids browser cross-origin limits.</p>
         </>
       )}

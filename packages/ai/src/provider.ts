@@ -21,6 +21,8 @@ export interface ProfRequest {
   scope?: string;
   /** One line per editable bar: its time signature and exactly how long every voice must be. */
   bars?: string[];
+  /** Routing hint for a provider that has more than one model: which one should answer. Never sent to a model. */
+  tier?: 'fast' | 'strong';
 }
 
 
@@ -40,5 +42,7 @@ export interface ProfReply {
 
 /** Any model backend: an OpenAI-compatible endpoint, a local model, or a scripted stand-in for demos and tests. */
 export interface ProfProvider {
+  /** True when the provider has a fast and a strong model and honours `request.tier`. */
+  readonly tiers?: boolean;
   ask(request: ProfRequest): Promise<ProfReply>;
 }

@@ -180,3 +180,6 @@ main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidd
   .print-body > svg { width: 100%; height: auto; display: block; }
   .print-foot { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; font: 9pt serif; color: #555; }
 }
+
+.quality { display: flex; align-items: center; gap: 8px; }
+.tier-note { font-size: 12px; margin: -4px 0 4px; }
