@@ -1,0 +1,174 @@
+# AllegroScore Text Notation (draft v0.1)
+
+Status: **draft for review.** A compact text format used to show score excerpts to the AI and to receive music back.
+It is an interchange format for the AI boundary only. **Users never see or write it.** They select music on the
+score (a passage, or empty bars) and the app serialises the selection into this format behind the scenes, then turns the
+reply into proposals shown on the notation. The canonical document is the core model; MusicXML stays the
+file format. A throwaway prototype parser and MusicXML converter is in `spikes/ai-notation`.
+
+## Why a custom text format
+Asking an LLM to read and write raw MusicXML is expensive and fragile (see PLAN.md, design rule 4).
+In the prototype, a 4-bar, 4-part excerpt is 391 characters in this notation versus 8,654 in MusicXML (22x larger).
+Token counts were not measured; MusicXML's tag-heavy text tends to tokenise worse than characters suggest.
+
+Alternatives considered:
+
+| Option | Verdict |
+|---|---|
+| Raw MusicXML | Verbose; the model must get `<divisions>`, `<backup>`/`<forward>` and durations exactly right. Rejected. |
+| ABC notation | Well known to LLMs and compact, but key-signature-dependent accidentals invite errors, and multi-voice alignment is awkward. |
+| LilyPond | Powerful and well known, but its relative-octave mode is a classic LLM error source and the grammar is huge. |
+| Humdrum `**kern` | Good vertical alignment, but obscure to LLMs and awkward to write. |
+| JSON note lists | Easy to validate but expected to cost several times more tokens (not measured) and hard to read musically. |
+| **This format** | Borrows what LLMs already know (scientific pitch, LilyPond-like duration letters), with the following rules. |
+
+## Design rules
+1. **Absolute, explicit pitch.** Every note is letter + accidental + octave (`F#4`). No relative octaves.
+   Absence of an accidental means natural, regardless of the key signature. The notation always states *sounding* pitch;
+   the app decides which accidentals to print. This removes the commonest LLM pitch error.
+2. **Measure-major layout.** Each measure lists all voices together, so vertical sonorities are visible
+   to the model and the checker, and a range of bars is a natural unit for editing.
+3. **Whole measures are checked.** A voice's durations must sum to the time signature (strict by default; see Decisions).
+   Errors are reported in a form the model can act on (see Validation).
+4. **No IDs in the text.** Notes are addressed by position (`m5.S.3`). The app keeps the position-to-ID mapping for each snapshot
+   it sends, so the prompt stays small and stable IDs never reach the model.
+5. **Small v1 subset, matching milestone M1.** Anything else is reserved, not improvised.
+
+## Syntax (v0.1)
+
+```
+#allegro 0.1
+key: C major            // or: G major, Bb major, D minor, F# minor (tonic + major|minor)
+time: 4/4
+tempo: q=72
+parts: S=treble A=treble T=treble8vb B=bass
+
+m1
+S: !mf E5q D5q C5q D5q
+A: C5q B4q A4q A4q
+T: G4q G4q E4q F4q
+B: C3q G3q A3q D3q
+
+m2 key=G major time=3/4     // changes take effect from this bar
+S: (E5q F5q) G5h
+...
+```
+
+**Header** (once): `key`, `time`, optional `tempo`, and `parts` (`id=clef`). Clefs: `treble`, `bass`, `alto`, `tenor`,
+`treble8vb`, `treble8va`, `percussion`. Part IDs are short labels (`S`, `Vln1`, ...). Comments run from `//` to end of line.
+
+**Measure block:** `m<number>` optionally followed by changes (`key=`, `time=`, `tempo=`, `clef.<part>=`), then one line
+per voice: `<part>:` or `<part>.<voice>:` for a second voice in the same staff (`S.2:`). Every part must have a line in every measure
+(use a measure rest `Rw` for silence; durations still have to add up).
+
+**Notes:** `<letter><accidental?><octave><duration><dots?><tie?>`
+
+| Part | Values |
+|---|---|
+| letter | `A`-`G` (upper case) |
+| accidental | `#` `##` `b` `bb` `n` (natural, explicit); omitted = natural |
+| octave | scientific pitch notation; `C4` is middle C |
+| duration | `w` whole, `h` half, `q` quarter, `e` eighth, `s` 16th, `t` 32nd |
+| dots | `.` or `..` after the duration letter |
+| tie | `~` after the note: ties to the next note of the same pitch (may cross a barline) |
+
+Examples: `E5q`, `Bb3e.`, `F#4h~`, `Rq` (quarter rest), `Rw` (whole rest).
+
+**Chords:** `[C4 E4 G4]q` (shared duration, dots and tie after the bracket: `[C4 E4]h.~`).
+
+**Slurs:** attach `(` to the first note and `)` to the last: `(E5q F5q G5h)`.
+
+**Dynamics:** `!pp !p !mp !mf !f !ff !fp !sfz` and `!cresc`/`!dim` hairpins as standalone tokens, applying from that point.
+
+**Reserved for later (do not emit):** tuplets (`3:2{...}`), grace notes, lyrics, articulations (`'` staccato, `>` accent),
+repeats, ornaments, pedal, chord symbols.
+
+**Analysis lines (optional, ignored by the score):** `% I  V6  vi  IV` is a harmony annotation line under a measure's voices.
+The AI may emit these to justify a proposal; the app stores them as proposal metadata, never as score content.
+
+## Addressing
+- Positional address: `m<measure>.<part>[.<voice>].<n>`, where `n` is the 1-based index of the note, chord or rest in that voice
+  and measure (dynamics are not counted). Example: `m5.S.3`.
+- Ranges: `m5-m8` (inclusive), optionally restricted to parts: `m5-m8:S,A`.
+- Every snapshot sent to the AI carries a `snapshot` hash. If the score changes before the reply arrives, the proposal
+  is marked **stale** and is rebased or discarded, never applied blindly.
+
+## What the AI receives and returns
+Input (user message built by the app):
+```
+Task: <user request, with selected technique entries from the library>
+Selection: m5-m8, parts S,A,T,B
+Context (read only): m3-m4 before, m9 after
+snapshot: 9c1f...
+<notation for the context and selection>
+```
+
+Output: a **proposal** as structured JSON (tool call), never free text:
+```json
+{
+  "title": "Deceptive cadence in bars 7-8",
+  "explanation": "Resolves the dominant to vi instead of I, delaying the final cadence.",
+  "techniques": [{ "id": "cadence.deceptive", "applied": "m7 beat 1: V -> vi" }],
+  "ops": [
+    { "op": "replace_range", "from": "m7", "to": "m8", "parts": ["S","A","T","B"],
+      "notation": "m7\nS: ...\nA: ...\n..." },
+    { "op": "set_note", "at": "m6.T.2", "note": "F#4q" },
+    { "op": "transpose", "range": "m1-m4:S", "semitones": 3 }
+  ]
+}
+```
+v1 operations: `replace_range`, `set_note`, `transpose`. More (`insert`, `delete`, `add_part`) come with M5 as needed.
+`replace_range` must restore the same total duration per voice per bar and may not change anything outside the stated range.
+
+## Applying a proposal
+1. Parse and validate the notation (syntax, bar durations, known parts, no out-of-range edits).
+2. Run the style rule set from the technique library (parallel fifths, ranges, spacing, ...).
+3. On failure, return errors to the model for **one** automatic retry; if it fails again, show the user the failure, not a broken proposal.
+4. Diff against the snapshot: unchanged notes keep their IDs and show as unchanged, changed or new notes get new IDs and
+   are drawn in the proposal's colour. Content the notation cannot represent (e.g. lyrics) attached to unchanged notes is preserved.
+5. Accepting applies the diff as one command (one undo step).
+
+## Validation messages (prompt-ready)
+Errors mention the bar and voice and say what to do, e.g.
+```
+m3 S: duration 4.5 beats (quarter=1), expected 4
+m3 T: bad token 'H4q'
+m3: unknown part 'Q'
+m3 B: voice missing
+```
+(These are real outputs from the prototype.)
+
+## Prototype results (`spikes/ai-notation`)
+- The example parses, converts to part-wise MusicXML, loads in Verovio and renders; IDs derived from positions
+  (`m1-S-1`, ...) survive into the SVG, confirming the addressing scheme maps to rendered elements.
+- 4 bars x 4 parts: 391 chars of notation versus 8,654 of MusicXML.
+- Not covered by the prototype: key/time changes mid-score, second voices, serialising the model back to notation, tuplets,
+  hairpins, clef changes, and any test with a real LLM.
+
+## Decisions (from review)
+1. **Bar-duration rule is strict by default, but configurable.** Real music breaks it (pick-up bars, cadenzas, mixed or
+   changing metres, deliberately incomplete bars). The strictness is a validator setting, not a hard-coded rule, so
+   irregular bars can be supported later. Not needed now.
+2. **Lyrics are pulled forward; other unrepresentable content stays deferred.** The first test piece is an 8-part choral
+   work, so lyrics must be supported early (editor in M1; AI-side support as soon as feasible, as part of a **passage
+   rework** workflow that rewrites music and text together). Until the notation carries lyrics, `replace_range` preserves
+   lyrics on unchanged notes and Prof does not touch them. Ornaments and similar remain later.
+   Proposed lyric syntax (v0.2, to design in M1): a syllable in braces after the note, `-` for "word continues",
+   `_` for a melisma: `D5h{Glo-} F#5h{ri-} A5q{a} B5q{_}`.
+3. **Repeat shorthand (`%`) is acceptable, as long as bars stay independent.** If used, it appears only in text the model
+   writes (a saving on output tokens). The app expands each `%` into an ordinary explicit bar when parsing, so
+   nothing in the score links the two bars and a later bar can always be varied from an earlier one. The model may also
+   say "same as m5 but ...", which is simply a new explicit bar. Whether to enable it is decided with token and
+   accuracy data (open question 2 below).
+
+## Open questions
+1. **Reading LLM accuracy:** does a model reliably produce bars that add up? Needs the M5 benchmark; a few-shot
+   example in the system prompt is the first mitigation.
+2. **Repeating material:** use the `%` shorthand or not? Measure token savings against accuracy before enabling it.
+3. **Pitch-letter `b` versus note `B`:** `Bb3` is unambiguous because octave digits are mandatory, but models may drop the digit.
+   The parser should accept and report this precisely.
+4. **Second voices and cross-staff material:** syntax sketched (`S.2:`) but not designed fully.
+5. **Empty-bar selections:** how much context to send (preceding and following bars, other parts, harmony so far) and how
+   to express "write a melody here" so the reply is constrained to the selected bars.
+6. **Round trip:** core model -> notation -> core model must be lossless for the supported subset; add property tests when
+   the parser moves into `packages/core`.

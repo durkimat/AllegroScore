@@ -1,19 +1,34 @@
-# AllegroScore Build & Repo Rules
-- Always configure CMake with Ninja (`cmake -B build -G Ninja`) and build in parallel (`cmake --build build -j$(nproc)`).
-- Never run `rm -rf build` unless CMake cache is broken, as rebuilding Verovio from scratch is expensive.
-- Run headless Qt tests using `xvfb-run -a ./build/AllegroScore -platform offscreen` or `xvfb-run ctest --test-dir build --output-on-failure`.
+# AllegroScore Repo Rules
 
-## Packaging & Release Rules (Mandatory)
-- **Target Desktop:** The user runs **CachyOS (Arch Linux)** and does NOT compile manually on their desktop.
-- **Definition of Done:** Every milestone or feature release MUST:
-  1. Compile cleanly with Ninja (`cmake --build build -j$(nproc)`).
-  2. Pass headless smoke tests (`xvfb-run -a ./build/AllegroScore -platform offscreen`).
-  3. Rebuild the self-contained Linux AppImage via `./scripts/package_appimage.sh` so `./dist/AllegroScore-x86_64.AppImage` (gitignored) always reflects the latest build.
-  4. Commit and push to `origin/main` so `.github/workflows/build.yml` automatically builds and publishes updated release artifacts.
-- **AI Backend Standard:** Always keep `AIService` compatible with configurable OpenAI `/v1/chat/completions` endpoints (`baseUrl`, `model`, `apiKey`) so it works seamlessly with local `FreeLLMAPI` as well as cloud providers.
+## Stack and layout
+- TypeScript monorepo (npm workspaces): `packages/core` (UI-free), `packages/app` (React + Vite web UI).
+  Further packages (`render`, `audio`, `ai`, `techniques`) and `server/` are created when their milestone starts. See PLAN.md.
+- `packages/core` must not import the DOM, React or any UI/browser-only API. It runs in the browser, Workers, Node and the server.
+- The original Qt/C++ prototype lives on branch `archive/qt-prototype`. Do not resurrect it on `main`.
+- Node is installed at `~/.local/opt/node` (add `~/.local/opt/node/bin` to `PATH`).
 
-## Strict Engineering & Verification Rules
-- **No silent fallbacks:** Never mask failed commands with `|| echo ...` or `|| true` in build/packaging scripts; let errors fail loudly and fix the root cause.
-- **Verify every artifact on disk:** Never claim a file, binary, or AppImage was created without running `ls -lh <path>` and testing it directly.
-- **Small, incremental edits:** Implement one feature or fix per turn, compile (`cmake --build build -j$(nproc)`), run tests, and commit before moving on.
-- **Read before editing:** Always inspect existing files (`CMakeLists.txt`, headers) before modifying them rather than guessing paths or flags.
+## Commands (run from the repo root)
+- `npm ci` / `npm install`
+- `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`
+- `npm run dev` starts the web app.
+
+## Definition of done (every change)
+1. `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` all pass.
+2. New behaviour has tests (unit tests for `core`; rendering/UI behaviour verified in a real browser, not just by compiling).
+3. Commit small, focused changes. CI (`.github/workflows/ci.yml`) runs the same four commands on push and pull request.
+
+## Architecture rules (see PLAN.md for the reasons)
+- Every note/rest/measure/part has a stable ID; IDs are written into MusicXML so they survive Verovio round trips.
+- Every change to the score is a command (user edits, AI edits, imports). No direct mutation outside commands.
+- AI output is a **proposal**, never a direct edit, and is validated before it is shown.
+- The renderer, audio engine and AI provider are interfaces. Do not leak Verovio or a specific LLM provider into `core`.
+- AI providers must stay OpenAI-compatible-configurable (`baseUrl`, `model`, `apiKey`) and never ship API keys in the client.
+- Only depend on permissively licensed libraries (MIT/BSD/Apache). Verovio (LGPL-3.0) stays a separate, replaceable module.
+  Record the licence of every new dependency, soundfont and technique source.
+
+## Strict engineering rules
+- **No silent fallbacks:** never mask failures (`|| true`, empty `catch`, swallowed promise errors) in code, scripts or CI.
+- **Verify, don't assume:** never claim a file, build or behaviour works without running it and checking the output.
+- **Small, incremental edits:** one feature or fix at a time; run the checks and commit before moving on.
+- **Read before editing:** inspect existing files before changing them.
+- **Measure before optimising:** performance claims need numbers (see `spikes/verovio-latency`).

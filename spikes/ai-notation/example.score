@@ -1,0 +1,30 @@
+// Illustrative 4-bar chorale excerpt. Not musically vetted; it exists to exercise the notation.
+#allegro 0.1
+key: C major
+time: 4/4
+tempo: q=72
+parts: S=treble A=treble T=treble8vb B=bass
+
+m1
+S: !mf E5q D5q C5q D5q
+A: C5q B4q A4q A4q
+T: G4q G4q E4q F4q
+B: C3q G3q A3q D3q
+
+m2
+S: (E5q F5q) G5h
+A: C5q D5q [D4 B4]h
+T: G4q A4q B4h
+B: C3q F3q G3h
+
+m3
+S: G5q. F5e E5q D5q
+A: C5q C5q C5q B4q
+T: E4q F4q G4q G4q
+B: C3q A2q C3q G2q
+
+m4
+S: C5h~ C5q Rq
+A: E4h~ E4q Rq
+T: G4h~ G4q Rq
+B: C3h~ C3q Rq

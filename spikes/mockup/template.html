@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AllegroScore – interactive mockup</title>
+<style>
+  :root {
+    --bg: #f3f1ec; --panel: #ffffff; --ink: #1f2328; --muted: #6b7280; --line: #dcd8cf; --accent: #3b5bdb;
+    --A: #e8590c; --B: #1971c2; --C: #2f9e44; --sel: rgba(59,91,219,.16); --selLine: #3b5bdb;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #d9d6cf; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  /* ---------- Device frame (for previewing the phone layout on a desktop) ---------- */
+  #stage { height: 100%; display: flex; flex-direction: column; }
+  .devbar { flex: none; display: flex; align-items: center; gap: 12px; padding: 6px 12px; background: #2b2d31; color: #e8e6df; font-size: 12px; }
+  .devbar .note { flex: 1; min-width: 0; }
+  .devbar .seg { border-color: #555; } .devbar .seg button { background: #3a3d42; color: #e8e6df; } .devbar .seg button.on { background: #f3f1ec; color: #1f2328; }
+  body.realphone .devbar { display: none; }
+  #wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  #app { position: relative; background: var(--bg); display: flex; flex-direction: column; overflow: hidden; width: 100%; height: 100%; }
+  body[data-mode="phone"].framed #app { width: 390px; height: min(800px, 96vh); border-radius: 28px; border: 10px solid #1b1b1d; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+
+  /* ---------- Header ---------- */
+  header { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px; background: var(--panel); border-bottom: 1px solid var(--line); flex: none; }
+  .logo { font-weight: 700; letter-spacing: .2px; }
+  .title { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .spacer { flex: 1; }
+  .btn { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 10px; }
+  .btn:hover { background: #f6f5f1; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.small { padding: 3px 8px; font-size: 12px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; background: #fff; padding: 4px 9px; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--ink); color: #fff; }
+  
+  /* ---------- Main layout ---------- */
+  main { flex: 1; display: flex; min-height: 0; }
+  .rail { width: 52px; flex: none; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; overflow-y: auto; }
+  .rail button svg, .notebar button svg { width: 22px; height: 22px; pointer-events: none; }
+  .rail button { width: 38px; height: 34px; border: 1px solid transparent; border-radius: 8px; background: transparent; font-size: 17px; }
+  .rail button:hover { background: #f1efe9; }
+  .rail button.on { background: #e8edff; border-color: #c5d0ff; }
+  .rail hr { width: 30px; border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+  .workspace { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+  .focusbar { display: none; align-items: center; gap: 8px; padding: 6px 10px; background: #eef2ff; border-bottom: 1px solid #d3dcff; font-size: 12px; flex: none; }
+  .focusbar.show { display: flex; }
+  #score { flex: 1; overflow: auto; background: #fbfaf7; position: relative; -webkit-overflow-scrolling: touch; }
+  #score .sheet { padding: 8px; min-width: 100%; width: max-content; }
+  #score svg { display: block; height: auto; }
+  body[data-view="full"] #score svg { width: 100%; }
+  body[data-view="focus"] #score svg { width: 100%; max-width: 1100px; }
+  body[data-mode="phone"][data-view="full"] #score svg { width: 1100px; max-width: none; }
+  body[data-mode="phone"][data-view="focus"] #score svg { width: 760px; max-width: none; }
+  body[data-mode="phone"] #score .sheet { padding-bottom: 46%; }
+  .status { height: 26px; display: flex; align-items: center; gap: 14px; padding: 0 12px; background: var(--panel); border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; flex: none; white-space: nowrap; overflow: hidden; }
+
+  /* Selection and proposal colouring (applies to the S1 notes in bars 5 and 6) */
+  .proposal-A #sheet g.note[id^="m5-S1-"] *, .proposal-A #sheet g.note[id^="m6-S1-"] * { fill: var(--A); stroke: var(--A); }
+  .proposal-B #sheet g.note[id^="m5-S1-"] *, .proposal-B #sheet g.note[id^="m6-S1-"] * { fill: var(--B); stroke: var(--B); }
+  .proposal-C #sheet g.note[id^="m5-S1-"] *, .proposal-C #sheet g.note[id^="m6-S1-"] * { fill: var(--C); stroke: var(--C); }
+  #sel-rect { fill: var(--sel); stroke: var(--selLine); stroke-width: 14; rx: 40; pointer-events: none; }
+  .sel-handle { fill: #fff; stroke: var(--selLine); stroke-width: 14; }
+
+  /* ---------- Prof panel ---------- */
+  aside { width: 380px; flex: none; background: var(--panel); border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+  .prof-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); flex: none; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: #1f2a5c; color: #fff; display: grid; place-items: center; font-weight: 700; }
+  .prof-head .name { font-weight: 600; }
+  .prof-head .sub { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .prof-body { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: #eef2ff; border: 1px solid #d3dcff; border-radius: 999px; padding: 3px 10px; font-size: 12px; }
+  .chip.tech { white-space: nowrap; background: #f4f1ff; border-color: #ddd5ff; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .actions button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 11px; }
+  .actions button:hover { background: #f4f2ec; }
+  .bubble { background: #f6f5f1; border-radius: 12px; padding: 10px 12px; }
+  .bubble.me { background: #e8edff; align-self: flex-end; max-width: 90%; }
+  .cards { display: flex; flex-direction: column; gap: 8px; }
+  .card { border: 2px solid var(--line); border-radius: 12px; padding: 10px; background: #fff; cursor: pointer; }
+  .card.on { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent); }
+  .card .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; }
+  .card h4 { margin: 0; font-size: 14px; }
+  .card p { margin: 6px 0; color: #374151; }
+  .card .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .card .why { font-size: 12.5px; color: #4b5563; background: #faf9f6; border-radius: 8px; padding: 6px 8px; margin: 6px 0; }
+  .checks { font-size: 12px; color: #374151; margin: 4px 0 0; padding-left: 16px; }
+  .checks li.warn { color: #9a6700; }
+  .compose { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); flex: none; }
+  .compose input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: inherit; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .toast { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); background: #1f2328; color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 50; max-width: 90%; text-align: center; }
+  .toast.show { opacity: .95; }
+  .handle-bar { display: none; }
+  .fab { display: none; }
+  .notebar { display: none; }
+
+  /* ---------- Phone layout ---------- */
+  body[data-mode="phone"] .rail { display: none; }
+  body[data-mode="phone"] header { height: 44px; padding: 0 8px; gap: 6px; }
+  body[data-mode="phone"] .title, body[data-mode="phone"] .hide-phone { display: none; }
+  body[data-mode="phone"] aside { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 72%; border-left: 0; border-top: 1px solid var(--line); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgba(0,0,0,.2); transform: translateY(calc(100% - 0px)); transition: transform .25s; z-index: 20; }
+  body[data-mode="phone"] aside.open { transform: translateY(0); }
+  body[data-mode="phone"] aside.open.peek { height: 44%; }
+  body[data-mode="phone"] .handle-bar { display: flex; justify-content: center; padding: 6px 0 0; }
+  body[data-mode="phone"] .handle-bar span { width: 40px; height: 4px; border-radius: 4px; background: #c9c5ba; }
+  body[data-mode="phone"] .fab { display: inline-flex; position: absolute; right: 12px; bottom: 96px; z-index: 15; box-shadow: 0 4px 14px rgba(0,0,0,.3); border-radius: 999px; padding: 10px 16px; font-weight: 600; }
+  body[data-mode="phone"] .fab.hidden { display: none; }
+  body[data-mode="phone"] .notebar { display: flex; gap: 6px; overflow-x: auto; padding: 6px 8px; background: var(--panel); border-top: 1px solid var(--line); flex: none; }
+  body[data-mode="phone"] .notebar button { flex: none; min-width: 44px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 18px; }
+  body[data-mode="phone"] .status { font-size: 11px; padding: 0 8px; height: 22px; }
+  body[data-mode="phone"] .compose { padding-bottom: 14px; }
+  body[data-mode="phone"] .prof-body { padding: 10px; }
+</style>
+</head>
+<body data-mode="desktop" data-view="full">
+<div id="stage">
+<div class="devbar"><span class="note">Interactive mockup · notation is real (Verovio) · Prof's answers are canned and exist for <b>Soprano 1, bars 5–6</b> only; the checks shown are illustrative, not computed.</span>
+  <span class="seg" id="deviceSeg"><button data-d="desktop" class="on">Desktop</button><button data-d="phone">Phone preview</button></span></div>
+<div id="wrap">
+<div id="app">
+  <header>
+    <span class="logo">AllegroScore</span>
+    <span class="title">Gloria (draft) · 8 voices + piano · D major · 4/4</span>
+    <span class="spacer"></span>
+    <button class="btn small" id="undo" title="Undo">↶</button>
+    <button class="btn small" id="redo" title="Redo">↷</button>
+    <button class="btn small primary" id="play" style="white-space:nowrap">▶</button>
+    <span class="seg hide-phone" id="viewSeg"><button data-v="full" class="on">Full score</button><button data-v="focus">Focus</button></span>
+  </header>
+  <main>
+    <div class="rail" id="rail"></div>
+    <div class="workspace">
+      <div class="focusbar" id="focusbar"><span>Focus view: <b>S1, S2, A1 + piano</b> · bars 4–7</span><span class="spacer"></span><button class="btn small" id="toFull">Full score</button></div>
+      <div id="score"><div class="sheet" id="sheet"></div></div>
+      <div class="notebar" id="notebar"></div>
+      <div class="status" id="status"></div>
+      <button class="btn primary fab" id="fab">Ask Prof</button>
+    </div>
+    <aside id="prof">
+      <div class="handle-bar" id="handle"><span></span></div>
+      <div class="prof-head">
+        <div class="avatar">P</div>
+        <div><div class="name">Prof</div><div class="sub">Professor of music</div></div>
+        <span class="spacer"></span>
+        <span class="seg" id="levelSeg" title="How much Prof explains"><button data-l="student" class="on">Learn</button><button data-l="composer">Compose</button></span>
+        <button class="btn small" id="closeSheet" style="display:none">Close</button>
+      </div>
+      <div class="prof-body" id="profBody"></div>
+      <div class="compose"><input id="ask" placeholder="Ask Prof about the selection…"><button class="btn primary" id="send">Ask</button></div>
+    </aside>
+  </main>
+  <div class="toast" id="toast"></div>
+</div>
+</div>
+</div>
+
+<script>
+const DATA = "__DATA__";
+const FULL_STAVES = DATA.views.full.staves;       // ['S1',...,'Pno LH']
+const state = {
+  mode: 'desktop', framed: false, view: 'full',
+  sel: { s0: 0, s1: 0, b0: 5, b1: 6 },            // staff index range (full list) and bar range
+  option: null, accepted: null, level: 'student', results: null, history: [], redo: [], sheetOpen: false,
+  thinking: false,
+};
+
+const OPTIONS = {
+  A: { title: 'Passing notes', tech: 'melody.passing-tones', short: 'Fills the leaps with stepwise passing notes so the line moves smoothly into bar 6.',
+       why: 'Passing notes are non-chord notes that connect two chord tones by step, placed on weak beats so they sound like motion, not clashes. Here E and F♯ link the chord tones, and the tritone leap disappears.' },
+  B: { title: 'Suspension (4–3)', tech: 'suspension.4-3', short: 'Holds D over the A chord, then resolves it down to C♯.',
+       why: 'A suspension holds a note from the previous chord into the next, creating a brief dissonance that resolves down by step. D against A (a fourth) resolving to C♯ (a third) is the classic cadential 4–3. It also replaces the awkward leap with a step.' },
+  C: { title: 'Smoother contour', tech: 'melody.stepwise-contour', short: 'Same rhythm, but D–F♯ then E–C♯: no leap larger than a third, every note a chord tone.',
+       why: 'Singers find small intervals easier to pitch. Moving to D–F♯ then E–C♯ keeps every note in its chord and keeps the line within a gentle arch, with no leap bigger than a third.' },
+};
+const CHECKS = {
+  A: [['ok', 'No parallel fifths or octaves introduced'], ['ok', 'Range D4–A5 is comfortable for Soprano 1'], ['ok', 'Passing notes fall on weak beats']],
+  B: [['ok', 'Suspension prepared and resolved correctly'], ['warn', 'Soprano 1 and 2 form a second for one beat (expected with a suspension)'], ['ok', 'No parallel fifths or octaves introduced']],
+  C: [['ok', 'No parallel fifths or octaves introduced'], ['ok', 'All leaps are a third or smaller'], ['ok', 'Range D4–F♯5']],
+};
+
+const $ = (s) => document.querySelector(s);
+const svgKey = () => state.option ?? state.accepted ?? 'base';
+
+/* ---------- Icons (simple inline SVG so the mockup has no font dependency) ---------- */
+const SV = (inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+const ICON = {
+  select: SV('<rect x="4" y="5" width="16" height="14" rx="2" stroke-dasharray="3 3"/>'),
+  whole: SV('<ellipse cx="12" cy="12" rx="6.5" ry="4.2"/>'),
+  half: SV('<ellipse cx="9.5" cy="17" rx="4.5" ry="3"/><path d="M14 17V4"/>'),
+  quarter: SV('<ellipse cx="9.5" cy="17" rx="4.5" ry="3" fill="currentColor"/><path d="M14 17V4"/>'),
+  eighth: SV('<ellipse cx="9" cy="17" rx="4.5" ry="3" fill="currentColor"/><path d="M13.5 17V4c0 4 5 4 5 9"/>'),
+  rest: SV('<rect x="6" y="10" width="12" height="4" fill="currentColor"/>'),
+  sharp: '<span style="font-size:18px">♯</span>', flat: '<span style="font-size:18px">♭</span>', natural: '<span style="font-size:18px">♮</span>',
+  tie: SV('<path d="M4 9c3 8 13 8 16 0"/>'), slur: SV('<path d="M4 16C8 5 16 5 20 16"/>'),
+  dyn: '<span style="font:italic 700 15px Georgia,serif">mf</span>', lyrics: '<span style="font-size:15px;font-weight:600">Aa</span>',
+};
+function fillToolbars() {
+  const items = ['select', '|', 'whole', 'half', 'quarter', 'eighth', 'rest', '|', 'sharp', 'flat', 'natural', '|', 'tie', 'slur', 'dyn', 'lyrics'];
+  $('#rail').innerHTML = items.map((k) => k === '|' ? '<hr>' : `<button class="${k === 'select' || k === 'quarter' ? 'on' : ''}" title="${k}">${ICON[k]}</button>`).join('');
+  $('#notebar').innerHTML = items.filter((k) => k !== '|').map((k) => `<button title="${k}">${ICON[k]}</button>`).join('');
+  document.querySelectorAll('#rail button').forEach((b) => b.addEventListener('click', () => { b.classList.toggle('on'); }));
+}
+function scrollToSelection() {
+  const r = $('#sel-rect'); if (!r) return;
+  const sc = $('#score'), a = r.getBoundingClientRect(), c = sc.getBoundingClientRect();
+  sc.scrollTo({ left: Math.max(0, a.left - c.left + sc.scrollLeft - 40), top: Math.max(0, a.top - c.top + sc.scrollTop - 50), behavior: 'smooth' });
+}
+
+/* ---------- Geometry ---------- */
+let cells = [];   // {b, s (full staff idx), x, y, w, h} in page-margin user space
+let pageMargin = null;
+function layoutCells() {
+  const view = DATA.views[state.view];
+  const svg = $('#sheet svg');
+  pageMargin = svg.querySelector('g.page-margin') || svg.querySelector('svg g');
+  const measures = [...svg.querySelectorAll('g.measure')];
+  cells = [];
+  measures.forEach((m, mi) => {
+    const bar = view.bars[0] + mi;
+    [...m.querySelectorAll(':scope > g.staff')].forEach((st, si) => {
+      const bb = st.getBBox();
+      const full = FULL_STAVES.indexOf(view.staves[si]);
+      cells.push({ b: bar, s: full, x: bb.x, y: bb.y - 120, w: bb.width, h: bb.height + 240 });
+    });
+  });
+}
+function drawSelection() {
+  const old = $('#sel-layer'); if (old) old.remove();
+  if (!pageMargin) return;
+  const { s0, s1, b0, b1 } = state.sel;
+  const hit = cells.filter((c) => c.s >= s0 && c.s <= s1 && c.b >= b0 && c.b <= b1);
+  if (!hit.length) return;
+  const x0 = Math.min(...hit.map((c) => c.x)), x1 = Math.max(...hit.map((c) => c.x + c.w));
+  const y0 = Math.min(...hit.map((c) => c.y)), y1 = Math.max(...hit.map((c) => c.y + c.h));
+  const ns = 'http://www.w3.org/2000/svg';
+  const g = document.createElementNS(ns, 'g'); g.id = 'sel-layer';
+  const r = document.createElementNS(ns, 'rect');
+  r.id = 'sel-rect'; r.setAttribute('x', x0); r.setAttribute('y', y0); r.setAttribute('width', x1 - x0); r.setAttribute('height', y1 - y0);
+  g.appendChild(r);
+  [[x0, y0], [x1, y1]].forEach(([cx, cy]) => { const c = document.createElementNS(ns, 'circle'); c.setAttribute('class', 'sel-handle'); c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', 90); g.appendChild(c); });
+  pageMargin.appendChild(g);
+}
+function pointToCell(ev) {
+  const pt = $('#sheet svg').createSVGPoint();
+  pt.x = ev.clientX; pt.y = ev.clientY;
+  const p = pt.matrixTransform(pageMargin.getScreenCTM().inverse());
+  return cells.find((c) => p.x >= c.x && p.x <= c.x + c.w && p.y >= c.y && p.y <= c.y + c.h);
+}
+
+/* ---------- Rendering ---------- */
+function renderScore() {
+  document.body.dataset.view = state.view;
+  $('#sheet').innerHTML = DATA.views[state.view].svg[svgKey()];
+  $('#app').className = state.option ? 'proposal-' + state.option : '';
+  layoutCells(); drawSelection(); renderStatus();
+  if (state.scrollNext) { state.scrollNext = false; requestAnimationFrame(scrollToSelection); }
+  $('#focusbar').classList.toggle('show', state.view === 'focus');
+  document.querySelectorAll('#viewSeg button').forEach((b) => b.classList.toggle('on', b.dataset.v === state.view));
+}
+function selLabel() {
+  const { s0, s1, b0, b1 } = state.sel;
+  const parts = s0 === s1 ? FULL_STAVES[s0] : `${FULL_STAVES[s0]}–${FULL_STAVES[s1]}`;
+  return { parts, bars: b0 === b1 ? `bar ${b0}` : `bars ${b0}–${b1}` };
+}
+function renderStatus() {
+  const l = selLabel();
+  $('#status').innerHTML = `<span>Selected: <b>${l.parts}</b> · ${l.bars}</span><span>D major · 4/4 · ♩=72</span>` + (state.option ? `<span style="color:var(--${state.option})">Previewing option ${state.option}</span>` : '');
+}
+const isCanned = () => state.sel.s0 === 0 && state.sel.s1 === 0 && state.sel.b0 === 5 && state.sel.b1 === 6;
+
+function renderProf() {
+  const l = selLabel();
+  const body = $('#profBody');
+  let h = `<div><span class="chip">${l.parts} · ${l.bars}</span> <span class="muted">${(state.sel.s1 - state.sel.s0 + 1) * (state.sel.b1 - state.sel.b0 + 1)} bars selected</span></div>`;
+  h += `<div class="actions">${['Rework this', 'Harmonise', 'Fill empty bars', 'Explain', 'Check for problems', 'Give me options'].map((a) => `<button data-act="${a}">${a}</button>`).join('')}</div>`;
+  if (state.thinking) h += `<div class="bubble muted">Prof is thinking about ${l.parts}, ${l.bars}…</div>`;
+  if (state.results === 'canned') {
+    const composer = state.level === 'composer';
+    h += `<div class="bubble me">Rework this</div>`;
+    h += `<div class="bubble"><b>Soprano 1 leaps G5→C♯5 (a tritone)</b> into the A chord in bar 6. That is awkward to pitch and breaks the line.` +
+         (composer ? '' : `<br><br>A tritone (augmented fourth) is hard to hear and tune, so singers find it risky. Stepwise motion and small leaps are much easier. Each option below still outlines the harmony (G, D, Em, A) but approaches the A chord more smoothly.`) +
+         `<br><br>Here are three ways to fix it. Pick one to see it on the score:</div>`;
+    h += `<div class="cards">` + ['A', 'B', 'C'].map((k) => {
+      const o = OPTIONS[k];
+      const on = state.option === k;
+      return `<div class="card ${on ? 'on' : ''}" data-opt="${k}" style="--c:var(--${k})">
+        <div class="top"><span class="dot"></span><h4>${k}. ${o.title}</h4><span class="spacer"></span><span class="chip tech">${o.tech}</span></div>
+        <p>${o.short}</p>
+        ${composer ? '' : `<div class="why">${o.why}</div>`}
+        <ul class="checks">${CHECKS[k].map(([t, s]) => `<li class="${t === 'warn' ? 'warn' : ''}">${t === 'warn' ? '⚠' : '✓'} ${s}</li>`).join('')}</ul>
+        <div class="row" style="margin-top:8px">
+          <button class="btn small" data-play="${k}">▶ Hear</button>
+          <button class="btn small" data-ab="${k}">${on ? 'Show original' : 'Show on score'}</button>
+          <span class="spacer"></span>
+          <button class="btn small" data-reject="${k}">Reject</button>
+          <button class="btn small primary" data-accept="${k}">Accept</button>
+        </div></div>`;
+    }).join('') + `</div>`;
+  } else if (state.results === 'generic') {
+    h += `<div class="bubble">In the real app Prof would answer here for <b>${l.parts}, ${l.bars}</b>. This mockup only has canned answers for <b>Soprano 1, bars 5–6</b>. <a href="#" id="resel">Select that passage</a>.</div>`;
+  } else if (state.results === 'accepted') {
+    h += `<div class="bubble">✓ Accepted <b>${OPTIONS[state.accepted].title}</b>. It is now part of the score as one undo step.</div>`;
+  } else if (!state.thinking) {
+    h += `<div class="bubble">Select a passage or some empty bars on the score, then choose what you'd like help with. ${isCanned() ? 'Try <b>Rework this</b>: Prof has spotted something in this passage.' : ''}</div>`;
+  }
+  body.innerHTML = h;
+}
+
+/* ---------- Actions ---------- */
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
+function ask(label) {
+  state.option = null; state.thinking = true; state.results = null; renderProf(); renderScore();
+  setTimeout(() => { state.thinking = false; state.results = isCanned() ? 'canned' : 'generic'; renderProf(); }, 600);
+}
+function openSheet(open, peek = false) { state.sheetOpen = open; $('#prof').classList.toggle('peek', open && peek); $('#prof').classList.toggle('open', open); $('#fab').classList.toggle('hidden', open); $('#closeSheet').style.display = state.mode === 'phone' && open ? '' : 'none'; }
+function setMode(mode, framed) {
+  state.mode = mode; state.framed = framed;
+  document.body.dataset.mode = mode; document.body.classList.toggle('framed', framed); document.body.classList.toggle('realphone', mode === 'phone' && !framed);
+  document.querySelectorAll('#deviceSeg button').forEach((b) => b.classList.toggle('on', b.dataset.d === mode));
+  state.scrollNext = true;
+  if (mode === 'phone') { state.view = 'focus'; openSheet(false); } else { state.view = 'full'; openSheet(false); $('#fab').classList.add('hidden'); $('#closeSheet').style.display = 'none'; }
+  renderScore(); renderProf();
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  const q = (sel) => t.closest(sel);
+  if (q('[data-act]')) return ask(q('[data-act]').dataset.act);
+  if (q('[data-opt]') && !q('button')) { const k = q('[data-opt]').dataset.opt; state.option = k; state.scrollNext = true; if (state.mode === 'phone') openSheet(true, true); renderScore(); renderProf(); return; }
+  if (q('[data-ab]')) { const k = q('[data-ab]').dataset.ab; state.option = state.option === k ? null : k; state.scrollNext = true; if (state.mode === 'phone') openSheet(true, true); renderScore(); renderProf(); return; }
+  if (q('[data-play]')) return toast('Playback is not part of this mockup (milestone M2).');
+  if (q('[data-reject]')) { state.option = null; state.results = null; renderScore(); renderProf(); return toast('Rejected: score unchanged'); }
+  if (q('[data-accept]')) {
+    const k = q('[data-accept]').dataset.accept;
+    state.history.push({ accepted: state.accepted }); state.redo = [];
+    state.accepted = k; state.option = null; state.results = 'accepted'; state.scrollNext = true; if (state.mode === 'phone') openSheet(true, true); renderScore(); renderProf(); return toast('Accepted option ' + k + ' (one undo step)');
+  }
+  if (t.id === 'resel') { e.preventDefault(); state.sel = { s0: 0, s1: 0, b0: 5, b1: 6 }; state.results = null; renderScore(); renderProf(); }
+});
+$('#undo').onclick = () => { const h = state.history.pop(); if (!h) return toast('Nothing to undo'); state.redo.push({ accepted: state.accepted }); state.accepted = h.accepted; state.option = null; state.results = null; renderScore(); renderProf(); };
+$('#redo').onclick = () => { const h = state.redo.pop(); if (!h) return toast('Nothing to redo'); state.history.push({ accepted: state.accepted }); state.accepted = h.accepted; state.results = null; renderScore(); renderProf(); };
+$('#play').onclick = () => toast('Playback is not part of this mockup (milestone M2).');
+$('#send').onclick = () => { const v = $('#ask').value.trim(); if (v) { $('#ask').value = ''; ask(v); } };
+$('#ask').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#send').click(); });
+document.querySelectorAll('#levelSeg button').forEach((b) => b.onclick = () => { state.level = b.dataset.l; document.querySelectorAll('#levelSeg button').forEach((x) => x.classList.toggle('on', x === b)); renderProf(); });
+document.querySelectorAll('#viewSeg button').forEach((b) => b.onclick = () => { state.view = b.dataset.v; renderScore(); });
+$('#toFull').onclick = () => { state.view = 'full'; renderScore(); };
+document.querySelectorAll('#deviceSeg button').forEach((b) => b.onclick = () => setMode(b.dataset.d, b.dataset.d === 'phone' && window.innerWidth > 700));
+$('#fab').onclick = () => openSheet(true);
+$('#closeSheet').onclick = () => openSheet(false);
+$('#handle').onclick = () => { if ($('#prof').classList.contains('peek')) openSheet(true, false); else openSheet(false); };
+
+/* Selection: click/tap a cell; shift-click (or the second tap with Extend) extends the range. */
+$('#sheet').addEventListener('click', (e) => {
+  const c = pointToCell(e); if (!c) return;
+  const s = state.sel;
+  if (e.shiftKey) { s.s0 = Math.min(s.s0, c.s); s.s1 = Math.max(s.s1, c.s); s.b0 = Math.min(s.b0, c.b); s.b1 = Math.max(s.b1, c.b); }
+  else state.sel = { s0: c.s, s1: c.s, b0: c.b, b1: c.b };
+  state.option = null; state.results = null;
+  if (state.mode === 'phone') openSheet(false);
+  renderScore(); renderProf();
+});
+window.addEventListener('resize', () => { if (!state.framed && window.innerWidth <= 700 && state.mode !== 'phone') setMode('phone', false); });
+
+/* ---------- Boot ---------- */
+fillToolbars();
+if (window.innerWidth <= 700) setMode('phone', false); else { state.scrollNext = true; renderScore(); renderProf(); }
+window.__mock = { state, setMode, ask, renderScore };
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+import createVerovioModule from 'verovio/wasm';
+import { VerovioToolkit } from 'verovio/esm';
+import { buildXml } from './score.mjs';
+const M = await createVerovioModule();
+const tk = new VerovioToolkit(M);
+tk.setOptions({ pageWidth: 2200, pageHeight: 3000, scale: 38, adjustPageHeight: true, svgViewBox: true, breaks: 'auto' });
+console.log('load', tk.loadData(buildXml()), 'pages', tk.getPageCount());
+const svg = tk.renderToSVG(1);
+console.log(svg.slice(0, 400));
+console.log('measures:', [...svg.matchAll(/<g id="([^"]+)" class="measure"[^>]*>/g)].length, svg.match(/<g id="[^"]+" class="measure"[^>]*>/)[0]);
+console.log('staff:', svg.match(/<g id="[^"]+" class="staff"[^>]*>/)[0]);
+console.log('note fill?', svg.match(/<g id="m1-S1-1" class="note"[\s\S]{0,300}/)[0]);
+console.log('lyrics:', (svg.match(/class="verse"/g) || []).length, 'ids kept:', svg.includes('id="m1-S1-1"'));
+import { writeFileSync } from 'node:fs';
+writeFileSync('/tmp/probe.svg', svg);

@@ -1,30 +1,106 @@
 # AllegroScore Development Plan
 
-## Phase 1: Foundation & Architecture
-- **Tech Stack**: C++ with Qt 6 for UI and core logic (Cross-platform support).
-- **Notation Engine**: **Verovio** planned for MusicXML→SVG rendering. **MockScoreRenderer** is currently used as a placeholder since Verovio isn't installed on this system (no root for apt). The `ScoreRenderer` abstract base class allows a clean drop-in swap to `VerovioScoreRenderer` once Verovio is available.
-- **File Format**: Standardize on MusicXML as the internal data representation for AI interoperability.
-- **Status**: Basic project structure created with CMake and main UI skeleton with score renderer abstraction.
+Status: pivoted from a Qt/C++ desktop prototype (archived on branch `archive/qt-prototype`) to a TypeScript web app.
+Estimates below are rough (about +/-50%) for one focused developer working with AI assistance.
 
-## Phase 2: AI Integration (The "Composer's Assistant")
-- **AI Backend**: Connect to FreeLLMAPI. Preferred models:
-    - **Claude 3.5 Sonnet**: Best for complex reasoning, music theory explanations, and structured MusicXML manipulation.
-    - **GPT-4o**: Alternative for creative brainstorming and stylistic suggestions.
-- **Data Flow**: 
-    - User selects a section of the score.
-    - Application sends MusicXML snippet + context (style, goal) to AI.
-    - AI returns modified MusicXML + Theory Explanation.
-- **Overlay System**: Implement the "Different Color" overlay for AI suggestions to allow A/B testing before committing to the main score.
+## Architecture
 
-## Phase 3: Core UI & Playback
-- **Interface**: Split-pane view with Score Editor and AI Chat Frame.
-- **Playback**: Basic MIDI playback using internal synth (e.g., FluidSynth) and standard soundfonts.
-- **Tooling**: Basic notation entry (notes, rests, dynamics).
+```
+packages/
+  core/        UI-free TypeScript: score model, commands/undo, proposals, MusicXML I/O, validator, technique schema.
+               No DOM or framework imports, so it runs in the browser, a Worker, Node tests and the backend.
+  render/      Renderer interface + Verovio implementation (WASM, in a Web Worker). Hit-testing via element IDs.
+  audio/       Playback engine (Web Audio, soundfont/sample player), MIDI export.
+  ai/          Provider interface, prompt/tool definitions, technique retrieval, proposal generation.
+  techniques/  The technique library as data (JSON/YAML + schema + tests). Versioned and cited.
+  app/         The web UI (editor, proposal panel, chat), PWA shell.
+server/        Auth, AI proxy and metering, heavy analysis (music21, Python), later cloud save.
+```
 
-## Phase 4: Prototyping "Bach" & Stylistic Assistants
-- Develop prompt templates for specific styles (Bach, Haydn, etc.).
-- Implement "Error Scanning" using a hybrid of rule-based logic (for range/voice leading) and AI (for stylistic consistency).
+Key design rules:
+1. **Stable IDs everywhere.** Every note/rest/measure has a stable ID in the model. IDs are written into the MusicXML
+   (`<note id="...">`) so they survive a round trip through Verovio (confirmed in the spike). Selection, proposals,
+   undo and AI edits all refer to IDs.
+2. **Every change is a command.** User edits, AI edits and imports all go through the same command bus. Undo/redo
+   falls out of this, and AI edits are just commands.
+3. **Proposals are first-class.** A proposal is a pending change-set (list of commands) tied to a range. The view is
+   composed as `score + visible proposals`, rendered with a colour per proposal. Accepting applies its commands
+   as one undo step. Proposals are validated before being shown.
+4. **The model is canonical, MusicXML is I/O.** The AI works on a compact representation (for example per-measure
+   note lists), never raw MusicXML, and returns structured edit operations the app validates and converts.
+5. **Renderer, audio and AI provider are interfaces.** Each can be swapped without touching the core.
+6. **Validation is deterministic and data-driven.** Common rules in TypeScript (instant, offline); heavier analysis
+   with music21 on the server. Rule sets selectable by style.
+7. **Layout never blocks input.** Verovio runs in a Worker. Cursor and ghost-note feedback are drawn immediately by us,
+   and the layout catches up. Re-layout is debounced and windowed on large scores.
+8. **Render cache.** Rendered output is cached per system (key: hash of the system's content + layout options) in IndexedDB,
+   including each proposal's render. System breaks are frozen until the user asks to re-flow, so an edit invalidates only
+   the system it touches. Visible systems render first, in the Worker; the rest fill in behind. Caching speeds up open,
+   scroll and proposal switching. It does not remove the cost of the first render or of re-laying out the edited system,
+   so measure both on a real phone.
 
-## Phase 5: Testing & Deployment
-- Linux build (AppImage/Flatpak).
-- Initial macOS/Windows cross-compilation checks.
+## Milestones
+
+### M0 - Foundations (about 1-2 weeks)
+- [x] Spike: Verovio WASM latency and ID mapping (`spikes/verovio-latency`). Viable; see its README.
+- [ ] Browser/tablet re-run of the spike (real device numbers, real-world score).
+- [x] Archive the Qt prototype; scaffold the TypeScript monorepo (Vite, Vitest, ESLint, CI). Packages other than `core` and `app` are created when their milestone starts.
+- [x] UI framework: React.
+- [x] Draft the compact AI score notation: `docs/AI-NOTATION.md` (prototype in `spikes/ai-notation`). Still to validate with a real LLM in M5.
+
+### M1 - A usable melody editor (about 2-3 months)
+- `core`: model, commands, undo, MusicXML import/export with stable IDs, unit tests.
+- `render`: Verovio in a Worker, scrolling/zoom, click to select, cursor, colour overrides.
+- `app`: keyboard note entry (pitch, duration, rest, accidental, tie, voices), copy/paste, transpose.
+- **Selection model** in `core` (ranges of bars x parts, including empty bars) and in the UI. Prof is driven by it, so it
+  is a first-class feature in M1, not an afterthought.
+- Save/load MusicXML. Key, time and clef changes, dynamics, slurs.
+- **Lyrics** (syllable entry, hyphens, melismas) and **multi-staff scores** (8 voices + piano grand staff, staff grouping, show/hide
+  staves, focus view). These come from the first test piece, so they are in M1, not later.
+- Phone-adaptive layout (focus view, bottom-sheet Prof, bottom note bar) from the first UI, not retrofitted.
+- **Exit test:** enter a 16-bar melody with harmony staff using only the keyboard, add lyrics, save it, reopen it unchanged. Then load the 8-voice + piano test score and confirm it renders and edits acceptably on desktop and on an Android phone (slow is fine).
+
+### M2 - Playback (about 1 month)
+- Web Audio playback with sampled instruments, tempo, loop, per-staff instruments, MIDI export.
+- **Exit test:** play any M1 score with correct pitch and timing on desktop and iPad Safari.
+
+### M3 - Proposals without AI (about 1 month)
+- Proposal layer: colour overlay, diff view, A/B playback, accept/reject, edit inside a proposal.
+- Hand-written proposal generators (transpose third, invert, retrograde, change rhythm) to prove the mechanics.
+- **Exit test:** create three alternative harmonisations by hand, audition them live, accept one, undo it.
+
+### M4 - Validation and the technique library (about 1.5-2 months)
+- Rule engine in `core` (ranges, spacing, doubling, parallels, resolutions, measure duration) with style rule sets.
+- Technique schema and the first 20-30 techniques with machine-checkable constraints, tests and sources.
+- Live "problems" panel on the user's own writing.
+- **Exit test:** known-bad chorale exercises flag the expected errors; known-good ones pass.
+
+### M5 - AI proposals (about 2-3 months)
+- Provider interface (OpenAI-compatible and others), backend proxy with auth and metering.
+- Compact score notation, structured edit operations, retrieval of relevant techniques into the prompt.
+- Generate proposals, validate them, retry once with validator feedback, then show them as proposals with explanations
+  citing the technique.
+- Selection-driven Prof UI: select a passage or empty bars, pick a request (or type one), see proposals and an explanation card
+  on the score. Chat panel for follow-ups, with conversation memory.
+- **Exit test:** on a fixed benchmark set of 20 tasks (harmonise a melody as a chorale, fix parallel fifths, add
+  a countermelody, explain a cadence), at least 70% of proposals pass validation and are judged musically acceptable
+  by the composer. Adjust the target once real numbers exist.
+
+### M6 - Polish toward a product (ongoing)
+- PWA/offline, accounts, cloud save, export (PDF, PNG), onboarding, performance on tablets, accessibility,
+  legal review of Verovio/LGPL, soundfonts and technique sources.
+
+## Risks and mitigations
+| Risk | Mitigation |
+|---|---|
+| Verovio re-layout too slow on large scores or tablets | Worker, debounce, windowed layout, own immediate feedback; keep renderer behind an interface; custom layout only as a last resort. |
+| LLMs write poor counterpoint or stylistically weak music | Techniques library, deterministic validator and retry loop; position the AI as assistant and tutor; measure with the M5 benchmark. |
+| Editor scope creep | Fixed v1 notation subset (M1); features outside it need an explicit plan change. |
+| Browser limits (Web MIDI on Safari, file access, audio latency) | Feature-detect with graceful fallbacks; Capacitor/Tauri wrapper if needed. |
+| Licensing (Verovio LGPL, soundfonts, technique sources) | Record every licence; separate replaceable Verovio module; legal review before launch. |
+| Competition (Flat.io, Noteflight, MuseScore Studio) | Differentiate on the live proposal workflow; reach a demo early (M3). |
+| Free-tier LLM routing is inconsistent | Provider-agnostic interface; evaluate specific models on the benchmark; do not depend on "auto" routing. |
+
+## Working rules
+See `AGENTS.md`. In short: small incremental changes, tests with every change, verify artifacts on disk,
+no silent fallbacks, and read the code before editing it.

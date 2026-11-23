@@ -1,0 +1,23 @@
+{
+  "name": "allegroscore",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @allegroscore/app",
+    "build": "npm run build -w @allegroscore/core && npm run build -w @allegroscore/app",
+    "typecheck": "tsc -b packages/core packages/app",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.73.0",
+    "vitest": "^5.1.1"
+  }
+}
