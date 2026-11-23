@@ -86,6 +86,7 @@ Key design rules:
 - **Exit test:** create three alternative harmonisations by hand, audition them live, accept one, undo it.
 
 ### M4 - Validation and the technique library
+Library schema must include curriculum/level tags, prerequisites and exercises-as-data from the start (backlog: mentored learning for graded exams, GCSE, A level; see notes).
 See `docs/PROF-DESIGN-NOTES.md` for the extensibility, provenance, expert-review and future-analysis constraints, and the open model/hosting question. (about 1.5-2 months)
 - Rule engine in `core` (ranges, spacing, doubling, parallels, resolutions, measure duration) with style rule sets.
 - Technique schema and the first 20-30 techniques with machine-checkable constraints, tests and sources.

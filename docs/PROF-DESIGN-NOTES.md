@@ -20,6 +20,16 @@ instead of improvising. See SPEC.md "Technique library".
    (prerequisites, alternatives, associated styles/composers/periods).
 6. **Stable IDs and versions** so proposals, explanations and any later analysis results can cite `technique.id@version`.
 
+## Backlog idea: structured, mentored learning (later)
+Once the core is built, Prof could offer **structured learning paths** tied to recognised levels: graded theory (for example ABRSM-style grades), GCSE, A level and similar,
+with mentored practice towards a specific exam. This is later work, but it constrains the library now:
+- Each technique and concept should carry **level metadata**: which curriculum/level(s) it belongs to (a technique can appear in several), whether it is introduced, practised or assumed there, and any exam-style skills it supports (harmonise a melody, spot errors, identify cadences, write a counterpoint line).
+- A **prerequisite graph** between techniques, so a learner can be taken through a sensible order and Prof can tell what a student is expected to already know.
+- **Exercises as data**: task description, starting material (a score excerpt), what a correct answer must satisfy (machine-checkable constraints, reusing the validator), and model solutions with explanations.
+- A way to record a learner's progress per technique, kept private to the learner.
+- Licensing care: exam boards' specifications and past papers are copyrighted. We map to level and topic *names* in our own words, and write our own exercises; we do not copy board material.
+Open questions for later: which exam systems to support first, whether to partner with a teacher or examiner for review, and how to measure that a learning path works.
+
 ## Where the content could come from (to investigate; verify every licence before use)
 - Public-domain treatises (for example Fux on counterpoint, Rameau on harmony) and other pre-copyright sources, rewritten in our own words.
 - Open-licensed textbooks such as Open Music Theory (believed to be CC-licensed; verify the exact licence and share-alike implications for a commercial product).

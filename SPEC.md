@@ -89,6 +89,10 @@ Secondary use: learning, because every suggestion cites the technique it applied
 - Entries are written in-house or taken from public-domain treatises; licensing of every source is recorded.
 - Used for retrieval into AI prompts, for validation, and for citations in explanations.
 
+### Learning paths (later)
+Structured, mentored learning tied to recognised theory levels and exams (graded theory, GCSE, A level), built on the technique library's level and prerequisite metadata.
+See `docs/PROF-DESIGN-NOTES.md`.
+
 ## Non-goals (for now)
 - Parity with Sibelius, Dorico or MuseScore. Professional layout control (manual spacing, full part extraction,
   large orchestral engraving) is a long-term goal, not a milestone.
