@@ -1,0 +1,225 @@
+import { CommandError } from './commands';
+import type { Command } from './commands';
+import { eventTicks, locateEvent, ARTICULATIONS } from './model';
+import type { Articulation, Dynamic, Hairpin, LyricSyllable, Score, ScoreEvent, TupletRatio } from './model';
+import { isSupportedTuplet } from './model';
+import type { IdGenerator } from './ids';
+import { toMidi } from './pitch';
+import type { Pitch } from './pitch';
+import type { Duration } from './duration';
+import { nextEventInVoice, replaceSpan } from './entry';
+import type { VoiceRef } from './model';
+
+/* ------------------------------------------------------------------------------------------------
+ * Editing operations beyond placing notes: chords, tuplets, lyrics and marks (dynamics, articulations, slurs, hairpins).
+ * Each returns a command (or a batch), so the UI, Prof and any future input method use the same path.
+ * -------------------------------------------------------------------------------------------- */
+
+function mustLocate(score: Score, eventId: string) {
+  const loc = locateEvent(score, eventId);
+  if (!loc) throw new CommandError(`Unknown event '${eventId}'`);
+  return loc;
+}
+
+/** Replaces an event with a changed copy (same ID). Keys set to undefined in `patch` are removed. */
+export function updateEvent(score: Score, eventId: string, patch: Partial<Record<keyof ScoreEvent, unknown>>, label?: string): Command {
+  const e = mustLocate(score, eventId).event;
+  const next: Record<string, unknown> = { ...e };
+  for (const [k, v] of Object.entries(patch)) {
+    if (v === undefined) delete next[k];
+    else next[k] = v;
+  }
+  const cmd: Command = { type: 'replaceEvent', eventId, event: next as unknown as ScoreEvent };
+  return label ? { type: 'batch', label, commands: [cmd] } : cmd;
+}
+
+/* ---- chords ---- */
+
+const samePitch = (a: Pitch, b: Pitch): boolean => a.step === b.step && a.alter === b.alter && a.octave === b.octave;
+
+/** Adds a pitch to a note's chord, or removes it if it is already there (a chord must keep at least one pitch). */
+export function toggleChordPitch(score: Score, eventId: string, pitch: Pitch): Command {
+  const e = mustLocate(score, eventId).event;
+  if (e.pitches.length === 0) throw new CommandError('Place a note first; chords are built by adding pitches to a note.');
+  const has = e.pitches.some((p) => samePitch(p, pitch));
+  if (has && e.pitches.length === 1) throw new CommandError('A chord needs at least one note. Use delete to remove the note.');
+  const pitches = has ? e.pitches.filter((p) => !samePitch(p, pitch)) : [...e.pitches, pitch].sort((a, b) => toMidi(a) - toMidi(b));
+  return updateEvent(score, eventId, { pitches }, has ? 'Remove chord note' : 'Add chord note');
+}
+
+/* ---- marks ---- */
+
+function mustBeNote(e: ScoreEvent, what: string): void {
+  if (e.pitches.length === 0) throw new CommandError(`${what} can only go on a note, not a rest.`);
+}
+
+export function setDynamic(score: Score, eventId: string, dynamic: Dynamic | null): Command {
+  mustBeNote(mustLocate(score, eventId).event, 'A dynamic');
+  return updateEvent(score, eventId, { dynamic: dynamic ?? undefined }, dynamic ? 'Set dynamic' : 'Remove dynamic');
+}
+
+export function setHairpin(score: Score, eventId: string, hairpin: Hairpin | null): Command {
+  mustBeNote(mustLocate(score, eventId).event, 'A hairpin');
+  return updateEvent(score, eventId, { hairpin: hairpin ?? undefined }, hairpin ? 'Set hairpin' : 'Remove hairpin');
+}
+
+/** Adds the articulation if absent, removes it if present. Keeps the canonical order. */
+export function toggleArticulation(score: Score, eventId: string, articulation: Articulation): Command {
+  const e = mustLocate(score, eventId).event;
+  mustBeNote(e, 'An articulation');
+  const has = e.articulations?.includes(articulation) ?? false;
+  const next = ARTICULATIONS.filter((a) => (a === articulation ? !has : (e.articulations ?? []).includes(a)));
+  return updateEvent(score, eventId, { articulations: next.length > 0 ? next : undefined }, has ? 'Remove articulation' : 'Add articulation');
+}
+
+/** The events from `aId` to `bId` inclusive, in score order. Both must be in the same voice (and staff). */
+export function eventsBetween(score: Score, aId: string, bId: string): ScoreEvent[] {
+  const a = mustLocate(score, aId);
+  const b = mustLocate(score, bId);
+  if (a.voice !== b.voice) throw new CommandError('Both notes must be in the same voice.');
+  const [first, last] = a.measureIndex < b.measureIndex || (a.measureIndex === b.measureIndex && a.index <= b.index) ? [a, b] : [b, a];
+  const out: ScoreEvent[] = [];
+  for (let mi = first.measureIndex; mi <= last.measureIndex; mi++) {
+    const events = score.measures[mi]!.voices[first.voice] ?? [];
+    const from = mi === first.measureIndex ? first.index : 0;
+    const to = mi === last.measureIndex ? last.index : events.length - 1;
+    out.push(...events.slice(from, to + 1));
+  }
+  return out;
+}
+
+/** Puts a slur from one note to another, or removes it if that exact slur is already there. */
+export function toggleSlur(score: Score, fromId: string, toId: string): Command {
+  if (fromId === toId) throw new CommandError('A slur needs at least two notes.');
+  const span = eventsBetween(score, fromId, toId);
+  const first = span[0]!;
+  const last = span.at(-1)!;
+  if (first.pitches.length === 0 || last.pitches.length === 0) throw new CommandError('A slur must start and end on notes.');
+  if (first.slurStart && last.slurStop) {
+    return { type: 'batch', label: 'Remove slur', commands: [updateEvent(score, first.id, { slurStart: undefined }), updateEvent(score, last.id, { slurStop: undefined })] };
+  }
+  return { type: 'batch', label: 'Add slur', commands: [updateEvent(score, first.id, { slurStart: true }), updateEvent(score, last.id, { slurStop: true })] };
+}
+
+/* ---- tuplets ---- */
+
+export interface PlaceTupletOptions {
+  measureId: string;
+  voice: VoiceRef;
+  startTicks: number;
+  /** The written value of each member (an eighth for eighth-note triplets). */
+  written: Duration;
+  ratio: TupletRatio;
+  /** Pitches for the first member; the rest start as rests, ready to be filled. Empty = all rests. */
+  firstPitches: Pitch[];
+}
+
+/** Creates a tuplet group (`ratio.actual` members) over rests. Members after the first are rests to fill in. */
+export function placeTuplet(score: Score, opts: PlaceTupletOptions, nextId: IdGenerator): Command {
+  if (!isSupportedTuplet(opts.ratio)) throw new CommandError(`Tuplet ${opts.ratio.actual}:${opts.ratio.normal} is not supported`);
+  const members: ScoreEvent[] = Array.from({ length: opts.ratio.actual }, (_, i) => {
+    const pitches = i === 0 ? opts.firstPitches : [];
+    const e: ScoreEvent = { id: nextId(pitches.length > 0 ? 'note' : 'rest'), duration: opts.written, pitches, tieToNext: false, lyrics: {}, tuplet: opts.ratio };
+    if (i === 0) e.tupletStart = true;
+    if (i === opts.ratio.actual - 1) e.tupletStop = true;
+    return e;
+  });
+  const total = members.reduce((s, m) => s + eventTicks(m), 0);
+  return replaceSpan(score, { measureId: opts.measureId, voice: opts.voice, start: opts.startTicks, end: opts.startTicks + total, events: members }, nextId, 'Enter tuplet');
+}
+
+/** Puts a note (or rest, for empty pitches) into one slot of an existing tuplet. */
+export function setTupletSlot(score: Score, eventId: string, pitches: Pitch[]): Command {
+  const e = mustLocate(score, eventId).event;
+  if (!e.tuplet) throw new CommandError('That is not part of a tuplet.');
+  return updateEvent(score, eventId, { pitches, tieToNext: false }, pitches.length > 0 ? 'Enter tuplet note' : 'Enter tuplet rest');
+}
+
+/** Removes a whole tuplet group, leaving ordinary rests. */
+export function removeTuplet(score: Score, eventId: string, nextId: IdGenerator): Command {
+  const loc = mustLocate(score, eventId);
+  if (!loc.event.tuplet) throw new CommandError('That is not part of a tuplet.');
+  const events = score.measures[loc.measureIndex]!.voices[loc.voice]!;
+  let first = loc.index;
+  while (first > 0 && !events[first]!.tupletStart && events[first - 1]!.tuplet) first--;
+  let last = loc.index;
+  while (last < events.length - 1 && !events[last]!.tupletStop && events[last + 1]!.tuplet) last++;
+  const start = events.slice(0, first).reduce((s, e) => s + eventTicks(e), 0);
+  const end = start + events.slice(first, last + 1).reduce((s, e) => s + eventTicks(e), 0);
+  const [part, staff, voice] = loc.voice.split(':');
+  return replaceSpan(
+    score,
+    { measureId: score.measures[loc.measureIndex]!.id, voice: { part: part!, staff: Number(staff), voice: Number(voice) }, start, end, events: [], overwriteTuplets: true },
+    nextId,
+    'Remove tuplet',
+  );
+}
+
+/* ---- lyrics ---- */
+
+/** The next event in the voice that has pitches (rests are skipped), crossing barlines. */
+export function nextSingableEvent(score: Score, eventId: string): ScoreEvent | undefined {
+  let e = nextEventInVoice(score, eventId);
+  while (e && e.pitches.length === 0) e = nextEventInVoice(score, e.id);
+  return e;
+}
+
+export function previousSingableEvent(score: Score, eventId: string): ScoreEvent | undefined {
+  const loc = mustLocate(score, eventId);
+  let mi = loc.measureIndex;
+  let i = loc.index - 1;
+  while (mi >= 0) {
+    const events = score.measures[mi]!.voices[loc.voice] ?? [];
+    for (; i >= 0; i--) if (events[i]!.pitches.length > 0) return events[i];
+    mi--;
+    i = mi >= 0 ? (score.measures[mi]!.voices[loc.voice]?.length ?? 0) - 1 : -1;
+  }
+  return undefined;
+}
+
+/** Text to show when editing an existing syllable: a trailing hyphen means the word continues. */
+export function lyricToInput(l: LyricSyllable | undefined): string {
+  if (!l) return '';
+  return l.syllabic === 'begin' || l.syllabic === 'middle' ? `${l.text}-` : l.text;
+}
+
+export interface LyricEntryResult {
+  command: Command;
+  /** The next note to move to (rests skipped), if any. */
+  next: string | undefined;
+}
+
+/**
+ * Types a syllable onto a note. Conventions (as in common notation programs): a trailing `-` means the word continues on the next note,
+ * `_` extends the previous syllable over this note (a melisma), empty clears. Whether the syllable begins, continues or ends a word follows
+ * from the previous note's syllable.
+ */
+export function enterLyric(score: Score, eventId: string, verse: number, raw: string): LyricEntryResult {
+  const e = mustLocate(score, eventId).event;
+  mustBeNote(e, 'A lyric');
+  const text = raw.trim();
+  if (/\s/.test(text)) throw new CommandError('A syllable cannot contain spaces. Type one syllable at a time.');
+  const next = nextSingableEvent(score, eventId)?.id;
+  const prev = previousSingableEvent(score, eventId);
+  const prevLyric = prev?.lyrics[verse];
+
+  if (text === '') return { command: { type: 'setLyric', eventId, verse, syllable: null }, next };
+  if (text === '_') {
+    if (!prev || !prevLyric) throw new CommandError('Nothing to extend: the previous note has no syllable.');
+    return {
+      command: {
+        type: 'batch',
+        label: 'Extend syllable',
+        commands: [{ type: 'setLyric', eventId: prev.id, verse, syllable: { ...prevLyric, melisma: true } }, { type: 'setLyric', eventId, verse, syllable: null }],
+      },
+      next,
+    };
+  }
+  const continues = text.endsWith('-') && text.length > 1;
+  const body = continues ? text.slice(0, -1) : text;
+  if (body === '' || /[{}|_]/.test(body)) throw new CommandError(`'${text}' is not a valid syllable.`);
+  const prevContinues = prevLyric?.syllabic === 'begin' || prevLyric?.syllabic === 'middle';
+  const syllabic: LyricSyllable['syllabic'] = prevContinues ? (continues ? 'middle' : 'end') : continues ? 'begin' : 'single';
+  return { command: { type: 'setLyric', eventId, verse, syllable: { text: body, syllabic } }, next };
+}
+

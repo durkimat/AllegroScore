@@ -90,28 +90,34 @@ function timeline(events: ScoreEvent[], barTicks: number): Segment[] {
 
 const restEvent = (d: Duration, nextId: IdGenerator): ScoreEvent => ({ id: nextId('rest'), duration: d, pitches: [], tieToNext: false, lyrics: {} });
 
-/**
- * Builds the command that puts a note, chord or rest at a position in a bar, keeping the bar full.
- * Throws CommandError if it does not fit or would cut through a note or tuplet.
- */
-export function placeEvent(score: Score, opts: PlaceOptions, nextId: IdGenerator): Command {
-  const mi = measureIndexById(score, opts.measureId);
+/** Replaces the span [start, end) of one voice in one bar with `events` (rests fill whatever they do not cover). See `placeEvent`. */
+export function replaceSpan(
+  score: Score,
+  span: { measureId: string; voice: VoiceRef; start: number; end: number; events: ScoreEvent[]; reuseId?: string; overwriteTuplets?: boolean },
+  nextId: IdGenerator,
+  label: string,
+): Command {
+  const mi = measureIndexById(score, span.measureId);
   const time = timeAt(score, mi);
   const barLen = measureTicks(time.beats, time.beatType);
   const beat = beatTicksFor(time);
-  const key = voiceKey(opts.voice);
-  const events = score.measures[mi]!.voices[key] ?? [];
-  const len = durationTicks(opts.duration);
-  const start = opts.startTicks;
-  const end = start + len;
+  const { start, end } = span;
   if (!Number.isInteger(start) || start < 0) throw new CommandError(`Invalid position ${start}`);
-  if (end > barLen) throw new CommandError('That note does not fit in the bar. Choose a shorter duration or an earlier position.');
+  if (end > barLen) throw new CommandError('That does not fit in the bar. Choose a shorter duration or an earlier position.');
 
+  const events = score.measures[mi]!.voices[voiceKey(span.voice)] ?? [];
   const segs = timeline(events, barLen);
   const overlapped = segs.filter((s) => s.start < end && s.end > start);
   const commands: Command[] = [];
   const final: ScoreEvent[] = []; // the voice's events after the edit, in order
   const isNew = new Set<ScoreEvent>();
+  const addRests = (from: number, len: number) => {
+    for (const d of restDurationsFor(len, from, beat, barLen)) {
+      const r = restEvent(d, nextId);
+      isNew.add(r);
+      final.push(r);
+    }
+  };
 
   for (const s of segs) {
     const overlaps = s.start < end && s.end > start;
@@ -119,44 +125,48 @@ export function placeEvent(score: Score, opts: PlaceOptions, nextId: IdGenerator
       if (s.event) final.push(s.event);
       continue;
     }
-    if (s.event && s.event.pitches.length > 0 && s.event.id !== opts.reuseId && (s.start < start || s.end > end)) {
+    if (s.event && s.event.pitches.length > 0 && s.event.id !== span.reuseId && (s.start < start || s.end > end)) {
       throw new CommandError('That would cut through an existing note. Delete it first, or choose a position and duration that cover whole notes.');
     }
-    if (s.event?.tuplet) throw new CommandError('That would cut through a tuplet. Delete the tuplet notes first.');
+    if (s.event?.tuplet && !span.overwriteTuplets) throw new CommandError('That would cut through a tuplet. Delete the tuplet notes first.');
     if (s.event) commands.push({ type: 'deleteEvent', eventId: s.event.id });
-    // Leading remainder, then the new event (once), then trailing remainder: all as rests.
-    if (s === overlapped[0] && s.start < start) {
-      for (const d of restDurationsFor(start - s.start, s.start, beat, barLen)) {
-        const r = restEvent(d, nextId);
-        isNew.add(r);
-        final.push(r);
-      }
-    }
     if (s === overlapped[0]) {
-      const created: ScoreEvent = {
-        id: opts.reuseId ?? nextId(opts.pitches.length === 0 ? 'rest' : 'note'),
-        duration: opts.duration,
-        pitches: opts.pitches,
-        tieToNext: Boolean(opts.tieToNext) && opts.pitches.length > 0,
-        lyrics: {},
-      };
-      isNew.add(created);
-      final.push(created);
-    }
-    if (s === overlapped.at(-1) && s.end > end) {
-      for (const d of restDurationsFor(s.end - end, end, beat, barLen)) {
-        const r = restEvent(d, nextId);
-        isNew.add(r);
-        final.push(r);
+      if (s.start < start) addRests(s.start, start - s.start);
+      for (const e of span.events) {
+        isNew.add(e);
+        final.push(e);
       }
+      if (span.events.length === 0) addRests(start, end - start);
     }
+    if (s === overlapped.at(-1) && s.end > end) addRests(end, s.end - end);
   }
 
   // Inserts in ascending order of final index (deleted events are gone, kept events keep their relative order).
   final.forEach((event, index) => {
-    if (isNew.has(event)) commands.push({ type: 'insertEvent', measureId: opts.measureId, voice: opts.voice, event, index });
+    if (isNew.has(event)) commands.push({ type: 'insertEvent', measureId: span.measureId, voice: span.voice, event, index });
   });
-  return { type: 'batch', label: opts.pitches.length === 0 ? 'Enter rest' : 'Enter note', commands };
+  return { type: 'batch', label, commands };
+}
+
+/**
+ * Builds the command that puts a note, chord or rest at a position in a bar, keeping the bar full.
+ * Throws CommandError if it does not fit or would cut through a note or tuplet.
+ */
+export function placeEvent(score: Score, opts: PlaceOptions, nextId: IdGenerator): Command {
+  const len = durationTicks(opts.duration);
+  const created: ScoreEvent = {
+    id: opts.reuseId ?? nextId(opts.pitches.length === 0 ? 'rest' : 'note'),
+    duration: opts.duration,
+    pitches: opts.pitches,
+    tieToNext: Boolean(opts.tieToNext) && opts.pitches.length > 0,
+    lyrics: {},
+  };
+  return replaceSpan(
+    score,
+    { measureId: opts.measureId, voice: opts.voice, start: opts.startTicks, end: opts.startTicks + len, events: [created], ...(opts.reuseId ? { reuseId: opts.reuseId } : {}) },
+    nextId,
+    opts.pitches.length === 0 ? 'Enter rest' : 'Enter note',
+  );
 }
 
 /** Where an existing event starts: its bar, voice and offset in ticks. */

@@ -12,3 +12,4 @@ export * from './notation';
 export * from './proposals';
 export * from './slice';
 export * from './entry';
+export * from './edit';
