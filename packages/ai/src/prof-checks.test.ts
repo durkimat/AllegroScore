@@ -100,7 +100,12 @@ describe('Prof and the technique library', () => {
     expect(r.offeredTechniques.length).toBeGreaterThan(0);
     const ids = addProposals(store, r);
     expect(ids.length).toBe(3);
-    for (const p of store.proposals) expect(p.checks.length).toBe(RULE_SETS['chorale-lenient']!.rules.length);
+    // every rule in force is reported, plus any extra check a cited technique brings with it
+    for (const p of store.proposals) {
+      const ruleIds = p.checks.map((c) => c.rule);
+      for (const r of RULE_SETS['chorale-lenient']!.rules) expect(ruleIds).toContain(r.rule);
+      expect(p.checks.length).toBeGreaterThanOrEqual(RULE_SETS['chorale-lenient']!.rules.length);
+    }
   });
 });
 
