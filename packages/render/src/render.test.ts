@@ -136,6 +136,20 @@ describe('print layout', () => {
   });
 });
 
+describe('bar numbers in print', () => {
+  it('number bars every N bars, continuing across page breaks', async () => {
+    let score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 8 }, createSequentialIds());
+    score = applyCommand(score, { type: 'setMeasure', measureId: score.measures[4]!.id, patch: { pageBreak: true } });
+    const out = await new ScoreRenderer(countingBackend().backend).render(score, { pageWidth: 4200, pageHeight: 5940, scale: 50, barNumbers: 1 });
+    expect(out.pageCount).toBe(2);
+    const numbers = (svg: string) => [...svg.matchAll(/class="mNum[^"]*"[\s\S]*?<tspan[^>]*>(\d+)</g)].map((m) => Number(m[1]));
+    expect(numbers(out.pages![1]!)).toEqual(expect.arrayContaining([6, 7, 8]));
+    expect(numbers(out.pages![1]!)).not.toContain(1);
+    const none = await new ScoreRenderer(countingBackend().backend).render(score, { pageWidth: 4200, pageHeight: 5940, scale: 50 });
+    expect(numbers(none.pages![0]!).length).toBeLessThan(numbers(out.pages![0]!).length);
+  });
+});
+
 describe('multi-bar rests', () => {
   it('collapses silent bars of a part into one rest with a number when asked', async () => {
     const score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 6 }, createSequentialIds());

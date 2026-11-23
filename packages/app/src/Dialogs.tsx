@@ -284,6 +284,10 @@ function PrintDialog({ model }: { model: AppModel }) {
       <label>Margin {s.margin} mm <input type="range" min={5} max={30} step={1} value={s.margin} onChange={(e) => setS({ ...s, margin: Number(e.target.value) })} /></label>
       <label><input type="checkbox" data-testid="print-multirests" checked={s.multiRests} onChange={(e) => setS({ ...s, multiRests: e.target.checked })} /> Show silent bars as one multi-bar rest</label>
       <div className="row">
+        <label>Bar numbers <select data-testid="print-barnums" value={s.barNumbers} onChange={(e) => setS({ ...s, barNumbers: Number(e.target.value) })}><option value={0}>none</option><option value={1}>every bar</option><option value={5}>every 5 bars</option><option value={10}>every 10 bars</option></select></label>
+        <label><input type="checkbox" data-testid="print-pagenums" checked={s.pageNumbers} onChange={(e) => setS({ ...s, pageNumbers: e.target.checked })} /> Page numbers and running title</label>
+      </div>
+      <div className="row">
         <button className="btn" data-testid="print-export" disabled={!some} onClick={() => model.exportParts(chosen.length === parts.length ? [] : chosen, s.multiRests)}>Export as MusicXML</button>
       </div>
       <p className="muted">Line and page breaks set in the Bar dialog are used. The browser's print window can also save a PDF.</p>

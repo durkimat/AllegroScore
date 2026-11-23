@@ -34,6 +34,7 @@ export class VerovioEngine {
       svgViewBox: true,
       breaks: 'smart',
       breaksSmartSb: 0, // always honour a system break the composer asked for
+      mnumInterval: print ? (options.barNumbers ?? 0) : 0,
       header: print ? 'auto' : 'none',
       footer: 'none',
     });

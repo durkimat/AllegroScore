@@ -6,4 +6,6 @@
 
 **Page layout.** Print settings (paper A4/A3/Letter, orientation, staff size, margin, multi-bar rests) are kept in the browser. Line breaks and page breaks are bar properties (Bar dialog). The editing view ignores page breaks (one continuous page); print lays out real pages. The engine honours page breaks only in a mode that turns off automatic line filling, so each stretch between page breaks is laid out separately and the pages are joined. Each such stretch restarts at a fresh page; the tempo is shown only on the first and the clefs in force are carried over. The first page has the title.
 
-**Not yet:** running headers/footers and page numbers, per-system spacing, bar numbers, a part name header on extracted parts, and checking against a real printer.
+**Page furniture.** Page numbers ("1 / 3") sit at the foot of every page, with the title (including the instrument names for an extract) at the left of every page after the first. Bar numbers can be none, every bar, every 5 or every 10; numbering continues across page breaks. The first page carries the title and, for an extract, the instrument names (the extract's title is "Title – Soprano 1").
+
+**Not yet:** per-system spacing, a composer/arranger credit line, odd/even page margins, and checking against a real printer.

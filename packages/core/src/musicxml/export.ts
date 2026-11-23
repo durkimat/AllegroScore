@@ -48,6 +48,8 @@ export interface WriteOptions {
   pageBreaks?: boolean;
   /** Write the title as a page heading (for printing). */
   credits?: boolean;
+  /** The printed number of this score's first bar (for a section of a longer score). Default: 1 (or 0 for a pick-up bar). */
+  firstBarNumber?: number;
 }
 
 export function writeMusicXml(score: Score, options: WriteOptions = {}): string {
@@ -79,7 +81,7 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
     score.measures.forEach((measure, mi) => {
       // A pick-up bar is numbered 0 and marked implicit, so the next bar is bar 1.
       const pickup = score.measures[0]!.length !== undefined;
-      out.push(`<measure number="${pickup ? mi : mi + 1}"${measure.length !== undefined ? ' implicit="yes"' : ''} id="${escapeXml(measure.id)}">`);
+      out.push(`<measure number="${options.firstBarNumber !== undefined ? options.firstBarNumber + mi : pickup ? mi : mi + 1}"${measure.length !== undefined ? ' implicit="yes"' : ''} id="${escapeXml(measure.id)}">`);
       if (measure.pageBreak && mi > 0 && options.pageBreaks !== false) out.push('<print new-page="yes"/>');
       else if (measure.systemBreak && mi > 0) out.push('<print new-system="yes"/>');
       const attrs: string[] = [];

@@ -30,11 +30,15 @@ export interface PrintSettings {
   margin: number;
   /** Draw runs of silent bars as one multi-bar rest. */
   multiRests: boolean;
+  /** A bar number every this many bars (0 = none). */
+  barNumbers: number;
+  /** Page numbers at the foot, and a running title at the top of every page after the first. */
+  pageNumbers: boolean;
   /** Instruments to print (all if empty). */
   parts: string[];
 }
 const PRINT_SETTINGS_KEY = 'allegroscore:print-settings';
-const DEFAULT_PRINT_SETTINGS: PrintSettings = { paper: 'A4', landscape: false, staffSize: 50, margin: 12, multiRests: true, parts: [] };
+const DEFAULT_PRINT_SETTINGS: PrintSettings = { paper: 'A4', landscape: false, staffSize: 50, margin: 12, multiRests: true, barNumbers: 0, pageNumbers: true, parts: [] };
 
 /** Which model answers Prof. Kept in this browser only (the key never goes into a score file). */
 export interface ModelSettings {
@@ -374,6 +378,8 @@ export class AppModel {
   }
   /** The score (or chosen instruments) as it will print: pages of SVG. Set while the print view is shown. */
   printPages: string[] | null = null;
+  /** Heading of the printed pages (the title, with the instrument names when only some are printed). */
+  printTitle = '';
   printSettings: PrintSettings = (() => {
     try {
       const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(PRINT_SETTINGS_KEY) : null;
@@ -401,10 +407,12 @@ export class AppModel {
     try {
       const out = await this.renderer.render(this.#printScore(settings), {
         pageWidth: Math.round((pw - 2 * settings.margin) * 10 * unit),
-        pageHeight: Math.round((ph - 2 * settings.margin) * 10 * unit),
+        pageHeight: Math.round((ph - 2 * settings.margin - (settings.pageNumbers ? 8 : 0)) * 10 * unit),
         scale: settings.staffSize,
         multiRests: settings.multiRests,
+        barNumbers: settings.barNumbers,
       });
+      this.printTitle = this.#printScore(settings).title;
       this.printPages = out.pages ?? [out.svg];
       this.notice = null;
       this.#bump();

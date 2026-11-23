@@ -40,7 +40,7 @@ export class ScoreRenderer {
       if (starts.length > 1) {
         const sections = await Promise.all(
           starts.map((from, k) =>
-            this.renderXml(writeMusicXml(sliceScore(score, { fromMeasure: from, toMeasure: (starts[k + 1] ?? score.measures.length) - 1, carryTempo: k === 0 }), { fillEmptyBars: true, credits: k === 0, ...(options.multiRests ? { multiRests: true } : {}), pageBreaks: false }), options),
+            this.renderXml(writeMusicXml(sliceScore(score, { fromMeasure: from, toMeasure: (starts[k + 1] ?? score.measures.length) - 1, carryTempo: k === 0 }), { fillEmptyBars: true, credits: k === 0, firstBarNumber: score.measures[0]?.length !== undefined ? from : from + 1, ...(options.multiRests ? { multiRests: true } : {}), pageBreaks: false }), options),
           ),
         );
         const pages = sections.flatMap((s) => s.pages ?? [s.svg]);

@@ -7,6 +7,8 @@ export interface RenderOptions {
   multiRests?: boolean;
   /** Set for print layout: real pages of this height (same units as pageWidth) instead of one tall page. Page breaks and a title are then included. */
   pageHeight?: number;
+  /** Print layout: show a bar number every this many bars (1 = every bar, 0 = none). */
+  barNumbers?: number;
 }
 
 export const DEFAULT_RENDER_OPTIONS: RenderOptions = { pageWidth: 2300, scale: 36 };

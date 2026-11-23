@@ -122,8 +122,16 @@ function PrintRoot({ model }: { model: AppModel }) {
   return (
     <div id="print-root" data-testid="print-root">
       <style>{`@page { size: ${s.paper} ${s.landscape ? 'landscape' : 'portrait'}; margin: ${s.margin}mm; }`}</style>
-      {(model.printPages ?? []).map((svg, i) => (
-        <div key={i} className="print-page" data-testid="print-page" style={{ width: `${pw - 2 * s.margin}mm`, height: `${ph - 2 * s.margin - 1}mm` }} dangerouslySetInnerHTML={{ __html: svg }} />
+      {(model.printPages ?? []).map((svg, i, all) => (
+        <div key={i} className="print-page" data-testid="print-page" style={{ width: `${pw - 2 * s.margin}mm`, height: `${ph - 2 * s.margin - 1}mm` }}>
+          <div className="print-body" dangerouslySetInnerHTML={{ __html: svg }} />
+          {s.pageNumbers && (
+            <div className="print-foot" data-testid="print-foot">
+              <span>{i > 0 ? model.printTitle : ''}</span>
+              <span>{i + 1} / {all.length}</span>
+            </div>
+          )}
+        </div>
       ))}
     </div>
   );
