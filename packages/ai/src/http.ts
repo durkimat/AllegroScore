@@ -1,0 +1,157 @@
+import type { ProfOption, ProfProvider, ProfReply, ProfRequest } from './provider';
+
+export interface HttpProviderOptions {
+  /** Base URL of an OpenAI-compatible API, up to and including `/v1` (for example `http://freellmapi:3001/v1`). */
+  baseUrl: string;
+  apiKey: string;
+  /** Model name; many routers accept `auto`. */
+  model: string;
+  /** Room for the reply plus any hidden reasoning the model does first. */
+  maxTokens?: number;
+  temperature?: number;
+  timeoutMs?: number;
+  /** First wait before retrying a busy service (429/502/503); doubles each time, up to 3 retries. */
+  retryWaitMs?: number;
+  /** Replaceable for tests. */
+  fetch?: typeof fetch;
+}
+
+/** Everything the model needs to know about the notation, in a compact form. Mirrors docs/AI-NOTATION.md (v0.2). */
+export const NOTATION_GUIDE = `NOTATION (text, one block per bar):
+#allegro 0.2
+m5
+S1: !mf B4q{-o} D5q F#5q{Glo-} E5e D5e
+A1: G4h E4h
+PNO@1: [C4 E4 G4]h Rh
+m6
+S1: ...
+- Start with the line "#allegro 0.2", then bars "m<number>" in the same numbering you were given. One line per staff per bar: "<label>:" then events. Use only the staff labels you were given (e.g. S1, PNO@1, PNO@2); a second voice on a staff is "S1.2:".
+- Pitch is always letter + accidental + octave, absolute and sounding: C4 is middle C; F#4, Bb3, C##5, Bn3 (explicit natural). Never omit the octave. The key signature does not apply to what you write: write every sharp or flat you want.
+- Duration letters after the pitch: w whole, h half, q quarter, e eighth, s sixteenth, t thirty-second; dots "." after the letter: E5q. Ties "~": F#4h~ . Rests: Rq, Rw (R + duration).
+- Chords: [C4 E4 G4]q . Slurs: ( before the first event, ) after the last: (E5q F5q G5h) . Tuplets: 3:2< D5e E5e F5e > .
+- Marks apply to the next event: dynamics !pp !p !mp !mf !f !ff !sfz, hairpins !cresc !dim !end, articulations !stacc !acc !ten !marc !ferm.
+- Lyrics go in braces straight after a note: D5h{Glo-} F#5h{-ri-} A5q{-a} B5q{in} C5h{Lux_} (leading - continues the previous syllable, trailing - continues the word, trailing _ is a melisma). Keep the existing lyric on notes you leave unchanged; if you change rhythm, re-fit the words.
+- EVERY voice line in a bar must add up to exactly the bar length (e.g. 4 quarters in 4/4). Count before you answer.
+- An empty line ("S1:") clears that staff in that bar. A staff you do not mention is left untouched. Do not change key, time or tempo.
+- Only write bars you are allowed to change.`;
+
+export const PROF_SYSTEM_PROMPT = `You are Prof, a professor of music who helps a composer work on part of a score. You give practical, musical options, and explain them like a good teacher: say what you changed and why, name the technique, keep it short.
+
+You reply with ONE JSON object and nothing else (no markdown fences, no commentary):
+{"message": "<what you noticed, 1-3 sentences>",
+ "options": [ {"title": "<short name>", "explanation": "<why this works, 1-3 sentences>", "techniques": [{"id": "<technique id>", "applied": "<where, e.g. bar 6 beat 3>"}], "notation": "<replacement notation, see below, with \\n for line breaks>"} ] }
+Give 2 or 3 genuinely different options unless the task is a question (then "options" may be empty and the answer goes in "message"). Cite only technique ids you were offered; use an empty list if none apply. Respect the style, the composer's notes, and the checks you are told about: avoid anything the checks would flag.
+
+${NOTATION_GUIDE}`;
+
+/** Builds the user message for one request. */
+export function buildUserPrompt(r: ProfRequest): string {
+  const parts: string[] = [];
+  parts.push(`TASK: ${r.task}`);
+  if (r.style) parts.push(`STYLE: ${r.style}`);
+  if (r.notes?.length) parts.push(`THE COMPOSER'S NOTES ON THIS PASSAGE:\n${r.notes.join('\n')}`);
+  if (r.techniques) parts.push(`TECHNIQUES YOU MAY CITE (by id):\n${r.techniques}`);
+  if (r.checks?.length) parts.push(`CHECKS YOUR OPTIONS WILL BE RUN THROUGH:\n${r.checks.join('\n')}`);
+  if (r.scope) parts.push(`SCOPE: ${r.scope}`);
+  parts.push(`SCORE:\n${r.notation}`);
+  if (r.errors?.length) {
+    parts.push(`YOUR PREVIOUS ATTEMPT WAS REJECTED:\n${r.errors.join('\n')}\n\nPrevious notation:\n${r.previous ?? ''}\n\nFix every problem and reply with a single option in the same JSON shape.`);
+  }
+  return parts.join('\n\n');
+}
+
+/** Pulls the JSON object out of a model reply (fences, thinking tags and chatter around it are tolerated). */
+export function extractJson(text: string): unknown {
+  const cleaned = text.replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/```(?:json)?/gi, '');
+  const start = cleaned.indexOf('{');
+  if (start < 0) throw new Error('The model did not return JSON');
+  // Walk to the matching brace, respecting strings.
+  let depth = 0;
+  let inStr = false;
+  for (let i = start; i < cleaned.length; i++) {
+    const c = cleaned[i]!;
+    if (inStr) {
+      if (c === '\\') i++;
+      else if (c === '"') inStr = false;
+    } else if (c === '"') inStr = true;
+    else if (c === '{') depth++;
+    else if (c === '}' && --depth === 0) return JSON.parse(cleaned.slice(start, i + 1));
+  }
+  throw new Error('The model reply was cut off before the JSON ended');
+}
+
+const str = (v: unknown): v is string => typeof v === 'string';
+
+/** Turns parsed JSON into a reply, tolerating small deviations; throws only if nothing usable is there. */
+export function toReply(json: unknown): ProfReply {
+  const o = json as { message?: unknown; options?: unknown };
+  if (!o || typeof o !== 'object') throw new Error('The model reply was not an object');
+  const raw = Array.isArray(o.options) ? o.options : [];
+  const options: ProfOption[] = [];
+  for (const item of raw as Record<string, unknown>[]) {
+    if (!item || !str(item.notation) || !item.notation.trim()) continue;
+    const notation = /^\s*#allegro/.test(item.notation) ? item.notation : `#allegro 0.2\n${item.notation}`;
+    const techniques = (Array.isArray(item.techniques) ? item.techniques : [])
+      .map((t) => (str(t) ? { id: t, applied: '' } : (t as { id?: unknown; applied?: unknown })))
+      .filter((t): t is { id: string; applied?: unknown } => str(t.id))
+      .map((t) => ({ id: t.id.trim().replace(/^\[|\]$/g, '').replace(/@\d+$/, ''), applied: str(t.applied) ? t.applied : '' }));
+    options.push({ title: str(item.title) && item.title ? item.title : `Option ${options.length + 1}`, explanation: str(item.explanation) ? item.explanation : '', techniques, notation });
+  }
+  if (!str(o.message) && options.length === 0) throw new Error('The model reply had neither a message nor options');
+  return { message: str(o.message) ? o.message : '', options };
+}
+
+interface ChatResponse {
+  choices?: { message?: { content?: string | null }; finish_reason?: string }[];
+  error?: { message?: string } | string;
+}
+
+/** A Prof backend for any OpenAI-compatible chat-completions endpoint (hosted APIs, routers such as FreeLLMAPI, local servers). */
+export class HttpProvider implements ProfProvider {
+  /** Raw model text of the latest reply, for debugging and benchmarks. */
+  lastText = '';
+  lastUsage: unknown;
+  constructor(private readonly o: HttpProviderOptions) {}
+
+  async ask(request: ProfRequest): Promise<ProfReply> {
+    const f = this.o.fetch ?? fetch;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), this.o.timeoutMs ?? 240_000);
+    try {
+      const send = () => f(`${this.o.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${this.o.apiKey}` },
+        body: JSON.stringify({
+          model: this.o.model,
+          max_tokens: this.o.maxTokens ?? 8000,
+          temperature: this.o.temperature ?? 0.7,
+          messages: [{ role: 'system', content: PROF_SYSTEM_PROMPT }, { role: 'user', content: buildUserPrompt(request) }],
+        }),
+        signal: ctrl.signal,
+      });
+      // Free routers are often briefly rate-limited or have no route free: wait and try again a few times.
+      let res = await send();
+      for (let wait = this.o.retryWaitMs ?? 4000, tries = 0; [429, 502, 503].includes(res.status) && tries < 3; tries++, wait *= 2) {
+        await new Promise((r) => setTimeout(r, wait));
+        res = await send();
+      }
+      const text = await res.text();
+      if (!res.ok) throw new Error(`The model service answered ${res.status}: ${text.slice(0, 200)}`);
+      const body = JSON.parse(text) as ChatResponse & { usage?: unknown };
+      this.lastUsage = body.usage;
+      const choice = body.choices?.[0];
+      this.lastText = choice?.message?.content ?? '';
+      if (!this.lastText) throw new Error(`The model returned nothing${choice?.finish_reason === 'length' ? ' (it ran out of room while thinking; try a larger token limit)' : ''}`);
+      try {
+        return toReply(extractJson(this.lastText));
+      } catch (e) {
+        throw new Error(`${(e as Error).message}${choice?.finish_reason === 'length' ? ' (reply was cut off: raise the token limit)' : ''}`, { cause: e });
+      }
+    } catch (e) {
+      if ((e as Error).name === 'AbortError') throw new Error('The model took too long to answer', { cause: e });
+      throw e;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+}

@@ -2,3 +2,5 @@ export type { ProfOption, ProfProvider, ProfReply, ProfRequest } from './provide
 export { askProf, addProposals } from './prof';
 export type { AskProfOptions, AskProfResult, RejectedOption } from './prof';
 export { ScriptedProvider, gloriaDemoProvider } from './scripted';
+export { HttpProvider, PROF_SYSTEM_PROMPT, NOTATION_GUIDE, buildUserPrompt, extractJson, toReply } from './http';
+export type { HttpProviderOptions } from './http';

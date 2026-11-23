@@ -17,6 +17,8 @@ export interface ProfRequest {
   checks?: string[];
   /** The composer's own notes on the passages these bars belong to (decisions already made, intentions). Treat as instructions about intent. */
   notes?: string[];
+  /** Which bars the reply may change (1-based), in words. The notation above also holds read-only context bars. */
+  scope?: string;
 }
 
 

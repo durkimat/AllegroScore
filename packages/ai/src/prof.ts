@@ -83,6 +83,7 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
   const base = {
     task: opts.task,
     notation,
+    scope: `Change only bars ${range.fromMeasure + 1}${range.toMeasure > range.fromMeasure ? `-${range.toMeasure + 1}` : ''}. Any other bars shown are read-only context.`,
     ...(styleText ? { style: styleText } : {}),
     ...(techniques ? { techniques } : {}),
     ...(checks && checks.length > 0 ? { checks } : {}),

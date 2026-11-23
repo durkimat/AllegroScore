@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest';
+import { HttpProvider, buildUserPrompt, extractJson, toReply } from './index';
+
+const reply = { message: 'hi', options: [{ title: 'A', explanation: 'e', techniques: [{ id: 'x', applied: 'bar 1' }, 'y', { id: '[suspension.4-3@1]', applied: '' }], notation: 'm1\nS1: C5w' }] };
+const fakeFetch = (content: string, status = 200, finish = 'stop') => (async (_u: unknown, init: { body: string }) => {
+  fakeFetch.last = JSON.parse(init.body);
+  return new Response(JSON.stringify({ choices: [{ message: { content }, finish_reason: finish }], usage: { total_tokens: 5 } }), { status });
+}) as unknown as typeof fetch;
+fakeFetch.last = undefined as unknown;
+
+describe('extractJson / toReply', () => {
+  it('copes with fences, thinking tags, chatter and braces inside strings', () => {
+    const text = `<think>{not this}</think>Sure!\n\`\`\`json\n${JSON.stringify({ ...reply, message: 'a } brace' })}\n\`\`\`\nHope that helps`;
+    expect((extractJson(text) as { message: string }).message).toBe('a } brace');
+  });
+  it('reports a truncated or missing object', () => {
+    expect(() => extractJson('no json here')).toThrow(/did not return JSON/);
+    expect(() => extractJson('{"message": "cut')).toThrow(/cut off/);
+  });
+  it('normalises options: adds the notation header, accepts bare technique ids, drops options without notation', () => {
+    const r = toReply({ message: 'm', options: [...reply.options, { title: 'no notation' }, { notation: '  ' }] });
+    expect(r.options).toHaveLength(1);
+    expect(r.options[0]!.notation.startsWith('#allegro 0.2\n')).toBe(true);
+    expect(r.options[0]!.techniques).toEqual([{ id: 'x', applied: 'bar 1' }, { id: 'y', applied: '' }, { id: 'suspension.4-3', applied: '' }]);
+    expect(toReply({ message: 'just an answer', options: [] }).options).toEqual([]);
+    expect(() => toReply({})).toThrow();
+  });
+});
+
+describe('HttpProvider', () => {
+  it('waits and retries when the service is busy', async () => {
+    let n = 0;
+    const f = (async () => (++n < 3 ? new Response('busy', { status: 429 }) : new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) } }] })))) as unknown as typeof fetch;
+    const r = await new HttpProvider({ baseUrl: 'http://x/v1', apiKey: 'k', model: 'auto', fetch: f, retryWaitMs: 1 }).ask({ task: 't', notation: 'n' });
+    expect(n).toBe(3);
+    expect(r.options).toHaveLength(1);
+  });
+  const make = (f: typeof fetch) => new HttpProvider({ baseUrl: 'http://x/v1/', apiKey: 'k', model: 'auto', fetch: f });
+  it('posts a chat request with the system prompt and the task, and parses the reply', async () => {
+    const p = make(fakeFetch(JSON.stringify(reply)));
+    const r = await p.ask({ task: 'Rework this', notation: '#allegro 0.2\nm1\nS1: C5w', style: 'baroque', scope: 'Change only bar 1.', notes: ['Bridge: sparse'] });
+    expect(r.options[0]!.title).toBe('A');
+    const body = fakeFetch.last as { model: string; messages: { role: string; content: string }[] };
+    expect(body.model).toBe('auto');
+    expect(body.messages[0]!.content).toContain('You are Prof');
+    expect(body.messages[1]!.content).toContain('TASK: Rework this');
+    expect(body.messages[1]!.content).toContain('STYLE: baroque');
+    expect(body.messages[1]!.content).toContain('Bridge: sparse');
+  });
+  it('puts the complaints and the previous attempt in a retry', () => {
+    const t = buildUserPrompt({ task: 't', notation: 'n', errors: ['m2 S1: duration 3 beats, expected 4'], previous: 'old' });
+    expect(t).toContain('REJECTED');
+    expect(t).toContain('duration 3 beats');
+    expect(t).toContain('old');
+  });
+  it('explains HTTP errors, empty replies and cut-off replies', async () => {
+    await expect(make(fakeFetch('oops', 500)).ask({ task: 't', notation: 'n' })).rejects.toThrow(/answered 500/);
+    await expect(make(fakeFetch('', 200, 'length')).ask({ task: 't', notation: 'n' })).rejects.toThrow(/ran out of room/);
+    await expect(make(fakeFetch('{"message":"cut', 200, 'length')).ask({ task: 't', notation: 'n' })).rejects.toThrow(/raise the token limit/);
+  });
+});
