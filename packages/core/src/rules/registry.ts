@@ -1,10 +1,13 @@
 import { certaintyLevel } from '../knowledge';
 import type { CertaintyLevel } from '../knowledge';
 import { BUILTIN_CHECKS } from './builtin';
+import doubledLeadingTone from './meta/doubled-leading-tone.json';
 import hiddenPerfects from './meta/hidden-perfects.json';
+import leadingTone from './meta/leading-tone.json';
 import melodicLeap from './meta/melodic-leap.json';
 import parallelPerfects from './meta/parallel-perfects.json';
 import staticLine from './meta/static-line.json';
+import suspensionResolution from './meta/suspension-resolution.json';
 import voiceCrossing from './meta/voice-crossing.json';
 import voiceRange from './meta/voice-range.json';
 import voiceSpacing from './meta/voice-spacing.json';
@@ -62,7 +65,7 @@ export class RuleRegistry {
   }
 }
 
-const BUILTIN_META = [parallelPerfects, hiddenPerfects, voiceRange, melodicLeap, voiceSpacing, voiceCrossing, staticLine] as unknown as RuleMeta[];
+const BUILTIN_META = [parallelPerfects, hiddenPerfects, voiceRange, melodicLeap, voiceSpacing, voiceCrossing, staticLine, leadingTone, doubledLeadingTone, suspensionResolution] as unknown as RuleMeta[];
 
 /** A registry of the built-in rules. Extra rules can be registered on a copy: `new RuleRegistry([...DEFAULT_REGISTRY.list(), mine])`. */
 export function createDefaultRegistry(): RuleRegistry {

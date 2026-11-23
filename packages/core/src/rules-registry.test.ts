@@ -23,7 +23,7 @@ const state = (style: string, id: string, s?: RuleSettings) => resolveRules(DEFA
 describe('the registry', () => {
   it('holds the built-in rules, each with valid metadata and code, at level 1 or (for the heuristic) 0', () => {
     const defs = DEFAULT_REGISTRY.list();
-    expect(defs.map((d) => d.meta.id).sort()).toEqual(['hidden-perfects', 'melodic-leap', 'parallel-perfects', 'static-line', 'voice-crossing', 'voice-range', 'voice-spacing']);
+    expect(defs.map((d) => d.meta.id).sort()).toEqual(['doubled-leading-tone', 'hidden-perfects', 'leading-tone', 'melodic-leap', 'parallel-perfects', 'static-line', 'suspension-resolution', 'voice-crossing', 'voice-range', 'voice-spacing']);
     for (const d of defs) expect(validateRuleMeta(d.meta)).toEqual([]);
     expect(DEFAULT_REGISTRY.levelOf('parallel-perfects')).toBe(1);
     expect(DEFAULT_REGISTRY.levelOf('static-line')).toBe(0);

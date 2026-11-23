@@ -1,0 +1,34 @@
+{
+  "id": "leading-tone",
+  "name": "Leading tone",
+  "passed": "Leading tones resolve",
+  "summary": "The leading tone (the note a semitone below the tonic) should go up to the tonic, not leap away.",
+  "description": "In tonal music the leading tone is pulled up to the tonic, most of all in outer voices at a cadence. Stepping down through it in a passing line, ending on it, or an inner voice dropping to the dominant are accepted; other leaps are flagged. Which styles it applies to, and how firmly, is the author's draft judgement; a reviewer should confirm it.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "original",
+        "citation": "AllegroScore draft, written from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+        "licence": "original",
+        "use": "content"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "chorale",
+      "strength": "rule"
+    },
+    {
+      "style": "common-practice",
+      "strength": "guideline"
+    },
+    {
+      "style": "romantic",
+      "strength": "tendency"
+    }
+  ],
+  "params": []
+}

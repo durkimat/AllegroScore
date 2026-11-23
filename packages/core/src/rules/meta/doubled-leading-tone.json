@@ -1,0 +1,34 @@
+{
+  "id": "doubled-leading-tone",
+  "name": "Doubled leading tone",
+  "passed": "No doubled leading tone",
+  "summary": "Avoid two voices sounding the leading tone together.",
+  "description": "Doubling the leading tone puts two voices on a note that wants to rise to the same tonic, which causes parallel octaves or awkward leaps in the resolution. It is avoided in four-part writing. Which styles it applies to, and how firmly, is the author's draft judgement; a reviewer should confirm it.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "original",
+        "citation": "AllegroScore draft, written from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+        "licence": "original",
+        "use": "content"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "chorale",
+      "strength": "rule"
+    },
+    {
+      "style": "common-practice",
+      "strength": "guideline"
+    },
+    {
+      "style": "romantic",
+      "strength": "tendency"
+    }
+  ],
+  "params": []
+}

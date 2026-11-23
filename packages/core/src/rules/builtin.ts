@@ -1,4 +1,6 @@
-import { TYPE_ORDER, VOICE_RANGES, noteName } from './context';
+import { keyAt, measureLength } from '../model';
+import type { Score } from '../model';
+import { TYPE_ORDER, VOICE_RANGES, barStarts, noteName } from './context';
 import type { ParamValue, RuleCheck, RuleConfig } from './types';
 
 const num = (cfg: RuleConfig, key: string, fallback: number): number => {
@@ -126,6 +128,92 @@ const staticLine: RuleCheck = (ctx, cfg) => {
   }
 };
 
+/** Pitch class of the key's leading tone (a semitone below the tonic; in minor this is the raised seventh). */
+function leadingTonePc(score: Score, bar: number): number {
+  const key = keyAt(score, bar);
+  const majorTonic = (((key.fifths * 7) % 12) + 12) % 12;
+  const tonic = key.mode === 'minor' ? (majorTonic + 9) % 12 : majorTonic;
+  return (tonic + 11) % 12;
+}
+
+/**
+ * The leading tone wants to go up to the tonic. Flags a leading tone that leaps away (other than an inner voice dropping a third to the dominant).
+ * Stepping down through it in a passing line is fine, and so is ending on it.
+ */
+const leadingToneResolution: RuleCheck = (ctx, cfg) => {
+  for (const line of ctx.lines) {
+    if (line.polyphonic || !ctx.involves(line.key)) continue;
+    for (let k = 0; k + 1 < line.notes.length; k++) {
+      const n = line.notes[k]!;
+      const next = line.notes[k + 1]!;
+      if (n.start < ctx.lo || n.start >= ctx.hi || next.start !== n.end) continue; // only when the next note follows straight away
+      if (((n.midi % 12) + 12) % 12 !== leadingTonePc(ctx.score, n.bar)) continue;
+      const step = next.midi - n.midi;
+      const inner = line.type === 'A' || line.type === 'T';
+      const ok = step === 1 || Math.abs(step) <= 2 || (inner && step === -4);
+      if (!ok) {
+        ctx.report(cfg, n.bar, [line.key], `m${n.bar + 1} ${line.part}: the leading tone ${noteName(n.midi)} leaps to ${noteName(next.midi)}; it should go up to the tonic (an inner voice may drop to the dominant)`, [n.eventId, next.eventId]);
+      }
+    }
+  }
+};
+
+/** Two voices sounding the leading tone together (doubling it makes both want to resolve up to the same note). */
+const doubledLeadingTone: RuleCheck = (ctx, cfg) => {
+  const seen = new Set<string>();
+  for (const pair of ctx.pairs()) {
+    for (const m of pair.moments) {
+      if (!m.a || !m.b || m.t < ctx.lo || m.t >= ctx.hi) continue;
+      const bar = Math.max(m.a.bar, m.b.bar);
+      const lt = leadingTonePc(ctx.score, bar);
+      if (((m.a.midi % 12) + 12) % 12 !== lt || ((m.b.midi % 12) + 12) % 12 !== lt) continue;
+      if (m.a.start !== m.t && m.b.start !== m.t) continue; // report where it begins, not for every moment it lasts
+      const id = `${m.a.eventId}|${m.b.eventId}`;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      ctx.report(cfg, bar, [pair.upper.key, pair.lower.key], `m${bar + 1} ${pair.upper.part}/${pair.lower.part}: the leading tone is doubled (${noteName(m.a.midi)} and ${noteName(m.b.midi)})`, [m.a.eventId, m.b.eventId]);
+    }
+  }
+};
+
+const DISSONANT = new Set([1, 2, 6, 10, 11]);
+
+/**
+ * A note held (or tied) over a change in another voice on a strong beat, which then clashes with it, is a suspension and should step down.
+ * Flags a held dissonance that stays, leaps, or rises instead. Dissonances on weak beats (passing and neighbour notes) are not judged here.
+ */
+const suspensionResolution: RuleCheck = (ctx, cfg) => {
+  const { starts } = barStarts(ctx.score);
+  const strong = (bar: number, t: number) => {
+    const len = measureLength(ctx.score, bar);
+    const into = t - starts[bar]!;
+    return into === 0 || (len % 1920 === 0 && into % (len / 2) === 0);
+  };
+  for (const pair of ctx.pairs()) {
+    const lowest = ctx.usable.at(-1);
+    for (const m of pair.moments) {
+      if (!m.a || !m.b || m.t < ctx.lo || m.t >= ctx.hi) continue;
+      const bar = Math.max(m.a.bar, m.b.bar);
+      if (!strong(bar, m.t)) continue;
+      // exactly one voice is held from before; the other has just arrived
+      const heldUpper = m.a.start < m.t && m.b.start === m.t;
+      const heldLower = m.b.start < m.t && m.a.start === m.t;
+      if (heldUpper === heldLower) continue;
+      const iv = Math.abs(m.a.midi - m.b.midi) % 12;
+      const dissonant = DISSONANT.has(iv) || (iv === 5 && pair.lower === lowest);
+      if (!dissonant) continue;
+      const held = heldUpper ? m.a : m.b;
+      const line = heldUpper ? pair.upper : pair.lower;
+      const next = line.notes.find((n) => n.start === held.end);
+      if (!next) continue; // the line ends or rests: nothing to judge
+      const step = next.midi - held.midi;
+      if (step < -2 || step > -1) {
+        ctx.report(cfg, bar, [pair.upper.key, pair.lower.key], `m${bar + 1} ${line.part}: ${noteName(held.midi)} is held into a dissonance with ${noteName(heldUpper ? m.b.midi : m.a.midi)} but then goes to ${noteName(next.midi)}; a suspension should resolve down by step`, [held.eventId, next.eventId]);
+      }
+    }
+  }
+};
+
 export const BUILTIN_CHECKS: Record<string, RuleCheck> = {
   'parallel-perfects': parallelPerfects,
   'hidden-perfects': hiddenPerfects,
@@ -134,4 +222,7 @@ export const BUILTIN_CHECKS: Record<string, RuleCheck> = {
   'voice-spacing': voiceSpacing,
   'voice-crossing': voiceCrossing,
   'static-line': staticLine,
+  'leading-tone': leadingToneResolution,
+  'doubled-leading-tone': doubledLeadingTone,
+  'suspension-resolution': suspensionResolution,
 };

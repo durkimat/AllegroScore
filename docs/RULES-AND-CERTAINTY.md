@@ -31,6 +31,17 @@ The default setting is level 1 (recognised theory); experimental rules are held 
 ## What Prof is told and what it must do
 Every request carries the **style**, the **checks in force** (with strength and trust), the checks that **do not apply** in this style (so Prof does not try to satisfy them), and those **held back** as not yet trusted. Techniques offered are chosen by the request, by problems already present, and by style (techniques that do not fit the style are left out). Each option is checked and only problems it *introduces* count; errors trigger one retry; cited techniques must exist in the library; and each card shows the computed results with trust and strength.
 
+## The built-in rules (all level 1 drafts except where noted)
+
+Voice-leading and range: parallel fifths/octaves, hidden fifths/octaves (outer voices), voice range, voice spacing, voice crossing, awkward leaps, static line (experimental, level 0).
+
+Tonal behaviour (added with the key in force at each bar):
+- **Leading tone**: a leading tone that leaps away is flagged. Allowed: up to the tonic, stepping down (passing), ending on it, or an inner voice dropping a third to the dominant. Not applied in modal (Renaissance) music.
+- **Doubled leading tone**: two voices on the leading tone together.
+- **Suspension resolution**: a note held or tied over a change in another voice on a strong beat that clashes with it must then resolve down by step. Weak-beat dissonance (passing and neighbour notes) is not judged. This is a heuristic with no chord analysis, so a held pedal note that is meant to move elsewhere can be flagged; it is a guideline, not a rule.
+
+Not yet: seventh-chord resolution, unprepared accented dissonance, cadence detection and chord analysis. Those need harmonic analysis, which is the next engine step.
+
 ## Extending the engine
 - **A new rule** = a JSON metadata file in `rules/meta/` (id, names, evidence, `applies`, parameter specs) plus one registered check function `(ctx, cfg) => void`. The context supplies the lines, pairs of lines and their motions, and `report(...)`, so a rule is small. Registering is validated (`validateRuleMeta`); rules can also be added on top of the default registry at runtime (`new RuleRegistry([...DEFAULT_REGISTRY.list(), mine])`), which is how future packages or per-user rules plug in.
 - **New styles** are added to `STYLES`; **new certainty evidence** (such as corpus statistics) fits the existing `Evidence` shape.

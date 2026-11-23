@@ -19,7 +19,7 @@ check('three proposal cards appear', (await p.locator('[data-testid^="card-"]').
 await p.waitForFunction(() => document.querySelectorAll('.prop-0').length > 0, null, { timeout: 15000 });
 check('option A previewed in colour (prop-0 notes)', (await p.locator('.prop-0').count()) > 0);
 const checkLines = await p.locator('[data-testid="checks-A"] li').allTextContents();
-check('each option shows computed rule checks (one line per rule)', checkLines.length === 6 && checkLines.every((l) => /^[✓ℹ⚠✗]/.test(l)), JSON.stringify(checkLines));
+check('each option shows computed rule checks (one line per rule)', checkLines.length === 9 && checkLines.every((l) => /^[✓ℹ⚠✗]/.test(l)), JSON.stringify(checkLines));
 check('cited techniques come from the library and show their draft status', (await p.getByTestId('tech-melody.passing-tones').getAttribute('title')).includes('Passing tones (draft: not yet reviewed'));
 check('real score untouched while previewing', await p.evaluate(() => __model.doc.score.measures[4].voices['S1:0:1'].length === 2));
 await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-2-proposals.png' });
@@ -506,7 +506,7 @@ await cp.getByTestId('style-chip').click();
 await cp.waitForSelector('[data-testid="rules-list"]');
 const itemCount = await cp.locator('[data-testid="rules-list"] li').count();
 const stateOf = (id) => cp.getByTestId(`rule-${id}`).locator('.badge.state').textContent();
-check('the Checks dialog lists every rule with its trust level and whether it is in use', itemCount === 7 && (await stateOf('parallel-perfects')).startsWith('In use (error)') && (await cp.getByTestId('rule-parallel-perfects').textContent()).includes('Level 1: Recognised theory (draft)'));
+check('the Checks dialog lists every rule with its trust level and whether it is in use', itemCount === 10 && (await stateOf('parallel-perfects')).startsWith('In use (error)') && (await cp.getByTestId('rule-parallel-perfects').textContent()).includes('Level 1: Recognised theory (draft)'));
 check('the experimental rule is held back by default', (await stateOf('static-line')).startsWith('Held back'));
 await cp.getByTestId('checks-level').selectOption('0');
 check('lowering the trust threshold brings the experimental rule in', (await stateOf('static-line')).startsWith('In use'));
@@ -538,7 +538,7 @@ await cp.getByTestId('dialog-ok').click();
 await cp.getByRole('button', { name: 'Rework this' }).click();
 await cp.waitForSelector('[data-testid="card-A"]', { timeout: 15000 });
 const baroqueChecks = await cp.locator('[data-testid="checks-A"] li').allTextContents();
-check('and Prof checks its options against them again', baroqueChecks.some((l) => /parallel fifths/i.test(l)) && baroqueChecks.length === 6, JSON.stringify(baroqueChecks));
+check('and Prof checks its options against them again', baroqueChecks.some((l) => /parallel fifths/i.test(l)) && baroqueChecks.length === 9, JSON.stringify(baroqueChecks));
 check('each check line carries its trust level and strength as a tooltip', (await cp.locator('[data-testid="checks-A"] li').first().getAttribute('title')).includes('Trust: Recognised theory (draft)'));
 console.log('browser errors (rules):', errs.length ? errs : 'none');
 

@@ -1,0 +1,38 @@
+{
+  "id": "suspension-resolution",
+  "name": "Suspension resolution",
+  "passed": "Suspensions resolve down",
+  "summary": "A dissonance held over a strong beat should resolve down by step.",
+  "description": "A note tied or held while another voice changes to clash with it is a suspension: it is prepared (consonant before), clashes on the strong beat, and then resolves by moving down a step. A held dissonance that stays, rises or leaps is flagged. Dissonance on weak beats (passing and neighbour notes) is not judged by this rule. Which styles it applies to, and how firmly, is the author's draft judgement; a reviewer should confirm it.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "original",
+        "citation": "AllegroScore draft, written from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+        "licence": "original",
+        "use": "content"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "renaissance",
+      "strength": "rule"
+    },
+    {
+      "style": "chorale",
+      "strength": "guideline"
+    },
+    {
+      "style": "common-practice",
+      "strength": "guideline"
+    },
+    {
+      "style": "romantic",
+      "strength": "tendency"
+    }
+  ],
+  "params": []
+}
