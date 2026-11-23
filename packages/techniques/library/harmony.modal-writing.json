@@ -1,0 +1,134 @@
+{
+  "id": "harmony.modal-writing",
+  "version": 1,
+  "name": "Writing in a church mode",
+  "category": "harmony",
+  "summary": "Modal writing creates distinctive harmonic color by emphasizing characteristic modal intervals while avoiding modern tonal leading-tone cadences.",
+  "description": "Church modes derive their unique flavors from specific characteristic notes, such as the raised sixth in Dorian or the lowered seventh in Mixolydian. Writing effectively in a mode requires frequently highlighting this defining pitch through melodic movement or primary harmonies. To maintain the modal identity, traditional leading tones that create strong tonal pull (such as a raised seventh step resolving to the tonic) are avoided or altered. Cadences are formed using modal steps (such as bVII-i or v-i) rather than conventional major-dominant V-I resolutions.",
+  "whenToUse": "Use church modes when seeking archaic, contemplative, folk-like, or mystical atmospheres in Renaissance-style polyphony or modern modal composition.",
+  "howToApply": [
+    "Select a target mode (e.g., Dorian, Phrygian, or Mixolydian) and identify its defining characteristic note.",
+    "Form main harmonic steps using triads built on modal scale degrees that contain the characteristic interval.",
+    "Avoid raising scale degree 7 into a sharp leading tone at cadential points to prevent slipping into standard minor/major tonality.",
+    "Use modal cadential patterns such as v-i, bVII-i, or IV-i to close phrases smoothly.",
+    "Ensure smooth voice leading to avoid parallel fifths or octaves between outer or inner voices."
+  ],
+  "impact": "Modal harmonization offers an ungrounded, floating quality that contrasts with the functional tension-and-release dynamics of major/minor keys.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "D Dorian Modal Progression (v-i Cadence)",
+      "kind": "good",
+      "notation": "S: D5q D5q C5q D5q\nA: A4q B4q A4q A4q\nT: F4q G4q E4q F4q\nB: D3q G3q A3q D3q",
+      "commentary": "This phrase in D Dorian highlights the characteristic B natural in the alto voice (IV chord) on beat 2, uses a minor v chord (A minor) on beat 3 without a C# leading tone, and concludes with a clean modal cadence into i (D minor).",
+      "key": "D minor"
+    },
+    {
+      "title": "Modal Phrase with Parallel Perfects",
+      "kind": "bad",
+      "notation": "S: D5q G5q C5q D5q\nA: A4q B4q A4q A4q\nT: A4q D4q E4q F4q\nB: D3q G3q A3q D3q",
+      "commentary": "This attempt at modal harmony introduces parallel octaves between the bass and soprano (D-D to G-G) and parallel fifths between the bass and tenor (D-A to G-D) across beats 1 and 2.",
+      "key": "D minor"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "modern"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.stepwise-contour"
+  ],
+  "related": [],
+  "tags": [
+    "modal",
+    "dorian",
+    "mixolydian",
+    "renaissance",
+    "counterpoint",
+    "harmony",
+    "cadence",
+    "church-mode",
+    "mode",
+    "instead-of-major"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "By omitting the modern major leading-tone tension, modal cadences decrease directional harmonic drive while retaining consonance and stability (Arthurs). Modal triads without harsh dissonances evoke historical or reflective moods (Smit et al., 2020; Lahdelma & Eerola, 2016).",
+    "emotions": [
+      {
+        "emotion": "nostalgia",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Modal harmonies produce a timeless, serene atmosphere."
+      },
+      {
+        "emotion": "mystery",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "Unconventional modal resolutions create unexpected, open-ended harmonic paths."
+      }
+    ],
+    "dependsOn": [
+      "voice-leading",
+      "characteristic-notes"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Lahdelma, I. & Eerola, T. (2016). Single chords convey distinct emotional qualities to both naive and expert listeners. Psychology of Music.",
+        "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_48313",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

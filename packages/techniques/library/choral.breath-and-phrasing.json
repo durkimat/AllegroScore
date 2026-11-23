@@ -1,0 +1,113 @@
+{
+  "id": "choral.breath-and-phrasing",
+  "version": 1,
+  "name": "Breath and phrase length for singers",
+  "category": "melody",
+  "summary": "Design vocal phrases with realistic breath points and stagger rests across choir sections to maintain a continuous collective sound.",
+  "description": "Vocal composition requires careful management of human breath capacity, as singers cannot sustain long, uninterrupted lines without natural pauses. By structuring melodies into four-to-eight-bar arched phrases that end on rest points or held notes, composers give singers opportunity to inhale without disrupting the musical flow. Staggering breath locations across soprano, alto, tenor, and bass voices ensures that the overall choral texture remains seamless, preventing abrupt breaks in sound. Additionally, writing within comfortable vocal tessituras and avoiding wide, unvocal leaps reduces vocal strain, allowing singers to conserve breath control.",
+  "whenToUse": "Use this technique when writing multi-part vocal or choral music in common-practice or Renaissance styles to maintain long-range phrasing and seamless textural continuity.",
+  "howToApply": [
+    "Plan phrase lengths of 4 to 8 beats (or 2 to 4 bars) that correspond to a comfortable single breath.",
+    "Insert quarter or half rests at phrase boundaries, or place long held notes where individual singers can take catch breaths.",
+    "Stagger rest placements between voice parts so at least two or three voices sustain harmony while one voice breathes.",
+    "Keep melodic motion primarily scalar or in small conjunct leaps to minimize vocal air consumption.",
+    "Keep each voice within its optimal, comfortable range (Soprano C5-G5, Alto G4-D5, Tenor C4-G4, Bass E2-C4) to avoid excessive air expenditure."
+  ],
+  "impact": "The choir achieves a smooth, uninterrupted wall of sound while individual singers remain physically comfortable, resulting in stable pitch intonation and relaxed vocal tone.",
+  "constraints": [
+    {
+      "rule": "melodic-leap",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-range",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Good: Staggered breathing with comfortable phrase lengths",
+      "kind": "good",
+      "notation": "S: E5q D5q C5q Rq E5q D5q\nA: C5q B4q G4q C5q Rq B4q\nT: G4q G4q E4q E4q G4q G4q\nB: C3q G2q C3q A2q C3q G2q",
+      "commentary": "Soprano breathes on beat 4 while Alto, Tenor, and Bass sustain the harmony. Alto takes a breath on beat 5 as Soprano re-enters. The sound remains continuous throughout while both upper voices get comfortable breath points.",
+      "detects": [
+        "chord:I",
+        "chord:V",
+        "chord:vi",
+        "cadence:half"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Bad: Excessive phrase length with wide, unvocal leaps and out-of-range pitches",
+      "kind": "bad",
+      "notation": "S: C5q B5q F5q C5q E5q D5q\nA: C5q B4q G4q C5q C5q B4q\nT: G4q G4q E4q E4q G4q G4q\nB: C3q G2q C3q A2q C3q G2q",
+      "commentary": "The soprano voice contains a major 7th leap up to B5, exceeding the comfortable range (C5-G5) and forcing an awkward wide leap that drains breath without offering any rest or breath pause.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "renaissance"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "choral.word-setting"
+  ],
+  "related": [],
+  "tags": [
+    "choral",
+    "vocal",
+    "phrasing",
+    "breath-control",
+    "renaissance",
+    "common-practice",
+    "voice-leading",
+    "staggered-rests"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Staggering rests across parts eliminates silent gaps in polyphonic textures, while conjunct vocal lines reduce pulmonary exertion for singers.",
+    "emotions": [
+      {
+        "emotion": "serenity",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Continuous vocal textures with relaxed breathing produce a calm, sustained atmosphere."
+      },
+      {
+        "emotion": "longing",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Smoothly overlapping vocal entries evoke a sense of continuous flow and nostalgia."
+      }
+    ],
+    "dependsOn": [
+      "staggered-entry",
+      "conjunct-motion"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
+}

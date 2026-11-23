@@ -1,0 +1,124 @@
+{
+  "id": "harmony.tonic-prolongation",
+  "version": 1,
+  "name": "Prolonging the tonic",
+  "category": "harmony",
+  "summary": "Tonic prolongation expands the primary key area over several beats using passing or neighboring inverted chords before advancing the harmonic progression.",
+  "description": "Prolonging the tonic establishes a firm sense of key center at the start of a phrase or section without sounding static. Rather than repeating a root-position tonic chord, composers insert first-inversion passing or neighbor chords such as V6 or IV6 between tonic iterations (e.g., I - V6 - I6). Smooth, stepwise voice leading in the outer voices creates linear motion while keeping the underlying harmony grounded in the tonic function. This technique provides momentum and harmonic breadth before moving toward pre-dominant and dominant harmonies.",
+  "whenToUse": "Use tonic prolongation at the beginning of a musical phrase to solidify the key center before introducing structural harmonic movement. It is ideal for opening themes, expository sections, or broad classical phrases.",
+  "howToApply": [
+    "Begin on a root-position tonic chord (I) on a strong beat.",
+    "Move the bass line by step, either rising to the third (E in C major) or falling to a neighbor note.",
+    "Insert a weaker inverted chord such as V6 or IV6 on the intermediary beat.",
+    "Arrive at the first-inversion tonic (I6) or return to root position (I) to complete the prolongation expansion.",
+    "Ensure the soprano moves in contrary or smooth scalar motion against the bass to prevent parallel perfect intervals."
+  ],
+  "impact": "It creates a sense of spatial expansiveness and stability while maintaining linear forward motion, allowing the listener to absorb the key signature comfortably.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Staying on the tonic: I - V - I6 - I",
+      "kind": "good",
+      "notation": "S: E5h D5h E5h G5h\nA: G4h G4h G4h G4h\nT: C4h B3h C4h E4h\nB: C3h G2h E3h C3h",
+      "commentary": "The harmony leaves the tonic for a passing dominant and returns through a first-inversion tonic, so the key is established without going anywhere; the soprano ends on the fifth to avoid parallel octaves with the bass.",
+      "detects": [
+        "chord:I6"
+      ]
+    },
+    {
+      "title": "Flawed Prolongation with Parallel Octaves",
+      "kind": "bad",
+      "notation": "S: C5q D5q E5q C5q\nA: G4q G4q G4q G4q\nT: E4q F4q G4q E4q\nB: C3q D3q E3q C3q",
+      "commentary": "The soprano and bass voices move in strict parallel octaves (C3/C5 to D3/D5 to E3/E5), violating basic voice-leading rules and weakening the independence of the outer lines.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.first-inversion-chords"
+  ],
+  "related": [],
+  "tags": [
+    "prolongation",
+    "tonic",
+    "voice-leading",
+    "passing-chord",
+    "neighbor-chord",
+    "classical",
+    "common-practice",
+    "home",
+    "home-chord",
+    "start",
+    "opening",
+    "stay",
+    "establish-key",
+    "prolong"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Linear passing motions over functional harmonies generate subtle tension and release while preserving the central key area.",
+    "emotions": [
+      {
+        "emotion": "stability",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Root-oriented harmonic prolongation grounds the music calmly."
+      },
+      {
+        "emotion": "anticipation",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Stepwise motion creates gentle forward momentum toward the phrase continuation."
+      }
+    ],
+    "dependsOn": [
+      "voice-leading smoothness",
+      "outer-voice contrary motion"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

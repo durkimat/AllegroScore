@@ -1,0 +1,119 @@
+{
+  "id": "texture.countermelody",
+  "version": 1,
+  "name": "Countermelody",
+  "category": "counterpoint",
+  "summary": "A secondary line designed to complement the primary melody through complementary rhythm, contrary motion, and distinct contour.",
+  "description": "A countermelody functions as an independent melodic voice that weaves around the principal theme without overpowering it. It achieves independence by moving when the primary melody holds long notes and resting or holding when the main tune becomes active. Using contrary motion prevents the countermelody from blending completely into the main line, preserving its identity. Proper voice leading ensures that harmonic consonance is maintained at key structural points while offering textural richness.",
+  "whenToUse": "Use a countermelody during thematic repetitions or secondary A-sections to add textural variety and maintain listener interest without introducing an entirely new theme.",
+  "howToApply": [
+    "Identify the resting points and long note values in the primary melody.",
+    "Draft rhythmic activity in the countermelody that fills the gaps of the main tune.",
+    "Set the overall direction of the countermelody in contrary motion to the main melody's contour.",
+    "Ensure the countermelody stays within its designated register to avoid voice crossing.",
+    "Align chord tones on downbeats to reinforce the underlying harmonic progression.",
+    "Check all intervals between the main theme and countermelody to avoid parallel fifths or octaves."
+  ],
+  "impact": "It creates a rich polyphonic texture that keeps the listener engaged by distributing melodic interest across multiple layers without confusing the principal thematic focus.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "warning"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A busy countermelody in the alto against a slower tune",
+      "kind": "good",
+      "notation": "S: E5h E5h D5h C5h\nA: C5q B4q A4q G4q A4q B4q C5q G4q\nT: G3w G3h E3h\nB: C3h C3h G2h C3h",
+      "commentary": "The soprano tune moves in long notes, so the alto adds a flowing second melody that mostly moves in the opposite direction; the tenor and bass hold the harmony steady."
+    },
+    {
+      "title": "Countermelody with Parallel Octaves",
+      "kind": "bad",
+      "notation": "S: C5h E5h G5q F5q E5h\nA: C4h E4h G4q F4q C4h\nT: G3h G3h B3q B3q G3h\nB: C3h C3h G2q G2q C3h",
+      "commentary": "The alto voice duplicates the soprano melody an octave lower with identical rhythm and contour, creating continuous parallel octaves that violate counterpoint rules and eradicate melodic independence.",
+      "detects": [
+        "cadence:authentic",
+        "chord:I",
+        "chord:V"
+      ],
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "counterpoint.first-species"
+  ],
+  "related": [],
+  "tags": [
+    "countermelody",
+    "polyphony",
+    "voice-leading",
+    "counterpoint",
+    "texture",
+    "common-practice",
+    "romantic",
+    "arrangement"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Resolving a countermelody into a clear authentic major cadence provides positive emotional valence and harmonic stability.",
+    "emotions": [
+      {
+        "emotion": "contentment",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Major mode resolution provides a clear positive effect."
+      }
+    ],
+    "dependsOn": [
+      "mode",
+      "cadence type"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

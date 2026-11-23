@@ -1,0 +1,133 @@
+{
+  "id": "rhythm.hemiola",
+  "version": 1,
+  "name": "Hemiola",
+  "category": "rhythm",
+  "summary": "A metric realignment in triple meter where two bars of 3/4 are re-grouped as three beats of double length (3/2), creating a rhythmic broadening typically leading into a major cadence.",
+  "description": "Hemiola shifts the metric accents across a pair of triple-meter measures so that three half-note pulses replace six quarter-note pulses. Rather than accenting beat one of each 3/4 bar, harmonic or melodic changes occur on beat one of the first bar, beat three of the first bar, and beat two of the second bar. This temporary shift creates metric tension by playing three macro-beats against the established triple subdivision. It is a cornerstone technique in Baroque cadential writing and late Romantic phrasing, generating momentum and gravity before a structural resolution.",
+  "whenToUse": "Apply a hemiola immediately before a final or structural cadence in 3/4 or 6/8 meter. Use it when you want to signal the end of a long phrase by broadening the pulse without altering the underlying tempo.",
+  "howToApply": [
+    "Identify a two-measure cadential phrase in 3/4 time total length of six quarter notes.",
+    "Group the six quarter beats into three equal segments of two quarter beats each (half notes).",
+    "Place harmonic changes on beat 1 of measure one, beat 3 of measure one, and beat 2 of measure two.",
+    "Align voice movements (such as ii6 to V to I) with these three half-note pulses to reinforce the metric shift.",
+    "Ensure outer voices avoid parallel octaves or fifths when moving across the metric boundaries.",
+    "Resolve cleanly to the tonic on beat 1 of the following measure to restore standard meter."
+  ],
+  "impact": "The listener experiences a momentary feeling of metric expansion and grounded weight, as the music seems to slow down rhythmically while maintaining its forward tempo. This heightened metric tension resolves smoothly into the final chord, reinforcing stability and phrase closure.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Baroque Cadential Hemiola in C Major",
+      "kind": "good",
+      "notation": "S: D5h B4h C5h\nA: F4h D4h E4h\nT: A3h G3h C4h\nB: F3h G3h C3h",
+      "commentary": "Two 3/4 bars are structured into three 2-beat units (ii6 - V - I). Voice leading is clean with parallel sixths in the upper voices and no parallel perfect intervals.",
+      "detects": [
+        "chord:ii6",
+        "chord:V",
+        "chord:I",
+        "cadence:authentic"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Hemiola with Parallel Octaves",
+      "kind": "bad",
+      "notation": "S: F5h G5h E5h\nA: D4h D4h E4h\nT: A3h B3h C4h\nB: F3h G3h C3h",
+      "commentary": "Although the rhythmic grouping reflects a 3/2 hemiola pattern, the soprano and bass voices move in parallel octaves from F to G across the first metric transition.",
+      "detects": [
+        "cadence:authentic"
+      ],
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "rhythm.syncopation"
+  ],
+  "related": [],
+  "tags": [
+    "hemiola",
+    "rhythm",
+    "cadence",
+    "baroque",
+    "romantic",
+    "metric-shift",
+    "counterpoint"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Grouping six quarter beats into three half-note pulses disrupts the expected triple meter grid, building metric tension that resolves at the cadence.",
+    "emotions": [
+      {
+        "emotion": "broadening stability",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Major-key cadential resolution provides high valence and perceived stability (S1, S3)."
+      },
+      {
+        "emotion": "noble expectation",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Rhythmic expansion slows metric density without changing tempo, increasing structural anticipation."
+      }
+    ],
+    "dependsOn": [
+      "triple meter context",
+      "clear harmonic change on syncopated beats"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

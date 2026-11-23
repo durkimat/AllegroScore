@@ -1,0 +1,127 @@
+{
+  "id": "melody.bass-line-in-steps",
+  "version": 1,
+  "name": "A stepwise bass line",
+  "category": "voice-leading",
+  "summary": "Connect harmony smoothly by writing a bass line that moves primarily by step using chord inversions.",
+  "description": "A stepwise bass line creates a clear, melodic foundation that guides the listener smoothly between harmonies. By using first- and second-inversion chords alongside root-position triads, the bass moves scalar step-by-step rather than jumping between roots. This approach strengthens linear counterpoint and eliminates clunky harmonic jumps. It is a fundamental technique in Baroque continuo playing and Common Practice voice leading.",
+  "whenToUse": "Use when creating expressive transitions between harmonic pillars or when you want the bass to function as a compelling melody in its own right.",
+  "howToApply": [
+    "Choose a starting bass note and a target destination note several beats later.",
+    "Outline a scalar path (ascending or descending) between the two bass notes.",
+    "Select appropriate chord inversions for each step along the scalar bass line.",
+    "Write the soprano voice primarily in contrary motion to the bass line to avoid parallel fifths and octaves.",
+    "Fill in the inner voices (alto and tenor) with smooth motion, keeping within standard voice ranges."
+  ],
+  "impact": "Provides a sense of fluid momentum and elegance, turning chord progressions into cohesive linear counterpoint rather than static block chords.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "warning"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Smooth Descending Stepwise Bass Line",
+      "kind": "good",
+      "notation": "S: E5q D5q C5q B4q\nA: G4q G4q E4q G4q\nT: C4q D4q A3q D4q\nB: C3q B2q A2q G2q",
+      "commentary": "The bass descends step-by-step from C3 to G2 using inverted chords (I - V6 - vi - V). The soprano moves in contrary motion against the bass, avoiding parallel fifths and octaves while maintaining smooth voice leading.",
+      "detects": [
+        "chord:I",
+        "chord:V6",
+        "chord:vi",
+        "chord:V"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Stepwise Bass with Parallel Octaves",
+      "kind": "bad",
+      "notation": "S: C5q B4q A4q G4q\nA: G4q F4q E4q D4q\nT: E4q D4q C4q B3q\nB: C3q B2q A2q G2q",
+      "commentary": "Although the bass line is stepwise, the soprano moves in parallel octaves with the bass on every beat, violating fundamental voice-leading rules (parallel-perfects).",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.first-inversion-chords"
+  ],
+  "related": [],
+  "tags": [
+    "bassline",
+    "counterpoint",
+    "stepwise",
+    "inversions",
+    "baroque",
+    "voice-leading",
+    "smoothness"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Stepwise bass motion preserves auditory stream integration, allowing the bass to be perceived as an independent melody while smooth voice leading reduces harmonic tension.",
+    "emotions": [
+      {
+        "emotion": "serenity",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Major-key stepwise progressions create stable and positive emotional valence."
+      }
+    ],
+    "dependsOn": [
+      "major key context",
+      "contrary motion in outer voices"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

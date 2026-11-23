@@ -525,5 +525,355 @@
     ],
     "detects": [],
     "brief": "Placing accents off the beat (long notes starting on weak beats, ties across the beat) to create lift and rhythmic tension."
+  },
+  {
+    "id": "counterpoint.fugal-exposition",
+    "name": "Fugal exposition: subject and answer",
+    "category": "counterpoint",
+    "level": "advanced",
+    "prerequisites": [
+      "texture.imitation"
+    ],
+    "styles": [
+      "baroque"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "voice-crossing",
+      "melodic-leap"
+    ],
+    "detects": [],
+    "brief": "Voices enter one at a time with the same theme (subject) and then a version of it a fifth higher or fourth lower (answer), while the earlier voice continues with a countersubject."
+  },
+  {
+    "id": "texture.ostinato",
+    "name": "Ostinato",
+    "category": "texture",
+    "level": "intermediate",
+    "prerequisites": [],
+    "styles": [
+      "common-practice",
+      "romantic",
+      "popular"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "voice-crossing"
+    ],
+    "detects": [],
+    "brief": "A short pattern repeated again and again (usually in the bass or an inner voice) under changing music above, giving drive, hypnotic stability or growing tension."
+  },
+  {
+    "id": "harmony.augmented-sixth",
+    "name": "Augmented sixth chords",
+    "category": "harmony",
+    "level": "advanced",
+    "prerequisites": [
+      "harmony.neapolitan-sixth"
+    ],
+    "styles": [
+      "classical",
+      "romantic"
+    ],
+    "key": "A minor",
+    "rules": [
+      "parallel-perfects",
+      "voice-crossing",
+      "melodic-leap"
+    ],
+    "detects": [],
+    "brief": "A chromatic chord whose bass (flat sixth degree) and upper note (raised fourth) form an augmented sixth and expand outward to an octave on the dominant."
+  },
+  {
+    "id": "harmony.modal-writing",
+    "name": "Writing in a church mode",
+    "category": "harmony",
+    "level": "advanced",
+    "prerequisites": [
+      "melody.stepwise-contour"
+    ],
+    "styles": [
+      "renaissance",
+      "modern"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "voice-crossing"
+    ],
+    "detects": [],
+    "brief": "Using the Dorian, Mixolydian or other mode: keep its characteristic note (raised sixth in Dorian, flat seventh in Mixolydian), avoid a strong leading tone, and cadence in the modal way."
+  },
+  {
+    "id": "rhythm.hemiola",
+    "name": "Hemiola",
+    "category": "rhythm",
+    "level": "advanced",
+    "prerequisites": [
+      "rhythm.syncopation"
+    ],
+    "styles": [
+      "baroque",
+      "romantic"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "voice-crossing"
+    ],
+    "detects": [],
+    "brief": "Two bars of 3/4 felt as three groups of two beats (3/2), usually at a cadence, which slows and broadens the approach to the close."
+  },
+  {
+    "id": "harmony.jazz-extensions",
+    "name": "Chord extensions (sevenths, ninths, thirteenths)",
+    "category": "harmony",
+    "level": "advanced",
+    "prerequisites": [
+      "harmony.seventh-chords"
+    ],
+    "styles": [
+      "jazz",
+      "popular"
+    ],
+    "rules": [
+      "voice-crossing",
+      "voice-spacing"
+    ],
+    "detects": [],
+    "brief": "Stacking added notes (7th, 9th, 13th) on chords for a richer, smoother colour; voice them so the extensions sit in the upper voices without clashing with the third and seventh."
+  },
+  {
+    "id": "harmony.modulation-to-relative",
+    "name": "Modulating to the relative major or minor",
+    "category": "harmony",
+    "level": "intermediate",
+    "prerequisites": [
+      "harmony.cadence.authentic"
+    ],
+    "styles": [
+      "common-practice",
+      "classical"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "leading-tone",
+      "voice-crossing"
+    ],
+    "detects": [],
+    "brief": "Moving between a key and its relative (A minor to C major, C major to A minor) through chords the two keys share, and confirming with a cadence."
+  },
+  {
+    "id": "melody.bass-line-in-steps",
+    "name": "A stepwise bass line",
+    "category": "voice-leading",
+    "level": "foundation",
+    "prerequisites": [
+      "harmony.first-inversion-chords"
+    ],
+    "styles": [
+      "baroque",
+      "common-practice"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "melodic-leap",
+      "voice-crossing"
+    ],
+    "detects": [],
+    "brief": "Writing the bass to move mostly by step (using inversions) so it is a good melody in its own right and anchors the harmony smoothly."
+  },
+  {
+    "id": "texture.call-and-response",
+    "name": "Call and response",
+    "category": "texture",
+    "level": "foundation",
+    "prerequisites": [],
+    "styles": [
+      "common-practice",
+      "popular"
+    ],
+    "rules": [
+      "voice-crossing",
+      "voice-range"
+    ],
+    "detects": [],
+    "brief": "One voice or group states a phrase and another answers it, alternating (solo and chorus, men and women), with the answer similar or contrasting."
+  },
+  {
+    "id": "texture.countermelody",
+    "name": "Countermelody",
+    "category": "counterpoint",
+    "level": "intermediate",
+    "prerequisites": [
+      "counterpoint.first-species"
+    ],
+    "styles": [
+      "common-practice",
+      "romantic"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "voice-crossing",
+      "melodic-leap"
+    ],
+    "detects": [],
+    "brief": "A second melody that moves against the main tune: more active where the tune holds, quieter where the tune moves, and mostly in contrary motion."
+  },
+  {
+    "id": "suspension.chain",
+    "name": "Chains of suspensions",
+    "category": "harmony",
+    "level": "advanced",
+    "prerequisites": [
+      "suspension.7-6"
+    ],
+    "styles": [
+      "baroque",
+      "renaissance"
+    ],
+    "rules": [
+      "suspension-resolution",
+      "parallel-perfects"
+    ],
+    "detects": [
+      "nct:suspension"
+    ],
+    "brief": "Suspensions linked one after another over a moving bass so every resolution becomes the preparation of the next, giving continuous gentle tension."
+  },
+  {
+    "id": "melody.escape-tone-cambiata",
+    "name": "Escape tone and cambiata",
+    "category": "melody",
+    "level": "intermediate",
+    "prerequisites": [
+      "melody.passing-tones"
+    ],
+    "styles": [
+      "common-practice",
+      "renaissance"
+    ],
+    "rules": [
+      "melodic-leap"
+    ],
+    "detects": [],
+    "brief": "Two decorative non-chord notes: the escape tone (step away, then leap in the opposite direction) and the cambiata (step down then leap down a third, then up by step)."
+  },
+  {
+    "id": "harmony.predominant-ii6",
+    "name": "The predominant chord (ii6 and IV)",
+    "category": "harmony",
+    "level": "foundation",
+    "prerequisites": [
+      "harmony.first-inversion-chords"
+    ],
+    "styles": [
+      "common-practice"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "voice-crossing"
+    ],
+    "detects": [
+      "chord:ii6"
+    ],
+    "brief": "Placing ii in first inversion (or IV) before the dominant to prepare a cadence: it moves the bass smoothly up to the dominant and builds expectation."
+  },
+  {
+    "id": "harmony.voice-exchange",
+    "name": "Voice exchange",
+    "category": "voice-leading",
+    "level": "intermediate",
+    "prerequisites": [
+      "voice-leading.contrary-motion"
+    ],
+    "styles": [
+      "baroque",
+      "common-practice"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "voice-crossing"
+    ],
+    "detects": [],
+    "brief": "Two voices swap notes (soprano goes from E to C while the bass goes from C to E) so the same chord can sound in a different inversion without any parallel motion."
+  },
+  {
+    "id": "choral.text-painting",
+    "name": "Word painting",
+    "category": "melody",
+    "level": "intermediate",
+    "prerequisites": [
+      "choral.word-setting"
+    ],
+    "styles": [
+      "renaissance",
+      "baroque"
+    ],
+    "rules": [
+      "melodic-leap",
+      "voice-range"
+    ],
+    "detects": [],
+    "brief": "Letting the music picture the words: a rising line for 'ascend', a falling one for 'descend', a held chord for 'rest', a tense dissonance for 'sorrow'."
+  },
+  {
+    "id": "choral.breath-and-phrasing",
+    "name": "Breath and phrase length for singers",
+    "category": "melody",
+    "level": "foundation",
+    "prerequisites": [
+      "choral.word-setting"
+    ],
+    "styles": [
+      "common-practice",
+      "renaissance"
+    ],
+    "rules": [
+      "melodic-leap",
+      "voice-range"
+    ],
+    "detects": [],
+    "brief": "Writing phrases a singer can finish on one breath, with a rest or long note where they can breathe, and staggering breaths between voices so the sound never stops."
+  },
+  {
+    "id": "choral.homophonic-chorale-texture",
+    "name": "Homophonic (chordal) choral texture",
+    "category": "texture",
+    "level": "foundation",
+    "prerequisites": [
+      "voice-leading.spacing-and-range"
+    ],
+    "styles": [
+      "common-practice",
+      "chorale"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "hidden-perfects",
+      "voice-spacing",
+      "voice-crossing"
+    ],
+    "detects": [],
+    "brief": "All voices move together in the same rhythm so the words are clear and the harmony is the focus, as in a hymn."
+  },
+  {
+    "id": "harmony.tonic-prolongation",
+    "name": "Prolonging the tonic",
+    "category": "harmony",
+    "level": "intermediate",
+    "prerequisites": [
+      "harmony.first-inversion-chords"
+    ],
+    "styles": [
+      "common-practice",
+      "classical"
+    ],
+    "rules": [
+      "parallel-perfects",
+      "voice-crossing"
+    ],
+    "detects": [
+      "chord:I6"
+    ],
+    "brief": "Staying on the tonic harmony for a while using neighbouring and passing chords (I - V6 - I6, or I - IV6 - I) to establish the key before moving on."
   }
 ]

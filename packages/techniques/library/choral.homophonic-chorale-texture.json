@@ -1,0 +1,130 @@
+{
+  "id": "choral.homophonic-chorale-texture",
+  "version": 1,
+  "name": "Homophonic (chordal) choral texture",
+  "category": "texture",
+  "summary": "Homophonic choral texture aligns all four voices in identical rhythm to maximize lyric clarity and emphasize vertical harmonic progressions.",
+  "description": "In a homophonic (chordal) choral texture, all voice parts move with identical rhythmic values (homorhythm). Instead of creating independent contrapuntal lines, the voices act as a unified vertical block supporting a predominant melody in the top voice. This texture is characteristic of traditional hymns, chorales, and declamatory liturgical music. By eliminating rhythmic independence between parts, the composer directs the listener's focus to text pronunciation, harmonic movement, and cadential resolution.",
+  "whenToUse": "Use chordal homophony when delivering crucial lyrics that require absolute clarity, or to build a solemn, unified moment of maximum vertical resonance.",
+  "howToApply": [
+    "Establish a single rhythmic template across all four voices (S, A, T, B).",
+    "Place the primary melody in the soprano voice, supported by functional root-position or inverted chords underneath.",
+    "Double the chord root in four-part sonorities while avoiding doubled leading tones or active thirds.",
+    "Keep adjacent upper voices (soprano, alto, tenor) within an octave of each other to maintain balanced voice spacing.",
+    "Check voice leading between successive chords to eliminate parallel fifths, parallel octaves, and voice crossing."
+  ],
+  "impact": "Creates a unified, reverent, and powerful sense of clarity; lyrics are instantly understandable because all voices pronounce syllables simultaneously, while vertical sonorities deliver maximum harmonic stability.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "hidden-perfects",
+      "severity": "warning"
+    },
+    {
+      "rule": "voice-spacing",
+      "severity": "warning"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Clean Four-Part Homophonic Chorale Cadence",
+      "kind": "good",
+      "notation": "S: E5q F5q D5q C5q\nA: G4q A4q G4q G4q\nT: C4q C4q B3q C4q\nB: C3q F3q G3q C3q",
+      "commentary": "All four voices move in strict quarter-note homorhythm (I - IV - V - I in C major). Spacing between upper voices remains within an octave, voice ranges are comfortable, and no parallel perfect fifths or octaves occur.",
+      "detects": [
+        "chord:I",
+        "chord:IV",
+        "chord:V"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Homophonic Texture with Parallel Octaves and Fifths",
+      "kind": "bad",
+      "notation": "S: C5q D5q B4q C5q\nA: G4q A4q G4q G4q\nT: E4q F4q D4q E4q\nB: C3q D3q G3q C3q",
+      "commentary": "Although the homorhythm is maintained, parallel octaves occur between Bass and Soprano from beat 1 to beat 2 (C3-C5 to D3-D5), and parallel fifths occur between Bass and Alto (C3-G4 to D3-A4). This destroys voice independence and violates core voice-leading rules.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "chorale"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "voice-leading.spacing-and-range"
+  ],
+  "related": [],
+  "tags": [
+    "homophony",
+    "chorale",
+    "hymn-style",
+    "satb",
+    "block-chords",
+    "texture",
+    "voice-leading",
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Homorhythmic vertical alignment focuses acoustic energy into cohesive block sonorities, eliminating polyphonic distraction and enhancing structural stability.",
+    "emotions": [
+      {
+        "emotion": "clarity",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Synchronized syllable delivery creates immediate cognitive clarity and order."
+      },
+      {
+        "emotion": "reverence",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Major-mode cadential homophony elicits positive valence and solemn stability (S1)."
+      }
+    ],
+    "dependsOn": [
+      "cadence type",
+      "mode",
+      "pitch height"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "harmony.predominant-ii6",
+  "version": 1,
+  "name": "The predominant chord (ii6 and IV)",
+  "category": "harmony",
+  "summary": "The predominant chord (ii6 or IV) sits between tonic harmony and the dominant to create a smooth, stepwise bass motion while building harmonic drive toward a cadence.",
+  "description": "In common-practice voice leading, ii6 (and IV) serves as the primary subdominant or predominant harmony preparing the cadence. By placing the third of the ii triad in the bass, the bass voice rises stepwise from tonic-adjacent scale degrees up to scale degree 5 at the dominant arrival. This stepwise bass movement avoids awkward leaps while establishing strong directional momentum. Voice leading into ii6 requires careful contrary motion in upper voices to prevent parallel fifths and octaves.",
+  "whenToUse": "Use ii6 before a half or authentic cadence when preparing a major structural arrival. It is ideal when you want a smoother, more elegant bass transition to V than the root-position leap of IV to V.",
+  "howToApply": [
+    "Identify your cadential goal (V or V7 resolving to I).",
+    "Insert ii6 on the weak beat or weak measure immediately preceding the dominant chord.",
+    "Place scale degree 4 (F in C major) in the bass to create the first inversion of ii.",
+    "Move the bass by step up to scale degree 5 (G) for the dominant chord.",
+    "Lead upper voices by smooth step or common tone, moving contrary to the ascending bass to avoid parallel fifths or octaves.",
+    "Resolve the dominant chord to tonic to complete the cadential cycle."
+  ],
+  "impact": "It creates a sense of purposeful expectation, softening the jump to the dominant by providing a smooth, ascending bass line that signals an impending cadential arrival.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Smooth predominant ii6 preparing an authentic cadence",
+      "kind": "good",
+      "notation": "S: C5h D5h D5h C5h\nA: G4h A4h B4h G4h\nT: E4h F4h D4h E4h\nB: C3h F3h G3h C3h",
+      "commentary": "The bass moves stepwise from F3 (ii6) up to G3 (V), creating a smooth predominant transition. Upper voices move smoothly with proper resolution and no parallel fifths or octaves.",
+      "detects": [
+        "chord:ii6",
+        "chord:V",
+        "chord:I",
+        "cadence:authentic"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Predominant ii6 with parallel fifths",
+      "kind": "bad",
+      "notation": "S: C5h D5h D5h C5h\nA: E4h F4h G4h E4h\nT: G3h C4h D4h G3h\nB: C3h F3h G3h C3h",
+      "commentary": "The bass and tenor voices move in consecutive parallel fifths (C3-G3 to F3-C4 and F3-C4 to G3-D4), destroying voice independence during the predominant preparation.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.first-inversion-chords"
+  ],
+  "related": [],
+  "tags": [
+    "predominant",
+    "cadence",
+    "voice-leading",
+    "first-inversion",
+    "common-practice",
+    "harmony",
+    "subdominant",
+    "second-degree",
+    "supertonic",
+    "prepare",
+    "prepare-dominant",
+    "before-dominant",
+    "ii"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Stepwise bass motion through predominant scale degrees creates directional tension toward the dominant, raising listener anticipation for cadential resolution.",
+    "emotions": [
+      {
+        "emotion": "anticipation",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "The smooth ascent toward the dominant creates clear direction and expectation."
+      }
+    ],
+    "dependsOn": [
+      "clear cadence preparation",
+      "smooth bass voice leading"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

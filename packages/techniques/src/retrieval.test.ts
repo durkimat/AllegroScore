@@ -18,12 +18,12 @@ describe('retrieval quality', () => {
     const hit3 = covered.filter((c) => rank(c.text, c.style).slice(0, 3).some((id) => c.expect.includes(id))).length;
     const misses = covered.filter((c) => !rank(c.text, c.style).slice(0, 3).some((id) => c.expect.includes(id))).map((c) => `${c.text} -> ${rank(c.text, c.style).slice(0, 3).join(', ') || 'nothing'}`);
     // Raise these as retrieval improves; they must never fall.
-    expect({ n: covered.length, hit1Rate: hit1 / covered.length >= 0.8, hit3Rate: hit3 / covered.length >= 0.95 }, `misses:\n${misses.join('\n')}`).toEqual({ n: covered.length, hit1Rate: true, hit3Rate: true });
+    expect({ n: covered.length, hit1Rate: hit1 / covered.length >= 0.88, hit3Rate: hit3 / covered.length >= 0.97 }, `misses:\n${misses.join('\n')}`).toEqual({ n: covered.length, hit1Rate: true, hit3Rate: true });
   });
 
   it('does not invent answers for topics the library does not cover: weak matches are only weak', () => {
     // A gap request may still pull something loosely related, but the topic list must stay the honest to-do list.
-    expect(gaps.length).toBeGreaterThan(5);
-    expect(new Set(gaps.map((g) => g.topic)).size).toBeGreaterThan(5);
+    expect(gaps.length).toBeGreaterThan(2);
+    expect(new Set(gaps.map((g) => g.topic)).size).toBeGreaterThan(2);
   });
 });

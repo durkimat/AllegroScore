@@ -70,7 +70,8 @@ if (specsArg > 0) {
       writeFileSync(draftPath, JSON.stringify({ spec, draft: json }, null, 2));
       made++;
     } catch (e) {
-      console.log(`  could not read the reply for ${spec.id}: ${e.message}`);
+      console.log(`  could not read the reply for ${spec.id}: ${e.message} (finish: ${body.choices?.[0]?.finish_reason ?? '?'}, ${text.length} characters)`);
+      writeFileSync(`${out}/${spec.id}.raw.txt`, text);
     }
     await new Promise((r) => setTimeout(r, 1200));
   }

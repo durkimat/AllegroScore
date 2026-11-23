@@ -1,0 +1,110 @@
+{
+  "id": "harmony.voice-exchange",
+  "version": 1,
+  "name": "Voice exchange",
+  "category": "voice-leading",
+  "summary": "Voice exchange is a contrapuntal technique where two voices swap pitch classes over successive beats, prolonging a harmony while avoiding parallel motion.",
+  "description": "In a voice exchange, one voice moves from pitch A to pitch B while another voice simultaneously moves from pitch B to pitch A via contrary motion. This pattern frequently occurs between the soprano and bass to transition smoothly between a triad in root position and its first inversion, often connected by a passing step. Because the two exchanging voices move in opposite directions, the swap naturally avoids parallel octaves and fifths while maintaining smooth linear momentum. It allows composers to expand a single harmonic unit across multiple beats without sounding static.",
+  "whenToUse": "Use voice exchange during tonic prolongations or phrase expansions to add melodic movement and change bass inversions without altering the underlying root.",
+  "howToApply": [
+    "Select two chord factors of a single triad to swap between two voices, such as the root and third (C and E in C major).",
+    "Assign the lower note to the bass and the higher note to an upper voice (usually soprano) on the initial beat.",
+    "Move the upper voice downward step-wise to the target note across the phrase.",
+    "Move the lower voice upward step-wise to the target note simultaneously, creating contrary motion.",
+    "Fill in the remaining voices with smooth passing tones or held common tones to support the passing sonorities on the middle beats.",
+    "Verify that no parallel octaves or voice-crossing errors occur during the exchange."
+  ],
+  "impact": "It creates a sense of fluid linear movement and register redistribution while maintaining harmonic stability, giving the listener melodic variety without introducing new harmonic tension.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Standard Soprano-Bass Voice Exchange",
+      "kind": "good",
+      "notation": "S: E5q D5q C5q B4q\nA: G4q F4q G4q G4q\nT: C4q B3q C4q D4q\nB: C3q D3q E3q G2q",
+      "commentary": "The soprano descends E5-D5-C5 while the bass ascends C3-D3-E3 in contrary motion. The third beat achieves a complete voice exchange (swapping C and E) over a passing chord on beat 2 without any parallel octaves or voice crossing.",
+      "detects": [
+        "chord:I",
+        "chord:I6",
+        "chord:V"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Broken Voice Exchange with Parallel Octaves",
+      "kind": "bad",
+      "notation": "S: C5q D5q E5q D5q\nA: G4q F4q G4q F4q\nT: E4q D4q C4q B3q\nB: C3q D3q E3q G2q",
+      "commentary": "Instead of using contrary motion to swap notes, both the soprano and bass ascend in parallel motion (C5/C3 to D5/D3 to E5/E3), generating illegal parallel octaves across beats 1\u20133.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "voice-leading.contrary-motion"
+  ],
+  "related": [],
+  "tags": [
+    "voice-exchange",
+    "counterpoint",
+    "prolongation",
+    "inversion",
+    "voice-leading",
+    "baroque",
+    "common-practice",
+    "swap",
+    "exchange",
+    "swap-notes",
+    "change-inversion"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Redistributing pitch classes between outer voices via contrary motion produces visual and auditory symmetry while keeping the harmonic root stable.",
+    "emotions": [
+      {
+        "emotion": "stability",
+        "valence": "positive",
+        "arousal": "low",
+        "note": "Prolongs harmonic ground while supplying smooth linear movement."
+      }
+    ],
+    "dependsOn": [
+      "contrary motion",
+      "stepwise voice leading"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
+}

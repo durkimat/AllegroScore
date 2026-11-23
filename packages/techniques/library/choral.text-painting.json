@@ -1,0 +1,122 @@
+{
+  "id": "choral.text-painting",
+  "version": 1,
+  "name": "Word painting",
+  "category": "melody",
+  "summary": "Word painting depicts the literal or figurative meaning of a text through direct musical gestures such as melodic direction, rhythm, or harmony.",
+  "description": "Popularized in Renaissance madrigals and widely used throughout the Baroque period, word painting creates an immediate connection between poetic text and musical material. Key concepts like 'ascend', 'descend', 'grief', or 'running' are rendered visually on the page and aurally to the listener using specific musical techniques. Ascending scalar lines mirror rising motions, long held notes suggest stillness or death, and sharp chromaticism or dissonance reflects pain or sorrow. When applied effectively, these gestures highlight important words without sacrificing contrapuntal logic or voice-leading integrity.",
+  "whenToUse": "Use when setting descriptive vocal text where specific keywords suggest vivid physical movement, spatial directions, emotional shifts, or natural phenomena.",
+  "howToApply": [
+    "Identify key action words or imagery in the text (e.g., 'fly', 'fall', 'sigh', 'rest').",
+    "Choose a musical parameter that naturally mirrors the word: contour for direction, dissonance for emotion, duration for rest.",
+    "Draft the primary vocal line so the gesture aligns precisely with the accented syllable of the target word.",
+    "Ensure step-wise motion or smooth voice-leading is preserved surrounding the word painting gesture.",
+    "Support the gesture with supporting voices that maintain harmonic stability and remain strictly within comfortable voice ranges."
+  ],
+  "impact": "Listeners instantly recognize the iconic relationship between the spoken imagery and the musical shape, heightening thematic engagement and emotional resonance.",
+  "constraints": [
+    {
+      "rule": "melodic-leap",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-range",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Effective Word Painting for 'Ascend'",
+      "kind": "good",
+      "notation": "S: C5q D5q E5q F5q\nA: G4h A4h\nT: E4h F4h\nB: C3h F3h",
+      "commentary": "The soprano paints the concept of 'ascend' with a smooth, step-wise scalar line rising from C5 to F5. All voices stay within comfortable vocal ranges and move without awkward leaps.",
+      "detects": [
+        "chord:I",
+        "chord:IV"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Improper Leaps and Range Violation in Word Painting",
+      "kind": "bad",
+      "notation": "S: C5q B5q C6q G5q\nA: G4h A4h\nT: E4h F4h\nB: C3h F3h",
+      "commentary": "The soprano attempts to paint an upward motion, but leaps unnaturally by a major seventh to B5 and reaches C6, violating both smooth melodic leap constraints and the comfortable soprano range (C5-G5).",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "baroque"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "choral.word-setting"
+  ],
+  "related": [],
+  "tags": [
+    "vocal",
+    "word-painting",
+    "madrigal",
+    "renaissance",
+    "baroque",
+    "text-setting",
+    "melodic-contour",
+    "choral"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Direct mapping of textual imagery to musical pitch contour alters listener perception of motion and tension, where rising lines increase emotional arousal (S1, S3).",
+    "emotions": [
+      {
+        "emotion": "uplift",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Ascending melodic contours convey rising energy and positive momentum."
+      }
+    ],
+    "dependsOn": [
+      "melodic-contour",
+      "text-clarity"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

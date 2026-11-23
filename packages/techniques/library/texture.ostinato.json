@@ -1,0 +1,121 @@
+{
+  "id": "texture.ostinato",
+  "version": 1,
+  "name": "Ostinato",
+  "category": "texture",
+  "summary": "An ostinato is a persistently repeated musical phrase or rhythmic pattern played in one voice while higher or surrounding voices change around it.",
+  "description": "An ostinato provides a structural anchor and rhythmic pulse by endlessly repeating a short motif, typically in the bass or lower inner voice. While the ostinato remains constant, changing upper harmonies create dynamic recontextualizations of the same repeated notes. This technique originated in early polyphony and baroque ground-bass forms like the chaconne, and it remains a core device in romantic symphonic works, film scoring, and modern popular music. By balancing repetition with upper-voice motion, composers build relentless momentum or hypnotic stasis.",
+  "whenToUse": "Use an ostinato when you need to establish a driving rhythmic pulse, create cumulative emotional tension, or unify a section with shifting upper harmonies over a stable foundation.",
+  "howToApply": [
+    "Design a short, memorable 1-bar or 2-bar melodic or rhythmic figure to serve as the repeated pattern.",
+    "Assign the ostinato pattern to a foundational voice, most commonly the bass or tenor line.",
+    "Compose upper-voice chord progressions that harmonally recontextualize the fixed notes of the ostinato.",
+    "Ensure smooth voice leading in upper parts to avoid parallel fifths or octaves against the moving ostinato.",
+    "Vary the texture, instrumentation, or dynamic intensity over time to keep the persistent repetition engaging."
+  ],
+  "impact": "The relentless repetition grounds the listener in a hypnotic groove, creating an expectation of stability while shifting upper harmonies generate compelling tension and forward motion.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Clean Bass Ostinato with Changing Upper Harmony",
+      "kind": "good",
+      "notation": "S: C5h D5h D5h E5h\nA: G4h A4h B4h C5h\nT: E4h F4h F4h E4h\nB: C3q G3q C3q G3q C3q G3q C3q G3q",
+      "commentary": "The bass maintains a strict 1-bar ostinato pattern (C3-G3 repeated), creating continuous rhythmic drive. The upper voices move smoothly through harmonies (I - ii - V7 - I) without creating voice-crossing or parallel fifths.",
+      "detects": [
+        "chord:I",
+        "chord:ii",
+        "chord:V7"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Ostinato with Parallel Fifths in Upper Voices",
+      "kind": "bad",
+      "notation": "S: C5h D5h E5h F5h\nA: F4h G4h A4h Bb4h\nT: C4h C4h C4h C4h\nB: C3q E3q C3q E3q C3q E3q C3q E3q",
+      "commentary": "While the bass holds a valid ostinato pattern, the soprano and alto move in parallel perfect fifths (F4-C5 to G4-D5 and A4-E5), violating fundamental voice-leading principles.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "romantic",
+    "popular"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [],
+  "tags": [
+    "ostinato",
+    "ground-bass",
+    "repetition",
+    "pedal-point",
+    "rhythm",
+    "texture",
+    "harmony",
+    "groove"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "The unchanging bass motif provides a predictable frame of reference, allowing changes in consonance and dissonance in the upper voices to register heightened structural tension and resolution.",
+    "emotions": [
+      {
+        "emotion": "hypnotic stability",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "Persistent repetition builds momentum and focus."
+      },
+      {
+        "emotion": "growing tension",
+        "valence": "mixed",
+        "arousal": "high",
+        "note": "Dissonances introduced over a rigid ostinato increase dramatic suspense."
+      }
+    ],
+    "dependsOn": [
+      "harmonic context",
+      "tempo",
+      "rhythmic drive"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

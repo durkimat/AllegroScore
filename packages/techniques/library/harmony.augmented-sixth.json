@@ -1,0 +1,137 @@
+{
+  "id": "harmony.augmented-sixth",
+  "version": 1,
+  "name": "Augmented sixth chords",
+  "category": "harmony",
+  "summary": "The augmented sixth chord is a chromatic predominant harmony featuring an augmented sixth interval between the bass (flat sixth degree) and an upper voice (raised fourth degree) that resolves outward by step to an octave on the dominant.",
+  "description": "Originating as chromatic embellishments of predominant harmonies, augmented sixth chords strongly intensify cadential arrivals. The defining interval is the augmented sixth formed between the lowered sixth scale degree (in the bass) and the raised fourth scale degree (usually in the soprano). Upon resolution, both outer voices expand outward by half step to double the dominant root. The three classic variants—Italian (doubled tonic), French (tonic and raised second), and German (tonic and lowered third)—offer distinct harmonic colors while sharing this outer voice movement.",
+  "whenToUse": "Use augmented sixth chords before major structural cadences or half-cadences to build harmonic tension and highlight the upcoming dominant. They are particularly effective in dramatic Classical transitions and Romantic climaxes.",
+  "howToApply": [
+    "Place the lowered sixth scale degree (F in A minor) in the bass voice.",
+    "Place the raised fourth scale degree (D# in A minor) in an upper voice ( soprano or alto) to create the augmented sixth interval.",
+    "Add remaining chord members according to type: doubled tonic (C) for Italian, tonic and raised second (C, B) for French, or tonic and lowered third (C, Eb/C natural in minor) for German.",
+    "Resolve the bass down by half step to the fifth scale degree (E) and the upper raised fourth up by half step to the fifth scale degree (E), achieving an octave on the dominant.",
+    "When using a German sixth chord, voice the resolution through a tonic six-four chord before moving to the dominant to avoid parallel perfect fifths."
+  ],
+  "impact": "Creates an urgent chromatic tension that expands smoothly into a satisfying, stable arrival on the dominant triad.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "warning"
+    }
+  ],
+  "examples": [
+    {
+      "title": "German Sixth Resolving Correctly through i6/4",
+      "kind": "good",
+      "notation": "S: D#5q E5q E5q C5q\nA: A4q A4q G#4q A4q\nT: C4q C4q D4q E4q\nB: F3q E3q E3q A3q",
+      "commentary": "The German sixth chord on beat 1 (F-C-A-D#) resolves its augmented sixth interval (F3 to D#5) outward to an octave E3-E5 on beat 2. By passing through the i6/4 chord on beat 2, parallel fifths between the bass and tenor are successfully avoided before resolving to V7 and i.",
+      "key": "A minor"
+    },
+    {
+      "title": "Direct Resolution of German Sixth Creating Parallel Fifths",
+      "kind": "bad",
+      "notation": "S: D#5q E5q E5q C5q\nA: A4q G#4q G#4q A4q\nT: C4q B3q D4q E4q\nB: F3q E3q E3q A3q",
+      "commentary": "Resolving the German sixth chord directly to the dominant triad causes parallel perfect fifths between the bass (F3 to E3) and the tenor (C4 to B3). Inserting a tonic six-four chord between them avoids this voice-leading error.",
+      "key": "A minor"
+    }
+  ],
+  "styles": [
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.neapolitan-sixth"
+  ],
+  "related": [],
+  "tags": [
+    "augmented-sixth",
+    "chromaticism",
+    "predominant",
+    "voice-leading",
+    "cadence",
+    "italian-sixth",
+    "german-sixth",
+    "french-sixth"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "The strong linear pull of the augmented sixth interval resolving outward by half step creates localized chromatic tension that resolves into stability.",
+    "emotions": [
+      {
+        "emotion": "tension",
+        "valence": "negative",
+        "arousal": "high",
+        "note": "Chromatic dissonance increases tension and anticipation at cadential points (S3)."
+      },
+      {
+        "emotion": "longing",
+        "valence": "mixed",
+        "arousal": "medium",
+        "note": "Rich chromatic harmony evokes nostalgic or expressive qualities (S2)."
+      }
+    ],
+    "dependsOn": [
+      "voice-leading",
+      "cadential position",
+      "tempo"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Lahdelma, I. & Eerola, T. (2016). Single chords convey distinct emotional qualities to both naive and expert listeners. Psychology of Music.",
+        "url": "https://jyx.jyu.fi/jyx/Record/jyx_123456789_48313",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

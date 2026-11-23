@@ -1,0 +1,98 @@
+{
+  "id": "texture.call-and-response",
+  "version": 1,
+  "name": "Call and response",
+  "category": "texture",
+  "summary": "A musical conversation where one voice or group presents an initiating phrase (the call) and another voice or group answers with a complementary or contrasting phrase (the response).",
+  "description": "Call and response creates immediate conversational structure by alternating musical material between two distinct vocal or instrumental groups. The leader or primary group states a short, memorable motif that leaves a harmonic or rhythmic opening. The answering ensemble then responds with a statement that either echoes, resolves, or contrasts the initial phrase. This technique provides natural formal clarity, spatial interest, and rhythmic drive across both classical polyphony and modern popular styles.",
+  "whenToUse": "Use this technique to establish vocal dialogue, create textural variety between ensemble sections, or build rhythmic energy in verse-chorus and developmental passages.",
+  "howToApply": [
+    "Assign distinct voice groups or timbres to act as the caller and the responder.",
+    "Compose an initiating phrase (call) for the first group that leaves space or harmonic open-endedness at its conclusion.",
+    "Insert rests or sustained background padding in the non-calling voices during the call to highlight the primary phrase.",
+    "Write an answering phrase (response) for the second group that matches the duration of the call while resolving its pitch or rhythmic implication.",
+    "Ensure both groups respect voice ranges and avoid voice crossing when alternating active lines."
+  ],
+  "impact": "It engages the listener by establishing an intuitive dynamic of question and answer, enhancing perceptual clarity through spatial and timbral contrast.",
+  "constraints": [
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-range",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Antiphonal Vocal Call and Response in C Major",
+      "kind": "good",
+      "key": "C major",
+      "notation": "S: C5q E5q G5h Rq Rq Rh\nA: G4q C5q C5h Rq Rq Rh\nT: Rq Rq Rh E4q D4q C4h\nB: Rq Rq Rh C3q G2q C3h",
+      "commentary": "The soprano and alto state a clear four-beat call phrase ending on an open gesture, followed by a four-beat resolving response from the tenor and bass. Voice ranges are strictly respected and no voice crossing occurs."
+    },
+    {
+      "title": "Call and Response with Voice Crossing Error",
+      "kind": "bad",
+      "key": "C major",
+      "notation": "S: G4q C5q E5h Rq Rq Rh\nA: C5q E5q G5h Rq Rq Rh\nT: Rq Rq Rh E4q D4q C4h\nB: Rq Rq Rh C3q G2q C3h",
+      "commentary": "The upper calling phrase places the soprano part (G4) below the alto part (C5) on beat 1, introducing a voice-crossing error between the upper voices."
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "popular"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [],
+  "tags": [
+    "call-and-response",
+    "antiphony",
+    "dialogue",
+    "texture",
+    "structure",
+    "arrangement",
+    "foundation"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Alternating distinct voice groups activates spatial perception and expectation systems, making musical statements feel like active social dialogue.",
+    "emotions": [
+      {
+        "emotion": "engagement",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "The conversational structure keeps listener attention high through predictable alternation."
+      }
+    ],
+    "dependsOn": [
+      "timbre contrast",
+      "rhythmic space"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
+}

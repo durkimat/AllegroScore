@@ -72,7 +72,11 @@
     "renaissance",
     "minor key",
     "harmonic alteration",
-    "voice leading"
+    "voice leading",
+    "major-chord",
+    "minor-piece",
+    "major-ending",
+    "tierce"
   ],
   "sources": [
     {

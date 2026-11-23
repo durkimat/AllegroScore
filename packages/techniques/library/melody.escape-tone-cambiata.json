@@ -1,0 +1,128 @@
+{
+  "id": "melody.escape-tone-cambiata",
+  "version": 1,
+  "name": "Escape tone and cambiata",
+  "category": "melody",
+  "summary": "Decorative non-chord tones that move by combining a step and a leap: the escape tone steps away from a chord tone and leaps in the opposite direction, while the cambiata steps down, leaps down a third, and steps back up.",
+  "description": "Non-harmonic embellishments enrich contrapuntal lines by introducing brief moments of dissonance before resolving to target chord tones. An escape tone (échappée) leaves a chord tone by step in one direction—most often ascending—and then leaps away in the opposite direction to a tone belonging to the next chord. The cambiata is a classic multi-note figure where a voice steps down from a chord tone, leaps down a third to an unaccented non-chord tone, and subsequently steps upward to resolve. Both techniques inject melodic variety and momentum into Renaissance polyphony and Common Practice counterpoint.",
+  "whenToUse": "Use escape tones to add a light, unexpected ornamental leap at cadences or phrase climaxes. Use cambiatas to create elegant, flowing Renaissance-style scalar decorations that bypass direct stepwise resolutions.",
+  "howToApply": [
+    "Identify two adjacent chords where a voice can ornamentally bridge the transition.",
+    "For an escape tone, move from a chord tone by step (typically upward) onto a weak beat or division.",
+    "Leap from the escape tone in the opposite direction (downward by a third or more) to land on a tone of the next chord.",
+    "For a cambiata, step down from a chord tone to a passing dissonance, leap down a third to another non-chord tone, and resolve by stepping up.",
+    "Ensure all decorative non-chord notes fall on metrically weaker positions than the principal chord tones."
+  ],
+  "impact": "These figures briefly heighten melodic tension and surprise by defying purely stepwise expectations, giving outer and inner voices an agile, decorative quality without compromising underlying harmonic clarity.",
+  "constraints": [
+    {
+      "rule": "melodic-leap",
+      "severity": "error"
+    },
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Classic Escape Tone in Soprano",
+      "kind": "good",
+      "notation": "S: C5q D5q B4q C5q\nA: G4q G4q G4q G4q\nT: E4q E4q D4q E4q\nB: C3q C3q G3q C3q",
+      "commentary": "The soprano steps up from C5 to D5 (escape tone over the I chord) and leaps down a third to B4 (a chord tone of V), resolving back up to C5.",
+      "detects": [
+        "chord:I",
+        "chord:V"
+      ],
+      "key": "C major"
+    },
+    {
+      "title": "Escape Tone with Awkward Melodic Leap",
+      "kind": "bad",
+      "notation": "S: C5q D5q C4q C5q\nA: G4q G4q G4q G4q\nT: E4q E4q D4q E4q\nB: C3q C3q G3q C3q",
+      "commentary": "The soprano steps up to D5 as an escape tone but then leaps down a compound interval (a ninth) to C4, breaking vocal range and melodic leap guidelines.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "renaissance"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.passing-tones"
+  ],
+  "related": [],
+  "tags": [
+    "escape tone",
+    "cambiata",
+    "non-chord tones",
+    "counterpoint",
+    "voice leading",
+    "melodic decoration",
+    "common-practice",
+    "renaissance"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Transient dissonances introduced by escape tones and cambiatas temporarily increase harmonic tension and lower perceived valence before resolving smoothly to a consonant chord tone.",
+    "emotions": [
+      {
+        "emotion": "melodic surprise",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "The brief departure by leap creates a pleasant sense of decorative playfulness."
+      },
+      {
+        "emotion": "transient tension",
+        "valence": "negative",
+        "arousal": "medium",
+        "note": "The un-resolved step creates momentary dissonance before the leap resolves it (S1, S3)."
+      }
+    ],
+    "dependsOn": [
+      "metric placement",
+      "smooth resolution of the leap"
+    ],
+    "basis": "research",
+    "sources": [
+      {
+        "kind": "study",
+        "citation": "Smit, E. A. et al. (2020). Perceived Emotions of Harmonic Cadences. Music & Science.",
+        "url": "https://doaj.org/article/9041f87fab5c4cba9ecc598010345820",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      },
+      {
+        "kind": "study",
+        "citation": "Arthurs, Y. Doctoral thesis on context and the perception of consonance and tension. University of Sheffield.",
+        "url": "https://etheses.whiterose.ac.uk/id/eprint/12392/1/PhDthesis_Y.Arthurs.pdf",
+        "licence": "unknown",
+        "use": "reference",
+        "note": "Seen through its abstract and a search summary only; full text not yet read."
+      }
+    ]
+  }
+}

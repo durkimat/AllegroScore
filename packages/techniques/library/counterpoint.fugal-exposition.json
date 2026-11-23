@@ -1,0 +1,104 @@
+{
+  "id": "counterpoint.fugal-exposition",
+  "version": 1,
+  "name": "Fugal exposition: subject and answer",
+  "category": "counterpoint",
+  "summary": "A fugal exposition introduces a main thematic subject in one voice, followed by an answer entering a fifth higher or fourth lower while the original voice moves to a countersubject.",
+  "description": "The fugal exposition is the opening structural section of a fugue where each voice enters sequentially with the primary material. The first voice states the subject alone in the tonic key. Upon its completion, the second voice enters with the answer—a transposition of the subject usually to the dominant—while the first voice continues with a complementary contrapuntal line called the countersubject. This staggered entry pattern establishes the polyphonic texture and harmonic grid of the composition before moving into developmental episodes.",
+  "whenToUse": "Use a fugal exposition at the start of a fugue or within a fugato section to build complex contrapuntal texture and introduce key thematic material across different vocal registers.",
+  "howToApply": [
+    "Write a clear, rhythmically distinctive subject in the tonic key for the opening voice.",
+    "Determine whether the entry requires a real answer (exact transposition up a fifth) or a tonal answer (adjusted intervals to stay close to the tonic).",
+    "Compose a countersubject in the first voice that fits harmonically and rhythmically against the answer.",
+    "Stagger the entry of each subsequent voice, alternating between tonic (subject) and dominant (answer) levels.",
+    "Verify that the voice leading between the active subject and countersubject avoids parallel perfect intervals and voice crossing."
+  ],
+  "impact": "Staggered thematic entries create a compelling sense of growing density and dialogue, inviting the listener to track a single motif migrating across different vocal registers.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "warning"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Correct Fugal Entry with Subject, Answer, and Countersubject",
+      "kind": "good",
+      "notation": "S: Rw Rw\nA: Rw G4q A4q B4q G4q\nT: C4q D4q E4q C4q E4q F4q G4q E4q\nB: Rw Rw",
+      "commentary": "The Tenor introduces the subject in C major (beats 1-4). In beat 5, the Alto enters with the answer transposed up a fifth to G major, while the Tenor moves smoothly in parallel thirds as a countersubject without any voice crossing or parallel fifths.",
+      "key": "C major"
+    },
+    {
+      "title": "Fugal Entry with Parallel Fifths Between Answer and Countersubject",
+      "kind": "bad",
+      "notation": "S: Rw Rw\nA: Rw G4q A4q B4q C5q\nT: C4q D4q E4q C4q C4q D4q E4q F4q\nB: Rw Rw",
+      "commentary": "When the Alto enters with the answer on beat 5 (G4-A4-B4-C5), the Tenor repeats its exact subject material (C4-D4-E4-F4). This creates consecutive parallel fifths (G4/C4, A4/D4, B4/E4, C5/F4) between the Alto and Tenor.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "texture.imitation"
+  ],
+  "related": [],
+  "tags": [
+    "fugue",
+    "exposition",
+    "subject",
+    "answer",
+    "countersubject",
+    "baroque",
+    "counterpoint",
+    "polyphony"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "effect": {
+    "reason": "Sequential polyphonic entries build textural complexity and rhythmic momentum as melodic lines overlap across registers.",
+    "emotions": [
+      {
+        "emotion": "intellectual engagement",
+        "valence": "positive",
+        "arousal": "medium",
+        "note": "The structured imitation across registers creates rhythmic momentum and contrapuntal interest."
+      }
+    ],
+    "dependsOn": [
+      "voice-leading",
+      "rhythmic independence"
+    ],
+    "basis": "practice",
+    "sources": []
+  }
+}
