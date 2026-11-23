@@ -94,7 +94,10 @@ describe('retrieval', () => {
   it('returns nothing for an unrelated request, honours limits, categories and drafts', () => {
     expect(selectTechniques(LIBRARY, { text: 'xylophone quokka' })).toEqual([]);
     expect(selectTechniques(LIBRARY, { text: 'melody', category: 'melody' }, 2)).toHaveLength(2);
-    expect(selectTechniques(LIBRARY, { text: 'melody', category: 'harmony' })).toEqual([]);
+    const harmonyOnly = selectTechniques(LIBRARY, { text: 'cadence', category: 'harmony' }, 10);
+    expect(harmonyOnly.length).toBeGreaterThan(0);
+    expect(harmonyOnly.every((r) => r.technique.category === 'harmony')).toBe(true);
+    expect(selectTechniques(LIBRARY, { text: 'cadence', category: 'melody' })).toEqual([]);
     expect(selectTechniques(LIBRARY, { text: 'cadence', includeDrafts: false })).toEqual([]);
     expect(selectTechniques(LIBRARY, { tags: ['cadence'] }).length).toBeGreaterThan(0);
     expect(selectTechniques(LIBRARY, { text: 'cadence', level: { curriculum: 'allegroscore', level: 'advanced' } })).toEqual([]);
