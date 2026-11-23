@@ -3,7 +3,8 @@ import type { Dots, Duration, DurationBase } from '../duration';
 import type { IdGenerator } from '../ids';
 import { isValidId } from '../ids';
 import type { ClefSign, KeySignature, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature } from '../model';
-import { voiceKey } from '../model';
+import { isDynamic, voiceKey } from '../model';
+import type { Dynamic, Hairpin } from '../model';
 import { isStep } from '../pitch';
 import type { Pitch } from '../pitch';
 import { child, childText, childrenNamed, parseXml } from './xml';
@@ -25,6 +26,14 @@ export class MusicXmlImportError extends Error {
   }
 }
 
+/** A dynamic/hairpin direction waiting for the next note on its staff (and voice, if the direction names one). */
+interface PendingDirection {
+  staff: number;
+  voice?: string;
+  dynamic?: Dynamic;
+  hairpin?: Hairpin | undefined;
+}
+
 export interface ImportResult {
   score: Score;
   /** Things in the file that the model cannot represent (yet) and were therefore dropped. Never silent. */
@@ -37,7 +46,7 @@ const TICKS_TO_DURATION = new Map<number, Duration>();
 for (const base of BASES) for (const dots of DOTS) TICKS_TO_DURATION.set(durationTicks({ base, dots }), { base, dots });
 
 /** Measure-level elements we knowingly do not import yet; each kind produces one warning per part. */
-const IGNORED_MEASURE_ELEMENTS = new Set(['direction', 'harmony', 'barline', 'print', 'figured-bass', 'grouping', 'link', 'bookmark']);
+const IGNORED_MEASURE_ELEMENTS = new Set(['harmony', 'barline', 'print', 'figured-bass', 'grouping', 'link', 'bookmark']);
 
 function clefFrom(el: El | undefined): ClefSign {
   if (!el) return 'treble';
@@ -133,6 +142,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
     const voiceMap = buildVoiceMap(xmlMeasures);
 
     let divisions = 0;
+    const pending: PendingDirection[] = [];
     xmlMeasures.forEach((xm, mi) => {
       const target = measures[mi]!;
       if (partIndex === 0) target.id = takeId(xm.attrs.id, 'measure');
@@ -155,7 +165,6 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
         } else if (el.name === 'direction') {
           const bpm = tempo(child(el, 'sound'));
           if (bpm && partIndex === 0) target.tempo = { bpm, beatUnit: 'quarter' };
-          else if (!bpm) warnOnce('ignored-element', 'Directions (dynamics, text, etc.) are not imported yet', partId, measureNo);
         } else if (IGNORED_MEASURE_ELEMENTS.has(el.name)) {
           warnOnce('ignored-element', `<${el.name}> is not imported yet`, partId, measureNo);
         }
@@ -164,6 +173,34 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
       // Notes: track the previous event per voice for chords.
       const lastByVoice = new Map<string, ScoreEvent>();
       for (const el of xm.children) {
+        if (el.name === 'direction') {
+          const pend: PendingDirection = { staff: Number(childText(el, 'staff') ?? 1) - 1 };
+          const xv = childText(el, 'voice');
+          if (xv !== undefined) pend.voice = xv;
+          let understood = Boolean(tempo(child(el, 'sound')));
+          for (const dt of childrenNamed(el, 'direction-type')) {
+            for (const item of dt.children) {
+              if (item.name === 'dynamics') {
+                const name = item.children[0]?.name;
+                if (name && isDynamic(name)) {
+                  pend.dynamic = name;
+                  understood = true;
+                } else warnOnce('ignored-element', `Dynamic <${name ?? '?'}> is not imported yet`, partId, measureNo);
+              } else if (item.name === 'wedge') {
+                const t = item.attrs.type;
+                pend.hairpin = t === 'crescendo' ? 'cresc' : t === 'diminuendo' ? 'dim' : t === 'stop' ? 'stop' : undefined;
+                understood = understood || pend.hairpin !== undefined;
+              } else if (item.name === 'metronome') {
+                understood = true;
+              } else {
+                warnOnce('ignored-element', `Direction <${item.name}> (text, pedal, ...) is not imported yet`, partId, measureNo);
+              }
+            }
+          }
+          if (pend.dynamic || pend.hairpin) pending.push(pend);
+          if (!understood && el.children.every((c) => c.name !== 'direction-type')) warnOnce('ignored-element', 'Direction without a known type is not imported', partId, measureNo);
+          continue;
+        }
         if (el.name === 'forward') warnOnce('ignored-element', '<forward> (invisible spacing) is not imported', partId, measureNo);
         if (el.name !== 'note') continue;
         if (!divisions) throw new MusicXmlImportError(`Missing <divisions> before first note (part ${partId}, measure ${measureNo})`);
@@ -177,7 +214,11 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           }
           if (c.name === 'notations') {
             for (const n of c.children) {
-              if (n.name !== 'tied') warnOnce('ignored-element', `Notation <${n.name}> (slurs, articulations, ...) is not imported yet`, partId, measureNo);
+              if (n.name === 'slur') {
+                if (Number(n.attrs.number ?? 1) > 1) warnOnce('simplified', 'Nested or overlapping slurs are simplified to one level', partId, measureNo);
+              } else if (n.name !== 'tied') {
+                warnOnce('ignored-element', `Notation <${n.name}> (articulations, ornaments, ...) is not imported yet`, partId, measureNo);
+              }
             }
           }
         }
@@ -227,6 +268,18 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           const l: LyricSyllable = { text, syllabic };
           if (child(lyric, 'extend')) l.melisma = true;
           event.lyrics[verse] = l;
+        }
+        for (const n of childrenNamed(child(el, 'notations') ?? { children: [] } as unknown as El, 'slur')) {
+          if (n.attrs.type === 'start') event.slurStart = true;
+          if (n.attrs.type === 'stop') event.slurStop = true;
+        }
+        // Attach every pending dynamic/hairpin for this staff (and voice, when the direction names one).
+        for (let i = pending.length - 1; i >= 0; i--) {
+          const p = pending[i]!;
+          if (p.staff !== staff || (p.voice !== undefined && p.voice !== xmlVoice)) continue;
+          if (p.dynamic) event.dynamic = p.dynamic;
+          if (p.hairpin) event.hairpin = p.hairpin;
+          pending.splice(i, 1);
         }
         (target.voices[key] ??= []).push(event);
         lastByVoice.set(key, event);

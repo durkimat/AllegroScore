@@ -22,6 +22,14 @@ export interface LyricSyllable {
   melisma?: boolean;
 }
 
+export const DYNAMICS = ['ppp', 'pp', 'p', 'mp', 'mf', 'f', 'ff', 'fff', 'fp', 'sfz'] as const;
+export type Dynamic = (typeof DYNAMICS)[number];
+export const isDynamic = (v: string): v is Dynamic => (DYNAMICS as readonly string[]).includes(v);
+
+/** Hairpins: `cresc` and `dim` start a hairpin at this event, `stop` ends the current one here. */
+export const HAIRPINS = ['cresc', 'dim', 'stop'] as const;
+export type Hairpin = (typeof HAIRPINS)[number];
+
 /** A note, chord or rest. `pitches` empty means rest. */
 export interface ScoreEvent {
   id: string;
@@ -30,6 +38,12 @@ export interface ScoreEvent {
   tieToNext: boolean;
   /** Verse number (1-based) to syllable. */
   lyrics: Record<number, LyricSyllable>;
+  /** A dynamic marking that takes effect at this event. */
+  dynamic?: Dynamic;
+  hairpin?: Hairpin;
+  /** A slur starts on / ends on this event. (One level of slurs; nested slurs are simplified on import with a warning.) */
+  slurStart?: boolean;
+  slurStop?: boolean;
 }
 
 export interface Staff {

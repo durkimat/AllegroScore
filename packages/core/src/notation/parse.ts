@@ -1,5 +1,6 @@
 import type { Duration } from '../duration';
-import type { ClefSign, KeySignature, LyricSyllable, ScoreEvent, TimeSignature } from '../model';
+import { isDynamic } from '../model';
+import type { ClefSign, Dynamic, Hairpin, KeySignature, LyricSyllable, ScoreEvent, TimeSignature } from '../model';
 import { parsePitch } from '../pitch';
 import type { Pitch } from '../pitch';
 import { CLEFS, LETTER_DURATION, textToKey } from './shared';
@@ -69,15 +70,28 @@ export function parseLyrics(block: string): Record<number, LyricSyllable> | stri
   return lyrics;
 }
 
-function parseEvent(token: string): ParsedEvent | string {
+function parseEvent(raw: string): ParsedEvent | string {
+  // Slur marks wrap the event: `(E4q` starts a slur, `F4q)` ends one. A `)` inside a lyric block is not a slur mark.
+  let token = raw;
+  const slurStart = token.startsWith('(');
+  if (slurStart) token = token.slice(1);
+  const slurStop = token.endsWith(')') && !/\{[^}]*$/.test(token.slice(0, -1));
+  if (slurStop) token = token.slice(0, -1);
+  const e = parseBareEvent(token, raw);
+  if (typeof e === 'string') return e;
+  if (slurStart) e.slurStart = true;
+  if (slurStop) e.slurStop = true;
+  return e;
+}
+
+function parseBareEvent(token: string, raw: string): ParsedEvent | string {
   let m = REST.exec(token);
   if (m) return { duration: durationOf(m[1]!, m[2]!), pitches: [], tieToNext: false, lyrics: {} };
   m = NOTE.exec(token);
   const chord = m ? undefined : CHORD.exec(token);
   const g = m ?? chord;
   if (!g) {
-    if (token.startsWith('!') || token.startsWith('(') || token.endsWith(')')) return `'${token}' (dynamics and slurs) are not supported yet`;
-    return `bad token '${token}'`;
+    return `bad token '${raw}'`;
   }
   let pitches: Pitch[];
   try {
@@ -138,11 +152,30 @@ export function parseNotation(text: string): ParseResult {
     } else if (current && (m = /^([A-Za-z][A-Za-z0-9_@.-]*):\s*(.*)$/.exec(line))) {
       const label = m[1]!;
       const events: ParsedEvent[] = [];
+      let dynamic: Dynamic | undefined;
+      let hairpin: Hairpin | undefined;
       for (const token of m[2]!.match(TOKEN) ?? []) {
+        // Marks like `!mf`, `!cresc`, `!dim`, `!end` apply to the next event in the voice.
+        if (token.startsWith('!')) {
+          const name = token.slice(1);
+          if (isDynamic(name)) dynamic = name;
+          else if (name === 'cresc' || name === 'dim') hairpin = name;
+          else if (name === 'end') hairpin = 'stop';
+          else errors.push(`m${current.number} ${label}: unknown mark '${token}' (use !pp !p !mp !mf !f !ff !fp !sfz !cresc !dim !end)`);
+          continue;
+        }
         const e = parseEvent(token);
-        if (typeof e === 'string') errors.push(`m${current.number} ${label}: ${e}`);
-        else events.push(e);
+        if (typeof e === 'string') {
+          errors.push(`m${current.number} ${label}: ${e}`);
+        } else {
+          if (dynamic) e.dynamic = dynamic;
+          if (hairpin) e.hairpin = hairpin;
+          dynamic = undefined;
+          hairpin = undefined;
+          events.push(e);
+        }
       }
+      if (dynamic || hairpin) errors.push(`m${current.number} ${label}: a !mark at the end of the bar has no note to attach to`);
       current.voices.push({ label, events });
     } else {
       errors.push(`${at}: cannot parse '${line}'`);

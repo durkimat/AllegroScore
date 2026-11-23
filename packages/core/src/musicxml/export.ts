@@ -77,7 +77,21 @@ export function writeMusicXml(score: Score): string {
   return out.join('\n');
 }
 
+const WEDGE: Record<NonNullable<ScoreEvent['hairpin']>, string> = { cresc: 'crescendo', dim: 'diminuendo', stop: 'stop' };
+
+function writeDirections(e: ScoreEvent, voiceNo: number, staffTag: string): string[] {
+  const out: string[] = [];
+  const tail = `<voice>${voiceNo}</voice>${staffTag}`;
+  if (e.hairpin) out.push(`<direction placement="below"><direction-type><wedge type="${WEDGE[e.hairpin]}"/></direction-type>${tail}</direction>`);
+  if (e.dynamic) out.push(`<direction placement="below"><direction-type><dynamics><${e.dynamic}/></dynamics></direction-type>${tail}</direction>`);
+  return out;
+}
+
 function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string): string[] {
+  return [...writeDirections(e, voiceNo, staffTag), ...writeNotes(e, voiceNo, staffTag)];
+}
+
+function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string): string[] {
   const common = (d: Duration) =>
     `<duration>${durationTicks(d)}</duration>`;
   const typeAndDots = `<type>${TYPE[e.duration.base]}</type>${'<dot/>'.repeat(e.duration.dots)}`;
@@ -88,7 +102,8 @@ function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string): string[] 
     const id = i === 0 ? e.id : `${e.id}-c${i}`;
     const alter = p.alter !== 0 ? `<alter>${p.alter}</alter>` : '';
     const tie = e.tieToNext ? '<tie type="start"/>' : '';
-    const notations = e.tieToNext ? '<notations><tied type="start"/></notations>' : '';
+    const marks = [e.tieToNext ? '<tied type="start"/>' : '', i === 0 && e.slurStop ? '<slur type="stop" number="1"/>' : '', i === 0 && e.slurStart ? '<slur type="start" number="1"/>' : ''].join('');
+    const notations = marks ? `<notations>${marks}</notations>` : '';
     const lyrics =
       i === 0
         ? Object.entries(e.lyrics)

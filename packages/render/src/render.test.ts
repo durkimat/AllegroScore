@@ -69,6 +69,22 @@ describe('VerovioEngine', () => {
   });
 });
 
+describe('rendering marks', () => {
+  it('renders dynamics, hairpins and slurs (Verovio accepts our MusicXML for them)', async () => {
+    const nextId = createSequentialIds();
+    const score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }, { id: 'PNO', name: 'Piano', clefs: ['treble', 'bass'] }], measures: 1 }, nextId);
+    const range = { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'S1', staff: 0 }, { part: 'PNO', staff: 0 }, { part: 'PNO', staff: 1 }] };
+    const r = applyNotation(score, '#allegro 0.2\nm1\nS1: !mp (C5h D5h)\nPNO@1: !cresc E4h !end !f F4h\nPNO@2: C3w', { nextId: createSequentialIds(100), range });
+    expect(r.errors).toEqual([]);
+    const doc = new ScoreDocument(score);
+    doc.execute({ type: 'batch', commands: r.commands });
+    const out = await new ScoreRenderer(countingBackend().backend).render(doc.score);
+    expect(out.svg).toMatch(/class="dynam"/);
+    expect(out.svg).toMatch(/class="hairpin"/);
+    expect(out.svg).toMatch(/class="slur"/);
+  });
+});
+
 describe('ScoreRenderer caching', () => {
   it('serves repeat renders from cache and de-duplicates concurrent requests', async () => {
     const { backend, state } = countingBackend();

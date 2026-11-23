@@ -80,7 +80,7 @@ Examples: `E5q`, `Bb3e.`, `F#4h~`, `Rq` (quarter rest), `Rw` (whole rest).
 
 **Dynamics:** `!pp !p !mp !mf !f !ff !fp !sfz` and `!cresc`/`!dim` hairpins as standalone tokens, applying from that point.
 
-**Reserved for later (do not emit):** tuplets (`3:2{...}`), grace notes, lyrics, articulations (`'` staccato, `>` accent),
+**Reserved for later (do not emit):** tuplets (`3:2{...}`), grace notes, articulations (`'` staccato, `>` accent),
 repeats, ornaments, pedal, chord symbols.
 
 **Analysis lines (optional, ignored by the score):** `% I  V6  vi  IV` is a harmony annotation line under a measure's voices.
@@ -186,7 +186,9 @@ Changes from the v0.1 draft above. The code and its tests are the reference.
   voices not mentioned are left untouched.
 - **Header** has `key`, `time`, optional `tempo: q=72`, and `parts`. `m<N>` lines may carry `key=`, `time=`, `tempo=q=` changes when
   serialising, but a reply may not change them (error).
-- **Dynamics (`!mf`) and slurs (`( )`) are rejected** with a clear error until the score model supports them.
+- **Dynamics, hairpins and slurs (added after v0.2):** `!pp !p !mp !mf !f !ff !fff !fp !sfz` and hairpins `!cresc`, `!dim`, `!end` are marks that
+  apply to the next event in the voice (`!p (C5h D5h)`). A slur is `(` before its first event and `)` after its last (`(C5h D5h)`);
+  one level only. Marks left at the end of a bar are an error. Applying a reply treats a changed or omitted mark as a change.
 - **Applying a reply** (`applyNotation`):
   1. Parse; every error is a prompt-ready line (`m3 T1: bad token 'H4q'`).
   2. Everything outside the allowed range of bars or staves is an error ("do not change other bars").

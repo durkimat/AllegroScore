@@ -31,13 +31,21 @@ export function lyricsToText(lyrics: Record<number, LyricSyllable>): string {
   return `{${segs.join('|')}}`;
 }
 
+const HAIRPIN_TOKEN = { cresc: '!cresc', dim: '!dim', stop: '!end' } as const;
+
 export function eventToText(e: ScoreEvent): string {
   const d = `${DURATION_LETTER[e.duration.base]}${DOT_TEXT[e.duration.dots]}`;
-  if (e.pitches.length === 0) return `R${d}`;
-  const tie = e.tieToNext ? '~' : '';
-  const lyr = lyricsToText(e.lyrics);
-  if (e.pitches.length === 1) return `${pitchToString(e.pitches[0]!)}${d}${tie}${lyr}`;
-  return `[${e.pitches.map(pitchToString).join(' ')}]${d}${tie}${lyr}`;
+  const marks = [e.hairpin ? HAIRPIN_TOKEN[e.hairpin] : '', e.dynamic ? `!${e.dynamic}` : ''].filter(Boolean).join(' ');
+  const open = e.slurStart ? '(' : '';
+  const close = e.slurStop ? ')' : '';
+  let body: string;
+  if (e.pitches.length === 0) body = `R${d}`;
+  else {
+    const tie = e.tieToNext ? '~' : '';
+    const lyr = lyricsToText(e.lyrics);
+    body = e.pitches.length === 1 ? `${pitchToString(e.pitches[0]!)}${d}${tie}${lyr}` : `[${e.pitches.map(pitchToString).join(' ')}]${d}${tie}${lyr}`;
+  }
+  return `${marks ? marks + ' ' : ''}${open}${body}${close}`;
 }
 
 /** Serialises a range of the score into the notation sent to the AI (and shown nowhere else). */
