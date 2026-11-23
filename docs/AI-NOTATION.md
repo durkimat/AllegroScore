@@ -204,3 +204,4 @@ Changes from the v0.1 draft above. The code and its tests are the reference.
   undo restores the original; guards reject out-of-range, unknown, duplicate and non-adding-up input; empty-bar filling works.
 
 - **Ornament marks:** `!trill !mord !imord !turn`, plus `!arp` (rolled chord) and `!trem1 !trem2 !trem3` (single-note tremolo, 1-3 slashes). Like other marks they apply to the next event.
+- **Cross-staff:** `!staff1` / `!staff2` before a note draws it on that staff of the same instrument (for example a right-hand note on the bass staff). The note stays in its own staff's line for bar-length purposes, and the mark must name the other staff.

@@ -5,7 +5,7 @@ import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
-  locateEvent, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
+  locateEvent, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
 import type { ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
@@ -518,6 +518,23 @@ export class AppModel {
   toggleGrace(kind: GraceKind): void {
     this.graceMode = this.graceMode === kind ? null : kind;
     this.#bump();
+  }
+  /** Can the selected note be shown on the other staff of its instrument (piano and other two-staff parts)? */
+  get canCrossStaff(): boolean {
+    const loc = this.selectedEventId ? locateEvent(this.doc.score, this.selectedEventId) : undefined;
+    if (!loc || loc.event.pitches.length === 0) return false;
+    const ref = parseVoiceKey(loc.voice);
+    return (this.doc.score.parts.find((p) => p.id === ref.part)?.staves.length ?? 0) > 1;
+  }
+  /** Shows the selected note on the other staff, or puts it back. */
+  crossStaff(): void {
+    this.#onSelected((s, id) => {
+      const loc = locateEvent(s, id)!;
+      const ref = parseVoiceKey(loc.voice);
+      const n = s.parts.find((p) => p.id === ref.part)!.staves.length;
+      if (loc.event.crossStaff !== undefined) return setCrossStaff(s, id, null);
+      return setCrossStaff(s, id, ref.staff === 0 ? 1 : Math.min(0, n - 1));
+    });
   }
   ornament(o: Ornament): void {
     this.#onSelected((s, id) => setOrnament(s, id, locateEvent(s, id)!.event.ornament === o ? null : o));

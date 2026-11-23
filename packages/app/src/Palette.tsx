@@ -85,6 +85,7 @@ export function Palette({ model }: { model: AppModel }) {
       {DYNAMICS.map((d) => btn(`dyn-${d}`, `Dynamic ${d}`, sel?.dynamic === d, () => model.dynamic(d), text(d, true), !hasNote))}
       <hr />
       {ORNAMENT_BUTTONS.map(([o, glyph, label]) => btn(`orn-${o}`, label, sel?.ornament === o, () => model.ornament(o), text(glyph, true), !hasNote))}
+      {btn('cross-staff', 'Show this note on the other staff (piano), or put it back', sel?.crossStaff !== undefined, () => model.crossStaff(), text('⇅'), !hasNote || !model.canCrossStaff)}
       <hr />
       {ARTICULATION_BUTTONS.map(([a, glyph, label]) => btn(`art-${a}`, label, sel?.articulations?.includes(a) ?? false, () => model.articulate(a), text(glyph), !hasNote))}
       <hr />

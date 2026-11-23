@@ -162,6 +162,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
       if (partIndex === 0) target.id = takeId(xm.attrs.id, 'measure');
       const measureNo = mi + 1;
       if (xm.attrs.implicit === 'yes') implicitBars.add(mi);
+      const crossHome = crossStaffHomes(xm);
 
       for (const el of xm.children) {
         if (el.name === 'attributes') {
@@ -280,8 +281,10 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           }
         }
 
-        const staff = Number(childText(el, 'staff') ?? 1) - 1;
-        if (staff < 0 || staff >= staffCount) throw new MusicXmlImportError(`Note on unknown staff ${staff + 1} (part ${partId}, measure ${measureNo})`);
+        const declaredStaff = Number(childText(el, 'staff') ?? 1) - 1;
+        const homeStaff = crossHome.get(el);
+        const staff = homeStaff ?? declaredStaff;
+        if (declaredStaff < 0 || declaredStaff >= staffCount) throw new MusicXmlImportError(`Note on unknown staff ${declaredStaff + 1} (part ${partId}, measure ${measureNo})`);
         const xmlVoice = childText(el, 'voice') ?? '1';
         const voice = voiceMap.get(`${staff}:${xmlVoice}`) ?? 1;
         const key = voiceKey({ part: partId, staff, voice });
@@ -324,6 +327,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           pitches: pitch ? [pitch] : [],
           tieToNext: tieStart,
           lyrics: {},
+          ...(homeStaff !== undefined && pitch ? { crossStaff: declaredStaff } : {}),
         };
         for (const lyric of childrenNamed(el, 'lyric')) {
           const verse = Number(lyric.attrs.number ?? 1);
@@ -428,8 +432,9 @@ function readPitch(el: El, part: string, measure: number): Pitch {
 function buildVoiceMap(measures: El[]): Map<string, number> {
   const perStaff = new Map<number, Set<number>>();
   for (const m of measures) {
+    const homes = crossStaffHomes(m);
     for (const n of childrenNamed(m, 'note')) {
-      const staff = Number(childText(n, 'staff') ?? 1) - 1;
+      const staff = homes.get(n) ?? Number(childText(n, 'staff') ?? 1) - 1;
       const v = Number(childText(n, 'voice') ?? 1);
       (perStaff.get(staff) ?? perStaff.set(staff, new Set()).get(staff)!).add(v);
     }
@@ -441,4 +446,46 @@ function buildVoiceMap(measures: El[]): Map<string, number> {
     sorted.forEach((v, rank) => result.set(`${staff}:${v}`, conventional ? ((v - 1) % 4) + 1 : rank + 1));
   }
   return result;
+}
+
+/**
+ * Finds cross-staff notes in one bar: a voice whose notes sit on more than one staff but never at the same time is ONE line that
+ * hops between staves (the notes on the other staff are cross-staff). Voices that merely reuse a number on each staff overlap in time
+ * and are left alone. Returns, for each cross-staff note, the staff its voice belongs to (where most of it is).
+ */
+function crossStaffHomes(measure: El): Map<El, number> {
+  interface N { el: El; voice: string; staff: number; start: number; end: number }
+  const notes: N[] = [];
+  let cursor = 0;
+  let last: N | undefined;
+  for (const el of measure.children) {
+    if (el.name === 'backup') cursor -= Number(childText(el, 'duration') ?? 0);
+    else if (el.name === 'forward') cursor += Number(childText(el, 'duration') ?? 0);
+    else if (el.name === 'note') {
+      const dur = Number(childText(el, 'duration') ?? 0);
+      const staff = Number(childText(el, 'staff') ?? 1) - 1;
+      const voice = childText(el, 'voice') ?? '1';
+      if (child(el, 'chord') && last) {
+        notes.push({ el, voice, staff, start: last.start, end: last.end });
+        continue;
+      }
+      last = { el, voice, staff, start: cursor, end: cursor + dur };
+      notes.push(last);
+      cursor += dur;
+    }
+  }
+  const out = new Map<El, number>();
+  const byVoice = new Map<string, N[]>();
+  for (const n of notes) (byVoice.get(n.voice) ?? byVoice.set(n.voice, []).get(n.voice)!).push(n);
+  for (const list of byVoice.values()) {
+    const staves = new Set(list.map((n) => n.staff));
+    if (staves.size < 2) continue;
+    const overlaps = list.some((a) => list.some((b) => a.staff !== b.staff && a.start < b.end && b.start < a.end && a.end > a.start && b.end > b.start));
+    if (overlaps) continue;
+    const weight = new Map<number, number>();
+    for (const n of list) weight.set(n.staff, (weight.get(n.staff) ?? 0) + (n.end - n.start));
+    const home = [...weight.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]![0];
+    for (const n of list) if (n.staff !== home) out.set(n.el, home);
+  }
+  return out;
 }

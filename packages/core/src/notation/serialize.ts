@@ -41,6 +41,7 @@ export function eventToText(e: ScoreEvent): string {
     e.pedal ? PEDAL_TOKEN[e.pedal] : '',
     ...(e.articulations ?? []).map((a) => `!${ARTICULATION_MARK[a]}`),
     e.ornament ? `!${ORNAMENT_MARK[e.ornament]}` : '',
+    e.crossStaff !== undefined ? `!staff${e.crossStaff + 1}` : '',
     e.grace ? (e.grace === 'acciaccatura' ? '!grace' : '!appog') : '',
     e.text ? `"${e.text}"` : '',
   ].filter(Boolean).join(' ');

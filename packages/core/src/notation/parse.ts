@@ -192,6 +192,7 @@ export function parseNotation(text: string): ParseResult {
       let articulations: Articulation[] = [];
       let text: string | undefined;
       let ornament: Ornament | undefined;
+      let crossStaff: number | undefined;
       let grace: GraceKind | undefined;
       let pedal: 'start' | 'stop' | 'change' | undefined;
       for (const token of m[2]!.match(TOKEN) ?? []) {
@@ -227,9 +228,10 @@ export function parseNotation(text: string): ParseResult {
           else if (name === 'ped-change') pedal = 'change';
           else if (MARK_ARTICULATION[name]) articulations.push(MARK_ARTICULATION[name]!);
           else if (MARK_ORNAMENT[name]) ornament = MARK_ORNAMENT[name];
+          else if (/^staff[1-9]$/.test(name)) crossStaff = Number(name.slice(5)) - 1;
           else if (name === 'grace') grace = 'acciaccatura';
           else if (name === 'appog') grace = 'appoggiatura';
-          else errors.push(`m${current.number} ${label}: unknown mark '${token}' (use !pp !p !mp !mf !f !ff !fp !sfz !cresc !dim !end !stacc !acc !ten !marc !ferm !ped !ped-end !ped-change !trill !mord !imord !turn !arp !trem1 !trem2 !trem3 !grace !appog)`);
+          else errors.push(`m${current.number} ${label}: unknown mark '${token}' (use !pp !p !mp !mf !f !ff !fp !sfz !cresc !dim !end !stacc !acc !ten !marc !ferm !ped !ped-end !ped-change !trill !mord !imord !turn !arp !trem1 !trem2 !trem3 !staff1 !staff2 !grace !appog)`);
           continue;
         }
         const e = parseEvent(token);
@@ -241,6 +243,7 @@ export function parseNotation(text: string): ParseResult {
           if (text) e.text = text;
           if (pedal) e.pedal = pedal;
           if (ornament) e.ornament = ornament;
+          if (crossStaff !== undefined) e.crossStaff = crossStaff;
           if (grace) e.grace = grace;
           if (articulations.length > 0) e.articulations = ARTICULATIONS.filter((a) => articulations.includes(a));
           dynamic = undefined;
@@ -248,6 +251,7 @@ export function parseNotation(text: string): ParseResult {
           text = undefined;
           pedal = undefined;
           ornament = undefined;
+          crossStaff = undefined;
           grace = undefined;
           articulations = [];
           if (tuplet) {
@@ -259,7 +263,7 @@ export function parseNotation(text: string): ParseResult {
         }
       }
       if (tuplet) errors.push(`m${current.number} ${label}: tuplet '${tuplet.ratio.actual}:${tuplet.ratio.normal}<' is never closed with '>'`);
-      if (dynamic || hairpin || text || pedal || ornament || grace || articulations.length > 0) errors.push(`m${current.number} ${label}: a !mark at the end of the bar has no note to attach to`);
+      if (dynamic || hairpin || text || pedal || ornament || crossStaff !== undefined || grace || articulations.length > 0) errors.push(`m${current.number} ${label}: a !mark at the end of the bar has no note to attach to`);
       current.voices.push({ label, events });
     } else {
       errors.push(`${at}: cannot parse '${line}'`);

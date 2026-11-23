@@ -640,6 +640,25 @@ check('"Start a new line at this bar" ends the first line after bar 2', true);
 check('the first bar has no such option', await sb.evaluate(() => { __model.select({ staves: [__model.selection.staves[0]], fromMeasure: 0, toMeasure: 0 }); __model.openDialog('bar'); return true; }) && (await sb.getByTestId('bar-system-break').count()) === 0);
 await sb.getByTestId('dialog-ok').click();
 
+// ---------- Cross-staff notes (piano) ----------
+const xs = await open({ viewport: { width: 1440, height: 900 } });
+await xs.waitForSelector('.sheet svg', { timeout: 30000 });
+const pianoId = await xs.evaluate(() => { const v = Object.entries(__model.doc.score.measures[0].voices).find(([k, e]) => k.startsWith('PNO:0') && e.some((x) => x.pitches.length > 0)); return v[1].find((x) => x.pitches.length > 0).id; });
+const choirId = await xs.evaluate(() => __model.doc.score.measures[0].voices['S1:0:1'].find((x) => x.pitches.length > 0).id);
+await xs.evaluate((id) => __model.selectEvent(id), choirId);
+await xs.getByTestId('pal-tab-marks').click();
+check('the cross-staff button is disabled for a one-staff instrument', await xs.getByTestId('pal-cross-staff').isDisabled());
+await xs.evaluate((id) => __model.selectEvent(id), pianoId);
+check('and enabled for a piano note', await xs.getByTestId('pal-cross-staff').isEnabled());
+const yOf = (id) => xs.evaluate((i) => { const el = document.querySelector(`[id="${i}"] .notehead use`); return el ? el.getAttribute('transform') : null; }, id);
+const xsBefore = await yOf(pianoId);
+await xs.getByTestId('pal-cross-staff').click();
+await xs.waitForFunction(([id, b]) => { const el = document.querySelector(`[id="${id}"] .notehead use`); return el && el.getAttribute('transform') !== b; }, [pianoId, xsBefore], { timeout: 15000 });
+check('the note is moved to the other staff in the score and redrawn', await xs.evaluate((id) => Object.values(__model.doc.score.measures[0].voices).flat().find((e) => e.id === id).crossStaff === 1, pianoId));
+await xs.getByTestId('pal-cross-staff').click();
+check('pressing it again puts the note back', await xs.evaluate((id) => Object.values(__model.doc.score.measures[0].voices).flat().find((e) => e.id === id).crossStaff === undefined, pianoId));
+console.log('browser errors (cross-staff):', errs.length ? errs : 'none');
+
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });

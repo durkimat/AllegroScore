@@ -148,7 +148,9 @@ function writeDirections(e: ScoreEvent, voiceNo: number, staffTag: string): stri
 }
 
 function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string): string[] {
-  return [...writeDirections(e, voiceNo, staffTag), ...writeNotes(e, voiceNo, staffTag)];
+  // A cross-staff note stays in its own staff's voice but is drawn on the other staff; dynamics and the like stay with the home staff.
+  const noteTag = e.crossStaff !== undefined && staffTag ? `<staff>${e.crossStaff + 1}</staff>` : staffTag;
+  return [...writeDirections(e, voiceNo, staffTag), ...writeNotes(e, voiceNo, noteTag)];
 }
 
 function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string): string[] {

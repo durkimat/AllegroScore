@@ -64,6 +64,8 @@ export interface ScoreEvent {
   /** A grace note: its `duration` is only how it is written; it takes no time in the bar. */
   grace?: GraceKind;
   ornament?: Ornament;
+  /** Cross-staff note: drawn on this other staff (0-based index) of the same part, but it stays in its own staff's voice. */
+  crossStaff?: number;
   /** A word or phrase above the note ("dolce", "rit."). */
   text?: string;
   /** Piano pedal mark at this event. */

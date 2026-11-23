@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { ProposalStore, ScoreDocument, applyCommand, applyNotation, createScore, createSequentialIds, parseMusicXml, serializeNotation, writeMusicXml } from '@allegroscore/core';
+import { ProposalStore, ScoreDocument, applyCommand, applyNotation, createScore, createSequentialIds, parseMusicXml, serializeNotation, setCrossStaff, writeMusicXml } from '@allegroscore/core';
 import type { Score } from '@allegroscore/core';
 import { LruCache, ScoreRenderer, VerovioEngine, WorkerBackend, extractEventIds, handleRenderRequest, hashString } from './index';
 import type { RenderBackend, RenderRequest, WorkerLike } from './index';
@@ -80,6 +80,24 @@ describe('system breaks', () => {
     expect(back.measures.map((m) => Boolean(m.systemBreak))).toEqual([false, false, true, false]);
     // plain MusicXML from elsewhere also works
     expect(await systems(back)).toBe(2);
+  });
+});
+
+describe('cross-staff notes', () => {
+  it('a note marked for the other staff is drawn on it', async () => {
+    const score0 = createScore({ parts: [{ id: 'PNO', name: 'Piano', clefs: ['treble', 'bass'] }], measures: 1 }, createSequentialIds());
+    const range = { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'PNO', staff: 0 }, { part: 'PNO', staff: 1 }] };
+    const r = applyNotation(score0, '#allegro 0.2\nm1\nPNO@1: C5q !staff2 E4q G5q C6q\nPNO@2: C3w', { nextId: createSequentialIds(100), range });
+    expect(r.errors).toEqual([]);
+    const doc = new ScoreDocument(score0);
+    doc.execute({ type: 'batch', commands: r.commands });
+    const events = doc.score.measures[0]!.voices['PNO:0:1']!;
+    const out = await new ScoreRenderer(countingBackend().backend).render(doc.score);
+    const plain = await new ScoreRenderer(countingBackend().backend).render(applyCommand(doc.score, setCrossStaff(doc.score, events[1]!.id, null)));
+    // The note stays in its own voice, so Verovio keeps it in the first staff's group but draws it lower, on the second staff.
+    const headY = (svg: string, id: string) => Number(new RegExp(`id="${id}"[\\s\\S]*?translate\\(-?[\\d.]+, (-?[\\d.]+)\\)`).exec(svg)![1]);
+    expect(headY(out.svg, events[1]!.id)).toBeGreaterThan(headY(plain.svg, events[1]!.id) + 500);
+    expect(headY(out.svg, events[0]!.id)).toBe(headY(plain.svg, events[0]!.id));
   });
 });
 

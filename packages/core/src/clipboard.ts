@@ -146,6 +146,8 @@ export function pasteClip(score: Score, clip: Clip, target: PasteTarget, nextId:
       for (const v of voices) {
         v.bars[b]!.forEach((e, index) => {
           const fresh: ScoreEvent = { ...e, id: nextId(e.pitches.length === 0 ? 'rest' : 'note') };
+          // A note shown on the other staff only makes sense relative to the staff it came from: keep it only if that is still a different staff.
+          if (fresh.crossStaff !== undefined && (fresh.crossStaff === staff.staff || fresh.crossStaff >= (score.parts.find((p) => p.id === staff.part)?.staves.length ?? 0))) delete fresh.crossStaff;
           commands.push({ type: 'insertEvent', measureId: working.measures[mi]!.id, voice: { ...staff, voice: v.voice }, event: fresh, index });
         });
       }

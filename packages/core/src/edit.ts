@@ -1,6 +1,6 @@
 import { CommandError } from './commands';
 import type { Command } from './commands';
-import { eventTicks, locateEvent, ARTICULATIONS } from './model';
+import { eventTicks, locateEvent, parseVoiceKey, ARTICULATIONS } from './model';
 import type { Articulation, Dynamic, GraceKind, Hairpin, LyricSyllable, Ornament, Score, ScoreEvent, TupletRatio } from './model';
 import { isSupportedTuplet } from './model';
 import type { IdGenerator } from './ids';
@@ -43,6 +43,20 @@ export function setOrnament(score: Score, eventId: string, ornament: Ornament | 
   const e = mustLocate(score, eventId).event;
   mustBeNote(e, 'An ornament');
   return updateEvent(score, eventId, { ornament: ornament ?? undefined }, ornament ? 'Set ornament' : 'Remove ornament');
+}
+
+/** Draws a note on the other staff of its part (for example a piano right-hand note written on the bass staff). `null` puts it back. */
+export function setCrossStaff(score: Score, eventId: string, staff: number | null): Command {
+  const { event, voice: key } = mustLocate(score, eventId);
+  const voice = parseVoiceKey(key);
+  mustBeNote(event, 'A cross-staff note');
+  if (staff !== null) {
+    const part = score.parts.find((p) => p.id === voice.part);
+    if (!part || part.staves.length < 2) throw new CommandError('This instrument has only one staff.');
+    if (!Number.isInteger(staff) || staff < 0 || staff >= part.staves.length) throw new CommandError('That staff does not exist.');
+    if (staff === voice.staff) throw new CommandError('The note is already on that staff.');
+  }
+  return updateEvent(score, eventId, { crossStaff: staff ?? undefined }, staff === null ? 'Put note back on its staff' : 'Show note on the other staff');
 }
 
 /**

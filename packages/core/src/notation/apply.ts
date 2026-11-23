@@ -43,6 +43,7 @@ const sameContent = (a: ParsedEvent, b: ScoreEvent): boolean =>
   a.text === b.text &&
   a.pedal === b.pedal &&
   a.ornament === b.ornament &&
+  a.crossStaff === b.crossStaff &&
   a.grace === b.grace &&
   a.tuplet?.actual === b.tuplet?.actual &&
   a.tuplet?.normal === b.tuplet?.normal &&
@@ -90,6 +91,12 @@ export function applyNotation(score: Score, text: string, options: ApplyNotation
       }
       if (!staves.some((s) => s.part === resolved.staff.part && s.staff === resolved.staff.staff)) {
         errors.push(`m${nm.number} ${nv.label}: this staff is outside the selection; do not change it`);
+        continue;
+      }
+      const home = score.parts.find((p) => p.id === resolved.staff.part)!;
+      const badCross = nv.events.find((e) => e.crossStaff !== undefined && (e.crossStaff === resolved.staff.staff || e.crossStaff >= home.staves.length || e.pitches.length === 0));
+      if (badCross) {
+        errors.push(`m${nm.number} ${nv.label}: !staff${badCross.crossStaff! + 1} must name the OTHER staff of this instrument and go on a note`);
         continue;
       }
       const key = voiceKey({ ...resolved.staff, voice: resolved.voice });
