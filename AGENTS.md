@@ -28,9 +28,12 @@
 - Only depend on permissively licensed libraries (MIT/BSD/Apache). Verovio (LGPL-3.0) stays a separate, replaceable module.
   Record the licence of every new dependency, soundfont and technique source.
 
+- Theory rules are registered definitions: metadata as data in `packages/core/src/rules/meta/*.json` (evidence, reviews, style applicability, parameters) plus one check function. Never hard-code trust or style in code; see `docs/RULES-AND-CERTAINTY.md`.
+
 ## Strict engineering rules
 - **No silent fallbacks:** never mask failures (`|| true`, empty `catch`, swallowed promise errors) in code, scripts or CI.
 - **Verify, don't assume:** never claim a file, build or behaviour works without running it and checking the output.
+- **Gate commits on real exit codes**, not on `grep` output: run `npm run lint && npm run typecheck && npm test` and commit only if that command itself succeeds.
 - **Small, incremental edits:** one feature or fix at a time; run the checks and commit before moving on.
 - **Read before editing:** inspect existing files before changing them.
 - **Measure before optimising:** performance claims need numbers (see `spikes/verovio-latency`).

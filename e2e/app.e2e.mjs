@@ -19,7 +19,7 @@ check('three proposal cards appear', (await p.locator('[data-testid^="card-"]').
 await p.waitForFunction(() => document.querySelectorAll('.prop-0').length > 0, null, { timeout: 15000 });
 check('option A previewed in colour (prop-0 notes)', (await p.locator('.prop-0').count()) > 0);
 const checkLines = await p.locator('[data-testid="checks-A"] li').allTextContents();
-check('each option shows computed rule checks (one line per rule)', checkLines.length === 4 && checkLines.every((l) => /^[✓⚠✗]/.test(l)), JSON.stringify(checkLines));
+check('each option shows computed rule checks (one line per rule)', checkLines.length === 6 && checkLines.every((l) => /^[✓ℹ⚠✗]/.test(l)), JSON.stringify(checkLines));
 check('cited techniques come from the library and show their draft status', (await p.getByTestId('tech-melody.passing-tones').getAttribute('title')).includes('Passing tones (draft: not yet reviewed'));
 check('real score untouched while previewing', await p.evaluate(() => __model.doc.score.measures[4].voices['S1:0:1'].length === 2));
 await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-2-proposals.png' });
@@ -492,6 +492,51 @@ await pp.getByTestId('hear-B').click();
 await pp.waitForFunction(() => __model.player.state === 'playing' && __model.player.voicesStarted > 0, null, { timeout: 10000 });
 check('Hear plays a proposal from its card', true);
 await pp.getByTestId('stop').click();
+
+// ---------- Style, trust level and rule overrides ----------
+const cp = await open({ viewport: { width: 1440, height: 900 } });
+await cp.waitForSelector('.sheet svg', { timeout: 30000 });
+const chipText = await cp.getByTestId('style-chip').textContent();
+check('the Prof panel shows the score style and a link to the checks', chipText.includes('Common practice') && chipText.includes('Checks'));
+await cp.getByTestId('style-chip').click();
+await cp.waitForSelector('[data-testid="rules-list"]');
+const itemCount = await cp.locator('[data-testid="rules-list"] li').count();
+const stateOf = (id) => cp.getByTestId(`rule-${id}`).locator('.badge.state').textContent();
+check('the Checks dialog lists every rule with its trust level and whether it is in use', itemCount === 7 && (await stateOf('parallel-perfects')).startsWith('In use (error)') && (await cp.getByTestId('rule-parallel-perfects').textContent()).includes('Level 1: Recognised theory (draft)'));
+check('the experimental rule is held back by default', (await stateOf('static-line')).startsWith('Held back'));
+await cp.getByTestId('checks-level').selectOption('0');
+check('lowering the trust threshold brings the experimental rule in', (await stateOf('static-line')).startsWith('In use'));
+await cp.getByTestId('checks-level').selectOption('3');
+check('asking for expert-reviewed rules only holds everything back (nothing is reviewed yet)', (await cp.locator('[data-testid="rules-list"] li.active').count()) === 0);
+await cp.getByTestId('checks-level').selectOption('1');
+await cp.getByTestId('override-parallel-perfects').selectOption('off');
+check('a rule can be switched off by the user', (await stateOf('parallel-perfects')) === 'Off');
+await cp.getByTestId('checks-style').selectOption('jazz');
+check('changing the style changes which rules apply (jazz: parallel fifths do not)', (await cp.getByTestId('rule-voice-crossing').locator('.badge.state').textContent()) === 'Not applicable');
+await cp.getByTestId('override-voice-crossing').selectOption('warning');
+check('an explicit choice overrides the style', (await stateOf('voice-crossing')).startsWith('In use (warning)'));
+await cp.getByTestId('dialog-ok').click();
+check('the style is stored in the score', await cp.evaluate(() => __model.doc.score.style === 'jazz'));
+await cp.getByRole('button', { name: 'Rework this' }).click();
+await cp.waitForSelector('[data-testid="card-A"]', { timeout: 15000 }).catch(() => {});
+const jazzChecks = await cp.locator('[data-testid="checks-A"] li').allTextContents();
+check('in jazz only the rule the user forced on is applied to Prof\'s options', jazzChecks.length === 1 && jazzChecks[0].includes('cross'), JSON.stringify(jazzChecks));
+// settings survive a reload; the score style survives too (autosave)
+await cp.waitForTimeout(1200);
+await cp.reload(); await cp.waitForSelector('.sheet svg', { timeout: 30000 });
+check('trust settings and style are remembered after reload', await cp.evaluate(() => __model.ruleSettings.overrides['parallel-perfects'] === 'off' && __model.doc.score.style === 'jazz'));
+await cp.getByTestId('style-chip').click();
+await cp.getByTestId('checks-style').selectOption('baroque');
+await cp.getByTestId('override-parallel-perfects').selectOption('default');
+await cp.getByTestId('override-voice-crossing').selectOption('default');
+check('back in baroque, parallel fifths are an error again', (await stateOf('parallel-perfects')).startsWith('In use (error)'));
+await cp.getByTestId('dialog-ok').click();
+await cp.getByRole('button', { name: 'Rework this' }).click();
+await cp.waitForSelector('[data-testid="card-A"]', { timeout: 15000 });
+const baroqueChecks = await cp.locator('[data-testid="checks-A"] li').allTextContents();
+check('and Prof checks its options against them again', baroqueChecks.some((l) => /parallel fifths/i.test(l)) && baroqueChecks.length === 6, JSON.stringify(baroqueChecks));
+check('each check line carries its trust level and strength as a tooltip', (await cp.locator('[data-testid="checks-A"] li').first().getAttribute('title')).includes('Trust: Recognised theory (draft)'));
+console.log('browser errors (rules):', errs.length ? errs : 'none');
 
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });

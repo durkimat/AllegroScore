@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { selectionEvents } from '@allegroscore/core';
+import { CERTAINTY_LEVELS, styleInfo } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
 import type { AppModel } from './model';
 
@@ -44,6 +45,9 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           <span className="chip" data-testid="selection-chip">{partLabel} · {bars}</span>{' '}
           <span className="muted">{empty ? 'empty bars' : 'existing music'}</span>
         </div>
+        <div>
+          <button className="chip link" data-testid="style-chip" title="Change the style or which theory checks are used" onClick={() => model.openDialog('checks')}>Style: {styleInfo(model.style)?.name ?? model.style} · Checks…</button>
+        </div>
         <div className="actions">
           {ACTIONS.map((a) => (
             <button key={a} disabled={thinking} onClick={() => void model.ask(a)}>{a}</button>
@@ -85,7 +89,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
                 {p.checks.length > 0 && (
                   <ul className="checks" data-testid={`checks-${p.id}`} aria-label="Checks">
                     {p.checks.map((c) => (
-                      <li key={c.rule} className={c.status}>
+                      <li key={c.rule} className={c.status} title={c.level !== undefined ? `Trust: ${CERTAINTY_LEVELS[c.level].name}${c.strength ? `. ${c.strength[0]!.toUpperCase()}${c.strength.slice(1)} in this style.` : ''}` : undefined}>
                         {MARK[c.status]} {c.label}
                         {c.messages.map((m) => <div key={m} className="muted">{m}</div>)}
                       </li>

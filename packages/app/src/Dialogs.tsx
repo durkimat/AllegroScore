@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, SOUNDS, soundOf, staffKey, textToKey } from '@allegroscore/core';
+import { CERTAINTY_LEVELS, DEFAULT_STYLE, INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, SOUNDS, STYLES, soundOf, staffKey, textToKey } from '@allegroscore/core';
+import type { CertaintyLevel, Severity } from '@allegroscore/core';
 import type { ClefSign, IntervalName, MeasurePatch } from '@allegroscore/core';
 import type { AppModel } from './model';
 
@@ -142,12 +143,13 @@ function NewDialog({ model }: { model: AppModel }) {
   const [mode, setMode] = useState<'major' | 'minor'>('major');
   const [tonic, setTonic] = useState('C');
   const [bpm, setBpm] = useState('');
+  const [style, setStyle] = useState(DEFAULT_STYLE);
   const close = () => model.openDialog(null);
   const ok = () => {
     const key = textToKey(tonic, mode) ?? { fifths: 0, mode };
     const n = Number(bpm);
     close();
-    model.newScore(template, { title: title.trim() || 'Untitled', bars: Math.max(1, Math.min(400, bars)), time: { beats, beatType }, key, ...(n > 0 ? { tempoBpm: n } : {}) });
+    model.newScore(template, { title: title.trim() || 'Untitled', bars: Math.max(1, Math.min(400, bars)), time: { beats, beatType }, key, style, ...(n > 0 ? { tempoBpm: n } : {}) });
   };
   return (
     <Modal title="New score" onClose={close} onOk={ok} okLabel="Create">
@@ -164,7 +166,8 @@ function NewDialog({ model }: { model: AppModel }) {
         <select value={mode} onChange={(e) => { setMode(e.target.value as 'major' | 'minor'); setTonic(e.target.value === 'major' ? 'C' : 'A'); }}><option>major</option><option>minor</option></select>
         <label>Tempo <input className="narrow" inputMode="numeric" placeholder="bpm" value={bpm} onChange={(e) => setBpm(e.target.value)} /></label>
       </div>
-      <p className="muted">Your current score is kept as a backup for this browser until you create or open another.</p>
+      <label>Style <select data-testid="new-style" value={style} onChange={(e) => setStyle(e.target.value)}>{STYLES.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+      <p className="muted">The style decides which theory checks apply. Your current score is kept as a backup for this browser until you create or open another.</p>
     </Modal>
   );
 }
@@ -177,6 +180,7 @@ function SetupDialog({ model }: { model: AppModel }) {
   return (
     <Modal title="Score setup" onClose={close} onOk={() => { if (title !== score.title) model.setTitle(title); close(); }} okLabel="Done">
       <label>Title <input data-testid="setup-title" className="wide" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+      <label>Style <select data-testid="setup-style" value={score.style ?? DEFAULT_STYLE} onChange={(e) => model.setStyle(e.target.value)}>{STYLES.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
       <div className="parts-list">
         {score.parts.map((p) => (
           <div className="row" key={p.id}>
@@ -211,7 +215,49 @@ function ImportDialog({ model }: { model: AppModel }) {
   );
 }
 
+const STATE_TEXT = { active: 'In use', off: 'Off', 'below-threshold': 'Held back', 'not-applicable': 'Not applicable' } as const;
+
+function ChecksDialog({ model }: { model: AppModel }) {
+  const resolved = model.resolvedRules;
+  const close = () => model.openDialog(null);
+  const anyReviewed = resolved.status.some((s) => s.level >= 3);
+  return (
+    <Modal title="Theory checks" onClose={close} onOk={close} okLabel="Done">
+      <label>Style <select data-testid="checks-style" value={model.style} onChange={(e) => model.setStyle(e.target.value)}>{STYLES.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+      <label>Use rules trusted at least to
+        <select data-testid="checks-level" value={model.ruleSettings.minLevel} onChange={(e) => model.setRuleMinLevel(Number(e.target.value) as CertaintyLevel)}>
+          {CERTAINTY_LEVELS.map((l) => <option key={l.level} value={l.level}>{l.level}: {l.name}</option>)}
+        </select>
+      </label>
+      <p className="muted">{CERTAINTY_LEVELS[model.ruleSettings.minLevel].blurb}{!anyReviewed ? ' No rule has been reviewed by a music theorist yet, so levels 3 and 4 hold every rule back for now.' : ''}</p>
+      <ul className="rules-list" data-testid="rules-list">
+        {resolved.status.map((s) => (
+          <li key={s.id} className={s.state} data-testid={`rule-${s.id}`}>
+            <div className="rule-head">
+              <b>{s.name}</b>
+              <span className={`badge level-${s.level}`} title={CERTAINTY_LEVELS[s.level].blurb}>Level {s.level}: {s.levelName}</span>
+              <span className="badge state">{STATE_TEXT[s.state]}{s.severity ? ` (${s.severity})` : ''}</span>
+            </div>
+            <div className="muted">{s.summary}</div>
+            <div className="muted">{s.reason}</div>
+            <label className="override">Your choice
+              <select data-testid={`override-${s.id}`} value={model.ruleSettings.overrides[s.id] ?? 'default'} onChange={(e) => model.setRuleOverride(s.id, e.target.value as 'default' | 'off' | Severity)}>
+                <option value="default">Follow style and trust level</option>
+                <option value="off">Off</option>
+                <option value="info">Note only (info)</option>
+                <option value="warning">Warning</option>
+                <option value="error">Error</option>
+              </select>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </Modal>
+  );
+}
+
 export function Dialogs({ model }: { model: AppModel }) {
+  if (model.dialog === 'checks') return <ChecksDialog model={model} />;
   if (model.dialog === 'new') return <NewDialog model={model} />;
   if (model.dialog === 'setup') return <SetupDialog model={model} />;
   if (model.dialog === 'import') return <ImportDialog model={model} />;

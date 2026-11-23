@@ -6,6 +6,8 @@ Status: **notes captured from discussion, to be turned into a design when we rea
 A library of documented musical structure, techniques and composer/style practices, so that Prof *applies named techniques* (and cites them)
 instead of improvising. See SPEC.md "Technique library".
 
+See also `docs/RULES-AND-CERTAINTY.md` for how rules, certainty levels, style applicability and user trust settings work (built).
+
 ## Constraints that shape the design now
 1. **Extensible data, not code.** Techniques live as versioned, schema-validated data (JSON/YAML in `packages/techniques`). Adding or revising one never needs a release of the app logic.
 2. **Provenance on everything.** Each entry records its sources (citation, URL, licence, kind: treatise / open textbook / corpus / analysis), who wrote it, and its status

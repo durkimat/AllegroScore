@@ -3,12 +3,12 @@ import { Player, buildPlayback, exportMidi } from '@allegroscore/audio';
 import { LIBRARY } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
-  INTERVALS, MusicXmlImportError, RULE_SETS, SOUNDS, voiceTypeOf, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
+  DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   locateEvent, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
 import type { ImportWarning } from '@allegroscore/core';
-import type { GraceKind, Ornament } from '@allegroscore/core';
+import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
 import type { AccidentalChoice, Articulation, Clip, ClefSign, Command, Dots, Dynamic, DurationBase, IntervalName, MeasurePatch, Score, ScoreEvent, Selection } from '@allegroscore/core';
 import { ScoreRenderer, WorkerBackend, wrapWorker } from '@allegroscore/render';
 import choirXml from '../../core/fixtures/choir-gloria.musicxml?raw';
@@ -17,10 +17,11 @@ export type ViewMode = 'full' | 'focus';
 export type Level = 'learn' | 'compose';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
-export type DialogName = 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | null;
+export type DialogName = 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | null;
 
 const AUTOSAVE_KEY = 'allegroscore:autosave';
 const AUTOSAVE_PREV_KEY = 'allegroscore:autosave:previous';
+const RULE_SETTINGS_KEY = 'allegroscore:rule-settings';
 const TUPLET_RATIO = { 3: { actual: 3, normal: 2 }, 5: { actual: 5, normal: 4 }, 6: { actual: 6, normal: 4 } } as const;
 
 /** Where a pointer landed on a staff, as the editor sees it. */
@@ -46,6 +47,8 @@ export class AppModel {
   doc!: ScoreDocument;
   proposals!: ProposalStore;
   zoom = 1;
+  /** How much a rule must be trusted to be used, and per-rule choices. Saved in this browser. */
+  ruleSettings: RuleSettings = DEFAULT_RULE_SETTINGS;
   player = new Player();
   /** 1 = as written; the tempo selector sets this. */
   tempoScale = 1;
@@ -105,6 +108,7 @@ export class AppModel {
       options.backend ?? new WorkerBackend(wrapWorker(new Worker(new URL('../../render/src/worker.ts', import.meta.url), { type: 'module' })));
     this.renderer = new ScoreRenderer(backend);
     this.player.subscribe(() => this.#bump());
+    this.ruleSettings = this.#loadRuleSettings();
     this.#attach(score);
     // The demo choir opens with Soprano 1, bars 5-6 selected (where the demo Prof has an answer).
     if (score.parts.some((p) => p.id === 'S1') && score.measures.length >= 6 && score.title === 'Gloria (draft)') {
@@ -272,9 +276,10 @@ export class AppModel {
 
   /* ---------- files, setup, zoom ---------- */
 
-  newScore(template: string, options: { title: string; bars: number; time: { beats: number; beatType: number }; key: { fifths: number; mode: 'major' | 'minor' }; tempoBpm?: number }): void {
+  newScore(template: string, options: { title: string; bars: number; time: { beats: number; beatType: number }; key: { fifths: number; mode: 'major' | 'minor' }; tempoBpm?: number; style?: string }): void {
     try {
-      const score = createScoreFromTemplate(template, options, this.nextId);
+      const created = createScoreFromTemplate(template, options, this.nextId);
+      const score = options.style ? { ...created, style: options.style } : created;
       this.#stashCurrent();
       this.#attach(score);
       this.#flash('New score created.');
@@ -775,8 +780,8 @@ export class AppModel {
         task,
         range: { fromMeasure: sel.fromMeasure, toMeasure: sel.toMeasure, staves: sel.staves },
         nextId: this.nextId,
-        // Choral parts get voice-leading checks; other instruments are only checked for bar lengths for now.
-        rules: this.#rulesFor(sel),
+        // The checks that apply to this score's style, at the trust level the user has chosen.
+        resolved: this.resolvedRules,
         library: LIBRARY,
       });
       this.log = { task, message: result.message, rejected: result.rejected };
@@ -790,14 +795,49 @@ export class AppModel {
     }
   }
 
-  /** The rule set for a selection: choral writing is checked with the lenient chorale rules; anything else only for bar lengths. */
-  #rulesFor(sel: Selection) {
-    const score = this.doc.score;
-    const choral = sel.staves.some((s) => {
-      const part = score.parts.find((p) => p.id === s.part);
-      return part ? voiceTypeOf(part) !== undefined : false;
-    });
-    return choral ? RULE_SETS['chorale-lenient']! : RULE_SETS['free']!;
+  /** The style the score is written in (chosen in Score setup). It decides which theory checks apply. */
+  get style(): string {
+    return this.doc.score.style ?? DEFAULT_STYLE;
+  }
+
+  /** The checks in force for this score's style and the user's trust settings. */
+  get resolvedRules(): ResolvedRules {
+    return resolveRules(DEFAULT_REGISTRY, this.style, this.ruleSettings);
+  }
+
+  #loadRuleSettings(): RuleSettings {
+    try {
+      const raw = localStorage.getItem(RULE_SETTINGS_KEY);
+      if (!raw) return DEFAULT_RULE_SETTINGS;
+      const v = JSON.parse(raw) as Partial<RuleSettings>;
+      const min = v.minLevel;
+      return { minLevel: min === 0 || min === 1 || min === 2 || min === 3 || min === 4 ? min : DEFAULT_RULE_SETTINGS.minLevel, overrides: typeof v.overrides === 'object' && v.overrides ? v.overrides : {} };
+    } catch {
+      return DEFAULT_RULE_SETTINGS; // damaged settings must never stop the app starting
+    }
+  }
+  #saveRuleSettings(): void {
+    try {
+      localStorage.setItem(RULE_SETTINGS_KEY, JSON.stringify(this.ruleSettings));
+    } catch {
+      /* settings are best-effort; the choice still applies for this session */
+    }
+  }
+  setRuleMinLevel(level: CertaintyLevel): void {
+    this.ruleSettings = { ...this.ruleSettings, minLevel: level };
+    this.#saveRuleSettings();
+    this.#bump();
+  }
+  setRuleOverride(rule: string, value: 'default' | 'off' | Severity): void {
+    const overrides = { ...this.ruleSettings.overrides };
+    if (value === 'default') delete overrides[rule];
+    else overrides[rule] = value;
+    this.ruleSettings = { ...this.ruleSettings, overrides };
+    this.#saveRuleSettings();
+    this.#bump();
+  }
+  setStyle(style: string): void {
+    this.#edit(() => this.doc.execute({ type: 'setStyle', style }, 'Change style'));
   }
 
   accept(id: string): void {

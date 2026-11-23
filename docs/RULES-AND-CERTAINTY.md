@@ -1,0 +1,44 @@
+# Rules, certainty and style
+
+How the theory checks work, how we say how much to trust each one, and how it grows (more rules, expert review, learned rules).
+
+## The idea
+- A **rule** is a deterministic check over the score (for example "no parallel fifths"). It has **code** (a function) and **knowledge** (data: what it says, where it comes from, who reviewed it, which styles it applies to).
+- Each rule has a **certainty level** *derived* from its knowledge, so trust changes by editing data, never code.
+- Each rule says **which styles it applies to and how firmly** (a rule, a guideline, or only a tendency). The score has a **style**, so Prof and the checker know the context.
+- The **user** chooses the minimum trust they are happy with and can override any rule (off, note, warning, error).
+
+## Certainty levels (`certaintyLevel` in `packages/core/src/knowledge.ts`)
+| Level | Name | Derived from |
+|---|---|---|
+| 0 | Experimental | A heuristic, or something learned from data, with no citation or review. |
+| 1 | Recognised theory (draft) | Established theory written up by us; no external citation, no expert review. **All current rules are here (or 0).** |
+| 2 | Documented | At least one external source (treatise, textbook, study, or a corpus analysis). |
+| 3 | Reviewed | An expert has reviewed it (verdict "changes" or "approve"). |
+| 4 | Approved | An expert has approved it. |
+A rejection alone does not promote. **Promotion is data:** add a `reviews` entry (reviewer, qualification, date, verdict, comment) or a `sources` entry to the rule's JSON file in `packages/core/src/rules/meta/`; the level changes the next time the app starts. The same scale applies to techniques (`techniqueLevel`).
+The default setting is level 1 (recognised theory); experimental rules are held back unless the user lowers it. Asking for level 3 or 4 holds back every rule until a reviewer has signed some off, and the settings screen says so.
+
+## Style and applicability
+- Styles form a small hierarchy (`STYLES`): `baroque`, `classical`, `romantic` and `chorale` sit under `common-practice`; `renaissance`, `modern`, `jazz`, `popular`, `free` sit under `any`. A rule listing `common-practice` applies to baroque; the most specific entry wins.
+- A rule's `applies` list gives, per style, a **strength**: `rule` (a firm requirement; reported as an error), `guideline` (a warning), `tendency` (a note, "info"). A style not listed means the rule does **not apply** there (parallel fifths do not apply in jazz).
+- An entry can also change **parameters** for that style (for example voice ranges are strict in chorale writing and looser in general common practice).
+- The score carries a style (`Score.style`, saved in the MusicXML file); it defaults to common practice. Strengths per style in the current rule files are the author's draft judgement and are exactly what a reviewer should confirm or change.
+
+## What the user controls (`RuleSettings`)
+`minLevel` (how much trust is required) and per-rule `overrides` (`default`, `off`, `info`, `warning`, `error`). An explicit override wins over style and threshold. Settings are kept in the browser. The Checks dialog (Prof panel, "Style · Checks…") shows every rule with its level, whether it is in use and why.
+
+## What Prof is told and what it must do
+Every request carries the **style**, the **checks in force** (with strength and trust), the checks that **do not apply** in this style (so Prof does not try to satisfy them), and those **held back** as not yet trusted. Techniques offered are chosen by the request, by problems already present, and by style (techniques that do not fit the style are left out). Each option is checked and only problems it *introduces* count; errors trigger one retry; cited techniques must exist in the library; and each card shows the computed results with trust and strength.
+
+## Extending the engine
+- **A new rule** = a JSON metadata file in `rules/meta/` (id, names, evidence, `applies`, parameter specs) plus one registered check function `(ctx, cfg) => void`. The context supplies the lines, pairs of lines and their motions, and `report(...)`, so a rule is small. Registering is validated (`validateRuleMeta`); rules can also be added on top of the default registry at runtime (`new RuleRegistry([...DEFAULT_REGISTRY.list(), mine])`), which is how future packages or per-user rules plug in.
+- **New styles** are added to `STYLES`; **new certainty evidence** (such as corpus statistics) fits the existing `Evidence` shape.
+- **Learned rules (later):** an analysis step reads scores, measures how often a pattern holds in a corpus (`CorpusEvidence`: corpus, cases, exceptions) and proposes a rule with `basis: "learned"`. It starts at level 0 or 2 (if a corpus is cited) and a human can describe its musical impact and promote it exactly like any other rule. Patterns with no explanation are flagged for an expert to describe. Nothing about the current design needs to change for this.
+- **Same pipeline for techniques:** a technique's constraints name rule IDs, so promoting a rule also raises the trust of the technique that depends on it (to be surfaced in the UI later).
+
+## Rules for working on rules
+1. Never present a rule as authoritative above its level; always show level and strength next to results.
+2. A rule needs metadata with an honest `evidence` block before it ships. Mark anything uncited as level 0 or 1.
+3. Style applicability is part of the rule, not an afterthought: say where it does *not* apply.
+4. Tests: every rule has positive and negative cases, and a registry/resolution test covers its level, style and parameters.
