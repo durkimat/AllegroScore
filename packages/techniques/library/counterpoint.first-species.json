@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "styles": [
+    "renaissance",
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [
+    "voice-leading.avoid-parallel-perfects"
+  ],
+  "prerequisites": [
+    "voice-leading.avoid-parallel-perfects",
+    "melody.stepwise-contour"
+  ],
+  "tags": [
+    "counterpoint",
+    "species",
+    "cantus-firmus",
+    "consonance",
+    "two-part",
+    "exercise"
+  ],
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "hidden-perfects",
+      "severity": "warning"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "warning",
+      "params": {
+        "maxLeap": 12,
+        "warnTritone": true
+      }
+    }
+  ],
+  "id": "counterpoint.first-species",
+  "name": "First species counterpoint (note against note)",
+  "category": "counterpoint",
+  "summary": "Write one note against each note of a given melody, using only consonances.",
+  "description": "In first species counterpoint a new line is written against a given melody (the cantus firmus), one note for each note of the original. Every interval between the two lines is a consonance (unison, third, fifth, sixth or octave). The exercise begins and ends on a perfect consonance, prefers contrary and oblique motion, and avoids parallel fifths and octaves. It is a traditional way of learning independent part-writing.",
+  "whenToUse": "Learning or practising independent two-part writing; checking that two lines are independent.",
+  "howToApply": [
+    "Begin on a perfect consonance (unison, fifth or octave).",
+    "For every note, choose one that makes a consonant interval with the cantus firmus.",
+    "Prefer contrary or oblique motion; avoid moving in parallel perfect intervals.",
+    "Keep the new line smooth, with mostly steps and few leaps.",
+    "Approach the final note by an imperfect consonance that resolves to a perfect one, and end on the unison or octave."
+  ],
+  "impact": "Trains independent lines that stay consonant together: a clear, calm two-part texture.",
+  "examples": [
+    {
+      "title": "Two lines in contrary motion",
+      "kind": "good",
+      "notation": "S: E5w G5w A5w G5w\nB: C4w E4w F4w C4w",
+      "commentary": "Consonant intervals against each note of the lower line."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": [
+        "write two-part counterpoint"
+      ]
+    },
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "practised",
+      "skills": [
+        "write two-part counterpoint"
+      ]
+    }
+  ]
+}

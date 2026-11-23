@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "styles": [
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [],
+  "prerequisites": [
+    "voice-leading.avoid-parallel-perfects"
+  ],
+  "tags": [
+    "voice-leading",
+    "spacing",
+    "range",
+    "crossing",
+    "choir",
+    "satb",
+    "chorale"
+  ],
+  "constraints": [
+    {
+      "rule": "voice-range",
+      "severity": "warning",
+      "params": {
+        "tolerance": 0
+      }
+    },
+    {
+      "rule": "voice-spacing",
+      "severity": "warning",
+      "params": {
+        "maxGap": 12
+      }
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "id": "voice-leading.spacing-and-range",
+  "name": "Spacing, range and crossing",
+  "category": "voice-leading",
+  "summary": "Keep voices in comfortable ranges, close together at the top, and in order.",
+  "description": "In four-part choral writing each voice has a comfortable range, and adjacent upper voices (soprano and alto, alto and tenor) are normally kept within an octave of each other. The tenor and bass may be further apart. Voices should not cross, so the soprano stays above the alto, the alto above the tenor, and the tenor above the bass. Writing within these limits produces a balanced, singable sound.",
+  "whenToUse": "Checking or writing choral textures in four parts.",
+  "howToApply": [
+    "Check each voice stays within its usual range.",
+    "Check soprano-alto and alto-tenor are no more than an octave apart.",
+    "Check no lower voice sounds above the voice that should be higher.",
+    "If a chord is too spread out, move the voices closer or choose a different inversion."
+  ],
+  "impact": "Gives a blended, balanced sound and keeps every line within what singers can produce comfortably.",
+  "examples": [
+    {
+      "title": "Too wide",
+      "kind": "bad",
+      "notation": "S: G5w\nA: C4w",
+      "commentary": "The soprano and alto are more than an octave apart."
+    },
+    {
+      "title": "Closer",
+      "kind": "good",
+      "notation": "S: E5w\nA: C5w",
+      "commentary": "The upper voices sit within an octave."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": [
+        "write for SATB"
+      ]
+    }
+  ]
+}

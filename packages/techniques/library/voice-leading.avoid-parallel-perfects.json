@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "styles": [
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [
+    "voice-leading.spacing-and-range",
+    "counterpoint.first-species"
+  ],
+  "prerequisites": [],
+  "tags": [
+    "voice-leading",
+    "parallel",
+    "fifths",
+    "octaves",
+    "part-writing",
+    "independence",
+    "chorale"
+  ],
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error",
+      "note": "two voices moving together by the same perfect interval"
+    },
+    {
+      "rule": "hidden-perfects",
+      "severity": "warning",
+      "note": "outer voices into a perfect interval by similar motion with a leap"
+    }
+  ],
+  "id": "voice-leading.avoid-parallel-perfects",
+  "name": "Avoid parallel fifths and octaves",
+  "category": "voice-leading",
+  "summary": "Do not move two voices in the same direction by the same perfect interval.",
+  "description": "In traditional part-writing, two voices a perfect fifth or octave apart should not move to another perfect fifth or octave in the same direction. Such motion makes the two lines blend into one, which weakens the independence that part-writing aims for. Contrary or oblique motion keeps the voices distinct. Similar motion into a perfect interval between the outer voices ('hidden' fifths or octaves) is also treated with caution, especially when the upper voice leaps.",
+  "whenToUse": "Whenever writing or checking four-part (or any multi-voice) harmony in a common-practice style.",
+  "howToApply": [
+    "List the intervals between each pair of voices on every chord change.",
+    "Where two voices are a fifth or octave apart and both move, check whether they move the same way to the same kind of interval.",
+    "Fix by changing one voice's note, using a different chord inversion, or moving one voice in contrary motion.",
+    "Check the outer voices for similar motion into a perfect interval, and prefer stepwise motion in the upper voice there."
+  ],
+  "impact": "Keeps each voice a distinct line; parallel perfect intervals sound hollow and make two parts seem to merge.",
+  "examples": [
+    {
+      "title": "Parallel fifths",
+      "kind": "bad",
+      "notation": "S: D5h E5h\nB: G4h A4h",
+      "commentary": "Both voices move up a step and keep the same fifth."
+    },
+    {
+      "title": "Fixed by contrary motion",
+      "kind": "good",
+      "notation": "S: D5h E5h\nB: G4h F4h",
+      "commentary": "The bass moves down, so the fifth becomes a sixth."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": [
+        "spot and fix part-writing errors"
+      ]
+    },
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "practised",
+      "skills": [
+        "harmonise a melody in four parts"
+      ]
+    }
+  ]
+}

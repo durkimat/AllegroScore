@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "styles": [
+    "classical"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [],
+  "prerequisites": [
+    "melody.stepwise-contour"
+  ],
+  "tags": [
+    "texture",
+    "accompaniment",
+    "alberti",
+    "broken-chord",
+    "keyboard",
+    "classical",
+    "piano"
+  ],
+  "constraints": [],
+  "id": "accompaniment.alberti-bass",
+  "name": "Alberti bass",
+  "category": "texture",
+  "summary": "Accompany a melody with a broken chord in the left hand: low, high, middle, high.",
+  "description": "An Alberti bass breaks a chord into a repeating pattern, usually lowest note, highest, middle, highest, in even short notes (often eighths). It keeps the harmony moving underneath a melody while staying out of the way, and is characteristic of keyboard music of the late 18th century.",
+  "whenToUse": "Providing a flowing accompaniment under a melody in a classical-style keyboard texture.",
+  "howToApply": [
+    "Take the chord for each beat or bar and name its lowest, middle and highest notes.",
+    "Play them in the order low, high, middle, high, in even short notes.",
+    "Change the chord at the harmonic rhythm of the piece.",
+    "Keep the accompaniment in a lower register and quieter than the melody."
+  ],
+  "impact": "A steady, gentle motion that supports the melody and fills out the harmony without drawing attention.",
+  "examples": [
+    {
+      "title": "Alberti figure on C major",
+      "kind": "good",
+      "notation": "B: C3e G3e E3e G3e C3e G3e E3e G3e",
+      "commentary": "Low, high, middle, high on C, E and G."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": [
+        "write an accompaniment"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "styles": [
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [
+    "melody.neighbour-tones"
+  ],
+  "prerequisites": [
+    "melody.stepwise-contour"
+  ],
+  "tags": [
+    "melody",
+    "non-chord-tone",
+    "passing",
+    "weak-beat",
+    "stepwise"
+  ],
+  "constraints": [
+    {
+      "rule": "melodic-leap",
+      "severity": "warning",
+      "params": {
+        "maxLeap": 12,
+        "warnTritone": true
+      },
+      "note": "passing motion should reduce leaps, not add them"
+    }
+  ],
+  "id": "melody.passing-tones",
+  "name": "Passing tones",
+  "category": "melody",
+  "summary": "Fill the gap between two chord tones with notes that pass by step on weak beats.",
+  "description": "A passing tone is a note that is not part of the chord. It moves by step between two different chord tones, usually on a weak beat, so the line flows from one to the other. Used between chord tones a third apart it fills the gap with one note; between tones further apart it can use several.",
+  "whenToUse": "When a melody moves between chord tones with a leap and you want it to flow, or when a line feels static and needs motion.",
+  "howToApply": [
+    "Find two successive chord tones, usually a third apart.",
+    "Insert the note (or notes) between them, moving in the same direction by step.",
+    "Put the passing tone on a weak beat or a weak part of the beat, shorter than the chord tones.",
+    "Keep the surrounding harmony unchanged and check the passing note does not clash badly with other voices on a strong beat."
+  ],
+  "impact": "Adds forward motion and smoothness without changing the harmony; the non-chord note creates a small, brief tension that resolves as the line arrives at the next chord tone.",
+  "examples": [
+    {
+      "title": "Passing tone between two chord tones",
+      "kind": "before",
+      "notation": "S: C5h E5h",
+      "commentary": "C and E are both chord tones of C major, a third apart."
+    },
+    {
+      "title": "Passing tone between two chord tones",
+      "kind": "after",
+      "notation": "S: C5q D5q E5h",
+      "commentary": "D passes between C and E on the weak second beat."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": [
+        "identify non-chord tones"
+      ]
+    },
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "practised",
+      "skills": [
+        "embellish a melody"
+      ]
+    }
+  ]
+}

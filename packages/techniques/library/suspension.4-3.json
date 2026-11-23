@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "styles": [
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [
+    "harmony.cadence.authentic"
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic",
+    "melody.passing-tones"
+  ],
+  "tags": [
+    "harmony",
+    "suspension",
+    "dissonance",
+    "cadence",
+    "4-3",
+    "resolution",
+    "tension"
+  ],
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "melodic-leap",
+      "severity": "warning",
+      "params": {
+        "maxLeap": 12,
+        "warnTritone": true
+      }
+    }
+  ],
+  "id": "suspension.4-3",
+  "name": "4-3 suspension",
+  "category": "harmony",
+  "summary": "Hold a note over a chord change so it clashes briefly, then resolve it down by step.",
+  "description": "A suspension has three stages: preparation (the note sounds as part of a consonant chord), suspension (the chord changes beneath it while the note is held, making a dissonance on a strong beat), and resolution (the held note falls by a step to a note that fits the new chord). In a 4-3 suspension the held note is a fourth above the bass and resolves down to a third above it, a very common figure at cadences.",
+  "whenToUse": "To add expressive tension before a cadence or at a change of chord.",
+  "howToApply": [
+    "Choose a note in the upper voice that is a consonance in the first chord.",
+    "Hold or repeat it as the bass moves to the new chord, so it becomes a fourth above the new bass.",
+    "Make the dissonance fall on a stronger beat than its resolution.",
+    "Resolve the held note down by step to the third above the bass.",
+    "Keep the other voices from doubling the suspended note, and check for parallel fifths and octaves."
+  ],
+  "impact": "Creates a pull of tension that is released by the downward resolution; it makes cadences feel more expressive and less abrupt.",
+  "examples": [
+    {
+      "title": "4-3 over a dominant",
+      "kind": "good",
+      "notation": "S: C5h~ C5q B4q\nB: C3h G2h",
+      "commentary": "C is held across the change to G in the bass (a fourth above), then resolves down to B (a third above)."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": [
+        "write suspensions",
+        "identify non-chord tones"
+      ]
+    }
+  ]
+}

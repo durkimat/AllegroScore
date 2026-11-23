@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "styles": [
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [
+    "harmony.cadence.deceptive"
+  ],
+  "prerequisites": [
+    "voice-leading.avoid-parallel-perfects"
+  ],
+  "tags": [
+    "harmony",
+    "cadence",
+    "authentic",
+    "dominant",
+    "tonic",
+    "closure",
+    "phrase-end"
+  ],
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "id": "harmony.cadence.authentic",
+  "name": "Authentic cadence (V to I)",
+  "category": "harmony",
+  "summary": "End a phrase by moving from the dominant chord to the tonic chord.",
+  "description": "An authentic cadence moves from the dominant chord (V, often V7) to the tonic chord (I). The leading tone in V rises to the tonic and the seventh, if present, falls by step. When both chords are in root position and the melody ends on the tonic, it is a perfect authentic cadence, the strongest ending.",
+  "whenToUse": "To close a phrase or a piece with a strong sense of arrival.",
+  "howToApply": [
+    "Use V (or V7) followed by I in the final two chords of the phrase.",
+    "Put the root of each chord in the bass for the strongest effect.",
+    "Resolve the leading tone up to the tonic and any seventh down by step.",
+    "End the melody on the tonic for a perfect authentic cadence.",
+    "Check the voices for parallel fifths and octaves across the change."
+  ],
+  "impact": "The strongest sense of closure in tonal music: tension in the dominant resolves into the stability of the tonic.",
+  "examples": [
+    {
+      "title": "Perfect authentic cadence in C",
+      "kind": "good",
+      "notation": "S: D5h C5h\nA: B4h G4h\nT: G4h E4h\nB: G3h C3h",
+      "commentary": "V (G B D) moves to I (C E G); the leading tone B rises to C in the alto line's resolution position."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": [
+        "identify cadences",
+        "write cadences"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "styles": [
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [
+    "melody.passing-tones",
+    "melody.neighbour-tones"
+  ],
+  "prerequisites": [],
+  "tags": [
+    "melody",
+    "contour",
+    "leap",
+    "smooth",
+    "singable",
+    "tritone"
+  ],
+  "constraints": [
+    {
+      "rule": "melodic-leap",
+      "severity": "warning",
+      "params": {
+        "maxLeap": 12,
+        "warnTritone": true,
+        "warnSevenths": true
+      },
+      "note": "flags tritone, seventh and over-octave leaps"
+    }
+  ],
+  "id": "melody.stepwise-contour",
+  "name": "Stepwise contour with recovered leaps",
+  "category": "melody",
+  "summary": "Move mostly by step, and balance any leap by moving back the other way.",
+  "description": "Singable melodies move mainly by step. When a line leaps, it usually turns back in the opposite direction by step, so the leap is 'recovered' and the line does not run away. A melody normally has a single highest point (its climax) that the shape builds toward. Large leaps and awkward intervals such as the tritone are used sparingly because they are hard to pitch and stand out.",
+  "whenToUse": "Writing or improving any vocal or instrumental line, especially a line in a choir part.",
+  "howToApply": [
+    "Mark the leaps in the line (anything larger than a step).",
+    "After each leap, continue in the opposite direction, preferably by step.",
+    "Replace tritone leaps and leaps larger than an octave unless there is a strong musical reason.",
+    "Check the line has one clear high point and does not repeatedly peak at the same pitch."
+  ],
+  "impact": "Stepwise motion feels smooth and vocal; a recovered leap feels like a gesture with a purpose. A line that leaps around without recovery feels angular and unstable.",
+  "examples": [
+    {
+      "title": "Smoothing a leap",
+      "kind": "before",
+      "notation": "S: C5h A5h",
+      "commentary": "A leap of a sixth with no recovery."
+    },
+    {
+      "title": "Smoothing a leap",
+      "kind": "after",
+      "notation": "S: C5h E5q D5q",
+      "commentary": "A smaller leap, then the line steps back down."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": [
+        "write a melody"
+      ]
+    }
+  ]
+}

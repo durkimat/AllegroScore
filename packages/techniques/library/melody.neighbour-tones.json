@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "styles": [
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [
+    "melody.passing-tones"
+  ],
+  "prerequisites": [
+    "melody.stepwise-contour"
+  ],
+  "tags": [
+    "melody",
+    "non-chord-tone",
+    "neighbour",
+    "ornament",
+    "weak-beat"
+  ],
+  "constraints": [],
+  "id": "melody.neighbour-tones",
+  "name": "Neighbour tones",
+  "category": "melody",
+  "summary": "Step away from a chord tone and return to it, as a small ornament in the line.",
+  "description": "A neighbour tone moves by step away from a chord tone and then straight back to the same note. An upper neighbour goes up and returns; a lower neighbour goes down and returns. It normally falls on a weak beat and decorates a held or repeated note.",
+  "whenToUse": "When a repeated or long note makes a line feel static, or to add a gentle ornament without changing the harmony.",
+  "howToApply": [
+    "Pick a chord tone that is repeated or held.",
+    "Insert the step above (upper neighbour) or below (lower neighbour) on the weak beat, then return to the original note.",
+    "Choose the neighbour from the key, so it fits the scale unless a chromatic neighbour is wanted.",
+    "Keep the decorated note's return on the following beat."
+  ],
+  "impact": "A small flicker of tension that resolves immediately, giving a repeated note shape and life.",
+  "examples": [
+    {
+      "title": "Upper neighbour",
+      "kind": "after",
+      "notation": "S: E5q F5q E5h",
+      "commentary": "F decorates E and the line returns to E."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "foundation",
+      "role": "introduced",
+      "skills": [
+        "identify non-chord tones"
+      ]
+    }
+  ]
+}

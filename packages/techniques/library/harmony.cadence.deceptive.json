@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "styles": [
+    "common-practice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "related": [
+    "harmony.cadence.authentic"
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "tags": [
+    "harmony",
+    "cadence",
+    "deceptive",
+    "surprise",
+    "extend",
+    "submediant"
+  ],
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "id": "harmony.cadence.deceptive",
+  "name": "Deceptive cadence (V to vi)",
+  "category": "harmony",
+  "summary": "Move from the dominant to the submediant instead of the tonic, to delay the ending.",
+  "description": "A deceptive cadence begins like an authentic cadence but resolves the dominant to vi (in major) instead of I. The expectation of the tonic is not met, so the phrase feels unfinished and usually continues. In four parts the leading tone still rises to the tonic, which is the third of the vi chord, and the third is commonly doubled.",
+  "whenToUse": "To extend a phrase, avoid a too-early ending, or add a moment of surprise before the final cadence.",
+  "howToApply": [
+    "Use V (or V7) as in an authentic cadence.",
+    "Resolve to vi (in major) in root position, with the bass moving up a step.",
+    "Let the leading tone rise to the tonic, which is the third of vi.",
+    "Double the third of vi and check for parallel fifths and octaves.",
+    "Follow with a further phrase or a final authentic cadence."
+  ],
+  "impact": "A pleasant surprise: the music sounds as if it will close, then turns aside, which adds interest and a sense of continuing.",
+  "examples": [
+    {
+      "title": "Deceptive cadence in C",
+      "kind": "good",
+      "notation": "S: D5h C5h\nA: B4h G4h\nT: G4h E4h\nB: G3h A3h",
+      "commentary": "V (G B D) moves to vi (A C E): the bass rises by a step instead of falling to C."
+    }
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": [
+        "identify cadences",
+        "write cadences"
+      ]
+    }
+  ]
+}
