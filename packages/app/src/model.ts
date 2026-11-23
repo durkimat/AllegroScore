@@ -1,4 +1,4 @@
-import { addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
+import { HttpProvider, addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
 import { Player, buildPlayback, exportMidi } from '@allegroscore/audio';
 import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
@@ -18,7 +18,17 @@ export type ViewMode = 'full' | 'focus';
 export type Level = 'learn' | 'compose';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
-export type DialogName = 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | null;
+export type DialogName = 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | null;
+
+/** Which model answers Prof. Kept in this browser only (the key never goes into a score file). */
+export interface ModelSettings {
+  kind: 'demo' | 'http';
+  baseUrl: string;
+  apiKey: string;
+  model: string;
+}
+const MODEL_SETTINGS_KEY = 'allegroscore:model-settings';
+const DEFAULT_MODEL_SETTINGS: ModelSettings = { kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto' };
 
 const AUTOSAVE_KEY = 'allegroscore:autosave';
 const AUTOSAVE_PREV_KEY = 'allegroscore:autosave:previous';
@@ -63,7 +73,9 @@ export class AppModel {
   #autosaveTimer: ReturnType<typeof setTimeout> | undefined;
   readonly #autosave: boolean;
   readonly renderer: ScoreRenderer;
-  readonly provider: ProfProvider;
+  provider: ProfProvider;
+  modelSettings: ModelSettings = DEFAULT_MODEL_SETTINGS;
+  #fixedProvider = false;
   readonly nextId = createRandomIds();
   selection!: Selection;
   view: ViewMode = typeof window !== 'undefined' && window.innerWidth <= 700 ? 'focus' : 'full';
@@ -104,7 +116,9 @@ export class AppModel {
     let score = options.score;
     if (!score && this.#autosave) score = this.#restore();
     score ??= parseMusicXml(choirXml, createSequentialIds()).score;
+    this.#fixedProvider = options.provider !== undefined;
     this.provider = options.provider ?? gloriaDemoProvider();
+    if (!this.#fixedProvider) this.#applyModelSettings(this.#loadModelSettings());
     const backend =
       options.backend ?? new WorkerBackend(wrapWorker(new Worker(new URL('../../render/src/worker.ts', import.meta.url), { type: 'module' })));
     this.renderer = new ScoreRenderer(backend);
@@ -911,6 +925,24 @@ export class AppModel {
   }
   /** The passage open in the Passages panel. */
   openPassageId: string | null = null;
+
+  #loadModelSettings(): ModelSettings {
+    try {
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(MODEL_SETTINGS_KEY) : null;
+      return raw ? { ...DEFAULT_MODEL_SETTINGS, ...(JSON.parse(raw) as Partial<ModelSettings>) } : DEFAULT_MODEL_SETTINGS;
+    } catch {
+      return DEFAULT_MODEL_SETTINGS;
+    }
+  }
+  #applyModelSettings(m: ModelSettings): void {
+    this.modelSettings = m;
+    this.provider = m.kind === 'http' && m.baseUrl && m.model ? new HttpProvider({ baseUrl: m.baseUrl, apiKey: m.apiKey, model: m.model }) : gloriaDemoProvider();
+  }
+  setModelSettings(m: ModelSettings): void {
+    this.#applyModelSettings(m);
+    try { localStorage.setItem(MODEL_SETTINGS_KEY, JSON.stringify(m)); } catch { /* private mode: keep for this session only */ }
+    this.#bump();
+  }
 
   get passages(): Passage[] {
     return this.doc.score.passages ?? [];

@@ -603,6 +603,29 @@ check('passages (notes, decisions) survive a reload through the saved file', awa
 await ps.getByTestId('passage-mark').waitFor({ state: 'detached', timeout: 3000 }).catch(() => {});
 console.log('browser errors (passages):', errs.length ? errs : 'none');
 
+// ---------- Choosing the model behind Prof (OpenAI-compatible service, mocked) ----------
+const mp = await open({ viewport: { width: 1440, height: 900 } });
+await mp.waitForSelector('.sheet svg', { timeout: 30000 });
+let sentBody = null;
+await mp.route('**/llm/v1/chat/completions', async (route) => {
+  sentBody = JSON.parse(route.request().postData());
+  const reply = { message: 'Here is one idea.', options: [{ title: 'Held note', explanation: 'Simplest line.', techniques: [{ id: '[melody.stepwise-contour@1]', applied: 'bar 5' }], notation: 'm5\nS1: B4h{-o} D5h{Glo-}\nm6\nS1: C#5w{-ri-}' }] };
+  await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ choices: [{ message: { content: '```json\n' + JSON.stringify(reply) + '\n```' }, finish_reason: 'stop' }] }) });
+});
+await mp.getByTestId('model-open').click();
+await mp.getByTestId('model-kind').selectOption('http');
+await mp.getByTestId('model-key').fill('secret-key');
+await mp.getByTestId('dialog-ok').click();
+check('the chosen model shows in the Prof header', (await mp.getByTestId('model-open').textContent()).includes('auto'));
+await mp.getByRole('button', { name: 'Rework this' }).click();
+await mp.waitForSelector('[data-testid="card-A"]', { timeout: 15000 });
+check('a reply from the service becomes a proposal (fenced JSON tolerated, citation normalised)', (await mp.locator('[data-testid^="card-"]').count()) === 1 && (await mp.getByTestId('tech-melody.stepwise-contour').count()) === 1);
+check('the request carried the task, scope and notation, and the key stayed out of the body', sentBody.messages[1].content.includes('TASK: Rework this') && sentBody.messages[1].content.includes('SCOPE: Change only bars 5-6') && !JSON.stringify(sentBody).includes('secret-key'));
+await mp.waitForTimeout(500);
+await mp.reload(); await mp.waitForSelector('.sheet svg', { timeout: 30000 });
+check('the model choice is remembered', (await mp.getByTestId('model-open').textContent()).includes('auto'));
+console.log('browser errors (model):', errs.length ? errs : 'none');
+
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });

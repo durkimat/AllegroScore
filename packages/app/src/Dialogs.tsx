@@ -256,7 +256,31 @@ function ChecksDialog({ model }: { model: AppModel }) {
   );
 }
 
+function ModelDialog({ model }: { model: AppModel }) {
+  const [m, setM] = useState(model.modelSettings);
+  const close = () => model.openDialog(null);
+  return (
+    <Modal title="Prof's model" onClose={close} onOk={() => { model.setModelSettings(m); close(); }} okLabel="Save">
+      <label>Model source
+        <select data-testid="model-kind" value={m.kind} onChange={(e) => setM({ ...m, kind: e.target.value as 'demo' | 'http' })}>
+          <option value="demo">Built-in demo (one scripted answer)</option>
+          <option value="http">An OpenAI-compatible service</option>
+        </select>
+      </label>
+      {m.kind === 'http' && (
+        <>
+          <label>Address (up to /v1)<input data-testid="model-url" value={m.baseUrl} placeholder="/llm/v1 or http://host:3001/v1" onChange={(e) => setM({ ...m, baseUrl: e.target.value })} /></label>
+          <label>Key<input data-testid="model-key" type="password" value={m.apiKey} onChange={(e) => setM({ ...m, apiKey: e.target.value })} /></label>
+          <label>Model<input data-testid="model-name" value={m.model} placeholder="auto" onChange={(e) => setM({ ...m, model: e.target.value })} /></label>
+          <p className="muted">The key is kept in this browser only. Use an address starting with /llm to go through the app's own server (see docs/PROF-MODEL.md), which avoids browser cross-origin limits.</p>
+        </>
+      )}
+    </Modal>
+  );
+}
+
 export function Dialogs({ model }: { model: AppModel }) {
+  if (model.dialog === 'model') return <ModelDialog model={model} />;
   if (model.dialog === 'checks') return <ChecksDialog model={model} />;
   if (model.dialog === 'new') return <NewDialog model={model} />;
   if (model.dialog === 'setup') return <SetupDialog model={model} />;

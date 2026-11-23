@@ -31,7 +31,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
         <div className="avatar">P</div>
         <div className="who">
           <div className="name">Prof</div>
-          <div className="sub">Professor of music</div>
+          <div className="sub"><button className="btn-link" data-testid="model-open" title="Choose the model behind Prof" onClick={() => model.openDialog('model')}>{model.modelSettings.kind === 'http' ? model.modelSettings.model : 'Demo'} ▾</button></div>
         </div>
         <span className="spacer" />
         <span className="seg">
