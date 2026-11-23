@@ -55,6 +55,8 @@ Key design rules:
   - [x] AI notation v0.2: serialiser, parser, `applyNotation` (range guards, ID-preserving diff, bar validation, one-batch result). See `docs/AI-NOTATION.md`.
   - [x] Proposals: `ProposalStore` (add/show/hide/edit/accept/reject, colour slots, diff via `diffScores`, staleness by structural-sharing check, accept = one undo step). 45 tests total.
 - `render`: Verovio in a Worker, scrolling/zoom, click to select, cursor, colour overrides.
+  - [x] `packages/render`: Verovio engine + Worker protocol (`WorkerBackend`, `worker.ts`), content-addressed LRU render cache with in-flight de-duplication, focus slices (`sliceScore`). Proposal previews are cached like any score. Page-level cache for now; per-system cache with frozen breaks still to do. 12 tests.
+  - [ ] Browser side (needs a real browser): worker wiring in the app, hit-testing/selection overlay, colouring by diff.
 - `app`: keyboard note entry (pitch, duration, rest, accidental, tie, voices), copy/paste, transpose.
 - **Selection model** in `core` (ranges of bars x parts, including empty bars) and in the UI. Prof is driven by it, so it
   is a first-class feature in M1, not an afterthought.

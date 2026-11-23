@@ -10,3 +10,4 @@ export * from './validate';
 export * from './musicxml';
 export * from './notation';
 export * from './proposals';
+export * from './slice';

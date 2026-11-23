@@ -180,3 +180,20 @@ describe('selection', () => {
     expect(() => selectionEvents(s, { staves: [], fromMeasure: 0, toMeasure: 1 })).toThrow('at least one staff');
   });
 });
+
+describe('sliceScore', () => {
+  it('keeps chosen parts and measures, preserves ids, and carries key/time into the first measure', async () => {
+    const { sliceScore } = await import('./index');
+    const { nextId, score } = setup();
+    const n = note(nextId, 'C5');
+    let s = applyCommand(score, { type: 'insertEvent', measureId: score.measures[2]!.id, voice: S1, event: n });
+    s = applyCommand(s, { type: 'setTime', measureId: score.measures[1]!.id, time: { beats: 3, beatType: 4 } });
+    const sub = sliceScore(s, { fromMeasure: 2, toMeasure: 3, parts: ['S1'] });
+    expect(sub.parts.map((p) => p.id)).toEqual(['S1']);
+    expect(sub.measures.map((m) => m.id)).toEqual([score.measures[2]!.id, score.measures[3]!.id]);
+    expect(sub.measures[0]!.time).toEqual({ beats: 3, beatType: 4 }); // in force at bar 3
+    expect(sub.measures[0]!.voices[voiceKey(S1)]![0]!.id).toBe(n.id);
+    expect(() => sliceScore(s, { fromMeasure: 0, toMeasure: 9 })).toThrow('Invalid measure range');
+    expect(() => sliceScore(s, { fromMeasure: 0, toMeasure: 1, parts: ['X'] })).toThrow("Unknown part 'X'");
+  });
+});

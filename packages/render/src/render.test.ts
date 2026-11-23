@@ -1,0 +1,159 @@
+import { readFileSync } from 'node:fs';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { ProposalStore, ScoreDocument, applyNotation, createScore, createSequentialIds, parseMusicXml, serializeNotation } from '@allegroscore/core';
+import type { Score } from '@allegroscore/core';
+import { LruCache, ScoreRenderer, VerovioEngine, WorkerBackend, extractEventIds, handleRenderRequest, hashString } from './index';
+import type { RenderBackend, RenderRequest, WorkerLike } from './index';
+
+const choir = (): Score => parseMusicXml(readFileSync(new URL('../../core/fixtures/choir-gloria.musicxml', import.meta.url), 'utf8'), createSequentialIds(5000)).score;
+
+let engine: VerovioEngine;
+beforeAll(async () => {
+  engine = await VerovioEngine.create();
+}, 30000);
+
+/** A backend that runs the real engine in-process and counts calls. */
+function countingBackend() {
+  const state = { calls: 0 };
+  const backend: RenderBackend = {
+    async render(req: RenderRequest) {
+      state.calls++;
+      return handleRenderRequest(engine, req);
+    },
+  };
+  return { backend, state };
+}
+
+describe('LruCache and hashString', () => {
+  it('evicts the least recently used entry', () => {
+    const c = new LruCache<number>(2);
+    c.set('a', 1);
+    c.set('b', 2);
+    c.get('a');
+    c.set('c', 3);
+    expect([c.has('a'), c.has('b'), c.has('c')]).toEqual([true, false, true]);
+    expect(() => new LruCache(0)).toThrow();
+  });
+  it('hashes differently for different input and identically for the same', () => {
+    expect(hashString('abc')).toBe(hashString('abc'));
+    expect(hashString('abc')).not.toBe(hashString('abd'));
+    expect(hashString('abc')).toHaveLength(16);
+  });
+});
+
+describe('VerovioEngine', () => {
+  it('renders the choir fixture to one page and keeps every event ID in the SVG', () => {
+    const score = choir();
+    const { backend } = countingBackend();
+    return new ScoreRenderer(backend).render(score).then((r) => {
+      expect(r.pageCount).toBe(1);
+      expect(r.svg.startsWith('<svg')).toBe(true);
+      const expected = score.measures.flatMap((m) => Object.values(m.voices).flatMap((events) => events.map((e) => e.id)));
+      const present = new Set(r.eventIds);
+      // Chord notes (piano) are single events whose first note carries the event ID.
+      expect(expected.filter((id) => !present.has(id))).toEqual([]);
+    });
+  });
+
+  it('renders empty bars, and reports unloadable input as an error response', () => {
+    const score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 2 }, createSequentialIds());
+    return new ScoreRenderer(countingBackend().backend).render(score).then((r) => {
+      expect(r.pageCount).toBe(1);
+      const bad = handleRenderRequest(engine, { id: 7, xml: 'not xml', options: { pageWidth: 2000, scale: 40 } });
+      expect(bad).toMatchObject({ id: 7, ok: false });
+    });
+  });
+
+  it('extractEventIds finds notes, rests and chords only', () => {
+    expect(extractEventIds('<g id="a" class="note"></g><g id="b" class="rest"></g><g id="c" class="stem"></g><g id="d" class="chord">')).toEqual(['a', 'b', 'd']);
+  });
+});
+
+describe('ScoreRenderer caching', () => {
+  it('serves repeat renders from cache and de-duplicates concurrent requests', async () => {
+    const { backend, state } = countingBackend();
+    const renderer = new ScoreRenderer(backend);
+    const score = choir();
+    const [a, b] = await Promise.all([renderer.render(score), renderer.render(score)]);
+    expect(state.calls).toBe(1);
+    expect(a.key).toBe(b.key);
+    const again = await renderer.render(score);
+    expect(again).toMatchObject({ fromCache: true, ms: 0 });
+    expect(state.calls).toBe(1);
+    await renderer.render(score, { pageWidth: 1500, scale: 46 });
+    expect(state.calls).toBe(2); // different options = different cache entry
+  });
+
+  it('caches proposal previews, so switching between options is instant after the first render', async () => {
+    const { backend, state } = countingBackend();
+    const renderer = new ScoreRenderer(backend);
+    const doc = new ScoreDocument(choir());
+    const store = new ProposalStore(doc);
+    const range = { fromMeasure: 4, toMeasure: 5, staves: [{ part: 'S1', staff: 0 }] };
+    const text = serializeNotation(doc.score, range).replace(/^m5\nS1: .*$/m, 'm5\nS1: D5h{-} F#5h{-ri}');
+    const r = applyNotation(doc.score, text, { nextId: createSequentialIds(9000), range });
+    const p = store.add({ id: 'A', title: 'A', range, commands: r.commands });
+    await renderer.render(doc.score);
+    await renderer.render(p.preview);
+    expect(state.calls).toBe(2);
+    expect((await renderer.render(p.preview)).fromCache).toBe(true);
+    expect((await renderer.render(doc.score)).fromCache).toBe(true);
+    expect(state.calls).toBe(2);
+  });
+
+  it('renders a focus slice (fewer parts and bars) much smaller than the full score', async () => {
+    const renderer = new ScoreRenderer(countingBackend().backend);
+    const score = choir();
+    const full = await renderer.render(score);
+    const focus = await renderer.renderSlice(score, { fromMeasure: 3, toMeasure: 6, parts: ['S1', 'S2', 'A1', 'PNO'] });
+    expect(focus.svg.length).toBeLessThan(full.svg.length / 2);
+    expect(focus.eventIds).toContain('m5-S1-1');
+    expect(focus.eventIds).not.toContain('m1-S1-1');
+  });
+
+  it('propagates render failures and does not cache them', async () => {
+    let calls = 0;
+    const failing: RenderBackend = { async render(req) { calls++; return { id: req.id, ok: false, error: 'boom' }; } };
+    const renderer = new ScoreRenderer(failing);
+    await expect(renderer.renderXml('<x/>', { pageWidth: 1, scale: 1 })).rejects.toThrow('Render failed: boom');
+    await expect(renderer.renderXml('<x/>', { pageWidth: 1, scale: 1 })).rejects.toThrow('boom');
+    expect(calls).toBe(2);
+  });
+});
+
+describe('WorkerBackend', () => {
+  function fakeWorker(): WorkerLike & { crash(): void } {
+    const w: WorkerLike & { crash(): void } = {
+      onmessage: null,
+      onerror: null,
+      terminate() {},
+      postMessage(req) {
+        const res = handleRenderRequest(engine, req);
+        queueMicrotask(() => w.onmessage?.({ data: res }));
+      },
+      crash() {
+        w.onerror?.({ message: 'kaboom' });
+      },
+    };
+    return w;
+  }
+
+  it('matches responses to requests by id', async () => {
+    const backend = new WorkerBackend(fakeWorker());
+    const renderer = new ScoreRenderer(backend);
+    const r = await renderer.render(choir());
+    expect(r.pageCount).toBe(1);
+  });
+
+  it('rejects pending requests if the worker crashes or is disposed', async () => {
+    const w = fakeWorker();
+    w.postMessage = () => {}; // never answers
+    const backend = new WorkerBackend(w);
+    const p1 = backend.render({ id: 1, xml: '', options: { pageWidth: 1, scale: 1 } });
+    w.crash();
+    await expect(p1).rejects.toThrow('Render worker crashed: kaboom');
+    const p2 = backend.render({ id: 2, xml: '', options: { pageWidth: 1, scale: 1 } });
+    backend.dispose();
+    await expect(p2).rejects.toThrow('disposed');
+  });
+});
