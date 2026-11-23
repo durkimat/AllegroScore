@@ -53,6 +53,20 @@ describe('HttpProvider', () => {
     expect(t).toContain('duration 3 beats');
     expect(t).toContain('old');
   });
+  it('asks once more, for less, when a reply is cut off', async () => {
+    const bodies: { messages: { content: string }[] }[] = [];
+    let n = 0;
+    const f = (async (_u: unknown, init: { body: string }) => {
+      bodies.push(JSON.parse(init.body));
+      return new Response(JSON.stringify({ choices: [{ message: { content: ++n === 1 ? '{"message":"cut' : JSON.stringify(reply) }, finish_reason: n === 1 ? 'length' : 'stop' }] }));
+    }) as unknown as typeof fetch;
+    const r = await make(f).ask({ task: 't', notation: 'n' });
+    expect(r.options).toHaveLength(1);
+    expect(bodies).toHaveLength(2);
+    expect(bodies[1]!.messages[1]!.content).toContain('at most 2 options');
+    expect(bodies[0]!.messages[1]!.content).not.toContain('at most 2 options');
+  });
+
   it('explains HTTP errors, empty replies and cut-off replies', async () => {
     await expect(make(fakeFetch('oops', 500)).ask({ task: 't', notation: 'n' })).rejects.toThrow(/answered 500/);
     await expect(make(fakeFetch('', 200, 'length')).ask({ task: 't', notation: 'n' })).rejects.toThrow(/ran out of room/);

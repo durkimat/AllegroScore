@@ -115,6 +115,16 @@ export class HttpProvider implements ProfProvider {
   constructor(private readonly o: HttpProviderOptions) {}
 
   async ask(request: ProfRequest): Promise<ProfReply> {
+    try {
+      return await this.#askOnce(request, false);
+    } catch (e) {
+      // Some free routes cut replies off (or return nothing) when the model thinks for long: ask once more, for less.
+      if (/cut off|ran out of room|returned nothing/.test((e as Error).message)) return this.#askOnce(request, true);
+      throw e;
+    }
+  }
+
+  async #askOnce(request: ProfRequest, shorter: boolean): Promise<ProfReply> {
     const f = this.o.fetch ?? fetch;
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), this.o.timeoutMs ?? 240_000);
@@ -126,7 +136,7 @@ export class HttpProvider implements ProfProvider {
           model: this.o.model,
           max_tokens: this.o.maxTokens ?? 8000,
           temperature: this.o.temperature ?? 0.7,
-          messages: [{ role: 'system', content: PROF_SYSTEM_PROMPT }, { role: 'user', content: buildUserPrompt(request) }],
+          messages: [{ role: 'system', content: PROF_SYSTEM_PROMPT }, { role: 'user', content: buildUserPrompt(request) + (shorter ? '\n\nYour previous reply was cut off. Reply again with at most 2 options, one short sentence of explanation each, and no extra commentary.' : '') }],
         }),
         signal: ctrl.signal,
       });
