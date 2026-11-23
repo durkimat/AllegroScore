@@ -1,16 +1,19 @@
 import { addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
-  ProposalStore, ScoreDocument, accidentalAlter, createRandomIds, createSequentialIds, deleteToRest, eventTicks, keyAlter, keyAt, locateEvent,
-  normalizeSelection, parseMusicXml, pitchAtStaffPosition, placeEvent, setEventDuration, stepPitch, voiceKey,
+  ProposalStore, ScoreDocument, accidentalAlter, appendMeasures, createRandomIds, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
+  locateEvent, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
+  setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
-import type { AccidentalChoice, Command, Dots, DurationBase, Score, Selection } from '@allegroscore/core';
+import type { AccidentalChoice, Articulation, Command, Dots, Dynamic, DurationBase, Score, ScoreEvent, Selection } from '@allegroscore/core';
 import { ScoreRenderer, WorkerBackend, wrapWorker } from '@allegroscore/render';
 import choirXml from '../../core/fixtures/choir-gloria.musicxml?raw';
 
 export type ViewMode = 'full' | 'focus';
 export type Level = 'learn' | 'compose';
-export type Tool = 'select' | 'note' | 'rest';
+export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
+export type TupletChoice = 3 | 5 | 6;
+const TUPLET_RATIO = { 3: { actual: 3, normal: 2 }, 5: { actual: 5, normal: 4 }, 6: { actual: 6, normal: 4 } } as const;
 
 /** Where a pointer landed on a staff, as the editor sees it. */
 export interface EntryTarget {
@@ -47,6 +50,16 @@ export class AppModel {
   entryDots: Dots = 0;
   entryAccidental: AccidentalChoice = '';
   selectedEventId: string | null = null;
+  /** If set, the selection is the run of notes from `selectedEventId` to this one (same voice). */
+  rangeEndId: string | null = null;
+  voice = 1;
+  /** In the Note tool, clicking a note adds/removes a pitch in its chord instead of replacing it. */
+  chordMode = false;
+  /** In the Note/Rest tools, clicking creates a tuplet group of this many notes. */
+  tuplet: TupletChoice | null = null;
+  lyricVerse = 1;
+  /** The note whose lyric is being typed (Lyrics tool). */
+  lyricEditId: string | null = null;
   /** A short message about the last edit that did not work (shown in the status bar). */
   notice: string | null = null;
   /** Changes with every new notice so the UI can restart its fade-out. */
@@ -124,11 +137,16 @@ export class AppModel {
 
   setTool(tool: Tool): void {
     this.tool = tool;
-    if (tool !== 'select') this.selectedEventId = null;
+    if (tool === 'note' || tool === 'rest') {
+      this.selectedEventId = null;
+      this.rangeEndId = null;
+    }
+    if (tool !== 'lyrics') this.lyricEditId = null;
     this.notice = null;
     this.#bump();
   }
   selectEvent(id: string | null): void {
+    this.rangeEndId = null;
     this.selectedEventId = id && locateEvent(this.doc.score, id) ? id : null;
     this.#bump();
     if (this.selectedEventId && this.tool === 'select') {
@@ -183,28 +201,160 @@ export class AppModel {
     this.#edit(() => { this.#guardPreview(); this.doc.execute(deleteToRest(this.doc.score, id), 'Delete note'); });
   }
 
-  /** Places a note or rest where the pointer landed, then selects it so it can be nudged. */
+  setVoice(v: number): void {
+    this.voice = v;
+    this.#bump();
+  }
+  toggleChordMode(): void {
+    this.chordMode = !this.chordMode;
+    this.#bump();
+  }
+  setTuplet(n: TupletChoice | null): void {
+    this.tuplet = this.tuplet === n ? null : n;
+    this.#bump();
+  }
+
+  /** The event starting at `startTicks` in a voice-measure, if any. */
+  #eventAt(score: Score, measure: number, key: string, startTicks: number): ScoreEvent | undefined {
+    let at = 0;
+    for (const e of score.measures[measure]?.voices[key] ?? []) {
+      if (at === startTicks) return e;
+      at += eventTicks(e);
+    }
+    return undefined;
+  }
+
+  /**
+   * Handles a click/tap in the Note or Rest tool:
+   * on a tuplet slot it fills the slot; with chord mode on a note it adds/removes a chord pitch; with a tuplet chosen it creates a tuplet group;
+   * otherwise it places a note/rest (splitting at barlines with ties, adding bars as needed). The result is selected so it can be nudged.
+   */
   placeAt(t: EntryTarget): void {
     this.#edit(() => {
       this.#guardPreview();
       const score = this.doc.score;
       const part = score.parts.find((p) => p.id === t.part)!;
       const clef = part.staves[t.staff]!.clef;
-      const pitches = this.tool === 'rest' ? [] : [pitchAtStaffPosition(clef, t.halfSpaces, keyAt(score, t.measure), this.entryAccidental)];
+      const pitch = this.tool === 'rest' ? undefined : pitchAtStaffPosition(clef, t.halfSpaces, keyAt(score, t.measure), this.entryAccidental);
       const measureId = score.measures[t.measure]!.id;
-      const voice = { part: t.part, staff: t.staff, voice: 1 };
-      const cmd: Command = placeEvent(score, { measureId, voice, startTicks: t.startTicks, duration: { base: this.entryDuration, dots: this.entryDots }, pitches }, this.nextId);
-      this.doc.execute(cmd);
-      // Select what we just placed.
-      let at = 0;
-      for (const e of this.doc.score.measures[t.measure]!.voices[voiceKey(voice)] ?? []) {
-        if (at === t.startTicks) {
-          this.selectedEventId = e.id;
-          break;
-        }
-        at += eventTicks(e);
+      const voice = { part: t.part, staff: t.staff, voice: this.voice };
+      const key = voiceKey(voice);
+      const hit = this.#eventAt(score, t.measure, key, t.startTicks);
+
+      if (hit?.tuplet) {
+        this.doc.execute(setTupletSlot(score, hit.id, pitch ? [pitch] : []));
+        this.selectedEventId = hit.id;
+        return;
       }
+      if (this.chordMode && pitch && hit && hit.pitches.length > 0) {
+        this.doc.execute(toggleChordPitch(score, hit.id, pitch));
+        this.selectedEventId = hit.id;
+        return;
+      }
+      let cmd: Command;
+      if (this.tuplet) {
+        cmd = placeTuplet(score, { measureId, voice, startTicks: t.startTicks, written: { base: this.entryDuration, dots: 0 }, ratio: TUPLET_RATIO[this.tuplet], firstPitches: pitch ? [pitch] : [] }, this.nextId);
+      } else {
+        cmd = placeEventAcross(score, { measureId, voice, startTicks: t.startTicks, duration: { base: this.entryDuration, dots: this.entryDots }, pitches: pitch ? [pitch] : [], extendScore: true }, this.nextId);
+      }
+      this.doc.execute(cmd);
+      this.selectedEventId = this.#eventAt(this.doc.score, t.measure, key, t.startTicks)?.id ?? null;
+      this.rangeEndId = null;
     });
+  }
+
+  /* ---------- marks, ties, bars, tuplets (act on the selection, in any tool) ---------- */
+
+  #onSelected(make: (score: Score, id: string) => Command): void {
+    const id = this.selectedEventId;
+    if (!id) {
+      this.notice = 'Select a note first.';
+      this.noticeSeq++;
+      this.#bump();
+      return;
+    }
+    this.#edit(() => {
+      this.#guardPreview();
+      this.doc.execute(make(this.doc.score, id));
+    });
+  }
+  tie(): void {
+    this.#onSelected((s, id) => toggleTie(s, id));
+  }
+  addBar(): void {
+    this.#edit(() => this.doc.execute(appendMeasures(1, this.nextId), 'Add bar'));
+  }
+  dynamic(d: Dynamic): void {
+    this.#onSelected((s, id) => setDynamic(s, id, locateEvent(s, id)!.event.dynamic === d ? null : d));
+  }
+  articulate(a: Articulation): void {
+    this.#onSelected((s, id) => toggleArticulation(s, id, a));
+  }
+  /** Hairpin from the selected note; with a range selected it ends on the last note of the range. */
+  hairpin(kind: 'cresc' | 'dim'): void {
+    this.#onSelected((s, id) => {
+      const cur = locateEvent(s, id)!.event;
+      if (cur.hairpin === kind) return setHairpin(s, id, null);
+      const first = setHairpin(s, id, kind);
+      if (!this.rangeEndId) return first;
+      const end = eventsBetween(s, id, this.rangeEndId).at(-1)!;
+      return { type: 'batch', label: 'Add hairpin', commands: [first, setHairpin(s, end.id, 'stop')] };
+    });
+  }
+  /** Slur across the selected range, or from the selected note to the next note. */
+  slur(): void {
+    this.#onSelected((s, id) => {
+      const to = this.rangeEndId ?? nextSingableEvent(s, id)?.id;
+      if (!to) throw new Error('There is no following note to slur to.');
+      return toggleSlur(s, id, to);
+    });
+  }
+  /** Shift-click a second note in the same voice to select the run between them. */
+  extendEventRange(id: string): void {
+    const anchor = this.selectedEventId;
+    if (!anchor) return this.selectEvent(id);
+    try {
+      eventsBetween(this.doc.score, anchor, id);
+      this.rangeEndId = id === anchor ? null : id;
+      this.notice = null;
+    } catch (e) {
+      this.notice = (e as Error).message;
+      this.noticeSeq++;
+    }
+    this.#bump();
+  }
+  removeSelectedTuplet(): void {
+    this.#onSelected((s, id) => removeTuplet(s, id, this.nextId));
+  }
+
+  /* ---------- lyrics (Lyrics tool) ---------- */
+
+  startLyric(id: string | null): void {
+    this.lyricEditId = id && locateEvent(this.doc.score, id)?.event.pitches.length ? id : null;
+    if (id && !this.lyricEditId) {
+      this.notice = 'Lyrics go on notes, not rests.';
+      this.noticeSeq++;
+    }
+    this.#bump();
+  }
+  /** Saves the typed syllable; `advance` moves the editor to the next note (Space or a trailing hyphen), otherwise it closes. */
+  commitLyric(raw: string, advance: boolean): void {
+    const id = this.lyricEditId;
+    if (!id) return;
+    let next: string | undefined;
+    const ok = this.#edit(() => {
+      const r = enterLyric(this.doc.score, id, this.lyricVerse, raw);
+      this.doc.execute(r.command, 'Edit lyric');
+      next = r.next;
+    });
+    if (ok) {
+      this.lyricEditId = advance ? (next ?? null) : null;
+      this.#bump();
+    }
+  }
+  cancelLyric(): void {
+    this.lyricEditId = null;
+    this.#bump();
   }
 
   async ask(task: string): Promise<void> {

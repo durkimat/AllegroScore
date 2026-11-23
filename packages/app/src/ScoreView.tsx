@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { eventTicks, pitchToString, pitchAtStaffPosition, keyAt, sliceScore, voiceKey } from '@allegroscore/core';
+import { eventTicks, eventsBetween, keyAt, lyricToInput, locateEvent, parseVoiceKey, pitchAtStaffPosition, pitchToString, sliceScore } from '@allegroscore/core';
 import type { Score, Selection, StaffRef } from '@allegroscore/core';
 import { DEFAULT_RENDER_OPTIONS, FOCUS_RENDER_OPTIONS } from '@allegroscore/render';
 import type { RenderedScore } from '@allegroscore/render';
@@ -7,6 +7,7 @@ import type { AppModel, EntryTarget } from './model';
 
 interface EventBox {
   id: string;
+  voice: number;
   /** Start of the event within its bar, in ticks. */
   start: number;
   cx: number;
@@ -122,14 +123,18 @@ export function ScoreView({ model }: { model: AppModel }) {
         const bottom = Math.max(...lines);
         const spacing = lines.length === 5 ? (bottom - top) / 4 : 90;
         const events: EventBox[] = [];
-        let start = 0;
-        for (const e of displayed.measures[measureIndex]?.voices[voiceKey({ part: staff.part, staff: staff.staff, voice: 1 })] ?? []) {
-          const el = host.querySelector(`[id="${CSS.escape(e.id)}"]`) as SVGGraphicsElement | null;
-          if (el) {
-            const b = el.getBBox();
-            events.push({ id: e.id, start, cx: b.x + b.width / 2, halfW: b.width / 2 });
+        for (const [key, list] of Object.entries(displayed.measures[measureIndex]?.voices ?? {})) {
+          const ref = parseVoiceKey(key);
+          if (ref.part !== staff.part || ref.staff !== staff.staff) continue;
+          let start = 0;
+          for (const e of list) {
+            const el = host.querySelector(`[id="${CSS.escape(e.id)}"]`) as SVGGraphicsElement | null;
+            if (el) {
+              const b = el.getBBox();
+              events.push({ id: e.id, voice: ref.voice, start, cx: b.x + b.width / 2, halfW: b.width / 2 });
+            }
+            start += eventTicks(e);
           }
-          start += eventTicks(e);
         }
         cells.current.push({
           measure: measureIndex, staffIndex: si, staff,
@@ -142,7 +147,17 @@ export function ScoreView({ model }: { model: AppModel }) {
     for (const p of model.proposals.visible) {
       for (const id of [...p.diff.changed, ...p.diff.added]) host.querySelector(`[id="${CSS.escape(id)}"]`)?.classList.add(`prop-${p.slot}`);
     }
-    if (model.selectedEventId) host.querySelector(`[id="${CSS.escape(model.selectedEventId)}"]`)?.classList.add('ev-selected');
+    if (model.selectedEventId) {
+      let ids = [model.selectedEventId];
+      if (model.rangeEndId) {
+        try {
+          ids = eventsBetween(displayed, model.selectedEventId, model.rangeEndId).map((e) => e.id);
+        } catch {
+          ids = [model.selectedEventId]; // the range no longer exists (the score changed): fall back to the single note
+        }
+      }
+      for (const id of ids) host.querySelector(`[id="${CSS.escape(id)}"]`)?.classList.add('ev-selected');
+    }
 
     const inSel = cells.current.filter(
       (c) => c.measure >= sel.fromMeasure && c.measure <= sel.toMeasure && sel.staves.some((s) => s.part === c.staff.part && s.staff === c.staff.staff),
@@ -169,7 +184,7 @@ export function ScoreView({ model }: { model: AppModel }) {
         }
       }
     }
-  }, [rendered, sel, model.proposals.visible, model.selectedEventId, model]);
+  }, [rendered, sel, model.proposals.visible, model.selectedEventId, model.rangeEndId, model]);
 
   useEffect(() => {
     wantScroll.current = true;
@@ -204,7 +219,7 @@ export function ScoreView({ model }: { model: AppModel }) {
     const { cell, p } = hit;
     const halfSpaces = Math.max(-10, Math.min(18, Math.round((cell.bottomLine - p.y) / (cell.spacing / 2))));
     let target: EventBox | undefined;
-    for (const ev of cell.events) if (!target || Math.abs(ev.cx - p.x) < Math.abs(target.cx - p.x)) target = ev;
+    for (const ev of cell.events) if (ev.voice === model.voice && (!target || Math.abs(ev.cx - p.x) < Math.abs(target.cx - p.x))) target = ev;
     return { part: cell.staff.part, staff: cell.staff.staff, measure: cell.measure, startTicks: target?.start ?? 0, halfSpaces };
   }
 
@@ -245,6 +260,13 @@ export function ScoreView({ model }: { model: AppModel }) {
       if (t) model.placeAt(t);
       return;
     }
+    if (model.tool === 'lyrics') {
+      const hitL = locate(e);
+      if (!hitL) return;
+      const near = hitL.cell.events.filter((x) => Math.abs(x.cx - hitL.p.x) <= x.halfW).sort((a, b) => Math.abs(a.cx - hitL.p.x) - Math.abs(b.cx - hitL.p.x))[0];
+      model.startLyric(near?.id ?? null);
+      return;
+    }
     // Select tool: pick the event under the pointer (walk up from the click target to an element whose id is an event), and the bar.
     const hit = locate(e);
     if (!hit) return;
@@ -263,6 +285,10 @@ export function ScoreView({ model }: { model: AppModel }) {
       const near = hit.cell.events.filter((x) => Math.abs(x.cx - hit.p.x) <= x.halfW).sort((a, b) => Math.abs(a.cx - hit.p.x) - Math.abs(b.cx - hit.p.x))[0];
       picked = near?.id ?? null;
     }
+    if (e.shiftKey && picked && model.selectedEventId) {
+      model.extendEventRange(picked);
+      return;
+    }
     model.selectEvent(picked);
     const c = hit.cell;
     if (e.shiftKey) {
@@ -277,11 +303,66 @@ export function ScoreView({ model }: { model: AppModel }) {
     }
   }
 
+  // Lyric editor: an input placed just under the note being edited, inside the scrolling area so it moves with the score.
+  const [lyricBox, setLyricBox] = useState<{ left: number; top: number; value: string } | null>(null);
+  useLayoutEffect(() => {
+    const id = model.lyricEditId;
+    const host = sheetRef.current;
+    const sc = scoreRef.current;
+    if (!id || !host || !sc || !rendered) {
+      setLyricBox(null);
+      return;
+    }
+    const el = host.querySelector(`[id="${CSS.escape(id)}"]`);
+    if (!el) {
+      setLyricBox(null);
+      return;
+    }
+    const r = el.getBoundingClientRect();
+    const c = sc.getBoundingClientRect();
+    const loc = locateEvent(displayed, id);
+    setLyricBox({
+      left: r.left - c.left + sc.scrollLeft - 8,
+      top: r.bottom - c.top + sc.scrollTop + 4,
+      value: lyricToInput(loc?.event.lyrics[model.lyricVerse]),
+    });
+    // keep the note in view as editing moves along the line
+    if (r.right > c.right - 40 || r.left < c.left + 40) sc.scrollTo({ left: Math.max(0, r.left - c.left + sc.scrollLeft - c.width / 3), behavior: 'smooth' });
+  }, [model.lyricEditId, rendered, model.lyricVerse, displayed, model]);
+
   return (
     <div className="score" ref={scoreRef} data-testid="score" data-tool={model.tool}>
       {error && <div className="render-error">Could not render: {error}</div>}
       {!rendered && !error && <div className="loading">Laying out the score…</div>}
       <div className="sheet" ref={sheetRef} onClick={onClick} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} />
+      {lyricBox && (
+        <div className="lyric-editor" style={{ left: lyricBox.left, top: lyricBox.top }}>
+          <input
+            key={model.lyricEditId}
+            data-testid="lyric-input"
+            autoFocus
+            defaultValue={lyricBox.value}
+            aria-label="Syllable (Space or - for the next note, Enter to finish, _ to extend)"
+            onKeyDown={(e) => {
+              const value = e.currentTarget.value;
+              if (e.key === ' ') {
+                e.preventDefault();
+                model.commitLyric(value, true);
+              } else if (e.key === '-' && value.length > 0 && !value.endsWith('-')) {
+                e.preventDefault();
+                model.commitLyric(`${value}-`, true);
+              } else if (e.key === 'Enter') {
+                e.preventDefault();
+                model.commitLyric(value, false);
+              } else if (e.key === 'Escape') {
+                e.preventDefault();
+                model.cancelLyric();
+              }
+            }}
+          />
+          <button className="btn small" aria-label="Next note" onClick={(e) => model.commitLyric((e.currentTarget.previousSibling as HTMLInputElement).value, true)}>▶</button>
+        </div>
+      )}
     </div>
   );
 }

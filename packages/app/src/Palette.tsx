@@ -1,5 +1,6 @@
-import type { DurationBase } from '@allegroscore/core';
-import type { AppModel } from './model';
+import { useState } from 'react';
+import type { Articulation, Dynamic, DurationBase } from '@allegroscore/core';
+import type { AppModel, Tool } from './model';
 
 const SV = (inner: string) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: inner }} />
@@ -14,24 +15,43 @@ const ICON = {
   eighth: SV('<ellipse cx="9" cy="17" rx="4.5" ry="3" fill="currentColor"/><path d="M13.5 17V4c0 4 5 4 5 9"/>'),
   '16th': SV('<ellipse cx="8" cy="18" rx="4" ry="2.7" fill="currentColor"/><path d="M12 18V4c0 3.5 5 3.5 5 8M12 9c0 3.5 5 3.5 5 8"/>'),
   '32nd': SV('<ellipse cx="7.5" cy="19" rx="3.6" ry="2.4" fill="currentColor"/><path d="M11 19V3c0 3 5 3 5 7M11 8c0 3 5 3 5 7M11 13c0 3 5 3 5 7"/>'),
+  tie: SV('<path d="M3 9c3 9 15 9 18 0"/>'),
+  slur: SV('<path d="M3 16C8 4 16 4 21 16"/>'),
+  chord: SV('<ellipse cx="8" cy="18" rx="3.6" ry="2.4" fill="currentColor"/><ellipse cx="8" cy="11" rx="3.6" ry="2.4" fill="currentColor"/><path d="M11.6 18V4"/>'),
+  lyrics: <span className="glyph small">Aa</span>,
 };
 
 const DURATIONS: DurationBase[] = ['whole', 'half', 'quarter', 'eighth', '16th', '32nd'];
+const DYNAMICS: Dynamic[] = ['pp', 'p', 'mp', 'mf', 'f', 'ff'];
+const ARTICULATION_BUTTONS: [Articulation, string, string][] = [
+  ['staccato', '·', 'Staccato'], ['accent', '>', 'Accent'], ['tenuto', '–', 'Tenuto'], ['marcato', '^', 'Marcato'], ['fermata', '𝄐', 'Fermata'],
+];
 
 /** Note-entry palette: a vertical rail on desktop, a scrolling bar at the bottom on phones (see styles.css). */
 export function Palette({ model }: { model: AppModel }) {
+  const [tab, setTab] = useState<'notes' | 'marks'>('notes');
   const sel = model.selectedEvent;
   const hasNote = Boolean(sel && sel.pitches.length > 0);
+  const hasSel = Boolean(sel);
   const btn = (key: string, label: string, on: boolean, onClick: () => void, content: React.ReactNode, disabled = false) => (
     <button key={key} className={on ? 'on' : ''} title={label} aria-label={label} aria-pressed={on} disabled={disabled} data-testid={`pal-${key}`} onClick={onClick}>
       {content}
     </button>
   );
+  const tool = (t: Tool, label: string, content: React.ReactNode) => btn(t, label, model.tool === t, () => model.setTool(t), content);
+  const text = (s: string, italic = false) => <span className={`glyph small${italic ? ' italic' : ''}`}>{s}</span>;
+
   return (
     <nav className="palette" aria-label="Note entry">
-      {btn('select', 'Select', model.tool === 'select', () => model.setTool('select'), ICON.select)}
-      {btn('note', 'Enter notes', model.tool === 'note', () => model.setTool('note'), ICON.note)}
-      {btn('rest', 'Enter rests', model.tool === 'rest', () => model.setTool('rest'), ICON.rest)}
+      <div className="tabs" role="tablist">
+        <button role="tab" aria-selected={tab === 'notes'} className={tab === 'notes' ? 'on' : ''} data-testid="pal-tab-notes" onClick={() => setTab('notes')}>Notes</button>
+        <button role="tab" aria-selected={tab === 'marks'} className={tab === 'marks' ? 'on' : ''} data-testid="pal-tab-marks" onClick={() => setTab('marks')}>Marks</button>
+      </div>
+      {tab === 'notes' && <>
+      {tool('select', 'Select', ICON.select)}
+      {tool('note', 'Enter notes', ICON.note)}
+      {tool('rest', 'Enter rests', ICON.rest)}
+      {tool('lyrics', 'Type lyrics', ICON.lyrics)}
       <hr />
       {DURATIONS.map((d) => btn(d, `${d} note`, model.entryDuration === d, () => model.setEntryDuration(d), ICON[d]))}
       {btn('dot', 'Dotted', model.entryDots === 1, () => model.toggleDot(), <span className="glyph">.</span>)}
@@ -40,9 +60,28 @@ export function Palette({ model }: { model: AppModel }) {
       {btn('flat', 'Flat', model.entryAccidental === 'b', () => model.setAccidental('b'), <span className="glyph">♭</span>)}
       {btn('natural', 'Natural', model.entryAccidental === 'n', () => model.setAccidental('n'), <span className="glyph">♮</span>)}
       <hr />
+      {btn('voice1', 'Voice 1', model.voice === 1, () => model.setVoice(1), text('1'))}
+      {btn('voice2', 'Voice 2', model.voice === 2, () => model.setVoice(2), text('2'))}
+      {btn('chord', 'Chord: add or remove a note in a chord', model.chordMode, () => model.toggleChordMode(), ICON.chord)}
+      {([3, 5, 6] as const).map((n) => btn(`tuplet${n}`, `Tuplet ${n}`, model.tuplet === n, () => model.setTuplet(n), text(String(n), true)))}
+      <hr />
       {btn('up', 'Move up a step', false, () => model.stepSelected(1), <span className="glyph">▲</span>, !hasNote)}
       {btn('down', 'Move down a step', false, () => model.stepSelected(-1), <span className="glyph">▼</span>, !hasNote)}
-      {btn('delete', 'Delete (becomes a rest)', false, () => model.deleteSelected(), <span className="glyph">⌫</span>, !sel)}
+      {btn('delete', 'Delete (becomes a rest)', false, () => model.deleteSelected(), <span className="glyph">⌫</span>, !hasSel)}
+      {btn('untuplet', 'Remove tuplet', false, () => model.removeSelectedTuplet(), text('3×'), !sel?.tuplet)}
+      <hr />
+      {btn('addbar', 'Add a bar at the end', false, () => model.addBar(), text('+ bar'))}
+      </>}
+      {tab === 'marks' && <>
+      {btn('tie', 'Tie to next note', Boolean(sel?.tieToNext), () => model.tie(), ICON.tie, !hasNote)}
+      {btn('slur', 'Slur (select a second note with shift-click for a longer slur)', Boolean(sel?.slurStart), () => model.slur(), ICON.slur, !hasNote)}
+      {btn('cresc', 'Crescendo hairpin', sel?.hairpin === 'cresc', () => model.hairpin('cresc'), <span className="glyph small">&lt;</span>, !hasNote)}
+      {btn('dim', 'Diminuendo hairpin', sel?.hairpin === 'dim', () => model.hairpin('dim'), <span className="glyph small">&gt;</span>, !hasNote)}
+      <hr />
+      {DYNAMICS.map((d) => btn(`dyn-${d}`, `Dynamic ${d}`, sel?.dynamic === d, () => model.dynamic(d), text(d, true), !hasNote))}
+      <hr />
+      {ARTICULATION_BUTTONS.map(([a, glyph, label]) => btn(`art-${a}`, label, sel?.articulations?.includes(a) ?? false, () => model.articulate(a), text(glyph), !hasNote))}
+      </>}
     </nav>
   );
 }

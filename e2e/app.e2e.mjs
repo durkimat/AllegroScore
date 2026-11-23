@@ -127,6 +127,104 @@ let steps = 0;
 while (await p.evaluate(() => __model.doc.canUndo) && steps < 12) { await p.getByTestId('undo').click(); steps++; }
 check('undo restores the original bar', JSON.stringify(await bar3()) === JSON.stringify(original), `${steps} undo steps`);
 
+// ---------- Composition features (desktop) ----------
+p = await open({ viewport: { width: 1440, height: 900 } });
+await p.waitForSelector('.sheet svg', { timeout: 30000 });
+const waitIdle = () => p.waitForTimeout(350);
+// point on the staff row of an event at a given half-space height, at the event's x (scrolls it into view first)
+const onEvent = (id, hs, head = false) => p.evaluate(({ id, hs, head }) => {
+  const el = document.getElementById(id); el.scrollIntoView({ block: 'center', inline: 'center' });
+  const svg = document.querySelector('.sheet svg'); const margin = svg.querySelector('g.page-margin');
+  const st = el.closest('g.staff');
+  const ys = [...st.querySelectorAll(':scope > path')].slice(0, 5).map((q) => +/^M\s*[-\d.]+[ ,]+([-\d.]+)/.exec(q.getAttribute('d'))[1]);
+  const bottom = Math.max(...ys), top = Math.min(...ys), sp = (bottom - top) / 4;
+  const box = (head ? el.querySelector('.notehead') ?? el : el).getBBox();
+  const pt = svg.createSVGPoint(); pt.x = box.x + box.width / 2; pt.y = head ? box.y + box.height / 2 : bottom - (hs * sp) / 2;
+  const sc = pt.matrixTransform(margin.getScreenCTM()); return { x: sc.x, y: sc.y };
+}, { id, hs, head });
+// point inside an empty bar's staff (bar index, staff index) at a half-space height
+const inBar = (bar, staff, hs) => p.evaluate(({ bar, staff, hs }) => {
+  const svg = document.querySelector('.sheet svg'); const margin = svg.querySelector('g.page-margin');
+  const st = svg.querySelectorAll('g.measure')[bar].querySelectorAll(':scope > g.staff')[staff]; st.scrollIntoView({ block: 'center', inline: 'center' });
+  const ys = [...st.querySelectorAll(':scope > path')].slice(0, 5).map((q) => +/^M\s*[-\d.]+[ ,]+([-\d.]+)/.exec(q.getAttribute('d'))[1]);
+  const bottom = Math.max(...ys), top = Math.min(...ys), sp = (bottom - top) / 4; const b = st.getBBox();
+  const pt = svg.createSVGPoint(); pt.x = b.x + b.width / 2; pt.y = bottom - (hs * sp) / 2;
+  const sc = pt.matrixTransform(margin.getScreenCTM()); return { x: sc.x, y: sc.y };
+}, { bar, staff, hs });
+const voiceEvents = (bar, key = 'S1:0:1') => p.evaluate(({ bar, key }) => (__model.doc.score.measures[bar]?.voices[key] ?? []).map((e) => ({ id: e.id, pitches: e.pitches.map((q) => q.step + q.octave), d: e.duration.base, tie: e.tieToNext, ly: e.lyrics, dyn: e.dynamic, art: e.articulations, slur: [!!e.slurStart, !!e.slurStop], tuplet: !!e.tuplet })), { bar, key });
+const clickAt = async (pt) => { await p.mouse.move(pt.x, pt.y); await p.mouse.click(pt.x, pt.y); await waitIdle(); };
+
+// Add bars
+await p.getByTestId('pal-addbar').click(); await p.getByTestId('pal-addbar').click(); await waitIdle();
+check('add bar twice gives 10 bars', (await p.evaluate(() => __model.doc.score.measures.length)) === 10);
+await p.getByTestId('pal-note').click(); await p.getByTestId('pal-quarter').click();
+await clickAt(await inBar(8, 0, 3));                                   // A4 at the start of bar 9
+let ev = await voiceEvents(8); await clickAt(await onEvent(ev[1].id, 4)); // B4 on the first rest
+ev = await voiceEvents(8); await clickAt(await onEvent(ev[2].id, 5));     // C5
+check('three quarter notes entered with the bar still full', (await voiceEvents(8)).map((e) => e.pitches.join('') || 'R').join(',') === 'A4,B4,C5,R');
+
+// A half note on beat 4 crosses the barline: split and tied
+await p.getByTestId('pal-half').click();
+ev = await voiceEvents(8); await clickAt(await onEvent(ev[3].id, 6));
+const b9 = await voiceEvents(8), b10 = await voiceEvents(9);
+check('note across the barline becomes two tied notes', b9.at(-1).tie === true && b9.at(-1).pitches.join('') === 'D5' && b10[0].pitches.join('') === 'D5' && b10[0].tie === false, JSON.stringify([b9.at(-1), b10[0]]));
+
+// Chord: shift-free chord mode adds a pitch to the first note
+await p.getByTestId('pal-quarter').click(); await p.getByTestId('pal-chord').click();
+await clickAt(await onEvent((await voiceEvents(8))[0].id, 5));
+check('chord mode adds a pitch to the existing note', (await voiceEvents(8))[0].pitches.join(',') === 'A4,C5');
+await p.getByTestId('pal-chord').click();
+
+// Second voice
+await p.getByTestId('pal-voice2').click();
+await clickAt(await inBar(8, 0, 0));
+check('voice 2 gets its own notes in the same staff', (await voiceEvents(8, 'S1:0:2')).length >= 2 && (await voiceEvents(8, 'S1:0:2'))[0].pitches.join('') === 'E4');
+await p.getByTestId('pal-voice1').click();
+
+// Lyrics typed from the keyboard
+await p.getByTestId('pal-lyrics').click();
+const notes = (await voiceEvents(8)).filter((e) => e.pitches.length > 0);
+await clickAt(await onEvent(notes[0].id, 0, true));
+await p.waitForSelector('[data-testid="lyric-input"]');
+await p.keyboard.type('Glo-'); await p.waitForFunction((id) => __model.lyricEditId === id, notes[1].id);
+await p.keyboard.type('ri-'); await p.waitForFunction((id) => __model.lyricEditId === id, notes[2].id);
+await p.keyboard.type('a '); await p.waitForFunction((id) => __model.lyricEditId === id, notes[3].id);
+await p.keyboard.type('in'); await p.keyboard.press('Enter'); await waitIdle();
+const sy = (await voiceEvents(8)).filter((e) => e.pitches.length > 0).map((e) => e.ly[1] ? `${e.ly[1].syllabic}:${e.ly[1].text}` : '-');
+check('typing "Glo- ri- a in" sets begin/middle/end/single and advances', sy.join(' ') === 'begin:Glo middle:ri end:a single:in', sy.join(' '));
+check('lyric editor closes after Enter', (await p.getByTestId('lyric-input').count()) === 0);
+
+// Marks on a selected note: dynamic, slur to next, staccato
+await p.getByTestId('pal-select').click();
+await clickAt(await onEvent(notes[1].id, 0, true));
+await p.getByTestId('pal-tab-marks').click();
+await p.getByTestId('pal-dyn-mf').click();
+await p.getByTestId('pal-slur').click();
+await p.getByTestId('pal-art-staccato').click();
+const marked = await voiceEvents(8);
+const nb = marked.filter((e) => e.pitches.length > 0);
+check('dynamic, slur and staccato applied to the selected note', nb[1].dyn === 'mf' && nb[1].slur[0] === true && nb[2].slur[1] === true && nb[1].art?.includes('staccato'), JSON.stringify(nb[1]));
+
+// Tie button: B4 -> next note is a different pitch, so it is refused with a reason
+await p.getByTestId('pal-tie').click();
+check('tie to a different pitch is refused with a reason', (await p.getByTestId('notice').textContent()).includes('same pitch'));
+
+// Tuplet: eighth triplet created over the quarter rest in bar 10
+await p.getByTestId('pal-tab-notes').click();
+await p.getByTestId('pal-note').click(); await p.getByTestId('pal-eighth').click(); await p.getByTestId('pal-tuplet3').click();
+const bar10 = await voiceEvents(9);
+await clickAt(await onEvent(bar10[1].id, 3));
+const tup = (await voiceEvents(9)).filter((e) => e.tuplet);
+check('tuplet creates a group of three with the first slot filled', tup.length === 3 && tup[0].pitches.length === 1 && tup[1].pitches.length === 0, JSON.stringify(tup));
+await p.getByTestId('pal-tuplet3').click();
+await clickAt(await onEvent(tup[1].id, 4));
+check('clicking a tuplet slot fills it', (await voiceEvents(9)).filter((e) => e.tuplet)[1].pitches.join('') === 'B4');
+
+// Everything is undoable, back to the original 8 bars
+let n = 0; while (await p.evaluate(() => __model.doc.canUndo) && n < 80) { await p.getByTestId('undo').click(); n++; }
+check('undo returns to the original 8-bar score', (await p.evaluate(() => __model.doc.score.measures.length)) === 8, `${n} undo steps`);
+console.log('browser errors (composition):', errs.length ? errs : 'none');
+
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });

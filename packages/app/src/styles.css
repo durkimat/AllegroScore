@@ -83,7 +83,7 @@ main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidd
 .ghost-head { fill: rgba(59,91,219,.45); stroke: #3b5bdb; stroke-width: 6; }
 .ghost-label { fill: #3b5bdb; font-family: system-ui, sans-serif; font-weight: 600; }
 .ev-selected, .ev-selected * { fill: #3b5bdb; stroke: #3b5bdb; }
-.notice { color: #b42318; margin-left: auto; }
+
   .palette { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 52px; z-index: 18; flex-direction: row; align-items: center; padding: 6px 8px; gap: 6px; overflow-x: auto; overflow-y: hidden; border-right: 0; border-top: 1px solid var(--line); }
   .palette button { width: 44px; height: 40px; border-color: var(--line); } .palette hr { width: 0; height: 28px; border: 0; border-left: 1px solid var(--line); margin: 0 2px; }
   .fab { bottom: 64px !important; }
@@ -91,3 +91,13 @@ main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidd
   .sheet { padding-bottom: 50%; }
   .sheet[data-view="full"] svg { width: 1100px; max-width: none; } .sheet[data-view="focus"] svg { width: 760px; max-width: none; }
 }
+
+.palette .glyph.small { font-size: 13px; font-weight: 600; } .palette .glyph.italic { font-family: Georgia, serif; font-style: italic; font-weight: 700; }
+.score { position: relative; }
+.lyric-editor { position: absolute; z-index: 12; display: flex; gap: 4px; align-items: center; }
+.lyric-editor input { width: 120px; border: 2px solid var(--accent); border-radius: 8px; padding: 4px 8px; font: 15px system-ui, sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.score[data-tool="lyrics"] .sheet { cursor: text; }
+
+.palette .tabs { display: flex; flex-direction: column; gap: 3px; width: 100%; align-items: center; flex: none; }
+.palette .tabs button { width: 44px; height: 24px; font-size: 11px; font-weight: 600; border: 1px solid var(--line); }
+@media (max-width: 700px) { .palette .tabs { flex-direction: row; width: auto; } .palette .tabs button { height: 40px; width: 54px; } }
