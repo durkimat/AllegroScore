@@ -40,6 +40,8 @@ const sameContent = (a: ParsedEvent, b: ScoreEvent): boolean =>
   a.tieToNext === b.tieToNext &&
   (a.articulations ?? []).join() === (b.articulations ?? []).join() &&
   a.dynamic === b.dynamic &&
+  a.text === b.text &&
+  a.pedal === b.pedal &&
   a.tuplet?.actual === b.tuplet?.actual &&
   a.tuplet?.normal === b.tuplet?.normal &&
   Boolean(a.tupletStart) === Boolean(b.tupletStart) &&
@@ -73,7 +75,9 @@ export function applyNotation(score: Score, text: string, options: ApplyNotation
       errors.push(`m${nm.number}: outside the selected range m${fromMeasure + 1}-m${toMeasure + 1}; do not change other bars`);
       continue;
     }
-    if (nm.key || nm.time || nm.tempo !== undefined) errors.push(`m${nm.number}: key, time and tempo changes are not allowed in a replacement`);
+    if (nm.key || nm.time || nm.tempo !== undefined || nm.tempoText !== undefined || nm.clefs || nm.repeatStart || nm.repeatEnd || nm.barline || nm.ending || nm.rehearsal !== undefined) {
+      errors.push(`m${nm.number}: key, time, tempo, clef, repeat, barline, ending and rehearsal changes are not allowed in a replacement`);
+    }
     const measure = score.measures[mi]!;
 
     for (const nv of nm.voices) {

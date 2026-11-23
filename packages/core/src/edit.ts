@@ -33,6 +33,25 @@ export function updateEvent(score: Score, eventId: string, patch: Partial<Record
   return label ? { type: 'batch', label, commands: [cmd] } : cmd;
 }
 
+function mustBeNote(e: ScoreEvent, what: string): void {
+  if (e.pitches.length === 0) throw new CommandError(`${what} can only go on a note, not a rest.`);
+}
+
+/* ---- text and pedal ---- */
+
+/** Sets (or clears, with null or empty) a word above a note, such as "dolce". */
+export function setEventText(score: Score, eventId: string, text: string | null): Command {
+  mustBeNote(mustLocate(score, eventId).event, 'Text');
+  const t = text?.trim();
+  if (t && /["<>]/.test(t)) throw new CommandError('Text cannot contain quotes or angle brackets.');
+  return updateEvent(score, eventId, { text: t ? t : undefined }, t ? 'Set text' : 'Remove text');
+}
+
+export function setPedal(score: Score, eventId: string, pedal: 'start' | 'stop' | 'change' | null): Command {
+  mustBeNote(mustLocate(score, eventId).event, 'A pedal mark');
+  return updateEvent(score, eventId, { pedal: pedal ?? undefined }, pedal ? 'Set pedal' : 'Remove pedal');
+}
+
 /* ---- chords ---- */
 
 const samePitch = (a: Pitch, b: Pitch): boolean => a.step === b.step && a.alter === b.alter && a.octave === b.octave;
@@ -49,9 +68,6 @@ export function toggleChordPitch(score: Score, eventId: string, pitch: Pitch): C
 
 /* ---- marks ---- */
 
-function mustBeNote(e: ScoreEvent, what: string): void {
-  if (e.pitches.length === 0) throw new CommandError(`${what} can only go on a note, not a rest.`);
-}
 
 export function setDynamic(score: Score, eventId: string, dynamic: Dynamic | null): Command {
   mustBeNote(mustLocate(score, eventId).event, 'A dynamic');

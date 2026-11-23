@@ -1,4 +1,4 @@
-import { ARTICULATION_MARK, eventTicks, keyAt, tempoAt, timeAt, voiceKey } from '../model';
+import { ARTICULATION_MARK, clefAt, eventTicks, keyAt, staffKey, tempoAt, timeAt, voiceKey } from '../model';
 import type { LyricSyllable, Score, ScoreEvent } from '../model';
 import { pitchToString } from '../pitch';
 import type { StaffRef } from '../selection';
@@ -31,10 +31,17 @@ export function lyricsToText(lyrics: Record<number, LyricSyllable>): string {
 }
 
 const HAIRPIN_TOKEN = { cresc: '!cresc', dim: '!dim', stop: '!end' } as const;
+const PEDAL_TOKEN = { start: '!ped', stop: '!ped-end', change: '!ped-change' } as const;
 
 export function eventToText(e: ScoreEvent): string {
   const d = `${DURATION_LETTER[e.duration.base]}${DOT_TEXT[e.duration.dots]}`;
-  const marks = [e.hairpin ? HAIRPIN_TOKEN[e.hairpin] : '', e.dynamic ? `!${e.dynamic}` : '', ...(e.articulations ?? []).map((a) => `!${ARTICULATION_MARK[a]}`)].filter(Boolean).join(' ');
+  const marks = [
+    e.hairpin ? HAIRPIN_TOKEN[e.hairpin] : '',
+    e.dynamic ? `!${e.dynamic}` : '',
+    e.pedal ? PEDAL_TOKEN[e.pedal] : '',
+    ...(e.articulations ?? []).map((a) => `!${ARTICULATION_MARK[a]}`),
+    e.text ? `"${e.text}"` : '',
+  ].filter(Boolean).join(' ');
   const open = e.slurStart ? '(' : '';
   const close = e.slurStop ? ')' : '';
   let body: string;
@@ -67,7 +74,7 @@ export function serializeNotation(score: Score, options: SerializeOptions): stri
     if (!part || !part.staves[s.staff]) throw new Error(`Unknown staff ${s.part}:${s.staff}`);
     return { s, part, clef: part.staves[s.staff]!.clef };
   });
-  lines.push(`parts: ${staffDefs.map((d) => `${staffLabel(d.part, d.s.staff)}=${d.clef}`).join(' ')}`);
+  lines.push(`parts: ${staffDefs.map((d) => `${staffLabel(d.part, d.s.staff)}=${clefAt(score, d.s.part, d.s.staff, fromMeasure)}`).join(' ')}`);
 
   for (let mi = fromMeasure; mi <= toMeasure; mi++) {
     const m = score.measures[mi]!;
@@ -76,7 +83,17 @@ export function serializeNotation(score: Score, options: SerializeOptions): stri
       if (m.key) changes.push(`key=${keyToText(m.key)}`);
       if (m.time) changes.push(`time=${m.time.beats}/${m.time.beatType}`);
       if (m.tempo) changes.push(`tempo=q=${m.tempo.bpm}`);
+      for (const d of staffDefs) {
+        const c = m.clefs?.[staffKey(d.s.part, d.s.staff)];
+        if (c) changes.push(`clef.${staffLabel(d.part, d.s.staff)}=${c}`);
+      }
     }
+    if (m.tempo?.text && mi >= fromMeasure) changes.push(`tempo-text="${m.tempo.text}"`);
+    if (m.rehearsal) changes.push(`rehearsal="${m.rehearsal}"`);
+    if (m.repeatStart) changes.push('repeat-start');
+    if (m.repeatEnd) changes.push('repeat-end');
+    if (m.barline) changes.push(`barline=${m.barline}`);
+    if (m.ending) changes.push(`ending=${m.ending.numbers}:${m.ending.role}`);
     lines.push('', `m${mi + 1}${changes.length ? ' ' + changes.join(' ') : ''}`);
     for (const { s, part } of staffDefs) {
       // Voice 1 is always written (empty line = empty bar); further voices only when they have events in this measure.

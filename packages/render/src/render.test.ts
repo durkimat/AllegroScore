@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { ProposalStore, ScoreDocument, applyNotation, createScore, createSequentialIds, parseMusicXml, serializeNotation } from '@allegroscore/core';
+import { ProposalStore, ScoreDocument, applyCommand, applyNotation, createScore, createSequentialIds, parseMusicXml, serializeNotation } from '@allegroscore/core';
 import type { Score } from '@allegroscore/core';
 import { LruCache, ScoreRenderer, VerovioEngine, WorkerBackend, extractEventIds, handleRenderRequest, hashString } from './index';
 import type { RenderBackend, RenderRequest, WorkerLike } from './index';
@@ -101,6 +101,21 @@ describe('rendering marks', () => {
     const out = await new ScoreRenderer(countingBackend().backend).render(score);
     expect((out.svg.match(/class="mRest"/g) ?? []).length).toBe(2 * 3); // 2 bars x (S1 + 2 piano staves)
     expect(Object.keys(score.measures[0]!.voices)).toEqual([]);
+  });
+
+  it('renders repeats, endings, a rehearsal mark, a clef change, text and pedal', async () => {
+    let score = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 4 }, createSequentialIds());
+    const patch = (i: number, p: Parameters<typeof applyCommand>[1] extends never ? never : object) => (score = applyCommand(score, { type: 'setMeasure', measureId: score.measures[i]!.id, patch: p as never }));
+    patch(0, { repeatStart: true, rehearsal: 'A', tempo: { bpm: 80, beatUnit: 'quarter', text: 'Andante' } });
+    patch(1, { ending: { numbers: '1', role: 'both' }, repeatEnd: true });
+    patch(2, { ending: { numbers: '2', role: 'both' }, clefs: { 'S1:0': 'bass' }, barline: 'final' });
+    const r = applyNotation(score, '#allegro 0.2\nm1\nS1: !ped "dolce" C5w', { nextId: createSequentialIds(100), range: { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'S1', staff: 0 }] } });
+    expect(r.errors).toEqual([]);
+    score = applyCommand(score, { type: 'batch', commands: r.commands });
+    const out = await new ScoreRenderer(countingBackend().backend).render(score);
+    // Verovio's own class names: reh = rehearsal mark, tempo = tempo marking, dir = directions such as "dolce", voltaBracket = endings
+    for (const cls of ['reh', 'tempo', 'pedal', 'dir', 'ending', 'voltaBracket', 'barLine']) expect(out.svg, cls).toMatch(new RegExp(`class="${cls}"`));
+    expect((out.svg.match(/class="clef"/g) ?? []).length).toBeGreaterThanOrEqual(2); // the opening clef and the change to bass
   });
 
   it('renders a triplet bracket', async () => {

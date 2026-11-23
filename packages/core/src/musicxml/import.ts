@@ -3,7 +3,7 @@ import type { Dots, Duration, DurationBase } from '../duration';
 import type { IdGenerator } from '../ids';
 import { isValidId } from '../ids';
 import type { ClefSign, KeySignature, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature } from '../model';
-import { ARTICULATIONS, isDynamic, isSupportedTuplet, voiceKey } from '../model';
+import { ARTICULATIONS, isDynamic, isSupportedTuplet, staffKey, voiceKey } from '../model';
 import type { Articulation, Dynamic, Hairpin, TupletRatio } from '../model';
 import { isStep } from '../pitch';
 import type { Pitch } from '../pitch';
@@ -32,6 +32,8 @@ interface PendingDirection {
   voice?: string;
   dynamic?: Dynamic;
   hairpin?: Hairpin | undefined;
+  text?: string;
+  pedal?: 'start' | 'stop' | 'change';
 }
 
 export interface ImportResult {
@@ -46,7 +48,7 @@ const TICKS_TO_DURATION = new Map<number, Duration>();
 for (const base of BASES) for (const dots of DOTS) TICKS_TO_DURATION.set(durationTicks({ base, dots }), { base, dots });
 
 /** Measure-level elements we knowingly do not import yet; each kind produces one warning per part. */
-const IGNORED_MEASURE_ELEMENTS = new Set(['harmony', 'barline', 'print', 'figured-bass', 'grouping', 'link', 'bookmark']);
+const IGNORED_MEASURE_ELEMENTS = new Set(['harmony', 'print', 'figured-bass', 'grouping', 'link', 'bookmark']);
 
 function clefFrom(el: El | undefined): ClefSign {
   if (!el) return 'treble';
@@ -143,6 +145,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
 
     let divisions = 0;
     const pending: PendingDirection[] = [];
+    const clefState = new Map<number, ClefSign>(clefs);
     xmlMeasures.forEach((xm, mi) => {
       const target = measures[mi]!;
       if (partIndex === 0) target.id = takeId(xm.attrs.id, 'measure');
@@ -158,6 +161,16 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
             const mode = childText(key, 'mode') === 'minor' ? 'minor' : 'major';
             target.key = { fifths, mode } satisfies KeySignature;
           }
+          if (mi > 0) {
+            for (const c of childrenNamed(el, 'clef')) {
+              const n = Number(c.attrs.number ?? 1) - 1;
+              const clef = clefFrom(c);
+              if (clefState.get(n) !== clef) {
+                (target.clefs ??= {})[staffKey(partId, n)] = clef;
+                clefState.set(n, clef);
+              }
+            }
+          }
           const time = child(el, 'time');
           if (time && partIndex === 0) {
             target.time = { beats: Number(childText(time, 'beats')), beatType: Number(childText(time, 'beat-type')) } satisfies TimeSignature;
@@ -165,6 +178,25 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
         } else if (el.name === 'direction') {
           const bpm = tempo(child(el, 'sound'));
           if (bpm && partIndex === 0) target.tempo = { bpm, beatUnit: 'quarter' };
+        } else if (el.name === 'barline') {
+          if (partIndex !== 0) continue;
+          const location = el.attrs.location ?? 'right';
+          const style = childText(el, 'bar-style');
+          const repeat = child(el, 'repeat');
+          if (repeat?.attrs.direction === 'forward') target.repeatStart = true;
+          if (repeat?.attrs.direction === 'backward') target.repeatEnd = true;
+          const ending = child(el, 'ending');
+          if (ending) {
+            const type = ending.attrs.type;
+            const prev = target.ending;
+            if (type === 'start') target.ending = { numbers: ending.attrs.number ?? '1', role: prev?.role === 'stop' ? 'both' : 'start' };
+            else target.ending = { numbers: ending.attrs.number ?? prev?.numbers ?? '1', role: prev?.role === 'start' ? 'both' : 'stop' };
+          }
+          if (!repeat && location === 'right') {
+            if (style === 'light-light') target.barline = 'double';
+            else if (style === 'light-heavy') target.barline = 'final';
+            else if (style && !['regular', 'none'].includes(style)) warnOnce('ignored-element', `Barline style '${style}' is not imported yet`, partId, measureNo);
+          }
         } else if (IGNORED_MEASURE_ELEMENTS.has(el.name)) {
           warnOnce('ignored-element', `<${el.name}> is not imported yet`, partId, measureNo);
         }
@@ -177,7 +209,8 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           const pend: PendingDirection = { staff: Number(childText(el, 'staff') ?? 1) - 1 };
           const xv = childText(el, 'voice');
           if (xv !== undefined) pend.voice = xv;
-          let understood = Boolean(tempo(child(el, 'sound')));
+          const directionBpm = tempo(child(el, 'sound'));
+          let understood = Boolean(directionBpm);
           for (const dt of childrenNamed(el, 'direction-type')) {
             for (const item of dt.children) {
               if (item.name === 'dynamics') {
@@ -192,12 +225,24 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
                 understood = understood || pend.hairpin !== undefined;
               } else if (item.name === 'metronome') {
                 understood = true;
+              } else if (item.name === 'rehearsal') {
+                if (partIndex === 0 && item.text) target.rehearsal = item.text;
+                understood = true;
+              } else if (item.name === 'words') {
+                understood = true;
+                if (directionBpm) {
+                  if (partIndex === 0 && item.text && target.tempo) target.tempo.text = item.text;
+                } else if (item.text) pend.text = item.text;
+              } else if (item.name === 'pedal') {
+                const t = item.attrs.type;
+                if (t === 'start' || t === 'stop' || t === 'change') pend.pedal = t;
+                understood = true;
               } else {
-                warnOnce('ignored-element', `Direction <${item.name}> (text, pedal, ...) is not imported yet`, partId, measureNo);
+                warnOnce('ignored-element', `Direction <${item.name}> is not imported yet`, partId, measureNo);
               }
             }
           }
-          if (pend.dynamic || pend.hairpin) pending.push(pend);
+          if (pend.dynamic || pend.hairpin || pend.text || pend.pedal) pending.push(pend);
           if (!understood && el.children.every((c) => c.name !== 'direction-type')) warnOnce('ignored-element', 'Direction without a known type is not imported', partId, measureNo);
           continue;
         }
@@ -302,6 +347,8 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           if (p.staff !== staff || (p.voice !== undefined && p.voice !== xmlVoice)) continue;
           if (p.dynamic) event.dynamic = p.dynamic;
           if (p.hairpin) event.hairpin = p.hairpin;
+          if (p.text) event.text = p.text;
+          if (p.pedal) event.pedal = p.pedal;
           pending.splice(i, 1);
         }
         (target.voices[key] ??= []).push(event);

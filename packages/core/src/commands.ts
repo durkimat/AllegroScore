@@ -1,4 +1,4 @@
-import type { LyricSyllable, Measure, Score, ScoreEvent, TimeSignature, KeySignature, VoiceRef } from './model';
+import type { Barline, ClefSign, Ending, LyricSyllable, Measure, Score, ScoreEvent, TimeSignature, KeySignature, VoiceRef } from './model';
 import { findPart, locateEvent, measureIndexById, voiceKey } from './model';
 import type { Pitch } from './pitch';
 
@@ -6,6 +6,19 @@ import type { Pitch } from './pitch';
  * Every change to a score is a serialisable command. User edits, imports, AI proposals and (later) collaboration all use
  * this one path. Commands carry their own IDs, so replaying a command list on the same starting score is deterministic.
  */
+/** Changes to a bar's own properties. `null` removes a property; `clefs` entries are merged per staff (`null` removes that staff's change). */
+export interface MeasurePatch {
+  time?: TimeSignature | null;
+  key?: KeySignature | null;
+  tempo?: Measure['tempo'] | null;
+  clefs?: Record<string, ClefSign | null>;
+  repeatStart?: boolean | null;
+  repeatEnd?: boolean | null;
+  barline?: Barline | null;
+  ending?: Ending | null;
+  rehearsal?: string | null;
+}
+
 export type Command =
   | { type: 'insertEvent'; measureId: string; voice: VoiceRef; event: ScoreEvent; index?: number }
   | { type: 'deleteEvent'; eventId: string }
@@ -15,6 +28,8 @@ export type Command =
   | { type: 'setTime'; measureId: string; time: TimeSignature | null }
   | { type: 'setKey'; measureId: string; key: KeySignature | null }
   | { type: 'insertMeasures'; measures: Measure[]; atIndex?: number }
+  | { type: 'setMeasure'; measureId: string; patch: MeasurePatch }
+  | { type: 'deleteMeasures'; measureIds: string[] }
   | { type: 'batch'; label?: string; commands: Command[] };
 
 export class CommandError extends Error {
@@ -107,6 +122,50 @@ export function applyCommand(score: Score, command: Command): Score {
         else delete next.key;
         return next;
       });
+    }
+    case 'setMeasure': {
+      const mi = measureIndexById(score, command.measureId);
+      return withMeasure(score, mi, (m) => {
+        const next: Record<string, unknown> = { ...m };
+        for (const [k, v] of Object.entries(command.patch)) {
+          if (k === 'clefs') {
+            const merged: Record<string, ClefSign> = { ...(m.clefs ?? {}) };
+            for (const [staff, clef] of Object.entries(v as Record<string, ClefSign | null>)) {
+              if (clef === null) delete merged[staff];
+              else merged[staff] = clef;
+            }
+            if (Object.keys(merged).length > 0) next.clefs = merged;
+            else delete next.clefs;
+          } else if (v === null || v === undefined || v === false) delete next[k];
+          else next[k] = v;
+        }
+        return next as unknown as Measure;
+      });
+    }
+    case 'deleteMeasures': {
+      const gone = new Set(command.measureIds);
+      for (const id of gone) measureIndexById(score, id);
+      if (gone.size >= score.measures.length) throw new CommandError('A score needs at least one bar.');
+      // Time, key, tempo and clef changes that lived in deleted bars carry forward to the next kept bar, unless it sets its own.
+      let carry: Pick<Measure, 'time' | 'key' | 'tempo' | 'clefs'> = {};
+      const kept: Measure[] = [];
+      for (const m of score.measures) {
+        if (gone.has(m.id)) {
+          carry = { ...carry, ...(m.time ? { time: m.time } : {}), ...(m.key ? { key: m.key } : {}), ...(m.tempo ? { tempo: m.tempo } : {}), ...(m.clefs ? { clefs: { ...(carry.clefs ?? {}), ...m.clefs } } : {}) };
+          continue;
+        }
+        if (Object.keys(carry).length > 0) {
+          kept.push({
+            ...m,
+            ...(carry.time && !m.time ? { time: carry.time } : {}),
+            ...(carry.key && !m.key ? { key: carry.key } : {}),
+            ...(carry.tempo && !m.tempo ? { tempo: carry.tempo } : {}),
+            ...(carry.clefs ? { clefs: { ...carry.clefs, ...(m.clefs ?? {}) } } : {}),
+          });
+          carry = {};
+        } else kept.push(m);
+      }
+      return { ...score, measures: kept };
     }
     case 'insertMeasures': {
       const at = command.atIndex ?? score.measures.length;

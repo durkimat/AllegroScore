@@ -19,6 +19,14 @@ export interface NotationMeasure {
   key?: KeySignature;
   time?: TimeSignature;
   tempo?: number;
+  tempoText?: string;
+  /** Clef changes by staff label. */
+  clefs?: Record<string, ClefSign>;
+  repeatStart?: boolean;
+  repeatEnd?: boolean;
+  barline?: 'double' | 'final';
+  ending?: { numbers: string; role: 'start' | 'stop' | 'both' };
+  rehearsal?: string;
   voices: NotationVoice[];
 }
 
@@ -38,7 +46,7 @@ export interface ParseResult {
 }
 
 /** A token is any run of plain characters, `[chord]` groups and `{lyric}` groups with no whitespace between them (spaces inside brackets/braces are kept). */
-const TOKEN = /(?:\[[^\]]*\]|\{[^}]*\}|[^\s[\]{}]+)+|\S/g;
+const TOKEN = /(?:\[[^\]]*\]|\{[^}]*\}|"[^"]*"|[^\s[\]{}"]+)+|\S/g;
 const NOTE = /^([A-G](?:##|bb|#|b|n)?-?\d)([whqest])(\.{0,2})(~?)(\{[^}]*\})?$/;
 const CHORD = /^\[([^\]]+)\]([whqest])(\.{0,2})(~?)(\{[^}]*\})?$/;
 const REST = /^R([whqest])(\.{0,2})$/;
@@ -147,7 +155,23 @@ export function parseNotation(text: string): ParseResult {
       }
       if (t) current.time = { beats: Number(t[1]), beatType: Number(t[2]) };
       if (tp) current.tempo = Number(tp[1]);
-      const rest = changes.replace(/key=[A-G][#b]? (?:major|minor)|time=\d+\/\d+|tempo=q=\d+/g, '').trim();
+      const tt = /tempo-text="([^"]*)"/.exec(changes);
+      if (tt) current.tempoText = tt[1]!;
+      const rh = /rehearsal="([^"]*)"/.exec(changes);
+      if (rh) current.rehearsal = rh[1]!;
+      if (/(^|\s)repeat-start(\s|$)/.test(changes)) current.repeatStart = true;
+      if (/(^|\s)repeat-end(\s|$)/.test(changes)) current.repeatEnd = true;
+      const bl = /barline=(double|final)/.exec(changes);
+      if (bl) current.barline = bl[1] as 'double' | 'final';
+      const en = /ending=([\w,.]+):(start|stop|both)/.exec(changes);
+      if (en) current.ending = { numbers: en[1]!, role: en[2] as 'start' | 'stop' | 'both' };
+      for (const cm of changes.matchAll(/clef\.([A-Za-z][A-Za-z0-9_@-]*)=(\w+)/g)) {
+        if ((CLEFS as readonly string[]).includes(cm[2]!)) (current.clefs ??= {})[cm[1]!] = cm[2] as ClefSign;
+        else errors.push(`m${current.number}: bad clef '${cm[2]}'`);
+      }
+      const rest = changes
+        .replace(/key=[A-G][#b]? (?:major|minor)|time=\d+\/\d+|tempo=q=\d+|tempo-text="[^"]*"|rehearsal="[^"]*"|repeat-start|repeat-end|barline=(?:double|final)|ending=[\w,.]+:(?:start|stop|both)|clef\.[A-Za-z][A-Za-z0-9_@-]*=\w+/g, '')
+        .trim();
       if (rest) errors.push(`m${current.number}: unexpected '${rest}'`);
     } else if (current && (m = /^([A-Za-z][A-Za-z0-9_@.-]*):\s*(.*)$/.exec(line))) {
       const label = m[1]!;
@@ -156,6 +180,8 @@ export function parseNotation(text: string): ParseResult {
       let hairpin: Hairpin | undefined;
       let tuplet: { ratio: TupletRatio; members: ParsedEvent[] } | undefined;
       let articulations: Articulation[] = [];
+      let text: string | undefined;
+      let pedal: 'start' | 'stop' | 'change' | undefined;
       for (const token of m[2]!.match(TOKEN) ?? []) {
         // Tuplets: `3:2<` opens a group (3 notes in the time of 2), `>` closes it. Durations inside are written values.
         const open = /^(\d+):(\d+)<$/.exec(token);
@@ -173,14 +199,22 @@ export function parseNotation(text: string): ParseResult {
           tuplet = undefined;
           continue;
         }
-        // Marks like `!mf`, `!cresc`, `!dim`, `!end` apply to the next event in the voice.
+        // A quoted string is text above the next note; marks like `!mf`, `!cresc`, `!dim`, `!end`, `!ped` apply to the next event in the voice.
+        if (token.startsWith('"')) {
+          if (token.length < 3 || !token.endsWith('"')) errors.push(`m${current.number} ${label}: bad text ${token}`);
+          else text = token.slice(1, -1);
+          continue;
+        }
         if (token.startsWith('!')) {
           const name = token.slice(1);
           if (isDynamic(name)) dynamic = name;
           else if (name === 'cresc' || name === 'dim') hairpin = name;
           else if (name === 'end') hairpin = 'stop';
+          else if (name === 'ped') pedal = 'start';
+          else if (name === 'ped-end') pedal = 'stop';
+          else if (name === 'ped-change') pedal = 'change';
           else if (MARK_ARTICULATION[name]) articulations.push(MARK_ARTICULATION[name]!);
-          else errors.push(`m${current.number} ${label}: unknown mark '${token}' (use !pp !p !mp !mf !f !ff !fp !sfz !cresc !dim !end !stacc !acc !ten !marc !ferm)`);
+          else errors.push(`m${current.number} ${label}: unknown mark '${token}' (use !pp !p !mp !mf !f !ff !fp !sfz !cresc !dim !end !stacc !acc !ten !marc !ferm !ped !ped-end !ped-change)`);
           continue;
         }
         const e = parseEvent(token);
@@ -189,9 +223,13 @@ export function parseNotation(text: string): ParseResult {
         } else {
           if (dynamic) e.dynamic = dynamic;
           if (hairpin) e.hairpin = hairpin;
+          if (text) e.text = text;
+          if (pedal) e.pedal = pedal;
           if (articulations.length > 0) e.articulations = ARTICULATIONS.filter((a) => articulations.includes(a));
           dynamic = undefined;
           hairpin = undefined;
+          text = undefined;
+          pedal = undefined;
           articulations = [];
           if (tuplet) {
             e.tuplet = tuplet.ratio;
@@ -202,7 +240,7 @@ export function parseNotation(text: string): ParseResult {
         }
       }
       if (tuplet) errors.push(`m${current.number} ${label}: tuplet '${tuplet.ratio.actual}:${tuplet.ratio.normal}<' is never closed with '>'`);
-      if (dynamic || hairpin || articulations.length > 0) errors.push(`m${current.number} ${label}: a !mark at the end of the bar has no note to attach to`);
+      if (dynamic || hairpin || text || pedal || articulations.length > 0) errors.push(`m${current.number} ${label}: a !mark at the end of the bar has no note to attach to`);
       current.voices.push({ label, events });
     } else {
       errors.push(`${at}: cannot parse '${line}'`);

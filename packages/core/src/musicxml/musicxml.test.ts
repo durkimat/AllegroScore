@@ -113,11 +113,11 @@ describe('MusicXML import of external files', () => {
   it('reports unsupported-but-ignorable content as warnings, not silently', () => {
     const xml = `<score-partwise version="3.1"><part-list><score-part id="P1"><part-name>V</part-name></score-part></part-list>
       <part id="P1"><measure number="1"><attributes><divisions>1</divisions></attributes>
-      <direction><direction-type><words>dolce</words></direction-type></direction>
+      <direction><direction-type><segno/></direction-type></direction>
       <note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>whole</type><notations><articulations><detached-legato/></articulations></notations></note></measure></part></score-partwise>`;
     const { warnings } = parseMusicXml(xml, createSequentialIds());
     expect(warnings.map((w) => w.code)).toEqual(['ignored-element', 'ignored-element']);
-    expect(warnings.map((w) => w.message).join(' ')).toMatch(/text, pedal/);
+    expect(warnings.map((w) => w.message).join(' ')).toMatch(/Direction <segno>/);
     expect(warnings.map((w) => w.message).join(' ')).toMatch(/Articulation <detached-legato>/);
   });
 

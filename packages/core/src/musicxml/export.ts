@@ -1,6 +1,6 @@
 import { TICKS_PER_QUARTER, measureTicks } from '../duration';
 import type { Duration } from '../duration';
-import { eventTicks, parseVoiceKey, findPart, timeAt } from '../model';
+import { clefAt, eventTicks, parseVoiceKey, findPart, staffKey, timeAt } from '../model';
 import type { ClefSign, Score, ScoreEvent } from '../model';
 import { escapeXml } from './xml';
 
@@ -49,18 +49,28 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
       if (mi === 0) attrs.push(`<divisions>${TICKS_PER_QUARTER}</divisions>`);
       if (measure.key) attrs.push(`<key><fifths>${measure.key.fifths}</fifths><mode>${measure.key.mode}</mode></key>`);
       if (measure.time) attrs.push(`<time><beats>${measure.time.beats}</beats><beat-type>${measure.time.beatType}</beat-type></time>`);
-      if (mi === 0) {
-        if (part.staves.length > 1) attrs.push(`<staves>${part.staves.length}</staves>`);
-        part.staves.forEach((staff, si) => {
-          const c = CLEF[staff.clef];
-          const number = part.staves.length > 1 ? ` number="${si + 1}"` : '';
-          attrs.push(`<clef${number}><sign>${c.sign}</sign><line>${c.line}</line>${c.octave ? `<clef-octave-change>${c.octave}</clef-octave-change>` : ''}</clef>`);
-        });
-      }
+      if (mi === 0 && part.staves.length > 1) attrs.push(`<staves>${part.staves.length}</staves>`);
+      part.staves.forEach((_, si) => {
+        // The first bar always states each staff's clef; later bars only where it changes.
+        if (mi > 0 && !measure.clefs?.[staffKey(part.id, si)]) return;
+        const c = CLEF[clefAt(score, part.id, si, mi)];
+        const number = part.staves.length > 1 ? ` number="${si + 1}"` : '';
+        attrs.push(`<clef${number}><sign>${c.sign}</sign><line>${c.line}</line>${c.octave ? `<clef-octave-change>${c.octave}</clef-octave-change>` : ''}</clef>`);
+      });
       if (attrs.length) out.push(`<attributes>${attrs.join('')}</attributes>`);
-      if (measure.tempo) {
-        out.push(`<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${measure.tempo.bpm}</per-minute></metronome></direction-type><sound tempo="${measure.tempo.bpm}"/></direction>`);
+      if (measure.rehearsal && part === score.parts[0]) {
+        out.push(`<direction placement="above"><direction-type><rehearsal>${escapeXml(measure.rehearsal)}</rehearsal></direction-type></direction>`);
       }
+      if (measure.tempo) {
+        const words = measure.tempo.text ? `<direction-type><words>${escapeXml(measure.tempo.text)}</words></direction-type>` : '';
+        out.push(`<direction placement="above">${words}<direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${measure.tempo.bpm}</per-minute></metronome></direction-type><sound tempo="${measure.tempo.bpm}"/></direction>`);
+      }
+      const leftBar = [
+        measure.repeatStart ? '<bar-style>heavy-light</bar-style>' : '',
+        measure.ending && measure.ending.role !== 'stop' ? `<ending number="${escapeXml(measure.ending.numbers)}" type="start"/>` : '',
+        measure.repeatStart ? '<repeat direction="forward"/>' : '',
+      ].join('');
+      if (leftBar) out.push(`<barline location="left">${leftBar}</barline>`);
 
       // Voices belonging to this part, in staff then voice order; backup between them to return to the bar start.
       const barLen = (() => {
@@ -87,6 +97,13 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
         }
         for (const e of v.events) out.push(...writeEvent(e, voiceNo, staffTag));
       });
+      const rightStyle = measure.repeatEnd ? 'light-heavy' : measure.barline === 'double' ? 'light-light' : measure.barline === 'final' ? 'light-heavy' : '';
+      const rightBar = [
+        rightStyle ? `<bar-style>${rightStyle}</bar-style>` : '',
+        measure.ending && measure.ending.role !== 'start' ? `<ending number="${escapeXml(measure.ending.numbers)}" type="${measure.repeatEnd ? 'discontinue' : 'stop'}"/>` : '',
+        measure.repeatEnd ? '<repeat direction="backward"/>' : '',
+      ].join('');
+      if (rightBar) out.push(`<barline location="right">${rightBar}</barline>`);
       out.push('</measure>');
     });
     out.push('</part>');
@@ -101,6 +118,8 @@ function writeDirections(e: ScoreEvent, voiceNo: number, staffTag: string): stri
   const out: string[] = [];
   const tail = `<voice>${voiceNo}</voice>${staffTag}`;
   if (e.hairpin) out.push(`<direction placement="below"><direction-type><wedge type="${WEDGE[e.hairpin]}"/></direction-type>${tail}</direction>`);
+  if (e.pedal) out.push(`<direction placement="below"><direction-type><pedal type="${e.pedal}" line="no"/></direction-type>${tail}</direction>`);
+  if (e.text) out.push(`<direction placement="above"><direction-type><words>${escapeXml(e.text)}</words></direction-type>${tail}</direction>`);
   if (e.dynamic) out.push(`<direction placement="below"><direction-type><dynamics><${e.dynamic}/></dynamics></direction-type>${tail}</direction>`);
   return out;
 }

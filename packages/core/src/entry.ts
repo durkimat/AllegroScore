@@ -356,3 +356,29 @@ export function appendMeasures(count: number, nextId: IdGenerator): Command {
   if (!Number.isInteger(count) || count < 1) throw new CommandError('Add at least one bar');
   return { type: 'insertMeasures', measures: Array.from({ length: count }, () => ({ id: nextId('measure'), voices: {} })) };
 }
+
+/**
+ * Inserts empty bars before bar `atIndex` (0-based). Inserting before the first bar moves its time, key, tempo and clefs onto the new
+ * first bar, so the score still starts with them.
+ */
+export function insertBarsAt(score: Score, atIndex: number, count: number, nextId: IdGenerator): Command {
+  if (!Number.isInteger(count) || count < 1) throw new CommandError('Insert at least one bar');
+  if (atIndex < 0 || atIndex > score.measures.length) throw new CommandError(`Bar position ${atIndex} is out of range`);
+  const measures = Array.from({ length: count }, () => ({ id: nextId('measure'), voices: {} as Record<string, never> }));
+  const commands: Command[] = [{ type: 'insertMeasures', measures, atIndex }];
+  const first = score.measures[0]!;
+  if (atIndex === 0) {
+    commands.push({
+      type: 'setMeasure',
+      measureId: measures[0]!.id,
+      patch: { time: first.time ?? null, key: first.key ?? null, tempo: first.tempo ?? null, clefs: Object.fromEntries(Object.entries(first.clefs ?? {})) },
+    });
+  }
+  return { type: 'batch', label: count === 1 ? 'Insert bar' : 'Insert bars', commands };
+}
+
+/** Deletes bars `fromIndex..toIndex` (inclusive). Time/key/tempo/clef changes in them carry forward. */
+export function deleteBarsAt(score: Score, fromIndex: number, toIndex: number): Command {
+  if (fromIndex < 0 || toIndex >= score.measures.length || fromIndex > toIndex) throw new CommandError('Invalid bar range');
+  return { type: 'deleteMeasures', measureIds: score.measures.slice(fromIndex, toIndex + 1).map((m) => m.id) };
+}

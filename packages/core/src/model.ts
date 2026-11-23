@@ -51,6 +51,10 @@ export interface ScoreEvent {
   tieToNext: boolean;
   /** Verse number (1-based) to syllable. */
   lyrics: Record<number, LyricSyllable>;
+  /** A word or phrase above the note ("dolce", "rit."). */
+  text?: string;
+  /** Piano pedal mark at this event. */
+  pedal?: 'start' | 'stop' | 'change';
   /** Articulations on this event, in the canonical order of `ARTICULATIONS`. */
   articulations?: Articulation[];
   /** A dynamic marking that takes effect at this event. */
@@ -97,12 +101,33 @@ export interface VoiceRef {
   voice: number;
 }
 
+export type Barline = 'double' | 'final';
+
+/** A volta bracket ("1.", "2.", "1, 2."). `start` opens at this bar, `stop` closes after it, `both` is a one-bar ending. */
+export interface Ending {
+  numbers: string;
+  role: 'start' | 'stop' | 'both';
+}
+
+/** Key for per-staff data such as clef changes: `S1:0`. */
+export const staffKey = (part: string, staff: number): string => `${part}:${staff}`;
+
 export interface Measure {
   id: string;
   /** Changes take effect from this measure; omitted means "same as before". */
   time?: TimeSignature;
   key?: KeySignature;
-  tempo?: { bpm: number; beatUnit: 'quarter' };
+  tempo?: { bpm: number; beatUnit: 'quarter'; /** A tempo word such as "Allegro". */ text?: string };
+  /** Clef changes at the start of this bar, per staff (`staffKey`). */
+  clefs?: Record<string, ClefSign>;
+  /** A repeat sign opens at the start of this bar / closes at its end. */
+  repeatStart?: boolean;
+  repeatEnd?: boolean;
+  /** Special barline at the end of this bar (a repeat end draws its own). */
+  barline?: Barline;
+  ending?: Ending;
+  /** Rehearsal mark shown above the bar ("A", "B", "12"). */
+  rehearsal?: string;
   /** Events per voice, keyed by `voiceKey()`. Missing voice = empty. */
   voices: Record<string, ScoreEvent[]>;
 }
@@ -179,4 +204,14 @@ export function tempoAt(score: Score, measureIndex: number): number | undefined 
     if (t) return t.bpm;
   }
   return undefined;
+}
+
+/** The clef of a staff at a bar: the latest change at or before it, else the staff's own clef. */
+export function clefAt(score: Score, partId: string, staffIndex: number, measureIndex: number): ClefSign {
+  const key = staffKey(partId, staffIndex);
+  for (let i = Math.min(measureIndex, score.measures.length - 1); i >= 0; i--) {
+    const c = score.measures[i]?.clefs?.[key];
+    if (c) return c;
+  }
+  return findPart(score, partId).staves[staffIndex]!.clef;
 }
