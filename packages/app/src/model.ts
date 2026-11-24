@@ -1154,6 +1154,11 @@ export class AppModel {
   }
 
   copy(): void {
+    if (this.regions.length > 1) {
+      this.#flash('Copy and cut work on one region at a time. Select a single box first.');
+      this.#bump();
+      return;
+    }
     try {
       this.clip = copyRegion(this.doc.score, this.selection);
       this.#flash(`Copied ${this.clip.barLengths.length} bar${this.clip.barLengths.length > 1 ? 's' : ''} of ${this.clip.staves.length} staff${this.clip.staves.length > 1 ? 'es' : ''}.`);
@@ -1166,8 +1171,14 @@ export class AppModel {
     this.copy();
     if (this.clip) this.#edit(() => { this.#guardPreview(); this.doc.execute(clearRegion(this.doc.score, this.selection), 'Cut'); });
   }
+  /** Clears every selected region (clearing twice is harmless, so overlapping regions are fine). */
   clear(): void {
-    this.#edit(() => { this.#guardPreview(); this.doc.execute(clearRegion(this.doc.score, this.selection)); });
+    this.#edit(() => {
+      this.#guardPreview();
+      const score = this.doc.score;
+      const commands = this.regions.map((r) => clearRegion(score, r));
+      this.doc.execute(commands.length === 1 ? commands[0]! : { type: 'batch', commands }, commands.length === 1 ? undefined : 'Clear regions');
+    });
   }
   /** Pastes at the first selected staff and bar. The selection then covers what was pasted. */
   paste(): void {
@@ -1198,8 +1209,26 @@ export class AppModel {
       this.#guardPreview();
       const base = INTERVALS[name];
       const interval = direction === 1 ? base : invertDirection(base);
-      const cmd = scope === 'score' ? transposeScore(this.doc.score, interval, { keys: changeKeys }) : transposeRegion(this.doc.score, this.selection, interval);
-      this.doc.execute(cmd);
+      if (scope === 'score') {
+        this.doc.execute(transposeScore(this.doc.score, interval, { keys: changeKeys }));
+      } else if (this.regions.length === 1) {
+        this.doc.execute(transposeRegion(this.doc.score, this.selection, interval));
+      } else {
+        // Several regions may overlap, and transposing is not harmless to repeat: do each bar and staff once.
+        const seen = new Set<string>();
+        const commands: Command[] = [];
+        for (const r of this.regions) {
+          for (let m = r.fromMeasure; m <= r.toMeasure; m++) {
+            for (const st of r.staves) {
+              const key = `${m}|${st.part}:${st.staff}`;
+              if (seen.has(key)) continue;
+              seen.add(key);
+              commands.push(transposeRegion(this.doc.score, { staves: [st], fromMeasure: m, toMeasure: m }, interval));
+            }
+          }
+        }
+        this.doc.execute({ type: 'batch', commands }, 'Transpose regions');
+      }
     });
   }
 

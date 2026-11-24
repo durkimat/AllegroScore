@@ -1004,6 +1004,31 @@ await lay.keyboard.press('Escape');
 check('Escape closes the popover', (await lay.getByTestId('part-menu').count()) === 0);
 check('part volume changes how loud that part plays', await lay.evaluate((id) => { __model.selectEvent(id); __model.setAuditionScope('single'); __model.setAuditionBoost(0); __model.setPartVolume('S1', 1); void __model.audition(); const full = __model.lastAudition.editedVelocity; __model.setPartVolume('S1', 0.5); void __model.audition(); const half = __model.lastAudition.editedVelocity; __model.setPartVolume('S1', 1); __model.setAuditionScope('all'); __model.setAuditionBoost(6); return half < full; }, firstId));
 await lay.evaluate(() => { __model.undo(); __model.partVolume = {}; });
+// ---- Arrange commands act on every selected region ----
+const regionCheck = await lay.evaluate(() => {
+  const m = __model; const score = () => m.doc.score; const notes = (bar, part) => (score().measures[bar].voices[part + ':0:1'] ?? []).filter((e) => e.pitches.length);
+  const midi0 = (bar, part) => __core.toMidi(notes(bar, part)[0].pitches[0]);
+  m.selectEvent(null); m.select({ staves: [{ part: 'S1', staff: 0 }], fromMeasure: 2, toMeasure: 2 });
+  m.addRegion({ staves: [{ part: 'A1', staff: 0 }], fromMeasure: 3, toMeasure: 3 });
+  m.addRegion({ staves: [{ part: 'S1', staff: 0 }], fromMeasure: 2, toMeasure: 2 }); // already selected: not added twice
+  const count = m.regions.length;
+  const a = midi0(2, 'S1'), b = midi0(3, 'A1'), other = midi0(2, 'A1');
+  m.transpose('major 2nd', 1, 'selection', false);
+  const moved = midi0(2, 'S1') - a === 2 && midi0(3, 'A1') - b === 2 && midi0(2, 'A1') === other;
+  m.undo();
+  const undone = midi0(2, 'S1') === a && midi0(3, 'A1') === b;
+  m.clear();
+  const cleared = notes(2, 'S1').length === 0 && notes(3, 'A1').length === 0 && notes(2, 'A1').length > 0;
+  m.undo();
+  const back = notes(2, 'S1').length > 0 && notes(3, 'A1').length > 0;
+  m.copy();
+  const refused = m.notice.includes('one region at a time');
+  return { count, moved, undone, cleared, back, refused };
+});
+check('adding the same region twice does nothing', regionCheck.count === 2);
+check('Transpose moves every selected region and nothing else, in one undo step', regionCheck.moved && regionCheck.undone);
+check('Clear empties every selected region, in one undo step', regionCheck.cleared && regionCheck.back);
+check('Copy says it works on one region at a time', regionCheck.refused);
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
 await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
 

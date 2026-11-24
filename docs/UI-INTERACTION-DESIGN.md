@@ -26,8 +26,15 @@ Status: decisions agreed on 2026-11-24; the keyboard scheme is a proposal to agr
 
 - **Dragging notes** (Select mode, mouse or pen): drag a note up or down to change its pitch by steps in the key (the note, or a whole chord, moves together), left or right to move it in time by the same step as Ctrl+←/→. A ghost shows where it will land, the drag is one undo step, and the note is heard once on release. A move that would run over another note or cross a barline is refused with a reason and changes nothing. Touch screens still scroll rather than drag.
 
+- **Part popovers:** click a part name on the score for instrument, volume (0 to 150%), mute and solo for that part. Volume applies to playback, Hear edits and the live loop. Tone (brightness) is not offered because the sampler has no tone control.
+- **Several regions and the Arrange commands:** Clear and Transpose act on every region (each bar and staff once, so overlapping regions are safe), as one undo step. Copy and cut say they work on one region at a time.
+
 ## Not built yet
-Cut/paste of individual notes, part popovers on the score, copy/cut/paste/transpose across several regions, and note-level (not bar-level) box selection.
+- Cut, copy and paste of individual notes (the clipboard works on bars and staves).
+- Box selection by notes: a box selects the bars and staves it touches, not part of a bar.
+- Dragging with touch (tablets still scroll); drag is for mouse and pen.
+- Tone (brightness) per part.
+- Paste into several regions.
 
 ## Keyboard scheme (built)
 Plain arrows move through the score, Shift grows the selection, Ctrl edits. Active in Select mode.
