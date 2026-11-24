@@ -132,6 +132,10 @@ export class AppModel {
   selection!: Selection;
   /** Other regions selected at the same time (Ctrl-click or Ctrl-drag adds one); `selection` is the most recent. Prof works from all of them. */
   extraRegions: Selection[] = [];
+  /** Nothing is selected (clicking empty paper or pressing Esc). `selection` still remembers the last place, which playback starts from. */
+  deselected = false;
+  /** Goes up when the score should scroll to the selection (keyboard moves, going to a passage, changing view), never for mouse selection. */
+  revealSeq = 0;
   view: ViewMode = typeof window !== 'undefined' && window.innerWidth <= 700 ? 'focus' : 'full';
   level: Level = 'learn';
   thinking = false;
@@ -189,6 +193,7 @@ export class AppModel {
     if (score.parts.some((p) => p.id === 'S1') && score.measures.length >= 6 && score.title === 'Gloria (draft)') {
       this.selection = { staves: [{ part: 'S1', staff: 0 }], fromMeasure: 4, toMeasure: 5 };
       this.extraRegions = [];
+      this.deselected = false;
     }
   }
 
@@ -209,6 +214,7 @@ export class AppModel {
     ];
     this.selection = { staves: [staffList(score)[0]!], fromMeasure: 0, toMeasure: 0 };
     this.extraRegions = [];
+    this.deselected = false;
     this.selectedEventId = null;
     this.rangeEndId = null;
     this.lyricEditId = null;
@@ -659,6 +665,7 @@ export class AppModel {
       if (!this.selection.staves.every((s) => all.some((a) => a.part === s.part && a.staff === s.staff))) {
         this.selection = { staves: [all[0]!], fromMeasure: this.selection.fromMeasure, toMeasure: this.selection.toMeasure };
         this.extraRegions = [];
+        this.deselected = false;
       }
       this.selectedEventId = null;
     });
@@ -685,6 +692,7 @@ export class AppModel {
   select(sel: Selection): void {
     this.selection = normalizeSelection(this.doc.score, sel);
     this.extraRegions = [];
+    this.deselected = false;
     this.proposals.clear();
     this.log = null;
     this.error = null;
@@ -692,11 +700,22 @@ export class AppModel {
   }
   /** Every selected region, oldest first; the last one is `selection`. */
   get regions(): Selection[] {
-    return [...this.extraRegions, this.selection];
+    return this.deselected ? [] : [...this.extraRegions, this.selection];
+  }
+  /** Clicking empty paper, or Esc: nothing is selected (the Prof panel then says so, and Prof will not be asked about the whole score by accident). */
+  clearSelection(): void {
+    this.selectedEventId = null;
+    this.rangeEndId = null;
+    this.extraRegions = [];
+    this.deselected = true;
+    this.proposals.clear();
+    this.log = null;
+    this.error = null;
+    this.#bump();
   }
   /** The bars and staves that hold every region (what the Focus view shows). */
   get regionsBounds(): Selection {
-    const all = this.regions;
+    const all = [...this.extraRegions, this.selection];
     if (all.length === 1) return this.selection;
     const order = staffOrder(this.doc.score);
     const staves = order.filter((o) => all.some((r) => r.staves.some((x) => x.part === o.part && x.staff === o.staff)));
@@ -719,6 +738,7 @@ export class AppModel {
   }
   /** Selects every bar of every staff (Ctrl/Cmd-A). */
   selectAll(): void {
+    this.revealSeq++;
     const score = this.doc.score;
     this.select({ staves: score.parts.flatMap((p) => p.staves.map((_, i) => ({ part: p.id, staff: i }))), fromMeasure: 0, toMeasure: score.measures.length - 1 });
   }
@@ -735,6 +755,7 @@ export class AppModel {
 
   setView(view: ViewMode): void {
     this.view = view;
+    this.revealSeq++;
     this.#bump();
   }
   setLevel(level: Level): void {
@@ -777,6 +798,7 @@ export class AppModel {
   selectEvent(id: string | null, audition = false): void {
     this.rangeEndId = null;
     this.selectedEventId = id && locateEvent(this.doc.score, id) ? id : null;
+    if (this.selectedEventId) this.deselected = false;
     this.#bump();
     if (audition && this.auditionOn && this.selectedEventId) void this.audition();
     if (this.selectedEventId && this.tool === 'select') {
@@ -830,6 +852,7 @@ export class AppModel {
   #pick(id: string, audition = true): void {
     const at = locateEvent(this.doc.score, id);
     if (!at) return;
+    this.revealSeq++;
     const v = parseVoiceKey(at.voice);
     this.select({ staves: [{ part: v.part, staff: v.staff }], fromMeasure: at.measureIndex, toMeasure: at.measureIndex });
     this.selectEvent(id);
@@ -841,6 +864,7 @@ export class AppModel {
    * up and down to the note sounding at the same time in the staff above or below. With only bars selected they move the bars and staves.
    */
   moveFocus(direction: 'left' | 'right' | 'up' | 'down'): void {
+    this.revealSeq++;
     const id = this.selectedEventId;
     if (id) {
       const score = this.doc.score;
@@ -873,6 +897,7 @@ export class AppModel {
 
   /** Shift and an arrow grow the selection: along the line with a note picked, otherwise across bars; up and down add the staff above or below. */
   extendSelection(direction: 'left' | 'right' | 'up' | 'down'): void {
+    this.revealSeq++;
     const sel = this.selection;
     if (direction === 'left' || direction === 'right') {
       const anchor = this.selectedEventId;
@@ -1199,6 +1224,7 @@ export class AppModel {
       const start = at.findIndex((s) => s.part === first.part && s.staff === first.staff);
       this.selection = { staves: at.slice(start, start + clip.staves.length), fromMeasure: target.measure, toMeasure: target.measure + clip.barLengths.length - 1 };
       this.extraRegions = [];
+      this.deselected = false;
       this.selectedEventId = null;
     });
   }
@@ -1241,6 +1267,7 @@ export class AppModel {
       const m = where === 'before' ? this.selection.fromMeasure : this.selection.toMeasure + 1;
       this.selection = { staves: this.selection.staves, fromMeasure: m, toMeasure: m };
       this.extraRegions = [];
+      this.deselected = false;
     });
   }
   /** Deletes the selected bars (not allowed if it would remove them all). */
@@ -1253,6 +1280,7 @@ export class AppModel {
       const m = Math.min(fromMeasure, last);
       this.selection = { staves: this.selection.staves, fromMeasure: m, toMeasure: m };
       this.extraRegions = [];
+      this.deselected = false;
       this.selectedEventId = null;
     });
   }
@@ -1317,6 +1345,11 @@ export class AppModel {
   }
 
   async ask(task: string, quality: Quality = this.quality): Promise<void> {
+    if (this.deselected) {
+      this.error = 'Nothing is selected. Click a bar, or drag a box around what you want help with.';
+      this.#bump();
+      return;
+    }
     this.thinking = true;
     this.error = null;
     this.proposals.clear();
@@ -1522,6 +1555,7 @@ export class AppModel {
   }
   /** Moves the selection to a passage's bars. */
   goToPassage(passageId: string): void {
+    this.revealSeq++;
     const p = this.passages.find((x) => x.id === passageId);
     const r = p && resolvePassage(this.doc.score, p);
     if (!p || !r) return;

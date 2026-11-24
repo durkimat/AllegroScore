@@ -28,6 +28,9 @@ interface Cell {
   y: number;
   w: number;
   h: number;
+  /** The staff lines alone (without the padding that makes bars easy to hit with a click). */
+  sy: number;
+  sh: number;
   /** y of the bottom and top staff lines, and the gap between lines, in SVG units. */
   bottomLine: number;
   spacing: number;
@@ -83,7 +86,7 @@ export function ScoreView({ model }: { model: AppModel }) {
   const [rendered, setRendered] = useState<{ result: RenderedScore; frame: ViewFrame; key: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const cells = useRef<Cell[]>([]);
-  const wantScroll = useRef(true);
+  const revealed = useRef(-1);
 
   const focus = view === 'focus';
   const frameSel = model.regionsBounds;
@@ -160,7 +163,7 @@ export function ScoreView({ model }: { model: AppModel }) {
         cells.current.push({
           system: Math.max(0, systemEls.indexOf(m.closest('g.system') as Element)),
           measure: measureIndex, staffIndex: si, staff,
-          x: bb.x, y: bb.y - 120, w: bb.width, h: bb.height + 240,
+          x: bb.x, y: bb.y - 120, w: bb.width, h: bb.height + 240, sy: lines.length === 5 ? top : bb.y, sh: lines.length === 5 ? bottom - top : bb.height,
           bottomLine: lines.length === 5 ? bottom : bb.y + bb.height, spacing, events,
         });
       });
@@ -226,53 +229,33 @@ export function ScoreView({ model }: { model: AppModel }) {
       margin.appendChild(pg);
     }
 
-    // One box per system and run of neighbouring staves, for every selected region (a region that runs over several systems must not
-    // be drawn as one big box that covers the parts in between).
+    // One box per system and run of neighbouring staves, for every selected region.
     const g = document.createElementNS(NS, 'g');
     g.setAttribute('id', 'sel-layer');
     const noteMode = Boolean(model.selectedEventId) && model.tool === 'select';
     const boxes: SVGRectElement[] = [];
     model.regions.forEach((region, ri) => {
-      const inSel = cells.current.filter(
-        (c) => c.measure >= region.fromMeasure && c.measure <= region.toMeasure && region.staves.some((x) => x.part === c.staff.part && x.staff === c.staff.staff),
-      );
-      for (const system of [...new Set(inSel.map((c) => c.system))]) {
-        const rows = inSel.filter((c) => c.system === system);
-        const idx = [...new Set(rows.map((c) => c.staffIndex))].sort((x, y) => x - y);
-        const runs: number[][] = [];
-        for (const i of idx) (runs.at(-1)?.at(-1) === i - 1 ? runs.at(-1)! : runs[runs.push([]) - 1]!).push(i);
-        for (const run of runs) {
-          const cs = rows.filter((c) => run.includes(c.staffIndex));
-          const x0 = Math.min(...cs.map((c) => c.x));
-          const x1 = Math.max(...cs.map((c) => c.x + c.w));
-          const y0 = Math.min(...cs.map((c) => c.y));
-          const y1 = Math.max(...cs.map((c) => c.y + c.h));
-          const r = document.createElementNS(NS, 'rect');
-          r.setAttribute('class', `sel-rect${noteMode ? ' note-picked' : ''}${ri < model.regions.length - 1 ? ' earlier' : ''}`);
-          Object.entries({ x: x0, y: y0, width: x1 - x0, height: y1 - y0 }).forEach(([k, v]) => r.setAttribute(k, String(v)));
-          g.appendChild(r);
-          boxes.push(r);
-        }
+      for (const b of boxesFor(region)) {
+        const r = document.createElementNS(NS, 'rect');
+        r.setAttribute('class', `sel-rect${noteMode ? ' note-picked' : ''}${ri < model.regions.length - 1 ? ' earlier' : ''}`);
+        Object.entries({ x: b.x, y: b.y, width: b.w, height: b.h }).forEach(([k, v]) => r.setAttribute(k, String(v)));
+        g.appendChild(r);
+        boxes.push(r);
       }
     });
-    if (boxes.length > 0) {
-      margin.appendChild(g);
-      if (wantScroll.current) {
-        wantScroll.current = false;
-        const sc = scoreRef.current;
-        const last = boxes.at(-1)!;
-        if (sc) {
-          const a = last.getBoundingClientRect();
-          const c = sc.getBoundingClientRect();
-          sc.scrollTo({ left: Math.max(0, a.left - c.left + sc.scrollLeft - 60), top: Math.max(0, a.top - c.top + sc.scrollTop - 60) });
-        }
+    if (boxes.length > 0) margin.appendChild(g);
+    // Scroll to the selection only when the model asks (keyboard moves, going to a passage, changing view), never because the mouse selected something.
+    const reveal = model.revealSeq !== revealed.current;
+    revealed.current = model.revealSeq;
+    if (reveal && boxes.length > 0) {
+      const sc = scoreRef.current;
+      if (sc) {
+        const a = boxes.at(-1)!.getBoundingClientRect();
+        const c = sc.getBoundingClientRect();
+        sc.scrollTo({ left: Math.max(0, a.left - c.left + sc.scrollLeft - 60), top: Math.max(0, a.top - c.top + sc.scrollTop - 60) });
       }
     }
-  }, [rendered, sel, model.extraRegions, model.passages, model.passageOverlay, model.proposals.visible, model.selectedEventId, model.rangeEndId, model]);
-
-  useEffect(() => {
-    wantScroll.current = true;
-  }, [sel, view]);
+  }, [rendered, sel, model.extraRegions, model.deselected, model.revealSeq, model.passages, model.passageOverlay, model.proposals.visible, model.selectedEventId, model.rangeEndId, model]);
 
   // Light up the notes that are sounding while playback runs, and keep them in view.
   useEffect(() => {
@@ -437,7 +420,17 @@ export function ScoreView({ model }: { model: AppModel }) {
     const p0 = pointOf(e);
     const viaElement = picked ? owner.get(picked) : cellOfElement(e.target as Element);
     const hit = locate(e) ?? (viaElement && p0 ? { cell: viaElement, p: p0 } : undefined);
-    if (!hit) return;
+    if (!hit) {
+      if (!e.shiftKey && !e.ctrlKey && !e.metaKey) model.clearSelection(); // clicking empty paper deselects, as everywhere else
+      return;
+    }
+    if (!picked && !e.shiftKey && !e.ctrlKey && !e.metaKey && model.regions.some((r) => hit.cell.measure >= r.fromMeasure && hit.cell.measure <= r.toMeasure && r.staves.some((x) => x.part === hit.cell.staff.part && x.staff === hit.cell.staff.staff))) {
+      const near = hit.cell.events.filter((x) => Math.abs(x.cx - hit.p.x) <= x.halfW && hit.p.y >= x.y0 - hit.cell.spacing * 0.5 && hit.p.y <= x.y1 + hit.cell.spacing * 0.5)[0];
+      if (!near) {
+        model.clearSelection(); // clicking inside what is already selected, not on a note, deselects it
+        return;
+      }
+    }
     if (!picked && hit.p) {
       // Not exactly on a glyph (e.g. on the stem or just beside the note): take the event whose extent contains the click.
       const p = hit.p;
@@ -467,10 +460,70 @@ export function ScoreView({ model }: { model: AppModel }) {
     }
   }
 
+  /** The boxes that show a region: one per system and run of neighbouring staves (a region over several systems must not be one big box). */
+  function boxesFor(region: Selection): { x: number; y: number; w: number; h: number }[] {
+    const inSel = cells.current.filter(
+      (c) => c.measure >= region.fromMeasure && c.measure <= region.toMeasure && region.staves.some((x) => x.part === c.staff.part && x.staff === c.staff.staff),
+    );
+    const out: { x: number; y: number; w: number; h: number }[] = [];
+    for (const system of [...new Set(inSel.map((c) => c.system))]) {
+      const rows = inSel.filter((c) => c.system === system);
+      const idx = [...new Set(rows.map((c) => c.staffIndex))].sort((x, y) => x - y);
+      const runs: number[][] = [];
+      for (const i of idx) (runs.at(-1)?.at(-1) === i - 1 ? runs.at(-1)! : runs[runs.push([]) - 1]!).push(i);
+      for (const run of runs) {
+        const cs = rows.filter((c) => run.includes(c.staffIndex));
+        const x0 = Math.min(...cs.map((c) => c.x));
+        const x1 = Math.max(...cs.map((c) => c.x + c.w));
+        const y0 = Math.min(...cs.map((c) => c.y));
+        const y1 = Math.max(...cs.map((c) => c.y + c.h));
+        out.push({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+      }
+    }
+    return out;
+  }
+
+  /**
+   * What a dragged box selects: the bars and staves it clearly covers. A staff counts when the box covers at least 40% of its height and 25% of the
+   * bar's width, so a box that just grazes a staff, or sits in the white space above it, does not take it in.
+   */
+  function regionForBox(p0: DOMPoint, p1: DOMPoint): Selection | undefined {
+    if (!rendered) return undefined;
+    const [x0, x1, y0, y1] = [Math.min(p0.x, p1.x), Math.max(p0.x, p1.x), Math.min(p0.y, p1.y), Math.max(p0.y, p1.y)];
+    const covered = (c: Cell) => Math.min(y1, c.sy + c.sh) - Math.max(y0, c.sy) >= 0.4 * c.sh && Math.min(x1, c.x + c.w) - Math.max(x0, c.x) >= 0.25 * c.w;
+    const hit = cells.current.filter(covered);
+    if (hit.length === 0) return undefined;
+    const staves = rendered.frame.staves.filter((o) => hit.some((c) => c.staff.part === o.part && c.staff.staff === o.staff));
+    return { staves, fromMeasure: Math.min(...hit.map((c) => c.measure)), toMeasure: Math.max(...hit.map((c) => c.measure)) };
+  }
+  /** Shows what the dragged box would select while it is still being dragged. */
+  function drawPreview(region: Selection | undefined) {
+    sheetRef.current?.querySelector('#preview-layer')?.remove();
+    const margin = sheetRef.current?.querySelector('g.page-margin');
+    if (!region || !margin) return;
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('id', 'preview-layer');
+    g.setAttribute('pointer-events', 'none');
+    for (const b of boxesFor(region)) {
+      const r = document.createElementNS(NS, 'rect');
+      r.setAttribute('class', 'sel-rect preview');
+      Object.entries({ x: b.x, y: b.y, width: b.w, height: b.h }).forEach(([k, v]) => r.setAttribute(k, String(v)));
+      g.appendChild(r);
+    }
+    margin.appendChild(g);
+  }
+
   // Drag a box on empty paper to select what it touches; Ctrl-drag adds another region. (Starting on a note does not start a box.)
   const drag = useRef<{ x: number; y: number; ctrl: boolean; active: boolean } | null>(null);
   const justDragged = useRef(false);
-  const [box, setBox] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
+  // The drag box is updated directly, not through React state: a re-render rebuilds the score and would wipe the live preview while dragging.
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  const setBox = (box: { left: number; top: number; width: number; height: number } | null) => {
+    const el = marqueeRef.current;
+    if (!el) return;
+    el.style.display = box ? 'block' : 'none';
+    if (box) Object.assign(el.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` });
+  };
 
   function boxFrom(e: { clientX: number; clientY: number }, d: { x: number; y: number }) {
     const sc = scoreRef.current!;
@@ -553,6 +606,9 @@ export function ScoreView({ model }: { model: AppModel }) {
       e.currentTarget.setPointerCapture(e.pointerId);
     }
     setBox(boxFrom(e, d));
+    const a = pointOf({ clientX: d.x, clientY: d.y });
+    const b = pointOf(e);
+    drawPreview(a && b ? regionForBox(a, b) : undefined);
   }
   function onPointerUp(e: React.PointerEvent) {
     const nd = noteDrag.current;
@@ -576,14 +632,14 @@ export function ScoreView({ model }: { model: AppModel }) {
     setBox(null);
     justDragged.current = true;
     setTimeout(() => { justDragged.current = false; }, 0); // the click that follows this release is not a click on the score
+    sheetRef.current?.querySelector('#preview-layer')?.remove();
     const p0 = pointOf({ clientX: d.x, clientY: d.y });
     const p1 = pointOf(e);
-    if (!p0 || !p1) return;
-    const [x0, x1, y0, y1] = [Math.min(p0.x, p1.x), Math.max(p0.x, p1.x), Math.min(p0.y, p1.y), Math.max(p0.y, p1.y)];
-    const hit = cells.current.filter((c) => c.x < x1 && c.x + c.w > x0 && c.y < y1 && c.y + c.h > y0);
-    if (hit.length === 0) return;
-    const staves = rendered.frame.staves.filter((o) => hit.some((c) => c.staff.part === o.part && c.staff.staff === o.staff));
-    const region = { staves, fromMeasure: Math.min(...hit.map((c) => c.measure)), toMeasure: Math.max(...hit.map((c) => c.measure)) };
+    const region = p0 && p1 ? regionForBox(p0, p1) : undefined;
+    if (!region) {
+      if (!d.ctrl) model.clearSelection(); // a box that covers no staff selects nothing
+      return;
+    }
     if (d.ctrl) model.addRegion(region);
     else {
       model.selectEvent(null);
@@ -622,8 +678,8 @@ export function ScoreView({ model }: { model: AppModel }) {
     <div className="score" ref={scoreRef} data-testid="score" data-tool={model.tool}>
       {error && <div className="render-error">Could not render: {error}</div>}
       {!rendered && !error && <div className="loading">Laying out the score…</div>}
-      <div className="sheet" ref={sheetRef} onClick={onClick} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} style={{ '--zoom': model.zoom } as React.CSSProperties} />
-      {box && <div className="marquee" data-testid="marquee" style={{ left: box.left, top: box.top, width: box.width, height: box.height }} />}
+      <div className="sheet" ref={sheetRef} onDragStart={(e) => e.preventDefault()} onClick={onClick} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} style={{ '--zoom': model.zoom } as React.CSSProperties} />
+      <div className="marquee" data-testid="marquee" ref={marqueeRef} style={{ display: 'none' }} />
       {lyricBox && (
         <div className="lyric-editor" style={{ left: lyricBox.left, top: lyricBox.top }}>
           <input

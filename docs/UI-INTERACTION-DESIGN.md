@@ -29,6 +29,11 @@ Status: decisions agreed on 2026-11-24; the keyboard scheme is a proposal to agr
 - **Part popovers:** click a part name on the score for instrument, volume (0 to 150%), mute and solo for that part. Volume applies to playback, Hear edits and the live loop. Tone (brightness) is not offered because the sampler has no tone control.
 - **Several regions and the Arrange commands:** Clear and Transpose act on every region (each bar and staff once, so overlapping regions are safe), as one undo step. Copy and cut say they work on one region at a time.
 
+- **Deselecting:** clicking empty paper, clicking inside what is already selected (not on a note), or pressing Esc deselects. Nothing is drawn, the Prof panel says nothing is selected and its actions are off. Clicking an unselected bar selects it; Ctrl-click adds it.
+- **Drag box:** the staves it will take are lit up live while dragging. A staff counts when the box covers at least 40% of the five staff lines' height and 25% of the bar's width, so grazing a staff or sitting in the white space above it selects nothing.
+- **No scroll jumps:** the page scrolls to the selection only for keyboard moves, going to a passage, select all and changing view, never because the mouse selected something.
+- **No native drag:** the score blocks the browser's own drag, which was cancelling drags part-way (and could select text).
+
 ## Not built yet
 - Cut, copy and paste of individual notes (the clipboard works on bars and staves).
 - Box selection by notes: a box selects the bars and staves it touches, not part of a bar.

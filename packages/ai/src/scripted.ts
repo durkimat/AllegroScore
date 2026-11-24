@@ -18,7 +18,7 @@ export function gloriaDemoProvider(): ScriptedProvider {
   return new ScriptedProvider((req) => {
     const asksForS1Bars5to6 = /^m5$/m.test(req.notation) && /^m6$/m.test(req.notation) && /^S1:/m.test(req.notation) && !/^S2:/m.test(req.notation);
     if (!asksForS1Bars5to6) {
-      return { message: 'I only have a demo answer for Soprano 1, bars 5-6 in this build. Select that passage and try again.', options: [] };
+      return { message: 'This is the built-in demo, so I only have a demo answer for Soprano 1, bars 5-6. To ask about anything else, connect a real model: click "Demo ▾" at the top of this panel.', options: [] };
     }
     const wrap = (bar5: string, bar6: string) => `#allegro 0.2\nm5\nS1: ${bar5}\nm6\nS1: ${bar6}\n`;
     return {

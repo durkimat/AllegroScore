@@ -267,3 +267,4 @@ header.compact .title { display: none; }
 .part-menu .field { display: flex; flex-direction: column; gap: 3px; }
 .part-menu .field select { width: 100%; }
 .part-menu .row { display: flex; gap: 6px; }
+.sel-rect.preview { fill: rgba(59,91,219,.20); stroke: #3b5bdb; stroke-dasharray: 0; }

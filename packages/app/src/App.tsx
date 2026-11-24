@@ -62,6 +62,7 @@ export function App({ model }: { model: AppModel }) {
       else if (!mod && model.selectedEventId && e.key === 'Tab') model.jumpBar(e.shiftKey ? -1 : 1);
       else if (!mod && e.key === 'Escape' && model.tool !== 'select') model.setTool('select');
       else if (!mod && model.selectedEventId && e.key === 'Escape') model.selectEvent(null);
+      else if (!mod && e.key === 'Escape' && !model.deselected) model.clearSelection();
       else if (!mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'n' && model.tool !== 'lyrics') model.setTool(model.tool === 'select' ? 'note' : 'select');
       else if (mod && k === 'v') model.paste();
       else if (mod && k === 'z' && !e.shiftKey) model.undo();

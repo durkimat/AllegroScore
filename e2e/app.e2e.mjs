@@ -948,8 +948,47 @@ check('Prof shows a chip for each region and says it works on all of them', (awa
 const r2 = await staffRect(6, 0);
 await lay.keyboard.down('Control'); await lay.mouse.click((r2.l + r2.r) / 2, r2.t + 2); await lay.keyboard.up('Control');
 check('Ctrl-click adds a bar and staff as a third region', await lay.evaluate(() => __model.regions.length === 3));
-await lay.mouse.click((r2.l + r2.r) / 2, r2.t + 2);
-check('a plain click goes back to a single selection', await lay.evaluate(() => __model.regions.length === 1));
+await lay.evaluate(() => document.querySelector('.score').scrollTo(0, 0));
+await lay.waitForTimeout(200);
+const r7 = await staffRect(5, 4);
+await lay.mouse.click((r7.l + r7.r) / 2, r7.t + 2);
+check('a plain click on a bar that is not selected goes back to a single selection', await lay.evaluate(() => __model.regions.length === 1 && __model.selection.fromMeasure === 5 && __model.selection.staves[0].part === 'T1'));
+await lay.mouse.click((r7.l + r7.r) / 2, r7.t + 2);
+check('clicking on the selected bar (not on a note) deselects it', await lay.evaluate(() => __model.regions.length === 0 && __model.deselected));
+await lay.waitForTimeout(100);
+check('and no selection box is drawn, and the Prof panel says nothing is selected', (await lay.locator('.sel-rect').count()) === 0 && (await lay.getByTestId('selection-note').textContent()).includes('Nothing selected'));
+await lay.getByRole('button', { name: 'Explain' }).isDisabled().then((d) => check('Prof actions are off until something is selected', d));
+await lay.mouse.click((r7.l + r7.r) / 2, r7.t + 2);
+check('clicking a bar selects it again', await lay.evaluate(() => __model.regions.length === 1 && !__model.deselected));
+await lay.keyboard.press('Escape');
+check('Esc deselects', await lay.evaluate(() => __model.regions.length === 0));
+await lay.mouse.click((r7.l + r7.r) / 2, r7.t + 2);
+await lay.evaluate(() => __model.setTool('select'));
+// a box that only grazes a staff, or sits in the white space above it, does not take it in
+const gA = await staffRect(1, 0);
+await lay.evaluate(() => __model.clearSelection());
+await lay.mouse.move(gA.l + 3, gA.t - 40); await lay.mouse.down(); await lay.mouse.move(gA.r - 3, gA.t + 3, { steps: 6 }); 
+check('while a box is dragged the staves it will take are lit up live, before letting go', (await lay.locator('.sel-rect.preview').count()) === 0 && (await lay.evaluate(() => __model.regions.length)) === 0);
+await lay.mouse.up();
+check('a box in the white space above a staff, only grazing it, selects nothing', await lay.evaluate(() => __model.regions.length === 0));
+await lay.mouse.move(gA.l + 3, gA.t + 1); await lay.mouse.down(); await lay.mouse.move(gA.r - 3, gA.b - 1, { steps: 6 });
+const dbgB = await lay.evaluate(() => JSON.stringify({ preview: document.querySelectorAll('.sel-rect.preview').length, regions: __model.regions.length, des: __model.deselected, tool: __model.tool, marquee: document.querySelector('.marquee').style.display, scroll: document.querySelector('.score').scrollTop }));
+check('a box that clearly covers a staff lights it up while still dragging', (await lay.locator('.sel-rect.preview').count()) >= 1 && (await lay.evaluate(() => __model.regions.length)) === 0, dbgB + ' gA=' + JSON.stringify(gA));
+await lay.mouse.up();
+check('and selects it on release, with the preview gone', (await lay.locator('.sel-rect.preview').count()) === 0 && (await lay.evaluate(() => __model.regions.length === 1 && __model.selection.staves[0].part === 'S1' && __model.selection.fromMeasure === 1)));
+// the page must not jump while selecting
+await lay.evaluate(() => document.querySelector('.score').scrollTo(0, 300));
+await lay.waitForTimeout(200);
+const scrollBefore = await lay.evaluate(() => document.querySelector('.score').scrollTop);
+const rj = await staffRect(1, 6);
+await lay.mouse.click((rj.l + rj.r) / 2, rj.t + 2);
+await lay.waitForTimeout(1600);
+await lay.keyboard.press('Escape');
+await lay.waitForTimeout(300);
+check('selecting, auditioning and deselecting with the mouse never scrolls the page', (await lay.evaluate(() => document.querySelector('.score').scrollTop)) === scrollBefore, `${scrollBefore}`);
+await lay.evaluate(() => { __model.selectEvent(null); __model.moveFocus('right'); });
+await lay.waitForTimeout(300);
+check('the keyboard does bring the selection into view', await lay.evaluate(() => { const r = document.querySelector('.sel-rect')?.getBoundingClientRect(); const c = document.querySelector('.score').getBoundingClientRect(); return !!r && r.bottom > c.top && r.top < c.bottom; }));
 // a selection that runs over two systems is drawn per system, not as one box over the parts in between
 await lay.evaluate(() => { __model.selectEvent(null); __model.select({ staves: [{ part: 'A1', staff: 0 }], fromMeasure: 0, toMeasure: 7 }); });
 await lay.waitForTimeout(300);
@@ -961,6 +1000,7 @@ check('a selection over two systems is drawn as one box per system, only as tall
 check('Select all selects every staff and bar as one region', await lay.evaluate(() => { __model.selectAll(); return __model.regions.length === 1 && __model.selection.staves.length >= 9; }));
 // ---- dragging a note with the mouse ----
 await lay.evaluate((id) => { __model.setTool('select'); __model.selectEvent(null); __model.select({ staves: [{ part: 'S1', staff: 0 }], fromMeasure: 0, toMeasure: 0 }); __model.setAudition(true); __model.lastAudition = null; }, firstId);
+await lay.evaluate(() => document.querySelector('.score').scrollTo(0, 0));
 await lay.waitForTimeout(300);
 const headOf = () => lay.evaluate((id) => { const el = document.getElementById(id); const nh = el.querySelector('.notehead') ?? el; const r = nh.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, h: r.height }; }, firstId);
 let hd = await headOf();

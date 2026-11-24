@@ -49,7 +49,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           {regions.map((r, i) => (
             <span key={i}><span className="chip" data-testid={i === regions.length - 1 ? 'selection-chip' : `selection-chip-${i}`}>{label(r)}</span>{' '}</span>
           ))}
-          <span className="muted">{regions.length > 1 ? `${regions.length} regions: Prof works on all of them` : empty ? 'empty bars' : 'existing music'}</span>
+          <span className="muted" data-testid="selection-note">{regions.length === 0 ? 'Nothing selected. Click a bar, or drag a box around what you want help with.' : regions.length > 1 ? `${regions.length} regions: Prof works on all of them` : empty ? 'empty bars' : 'existing music'}</span>
         </div>
         <div>
           <button className="chip link" data-testid="style-chip" title="Change the style or which theory checks are used" onClick={() => model.openDialog('checks')}>Style: {styleInfo(styleAt(model.doc.score, sel.fromMeasure, sel.staves).style)?.name} · Checks…</button>
@@ -65,7 +65,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
         <PassageSection model={model} />
         <div className="actions">
           {ACTIONS.map((a) => (
-            <button key={a} disabled={thinking} onClick={() => void model.ask(a)}>{a}</button>
+            <button key={a} disabled={thinking || regions.length === 0} onClick={() => void model.ask(a)}>{a}</button>
           ))}
         </div>
 
