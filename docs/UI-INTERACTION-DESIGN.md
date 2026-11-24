@@ -24,8 +24,10 @@ Status: decisions agreed on 2026-11-24; the keyboard scheme is a proposal to agr
 - **Select / Write** switch at the top of the tools panel (N toggles, Esc returns to Select). The old Edit tab is now **Arrange**.
 - **Several regions:** drag a box on empty paper to select what it touches; Ctrl-drag or Ctrl-click adds another region. Each region is drawn as one box per system and run of staves (a region over several systems no longer draws one big box over the parts in between). Prof shows a chip per region and works on all of them: it gets the bounding box as context, is told exactly which places it may change, and any option that alters anything else is rejected (`applyNotation` `regions`). The engine's own harmonisation is not offered for several regions. Copy, cut, paste, transpose and Play selection still use the most recent region only.
 
+- **Dragging notes** (Select mode, mouse or pen): drag a note up or down to change its pitch by steps in the key (the note, or a whole chord, moves together), left or right to move it in time by the same step as Ctrl+←/→. A ghost shows where it will land, the drag is one undo step, and the note is heard once on release. A move that would run over another note or cross a barline is refused with a reason and changes nothing. Touch screens still scroll rather than drag.
+
 ## Not built yet
-Dragging notes with the mouse, cut/paste of individual notes, part popovers on the score, copy/cut/paste/transpose across several regions, and note-level (not bar-level) box selection.
+Cut/paste of individual notes, part popovers on the score, copy/cut/paste/transpose across several regions, and note-level (not bar-level) box selection.
 
 ## Keyboard scheme (built)
 Plain arrows move through the score, Shift grows the selection, Ctrl edits. Active in Select mode.

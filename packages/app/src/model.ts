@@ -7,7 +7,7 @@ import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
-  setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
+  setTupletSlot, stepPitch, applyCommand, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
 import type { ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
 import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
@@ -873,6 +873,34 @@ export class AppModel {
     if (keep) this.selectEvent(keep);
   }
 
+  /**
+   * Dragging a note with the mouse: `pitchSteps` is how many steps in the key it moved up (negative: down; the note, or every note of a chord, moves
+   * together) and `steps` how many move steps it shifted in time. One undo step; nothing changes if any part of it is refused (a note in the way).
+   */
+  dragNote(id: string, change: { pitchSteps?: number; steps?: number }): void {
+    const ok = this.#edit(() => {
+      this.#guardPreview();
+      let working = this.doc.score;
+      const commands: Command[] = [];
+      const steps = change.steps ?? 0;
+      for (let i = 0; i < Math.abs(steps); i++) {
+        const cmd = moveEvent(working, id, steps > 0 ? 1 : -1, this.nextId);
+        working = applyCommand(working, cmd);
+        commands.push(cmd);
+      }
+      const loc = locateEvent(working, id);
+      const delta = change.pitchSteps ?? 0;
+      if (delta !== 0 && loc && loc.event.pitches.length > 0) {
+        const key = keyAt(working, loc.measureIndex);
+        commands.push({ type: 'setPitches', eventId: id, pitches: loc.event.pitches.map((p) => stepPitch(p, delta, key)) });
+      }
+      if (commands.length > 0) this.doc.execute({ type: 'batch', commands }, steps !== 0 && delta !== 0 ? 'Drag note' : steps !== 0 ? 'Move note' : 'Change pitch');
+    });
+    if (ok) {
+      this.selectEvent(id);
+      if (this.auditionOn) void this.audition();
+    }
+  }
   /** Ctrl and left or right: the selected note moves a step earlier or later in its bar, leaving a rest. */
   moveSelected(direction: 1 | -1): void {
     if (this.#onSelected((s, id) => moveEvent(s, id, direction, this.nextId)) && this.auditionOn) void this.audition();

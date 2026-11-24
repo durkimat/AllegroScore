@@ -959,6 +959,32 @@ check('a selection over two systems is drawn as one box per system, only as tall
   return boxes.length === 2 && boxes.every((b) => b.height < staff.height * 3);
 }));
 check('Select all selects every staff and bar as one region', await lay.evaluate(() => { __model.selectAll(); return __model.regions.length === 1 && __model.selection.staves.length >= 9; }));
+// ---- dragging a note with the mouse ----
+await lay.evaluate((id) => { __model.setTool('select'); __model.selectEvent(null); __model.select({ staves: [{ part: 'S1', staff: 0 }], fromMeasure: 0, toMeasure: 0 }); __model.setAudition(true); __model.lastAudition = null; }, firstId);
+await lay.waitForTimeout(300);
+const headOf = () => lay.evaluate((id) => { const el = document.getElementById(id); const nh = el.querySelector('.notehead') ?? el; const r = nh.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, h: r.height }; }, firstId);
+let hd = await headOf();
+const dm0 = await midi();
+await lay.mouse.move(hd.x, hd.y); await lay.mouse.down();
+await lay.mouse.move(hd.x, hd.y - hd.h, { steps: 4 }); await lay.mouse.move(hd.x, hd.y - 2 * hd.h, { steps: 4 });
+check('while dragging a note a ghost shows the pitch it will land on', (await lay.locator('#ghost-layer .ghost-label').count()) === 1);
+await lay.mouse.up();
+const dm1 = await midi();
+check('dragging a note up two staff spaces raises it four steps in the key (about a fifth)', dm1 - dm0 >= 5 && dm1 - dm0 <= 8, `${dm0} -> ${dm1}`);
+check('the drag is one undo step and the note is heard once', await lay.evaluate(() => __model.doc.undoLabel === 'Change pitch' && __model.lastAudition !== null && document.querySelector('#ghost-layer') === null));
+await lay.keyboard.press('Control+z');
+check('Ctrl+Z puts it back', (await midi()) === dm0);
+const barBox = await staffRect(0, 0);
+hd = await headOf();
+const dstart0 = await startOf();
+await lay.mouse.move(hd.x, hd.y); await lay.mouse.down();
+await lay.mouse.move(hd.x + (barBox.r - barBox.l) * 0.15, hd.y, { steps: 4 }); await lay.mouse.move(hd.x + (barBox.r - barBox.l) * 0.3, hd.y, { steps: 4 });
+await lay.mouse.up();
+check('dragging a note to the right moves it a step later, leaving a rest', (await startOf()) === dstart0 + 960 && (await midi()) === dm0, `${dstart0} -> ${await startOf()}`);
+await lay.keyboard.press('Control+z');
+check('and that is undone in one step too', (await startOf()) === dstart0);
+await lay.mouse.click(hd.x, hd.y);
+check('a plain click on a note still just selects it', await lay.evaluate((id) => __model.selectedEventId === id, firstId));
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
 await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
 

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { eventTicks, eventsBetween, keyAt, lyricToInput, locateEvent, parseVoiceKey, pitchAtStaffPosition, pitchToString, resolvePassage, sliceScore, styleInfo } from '@allegroscore/core';
+import { durationTicks, eventTicks, eventsBetween, keyAt, lyricToInput, locateEvent, measureLength, moveStep, parseVoiceKey, pitchAtStaffPosition, pitchToString, resolvePassage, sliceScore, stepPitch, styleInfo } from '@allegroscore/core';
 import type { Score, Selection, StaffRef } from '@allegroscore/core';
 import { DEFAULT_RENDER_OPTIONS, FOCUS_RENDER_OPTIONS } from '@allegroscore/render';
 import type { RenderedScore } from '@allegroscore/render';
@@ -13,6 +13,9 @@ interface EventBox {
   cx: number;
   /** Half the element's width: a click within cx +/- halfW counts as on this event. */
   halfW: number;
+  /** Vertical extent of the graphic, in SVG units. */
+  y0: number;
+  y1: number;
 }
 
 interface Cell {
@@ -141,7 +144,7 @@ export function ScoreView({ model }: { model: AppModel }) {
             const el = host.querySelector(`[id="${CSS.escape(e.id)}"]`) as SVGGraphicsElement | null;
             if (el) {
               const b = el.getBBox();
-              events.push({ id: e.id, voice: ref.voice, start, cx: b.x + b.width / 2, halfW: b.width / 2 });
+              events.push({ id: e.id, voice: ref.voice, start, cx: b.x + b.width / 2, halfW: b.width / 2, y0: b.y, y1: b.y + b.height });
             }
             start += eventTicks(e);
           }
@@ -365,6 +368,7 @@ export function ScoreView({ model }: { model: AppModel }) {
 
   /** Hover preview of the note about to be placed: a faint notehead snapped to the staff, with its pitch name. */
   function onMove(e: React.MouseEvent) {
+    if (noteDrag.current?.active) return; // the drag draws its own ghost
     clearGhost();
     if (model.tool !== 'note') return;
     const t = entryTarget(e);
@@ -455,12 +459,6 @@ export function ScoreView({ model }: { model: AppModel }) {
   const justDragged = useRef(false);
   const [box, setBox] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
 
-  function isNote(target: EventTarget | null): boolean {
-    const owned = new Set<string>();
-    for (const cell of cells.current) for (const ev of cell.events) owned.add(ev.id);
-    for (let el = target as Element | null; el && el !== sheetRef.current; el = el.parentElement) if (el.id && owned.has(el.id)) return true;
-    return false;
-  }
   function boxFrom(e: { clientX: number; clientY: number }, d: { x: number; y: number }) {
     const sc = scoreRef.current!;
     const r = sc.getBoundingClientRect();
@@ -471,11 +469,69 @@ export function ScoreView({ model }: { model: AppModel }) {
       height: Math.abs(e.clientY - d.y),
     };
   }
+  // Drag a note: up and down changes its pitch, left and right moves it in time (one undo step, heard once when you let go).
+  const noteDrag = useRef<{ id: string; x: number; y: number; p0: DOMPoint | undefined; active: boolean; cell: Cell; cx: number } | null>(null);
+  /** The event under the pointer: the one whose graphic was hit, else (hollow noteheads let the pointer through to the staff) the one whose width holds the pointer. */
+  function noteUnder(e: { target: EventTarget | null; clientX: number; clientY: number }): { id: string; cell: Cell } | undefined {
+    const owner = new Map<string, Cell>();
+    for (const cell of cells.current) for (const ev of cell.events) owner.set(ev.id, cell);
+    for (let el = e.target as Element | null; el && el !== sheetRef.current; el = el.parentElement) if (el.id && owner.has(el.id)) return { id: el.id, cell: owner.get(el.id)! };
+    const hit = locate(e);
+    const near = hit?.cell.events.filter((x) => Math.abs(x.cx - hit.p.x) <= x.halfW && hit.p.y >= x.y0 - hit.cell.spacing * 0.5 && hit.p.y <= x.y1 + hit.cell.spacing * 0.5).sort((a, b) => Math.abs(a.cx - hit.p.x) - Math.abs(b.cx - hit.p.x))[0];
+    return hit && near ? { id: near.id, cell: hit.cell } : undefined;
+  }
+  /** The staff position (in half spaces above the bottom line) under a point: one half space is one step in the key. */
+  function halfSpacesAt(cell: Cell, p: DOMPoint): number {
+    return Math.max(-10, Math.min(18, Math.round((cell.bottomLine - p.y) / (cell.spacing / 2))));
+  }
+  function drawGhost(cell: Cell, cx: number, halfSpaces: number, text: string) {
+    clearGhost();
+    const margin = sheetRef.current?.querySelector('g.page-margin');
+    if (!margin) return;
+    const cy = cell.bottomLine - (halfSpaces * cell.spacing) / 2;
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('id', 'ghost-layer');
+    g.setAttribute('pointer-events', 'none');
+    const head = document.createElementNS(NS, 'ellipse');
+    Object.entries({ cx, cy, rx: cell.spacing * 0.7, ry: cell.spacing * 0.5, class: 'ghost-head' }).forEach(([k, v]) => head.setAttribute(k, String(v)));
+    const label = document.createElementNS(NS, 'text');
+    Object.entries({ x: cx + cell.spacing * 1.2, y: cy + cell.spacing * 0.4, class: 'ghost-label', 'font-size': cell.spacing * 1.3 }).forEach(([k, v]) => label.setAttribute(k, String(v)));
+    label.textContent = text;
+    g.append(head, label);
+    margin.appendChild(g);
+  }
+
   function onPointerDown(e: React.PointerEvent) {
-    if (model.tool !== 'select' || e.button !== 0 || !e.isPrimary || e.pointerType === 'touch' || isNote(e.target)) return;
+    if (model.tool === 'select' && e.button === 0 && e.isPrimary && e.pointerType !== 'touch') {
+      const n = noteUnder(e);
+      if (n && (locateEvent(displayed, n.id)?.event.pitches.length ?? 0) > 0) {
+        const box = n.cell.events.find((x) => x.id === n.id)!;
+        noteDrag.current = { id: n.id, x: e.clientX, y: e.clientY, p0: pointOf(e), active: false, cell: n.cell, cx: box.cx };
+        return;
+      }
+    }
+    if (model.tool !== 'select' || e.button !== 0 || !e.isPrimary || e.pointerType === 'touch' || noteUnder(e)) return;
     drag.current = { x: e.clientX, y: e.clientY, ctrl: e.ctrlKey || e.metaKey, active: false };
   }
   function onPointerMove(e: React.PointerEvent) {
+    const nd = noteDrag.current;
+    if (nd) {
+      if (!nd.active) {
+        if (Math.hypot(e.clientX - nd.x, e.clientY - nd.y) < 5) return;
+        nd.active = true;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        model.selectEvent(nd.id);
+      }
+      const p = pointOf(e);
+      const loc = locateEvent(model.doc.score, nd.id);
+      if (p && nd.p0 && loc) {
+        const hs = halfSpacesAt(nd.cell, p);
+        const delta = hs - halfSpacesAt(nd.cell, nd.p0);
+        const target = stepPitch(loc.event.pitches[0]!, delta, keyAt(model.doc.score, nd.cell.measure));
+        drawGhost(nd.cell, nd.cx + (p.x - nd.p0.x), hs, pitchToString(target));
+      }
+      return;
+    }
     const d = drag.current;
     if (!d) return;
     if (!d.active) {
@@ -486,6 +542,21 @@ export function ScoreView({ model }: { model: AppModel }) {
     setBox(boxFrom(e, d));
   }
   function onPointerUp(e: React.PointerEvent) {
+    const nd = noteDrag.current;
+    noteDrag.current = null;
+    if (nd?.active) {
+      clearGhost();
+      justDragged.current = true;
+      setTimeout(() => { justDragged.current = false; }, 0);
+      const p = pointOf(e);
+      const loc = locateEvent(model.doc.score, nd.id);
+      if (p && nd.p0 && loc) {
+        const stepW = Math.max(nd.cell.spacing * 1.5, (nd.cell.w * durationTicks(moveStep(loc.event))) / measureLength(model.doc.score, loc.measureIndex));
+        const steps = Math.trunc((p.x - nd.p0.x) / stepW);
+        model.dragNote(nd.id, { pitchSteps: halfSpacesAt(nd.cell, p) - halfSpacesAt(nd.cell, nd.p0), steps });
+      }
+      return;
+    }
     const d = drag.current;
     drag.current = null;
     if (!d?.active || !rendered) return;
