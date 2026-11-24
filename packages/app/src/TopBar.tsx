@@ -10,6 +10,8 @@ const ICONS = {
   print: I('<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>'),
   setup: I('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
   hear: I('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>'),
+  chevronUp: I('<path d="M6 15l6-6 6 6"/>'),
+  chevronDown: I('<path d="M6 9l6 6 6-6"/>'),
   listen: I('<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="17" y="14" width="4" height="7" rx="1"/>'),
   undo: I('<path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 12"/>'),
   redo: I('<path d="M15 7l5 5-5 5M20 12H10a6 6 0 000 12"/>'),
@@ -98,10 +100,10 @@ export function TopBar({ model }: { model: AppModel }) {
   }, [exportOpen]);
 
   return (
-    <header>
+    <header className={model.topbarCompact ? 'compact' : ''}>
       <span className="logo">AllegroScore</span>
       <button className="title btn-link" title="Score setup" onClick={() => model.openDialog('setup')} data-testid="score-title">{doc.score.title}</button>
-      <div className="tb-group" role="group" aria-label="Project">
+      <div className="tb-group full-only" role="group" aria-label="Project">
         <Tb id="file-new" icon="new" label="New" title="New score…" onClick={() => model.openDialog('new')} />
         <Tb id="file-open" icon="open" label="Open" title="Open a MusicXML file…" onClick={() => fileInput.current?.click()} />
         <Tb id="file-save" icon="save" label="Save" title="Save the project (keeps passages, style and the decision log)" disabled={!model.exportPolicy.full} onClick={() => model.saveProject()} />
@@ -124,7 +126,7 @@ export function TopBar({ model }: { model: AppModel }) {
         <Tb id="file-setup" icon="setup" label="Setup" title="Score setup: title, parts, sounds, style…" onClick={() => model.openDialog('setup')} />
         <input ref={fileInput} type="file" accept=".musicxml,.xml,.mxl" hidden data-testid="file-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFile(f); e.target.value = ''; }} />
       </div>
-      <div className="tb-group" role="group" aria-label="History">
+      <div className="tb-group full-only" role="group" aria-label="History">
         <button className="tb" disabled={!doc.canUndo} title={doc.undoLabel ? `Undo: ${doc.undoLabel}` : 'Undo'} onClick={() => model.undo()} data-testid="undo">{ICONS.undo}<span className="lb lb-wide">Undo</span></button>
         <button className="tb" disabled={!doc.canRedo} title={doc.redoLabel ? `Redo: ${doc.redoLabel}` : 'Redo'} onClick={() => model.redo()} data-testid="redo">{ICONS.redo}<span className="lb lb-wide">Redo</span></button>
       </div>
@@ -137,8 +139,11 @@ export function TopBar({ model }: { model: AppModel }) {
         <select className="hide-phone" data-testid="tempo" aria-label="Playback speed" title="Playback speed" value={model.tempoScale} onChange={(e) => model.setTempoScale(Number(e.target.value))}>
           {[0.5, 0.75, 1, 1.25, 1.5].map((v) => <option key={v} value={v}>{Math.round(v * 100)}%</option>)}
         </select>
+        <button className={`btn small${model.loopEdit ? ' primary' : ''}`} data-testid="loop-edit" aria-pressed={Boolean(model.loopEdit)} title="Live loop: play the selected bars round and round and hear your edits as the music comes round (no tone when you change a note)" onClick={() => void model.toggleLoopEdit()}>
+          ↻ Live loop{model.loopEdit ? ` · bar${model.loopEdit.toBar > model.loopEdit.fromBar ? 's' : ''} ${model.loopEdit.fromBar + 1}${model.loopEdit.toBar > model.loopEdit.fromBar ? `–${model.loopEdit.toBar + 1}` : ''}` : ''}
+        </button>
       </div>
-      <div className="tb-group" role="group" aria-label="View">
+      <div className="tb-group full-only" role="group" aria-label="View">
         <span className="zoom">
           <button className="btn small" aria-label="Zoom out" data-testid="zoom-out" onClick={() => model.setZoom(model.zoom - 0.1)}>−</button>
           <span className="muted" data-testid="zoom-level">{Math.round(model.zoom * 100)}%</span>
@@ -150,9 +155,12 @@ export function TopBar({ model }: { model: AppModel }) {
         </span>
       </div>
       <EditPlayback model={model} />
-      <div className="tb-group" role="group" aria-label="Tools">
+      <div className="tb-group full-only" role="group" aria-label="Tools">
         <Tb id="file-listening" icon="listen" label="Listening test" title="Quick listening test" onClick={() => model.openDialog('listening')} />
       </div>
+      <button className="tb" data-testid="topbar-toggle" aria-pressed={model.topbarCompact} title={model.topbarCompact ? 'Show the full top bar' : 'Collapse the top bar to give the score more room'} onClick={() => model.setTopbarCompact(!model.topbarCompact)}>
+        {model.topbarCompact ? ICONS.chevronDown : ICONS.chevronUp}
+      </button>
     </header>
   );
 }

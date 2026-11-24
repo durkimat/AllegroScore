@@ -18,8 +18,11 @@ Status: decisions agreed on 2026-11-24; the keyboard scheme is a proposal to agr
 
 - **Edit playback** box on the top bar: Hear edits on/off, what plays (single part, selected parts, all parts), and how much louder the edited note is (0 to 12 dB). The sound is the note's own instrument and length, and restarts when the note is edited or another is picked. Enter plays the note, Shift+Enter all parts. Settings are remembered in the browser. Muted and solo parts apply to All parts.
 
+- **Live loop** (top bar, next to playback): plays the selected bars round and round. Edits make no tone; they are heard as the loop comes round (the player hands the edited version over without stopping; notes already handed to the audio engine, about 0.2 s ahead, finish as they were). Tempo changes restart it; Stop ends it. Starting it again takes the bars from the current selection.
+- **Collapsible top bar:** the chevron at the right collapses it to the playback controls, Live loop and Hear edits; the choice is remembered.
+
 ## Not built yet
-Loop edit mode, collapsible top bar, several regions and marquee selection, dragging notes, the Select/Write mode switch, cut/paste of notes, part popovers, Prof working from every region.
+Several regions and marquee selection, dragging notes, the Select/Write mode switch, cut/paste of notes, part popovers, Prof working from every region.
 
 ## Keyboard scheme (built)
 Plain arrows move through the score, Shift grows the selection, Ctrl edits. Active in Select mode.

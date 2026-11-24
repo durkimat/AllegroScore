@@ -22,6 +22,8 @@ export class Player {
   state: PlayerState = 'stopped';
   /** Notes handed to the audio engine since creation (for tests and diagnostics). */
   voicesStarted = 0;
+  /** MIDI numbers of the most recent notes handed to the audio engine, newest last (for tests and diagnostics). */
+  startedMidi: number[] = [];
 
   #ctx: AudioContext | undefined;
   #master: ReturnType<typeof createMaster> | undefined;
@@ -35,7 +37,7 @@ export class Player {
   #next = 0; // index of the next note to schedule
   #wraps = 0;
   #listeners = new Set<() => void>();
-  readonly #lookahead: number;
+  #lookahead: number;
   readonly #factory: () => AudioContext;
   #library: SampleLibrary | undefined;
 
@@ -53,6 +55,28 @@ export class Player {
     this.#loop = loop;
     this.#anchorPos = this.#region.start;
     this.#emit();
+  }
+
+  /** How far ahead notes are handed to the audio engine, in seconds. Shorter means edits are heard sooner. */
+  get lookahead(): number {
+    return this.#lookahead;
+  }
+  set lookahead(seconds: number) {
+    this.#lookahead = Math.max(0.05, seconds);
+  }
+
+  /**
+   * Swaps what is playing for an edited version without stopping. Notes already handed to the audio engine finish as they were;
+   * everything after that point (including the next pass of a loop) comes from the new version.
+   */
+  replacePlayback(playback: Playback): void {
+    this.#playback = playback;
+    const ctx = this.#ctx;
+    if (this.state !== 'playing' || !ctx) return;
+    const len = this.#region.end - this.#region.start;
+    const handedOverTo = this.#anchorPos + (ctx.currentTime + this.#lookahead - this.#anchorCtx) - this.#wraps * len;
+    this.#next = playback.notes.findIndex((n) => n.startSec >= handedOverTo - 1e-6);
+    if (this.#next < 0) this.#next = playback.notes.length;
   }
 
   get loop(): boolean {
@@ -145,6 +169,8 @@ export class Player {
       const end = when + (n.endSec - n.startSec);
       this.#instrument(n.sound).play(ctx, this.#master!.input, { midi: n.midi, velocity: n.velocity, start: Math.max(when, ctx.currentTime), end });
       this.voicesStarted++;
+      this.startedMidi.push(n.midi);
+      if (this.startedMidi.length > 400) this.startedMidi.splice(0, 200);
     }
   }
 

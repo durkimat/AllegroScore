@@ -903,6 +903,25 @@ await lay.keyboard.press('Control+Shift+ArrowRight');
 check('Ctrl+Shift+Right makes it longer again', (await lenOf()) === l0);
 await lay.keyboard.press('Escape');
 check('Escape drops the note selection', await lay.evaluate(() => __model.selectedEventId === null));
+// ---- live loop: play the selected bars round and round while editing ----
+await lay.evaluate(() => { __model.selectEvent(null); __model.select({ staves: [{ part: 'S1', staff: 0 }], fromMeasure: 0, toMeasure: 0 }); });
+await lay.getByTestId('loop-edit').click();
+await lay.waitForFunction(() => __model.loopEdit !== null && __model.player.state === 'playing', null, { timeout: 10000 });
+check('Live loop plays the selected bars on repeat', await lay.evaluate(() => __model.player.loop === true && __model.loopEdit.fromBar === 0 && __model.loopEdit.toBar === 0));
+check('the button says which bars are looping', (await lay.getByTestId('loop-edit').textContent()).includes('bar 1'));
+await lay.evaluate((id) => { __model.selectEvent(id); __model.lastAudition = null; __model.player.startedMidi.length = 0; }, firstId);
+await lay.keyboard.press('Control+ArrowUp');
+const loopMidi = await midi();
+check('editing during a live loop plays no tone and does not stop the loop', await lay.evaluate(() => __model.lastAudition === null && __model.player.state === 'playing' && __model.loopEdit !== null));
+await lay.waitForFunction((m) => __model.player.startedMidi.includes(m), loopMidi, { timeout: 20000 });
+check('the edited note is heard when the loop comes round', true);
+await lay.getByTestId('topbar-toggle').click();
+check('the top bar collapses to the playback controls', !(await lay.getByTestId('file-new').isVisible()) && (await lay.getByTestId('loop-edit').isVisible()) && (await lay.getByTestId('audition-toggle').isVisible()));
+await lay.getByTestId('topbar-toggle').click();
+check('and expands again', await lay.getByTestId('file-new').isVisible());
+await lay.getByTestId('stop').click();
+check('Stop ends the live loop', await lay.evaluate(() => __model.loopEdit === null && __model.player.state === 'stopped'));
+check('and picking a note is heard again afterwards', await lay.evaluate((id) => { __model.selectEvent(id, true); return __model.lastAudition !== null; }, firstId));
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
 await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
 

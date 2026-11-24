@@ -113,6 +113,10 @@ export class AppModel {
   auditionParts: string[] = ((): string[] => { try { const v = JSON.parse(localStorage.getItem('allegroscore:audition-parts') ?? '[]') as unknown; return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []; } catch { return []; } })();
   /** How much louder the edited note is than the others, in dB (0 to 12). */
   auditionBoostDb: number = ((): number => { try { const v = Number(localStorage.getItem('allegroscore:audition-boost')); return localStorage.getItem('allegroscore:audition-boost') !== null && Number.isFinite(v) ? Math.max(0, Math.min(12, v)) : 6; } catch { return 6; } })();
+  /** Live loop: the bars playing round and round while the score is edited. Edits are not played back one by one; they sound as the music comes round. */
+  loopEdit: { fromBar: number; toBar: number } | null = null;
+  /** The top bar shows only the playback controls (more room for the score). */
+  topbarCompact = ((): boolean => { try { return localStorage.getItem('allegroscore:topbar') === 'compact'; } catch { return false; } })();
   /** What is playing, for the header: the bar being played (0-based) or null. */
   playingBar: number | null = null;
   /** What could not be imported from the last opened file. */
@@ -170,7 +174,10 @@ export class AppModel {
     const backend =
       options.backend ?? new WorkerBackend(wrapWorker(new Worker(new URL('../../render/src/worker.ts', import.meta.url), { type: 'module' })));
     this.renderer = new ScoreRenderer(backend);
-    this.player.subscribe(() => this.#bump());
+    this.player.subscribe(() => {
+      if (this.loopEdit && this.player.state === 'stopped') this.#endLoopEdit();
+      this.#bump();
+    });
     this.player.library = this.useSamples ? this.samples : undefined;
     this.samples.subscribe(() => this.#bump());
     if (typeof window !== 'undefined' && this.#autosave) void this.samples.registerFromUrl(`${import.meta.env.BASE_URL}packs/salamander-piano/pack.json`).catch(() => undefined);
@@ -190,7 +197,8 @@ export class AppModel {
     this.proposals = new ProposalStore(this.doc);
     this.#unsubscribe = [
       this.doc.subscribe(() => {
-        this.player.stop(); // the score changed under the music: stop rather than play something out of date
+        if (this.loopEdit) this.#refreshLoop(); // live loop: the next notes come from the edited score
+        else this.player.stop(); // the score changed under the music: stop rather than play something out of date
         this.#scheduleAutosave();
         this.#bump();
       }),
@@ -294,6 +302,66 @@ export class AppModel {
       localStorage.setItem('allegroscore:audition-boost', String(this.auditionBoostDb));
     } catch { /* the choices just are not remembered */ }
   }
+  setTopbarCompact(compact: boolean): void {
+    this.topbarCompact = compact;
+    try { localStorage.setItem('allegroscore:topbar', compact ? 'compact' : 'full'); } catch { /* the choice just is not remembered */ }
+    this.#bump();
+  }
+
+  #loopWas = false;
+  #loopPlayback() {
+    const l = this.loopEdit!;
+    return buildPlayback(this.doc.score, { fromBar: l.fromBar, toBar: l.toBar, tempoScale: this.tempoScale, parts: this.audibleParts });
+  }
+  #refreshLoop(): void {
+    try {
+      this.player.replacePlayback(this.#loopPlayback());
+    } catch (e) {
+      this.#flash(`Live loop stopped: ${(e as Error).message}`);
+      this.player.stop();
+    }
+  }
+  #endLoopEdit(): void {
+    if (!this.loopEdit) return;
+    this.loopEdit = null;
+    this.player.loop = this.#loopWas;
+    this.player.lookahead = 0.6;
+  }
+  /**
+   * Plays the selected bars round and round while you edit. Edits do not sound one by one (no tone when a note changes); they are heard
+   * as the loop comes round to them. Starting it again takes the bars from the current selection.
+   */
+  async startLoopEdit(bars?: { fromBar: number; toBar: number }): Promise<void> {
+    const range = bars ?? { fromBar: this.selection.fromMeasure, toBar: this.selection.toMeasure };
+    const pb = buildPlayback(this.doc.score, { ...range, tempoScale: this.tempoScale, parts: this.audibleParts });
+    if (pb.notes.length === 0) {
+      this.#flash('There is nothing to play in these bars yet.');
+      this.#bump();
+      return;
+    }
+    if (this.useSamples) void this.samples.load([...new Set(pb.notes.map((n) => n.sound))]);
+    if (!this.loopEdit) this.#loopWas = this.player.loop;
+    this.#auditioning = false;
+    this.player.loop = true;
+    this.player.lookahead = 0.2;
+    this.player.load(pb, undefined, true);
+    try {
+      await this.player.play();
+      this.loopEdit = range;
+    } catch (e) {
+      this.#flash(`Could not start audio: ${(e as Error).message}`);
+    }
+    this.#bump();
+  }
+  stopLoopEdit(): void {
+    this.player.stop();
+    this.#endLoopEdit();
+    this.#bump();
+  }
+  toggleLoopEdit(): Promise<void> | void {
+    return this.loopEdit ? this.stopLoopEdit() : this.startLoopEdit();
+  }
+
   setAudition(on: boolean): void {
     this.auditionOn = on;
     this.#saveAudition();
@@ -323,6 +391,7 @@ export class AppModel {
    * Starting it again (after an edit, or on another note) restarts the sound. Parts the user has muted stay quiet, except the note's own part.
    */
   async audition(scope: AuditionScope = this.auditionScope): Promise<void> {
+    if (this.loopEdit) return; // in a live loop edits are heard as the music comes round, not one by one
     const id = this.selectedEventId;
     const loc = id ? locateEvent(this.doc.score, id) : undefined;
     if (!loc || loc.event.pitches.length === 0) return;
@@ -374,7 +443,8 @@ export class AppModel {
   setTempoScale(scale: number): void {
     this.tempoScale = scale;
     this.#bump();
-    if (this.player.state === 'playing') void this.play('cursor').catch(() => undefined);
+    if (this.loopEdit) void this.startLoopEdit(this.loopEdit);
+    else if (this.player.state === 'playing') void this.play('cursor').catch(() => undefined);
   }
   toggleMute(partId: string): void {
     if (this.muted.has(partId)) this.muted.delete(partId);
