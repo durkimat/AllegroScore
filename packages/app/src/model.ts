@@ -54,11 +54,13 @@ export interface ModelSettings {
   strongModel: string;
   /** Room for each reply, including the model's hidden thinking. A reply that runs out is asked again with twice this. */
   maxTokens: number;
+  /** How much the model may think before answering (empty = the model's own default). Thinking counts against `maxTokens` and is billed as output. */
+  reasoningEffort: '' | 'minimal' | 'low' | 'medium' | 'high';
 }
 const MODEL_SETTINGS_KEY = 'allegroscore:model-settings';
 /** Earlier questions sent with a new one (older ones are dropped to keep the cost down). */
 const MAX_HISTORY_SENT = 4;
-const DEFAULT_MODEL_SETTINGS: ModelSettings = { kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '', maxTokens: DEFAULT_MAX_TOKENS };
+const DEFAULT_MODEL_SETTINGS: ModelSettings = { kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '', maxTokens: DEFAULT_MAX_TOKENS, reasoningEffort: '' };
 
 const AUTOSAVE_KEY = 'allegroscore:autosave';
 const AUTOSAVE_PREV_KEY = 'allegroscore:autosave:previous';
@@ -142,7 +144,7 @@ export class AppModel {
     this.#abort?.abort();
   }
   /** What the most recent question to the model used (also when it failed part-way). */
-  lastUsage: { requests: number; promptTokens: number; completionTokens: number } | null = null;
+  lastUsage: { requests: number; promptTokens: number; completionTokens: number; thinkingTokens: number } | null = null;
   /** How far from the existing music Prof's options should go. */
   ambition: Ambition = ((): Ambition => { try { const v = localStorage.getItem('allegroscore:ambition'); return v === 'conservative' || v === 'adventurous' ? v : 'balanced'; } catch { return 'balanced'; } })();
   setAmbition(a: Ambition): void {
@@ -1427,7 +1429,7 @@ export class AppModel {
     const signal = this.#abort.signal;
     this.proposals.clear();
     this.#bump();
-    const before = { requests: this.usage.requests, promptTokens: this.usage.promptTokens, completionTokens: this.usage.completionTokens };
+    const before = { requests: this.usage.requests, promptTokens: this.usage.promptTokens, completionTokens: this.usage.completionTokens, thinkingTokens: this.usage.thinkingTokens };
     try {
       const sel = this.selection;
       const result = await askProf({
@@ -1469,7 +1471,7 @@ export class AppModel {
       this.askStartedAt = null;
       this.#abort = null;
       if (this.usage.requests > before.requests) {
-        this.lastUsage = { requests: this.usage.requests - before.requests, promptTokens: this.usage.promptTokens - before.promptTokens, completionTokens: this.usage.completionTokens - before.completionTokens };
+        this.lastUsage = { requests: this.usage.requests - before.requests, promptTokens: this.usage.promptTokens - before.promptTokens, completionTokens: this.usage.completionTokens - before.completionTokens, thinkingTokens: this.usage.thinkingTokens - before.thinkingTokens };
       }
       this.#bump();
     }
@@ -1593,7 +1595,7 @@ export class AppModel {
   #applyModelSettings(m: ModelSettings): void {
     this.modelSettings = m;
     if (m.kind === 'http' && m.baseUrl && m.model) {
-      const make = (model: string) => new HttpProvider({ baseUrl: m.baseUrl, apiKey: m.apiKey, model, maxTokens: m.maxTokens > 0 ? m.maxTokens : DEFAULT_MAX_TOKENS, meter: this.usage });
+      const make = (model: string) => new HttpProvider({ baseUrl: m.baseUrl, apiKey: m.apiKey, model, maxTokens: m.maxTokens > 0 ? m.maxTokens : DEFAULT_MAX_TOKENS, ...(m.reasoningEffort ? { reasoningEffort: m.reasoningEffort } : {}), meter: this.usage });
       this.provider = m.strongModel && m.strongModel !== m.model ? new RoutedProvider(make(m.model), make(m.strongModel)) : make(m.model);
     } else this.provider = gloriaDemoProvider();
   }

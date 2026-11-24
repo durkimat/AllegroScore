@@ -106,8 +106,8 @@ describe('UsageMeter', () => {
     expect(meter.requests).toBe(3); // the busy attempt counts
     expect(meter.promptTokens).toBe(110);
     expect(meter.completionTokens).toBe(45);
-    expect(meter.byModel['a']).toEqual({ requests: 2, promptTokens: 100, completionTokens: 40 });
-    expect(meter.line()).toBe('requests 3/10, prompt tokens 110, completion tokens 45');
+    expect(meter.byModel['a']).toEqual({ requests: 2, promptTokens: 100, completionTokens: 40, thinkingTokens: 0 });
+    expect(meter.line()).toBe('requests 3/10, prompt tokens 110, completion tokens 45, thinking tokens 0, total 155');
   });
 
   it('refuses to send once the limit is reached, and nothing more goes out', async () => {
@@ -196,5 +196,35 @@ describe('cancelling a question', () => {
     const p = new HttpProvider({ baseUrl: 'http://x/v1', apiKey: 'k', model: 'm', fetch: f });
     await expect(p.ask({ task: 't', notation: 'n', signal: ctrl.signal })).rejects.toThrow('Cancelled');
     expect(calls).toBe(1);
+  });
+});
+
+
+describe('thinking tokens, effort and failure causes', () => {
+  it('counts the hidden thinking a model reports only in the total, and can stop at a token budget', async () => {
+    const meter = new UsageMeter(10, 1000);
+    const f = (async () => new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: 'stop' }], usage: { prompt_tokens: 100, completion_tokens: 50, total_tokens: 900 } }))) as unknown as typeof fetch;
+    const p = new HttpProvider({ baseUrl: 'http://x/v1', apiKey: 'k', model: 'm', fetch: f, meter });
+    await p.ask({ task: 't', notation: 'n' });
+    expect(meter.thinkingTokens).toBe(750);
+    expect(meter.totalTokens).toBe(900);
+    expect(meter.line()).toContain('thinking tokens 750, total 900');
+    await p.ask({ task: 't', notation: 'n' }); // 900 < 1000: allowed
+    await expect(p.ask({ task: 't', notation: 'n' })).rejects.toThrow(/Token limit of 1000 reached/);
+  });
+
+  it('sends reasoning_effort only when it is set', async () => {
+    const bodies: Record<string, unknown>[] = [];
+    const f = (async (_u: unknown, init: { body: string }) => { bodies.push(JSON.parse(init.body)); return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: 'stop' }] })); }) as unknown as typeof fetch;
+    await new HttpProvider({ baseUrl: 'http://x/v1', apiKey: 'k', model: 'm', fetch: f, reasoningEffort: 'low' }).ask({ task: 't', notation: 'n' });
+    await new HttpProvider({ baseUrl: 'http://x/v1', apiKey: 'k', model: 'm', fetch: f }).ask({ task: 't', notation: 'n' });
+    expect(bodies[0]!.reasoning_effort).toBe('low');
+    expect('reasoning_effort' in bodies[1]!).toBe(false);
+  });
+
+  it('says why a call failed when the runtime gives a reason', async () => {
+    const f = (() => Promise.reject(Object.assign(new TypeError('fetch failed'), { cause: new Error('Headers Timeout Error') }))) as unknown as typeof fetch;
+    const m = await new HttpProvider({ baseUrl: 'http://x/v1', apiKey: 'k', model: 'm', fetch: f }).ask({ task: 't', notation: 'n' }).then(() => '', (e: Error) => e.message);
+    expect(m).toContain('(fetch failed: Headers Timeout Error)');
   });
 });

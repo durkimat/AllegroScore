@@ -9,25 +9,37 @@ export class UsageMeter {
   requests = 0;
   promptTokens = 0;
   completionTokens = 0;
-  readonly byModel: Record<string, { requests: number; promptTokens: number; completionTokens: number }> = {};
-  constructor(readonly limit: number = Number.POSITIVE_INFINITY) {}
-  /** Call before sending a request: counts it, or throws if the limit is already reached. */
+  /** Hidden "thinking" tokens: models that think report them only in the total, not in `completion_tokens`, but they are billed as output. */
+  thinkingTokens = 0;
+  readonly byModel: Record<string, { requests: number; promptTokens: number; completionTokens: number; thinkingTokens: number }> = {};
+  constructor(readonly limit: number = Number.POSITIVE_INFINITY, readonly tokenLimit: number = Number.POSITIVE_INFINITY) {}
+  /** Everything counted so far: sent, visible reply and hidden thinking. */
+  get totalTokens(): number {
+    return this.promptTokens + this.completionTokens + this.thinkingTokens;
+  }
+  /** Call before sending a request: counts it, or throws if the request or token limit is already reached. */
   take(model: string): void {
     if (this.requests >= this.limit) throw new Error(`Request limit of ${this.limit} reached; nothing more was sent`);
+    if (this.totalTokens >= this.tokenLimit) throw new Error(`Token limit of ${this.tokenLimit} reached; nothing more was sent`);
     this.requests++;
-    (this.byModel[model] ??= { requests: 0, promptTokens: 0, completionTokens: 0 }).requests++;
+    (this.byModel[model] ??= { requests: 0, promptTokens: 0, completionTokens: 0, thinkingTokens: 0 }).requests++;
   }
-  /** Adds the token counts a response reported (OpenAI-style `usage`). */
+  /** Adds the token counts a response reported (OpenAI-style `usage`; the thinking tokens are what the total has beyond sent plus visible). */
   add(model: string, usage: unknown): void {
-    const u = usage as { prompt_tokens?: number; completion_tokens?: number } | undefined;
-    const m = (this.byModel[model] ??= { requests: 0, promptTokens: 0, completionTokens: 0 });
-    m.promptTokens += u?.prompt_tokens ?? 0;
-    m.completionTokens += u?.completion_tokens ?? 0;
-    this.promptTokens += u?.prompt_tokens ?? 0;
-    this.completionTokens += u?.completion_tokens ?? 0;
+    const u = usage as { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number } | undefined;
+    const m = (this.byModel[model] ??= { requests: 0, promptTokens: 0, completionTokens: 0, thinkingTokens: 0 });
+    const prompt = u?.prompt_tokens ?? 0;
+    const completion = u?.completion_tokens ?? 0;
+    const thinking = Math.max(0, (u?.total_tokens ?? 0) - prompt - completion);
+    m.promptTokens += prompt;
+    m.completionTokens += completion;
+    m.thinkingTokens += thinking;
+    this.promptTokens += prompt;
+    this.completionTokens += completion;
+    this.thinkingTokens += thinking;
   }
   line(): string {
-    return `requests ${this.requests}/${Number.isFinite(this.limit) ? this.limit : 'unlimited'}, prompt tokens ${this.promptTokens}, completion tokens ${this.completionTokens}`;
+    return `requests ${this.requests}/${Number.isFinite(this.limit) ? this.limit : 'unlimited'}, prompt tokens ${this.promptTokens}, completion tokens ${this.completionTokens}, thinking tokens ${this.thinkingTokens}, total ${this.totalTokens}`;
   }
 }
 
@@ -41,6 +53,8 @@ export interface HttpProviderOptions {
   model: string;
   /** Room for the reply plus any hidden reasoning the model does first. */
   maxTokens?: number;
+  /** How much the model may think before answering (Google's `reasoning_effort`). Thinking counts against `maxTokens`. Unset = the model's own default. */
+  reasoningEffort?: 'minimal' | 'low' | 'medium' | 'high';
   temperature?: number;
   timeoutMs?: number;
   /** First wait before retrying a busy service (429/502/503); doubles each time, up to 3 retries. */
@@ -199,6 +213,7 @@ export class HttpProvider implements ProfProvider {
         body: JSON.stringify({
           model: this.o.model,
           max_tokens: limit,
+          ...(this.o.reasoningEffort ? { reasoning_effort: this.o.reasoningEffort } : {}),
           temperature: this.o.temperature ?? 0.7,
           messages: [{ role: 'system', content: PROF_SYSTEM_PROMPT }, ...earlier.messages, { role: 'user', content: earlier.carry + buildUserPrompt(request) + (shorter ? '\n\nYour previous reply was cut off. Reply again with at most 2 options, one short sentence of explanation each, and no extra commentary.' : '') }],
         }),
@@ -225,7 +240,7 @@ export class HttpProvider implements ProfProvider {
       }
     } catch (e) {
       if ((e as Error).name === 'AbortError') throw new Error(request.signal?.aborted ? 'Cancelled' : 'The model took too long to answer', { cause: e });
-      if (e instanceof TypeError) throw new Error(unreachableMessage(this.o.baseUrl), { cause: e });
+      if (e instanceof TypeError) throw new Error(unreachableMessage(this.o.baseUrl, e), { cause: e });
       throw e;
     } finally {
       clearTimeout(timer);
@@ -237,8 +252,9 @@ export class HttpProvider implements ProfProvider {
  * What to tell someone when the browser could not make the call at all ("Failed to fetch"): a browser hides the reason, so say the likely ones,
  * starting with the mistakes seen in practice (Google's address typed in directly, or without /v1beta/openai).
  */
-export function unreachableMessage(baseUrl: string): string {
-  const base = `Could not reach the model at ${baseUrl}.`;
+export function unreachableMessage(baseUrl: string, error?: Error): string {
+  const why = [error?.message, (error?.cause as Error | undefined)?.message].filter(Boolean).join(': ');
+  const base = `Could not reach the model at ${baseUrl}${why ? ` (${why})` : ''}.`;
   if (/generativelanguage\.googleapis\.com/i.test(baseUrl)) {
     return `${base} For Gemini, enter /gemini/v1beta/openai as the address (the app forwards it to Google, which browsers will not call directly from this page), and a model name such as gemini-3.5-flash. Google's own address for this format ends in /v1beta/openai, not /v1.`;
   }

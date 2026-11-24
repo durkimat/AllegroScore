@@ -3,7 +3,7 @@ import { CERTAINTY_LEVELS, DEFAULT_STYLE, INTERVALS, KEY_TONICS, PART_PRESETS, S
 import type { CertaintyLevel, Severity } from '@allegroscore/core';
 import type { ClefSign, IntervalName, MeasurePatch } from '@allegroscore/core';
 import { PAPER_MM } from './model';
-import type { AppModel, PrintSettings } from './model';
+import type { AppModel, ModelSettings, PrintSettings } from './model';
 import { ListeningTest } from './ListeningTest';
 
 function Modal({ title, onClose, children, onOk, okLabel = 'Apply' }: { title: string; onClose: () => void; children: React.ReactNode; onOk: () => void; okLabel?: string }) {
@@ -322,6 +322,13 @@ function ModelDialog({ model }: { model: AppModel }) {
           <label>Fast model (answers questions and small changes)<input data-testid="model-name" value={m.model} placeholder="auto" onChange={(e) => setM({ ...m, model: e.target.value })} /></label>
           <label>Careful model for hard writing (optional, same address and key)<input data-testid="model-strong" value={m.strongModel} placeholder="leave empty to use one model for everything" onChange={(e) => setM({ ...m, strongModel: e.target.value })} /></label>
           <label>Reply token limit (the model's thinking counts too)<input type="number" min={1000} max={65536} step={1000} data-testid="model-max-tokens" value={m.maxTokens} onChange={(e) => setM({ ...m, maxTokens: Number(e.target.value) || 8000 })} /></label>
+          <label>Thinking effort<select data-testid="model-effort" value={m.reasoningEffort} onChange={(e) => setM({ ...m, reasoningEffort: e.target.value as ModelSettings['reasoningEffort'] })}>
+            <option value="">Model default</option>
+            <option value="low">Low (faster, cheaper)</option>
+            <option value="medium">Medium</option>
+            <option value="high">High (slower, dearer)</option>
+          </select></label>
+          <p className="muted">Thinking models reason privately before answering. That counts against the reply limit and costs tokens, and on a large selection can take most of the time. Lower it if answers are slow or come back empty.</p>
           <p className="muted">A soft limit: if a reply runs out, Prof asks again with twice as much room. Big questions (the whole score) need more; the tokens used are shown under the Prof panel. Some services refuse very large values: lower it if you see an error.</p>
           <p className="muted">The key is kept in this browser only. Use an address starting with /gemini or /llm to go through the app's own server (see docs/PROF-MODEL.md): browsers often refuse to call another address directly, which shows up as "Failed to fetch". Gemini needs a model name (for example gemini-3.5-flash); "auto" only works with FreeLLMAPI.</p>
         </>

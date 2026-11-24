@@ -1,0 +1,327 @@
+/**
+ * Quality benchmark: does Prof make music that is actually better? Skipped unless QUALITY_BENCH is set, so normal test runs never touch the network.
+ *
+ *   QUALITY_BENCH=1 QUALITY_KEY_FILE=~/.config/allegroscore/gemini.key QUALITY_CONDITIONS=A-hydrogen:low,B-neon:medium npx vitest run packages/ai/src/quality-bench.test.ts
+ *
+ * What it does: for each task (a starting score and a request) and each condition (a method and a model) it asks, turns every option into a score,
+ * measures it (theory-rule problems, how much movement there is) and saves it as MusicXML under benchmarks/quality-2026-11/outputs, with a manifest entry
+ * that records the starting point, the exact prompt, the method, the model, and the tokens used. Open any file in AllegroScore (Open) to look and listen.
+ *
+ * Conditions:
+ *   A-<model>  Prof as shipped: library, theory checks, one retry, and options that still break a rule are dropped.
+ *   B-<model>  The same model asked bare: no library, no analysis, no checks. Only the notation must parse and every bar must add up; rule problems are
+ *              counted but nothing is dropped.
+ *   D-claude   Hand-written by Claude (no network): read from benchmarks/quality-2026-11/reference/<task>-<prompt>.notation and measured the same way.
+ *   E-engine   The library's own harmoniser, no AI (only where it applies).
+ * Models: hydrogen, neon, carbon, flash-lite (gemini-4-hydrogen, gemini-4-neon, gemini-4-carbon, gemini-3.5-flash-lite).
+ *
+ * Effort: a condition can end in :low, :medium or :high (Google's reasoning_effort), for example A-neon:medium. Models that think use hidden tokens for it.
+ * Budget: QUALITY_MAX_REQUESTS (default 45) and QUALITY_MAX_TOTAL_TOKENS (default 1,500,000, thinking included) are hard caps, retries included; a tally is saved in the manifest.
+ * QUALITY_MAX_TOKENS (default 65536) is the room for each reply, thinking included.
+ * Other: QUALITY_ONLY=T1-P2 (only that task and prompt), QUALITY_DELAY_MS, QUALITY_OUT. The key is read from QUALITY_KEY_FILE and never printed.
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { request } from 'node:https';
+import { join } from 'node:path';
+import { describe, it } from 'vitest';
+import {
+  DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, applyCommand, applyNotation, checkRules, clearRegion, createSequentialIds, harmonisationFor, harmonise, measureLength, parseMusicXml,
+  resolveRules, serializeNotation, soundOf, timeAt, writeMusicXml,
+} from '@allegroscore/core';
+import type { Command, ProposalRange, Score } from '@allegroscore/core';
+import { LIBRARY } from '@allegroscore/techniques';
+import { HttpProvider, UsageMeter, askProf } from './index';
+import type { ProfRequest } from './index';
+
+const live = Boolean(process.env.QUALITY_BENCH);
+const OUT = process.env.QUALITY_OUT ?? 'benchmarks/quality-2026-11';
+const BASE = 'https://generativelanguage.googleapis.com/v1beta/openai';
+const MODELS: Record<string, string> = { hydrogen: 'gemini-4-hydrogen', neon: 'gemini-4-neon', carbon: 'gemini-4-carbon', 'flash-lite': 'gemini-3.5-flash-lite' };
+const meter = new UsageMeter(Number(process.env.QUALITY_MAX_REQUESTS ?? 45), Number(process.env.QUALITY_MAX_TOTAL_TOKENS ?? 1_500_000));
+const MAX_TOKENS = Number(process.env.QUALITY_MAX_TOKENS ?? 65536);
+const key = (): string => readFileSync(process.env.QUALITY_KEY_FILE!, 'utf8').trim();
+const conditions = (process.env.QUALITY_CONDITIONS ?? 'A-hydrogen,A-neon,B-neon,B-carbon').split(',').map((s) => s.trim()).filter(Boolean);
+const only = process.env.QUALITY_ONLY?.split(',').map((s) => s.trim());
+const delay = Number(process.env.QUALITY_DELAY_MS ?? 2000);
+
+/**
+ * Node's built-in fetch gives up if the response headers take more than five minutes, and a thinking model on a big request can take longer: this waits as long
+ * as it takes (the request can still be aborted).
+ */
+function longFetch(url: string | URL | Request, init?: RequestInit): Promise<Response> {
+  return new Promise((resolve, reject) => {
+    const u = new URL(typeof url === 'string' ? url : url instanceof URL ? url.href : url.url);
+    const req = request(u, { method: init?.method ?? 'GET', headers: init?.headers as Record<string, string> }, (res) => {
+      const chunks: Buffer[] = [];
+      res.on('data', (c: Buffer) => chunks.push(c));
+      res.on('end', () => resolve(new Response(Buffer.concat(chunks), { status: res.statusCode ?? 0 })));
+      res.on('error', reject);
+    });
+    req.setTimeout(0);
+    init?.signal?.addEventListener('abort', () => req.destroy(Object.assign(new Error('aborted'), { name: 'AbortError' })));
+    req.on('error', reject);
+    if (typeof init?.body === 'string') req.write(init.body);
+    req.end();
+  });
+}
+
+const gloria = (): Score => parseMusicXml(readFileSync(new URL('../../core/fixtures/choir-gloria.musicxml', import.meta.url), 'utf8'), createSequentialIds(5000)).score;
+const allStaves = (s: Score) => s.parts.flatMap((p) => p.staves.map((_, i) => ({ part: p.id, staff: i })));
+const clear = (s: Score, staves: { part: string; staff: number }[], from: number, to: number): Score => applyCommand(s, clearRegion(s, { staves, fromMeasure: from, toMeasure: to }));
+
+interface Task {
+  id: string;
+  title: string;
+  /** What the starting point is, in words. */
+  startingPoint: string;
+  start: () => Score;
+  range: (s: Score) => ProposalRange;
+  prompts: { id: string; text: string }[];
+  engine?: boolean;
+}
+
+const BAROQUE = 'ok - make this truly exciting. Throw as many barque period embelishments at it you can muster. The piano part needs to be far more complex and interesting, and I expect vocal parts to have runs and flourishes, and to have lovels runs in thrids - the sort of thing you\'d expect in baroque music';
+
+const TASKS: Task[] = [
+  {
+    id: 'T1',
+    title: 'Whole score',
+    startingPoint: 'The demo "Gloria (draft)": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.',
+    start: gloria,
+    range: (s) => ({ fromMeasure: 0, toMeasure: s.measures.length - 1, staves: allStaves(s) }),
+    prompts: [
+      { id: 'P1', text: 'Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.' },
+      { id: 'P2', text: BAROQUE },
+    ],
+  },
+  {
+    id: 'T2',
+    title: 'Build up from one melodic line',
+    startingPoint: 'Only Soprano 1 of the demo "Gloria (draft)" (the 8-bar melody with its words); every other part, including the piano, is empty. Whole score selected.',
+    start: () => { const s = gloria(); return clear(s, allStaves(s).filter((x) => x.part !== 'S1'), 0, s.measures.length - 1); },
+    range: (s) => ({ fromMeasure: 0, toMeasure: s.measures.length - 1, staves: allStaves(s) }),
+    prompts: [{ id: 'P1', text: 'Write the other vocal parts and a piano accompaniment under this soprano melody. Make it musically interesting and keep the words under the notes.' }],
+  },
+  {
+    id: 'T3',
+    title: 'Continue a phrase',
+    startingPoint: 'Soprano 1 bars 1-4 of the demo "Gloria (draft)" only (melody with its words); bars 5-8 and every other part are empty. Soprano 1 bars 5-8 selected.',
+    start: () => { const s = gloria(); const a = clear(s, allStaves(s).filter((x) => x.part !== 'S1'), 0, s.measures.length - 1); return clear(a, [{ part: 'S1', staff: 0 }], 4, 7); },
+    range: () => ({ fromMeasure: 4, toMeasure: 7, staves: [{ part: 'S1', staff: 0 }] }),
+    prompts: [{ id: 'P1', text: 'Continue this soprano melody for the next four bars, ending with a clear cadence, and keep the words going.' }],
+  },
+];
+
+/* ---- measuring ---- */
+
+interface Metrics {
+  ruleErrors: number;
+  ruleWarnings: number;
+  byRule: Record<string, number>;
+  /** Sung note events (a note or chord) and what share are shorter than a quarter note. */
+  sungNotes: number;
+  sungShortShare: number;
+  pianoNotes: number;
+  pianoShortShare: number;
+  distinctSungDurations: number;
+  dynamicsMarks: number;
+  ornamentMarks: number;
+}
+
+function measure(score: Score): Metrics {
+  const rules = resolveRules(DEFAULT_REGISTRY, score.style ?? DEFAULT_STYLE, DEFAULT_RULE_SETTINGS).ruleSet;
+  const problems = checkRules(score, rules);
+  const byRule: Record<string, number> = {};
+  for (const p of problems) byRule[`${p.severity}:${p.code}`] = (byRule[`${p.severity}:${p.code}`] ?? 0) + 1;
+  const vocal = new Set(score.parts.filter((p) => ['choir', 'voice'].includes(soundOf(p))).map((p) => p.id));
+  let sung = 0, sungShort = 0, piano = 0, pianoShort = 0, dyn = 0, orn = 0;
+  const durations = new Set<string>();
+  for (const m of score.measures) {
+    for (const [k, events] of Object.entries(m.voices)) {
+      const part = k.split(':')[0]!;
+      for (const e of events) {
+        if (e.dynamic) dyn++;
+        if (e.ornament) orn++;
+        if (e.pitches.length === 0) continue;
+        const short = ['eighth', '16th', '32nd'].includes(e.duration.base);
+        if (vocal.has(part)) { sung++; if (short) sungShort++; durations.add(`${e.duration.base}${e.duration.dots}`); }
+        else { piano++; if (short) pianoShort++; }
+      }
+    }
+  }
+  return {
+    ruleErrors: problems.filter((p) => p.severity === 'error').length,
+    ruleWarnings: problems.filter((p) => p.severity !== 'error').length,
+    byRule, sungNotes: sung, sungShortShare: sung ? Math.round((sungShort / sung) * 100) / 100 : 0,
+    pianoNotes: piano, pianoShortShare: piano ? Math.round((pianoShort / piano) * 100) / 100 : 0,
+    distinctSungDurations: durations.size, dynamicsMarks: dyn, ornamentMarks: orn,
+  };
+}
+
+/* ---- output ---- */
+
+interface Entry {
+  id: string;
+  task: string;
+  taskTitle: string;
+  startingPoint: string;
+  startFile: string;
+  promptId: string;
+  prompt: string;
+  condition: string;
+  method: string;
+  model: string | null;
+  option: string;
+  title: string;
+  explanation: string;
+  techniques: string[];
+  file: string;
+  metrics: Metrics;
+  run: { requests: number; promptTokens: number; completionTokens: number; thinkingTokens: number; seconds: number; optionsOffered: number; optionsDropped: number; droppedWhy: string[]; note?: string };
+  at: string;
+}
+
+const METHOD: Record<string, string> = {
+  A: 'Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped',
+  B: 'The same model asked bare: no library, no analysis, no checks; only the notation must parse and each bar must add up; rule problems are counted, nothing is dropped',
+  D: 'Hand-written by Claude, then measured with the same rule checks (no model service used)',
+  E: "The library's own harmoniser, no AI",
+};
+
+function manifestPath() { return join(OUT, 'manifest.json'); }
+function readManifest(): { entries: Entry[]; tally: unknown } {
+  return existsSync(manifestPath()) ? JSON.parse(readFileSync(manifestPath(), 'utf8')) : { entries: [], tally: null };
+}
+function save(entries: Entry[]) {
+  const m = readManifest();
+  const ids = new Set(entries.map((e) => e.id));
+  const merged = [...m.entries.filter((e) => !ids.has(e.id)), ...entries];
+  writeFileSync(manifestPath(), JSON.stringify({ entries: merged, tally: { requests: meter.requests, limit: meter.limit, promptTokens: meter.promptTokens, completionTokens: meter.completionTokens, thinkingTokens: meter.thinkingTokens, totalTokens: meter.totalTokens, byModel: meter.byModel } }, null, 2));
+}
+
+function writeScore(score: Score, id: string, folder: 'outputs' | 'starts', title: string): string {
+  const rel = `${folder}/${id}.musicxml`;
+  const named: Score = { ...score, title };
+  writeFileSync(join(OUT, rel), writeMusicXml(named, { extended: true }));
+  return rel;
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const baseName = (c: string) => c.split(':')[0]!;
+const effortOf = (c: string): 'minimal' | 'low' | 'medium' | 'high' | undefined => c.split(':')[1] as 'low' | undefined;
+const modelKey = (c: string) => baseName(c).split('-').slice(1).join('-');
+/** A file-name-safe label: `A-hydrogen:low` becomes `A-hydrogen-low`. */
+const labelOf = (c: string) => c.replace(':', '-');
+
+async function runOne(task: Task, prompt: { id: string; text: string }, condition: string): Promise<Entry[]> {
+  const kind = condition[0]!;
+  const effort = effortOf(condition);
+  const start = task.start();
+  const range = task.range(start);
+  const base = `${task.id}-${prompt.id}`;
+  const startFile = `starts/${task.id}__start.musicxml`;
+  const t0 = Date.now();
+  const before = { requests: meter.requests, prompt: meter.promptTokens, completion: meter.completionTokens, thinking: meter.thinkingTokens };
+  const nextId = createSequentialIds(20000);
+  const results: { title: string; explanation: string; techniques: string[]; score: Score }[] = [];
+  const dropped: string[] = [];
+  let offered = 0;
+  let note: string | undefined;
+  const model = kind === 'A' || kind === 'B' ? MODELS[modelKey(condition)] : undefined;
+
+  if (kind === 'A' || kind === 'B') {
+    const provider = new HttpProvider({ baseUrl: BASE, apiKey: key(), model: model!, maxTokens: MAX_TOKENS, ...(effort ? { reasoningEffort: effort } : {}), meter, timeoutMs: 2_400_000, fetch: longFetch });
+    try {
+      if (kind === 'A') {
+        const r = await askProf({ provider, score: start, task: prompt.text, range, nextId, settings: DEFAULT_RULE_SETTINGS, library: LIBRARY, quality: 'quick', ambition: 'balanced' });
+        offered = r.proposals.length + r.rejected.length;
+        for (const p of r.proposals) results.push({ title: p.title, explanation: p.explanation ?? '', techniques: (p.techniques ?? []).map((t) => t.id), score: applyCommand(start, { type: 'batch', commands: p.commands as Command[] }) });
+        for (const x of r.rejected) dropped.push(`${x.title}: ${x.errors.length} problems (${[...new Set(x.errors.map((e) => /parallel (octaves|fifths)|hidden \w+|spacing|crossing|range|leap|duration|bar/i.exec(e)?.[0] ?? 'other'))].join(', ')})`);
+        note = r.message;
+      } else {
+        const last = start.measures.length - 1;
+        const request: ProfRequest = {
+          task: prompt.text,
+          notation: serializeNotation(start, { fromMeasure: Math.max(0, range.fromMeasure - 2), toMeasure: Math.min(last, range.toMeasure + 2), staves: range.staves }),
+          bars: Array.from({ length: range.toMeasure - range.fromMeasure + 1 }, (_, i) => { const mi = range.fromMeasure + i; const t = timeAt(start, mi); return `Bar ${mi + 1}: ${t.beats}/${t.beatType}, every voice must total exactly ${measureLength(start, mi) / 960} quarter-note beats`; }),
+          scope: `Change only bars ${range.fromMeasure + 1}${range.toMeasure > range.fromMeasure ? `-${range.toMeasure + 1}` : ''}. Any other bars shown are read-only context.`,
+        };
+        const reply = await provider.ask(request);
+        note = reply.message;
+        offered = reply.options.length;
+        for (const o of reply.options.slice(0, 3)) {
+          let attempt = o;
+          let applied = applyNotation(start, attempt.notation, { nextId, range });
+          if (applied.errors.length > 0) {
+            const retry = await provider.ask({ ...request, errors: applied.errors, previous: attempt.notation });
+            if (retry.options[0]) { attempt = retry.options[0]; applied = applyNotation(start, attempt.notation, { nextId, range }); }
+          }
+          if (applied.errors.length > 0) { dropped.push(`${o.title}: could not be read or had bars that did not add up (${applied.errors.length} problems)`); continue; }
+          results.push({ title: attempt.title, explanation: attempt.explanation, techniques: attempt.techniques.map((t) => (typeof t === 'string' ? t : t.id)), score: applyCommand(start, { type: 'batch', commands: applied.commands }) });
+        }
+      }
+    } catch (e) {
+      note = `FAILED: ${(e as Error).message}`;
+    }
+  } else if (kind === 'D') {
+    const file = join(OUT, 'reference', `${base}.notation`);
+    if (existsSync(file)) {
+      const applied = applyNotation(start, readFileSync(file, 'utf8'), { nextId, range });
+      if (applied.errors.length > 0) note = `reference could not be applied: ${applied.errors.slice(0, 5).join('; ')}`;
+      else {
+        const meta = existsSync(`${file}.json`) ? JSON.parse(readFileSync(`${file}.json`, 'utf8')) as { title: string; explanation: string } : { title: 'Claude, by hand', explanation: '' };
+        results.push({ title: meta.title, explanation: meta.explanation, techniques: [], score: applyCommand(start, { type: 'batch', commands: applied.commands }) });
+        offered = 1;
+      }
+    } else note = 'no reference written for this task and prompt';
+  } else if (kind === 'E' && task.engine !== false) {
+    const req = harmonisationFor(start, range);
+    const h = req ? harmonise(start, req) : undefined;
+    if (h && 'notation' in h) {
+      const applied = applyNotation(start, h.notation, { nextId, range });
+      if (applied.errors.length === 0) { results.push({ title: "Library harmonisation (rule-checked)", explanation: h.chords.map((c) => c.roman).join(' '), techniques: ['harmony.harmonise-chorale-melody'], score: applyCommand(start, { type: 'batch', commands: applied.commands }) }); offered = 1; }
+    } else note = 'the harmoniser does not apply here (it needs one melody and three empty staves)';
+  }
+
+  const run = { requests: meter.requests - before.requests, promptTokens: meter.promptTokens - before.prompt, completionTokens: meter.completionTokens - before.completion, thinkingTokens: meter.thinkingTokens - before.thinking, seconds: Math.round((Date.now() - t0) / 1000), optionsOffered: offered, optionsDropped: dropped.length, droppedWhy: dropped, ...(note ? { note } : {}) };
+  const entries: Entry[] = results.map((r, i) => {
+    const letter = String.fromCharCode(65 + i);
+    const id = `${base}__${labelOf(condition)}__${letter}`;
+    const file = writeScore(r.score, id, 'outputs', `${task.title}: ${prompt.id} ${condition} option ${letter}`);
+    return { id, task: task.id, taskTitle: task.title, startingPoint: task.startingPoint, startFile, promptId: prompt.id, prompt: prompt.text, condition, method: `${METHOD[kind]!}${effort ? `; thinking effort ${effort}` : ''}`, model: model ?? null, option: letter, title: r.title, explanation: r.explanation, techniques: r.techniques, file, metrics: measure(r.score), run, at: new Date().toISOString() };
+  });
+  // a model run that produced nothing is still recorded, so the failure is visible (conditions that simply do not apply are not)
+  if (entries.length === 0 && (kind === 'A' || kind === 'B')) entries.push({ id: `${base}__${labelOf(condition)}__none`, task: task.id, taskTitle: task.title, startingPoint: task.startingPoint, startFile, promptId: prompt.id, prompt: prompt.text, condition, method: METHOD[kind]!, model: model ?? null, option: '-', title: '(no usable option)', explanation: note ?? '', techniques: [], file: '', metrics: measure(start), run, at: new Date().toISOString() });
+  console.log(`${base} ${condition}: ${results.length} option(s) kept, ${dropped.length} dropped; ${run.requests} requests, ${run.promptTokens + run.completionTokens + run.thinkingTokens} tokens (${run.thinkingTokens} thinking), ${run.seconds}s; TALLY ${meter.line()}`);
+  return entries;
+}
+
+describe.skipIf(!live)('quality benchmark', () => {
+  it('runs every task and condition, saves the scores and the manifest', async () => {
+    mkdirSync(join(OUT, 'starts'), { recursive: true });
+    mkdirSync(join(OUT, 'outputs'), { recursive: true });
+    mkdirSync(join(OUT, 'reference'), { recursive: true });
+    // The starting points, with how each measures, so every result can be read against them.
+    const starts: Entry[] = [];
+    for (const task of TASKS) {
+      const s = task.start();
+      writeScore(s, `${task.id}__start`, 'starts', `${task.title}: starting point`);
+      starts.push({ id: `${task.id}__start`, task: task.id, taskTitle: task.title, startingPoint: task.startingPoint, startFile: `starts/${task.id}__start.musicxml`, promptId: '-', prompt: '', condition: 'start', method: 'The starting point itself', model: null, option: '-', title: 'Starting point', explanation: '', techniques: [], file: `starts/${task.id}__start.musicxml`, metrics: measure(s), run: { requests: 0, promptTokens: 0, completionTokens: 0, thinkingTokens: 0, seconds: 0, optionsOffered: 0, optionsDropped: 0, droppedWhy: [] }, at: new Date().toISOString() });
+    }
+    save(starts);
+    for (const task of TASKS) {
+      for (const prompt of task.prompts) {
+        if (only && !only.includes(`${task.id}-${prompt.id}`) && !only.includes(task.id)) continue;
+        for (const condition of conditions) {
+          try {
+            save(await runOne(task, prompt, condition));
+          } catch (e) {
+            console.log(`${task.id}-${prompt.id} ${condition}: STOPPED ${(e as Error).message}`);
+            if (/Request limit/.test((e as Error).message)) return;
+          }
+          if (['A', 'B'].includes(condition[0]!)) await sleep(delay);
+        }
+      }
+    }
+  }, 4 * 60 * 60 * 1000);
+});
