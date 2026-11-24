@@ -46,6 +46,7 @@ export function App({ model }: { model: AppModel }) {
       else if (mod && k === 'x') model.cut();
       else if (mod && k === 'a') model.selectAll();
       else if (!mod && model.tool === 'select' && model.selectedEventId && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) model.stepSelected(e.key === 'ArrowUp' ? 1 : -1, e.shiftKey ? 7 : 1);
+      else if (!mod && model.selectedEventId && e.key === 'Enter' && t?.tagName !== 'BUTTON') void model.audition(e.shiftKey ? 'all' : 'single');
       else if (!mod && model.selectedEventId && e.key === 'Tab') model.selectNeighbour(e.shiftKey ? -1 : 1);
       else if (!mod && model.selectedEventId && e.key === 'Escape') model.selectEvent(null);
       else if (mod && k === 'v') model.paste();

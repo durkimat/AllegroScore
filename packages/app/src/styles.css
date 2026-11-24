@@ -229,5 +229,17 @@ header { overflow: visible; }
 .tb svg { width: 18px; height: 18px; flex: none; }
 .tb-menu { position: relative; }
 .tb-menu .menu { position: absolute; top: 100%; left: 0; z-index: 40; }
-@media (max-width: 1250px) { .tb .lb { display: none; } .tb-menu .tb .lb { display: inline; } }
+@media (max-width: 1700px) { .tb .lb-wide { display: none; } }
+@media (max-width: 1560px) { .tb .lb { display: none; } .tb-menu .tb .lb { display: inline; } }
+@media (min-width: 701px) { header { height: auto; min-height: 48px; flex-wrap: wrap; row-gap: 2px; padding-top: 4px; padding-bottom: 4px; } }
 @media (max-width: 700px) { header { overflow-x: auto; } .tb-group { padding: 0 3px; } .tb-menu .tb .lb { display: none; } }
+
+/* ---- edit playback popover ---- */
+.popover { position: fixed; top: 52px; right: 10px; z-index: 40; width: 340px; max-width: calc(100vw - 20px); max-height: calc(100vh - 64px); overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 28px rgba(0,0,0,.22); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.popover h4 { margin: 0 0 2px; font-size: 14px; }
+.popover .pop-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-top: 6px; }
+.popover .check, .popover .radio { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.popover .radio .muted { flex-basis: 100%; margin-left: 22px; }
+.popover .part-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; margin-left: 22px; }
+.popover .slider { display: flex; align-items: center; gap: 10px; } .popover .slider input { flex: 1; }
+.popover p { margin: 4px 0 0; }

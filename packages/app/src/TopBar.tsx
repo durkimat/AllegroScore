@@ -9,6 +9,7 @@ const ICONS = {
   export: I('<path d="M12 3v12M7 8l5-5 5 5M4 15v6h16v-6"/>'),
   print: I('<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>'),
   setup: I('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
+  hear: I('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>'),
   listen: I('<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="17" y="14" width="4" height="7" rx="1"/>'),
   undo: I('<path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 12"/>'),
   redo: I('<path d="M15 7l5 5-5 5M20 12H10a6 6 0 000 12"/>'),
@@ -20,6 +21,66 @@ function Tb({ id, icon, label, title, onClick, disabled, on }: { id: string; ico
       {ICONS[icon]}
       <span className="lb">{label}</span>
     </button>
+  );
+}
+
+const SCOPES: { id: 'single' | 'selected' | 'all'; label: string; hint: string }[] = [
+  { id: 'single', label: 'Single part', hint: 'Just the note you picked or changed' },
+  { id: 'selected', label: 'Selected parts', hint: 'The note, with the parts you tick below' },
+  { id: 'all', label: 'All parts', hint: 'Everything sounding with it (muted parts stay quiet)' },
+];
+
+/** One neat box for what plays when you pick or change a note: on/off, which parts, and how much louder the edited note is. */
+function EditPlayback({ model }: { model: AppModel }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('mousedown', away);
+    window.addEventListener('keydown', esc);
+    return () => { window.removeEventListener('mousedown', away); window.removeEventListener('keydown', esc); };
+  }, [open]);
+  const parts = model.doc.score.parts;
+  const summary = !model.auditionOn ? 'off' : model.auditionScope === 'single' ? 'single part' : model.auditionScope === 'all' ? 'all parts' : `${model.auditionParts.length} parts`;
+  return (
+    <div className="tb-group tb-menu" role="group" aria-label="Edit playback" ref={ref}>
+      <button className={`tb${model.auditionOn ? ' on' : ''}`} data-testid="audition-toggle" aria-pressed={model.auditionOn} title="Play a note when you pick or change it (Enter plays the note, Shift+Enter all parts)" onClick={() => model.setAudition(!model.auditionOn)}>
+        {ICONS.hear}<span className="lb lb-wide">Hear edits</span>
+      </button>
+      <button className="tb" data-testid="audition-settings" aria-haspopup="dialog" aria-expanded={open} title="Edit playback settings" onClick={() => setOpen(!open)}>
+        <span className="muted">{summary}</span> ▾
+      </button>
+      {open && (
+        <div className="popover" role="dialog" aria-label="Edit playback" data-testid="audition-panel">
+          <h4>Edit playback</h4>
+          <label className="check"><input type="checkbox" data-testid="audition-on" checked={model.auditionOn} onChange={(e) => model.setAudition(e.target.checked)} /> Play when I pick or change a note</label>
+          <div className="pop-label">What plays</div>
+          {SCOPES.map((o) => (
+            <div key={o.id}>
+              <label className="radio" title={o.hint}>
+                <input type="radio" name="audition-scope" data-testid={`audition-${o.id}`} checked={model.auditionScope === o.id} onChange={() => model.setAuditionScope(o.id)} /> {o.label}
+                <span className="muted"> {o.hint}</span>
+              </label>
+              {o.id === 'selected' && model.auditionScope === 'selected' && (
+                <div className="part-list" data-testid="audition-part-list">
+                  {parts.map((p) => (
+                    <label key={p.id} className="check"><input type="checkbox" data-testid={`audition-part-${p.id}`} checked={model.auditionParts.includes(p.id)} onChange={() => model.toggleAuditionPart(p.id)} /> {p.name}</label>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+          <div className="pop-label">Edited note volume</div>
+          <label className="slider" title="How much louder the note you picked or changed is than the other parts">
+            <input type="range" min={0} max={12} step={1} data-testid="audition-boost" value={model.auditionBoostDb} disabled={model.auditionScope === 'single'} onChange={(e) => model.setAuditionBoost(Number(e.target.value))} />
+            <span className="muted">{model.auditionScope === 'single' ? 'only one part plays' : model.auditionBoostDb === 0 ? 'same as the others' : `+${model.auditionBoostDb} dB louder`}</span>
+          </label>
+          <p className="muted">Muted and solo parts apply to All parts. Enter plays the note on its own, Shift+Enter with the other parts.</p>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -64,8 +125,8 @@ export function TopBar({ model }: { model: AppModel }) {
         <input ref={fileInput} type="file" accept=".musicxml,.xml,.mxl" hidden data-testid="file-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFile(f); e.target.value = ''; }} />
       </div>
       <div className="tb-group" role="group" aria-label="History">
-        <button className="tb" disabled={!doc.canUndo} title={doc.undoLabel ? `Undo: ${doc.undoLabel}` : 'Undo'} onClick={() => model.undo()} data-testid="undo">{ICONS.undo}<span className="lb">Undo</span></button>
-        <button className="tb" disabled={!doc.canRedo} title={doc.redoLabel ? `Redo: ${doc.redoLabel}` : 'Redo'} onClick={() => model.redo()} data-testid="redo">{ICONS.redo}<span className="lb">Redo</span></button>
+        <button className="tb" disabled={!doc.canUndo} title={doc.undoLabel ? `Undo: ${doc.undoLabel}` : 'Undo'} onClick={() => model.undo()} data-testid="undo">{ICONS.undo}<span className="lb lb-wide">Undo</span></button>
+        <button className="tb" disabled={!doc.canRedo} title={doc.redoLabel ? `Redo: ${doc.redoLabel}` : 'Redo'} onClick={() => model.redo()} data-testid="redo">{ICONS.redo}<span className="lb lb-wide">Redo</span></button>
       </div>
       <span className="spacer" />
       <div className="tb-group transport" role="group" aria-label="Playback">
@@ -88,6 +149,7 @@ export function TopBar({ model }: { model: AppModel }) {
           <button className={model.view === 'focus' ? 'on' : ''} onClick={() => model.setView('focus')}>Focus</button>
         </span>
       </div>
+      <EditPlayback model={model} />
       <div className="tb-group" role="group" aria-label="Tools">
         <Tb id="file-listening" icon="listen" label="Listening test" title="Quick listening test" onClick={() => model.openDialog('listening')} />
       </div>

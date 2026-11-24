@@ -17,6 +17,8 @@ import choirXml from '../../core/fixtures/choir-gloria.musicxml?raw';
 
 export type ViewMode = 'full' | 'focus';
 export type Level = 'learn' | 'compose';
+/** What an edit plays: the note alone, the note with chosen parts, or the note with every sounding part. */
+export type AuditionScope = 'single' | 'selected' | 'all';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
 export type DialogName = 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | null;
@@ -104,6 +106,13 @@ export class AppModel {
   tempoScale = 1;
   muted = new Set<string>();
   soloed = new Set<string>();
+  /** Edit playback: hear a note (and, optionally, other parts with it) when it is picked or changed. */
+  auditionOn = ((): boolean => { try { return localStorage.getItem('allegroscore:audition') !== 'off'; } catch { return true; } })();
+  /** `single`: just the note. `selected`: it and the parts ticked in `auditionParts`. `all`: everything sounding with it (muted parts stay quiet). */
+  auditionScope: AuditionScope = ((): AuditionScope => { try { const v = localStorage.getItem('allegroscore:audition-scope'); return v === 'single' || v === 'selected' || v === 'all' ? v : v === 'note' ? 'single' : 'all'; } catch { return 'all'; } })();
+  auditionParts: string[] = ((): string[] => { try { const v = JSON.parse(localStorage.getItem('allegroscore:audition-parts') ?? '[]') as unknown; return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []; } catch { return []; } })();
+  /** How much louder the edited note is than the others, in dB (0 to 12). */
+  auditionBoostDb: number = ((): number => { try { const v = Number(localStorage.getItem('allegroscore:audition-boost')); return localStorage.getItem('allegroscore:audition-boost') !== null && Number.isFinite(v) ? Math.max(0, Math.min(12, v)) : 6; } catch { return 6; } })();
   /** What is playing, for the header: the bar being played (0-based) or null. */
   playingBar: number | null = null;
   /** What could not be imported from the last opened file. */
@@ -252,6 +261,7 @@ export class AppModel {
    */
   async play(from: 'start' | 'cursor' | 'selection' = 'cursor'): Promise<void> {
     if (this.player.state === 'paused') return this.player.play();
+    this.#auditioning = false;
     const score = this.displayed;
     const sel = this.selection;
     const opts = { tempoScale: this.tempoScale, parts: this.audibleParts };
@@ -269,6 +279,77 @@ export class AppModel {
     // Start downloading sampled sounds for what this score uses; until they are ready the built-in synthesiser plays.
     if (this.useSamples) void this.samples.load([...new Set(pb.notes.map((n) => n.sound))]);
     this.player.load(pb, undefined, from === 'selection' && this.player.loop);
+    try {
+      await this.player.play();
+    } catch (e) {
+      this.#flash(`Could not start audio: ${(e as Error).message}`);
+      this.#bump();
+    }
+  }
+  #saveAudition(): void {
+    try {
+      localStorage.setItem('allegroscore:audition', this.auditionOn ? 'on' : 'off');
+      localStorage.setItem('allegroscore:audition-scope', this.auditionScope);
+      localStorage.setItem('allegroscore:audition-parts', JSON.stringify(this.auditionParts));
+      localStorage.setItem('allegroscore:audition-boost', String(this.auditionBoostDb));
+    } catch { /* the choices just are not remembered */ }
+  }
+  setAudition(on: boolean): void {
+    this.auditionOn = on;
+    this.#saveAudition();
+    if (!on && this.player.state === 'playing' && this.#auditioning) this.player.stop();
+    this.#bump();
+  }
+  setAuditionScope(scope: AuditionScope): void {
+    this.auditionScope = scope;
+    this.#saveAudition();
+    this.#bump();
+  }
+  toggleAuditionPart(partId: string): void {
+    this.auditionParts = this.auditionParts.includes(partId) ? this.auditionParts.filter((p) => p !== partId) : [...this.auditionParts, partId];
+    this.#saveAudition();
+    this.#bump();
+  }
+  setAuditionBoost(db: number): void {
+    this.auditionBoostDb = Math.max(0, Math.min(12, Math.round(db)));
+    this.#saveAudition();
+    this.#bump();
+  }
+  #auditioning = false;
+  /** What the last audition played (for tests and diagnostics). */
+  lastAudition: { notes: number; parts: string[]; sounds: string[]; seconds: number; editedVelocity: number; othersVelocity: number | null } | null = null;
+  /**
+   * Plays the selected note, or everything sounding with it (the chord), on its own instrument for as long as the note lasts.
+   * Starting it again (after an edit, or on another note) restarts the sound. Parts the user has muted stay quiet, except the note's own part.
+   */
+  async audition(scope: AuditionScope = this.auditionScope): Promise<void> {
+    const id = this.selectedEventId;
+    const loc = id ? locateEvent(this.doc.score, id) : undefined;
+    if (!loc || loc.event.pitches.length === 0) return;
+    const part = parseVoiceKey(loc.voice).part;
+    const parts = scope === 'selected' ? [...new Set([...this.auditionParts, part])] : [...new Set([...this.audibleParts, part])];
+    const pb = buildPlayback(this.doc.score, { fromBar: loc.measureIndex, toBar: loc.measureIndex, tempoScale: this.tempoScale, parts });
+    const mine = pb.notes.filter((n) => n.eventId === loc.event.id);
+    if (mine.length === 0) return;
+    const t0 = Math.min(...mine.map((n) => n.startSec));
+    const tick0 = Math.min(...mine.map((n) => n.startTick));
+    const len = Math.min(4, Math.max(...mine.map((n) => n.endSec)) - t0);
+    const sounding = scope === 'single' ? mine : pb.notes.filter((n) => mine.includes(n) || (n.startSec <= t0 + 1e-6 && n.endSec > t0 + 1e-6));
+    const gain = 10 ** (this.auditionBoostDb / 20);
+    const notes = sounding.map((n) => ({
+      ...n,
+      velocity: mine.includes(n) ? Math.min(127, Math.round(n.velocity * gain)) : n.velocity,
+      startSec: Math.max(0, n.startSec - t0),
+      endSec: Math.min(len, n.endSec - t0),
+      startTick: Math.max(0, n.startTick - tick0),
+      endTick: Math.max(1, n.endTick - tick0),
+    })).filter((n) => n.endSec > n.startSec);
+    if (notes.length === 0) return;
+    const playback = { notes, totalSeconds: len, bars: [{ bar: loc.measureIndex, startSec: 0, startTick: 0 }], tempos: pb.tempos, totalTicks: Math.max(...notes.map((n) => n.endTick)) };
+    if (this.useSamples) void this.samples.load([...new Set(notes.map((n) => n.sound))]);
+    this.#auditioning = true;
+    this.lastAudition = { notes: notes.length, parts: [...new Set(notes.map((n) => n.partId))], sounds: [...new Set(notes.map((n) => n.sound))], seconds: Math.round(len * 100) / 100, editedVelocity: Math.max(...notes.filter((n) => mine.some((m) => m.eventId === n.eventId)).map((n) => n.velocity)), othersVelocity: notes.some((n) => n.eventId !== loc.event.id) ? Math.max(...notes.filter((n) => n.eventId !== loc.event.id).map((n) => n.velocity)) : null };
+    this.player.load(playback);
     try {
       await this.player.play();
     } catch (e) {
@@ -565,10 +646,11 @@ export class AppModel {
     this.notice = null;
     this.#bump();
   }
-  selectEvent(id: string | null): void {
+  selectEvent(id: string | null, audition = false): void {
     this.rangeEndId = null;
     this.selectedEventId = id && locateEvent(this.doc.score, id) ? id : null;
     this.#bump();
+    if (audition && this.auditionOn && this.selectedEventId) void this.audition();
     if (this.selectedEventId && this.tool === 'select') {
       const e = locateEvent(this.doc.score, this.selectedEventId)!.event;
       this.entryDuration = e.duration.base;
@@ -614,6 +696,7 @@ export class AppModel {
       const key = keyAt(this.doc.score, locateEvent(this.doc.score, sel.id)!.measureIndex);
       this.doc.execute({ type: 'setPitches', eventId: sel.id, pitches: sel.pitches.map((p) => stepPitch(p, direction * count, key)) }, `${direction > 0 ? 'Move up' : 'Move down'}${count === 7 ? ' an octave' : ''}`);
     });
+    if (this.auditionOn) void this.audition();
   }
   /** Selects the next or previous note in the same voice (Tab and Shift-Tab), continuing across bars. */
   selectNeighbour(direction: 1 | -1): void {
@@ -633,6 +716,7 @@ export class AppModel {
     this.select({ staves: [{ part: staff.part, staff: staff.staff }], fromMeasure: at.measureIndex, toMeasure: at.measureIndex });
     this.selectedEventId = target.id; // select() above is about the bar; keep the note picked
     this.#bump();
+    if (this.auditionOn) void this.audition();
   }
   deleteSelected(): void {
     const id = this.selectedEventId;

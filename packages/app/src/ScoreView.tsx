@@ -408,7 +408,7 @@ export function ScoreView({ model }: { model: AppModel }) {
       model.extendEventRange(picked);
       return;
     }
-    model.selectEvent(picked);
+    model.selectEvent(picked, true);
     const c = hit.cell;
     if (e.shiftKey) {
       const order = rendered!.frame.staves;
@@ -418,7 +418,7 @@ export function ScoreView({ model }: { model: AppModel }) {
       model.select({ staves, fromMeasure: Math.min(sel.fromMeasure, c.measure), toMeasure: Math.max(sel.toMeasure, c.measure) });
     } else {
       model.select({ staves: [c.staff], fromMeasure: c.measure, toMeasure: c.measure });
-      if (picked) model.selectEvent(picked); // select() clears nothing about notes, but keep it explicit
+      if (picked) model.selectEvent(picked); // select() clears nothing about notes, but keep it explicit (the sound already played above)
     }
   }
 

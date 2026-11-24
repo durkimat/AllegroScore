@@ -16,6 +16,8 @@ Status: decisions agreed on 2026-11-24; the keyboard scheme is a proposal to agr
 - Top bar with labelled buttons (New, Open, Save, Export, Print, Setup, Undo, Redo, playback, view, Listening test). No File menu.
 - With a note selected: ↑/↓ step it in the key, Shift+↑/↓ an octave, Tab and Shift+Tab move to the next and previous note, Esc drops the selection. Selecting a note no longer draws a box around its bar.
 
+- **Edit playback** box on the top bar: Hear edits on/off, what plays (single part, selected parts, all parts), and how much louder the edited note is (0 to 12 dB). The sound is the note's own instrument and length, and restarts when the note is edited or another is picked. Enter plays the note, Shift+Enter all parts. Settings are remembered in the browser. Muted and solo parts apply to All parts.
+
 ## Not built yet
 Several regions and marquee selection, dragging notes, ←/→ move and Shift+←/→ length, note-entry mode switch (N), Esc to Select mode, cut/paste of notes, part popovers, the Prof chip listing every region.
 
