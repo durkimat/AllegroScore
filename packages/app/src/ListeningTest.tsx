@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Player, buildPlayback } from '@allegroscore/audio';
 import { QUESTIONS, buildSession, controlScore, listeningControls, listeningPairs, sessionCounts, stimulusScore, summarise } from '@allegroscore/techniques';
 import type { Answers, SessionResult, Stimulus, TrialResult } from '@allegroscore/techniques';
+import { BenchmarkReview, hasBenchmark } from './BenchmarkReview';
+import type { AppModel } from './model';
 
 const STORE = 'allegroscore.listening.v1';
 
@@ -45,14 +47,14 @@ function PlayAB({ a, b }: { a: Stimulus; b: Stimulus }) {
   );
 }
 
-export function ListeningTest({ onClose }: { onClose: () => void }) {
+export function ListeningTest({ model, onClose }: { model: AppModel; onClose: () => void }) {
   const [seed] = useState(() => Math.floor(Math.random() * 1e9));
   const session = useMemo(() => buildSession(seed), [seed]);
   const [step, setStep] = useState(-1); // -1 intro, 0..n-1 trials, n done
   const [done, setDone] = useState<TrialResult[]>([]);
   const [answers, setAnswers] = useState<Answers>({});
   const [results, setResults] = useState<SessionResult[]>(loadResults);
-  const [view, setView] = useState<'test' | 'results'>('test');
+  const [view, setView] = useState<'test' | 'results' | 'benchmark'>('test');
   const trial = session.trials[step];
 
   const pair = trial?.kind === 'pair' ? listeningPairs().find((p) => p.id === trial.id) : undefined;
@@ -78,6 +80,7 @@ export function ListeningTest({ onClose }: { onClose: () => void }) {
   const finished = step >= session.trials.length;
   const last = finished ? results.at(-1) : undefined;
 
+  if (view === 'benchmark') return <BenchmarkReview model={model} onClose={onClose} onBack={() => setView('test')} />;
   if (view === 'results') return <ResultsView results={results} onBack={() => setView('test')} onClear={() => { saveResults([]); setResults([]); }} />;
 
   return (
@@ -87,6 +90,7 @@ export function ListeningTest({ onClose }: { onClose: () => void }) {
           <p>You will hear {session.trials.length} short pairs of phrases. After each pair, answer a few quick questions. It takes about five minutes. Use headphones if you can, and there are no wrong answers except in the few check questions.</p>
           <button className="btn primary" data-testid="lt-start" onClick={() => setStep(0)}>Start</button>
           <button className="btn" data-testid="lt-results" onClick={() => setView('results')}>Results so far ({results.length})</button>
+          {hasBenchmark && <button className="btn" data-testid="lt-benchmark" title="Listen to the pieces Prof and Claude wrote for the quality benchmark, one after another, and rate them" onClick={() => setView('benchmark')}>Compare Prof's pieces…</button>}
         </>
       )}
       {trial && a && b && (

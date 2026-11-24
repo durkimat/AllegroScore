@@ -275,3 +275,14 @@ header.compact .title { display: none; }
 
 .usage { padding: 4px 12px 0; border-top: 1px solid var(--line); flex: none; font-size: 11.5px; }
 .usage + .compose { border-top: 0; }
+
+/* ---- reviewing benchmark pieces ---- */
+.modal:has(.bm) { width: min(900px, 96vw); max-width: none; }
+.bm { display: flex; flex-direction: column; gap: 0.7rem; }
+.bm-top { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; }
+.bm-request { background: #f6f5f1; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; }
+.bm-what { border: 1px dashed var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.bm-nav, .bm-foot { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bm .field { display: flex; flex-direction: column; gap: 3px; } .bm .field textarea { width: 100%; font: inherit; }
+.bm-csv { width: 100%; font: 11px ui-monospace, Menlo, monospace; }
+.bm .error { color: #b42318; margin: 0; }

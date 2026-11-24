@@ -1,7 +1,8 @@
+import { beamBeatTicks, beamPlan } from './beams';
 import { multiRestRuns } from '../parts';
 import { TICKS_PER_QUARTER } from '../duration';
 import type { Duration } from '../duration';
-import { clefAt, eventTicks, measureLength, parseVoiceKey, findPart, staffKey } from '../model';
+import { clefAt, eventTicks, measureLength, parseVoiceKey, findPart, staffKey, timeAt } from '../model';
 import { soundInfo } from '../sounds';
 import type { ClefSign, Score, ScoreEvent } from '../model';
 import { escapeXml } from './xml';
@@ -133,7 +134,8 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
           out.push(`<note><rest measure="yes"/><duration>${barLen}</duration><voice>${voiceNo}</voice>${staffTag}</note>`);
           return;
         }
-        for (const e of v.events) out.push(...writeEvent(e, voiceNo, staffTag));
+        const beams = beamPlan(v.events, beamBeatTicks(timeAt(score, mi)));
+        v.events.forEach((e, k) => out.push(...writeEvent(e, voiceNo, staffTag, beams[k]!)));
       });
       const rightStyle = measure.repeatEnd ? 'light-heavy' : measure.barline === 'double' ? 'light-light' : measure.barline === 'final' ? 'light-heavy' : '';
       const rightBar = [
@@ -164,13 +166,13 @@ function writeDirections(e: ScoreEvent, voiceNo: number, staffTag: string): stri
   return out;
 }
 
-function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string): string[] {
+function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = ''): string[] {
   // A cross-staff note stays in its own staff's voice but is drawn on the other staff; dynamics and the like stay with the home staff.
   const noteTag = e.crossStaff !== undefined && staffTag ? `<staff>${e.crossStaff + 1}</staff>` : staffTag;
-  return [...writeDirections(e, voiceNo, staffTag), ...writeNotes(e, voiceNo, noteTag)];
+  return [...writeDirections(e, voiceNo, staffTag), ...writeNotes(e, voiceNo, noteTag, beamXml)];
 }
 
-function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string): string[] {
+function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = ''): string[] {
   const common = () => (e.grace ? '' : `<duration>${eventTicks(e)}</duration>`);
   const timeMod = e.tuplet ? `<time-modification><actual-notes>${e.tuplet.actual}</actual-notes><normal-notes>${e.tuplet.normal}</normal-notes></time-modification>` : '';
   const typeAndDots = `<type>${TYPE[e.duration.base]}</type>${'<dot/>'.repeat(e.duration.dots)}${timeMod}`;
@@ -201,6 +203,6 @@ function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string): string[] 
             .map(([verse, l]) => `<lyric number="${verse}"><syllabic>${l.syllabic}</syllabic><text>${escapeXml(l.text)}</text>${l.melisma ? '<extend/>' : ''}</lyric>`)
             .join('')
         : '';
-    return `<note id="${escapeXml(id)}">${i === 0 ? graceTag : ''}${i > 0 ? '<chord/>' : ''}<pitch><step>${p.step}</step>${alter}<octave>${p.octave}</octave></pitch>${common()}${tie}<voice>${voiceNo}</voice>${typeAndDots}${staffTag}${notations}${lyrics}</note>`;
+    return `<note id="${escapeXml(id)}">${i === 0 ? graceTag : ''}${i > 0 ? '<chord/>' : ''}<pitch><step>${p.step}</step>${alter}<octave>${p.octave}</octave></pitch>${common()}${tie}<voice>${voiceNo}</voice>${typeAndDots}${staffTag}${i === 0 ? beamXml : ''}${notations}${lyrics}</note>`;
   });
 }

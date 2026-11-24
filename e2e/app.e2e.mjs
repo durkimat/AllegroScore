@@ -1243,5 +1243,53 @@ await lp.getByTestId('lt-results').click();
 check('results view lists predictions', (await lp.locator('.lt-table tbody tr').count()) > 0);
 await lp.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-7-listening.png' });
 
+// ---------- Reviewing the benchmark pieces in the listening test ----------
+const bp = await open({ viewport: { width: 1200, height: 900 } });
+await bp.waitForSelector('.sheet svg', { timeout: 30000 });
+await bp.getByTestId('file-listening').click();
+check('the listening test offers the benchmark pieces', await bp.getByTestId('lt-benchmark').isVisible());
+await bp.getByTestId('lt-benchmark').click();
+await bp.waitForSelector('[data-testid="bm"]', { timeout: 20000 });
+check('every piece that produced a score is there, none rated yet', (await bp.getByTestId('bm-progress').textContent()).replace(/\s+/g, ' ') === '0 of 43 rated');
+check('the starting point and the exact request are shown, but not the method', (await bp.getByTestId('bm').textContent()).includes('Starting point:') && (await bp.getByTestId('bm').textContent()).includes('What was asked:') && (await bp.getByTestId('bm-method').textContent()).includes('hidden until you save'));
+await bp.getByTestId('bm-play').click();
+await bp.waitForFunction(() => document.querySelector('[data-testid="bm-play"]').textContent.includes('Stop'), null, { timeout: 15000 });
+check('Play plays the piece', true);
+await bp.getByTestId('bm-play-start').click();
+await bp.waitForFunction(() => document.querySelector('[data-testid="bm-play-start"]').textContent.includes('Stop') && document.querySelector('[data-testid="bm-play"]').textContent.includes('Play'), null, { timeout: 15000 });
+check('and the starting point plays instead (one at a time)', true);
+check('a rating needs both scores', await bp.getByTestId('bm-save').isDisabled());
+await bp.getByTestId('bm-interest-4').check();
+await bp.getByTestId('bm-musicality-3').check();
+await bp.getByTestId('bm-keep-yes').check();
+await bp.getByTestId('bm-notes').fill('nice, with a "bold" ending');
+await bp.getByTestId('bm-save').click();
+check('saving a rating counts it and reveals what the piece was', (await bp.getByTestId('bm-progress').textContent()).replace(/\s+/g, ' ') === '1 of 43 rated' && !(await bp.getByTestId('bm-method').textContent()).includes('hidden until') && (await bp.getByTestId('bm-saved').isVisible()));
+check('ratings are kept in the browser', await bp.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('allegroscore.benchmark-ratings.v1'))).length === 1));
+await bp.getByTestId('bm-next').click();
+check('the next piece starts blank and hidden again', (await bp.getByTestId('bm-method').textContent()).includes('hidden until') && (await bp.getByTestId('bm-save').isDisabled()));
+await bp.getByTestId('bm-prev').click();
+check('going back shows the saved rating', (await bp.getByTestId('bm-notes').inputValue()).includes('"bold"') && (await bp.getByTestId('bm-interest-4').isChecked()));
+await bp.getByTestId('bm-blind').uncheck();
+await bp.getByTestId('bm-next').click();
+check('with the hiding switched off the method is shown straight away', !(await bp.getByTestId('bm-method').textContent()).includes('hidden until'));
+await bp.getByTestId('bm-filter').selectOption('T3-P1');
+check('the list can be narrowed to one request', (await bp.getByTestId('bm').textContent()).includes('of 13 ·') || (await bp.getByTestId('bm').textContent()).includes('of 13'));
+await bp.getByTestId('bm-show-csv').click();
+const csv = await bp.getByTestId('bm-csv').inputValue();
+check('the ratings can be shown as a spreadsheet, with the unrated left blank', csv.split('\n')[0].includes('interest_1to5') && csv.includes(',4,3,yes,"nice, with a ""bold"" ending",') && csv.trim().split('\n').length === 44);
+const [dlCsv] = await Promise.all([bp.waitForEvent('download'), bp.getByTestId('bm-export').click()]);
+check('and downloaded', dlCsv.suggestedFilename() === 'allegroscore-benchmark-ratings.csv');
+await bp.getByTestId('bm-open').click();
+await bp.waitForFunction(() => /option/.test(__model.doc.score.title), null, { timeout: 15000 });
+check('Open in the editor puts the piece on the page to look at, and closes the dialog', (await bp.getByTestId('bm').count()) === 0 && (await bp.evaluate(() => __model.doc.score.parts.length > 0)));
+
+// ---------- Short notes are beamed ----------
+const bm = await open({ viewport: { width: 1300, height: 900 } });
+await bm.waitForSelector('.sheet svg', { timeout: 30000 });
+await bm.getByTestId('file-input').setInputFiles({ name: 'runs.musicxml', mimeType: 'application/xml', buffer: readFixture(new URL('../benchmarks/quality-2026-11/outputs/T1-P2__D-claude__A.musicxml', import.meta.url)) });
+await bm.waitForFunction(() => document.querySelectorAll('.sheet g.beam').length > 20, null, { timeout: 30000 });
+check('runs of eighths and sixteenths are drawn beamed, not as separate flagged notes', await bm.evaluate(() => document.querySelectorAll('.sheet g.beam').length > 20));
+
 console.log('browser errors:', errs.length ? errs : 'none');
 await b.close();

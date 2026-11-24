@@ -341,7 +341,7 @@ function ListeningDialog({ model }: { model: AppModel }) {
   const close = () => model.openDialog(null);
   return (
     <Modal title="Listening test" onClose={close} onOk={close} okLabel="Done">
-      <ListeningTest onClose={close} />
+      <ListeningTest model={model} onClose={close} />
     </Modal>
   );
 }
