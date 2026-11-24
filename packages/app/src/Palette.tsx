@@ -40,6 +40,7 @@ export function Palette({ model }: { model: AppModel }) {
     </button>
   );
   const tool = (t: Tool, label: string, content: React.ReactNode) => btn(t, label, model.tool === t, () => model.setTool(t), content);
+  const grp = (name: string) => <div key={name} className="grp" role="separator"><span>{name}</span></div>;
   const text = (s: string, italic = false) => <span className={`glyph small${italic ? ' italic' : ''}`}>{s}</span>;
 
   return (
@@ -49,61 +50,65 @@ export function Palette({ model }: { model: AppModel }) {
         <button role="tab" aria-selected={tab === 'marks'} className={tab === 'marks' ? 'on' : ''} data-testid="pal-tab-marks" onClick={() => setTab('marks')}>Marks</button>
         <button role="tab" aria-selected={tab === 'edit'} className={tab === 'edit' ? 'on' : ''} data-testid="pal-tab-edit" onClick={() => setTab('edit')}>Edit</button>
       </div>
+      <p className="tabcap">{tab === 'notes' ? 'Pick a tool, then click the score. Select picks notes and bars.' : tab === 'marks' ? 'Added to the selected note. Select a note first.' : 'Acts on the selected bars.'}</p>
       {tab === 'notes' && <>
+      {grp('Tools')}
       {tool('select', 'Select', ICON.select)}
       {tool('note', 'Enter notes', ICON.note)}
       {tool('rest', 'Enter rests', ICON.rest)}
       {tool('lyrics', 'Type lyrics', ICON.lyrics)}
       {model.tool === 'lyrics' && [1, 2, 3, 4].map((v) => btn(`verse${v}`, `Verse ${v}`, model.lyricVerse === v, () => model.setVerse(v), text(`V${v}`)))}
-      <hr />
+      {grp('Note length')}
       {DURATIONS.map((d) => btn(d, `${d} note`, model.entryDuration === d, () => model.setEntryDuration(d), ICON[d]))}
       {btn('dot', 'Dotted', model.entryDots === 1, () => model.toggleDot(), <span className="glyph">.</span>)}
-      <hr />
+      {grp('Accidental')}
       {btn('sharp', 'Sharp', model.entryAccidental === '#', () => model.setAccidental('#'), <span className="glyph">♯</span>)}
       {btn('flat', 'Flat', model.entryAccidental === 'b', () => model.setAccidental('b'), <span className="glyph">♭</span>)}
       {btn('natural', 'Natural', model.entryAccidental === 'n', () => model.setAccidental('n'), <span className="glyph">♮</span>)}
-      <hr />
+      {grp('Voice and extras')}
       {[1, 2, 3, 4].map((v) => btn(`voice${v}`, `Voice ${v}`, model.voice === v, () => model.setVoice(v), text(String(v))))}
       {btn('grace-acc', 'Grace note (slashed): click above a note to add one before it', model.graceMode === 'acciaccatura', () => model.toggleGrace('acciaccatura'), text('gr/'))}
       {btn('grace-app', 'Grace note (leaning): click above a note to add one before it', model.graceMode === 'appoggiatura', () => model.toggleGrace('appoggiatura'), text('gr'))}
       {btn('chord', 'Chord: add or remove a note in a chord', model.chordMode, () => model.toggleChordMode(), ICON.chord)}
       {([3, 5, 6] as const).map((n) => btn(`tuplet${n}`, `Tuplet ${n}`, model.tuplet === n, () => model.setTuplet(n), text(String(n), true)))}
-      <hr />
+      {grp('Selected note')}
       {btn('up', 'Move up a step', false, () => model.stepSelected(1), <span className="glyph">▲</span>, !hasNote)}
       {btn('down', 'Move down a step', false, () => model.stepSelected(-1), <span className="glyph">▼</span>, !hasNote)}
       {btn('delete', 'Delete (becomes a rest)', false, () => model.deleteSelected(), <span className="glyph">⌫</span>, !hasSel)}
       {btn('untuplet', 'Remove tuplet', false, () => model.removeSelectedTuplet(), text('3×'), !sel?.tuplet)}
-      <hr />
+      {grp('Score')}
       {btn('addbar', 'Add a bar at the end', false, () => model.addBar(), text('+ bar'))}
       </>}
       {tab === 'marks' && <>
+      {grp('Slurs and hairpins')}
       {btn('tie', 'Tie to next note', Boolean(sel?.tieToNext), () => model.tie(), ICON.tie, !hasNote)}
       {btn('slur', 'Slur (select a second note with shift-click for a longer slur)', Boolean(sel?.slurStart), () => model.slur(), ICON.slur, !hasNote)}
       {btn('slur2', 'Phrase slur: a second, outer slur over several notes (select a second note with shift-click)', Boolean(sel?.slur2Start), () => model.slur(2), text('⌒⌒'), !hasNote)}
       {btn('cresc', 'Crescendo hairpin', sel?.hairpin === 'cresc', () => model.hairpin('cresc'), <span className="glyph small">&lt;</span>, !hasNote)}
       {btn('dim', 'Diminuendo hairpin', sel?.hairpin === 'dim', () => model.hairpin('dim'), <span className="glyph small">&gt;</span>, !hasNote)}
-      <hr />
+      {grp('Dynamics')}
       {DYNAMICS.map((d) => btn(`dyn-${d}`, `Dynamic ${d}`, sel?.dynamic === d, () => model.dynamic(d), text(d, true), !hasNote))}
-      <hr />
+      {grp('Ornaments')}
       {ORNAMENT_BUTTONS.map(([o, glyph, label]) => btn(`orn-${o}`, label, sel?.ornament === o, () => model.ornament(o), text(glyph, true), !hasNote))}
       {btn('cross-staff', 'Show this note on the other staff (piano), or put it back', sel?.crossStaff !== undefined, () => model.crossStaff(), text('⇅'), !hasNote || !model.canCrossStaff)}
-      <hr />
+      {grp('Articulation')}
       {ARTICULATION_BUTTONS.map(([a, glyph, label]) => btn(`art-${a}`, label, sel?.articulations?.includes(a) ?? false, () => model.articulate(a), text(glyph), !hasNote))}
-      <hr />
+      {grp('Text and pedal')}
       {btn('text', 'Text above the note', Boolean(sel?.text), () => model.openDialog('text'), text('Txt'), !hasNote)}
       {btn('ped', 'Pedal down', sel?.pedal === 'start', () => model.pedal('start'), text('Ped'), !hasNote)}
       {btn('ped-end', 'Pedal up', sel?.pedal === 'stop', () => model.pedal('stop'), text('✱'), !hasNote)}
       {btn('ped-change', 'Pedal change', sel?.pedal === 'change', () => model.pedal('change'), text('P✱'), !hasNote)}
       </>}
       {tab === 'edit' && <>
+      {grp('Clipboard')}
       {btn('copy', 'Copy the selected bars', false, () => model.copy(), text('Copy'))}
       {btn('cut', 'Cut the selected bars', false, () => model.cut(), text('Cut'))}
       {btn('paste', 'Paste at the selected bar and staff', false, () => model.paste(), text('Paste'), !model.clip)}
       {btn('clear', 'Clear the selected bars', false, () => model.clear(), text('Clear'))}
-      <hr />
+      {grp('Change')}
       {btn('transpose', 'Transpose…', false, () => model.openDialog('transpose'), text('Trans'))}
       {btn('barprops', 'Bar properties: time, key, clef, repeats, endings…', false, () => model.openDialog('bar'), text('Bar…'))}
-      <hr />
+      {grp('Bars')}
       {btn('insbar-before', 'Insert a bar before the selection', false, () => model.insertBar('before'), text('+ ◂'))}
       {btn('insbar-after', 'Insert a bar after the selection', false, () => model.insertBar('after'), text('▸ +'))}
       {btn('delbar', 'Delete the selected bars', false, () => model.deleteBars(), text('− Bar'))}

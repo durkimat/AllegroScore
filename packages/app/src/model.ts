@@ -508,6 +508,11 @@ export class AppModel {
     this.error = null;
     this.#bump();
   }
+  /** Selects every bar of every staff (Ctrl/Cmd-A). */
+  selectAll(): void {
+    const score = this.doc.score;
+    this.select({ staves: score.parts.flatMap((p) => p.staves.map((_, i) => ({ part: p.id, staff: i }))), fromMeasure: 0, toMeasure: score.measures.length - 1 });
+  }
   setUseSamples(on: boolean): void {
     this.useSamples = on;
     this.player.library = on ? this.samples : undefined;

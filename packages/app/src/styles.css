@@ -190,3 +190,31 @@ main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidd
 .lt-q legend { font-weight: 600; }
 .lt-table { border-collapse: collapse; font-size: 0.85rem; }
 .lt-table th, .lt-table td { border-bottom: 1px solid #ddd; padding: 0.2rem 0.5rem; text-align: left; }
+
+/* ---- resizable panes, labelled tools, no stray text selection (desktop) ---- */
+.sheet, .sheet * { user-select: none; -webkit-user-select: none; }
+.lyric-editor input, .lyric-editor input * { user-select: text; -webkit-user-select: text; }
+.splitter { width: 6px; flex: none; margin: 0 -3px; z-index: 5; cursor: col-resize; touch-action: none; background: transparent; position: relative; }
+.splitter::after { content: ''; position: absolute; left: 2px; top: 0; bottom: 0; width: 2px; background: transparent; transition: background .15s; }
+.splitter:hover::after, .splitter:focus-visible::after { background: var(--accent); }
+.palette .grp, .palette .tabcap { display: none; }
+@media (min-width: 701px) {
+  main { --palette-w: 148px; --prof-w: 380px; }
+  .prof-wrap { width: var(--prof-w); }
+  .palette { width: var(--palette-w); flex-direction: row; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; justify-content: flex-start; padding: 8px; gap: 4px; container-type: inline-size; overflow-x: hidden; overflow-y: auto; }
+  .palette .tabs { flex-direction: column; flex-basis: 100%; }
+  .palette .tabs button { width: 100%; }
+  .palette hr { display: none; }
+  .palette .grp { display: block; flex-basis: 100%; height: 1px; margin: 5px 0 1px; background: var(--line); }
+  .palette .grp span { display: none; }
+  .palette .tabcap { display: none; }
+  @container (min-width: 120px) {
+    .palette .tabs { flex-direction: row; }
+    .palette .tabs button { flex: 1; width: auto; height: 28px; }
+    .palette .tabcap { display: block; flex-basis: 100%; margin: 4px 0 0; font-size: 11.5px; line-height: 1.3; color: var(--muted); }
+    .palette .grp { height: auto; background: none; margin: 8px 0 0; font-size: 10.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+    .palette .grp span { display: inline; }
+  }
+}
+@media (max-width: 700px) { .splitter { display: none; } }
+@media print { .splitter { display: none !important; } }

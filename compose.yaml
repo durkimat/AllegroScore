@@ -1,21 +1,20 @@
-# Serves the built web app on the host's LAN so a phone can open http://<host-ip>:4173/.
-# Run on the Docker host:  docker compose up app
-# Not part of the dev container; it builds the repo and runs `vite preview` on its own.
+# Serves the built web app on the host's LAN so a browser can open http://<host-ip>:4173/.
+# Run on the Docker host:  docker-compose up app      (restart it to pick up new code)
+# The repo is mounted read-only and copied inside the container, so building here never writes root-owned
+# files into your working copy (which broke builds in the dev container).
 services:
   app:
     image: node:22-bookworm-slim
-    working_dir: /src
     volumes:
-      - .:/src
-      - app-node-modules:/src/node_modules
+      - .:/repo:ro
     ports:
       - "4173:4173"
     environment:
       # Same-origin route to your model service (see docs/PROF-MODEL.md); change if FreeLLMAPI is elsewhere.
       LLM_TARGET: http://192.168.1.138:3001
     command: >
-      sh -c "npm ci && npm run build &&
+      sh -c "mkdir -p /src &&
+      tar -C /repo --exclude=node_modules --exclude=dist --exclude=.git -cf - . | tar -C /src -xf - &&
+      cd /src && npm ci && npm run build &&
       cd packages/app && npx vite preview --host 0.0.0.0 --port 4173 --strictPort"
     restart: unless-stopped
-volumes:
-  app-node-modules:

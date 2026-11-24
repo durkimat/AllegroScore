@@ -802,6 +802,40 @@ await p.waitForTimeout(600);
 check('phone: tapping with the rest tool edits the score or explains why not', await p.evaluate(() => __model.doc.canUndo || !!__model.notice));
 await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-6-phone-entry.png' });
 
+// ---------- Layout: resizable panes, labelled tools, select-all ----------
+const lay = await open({ viewport: { width: 1440, height: 800 } });
+await lay.waitForSelector('.sheet svg', { timeout: 30000 });
+const wOf = (sel) => lay.evaluate((q) => document.querySelector(q).getBoundingClientRect().width, sel);
+check('tools panel shows what each tab is for', (await lay.locator('.palette .tabcap').first().isVisible()) && (await lay.locator('.palette .tabcap').first().textContent()).includes('Pick a tool'));
+check('tool groups carry headings', (await lay.locator('.palette .grp span').first().isVisible()));
+const w0 = await wOf('.palette');
+const splitA = await lay.getByTestId('split-palette').boundingBox();
+await lay.mouse.move(splitA.x + splitA.width / 2, splitA.y + 200);
+await lay.mouse.down();
+await lay.mouse.move(splitA.x + 150, splitA.y + 200, { steps: 5 });
+await lay.mouse.up();
+const w1 = await wOf('.palette');
+check('dragging the divider widens the tools panel', w1 > w0 + 80, `${w0} -> ${w1}`);
+const splitB = await lay.getByTestId('split-prof').boundingBox();
+const pw0 = await wOf('.prof-wrap');
+await lay.mouse.move(splitB.x + splitB.width / 2, splitB.y + 200);
+await lay.mouse.down();
+await lay.mouse.move(splitB.x - 120, splitB.y + 200, { steps: 5 });
+await lay.mouse.up();
+check('dragging the Prof divider widens the Prof panel', (await wOf('.prof-wrap')) > pw0 + 80);
+await lay.reload();
+await lay.waitForSelector('.sheet svg', { timeout: 30000 });
+check('pane sizes are remembered after a reload', Math.abs((await wOf('.palette')) - w1) < 3);
+await lay.getByTestId('split-palette').dblclick();
+check('double-clicking the divider fits every tool without a vertical scroll', await lay.evaluate(() => { const p = document.querySelector('.palette'); return p.scrollHeight <= p.clientHeight + 1; }));
+await lay.mouse.click(10, 10);
+await lay.keyboard.press('Control+a');
+check('Ctrl-A selects every bar of every staff', await lay.evaluate(() => __model.selection.fromMeasure === 0 && __model.selection.toMeasure === __model.doc.score.measures.length - 1 && __model.selection.staves.length === __model.doc.score.parts.reduce((n, p) => n + p.staves.length, 0)));
+check('and does not highlight page text', await lay.evaluate(() => window.getSelection().toString() === ''));
+check('the score is not text-selectable', await lay.evaluate(() => getComputedStyle(document.querySelector('.sheet')).userSelect === 'none'));
+await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
+await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
+
 // ---------- Listening test ----------
 const lp = await open({ viewport: { width: 1000, height: 900 } });
 await lp.waitForSelector('.sheet svg', { timeout: 30000 });

@@ -3,6 +3,7 @@ import { Dialogs } from './Dialogs';
 import { Palette } from './Palette';
 import { ProfPanel } from './ProfPanel';
 import { ScoreView } from './ScoreView';
+import { Splitter, usePaneWidths } from './Splitter';
 import { PAPER_MM } from './model';
 import type { AppModel } from './model';
 
@@ -11,6 +12,20 @@ export function App({ model }: { model: AppModel }) {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [menu, setMenu] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const [panes, setPanes] = usePaneWidths();
+  /** Widens the tools panel until all its tools fit without a vertical scroll. */
+  const fitPalette = () => {
+    const main = mainRef.current;
+    const pal = main?.querySelector<HTMLElement>('.palette');
+    if (!main || !pal) return;
+    let w = 148;
+    for (; w < 320; w += 8) {
+      main.style.setProperty('--palette-w', `${w}px`);
+      if (pal.scrollHeight <= pal.clientHeight + 1) break;
+    }
+    setPanes({ palette: w });
+  };
   const { doc } = model;
 
   // Keep work safe if the tab is closed or the phone switches apps.
@@ -30,6 +45,7 @@ export function App({ model }: { model: AppModel }) {
       const k = e.key.toLowerCase();
       if (mod && k === 'c') model.copy();
       else if (mod && k === 'x') model.cut();
+      else if (mod && k === 'a') model.selectAll();
       else if (mod && k === 'v') model.paste();
       else if (mod && k === 'z' && !e.shiftKey) model.undo();
       else if (mod && (k === 'y' || (k === 'z' && e.shiftKey))) model.redo();
@@ -90,10 +106,12 @@ export function App({ model }: { model: AppModel }) {
           <button className={model.view === 'focus' ? 'on' : ''} onClick={() => model.setView('focus')}>Focus</button>
         </span>
       </header>
-      <main>
+      <main ref={mainRef} style={{ '--palette-w': `${panes.palette}px`, '--prof-w': `${panes.prof}px` } as React.CSSProperties}>
         <Palette model={model} />
+        <Splitter pane="palette" container={mainRef} widths={panes} onChange={setPanes} onAuto={fitPalette} />
         <Dialogs model={model} />
         <ScoreView model={model} />
+        <Splitter pane="prof" container={mainRef} widths={panes} onChange={setPanes} />
         <div className={`prof-wrap ${sheetOpen ? 'open' : ''}`}>
           <ProfPanel model={model} onClose={() => setSheetOpen(false)} />
         </div>
