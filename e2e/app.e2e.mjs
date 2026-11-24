@@ -95,11 +95,11 @@ await p.getByTestId('pal-delete').click();
 check('delete turns the note into a rest of the same length', JSON.stringify(await bar3()) === JSON.stringify(['R:half', original[1]]), JSON.stringify(await bar3()));
 
 // Note tool: hover shows a ghost with the pitch name; click places a quarter note on the A space.
-await p.waitForFunction(() => __model.player.state === 'stopped', null, { timeout: 10000 }); // picking a note plays it; the score redraws when that ends
 await p.getByTestId('pal-note').click();
 await p.getByTestId('pal-quarter').click();
 pos = await at(2, 0, 3, 'm3-S1-1');
-await p.mouse.move(pos.x, pos.y);
+// picking a note plays it, and the score redraws when that ends, which clears the ghost: nudge the mouse until it shows
+for (let i = 0; i < 25 && (await p.locator('#ghost-layer .ghost-label').count()) === 0; i++) { await p.mouse.move(pos.x + (i % 2), pos.y); await p.waitForTimeout(150); }
 await p.waitForSelector('#ghost-layer .ghost-label');
 check('hover ghost shows the pitch it will place (A4)', (await p.locator('.ghost-label').textContent()) === 'A4');
 await p.mouse.click(pos.x, pos.y);
@@ -838,12 +838,12 @@ await lay.waitForTimeout(300);
 check('selecting a note does not draw a box around the bar', await lay.evaluate(() => getComputedStyle(document.querySelector('.sel-rect')).opacity === '0'));
 const pitch0 = await lay.evaluate((id) => JSON.stringify(__core.locateEvent(__model.doc.score, id).event.pitches), firstId);
 const scroll0 = await lay.evaluate(() => document.querySelector('.score').scrollTop + document.scrollingElement.scrollTop);
-await lay.keyboard.press('ArrowUp');
+await lay.keyboard.press('Control+ArrowUp');
 const pitch1 = await lay.evaluate((id) => JSON.stringify(__core.locateEvent(__model.doc.score, id).event.pitches), firstId);
-check('Up arrow moves the selected note up a step and does not scroll the page', pitch1 !== pitch0 && (await lay.evaluate(() => document.querySelector('.score').scrollTop + document.scrollingElement.scrollTop)) === scroll0);
-await lay.keyboard.press('Shift+ArrowDown');
+check('Ctrl+Up moves the selected note up a step and does not scroll the page', pitch1 !== pitch0 && (await lay.evaluate(() => document.querySelector('.score').scrollTop + document.scrollingElement.scrollTop)) === scroll0);
+await lay.keyboard.press('Alt+ArrowDown');
 const pitch2 = await lay.evaluate((id) => __core.locateEvent(__model.doc.score, id).event.pitches[0].octave, firstId);
-check('Shift+Down moves it down an octave', pitch2 === JSON.parse(pitch0)[0].octave - 1 + 0 || pitch2 === JSON.parse(pitch1)[0].octave - 1, String(pitch2));
+check('Alt+Down moves it down an octave', pitch2 === JSON.parse(pitch1)[0].octave - 1, String(pitch2));
 check('a moved note is heard: the note and its own instrument, for its own length', await lay.evaluate((id) => { const a = __model.lastAudition; const ev = __core.locateEvent(__model.doc.score, id).event; return !!a && a.notes >= 1 && a.parts.includes('S1') && a.sounds.length >= 1 && a.seconds > 0.3 && ev !== undefined; }, firstId));
 check('All parts: the other parts sounding at that moment join in, with the edited note louder', await lay.evaluate((id) => { __model.setAuditionScope('all'); __model.selectEvent(id); void __model.audition(); const a = __model.lastAudition; __model.setAuditionScope('single'); void __model.audition(); const one = __model.lastAudition; return a.notes > one.notes && a.parts.length > 1 && a.editedVelocity > a.othersVelocity && one.parts.length === 1; }, firstId));
 check('the volume control changes how much louder the edited note is', await lay.evaluate((id) => { __model.setAuditionScope('all'); __model.setAuditionBoost(0); void __model.audition(); const flat = __model.lastAudition.editedVelocity - __model.lastAudition.othersVelocity; __model.setAuditionBoost(12); void __model.audition(); const loud = __model.lastAudition.editedVelocity - __model.lastAudition.othersVelocity; __model.setAuditionBoost(6); return loud > flat; }, firstId));
@@ -862,7 +862,45 @@ check('switching off Hear edits stops the sound on pick or change', await lay.ev
 await lay.keyboard.press('Enter');
 check('Enter plays the selected note, Shift+Enter its chord', await lay.evaluate(() => __model.lastAudition !== null));
 await lay.keyboard.press('Tab');
-check('Tab selects the next note', await lay.evaluate((id) => __model.selectedEventId !== id && __model.selectedEventId !== null, firstId));
+check('Tab jumps to the first note of the next bar', await lay.evaluate((id) => { const l = __core.locateEvent(__model.doc.score, __model.selectedEventId); return __model.selectedEventId !== id && l.measureIndex === 1 && l.index === 0; }, firstId));
+// moving through notes and parts with plain arrows
+await lay.evaluate((id) => __model.selectEvent(id), firstId);
+await lay.keyboard.press('ArrowRight');
+check('Right arrow selects the next note in the same line', await lay.evaluate((id) => __model.selectedEventId === __core.neighbourNote(__model.doc.score, id, 1), firstId));
+await lay.keyboard.press('ArrowLeft');
+check('Left arrow comes back', await lay.evaluate((id) => __model.selectedEventId === id, firstId));
+await lay.keyboard.press('ArrowDown');
+check('Down arrow selects the note in the staff below', await lay.evaluate(() => __core.parseVoiceKey(__core.locateEvent(__model.doc.score, __model.selectedEventId).voice).part === 'S2'));
+await lay.keyboard.press('ArrowUp');
+check('Up arrow goes back up', await lay.evaluate((id) => __model.selectedEventId === id, firstId));
+await lay.keyboard.press('Shift+ArrowRight');
+check('Shift+Right grows the selection along the line', await lay.evaluate(() => __model.rangeEndId !== null));
+await lay.keyboard.press('Shift+ArrowDown');
+check('Shift+Down adds the staff below to the selection', await lay.evaluate(() => __model.selection.staves.length === 2));
+await lay.evaluate((id) => __model.selectEvent(id), firstId);
+// edits with Ctrl: chromatic pitch, position, length
+const midi = () => lay.evaluate((id) => __core.toMidi(__core.locateEvent(__model.doc.score, id).event.pitches[0]), firstId);
+const m0 = await midi();
+await lay.keyboard.press('Control+Shift+ArrowUp');
+check('Ctrl+Shift+Up raises the note a semitone', (await midi()) === m0 + 1);
+await lay.keyboard.press('Control+Shift+ArrowDown');
+check('Ctrl+Shift+Down lowers it again', (await midi()) === m0);
+const beforeMove = await lay.evaluate(() => JSON.stringify(__model.doc.score.measures[0].voices['S1:0:1'].map((e) => e.id)));
+await lay.keyboard.press('Control+ArrowRight');
+check('Ctrl+Right is refused with a reason when another note is in the way, and changes nothing', await lay.evaluate((b) => __model.notice.includes('in the way') && JSON.stringify(__model.doc.score.measures[0].voices['S1:0:1'].map((e) => e.id)) === b, beforeMove));
+await lay.evaluate((id) => { __model.selectEvent(__core.neighbourNote(__model.doc.score, id, 1)); __model.deleteSelected(); __model.selectEvent(id); }, firstId);
+const startOf = () => lay.evaluate((id) => __core.eventPosition(__model.doc.score, id).startTicks, firstId);
+const s0 = await startOf();
+await lay.keyboard.press('Control+ArrowRight');
+check('Ctrl+Right moves the note a step later when the space is free', (await startOf()) > s0);
+await lay.keyboard.press('Control+ArrowLeft');
+check('Ctrl+Left moves it back', (await startOf()) === s0);
+const lenOf = () => lay.evaluate((id) => __core.durationTicks(__core.locateEvent(__model.doc.score, id).event.duration), firstId);
+const l0 = await lenOf();
+await lay.keyboard.press('Control+Shift+ArrowLeft');
+check('Ctrl+Shift+Left makes the note shorter', (await lenOf()) < l0);
+await lay.keyboard.press('Control+Shift+ArrowRight');
+check('Ctrl+Shift+Right makes it longer again', (await lenOf()) === l0);
 await lay.keyboard.press('Escape');
 check('Escape drops the note selection', await lay.evaluate(() => __model.selectedEventId === null));
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });

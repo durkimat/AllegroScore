@@ -14,31 +14,33 @@ Status: decisions agreed on 2026-11-24; the keyboard scheme is a proposal to agr
 ## Built so far
 - Tools panel and Prof panel resize; tool captions; Ctrl-A; the score is not text-selectable.
 - Top bar with labelled buttons (New, Open, Save, Export, Print, Setup, Undo, Redo, playback, view, Listening test). No File menu.
-- With a note selected: ↑/↓ step it in the key, Shift+↑/↓ an octave, Tab and Shift+Tab move to the next and previous note, Esc drops the selection. Selecting a note no longer draws a box around its bar.
+- Selecting a note no longer draws a box around its bar. Keyboard scheme below.
 
 - **Edit playback** box on the top bar: Hear edits on/off, what plays (single part, selected parts, all parts), and how much louder the edited note is (0 to 12 dB). The sound is the note's own instrument and length, and restarts when the note is edited or another is picked. Enter plays the note, Shift+Enter all parts. Settings are remembered in the browser. Muted and solo parts apply to All parts.
 
 ## Not built yet
-Several regions and marquee selection, dragging notes, ←/→ move and Shift+←/→ length, note-entry mode switch (N), Esc to Select mode, cut/paste of notes, part popovers, the Prof chip listing every region.
+Loop edit mode, collapsible top bar, several regions and marquee selection, dragging notes, the Select/Write mode switch, cut/paste of notes, part popovers, Prof working from every region.
 
-## Keyboard scheme (proposal)
-Keys must work for editing and for selecting, and Shift is wanted for length. Two layers, by what is selected:
+## Keyboard scheme (built)
+Plain arrows move through the score, Shift grows the selection, Ctrl edits. Active in Select mode.
 
-| Keys | With notes selected | With only bars selected |
-|---|---|---|
-| ↑ / ↓ | pitch by one step in the key (Shift: octave; sharps and flats from the ♯ ♭ tools) | move to staff above / below |
-| ← / → | move the note, inserting rests as needed | move to previous / next bar |
-| Shift + ← / → | shorten / lengthen the note | extend the selection by a bar |
-| Tab / Shift+Tab | next / previous note | first note of the bar |
-| Ctrl + ← / → / ↑ / ↓ | move the focus one bar or staff without changing anything | same |
-| Ctrl+Shift + arrows | extend the selection by a bar or staff | same |
-| Ctrl+A / C / X / V / Z / Y | select all, copy, cut, paste, undo, redo | same |
-| Delete | replace with a rest | clear the bars |
-| Esc | back to Select mode and clear the selection | same |
-| N | note-entry mode on and off | same |
-| Ctrl+K (or `/`) | ask Prof about the selection | same |
+| Keys | What it does |
+|---|---|
+| ← / → | previous / next note in the same line (skips rests, continues across bars). With only bars selected: move the selection a bar |
+| ↑ / ↓ | the note sounding at the same time in the staff above / below (skips empty staves). With only bars selected: move to the staff above / below |
+| Tab / Shift+Tab | first note of the next / previous bar |
+| Shift + arrows | grow the selection: ←/→ along the line (or across bars), ↑/↓ add the staff above or below |
+| Ctrl + ↑ / ↓ | pitch one step in the key |
+| Ctrl + ← / → | move the note one step earlier / later in its bar, leaving a rest. Only into rests; refused with a reason if a note is in the way or it would cross a barline |
+| Ctrl+Shift + ↑ / ↓ | pitch one semitone (sharps going up, flats going down) |
+| Ctrl+Shift + ← / → | note one step shorter / longer (keeps lyrics and marks; longer only over rests) |
+| Alt + ↑ / ↓ | pitch one octave |
+| Enter / Shift+Enter | hear the note / hear it with the other parts |
+| Delete | replace with a rest |
+| Esc | drop the note selection |
+| Ctrl+A / C / X / V / Z / Y | select all, copy, cut, paste, undo, redo |
 
-Why: editing is the more frequent action once notes are selected, and the arrows then match dragging. Moving the focus gets Tab and Ctrl, so Shift can mean "longer or wider".
+A move step is the note's own length, but never more than a quarter note.
 
 ## Prof and the selection
 Selecting is how you tell Prof what to work on. The Prof panel always shows what is selected (one chip per region), "Ask" acts on exactly that, and the proposals preview on those regions. Keyboard: Ctrl+K focuses the Prof box.

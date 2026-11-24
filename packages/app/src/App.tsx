@@ -8,6 +8,8 @@ import { Splitter, usePaneWidths } from './Splitter';
 import { PAPER_MM } from './model';
 import type { AppModel } from './model';
 
+const ARROWS: Record<string, 'left' | 'right' | 'up' | 'down'> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+
 export function App({ model }: { model: AppModel }) {
   useSyncExternalStore(model.subscribe, model.getVersion);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -45,9 +47,18 @@ export function App({ model }: { model: AppModel }) {
       if (mod && k === 'c') model.copy();
       else if (mod && k === 'x') model.cut();
       else if (mod && k === 'a') model.selectAll();
-      else if (!mod && model.tool === 'select' && model.selectedEventId && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) model.stepSelected(e.key === 'ArrowUp' ? 1 : -1, e.shiftKey ? 7 : 1);
+      else if (model.tool === 'select' && ARROWS[e.key]) {
+        const dir = ARROWS[e.key]!;
+        const vertical = dir === 'up' || dir === 'down';
+        const sign = dir === 'up' || dir === 'right' ? 1 : -1;
+        if (mod && e.shiftKey) { if (vertical) model.semitoneSelected(sign); else model.resizeSelected(sign > 0); } // Ctrl+Shift: chromatic pitch, length
+        else if (mod) { if (vertical) model.stepSelected(sign, 1); else model.moveSelected(sign); } // Ctrl: pitch step, position
+        else if (e.altKey) { if (vertical) model.stepSelected(sign, 7); else return; } // Alt: octave
+        else if (e.shiftKey) model.extendSelection(dir); // Shift: grow the selection
+        else model.moveFocus(dir); // plain arrows: move through notes and parts
+      }
       else if (!mod && model.selectedEventId && e.key === 'Enter' && t?.tagName !== 'BUTTON') void model.audition(e.shiftKey ? 'all' : 'single');
-      else if (!mod && model.selectedEventId && e.key === 'Tab') model.selectNeighbour(e.shiftKey ? -1 : 1);
+      else if (!mod && model.selectedEventId && e.key === 'Tab') model.jumpBar(e.shiftKey ? -1 : 1);
       else if (!mod && model.selectedEventId && e.key === 'Escape') model.selectEvent(null);
       else if (mod && k === 'v') model.paste();
       else if (mod && k === 'z' && !e.shiftKey) model.undo();

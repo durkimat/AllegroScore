@@ -6,7 +6,7 @@ import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
-  extractParts, locateEvent, nextEventInVoice, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
+  extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
 import type { ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
@@ -698,25 +698,95 @@ export class AppModel {
     });
     if (this.auditionOn) void this.audition();
   }
-  /** Selects the next or previous note in the same voice (Tab and Shift-Tab), continuing across bars. */
-  selectNeighbour(direction: 1 | -1): void {
+  /** Picks a note: the note, its bar and staff become the selection, and it is heard if Hear edits is on. */
+  #pick(id: string, audition = true): void {
+    const at = locateEvent(this.doc.score, id);
+    if (!at) return;
+    const v = parseVoiceKey(at.voice);
+    this.select({ staves: [{ part: v.part, staff: v.staff }], fromMeasure: at.measureIndex, toMeasure: at.measureIndex });
+    this.selectEvent(id);
+    if (audition && this.auditionOn) void this.audition();
+  }
+
+  /**
+   * Arrow keys move through the score. With a note selected: left and right go to the previous and next note in its line (across bars),
+   * up and down to the note sounding at the same time in the staff above or below. With only bars selected they move the bars and staves.
+   */
+  moveFocus(direction: 'left' | 'right' | 'up' | 'down'): void {
     const id = this.selectedEventId;
-    const loc = id ? locateEvent(this.doc.score, id) : undefined;
-    if (!loc) return;
-    let target: { id: string } | undefined;
-    if (direction > 0) target = nextEventInVoice(this.doc.score, loc.event.id);
-    else {
-      target = this.doc.score.measures[loc.measureIndex]!.voices[loc.voice]![loc.index - 1];
-      for (let mi = loc.measureIndex - 1; !target && mi >= 0; mi--) target = this.doc.score.measures[mi]!.voices[loc.voice]?.at(-1);
+    if (id) {
+      const score = this.doc.score;
+      const target = direction === 'left' ? neighbourNote(score, id, -1) : direction === 'right' ? neighbourNote(score, id, 1) : noteOnNeighbouringStaff(score, id, direction === 'up' ? -1 : 1);
+      if (target) this.#pick(target);
+      return;
     }
-    if (!target) return;
-    this.selectEvent(target.id);
-    const at = locateEvent(this.doc.score, target.id)!;
-    const staff = parseVoiceKey(at.voice);
-    this.select({ staves: [{ part: staff.part, staff: staff.staff }], fromMeasure: at.measureIndex, toMeasure: at.measureIndex });
-    this.selectedEventId = target.id; // select() above is about the bar; keep the note picked
-    this.#bump();
-    if (this.auditionOn) void this.audition();
+    const sel = this.selection;
+    const last = this.doc.score.measures.length - 1;
+    if (direction === 'left' || direction === 'right') {
+      const d = direction === 'left' ? -1 : 1;
+      const width = sel.toMeasure - sel.fromMeasure;
+      const from = Math.max(0, Math.min(last - width, sel.fromMeasure + d));
+      this.select({ staves: sel.staves, fromMeasure: from, toMeasure: from + width });
+      return;
+    }
+    const order = staffOrder(this.doc.score);
+    const idx = (st: { part: string; staff: number }) => order.findIndex((o) => o.part === st.part && o.staff === st.staff);
+    const at = direction === 'up' ? Math.min(...sel.staves.map(idx)) - 1 : Math.max(...sel.staves.map(idx)) + 1;
+    if (at >= 0 && at < order.length) this.select({ staves: [order[at]!], fromMeasure: sel.fromMeasure, toMeasure: sel.toMeasure });
+  }
+
+  /** Tab and Shift-Tab: the first note of the next or previous bar in the same line. */
+  jumpBar(direction: 1 | -1): void {
+    const id = this.selectedEventId;
+    if (!id) return this.moveFocus(direction > 0 ? 'right' : 'left');
+    const target = barNeighbourNote(this.doc.score, id, direction);
+    if (target) this.#pick(target);
+  }
+
+  /** Shift and an arrow grow the selection: along the line with a note picked, otherwise across bars; up and down add the staff above or below. */
+  extendSelection(direction: 'left' | 'right' | 'up' | 'down'): void {
+    const sel = this.selection;
+    if (direction === 'left' || direction === 'right') {
+      const anchor = this.selectedEventId;
+      if (anchor) {
+        const from = this.rangeEndId ?? anchor;
+        const target = neighbourNote(this.doc.score, from, direction === 'left' ? -1 : 1);
+        if (target) this.extendEventRange(target);
+        return;
+      }
+      const last = this.doc.score.measures.length - 1;
+      if (direction === 'right') this.select({ ...sel, toMeasure: Math.min(last, sel.toMeasure + 1) });
+      else if (sel.toMeasure > sel.fromMeasure) this.select({ ...sel, toMeasure: sel.toMeasure - 1 });
+      else this.select({ ...sel, fromMeasure: Math.max(0, sel.fromMeasure - 1) });
+      return;
+    }
+    const order = staffOrder(this.doc.score);
+    const idx = (st: { part: string; staff: number }) => order.findIndex((o) => o.part === st.part && o.staff === st.staff);
+    const used = sel.staves.map(idx);
+    const at = direction === 'up' ? Math.min(...used) - 1 : Math.max(...used) + 1;
+    if (at < 0 || at >= order.length) return;
+    const keep = this.selectedEventId;
+    this.select({ staves: order.slice(Math.min(...used, at), Math.max(...used, at) + 1), fromMeasure: sel.fromMeasure, toMeasure: sel.toMeasure });
+    if (keep) this.selectEvent(keep);
+  }
+
+  /** Ctrl and left or right: the selected note moves a step earlier or later in its bar, leaving a rest. */
+  moveSelected(direction: 1 | -1): void {
+    if (this.#onSelected((s, id) => moveEvent(s, id, direction, this.nextId)) && this.auditionOn) void this.audition();
+  }
+  /** Ctrl+Shift and left or right: one step shorter or longer. */
+  resizeSelected(longer: boolean): void {
+    if (this.#onSelected((s, id) => resizeEvent(s, id, longer, this.nextId)) && this.auditionOn) void this.audition();
+  }
+  /** Ctrl+Shift and up or down: one semitone (sharps going up, flats going down). */
+  semitoneSelected(direction: 1 | -1): void {
+    const sel = this.selectedEvent;
+    if (!sel || sel.pitches.length === 0) return;
+    const ok = this.#edit(() => {
+      this.#guardPreview();
+      this.doc.execute({ type: 'setPitches', eventId: sel.id, pitches: sel.pitches.map((p) => shiftSemitone(p, direction)) }, direction > 0 ? 'Raise a semitone' : 'Lower a semitone');
+    });
+    if (ok && this.auditionOn) void this.audition();
   }
   deleteSelected(): void {
     const id = this.selectedEventId;
@@ -823,15 +893,15 @@ export class AppModel {
 
   /* ---------- marks, ties, bars, tuplets (act on the selection, in any tool) ---------- */
 
-  #onSelected(make: (score: Score, id: string) => Command): void {
+  #onSelected(make: (score: Score, id: string) => Command): boolean {
     const id = this.selectedEventId;
     if (!id) {
       this.notice = 'Select a note first.';
       this.noticeSeq++;
       this.#bump();
-      return;
+      return false;
     }
-    this.#edit(() => {
+    return this.#edit(() => {
       this.#guardPreview();
       this.doc.execute(make(this.doc.score, id));
     });
