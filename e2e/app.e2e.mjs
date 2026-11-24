@@ -1131,6 +1131,32 @@ await lay.getByTestId('model-preset-gemini').click();
 check('Gemini starts with more room', (await lay.getByTestId('model-max-tokens').inputValue()) === '32768');
 await lay.keyboard.press('Escape');
 await lay.evaluate(() => __model.setModelSettings({ kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '', maxTokens: 8000 }));
+// ---- adjusting things must not lose Prof's options or answer ----
+await lay.evaluate(() => { __model.selectEvent(null); __model.select({ staves: [{ part: 'S1', staff: 0 }], fromMeasure: 4, toMeasure: 5 }); });
+await lay.evaluate(() => { __model.setTool('select'); });
+await lay.getByRole('button', { name: 'Rework this' }).click();
+await lay.waitForSelector('[data-testid="card-A"]', { timeout: 15000 });
+const kept = () => lay.evaluate(() => JSON.stringify({ cards: __model.proposals.proposals.length, log: __model.log !== null }));
+const k0 = await kept();
+await lay.locator('.sheet g.part-label[data-part="PNO"]').first().click();
+await lay.getByTestId('part-menu-volume').fill('120');
+await lay.keyboard.press('Escape');
+check('Esc closes the part popover without deselecting or losing the options', (await lay.getByTestId('part-menu').count()) === 0 && (await kept()) === k0 && (await lay.evaluate(() => !__model.deselected)));
+await lay.waitForTimeout(450);
+await lay.locator('.sheet g.part-label[data-part="PNO"]').first().click();
+await lay.getByTestId('part-menu-volume').fill('100');
+const blank = await staffRect(1, 0);
+await lay.mouse.click((blank.l + blank.r) / 2, blank.t + 2);
+check('clicking the score to dismiss a popover only closes it: nothing is deselected and the options stay', (await lay.getByTestId('part-menu').count()) === 0 && (await kept()) === k0 && (await lay.evaluate(() => !__model.deselected && __model.selection.fromMeasure === 4)));
+await lay.waitForTimeout(450);
+await lay.evaluate(() => { __model.clearSelection(); });
+check('even deselecting leaves the options and the answer in the Prof panel', (await kept()) === k0 && (await lay.locator('[data-testid^="card-"]').count()) === 3);
+await lay.evaluate(() => { __model.select({ staves: [{ part: 'A1', staff: 0 }], fromMeasure: 0, toMeasure: 1 }); });
+check('and so does selecting somewhere else', (await kept()) === k0);
+await lay.evaluate(() => { for (const id of __model.proposals.proposals.map((p) => p.id)) __model.proposals.reject(id); });
+// a long list of rule problems is summarised
+await lay.evaluate(() => { __model.log = { task: 'x', message: 'm', rejected: [{ title: 'Big', errors: Array.from({ length: 50 }, (_, i) => `m${i + 1} B2/PNO: parallel octaves (D3-D3 to G2-G2)`).concat(['m9 A1/B1: parallel fifths (E4-A2 to D4-G2)']) }] }; __model.setLevel('learn'); });
+check('a long list of problems is summarised by kind, with the full list on request', (await lay.getByTestId('prof').textContent()).includes('51 problems (50 parallel octaves, 1 parallel fifths)') && (await lay.getByTestId('error-details').count()) === 1);
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
 await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
 

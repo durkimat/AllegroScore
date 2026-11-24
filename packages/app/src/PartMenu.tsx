@@ -9,10 +9,11 @@ export function PartMenu({ model }: { model: AppModel }) {
   useEffect(() => {
     if (!open) return;
     const away = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) model.closePartMenu(); };
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && model.closePartMenu();
+    // Esc closes the popover and nothing else (capture phase, so the score's own Esc handling never sees it).
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); model.closePartMenu(); } };
     window.addEventListener('mousedown', away);
-    window.addEventListener('keydown', esc);
-    return () => { window.removeEventListener('mousedown', away); window.removeEventListener('keydown', esc); };
+    window.addEventListener('keydown', esc, true);
+    return () => { window.removeEventListener('mousedown', away); window.removeEventListener('keydown', esc, true); };
   }, [open, model]);
   const part = open ? model.doc.score.parts.find((p) => p.id === open.partId) : undefined;
   if (!open || !part) return null;

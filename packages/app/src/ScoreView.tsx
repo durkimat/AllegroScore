@@ -387,6 +387,7 @@ export function ScoreView({ model }: { model: AppModel }) {
   function onClick(e: React.MouseEvent) {
     clearGhost();
     if (justDragged.current) return; // this click is the end of a drag-select
+    if (model.overlayJustClosed) return; // this click only closed a popover; it is not a click on the score
     const label = (e.target as Element).closest?.('g.part-label');
     if (label) {
       model.openPartMenu(label.getAttribute('data-part')!, e.clientX + 8, e.clientY - 8);
@@ -568,6 +569,7 @@ export function ScoreView({ model }: { model: AppModel }) {
   }
 
   function onPointerDown(e: React.PointerEvent) {
+    if (model.overlayJustClosed) return;
     if (model.tool === 'select' && e.button === 0 && e.isPrimary && e.pointerType !== 'touch') {
       const n = noteUnder(e);
       if (n && (locateEvent(displayed, n.id)?.event.pitches.length ?? 0) > 0) {

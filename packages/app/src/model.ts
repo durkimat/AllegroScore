@@ -322,12 +322,21 @@ export class AppModel {
   partVolume: Record<string, number> = {};
   /** The part popover that is open (the click position is in window coordinates). */
   partMenu: { partId: string; x: number; y: number } | null = null;
+  /** When a popover or menu was last closed by a click or Esc, so the same click or key does not also act on the score underneath. */
+  overlayClosedAt = 0;
+  noteOverlayClosed(): void {
+    this.overlayClosedAt = performance.now();
+  }
+  get overlayJustClosed(): boolean {
+    return performance.now() - this.overlayClosedAt < 350;
+  }
   openPartMenu(partId: string, x: number, y: number): void {
     this.partMenu = { partId, x, y };
     this.#bump();
   }
   closePartMenu(): void {
     if (!this.partMenu) return;
+    this.noteOverlayClosed();
     this.partMenu = null;
     this.#bump();
   }
@@ -699,9 +708,6 @@ export class AppModel {
     this.selection = normalizeSelection(this.doc.score, sel);
     this.extraRegions = [];
     this.deselected = false;
-    this.proposals.clear();
-    this.log = null;
-    this.error = null;
     this.#bump();
   }
   /** Every selected region, oldest first; the last one is `selection`. */
@@ -714,9 +720,6 @@ export class AppModel {
     this.rangeEndId = null;
     this.extraRegions = [];
     this.deselected = true;
-    this.proposals.clear();
-    this.log = null;
-    this.error = null;
     this.#bump();
   }
   /** The bars and staves that hold every region (what the Focus view shows). */
@@ -737,9 +740,6 @@ export class AppModel {
     this.extraRegions = earlier;
     this.selectedEventId = null;
     this.rangeEndId = null;
-    this.proposals.clear();
-    this.log = null;
-    this.error = null;
     this.#bump();
   }
   /** Selects every bar of every staff (Ctrl/Cmd-A). */

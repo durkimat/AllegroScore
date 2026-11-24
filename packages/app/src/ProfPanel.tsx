@@ -94,7 +94,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
             )}
             {log.rejected.map((r) => (
               <div key={r.title} className="bubble error">
-                I could not make <b>{r.title}</b> work: {r.errors.join('; ')}
+                I could not make <b>{r.title}</b> work: <ErrorSummary errors={r.errors} />
               </div>
             ))}
           </>
@@ -173,5 +173,24 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
         <button className="btn primary" onClick={submit}>Ask</button>
       </div>
     </aside>
+  );
+}
+
+
+/** A short account of a long list of rule problems: how many of each kind, the first few, and the full list on request. */
+export function ErrorSummary({ errors }: { errors: string[] }) {
+  if (errors.length <= 3) return <>{errors.join('; ')}</>;
+  const kind = (e: string) => /\b(parallel (?:octaves|fifths)|hidden (?:octaves|fifths)|voice crossing|leading tone|doubled leading tone|spacing|range|leap|suspension)/i.exec(e)?.[1]?.toLowerCase() ?? 'other';
+  const counts = new Map<string, number>();
+  for (const e of errors) counts.set(kind(e), (counts.get(kind(e)) ?? 0) + 1);
+  const summary = [...counts].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${k}`).join(', ');
+  return (
+    <>
+      {errors.length} problems ({summary}). First: {errors.slice(0, 3).join('; ')}
+      <details data-testid="error-details">
+        <summary>Show all {errors.length}</summary>
+        <ul className="muted">{errors.map((e, i) => <li key={i}>{e}</li>)}</ul>
+      </details>
+    </>
   );
 }

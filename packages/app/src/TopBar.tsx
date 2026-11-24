@@ -38,11 +38,11 @@ function EditPlayback({ model }: { model: AppModel }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
-    const away = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const away = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) { model.noteOverlayClosed(); setOpen(false); } };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); model.noteOverlayClosed(); setOpen(false); } };
     window.addEventListener('mousedown', away);
-    window.addEventListener('keydown', esc);
-    return () => { window.removeEventListener('mousedown', away); window.removeEventListener('keydown', esc); };
+    window.addEventListener('keydown', esc, true);
+    return () => { window.removeEventListener('mousedown', away); window.removeEventListener('keydown', esc, true); };
   }, [open]);
   const parts = model.doc.score.parts;
   const summary = !model.auditionOn ? 'off' : model.auditionScope === 'single' ? 'single part' : model.auditionScope === 'all' ? 'all parts' : `${model.auditionParts.length} parts`;
@@ -94,7 +94,7 @@ export function TopBar({ model }: { model: AppModel }) {
   const menuRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!exportOpen) return;
-    const away = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setExportOpen(false); };
+    const away = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) { model.noteOverlayClosed(); setExportOpen(false); } };
     window.addEventListener('mousedown', away);
     return () => window.removeEventListener('mousedown', away);
   }, [exportOpen]);
