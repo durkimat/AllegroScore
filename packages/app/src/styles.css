@@ -272,3 +272,6 @@ header.compact .title { display: none; }
 .sel-rect.preview { fill: rgba(59,91,219,.20); stroke: #3b5bdb; stroke-dasharray: 0; }
 
 .modal .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+.usage { padding: 4px 12px 0; border-top: 1px solid var(--line); flex: none; font-size: 11.5px; }
+.usage + .compose { border-top: 0; }

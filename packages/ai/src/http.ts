@@ -1,6 +1,10 @@
 import type { ProfOption, ProfProvider, ProfReply, ProfRequest } from './provider';
 
 /** Counts requests and tokens across providers, and refuses to send more than `limit` requests. Used to keep paid test runs on a budget. */
+/** Room for the reply plus any hidden reasoning, unless the settings say otherwise. A reply that runs out is asked again with twice this, up to the ceiling. */
+export const DEFAULT_MAX_TOKENS = 8000;
+export const MAX_TOKENS_CEILING = 65536;
+
 export class UsageMeter {
   requests = 0;
   promptTokens = 0;
@@ -146,16 +150,18 @@ export class HttpProvider implements ProfProvider {
   constructor(private readonly o: HttpProviderOptions) {}
 
   async ask(request: ProfRequest): Promise<ProfReply> {
+    const limit = this.o.maxTokens ?? DEFAULT_MAX_TOKENS;
     try {
-      return await this.#askOnce(request, false);
+      return await this.#askOnce(request, false, limit);
     } catch (e) {
-      // Some free routes cut replies off (or return nothing) when the model thinks for long: ask once more, for less.
-      if (/cut off|ran out of room|returned nothing/.test((e as Error).message)) return this.#askOnce(request, true);
+      // Some models cut replies off (or return nothing) when they think for long. The limit is soft: ask once more, for less, with twice the room
+      // (up to a ceiling). The tokens used are still counted, so the cost of a big question stays visible.
+      if (/cut off|ran out of room|returned nothing/.test((e as Error).message)) return this.#askOnce(request, true, Math.min(limit * 2, Math.max(limit, MAX_TOKENS_CEILING)));
       throw e;
     }
   }
 
-  async #askOnce(request: ProfRequest, shorter: boolean): Promise<ProfReply> {
+  async #askOnce(request: ProfRequest, shorter: boolean, limit: number): Promise<ProfReply> {
     const f = this.o.fetch ?? fetch;
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), this.o.timeoutMs ?? 240_000);
@@ -165,7 +171,7 @@ export class HttpProvider implements ProfProvider {
         headers: { 'content-type': 'application/json', authorization: `Bearer ${this.o.apiKey}` },
         body: JSON.stringify({
           model: this.o.model,
-          max_tokens: this.o.maxTokens ?? 8000,
+          max_tokens: limit,
           temperature: this.o.temperature ?? 0.7,
           messages: [{ role: 'system', content: PROF_SYSTEM_PROMPT }, { role: 'user', content: buildUserPrompt(request) + (shorter ? '\n\nYour previous reply was cut off. Reply again with at most 2 options, one short sentence of explanation each, and no extra commentary.' : '') }],
         }),
@@ -184,11 +190,11 @@ export class HttpProvider implements ProfProvider {
       this.o.meter?.add(this.o.model, body.usage);
       const choice = body.choices?.[0];
       this.lastText = choice?.message?.content ?? '';
-      if (!this.lastText) throw new Error(`The model returned nothing${choice?.finish_reason === 'length' ? ' (it ran out of room while thinking; try a larger token limit)' : ''}`);
+      if (!this.lastText) throw new Error(`The model returned nothing${choice?.finish_reason === 'length' ? ` (it ran out of room at ${limit} tokens while thinking: raise the reply token limit in Prof's model settings)` : ''}`);
       try {
         return toReply(extractJson(this.lastText));
       } catch (e) {
-        throw new Error(`${(e as Error).message}${choice?.finish_reason === 'length' ? ' (reply was cut off: raise the token limit)' : ''}`, { cause: e });
+        throw new Error(`${(e as Error).message}${choice?.finish_reason === 'length' ? ` (reply was cut off at ${limit} tokens: raise the token limit in Prof's model settings)` : ''}`, { cause: e });
       }
     } catch (e) {
       if ((e as Error).name === 'AbortError') throw new Error('The model took too long to answer', { cause: e });

@@ -2,7 +2,7 @@ export type { ProfOption, ProfProvider, ProfReply, ProfRequest } from './provide
 export { askProf, addProposals, boundingRange } from './prof';
 export type { AskProfOptions, AskProfResult, RejectedOption } from './prof';
 export { ScriptedProvider, gloriaDemoProvider } from './scripted';
-export { HttpProvider, UsageMeter, PROF_SYSTEM_PROMPT, NOTATION_GUIDE, buildUserPrompt, extractJson, toReply } from './http';
+export { HttpProvider, UsageMeter, DEFAULT_MAX_TOKENS, MAX_TOKENS_CEILING, PROF_SYSTEM_PROMPT, NOTATION_GUIDE, buildUserPrompt, extractJson, toReply } from './http';
 export type { HttpProviderOptions } from './http';
 export { RoutedProvider, chooseTier, STRONG_CELLS } from './router';
 export type { Quality, TaskInfo, Tier, TierChoice } from './router';

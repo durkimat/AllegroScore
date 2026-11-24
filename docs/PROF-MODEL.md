@@ -19,6 +19,11 @@ Every request carries the library's knowledge, and every answer is held to it:
   - *Harmonising:* for "Harmonise" on three empty staves under a melody, the library's own harmoniser (`packages/core/src/harmonise.ts`) searches for a chord for each beat and a voicing for alto, tenor and bass that satisfies the rules (tonic start and end with a cadence, ranges, spacing, no parallels, no crossing, leading tone and sevenths resolve, smooth movement). It is offered as the first option (labelled "Built by the library's harmoniser, no AI model used"), works even with no model configured or when the model fails, and is given to the model as a draft to improve. Across 60 seeded melodies in four keys it produced no rule errors; it handles simple and compound time, flat and minor keys, and rests.
 - **Measuring the difference:** `askProf({ grounding: false })` (benchmark: `PROF_GROUNDING=off`) asks the bare question with the same checking, to compare rule-violation rates with and without the library.
 
+## Token limit and cost
+- **Reply token limit** (model dialog; default 8000, 32768 with the Gemini preset): room for each reply *including the model's hidden thinking*. It is soft: a reply that runs out is asked again once, for less, with twice the room (up to 65536). The error, if it still fails, names the limit it ran out at.
+- **Cost is shown, not capped:** under the Prof panel, "Last question: N tokens (sent, back, requests) · this session M" from the numbers the service reports, retries included. An API key cannot read its own spend; use the provider's usage page for money.
+- Some services refuse a very large limit (they answer 400); lower it if you see that.
+
 ## Two models: fast and careful
 Prof can use two models behind one address and key: a **fast** one for questions and small changes and a **careful** one for hard writing. Set both in the model dialog (the careful one is optional; leave it empty to use one model for everything).
 

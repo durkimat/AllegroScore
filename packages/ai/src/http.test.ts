@@ -67,6 +67,26 @@ describe('HttpProvider', () => {
     expect(bodies[0]!.messages[1]!.content).not.toContain('at most 2 options');
   });
 
+  it('the token limit is soft: a cut-off reply is asked again with twice the room, and the tokens used are counted', async () => {
+    const limits: number[] = [];
+    let n = 0;
+    const meter = new UsageMeter();
+    const f = (async (_u: unknown, init: { body: string }) => {
+      limits.push(JSON.parse(init.body).max_tokens);
+      return new Response(JSON.stringify({ choices: [{ message: { content: ++n === 1 ? '{"message":"cut' : JSON.stringify(reply) }, finish_reason: n === 1 ? 'length' : 'stop' }], usage: { prompt_tokens: 100, completion_tokens: n === 1 ? 5000 : 900 } }));
+    }) as unknown as typeof fetch;
+    const r = await new HttpProvider({ baseUrl: 'http://x/v1', apiKey: 'k', model: 'm', maxTokens: 5000, meter, fetch: f }).ask({ task: 't', notation: 'n' });
+    expect(r.options).toHaveLength(1);
+    expect(limits).toEqual([5000, 10000]);
+    expect(meter.requests).toBe(2);
+    expect(meter.completionTokens).toBe(5900);
+  });
+  it('names the limit it ran out at, and where to raise it', async () => {
+    const fail = (c: string) => new HttpProvider({ baseUrl: 'http://x/v1', apiKey: 'k', model: 'm', maxTokens: 70000, fetch: fakeFetch(c, 200, 'length') }).ask({ task: 't', notation: 'n' });
+    await expect(fail('{"message":"cut')).rejects.toThrow(/cut off at 70000 tokens.*model settings/);
+    await expect(fail('')).rejects.toThrow(/ran out of room at 70000 tokens/);
+  });
+
   it('explains HTTP errors, empty replies and cut-off replies', async () => {
     await expect(make(fakeFetch('oops', 500)).ask({ task: 't', notation: 'n' })).rejects.toThrow(/answered 500/);
     await expect(make(fakeFetch('', 200, 'length')).ask({ task: 't', notation: 'n' })).rejects.toThrow(/ran out of room/);

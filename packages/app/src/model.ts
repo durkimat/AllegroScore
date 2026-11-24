@@ -1,4 +1,4 @@
-import { HttpProvider, RoutedProvider, addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
+import { DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
 import type { Quality } from '@allegroscore/ai';
 import { Player, SampleLibrary, buildPlayback, exportMidi } from '@allegroscore/audio';
 import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
@@ -52,9 +52,11 @@ export interface ModelSettings {
   model: string;
   /** The careful model for hard writing (same address and key). Empty = use the one model for everything. */
   strongModel: string;
+  /** Room for each reply, including the model's hidden thinking. A reply that runs out is asked again with twice this. */
+  maxTokens: number;
 }
 const MODEL_SETTINGS_KEY = 'allegroscore:model-settings';
-const DEFAULT_MODEL_SETTINGS: ModelSettings = { kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '' };
+const DEFAULT_MODEL_SETTINGS: ModelSettings = { kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '', maxTokens: DEFAULT_MAX_TOKENS };
 
 const AUTOSAVE_KEY = 'allegroscore:autosave';
 const AUTOSAVE_PREV_KEY = 'allegroscore:autosave:previous';
@@ -127,6 +129,10 @@ export class AppModel {
   readonly renderer: ScoreRenderer;
   provider: ProfProvider;
   modelSettings: ModelSettings = DEFAULT_MODEL_SETTINGS;
+  /** Tokens the model service reported for this session (every request, retries included). The cost of a big question is visible, not capped. */
+  readonly usage = new UsageMeter();
+  /** What the most recent question to the model used (also when it failed part-way). */
+  lastUsage: { requests: number; promptTokens: number; completionTokens: number } | null = null;
   #fixedProvider = false;
   readonly nextId = createRandomIds();
   selection!: Selection;
@@ -1354,6 +1360,7 @@ export class AppModel {
     this.error = null;
     this.proposals.clear();
     this.#bump();
+    const before = { requests: this.usage.requests, promptTokens: this.usage.promptTokens, completionTokens: this.usage.completionTokens };
     try {
       const sel = this.selection;
       const result = await askProf({
@@ -1375,6 +1382,9 @@ export class AppModel {
       this.error = (e as Error).message;
     } finally {
       this.thinking = false;
+      if (this.usage.requests > before.requests) {
+        this.lastUsage = { requests: this.usage.requests - before.requests, promptTokens: this.usage.promptTokens - before.promptTokens, completionTokens: this.usage.completionTokens - before.completionTokens };
+      }
       this.#bump();
     }
   }
@@ -1483,7 +1493,11 @@ export class AppModel {
   #loadModelSettings(): ModelSettings {
     try {
       const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(MODEL_SETTINGS_KEY) : null;
-      return raw ? { ...DEFAULT_MODEL_SETTINGS, ...(JSON.parse(raw) as Partial<ModelSettings>) } : DEFAULT_MODEL_SETTINGS;
+      if (!raw) return DEFAULT_MODEL_SETTINGS;
+      const saved = JSON.parse(raw) as Partial<ModelSettings>;
+      // Settings saved before the limit existed: Gemini thinks at length, so it starts with more room than the 8000 that suits free routers.
+      const maxTokens = typeof saved.maxTokens === 'number' && saved.maxTokens > 0 ? saved.maxTokens : /gemini/i.test(`${saved.baseUrl ?? ''} ${saved.model ?? ''}`) ? 32768 : DEFAULT_MAX_TOKENS;
+      return { ...DEFAULT_MODEL_SETTINGS, ...saved, maxTokens };
     } catch {
       return DEFAULT_MODEL_SETTINGS;
     }
@@ -1491,7 +1505,7 @@ export class AppModel {
   #applyModelSettings(m: ModelSettings): void {
     this.modelSettings = m;
     if (m.kind === 'http' && m.baseUrl && m.model) {
-      const make = (model: string) => new HttpProvider({ baseUrl: m.baseUrl, apiKey: m.apiKey, model });
+      const make = (model: string) => new HttpProvider({ baseUrl: m.baseUrl, apiKey: m.apiKey, model, maxTokens: m.maxTokens > 0 ? m.maxTokens : DEFAULT_MAX_TOKENS, meter: this.usage });
       this.provider = m.strongModel && m.strongModel !== m.model ? new RoutedProvider(make(m.model), make(m.strongModel)) : make(m.model);
     } else this.provider = gloriaDemoProvider();
   }

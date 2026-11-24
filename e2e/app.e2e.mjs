@@ -1105,6 +1105,32 @@ const idCheck = await lay.evaluate(async () => {
 check('ids can still be made where crypto.randomUUID is missing', idCheck.ok);
 await lay.evaluate(() => { __model.selectAll(); });
 check('selecting everything is called the whole score in the Prof panel', (await lay.getByTestId('selection-chip').textContent()).startsWith('Whole score'));
+// ---- a reply that runs out of room: soft limit, retry with more, tokens shown ----
+const seenLimits = [];
+let calls = 0;
+const goodNotation = '#allegro 0.2\nm5\nS1: D5h{-o} F#5h{Glo-}\nm6\nS1: E5h{-ri-} C#5h{-a}';
+await lay.route('**/llm/v1/chat/completions', async (route) => {
+  seenLimits.push(JSON.parse(route.request().postData()).max_tokens);
+  const first = ++calls === 1;
+  await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
+    choices: [{ message: { content: first ? '{"message":"Here is' : JSON.stringify({ message: 'ok', options: [{ title: 'Smoother', explanation: 'x', techniques: [], notation: goodNotation }] }) }, finish_reason: first ? 'length' : 'stop' }],
+    usage: { prompt_tokens: 1000, completion_tokens: first ? 4000 : 700 },
+  }) });
+});
+await lay.evaluate(() => { __model.setModelSettings({ kind: 'http', baseUrl: '/llm/v1', apiKey: 'k', model: 'fake', strongModel: '', maxTokens: 4000 }); __model.select({ staves: [{ part: 'S1', staff: 0 }], fromMeasure: 4, toMeasure: 5 }); });
+await lay.getByRole('button', { name: 'Rework this' }).click();
+await lay.waitForSelector('[data-testid="card-A"]', { timeout: 15000 });
+check('a cut-off reply is asked again with twice the room', JSON.stringify(seenLimits) === '[4000,8000]', JSON.stringify(seenLimits));
+check('the Prof panel shows the tokens the question used, retries included', (await lay.getByTestId('usage-line').textContent()).includes('6,700 tokens') && (await lay.getByTestId('usage-line').textContent()).includes('2 requests'));
+await lay.evaluate(() => __model.setModelSettings({ kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '', maxTokens: 8000 }));
+await lay.unroute('**/llm/v1/chat/completions');
+await lay.evaluate(() => { __model.setModelSettings({ ...__model.modelSettings, kind: 'http', baseUrl: '/llm/v1', model: 'x' }); });
+await lay.getByTestId('model-open').click();
+check('the model dialog has the reply token limit, and the Gemini preset raises it', (await lay.getByTestId('model-max-tokens').inputValue()) === '8000');
+await lay.getByTestId('model-preset-gemini').click();
+check('Gemini starts with more room', (await lay.getByTestId('model-max-tokens').inputValue()) === '32768');
+await lay.keyboard.press('Escape');
+await lay.evaluate(() => __model.setModelSettings({ kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '', maxTokens: 8000 }));
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
 await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
 

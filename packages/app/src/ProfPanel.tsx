@@ -149,6 +149,12 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
         </div>
       </div>
 
+      {model.lastUsage && (
+        <div className="usage muted" data-testid="usage-line" title="Tokens the model service reported. A reply that runs out of room is asked again with twice the room, which counts here too.">
+          Last question: {(model.lastUsage.promptTokens + model.lastUsage.completionTokens).toLocaleString()} tokens ({model.lastUsage.promptTokens.toLocaleString()} sent, {model.lastUsage.completionTokens.toLocaleString()} back
+          {model.lastUsage.requests > 1 ? `, ${model.lastUsage.requests} requests` : ''}) · this session {(model.usage.promptTokens + model.usage.completionTokens).toLocaleString()}
+        </div>
+      )}
       <div className="compose">
         <textarea
           ref={box}
