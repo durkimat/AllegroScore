@@ -3,7 +3,7 @@ import type { Score } from '../model';
 import { toMidi } from '../pitch';
 import { soundOf } from '../sounds';
 import type { Problem } from '../validate';
-import type { Line, LineNote, LinePair, Moment, RuleConfig, RuleContext, RuleRange, VoiceType } from './types';
+import type { Line, LineNote, LinePair, Moment, RuleConfig, RuleContext, RuleRange, Severity, VoiceType } from './types';
 
 /** Comfortable ranges (MIDI) for the four choral voice types. */
 export const VOICE_RANGES: Record<VoiceType, readonly [number, number]> = { S: [60, 79], A: [55, 74], T: [48, 67], B: [40, 62] };
@@ -117,8 +117,8 @@ export function createContext(score: Score, range: RuleRange | undefined, sink: 
       }
       return pairs;
     },
-    report(cfg: RuleConfig, bar: number, keys: string[], message: string, eventIds: string[]) {
-      sink.push({ severity: cfg.severity, code: cfg.rule, measureId: score.measures[bar]!.id, measureNumber: bar + 1, voice: keys.join('+'), message, eventIds });
+    report(cfg: RuleConfig, bar: number, keys: string[], message: string, eventIds: string[], severity?: Severity) {
+      sink.push({ severity: severity ?? cfg.severity, code: cfg.rule, measureId: score.measures[bar]!.id, measureNumber: bar + 1, voice: keys.join('+'), message, eventIds });
     },
   };
 }

@@ -1,7 +1,7 @@
 import { keyAt, measureLength } from '../model';
 import type { Score } from '../model';
 import { TYPE_ORDER, VOICE_RANGES, barStarts, noteName } from './context';
-import type { ParamValue, RuleCheck, RuleConfig } from './types';
+import type { LinePair, ParamValue, RuleCheck, RuleConfig, Severity } from './types';
 
 const num = (cfg: RuleConfig, key: string, fallback: number): number => {
   const v: ParamValue | undefined = cfg.params?.[key];
@@ -12,21 +12,50 @@ const flag = (cfg: RuleConfig, key: string): boolean => cfg.params?.[key] === tr
 const INTERVAL_NAMES = ['unison', 'minor 2nd', 'major 2nd', 'minor 3rd', 'major 3rd', 'perfect 4th', 'tritone', 'perfect 5th', 'minor 6th', 'major 6th', 'minor 7th', 'major 7th'];
 const isPerfect = (i: number) => i === 0 || i === 7;
 
-/** Two lines moving together by the same perfect interval. */
+/**
+ * Two lines moving together by the same perfect interval. A unison or octave that two lines keep moving together for `doublingRun` moves in a row is a
+ * doubling (one line sung by two voices), reported once as a warning for the composer to accept or change; anything else is reported as before.
+ */
 const parallelPerfects: RuleCheck = (ctx, cfg) => {
+  const doublingRun = num(cfg, 'doublingRun', 3);
+  const mild: Severity = cfg.severity === 'error' ? 'warning' : cfg.severity;
   for (const pair of ctx.pairs()) {
-    for (const { prev, cur, t } of pair.motions) {
-      if (t < ctx.lo || t >= ctx.hi) continue;
+    let run: LinePair['motions'] = [];
+    const flush = () => {
+      if (run.length === 0) return;
+      if (doublingRun > 0 && run.length >= doublingRun) {
+        const first = run[0]!;
+        const last = run.at(-1)!;
+        const bar0 = Math.max(first.cur.a.bar, first.cur.b.bar);
+        const bar1 = Math.max(last.cur.a.bar, last.cur.b.bar);
+        const kind = first.cur.a.midi === first.cur.b.midi ? 'unison' : 'octaves';
+        ctx.report(cfg, bar1, [pair.upper.key, pair.lower.key], `m${bar0 + 1}${bar1 > bar0 ? `-${bar1 + 1}` : ''} ${pair.upper.part}/${pair.lower.part}: double each other in ${kind} for ${run.length + 1} notes. Fine if you mean it as a doubling; otherwise the two parts lose their independence`, run.flatMap((m) => [m.cur.a.eventId, m.cur.b.eventId]).concat([first.prev.a.eventId, first.prev.b.eventId]), mild);
+      } else {
+        for (const { prev, cur } of run) {
+          const bar = Math.max(cur.a.bar, cur.b.bar);
+          ctx.report(cfg, bar, [pair.upper.key, pair.lower.key], `m${bar + 1} ${pair.upper.part}/${pair.lower.part}: parallel ${(prev.a.midi - prev.b.midi) % 12 === 0 ? 'octaves' : 'fifths'} (${noteName(prev.a.midi)}-${noteName(prev.b.midi)} to ${noteName(cur.a.midi)}-${noteName(cur.b.midi)})`, [prev.a.eventId, prev.b.eventId, cur.a.eventId, cur.b.eventId]);
+        }
+      }
+      run = [];
+    };
+    for (const motion of pair.motions) {
+      const { prev, cur, t } = motion;
+      if (t < ctx.lo || t >= ctx.hi) { flush(); continue; }
       const i0 = Math.abs(prev.a.midi - prev.b.midi) % 12;
       const i1 = Math.abs(cur.a.midi - cur.b.midi) % 12;
       const da = Math.sign(cur.a.midi - prev.a.midi);
       const db = Math.sign(cur.b.midi - prev.b.midi);
       const similar = da !== 0 && da === db;
-      if (similar && isPerfect(i0) && i0 === i1 && (cur.a.midi - cur.b.midi) % 12 === (prev.a.midi - prev.b.midi) % 12) {
-        const bar = Math.max(cur.a.bar, cur.b.bar);
-        ctx.report(cfg, bar, [pair.upper.key, pair.lower.key], `m${bar + 1} ${pair.upper.part}/${pair.lower.part}: parallel ${i1 === 7 ? 'fifths' : 'octaves'} (${noteName(prev.a.midi)}-${noteName(prev.b.midi)} to ${noteName(cur.a.midi)}-${noteName(cur.b.midi)})`, [prev.a.eventId, prev.b.eventId, cur.a.eventId, cur.b.eventId]);
-      }
+      const parallel = similar && isPerfect(i0) && i0 === i1 && (cur.a.midi - cur.b.midi) % 12 === (prev.a.midi - prev.b.midi) % 12;
+      if (!parallel) { flush(); continue; }
+      const octave = i1 === 0;
+      const last = run.at(-1);
+      const continues = last !== undefined && last.cur.a === prev.a && last.cur.b === prev.b;
+      if (!octave) { flush(); run = [motion]; flush(); continue; } // fifths are never a doubling
+      if (!continues) flush();
+      run.push(motion);
     }
+    flush();
   }
 };
 

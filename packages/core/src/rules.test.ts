@@ -164,3 +164,45 @@ describe('an accompaniment is not held against the voices', () => {
     expect(checkRules(duo, only('parallel-perfects')).some((p) => /VLN\/CLO|Violin\/Cello/.test(p.message))).toBe(true);
   });
 });
+
+describe('doubling is a warning, a stray parallel is an error', () => {
+  // S doubles B two octaves up... use T/B so the other voices stay out of the way: four notes in octaves is three moves in a row.
+  const doubled = (n: 2 | 4) => choir(
+    n === 4
+      ? 'm1\nS: C5q D5q E5q F5q\nA: G4w\nT: C4q D4q E4q F4q\nB: C3w\nm2\nS: C5w\nA: G4w\nT: C4w\nB: C3w'
+      : 'm1\nS: C5h D5h\nA: G4w\nT: C4h D4h\nB: C3w\nm2\nS: C5w\nA: G4w\nT: C4w\nB: C3w',
+  );
+  const run = (s: Score, doublingRun?: number) => checkRules(s, only('parallel-perfects', 'error', doublingRun === undefined ? undefined : { doublingRun })).filter((p) => /S\/T/.test(p.message));
+
+  it('a unison or octave kept for several moves in a row is one warning that says it is a doubling', () => {
+    const p = run(doubled(4));
+    expect(p).toHaveLength(1);
+    expect(p[0]).toMatchObject({ severity: 'warning', code: 'parallel-perfects' });
+    expect(p[0]!.message).toMatch(/double each other in octaves for 5 notes/); // four notes in bar 1 and the one they both fall to in bar 2
+    expect(p[0]!.message).toMatch(/Fine if you mean it/);
+  });
+
+  it('a short stretch of parallel octaves (fewer moves than a doubling) is still an error each time', () => {
+    const p = run(doubled(2)); // C-D then D-C: two moves
+    expect(p).toHaveLength(2);
+    expect(p.every((x) => x.severity === 'error' && /parallel octaves/.test(x.message))).toBe(true);
+  });
+
+  it('the setting can turn the downgrade off (0 = always an error), and a lower number makes shorter runs doublings', () => {
+    expect(run(doubled(4), 0).every((p) => p.severity === 'error')).toBe(true);
+    expect(run(doubled(4), 0).length).toBeGreaterThan(1);
+    expect(run(doubled(2), 2)).toHaveLength(1); // two moves in a row count as a doubling when the setting is 2
+    expect(run(doubled(2), 2)[0]!.severity).toBe('warning');
+  });
+
+  it('parallel fifths are never treated as a doubling, however long they run', () => {
+    const s = choir('m1\nS: G4q A4q B4q C5q\nA: E4w\nT: C4q D4q E4q F4q\nB: C3w\nm2\nS: G4w\nA: E4w\nT: C4w\nB: C3w');
+    const p = checkRules(s, only('parallel-perfects')).filter((x) => /S\/T/.test(x.message));
+    expect(p.length).toBeGreaterThanOrEqual(3);
+    expect(p.every((x) => x.severity === 'error' && /parallel fifths/.test(x.message))).toBe(true);
+  });
+
+  it('a rule already set to warn stays a warning, and info stays info', () => {
+    expect(checkRules(doubled(4), only('parallel-perfects', 'warning')).filter((p) => /S\/T/.test(p.message))[0]!.severity).toBe('warning');
+  });
+});

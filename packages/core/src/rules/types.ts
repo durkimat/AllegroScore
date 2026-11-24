@@ -109,7 +109,7 @@ export interface RuleContext {
   pairs(): LinePair[];
   /** True if any of these voice keys belongs to a staff being reported on. */
   involves(...keys: string[]): boolean;
-  report(cfg: RuleConfig, bar: number, keys: string[], message: string, eventIds: string[]): void;
+  report(cfg: RuleConfig, bar: number, keys: string[], message: string, eventIds: string[], severity?: Severity): void;
 }
 
 /** The code for a rule. It receives its config (with parameters filled in) and reports problems through the context. */

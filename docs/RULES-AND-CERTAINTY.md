@@ -35,6 +35,8 @@ Every request carries the **style**, the **checks in force** (with strength and 
 
 Voice-leading and range: parallel fifths/octaves, hidden fifths/octaves (outer voices), voice range, voice spacing, voice crossing, awkward leaps, static line (experimental, level 0).
 
+**Doubling.** In choral writing two voices often sing the same line in unison or octaves on purpose. A unison or octave that two lines keep moving together for several moves in a row (default 3, the rule's `doublingRun` setting; 0 turns this off) is reported once, as a warning that says "double each other in octaves for N notes. Fine if you mean it as a doubling", so the composer can accept it or change it. A shorter stretch is still reported as parallel octaves, and parallel fifths are never treated as a doubling.
+
 **Which lines are compared.** The pair rules (parallels, hidden perfects, crossing, spacing, suspension resolution) compare *independent* lines only: the two staves of one instrument (a piano's hands, an organ's manuals) are not compared with each other, and a sung part is not compared with an instrument (an accompaniment doubles and supports the voices on purpose). Two different instruments are still compared with each other, and every pair of sung parts is. "The outer voices" means the highest and lowest sung parts when there are two or more.
 
 Tonal behaviour (added with the key in force at each bar):

@@ -3,7 +3,7 @@
   "name": "Parallel fifths and octaves",
   "passed": "No parallel fifths or octaves",
   "summary": "Two voices should not move in the same direction from one perfect fifth (or octave) to another.",
-  "description": "In traditional part-writing, two voices a perfect fifth or octave apart that both move to another perfect fifth or octave in the same direction make the lines blend into one and lose their independence. Which styles it applies to, and how firmly, is the author's draft judgement; a reviewer should confirm it.",
+  "description": "In traditional part-writing, two voices a perfect fifth or octave apart that both move to another perfect fifth or octave in the same direction make the lines blend into one and lose their independence. Which styles it applies to, and how firmly, is the author's draft judgement; a reviewer should confirm it. Two voices that keep moving together in unison or octaves for several moves in a row are treated as one line doubled (common in choral writing), and reported as a single warning for the composer to accept or change rather than as errors.",
   "evidence": {
     "basis": "recognised-theory",
     "sources": [
@@ -31,5 +31,14 @@
       "note": "Romantic composers break it more freely."
     }
   ],
-  "params": []
+  "params": [
+    {
+      "key": "doublingRun",
+      "label": "Moves in a row that make a unison or octave a doubling (0 = always an error)",
+      "type": "number",
+      "default": 3,
+      "min": 0,
+      "max": 16
+    }
+  ]
 }
