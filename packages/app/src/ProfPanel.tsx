@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { selectionEvents } from '@allegroscore/core';
 import { CERTAINTY_LEVELS, styleAt, styleInfo } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
@@ -12,6 +12,14 @@ const ACTIONS = ['Rework this', 'Harmonise', 'Fill empty bars', 'Explain', 'Chec
 
 export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () => void }) {
   const [text, setText] = useState('');
+  const box = useRef<HTMLTextAreaElement>(null);
+  // The prompt box grows with what is typed (up to 40% of the window) and can also be dragged taller by its corner.
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight + 2, window.innerHeight * 0.4)}px`;
+  }, [text]);
   const { selection: sel, log, thinking, error, level } = model;
   const label = (r: typeof sel) => {
     const names = r.staves.map((st) => model.doc.score.parts.find((p) => p.id === st.part)!.name);
@@ -141,7 +149,20 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
       </div>
 
       <div className="compose">
-        <input value={text} placeholder="Ask Prof about the selection…" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && submit()} />
+        <textarea
+          ref={box}
+          rows={1}
+          data-testid="prof-input"
+          value={text}
+          placeholder="Ask Prof about the selection… (Shift+Enter for a new line)"
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              submit();
+            }
+          }}
+        />
         <button className="btn primary" onClick={submit}>Ask</button>
       </div>
     </aside>

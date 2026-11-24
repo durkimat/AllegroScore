@@ -1069,6 +1069,21 @@ check('adding the same region twice does nothing', regionCheck.count === 2);
 check('Transpose moves every selected region and nothing else, in one undo step', regionCheck.moved && regionCheck.undone);
 check('Clear empties every selected region, in one undo step', regionCheck.cleared && regionCheck.back);
 check('Copy says it works on one region at a time', regionCheck.refused);
+// ---- the Prof prompt box grows ----
+await lay.evaluate(() => __model.select({ staves: [{ part: 'S1', staff: 0 }], fromMeasure: 4, toMeasure: 5 }));
+const promptBox = lay.getByTestId('prof-input');
+const h1 = (await promptBox.boundingBox()).height;
+await promptBox.fill('Please rework these two bars so the line is more singable.\nKeep the words under the notes.\nAvoid leaps larger than a fourth.\nEnd on a clear cadence, and tell me why you chose it.\nAlso check the spacing against the alto.');
+const h2 = (await promptBox.boundingBox()).height;
+check('the Prof prompt box grows to show a longer, multi-line prompt', h2 > h1 + 40, `${Math.round(h1)} -> ${Math.round(h2)}`);
+await promptBox.press('Shift+Enter');
+check('Shift+Enter adds a line and does not send', (await promptBox.inputValue()).endsWith('\n') && (await lay.evaluate(() => __model.thinking === false && __model.log === null)));
+await promptBox.fill('');
+check('and the box shrinks back when emptied', (await promptBox.boundingBox()).height <= h1 + 2);
+await promptBox.fill('Explain');
+await promptBox.press('Enter');
+await lay.waitForFunction(() => __model.log !== null, null, { timeout: 15000 });
+check('Enter sends the prompt and clears the box', (await promptBox.inputValue()) === '' && (await lay.evaluate(() => __model.log.task === 'Explain')));
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
 await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
 
