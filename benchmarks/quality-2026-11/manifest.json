@@ -21,6 +21,7 @@
       "file": "outputs/T3-P1__A-hydrogen-low__A.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "warning:leading-tone": 1,
@@ -67,6 +68,7 @@
       "file": "outputs/T3-P1__A-hydrogen-low__B.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "warning:leading-tone": 1,
@@ -111,6 +113,7 @@
       "file": "outputs/T3-P1__A-hydrogen-low__C.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "warning:leading-tone": 1,
@@ -157,6 +160,7 @@
       "file": "outputs/T3-P1__A-neon-medium__A.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "warning:leading-tone": 1,
@@ -204,6 +208,7 @@
       "file": "outputs/T3-P1__A-neon-medium__B.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "warning:leading-tone": 1,
@@ -250,6 +255,7 @@
       "file": "outputs/T3-P1__A-neon-medium__C.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "warning:leading-tone": 1,
@@ -294,6 +300,7 @@
       "file": "outputs/T3-P1__B-neon-medium__A.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "warning:leading-tone": 1,
@@ -338,6 +345,7 @@
       "file": "outputs/T3-P1__B-neon-medium__B.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "warning:leading-tone": 1,
@@ -382,6 +390,7 @@
       "file": "outputs/T3-P1__B-neon-medium__C.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "warning:leading-tone": 1,
@@ -426,6 +435,7 @@
       "file": "outputs/T3-P1__B-carbon-medium__A.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "warning:leading-tone": 1,
@@ -470,6 +480,7 @@
       "file": "outputs/T3-P1__B-carbon-medium__B.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "warning:leading-tone": 1,
@@ -514,6 +525,7 @@
       "file": "outputs/T3-P1__B-carbon-medium__C.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "warning:leading-tone": 1,
@@ -560,13 +572,15 @@
       ],
       "file": "outputs/T1-P1__A-hydrogen-low__A.musicxml",
       "metrics": {
-        "ruleErrors": 84,
-        "ruleWarnings": 27,
+        "ruleErrors": 29,
+        "strictRuleErrors": 84,
+        "ruleWarnings": 36,
         "byRule": {
-          "error:parallel-perfects": 84,
+          "error:parallel-perfects": 29,
           "info:voice-spacing": 4,
           "warning:leading-tone": 4,
           "warning:doubled-leading-tone": 15,
+          "warning:parallel-perfects": 9,
           "warning:melodic-leap": 4
         },
         "sungNotes": 129,
@@ -610,13 +624,15 @@
       ],
       "file": "outputs/T1-P1__A-hydrogen-low__B.musicxml",
       "metrics": {
-        "ruleErrors": 82,
-        "ruleWarnings": 32,
+        "ruleErrors": 33,
+        "strictRuleErrors": 82,
+        "ruleWarnings": 39,
         "byRule": {
-          "error:parallel-perfects": 82,
+          "error:parallel-perfects": 33,
           "info:voice-spacing": 11,
           "warning:leading-tone": 4,
           "warning:doubled-leading-tone": 13,
+          "warning:parallel-perfects": 7,
           "warning:melodic-leap": 4
         },
         "sungNotes": 135,
@@ -657,14 +673,16 @@
       "techniques": [],
       "file": "outputs/T1-P1__A-hydrogen-low__C.musicxml",
       "metrics": {
-        "ruleErrors": 50,
-        "ruleWarnings": 20,
+        "ruleErrors": 17,
+        "strictRuleErrors": 50,
+        "ruleWarnings": 27,
         "byRule": {
           "info:voice-spacing": 4,
           "warning:leading-tone": 4,
           "warning:doubled-leading-tone": 8,
           "warning:melodic-leap": 4,
-          "error:parallel-perfects": 50
+          "error:parallel-perfects": 17,
+          "warning:parallel-perfects": 7
         },
         "sungNotes": 97,
         "sungShortShare": 0,
@@ -709,6 +727,7 @@
       "file": "outputs/T1-P1__A-neon-medium__A.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 0,
         "byRule": {},
         "sungNotes": 64,
@@ -754,6 +773,7 @@
       "file": "outputs/T1-P1__A-neon-medium__B.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 20,
         "byRule": {
           "info:voice-spacing": 18,
@@ -802,6 +822,7 @@
       "file": "outputs/T1-P1__A-neon-medium__C.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 0,
         "byRule": {},
         "sungNotes": 69,
@@ -842,10 +863,12 @@
       "techniques": [],
       "file": "outputs/T1-P1__B-neon-medium__A.musicxml",
       "metrics": {
-        "ruleErrors": 44,
-        "ruleWarnings": 7,
+        "ruleErrors": 32,
+        "strictRuleErrors": 44,
+        "ruleWarnings": 11,
         "byRule": {
-          "error:parallel-perfects": 44,
+          "error:parallel-perfects": 32,
+          "warning:parallel-perfects": 4,
           "warning:doubled-leading-tone": 5,
           "info:voice-spacing": 2
         },
@@ -887,10 +910,12 @@
       "techniques": [],
       "file": "outputs/T1-P1__B-neon-medium__B.musicxml",
       "metrics": {
-        "ruleErrors": 16,
-        "ruleWarnings": 1,
+        "ruleErrors": 7,
+        "strictRuleErrors": 16,
+        "ruleWarnings": 4,
         "byRule": {
-          "error:parallel-perfects": 16,
+          "error:parallel-perfects": 7,
+          "warning:parallel-perfects": 3,
           "warning:doubled-leading-tone": 1
         },
         "sungNotes": 97,
@@ -931,11 +956,13 @@
       "techniques": [],
       "file": "outputs/T1-P1__B-neon-medium__C.musicxml",
       "metrics": {
-        "ruleErrors": 23,
-        "ruleWarnings": 4,
+        "ruleErrors": 20,
+        "strictRuleErrors": 23,
+        "ruleWarnings": 5,
         "byRule": {
-          "error:parallel-perfects": 23,
+          "error:parallel-perfects": 20,
           "warning:doubled-leading-tone": 3,
+          "warning:parallel-perfects": 1,
           "info:voice-spacing": 1
         },
         "sungNotes": 135,
@@ -976,14 +1003,16 @@
       "techniques": [],
       "file": "outputs/T1-P1__B-carbon-medium__A.musicxml",
       "metrics": {
-        "ruleErrors": 20,
-        "ruleWarnings": 33,
+        "ruleErrors": 16,
+        "strictRuleErrors": 20,
+        "ruleWarnings": 34,
         "byRule": {
           "info:voice-spacing": 12,
           "warning:suspension-resolution": 12,
-          "error:parallel-perfects": 20,
+          "error:parallel-perfects": 16,
           "warning:leading-tone": 2,
-          "warning:doubled-leading-tone": 7
+          "warning:doubled-leading-tone": 7,
+          "warning:parallel-perfects": 1
         },
         "sungNotes": 129,
         "sungShortShare": 0,
@@ -1024,6 +1053,7 @@
       "file": "outputs/T1-P1__B-carbon-medium__B.musicxml",
       "metrics": {
         "ruleErrors": 5,
+        "strictRuleErrors": 5,
         "ruleWarnings": 13,
         "byRule": {
           "info:voice-spacing": 9,
@@ -1069,14 +1099,16 @@
       "techniques": [],
       "file": "outputs/T1-P2__A-hydrogen-low__A.musicxml",
       "metrics": {
-        "ruleErrors": 22,
-        "ruleWarnings": 77,
+        "ruleErrors": 8,
+        "strictRuleErrors": 22,
+        "ruleWarnings": 79,
         "byRule": {
-          "error:parallel-perfects": 22,
           "info:voice-spacing": 33,
           "warning:leading-tone": 12,
           "warning:doubled-leading-tone": 25,
           "warning:melodic-leap": 6,
+          "error:parallel-perfects": 8,
+          "warning:parallel-perfects": 2,
           "warning:voice-crossing": 1
         },
         "sungNotes": 220,
@@ -1124,6 +1156,7 @@
       "file": "outputs/T1-P2__A-neon-medium__A.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 10,
         "byRule": {
           "info:hidden-perfects": 2,
@@ -1172,6 +1205,7 @@
       "file": "outputs/T1-P2__A-neon-medium__B.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 22,
         "byRule": {
           "info:voice-spacing": 21,
@@ -1215,15 +1249,17 @@
       "techniques": [],
       "file": "outputs/T1-P2__B-neon-medium__A.musicxml",
       "metrics": {
-        "ruleErrors": 81,
-        "ruleWarnings": 188,
+        "ruleErrors": 67,
+        "strictRuleErrors": 81,
+        "ruleWarnings": 192,
         "byRule": {
           "info:voice-spacing": 82,
-          "error:parallel-perfects": 81,
+          "error:parallel-perfects": 67,
           "warning:voice-crossing": 45,
           "warning:doubled-leading-tone": 41,
           "warning:leading-tone": 15,
-          "warning:melodic-leap": 5
+          "warning:melodic-leap": 5,
+          "warning:parallel-perfects": 4
         },
         "sungNotes": 512,
         "sungShortShare": 0.87,
@@ -1264,6 +1300,7 @@
       "file": "outputs/T1-P2__B-neon-medium__B.musicxml",
       "metrics": {
         "ruleErrors": 42,
+        "strictRuleErrors": 42,
         "ruleWarnings": 112,
         "byRule": {
           "warning:voice-crossing": 22,
@@ -1312,16 +1349,18 @@
       "techniques": [],
       "file": "outputs/T1-P2__B-carbon-medium__A.musicxml",
       "metrics": {
-        "ruleErrors": 63,
-        "ruleWarnings": 147,
+        "ruleErrors": 59,
+        "strictRuleErrors": 63,
+        "ruleWarnings": 148,
         "byRule": {
-          "error:parallel-perfects": 63,
+          "error:parallel-perfects": 59,
           "info:voice-spacing": 82,
           "warning:doubled-leading-tone": 43,
           "warning:melodic-leap": 5,
           "warning:leading-tone": 14,
           "warning:voice-range": 2,
-          "warning:voice-crossing": 1
+          "warning:voice-crossing": 1,
+          "warning:parallel-perfects": 1
         },
         "sungNotes": 464,
         "sungShortShare": 0.81,
@@ -1361,17 +1400,19 @@
       "techniques": [],
       "file": "outputs/T1-P2__B-carbon-medium__B.musicxml",
       "metrics": {
-        "ruleErrors": 87,
-        "ruleWarnings": 168,
+        "ruleErrors": 77,
+        "strictRuleErrors": 87,
+        "ruleWarnings": 170,
         "byRule": {
           "info:voice-spacing": 104,
-          "error:parallel-perfects": 87,
+          "error:parallel-perfects": 77,
           "warning:doubled-leading-tone": 36,
           "warning:voice-crossing": 13,
           "warning:leading-tone": 7,
           "info:hidden-perfects": 2,
           "warning:melodic-leap": 5,
-          "warning:voice-range": 1
+          "warning:voice-range": 1,
+          "warning:parallel-perfects": 2
         },
         "sungNotes": 486,
         "sungShortShare": 0.8,
@@ -1415,6 +1456,7 @@
       "file": "outputs/T2-P1__A-hydrogen-low__A.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 5,
         "byRule": {
           "info:hidden-perfects": 1,
@@ -1463,6 +1505,7 @@
       "file": "outputs/T2-P1__A-hydrogen-low__B.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 8,
         "byRule": {
           "info:hidden-perfects": 2,
@@ -1513,6 +1556,7 @@
       "file": "outputs/T2-P1__A-neon-medium__A.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 4,
         "byRule": {
           "warning:leading-tone": 2,
@@ -1561,6 +1605,7 @@
       "file": "outputs/T2-P1__A-neon-medium__B.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 6,
         "byRule": {
           "info:hidden-perfects": 2,
@@ -1609,6 +1654,7 @@
       "file": "outputs/T2-P1__A-neon-medium__C.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 4,
         "byRule": {
           "warning:leading-tone": 2,
@@ -1653,6 +1699,7 @@
       "file": "outputs/T2-P1__B-neon-medium__A.musicxml",
       "metrics": {
         "ruleErrors": 1,
+        "strictRuleErrors": 1,
         "ruleWarnings": 31,
         "byRule": {
           "info:voice-spacing": 10,
@@ -1700,6 +1747,7 @@
       "file": "outputs/T2-P1__B-neon-medium__B.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 29,
         "byRule": {
           "info:voice-spacing": 14,
@@ -1746,6 +1794,7 @@
       "file": "outputs/T2-P1__B-carbon-medium__A.musicxml",
       "metrics": {
         "ruleErrors": 14,
+        "strictRuleErrors": 14,
         "ruleWarnings": 27,
         "byRule": {
           "info:voice-spacing": 11,
@@ -1793,6 +1842,7 @@
       "file": "outputs/T2-P1__B-carbon-medium__B.musicxml",
       "metrics": {
         "ruleErrors": 7,
+        "strictRuleErrors": 7,
         "ruleWarnings": 19,
         "byRule": {
           "info:voice-spacing": 9,
@@ -1824,137 +1874,6 @@
       "at": "2026-11-24T19:02:49.588Z"
     },
     {
-      "id": "T1__start",
-      "task": "T1",
-      "taskTitle": "Whole score",
-      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
-      "startFile": "starts/T1__start.musicxml",
-      "promptId": "-",
-      "prompt": "",
-      "condition": "start",
-      "method": "The starting point itself",
-      "model": null,
-      "option": "-",
-      "title": "Starting point",
-      "explanation": "",
-      "techniques": [],
-      "file": "starts/T1__start.musicxml",
-      "metrics": {
-        "ruleErrors": 106,
-        "ruleWarnings": 27,
-        "byRule": {
-          "error:parallel-perfects": 106,
-          "warning:leading-tone": 6,
-          "warning:doubled-leading-tone": 15,
-          "warning:melodic-leap": 6
-        },
-        "sungNotes": 128,
-        "sungShortShare": 0,
-        "pianoNotes": 32,
-        "pianoShortShare": 0,
-        "distinctSungDurations": 1,
-        "dynamicsMarks": 0,
-        "ornamentMarks": 0
-      },
-      "run": {
-        "requests": 0,
-        "promptTokens": 0,
-        "completionTokens": 0,
-        "thinkingTokens": 0,
-        "seconds": 0,
-        "optionsOffered": 0,
-        "optionsDropped": 0,
-        "droppedWhy": []
-      },
-      "at": "2026-11-24T19:02:52.172Z"
-    },
-    {
-      "id": "T2__start",
-      "task": "T2",
-      "taskTitle": "Build up from one melodic line",
-      "startingPoint": "Only Soprano 1 of the demo \"Gloria (draft)\" (the 8-bar melody with its words); every other part, including the piano, is empty. Whole score selected.",
-      "startFile": "starts/T2__start.musicxml",
-      "promptId": "-",
-      "prompt": "",
-      "condition": "start",
-      "method": "The starting point itself",
-      "model": null,
-      "option": "-",
-      "title": "Starting point",
-      "explanation": "",
-      "techniques": [],
-      "file": "starts/T2__start.musicxml",
-      "metrics": {
-        "ruleErrors": 0,
-        "ruleWarnings": 4,
-        "byRule": {
-          "warning:leading-tone": 2,
-          "warning:melodic-leap": 2
-        },
-        "sungNotes": 16,
-        "sungShortShare": 0,
-        "pianoNotes": 0,
-        "pianoShortShare": 0,
-        "distinctSungDurations": 1,
-        "dynamicsMarks": 0,
-        "ornamentMarks": 0
-      },
-      "run": {
-        "requests": 0,
-        "promptTokens": 0,
-        "completionTokens": 0,
-        "thinkingTokens": 0,
-        "seconds": 0,
-        "optionsOffered": 0,
-        "optionsDropped": 0,
-        "droppedWhy": []
-      },
-      "at": "2026-11-24T19:02:52.181Z"
-    },
-    {
-      "id": "T3__start",
-      "task": "T3",
-      "taskTitle": "Continue a phrase",
-      "startingPoint": "Soprano 1 bars 1-4 of the demo \"Gloria (draft)\" only (melody with its words); bars 5-8 and every other part are empty. Soprano 1 bars 5-8 selected.",
-      "startFile": "starts/T3__start.musicxml",
-      "promptId": "-",
-      "prompt": "",
-      "condition": "start",
-      "method": "The starting point itself",
-      "model": null,
-      "option": "-",
-      "title": "Starting point",
-      "explanation": "",
-      "techniques": [],
-      "file": "starts/T3__start.musicxml",
-      "metrics": {
-        "ruleErrors": 0,
-        "ruleWarnings": 2,
-        "byRule": {
-          "warning:leading-tone": 1,
-          "warning:melodic-leap": 1
-        },
-        "sungNotes": 8,
-        "sungShortShare": 0,
-        "pianoNotes": 0,
-        "pianoShortShare": 0,
-        "distinctSungDurations": 1,
-        "dynamicsMarks": 0,
-        "ornamentMarks": 0
-      },
-      "run": {
-        "requests": 0,
-        "promptTokens": 0,
-        "completionTokens": 0,
-        "thinkingTokens": 0,
-        "seconds": 0,
-        "optionsOffered": 0,
-        "optionsDropped": 0,
-        "droppedWhy": []
-      },
-      "at": "2026-11-24T19:02:52.193Z"
-    },
-    {
       "id": "T1-P1__D-claude__A",
       "task": "T1",
       "taskTitle": "Whole score",
@@ -1972,6 +1891,7 @@
       "file": "outputs/T1-P1__D-claude__A.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 1,
         "byRule": {
           "warning:doubled-leading-tone": 1
@@ -2014,6 +1934,7 @@
       "file": "outputs/T1-P2__D-claude__A.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "info:voice-spacing": 1,
@@ -2057,6 +1978,7 @@
       "file": "outputs/T2-P1__D-claude__A.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 5,
         "byRule": {
           "warning:leading-tone": 2,
@@ -2101,6 +2023,7 @@
       "file": "outputs/T3-P1__D-claude__A.musicxml",
       "metrics": {
         "ruleErrors": 0,
+        "strictRuleErrors": 0,
         "ruleWarnings": 2,
         "byRule": {
           "warning:leading-tone": 1,
@@ -2125,26 +2048,989 @@
         "droppedWhy": []
       },
       "at": "2026-11-24T19:02:52.235Z"
+    },
+    {
+      "id": "T1-P0__TIDY-app__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-app.musicxml",
+      "promptId": "P0",
+      "prompt": "(no request: the rules engine alone tidied the starting score)",
+      "condition": "TIDY-app",
+      "method": "Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after. Then: The rules engine alone tidied the starting score (no AI)",
+      "model": null,
+      "option": "A",
+      "title": "Tidy voice leading, engine only",
+      "explanation": "Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after",
+      "techniques": [],
+      "file": "outputs/T1-P0__TIDY-app__A.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 57,
+        "ruleWarnings": 34,
+        "byRule": {
+          "warning:leading-tone": 6,
+          "warning:doubled-leading-tone": 15,
+          "warning:parallel-perfects": 7,
+          "warning:melodic-leap": 6
+        },
+        "sungNotes": 128,
+        "sungShortShare": 0,
+        "pianoNotes": 32,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 1,
+        "dynamicsMarks": 0,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "thinkingTokens": 0,
+        "seconds": 0,
+        "optionsOffered": 1,
+        "optionsDropped": 0,
+        "droppedWhy": []
+      },
+      "at": "2026-11-24T23:10:54.379Z"
+    },
+    {
+      "id": "T1-P0__TIDY-strict__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-strict.musicxml",
+      "promptId": "P0",
+      "prompt": "(no request: the rules engine alone tidied the starting score)",
+      "condition": "TIDY-strict",
+      "method": "Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after. Then: The rules engine alone tidied the starting score (no AI)",
+      "model": null,
+      "option": "A",
+      "title": "Tidy voice leading, engine only",
+      "explanation": "Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after",
+      "techniques": [],
+      "file": "outputs/T1-P0__TIDY-strict__A.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 25,
+        "byRule": {
+          "info:voice-spacing": 5,
+          "warning:leading-tone": 8,
+          "warning:doubled-leading-tone": 8,
+          "warning:melodic-leap": 3,
+          "warning:voice-crossing": 1
+        },
+        "sungNotes": 128,
+        "sungShortShare": 0,
+        "pianoNotes": 32,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 1,
+        "dynamicsMarks": 0,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "thinkingTokens": 0,
+        "seconds": 0,
+        "optionsOffered": 1,
+        "optionsDropped": 0,
+        "droppedWhy": []
+      },
+      "at": "2026-11-24T23:10:54.669Z"
+    },
+    {
+      "id": "T1__start",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
+      "startFile": "starts/T1__start.musicxml",
+      "promptId": "-",
+      "prompt": "",
+      "condition": "start",
+      "method": "The starting point itself",
+      "model": null,
+      "option": "-",
+      "title": "Starting point",
+      "explanation": "",
+      "techniques": [],
+      "file": "starts/T1__start.musicxml",
+      "metrics": {
+        "ruleErrors": 29,
+        "strictRuleErrors": 106,
+        "ruleWarnings": 38,
+        "byRule": {
+          "error:parallel-perfects": 29,
+          "warning:leading-tone": 6,
+          "warning:doubled-leading-tone": 15,
+          "warning:parallel-perfects": 11,
+          "warning:melodic-leap": 6
+        },
+        "sungNotes": 128,
+        "sungShortShare": 0,
+        "pianoNotes": 32,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 1,
+        "dynamicsMarks": 0,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "thinkingTokens": 0,
+        "seconds": 0,
+        "optionsOffered": 0,
+        "optionsDropped": 0,
+        "droppedWhy": []
+      },
+      "at": "2026-11-24T23:11:09.323Z"
+    },
+    {
+      "id": "T2__start",
+      "task": "T2",
+      "taskTitle": "Build up from one melodic line",
+      "startingPoint": "Only Soprano 1 of the demo \"Gloria (draft)\" (the 8-bar melody with its words); every other part, including the piano, is empty. Whole score selected.",
+      "startFile": "starts/T2__start.musicxml",
+      "promptId": "-",
+      "prompt": "",
+      "condition": "start",
+      "method": "The starting point itself",
+      "model": null,
+      "option": "-",
+      "title": "Starting point",
+      "explanation": "",
+      "techniques": [],
+      "file": "starts/T2__start.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 4,
+        "byRule": {
+          "warning:leading-tone": 2,
+          "warning:melodic-leap": 2
+        },
+        "sungNotes": 16,
+        "sungShortShare": 0,
+        "pianoNotes": 0,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 1,
+        "dynamicsMarks": 0,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "thinkingTokens": 0,
+        "seconds": 0,
+        "optionsOffered": 0,
+        "optionsDropped": 0,
+        "droppedWhy": []
+      },
+      "at": "2026-11-24T23:11:09.333Z"
+    },
+    {
+      "id": "T3__start",
+      "task": "T3",
+      "taskTitle": "Continue a phrase",
+      "startingPoint": "Soprano 1 bars 1-4 of the demo \"Gloria (draft)\" only (melody with its words); bars 5-8 and every other part are empty. Soprano 1 bars 5-8 selected.",
+      "startFile": "starts/T3__start.musicxml",
+      "promptId": "-",
+      "prompt": "",
+      "condition": "start",
+      "method": "The starting point itself",
+      "model": null,
+      "option": "-",
+      "title": "Starting point",
+      "explanation": "",
+      "techniques": [],
+      "file": "starts/T3__start.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 2,
+        "byRule": {
+          "warning:leading-tone": 1,
+          "warning:melodic-leap": 1
+        },
+        "sungNotes": 8,
+        "sungShortShare": 0,
+        "pianoNotes": 0,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 1,
+        "dynamicsMarks": 0,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "thinkingTokens": 0,
+        "seconds": 0,
+        "optionsOffered": 0,
+        "optionsDropped": 0,
+        "droppedWhy": []
+      },
+      "at": "2026-11-24T23:11:09.344Z"
+    },
+    {
+      "id": "T1-P1__TIDY-app-then-A-hydrogen-low__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-app.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "TIDY-app+A-hydrogen:low",
+      "method": "Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort low",
+      "model": "gemini-4-hydrogen",
+      "option": "A",
+      "title": "Flowing melody and arpeggiated piano",
+      "explanation": "Gives Soprano 1 a lyrical, stepwise melody with dotted rhythms and passing tones, while the piano shifts to flowing eighth-note arpeggios that support the choir's dynamic arch from mp to f and back down. (The rules engine moved 6 notes to fix: m1 S1/A1: parallel fifths (E5-A4 to D5-G4); m2 A2/T2: parallel octaves (D4-D3 to E4-E3).)",
+      "techniques": [
+        "melody.stepwise-contour",
+        "melody.leading-tone-resolution"
+      ],
+      "file": "outputs/T1-P1__TIDY-app-then-A-hydrogen-low__A.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 6,
+        "ruleWarnings": 29,
+        "byRule": {
+          "info:voice-spacing": 16,
+          "warning:voice-crossing": 3,
+          "warning:leading-tone": 2,
+          "warning:doubled-leading-tone": 4,
+          "warning:parallel-perfects": 2,
+          "warning:melodic-leap": 2
+        },
+        "sungNotes": 136,
+        "sungShortShare": 0.02,
+        "pianoNotes": 77,
+        "pianoShortShare": 0.78,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 10,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 2,
+        "promptTokens": 11716,
+        "completionTokens": 3999,
+        "thinkingTokens": 12780,
+        "seconds": 68,
+        "optionsOffered": 2,
+        "optionsDropped": 1,
+        "droppedWhy": [
+          "Smooth choral voice leading: 25 problems (parallel octaves, parallel fifths)"
+        ],
+        "note": "Right now every voice moves in uniform half notes, Soprano 1 and Alto 2 double each other at the octave throughout, and there are a few awkward tritone leaps (m4) and unresolved leading tones (m2, m8). Here are two ways to make this more expressive and singable."
+      },
+      "at": "2026-11-24T23:12:17.622Z"
+    },
+    {
+      "id": "T1-P1__TIDY-strict-then-A-hydrogen-low__none",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-strict.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "TIDY-strict+A-hydrogen:low",
+      "method": "Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped",
+      "model": "gemini-4-hydrogen",
+      "option": "-",
+      "title": "(no usable option)",
+      "explanation": "The current setting uses half notes throughout every voice and the piano, which makes the phrasing feel static, and there are a few awkward leaps (such as Soprano 1's tritone leap in bar 4 and Alto 2's 9-semitone leap in bar 1) as well as unresolved leading tones. Here are two options: one that smooths the voice leading and adds gentle dynamic shaping, and another that introduces a flowing piano accompaniment and lyrical dotted rhythms.",
+      "techniques": [],
+      "file": "",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 25,
+        "byRule": {
+          "info:voice-spacing": 5,
+          "warning:leading-tone": 8,
+          "warning:doubled-leading-tone": 8,
+          "warning:melodic-leap": 3,
+          "warning:voice-crossing": 1
+        },
+        "sungNotes": 128,
+        "sungShortShare": 0,
+        "pianoNotes": 32,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 1,
+        "dynamicsMarks": 0,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 3,
+        "promptTokens": 19236,
+        "completionTokens": 7324,
+        "thinkingTokens": 20384,
+        "seconds": 107,
+        "optionsOffered": 2,
+        "optionsDropped": 2,
+        "droppedWhy": [
+          "Smooth Voice Leading & Dynamic Arch: 11 problems (other)",
+          "Flowing Arpeggios & Expressive Rhythm: 10 problems (parallel fifths, parallel octaves)"
+        ],
+        "note": "The current setting uses half notes throughout every voice and the piano, which makes the phrasing feel static, and there are a few awkward leaps (such as Soprano 1's tritone leap in bar 4 and Alto 2's 9-semitone leap in bar 1) as well as unresolved leading tones. Here are two options: one that smooths the voice leading and adds gentle dynamic shaping, and another that introduces a flowing piano accompaniment and lyrical dotted rhythms."
+      },
+      "at": "2026-11-24T23:14:07.379Z"
+    },
+    {
+      "id": "T1-P1__TIDY-app-then-A-neon-medium__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-app.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "TIDY-app+A-neon:medium",
+      "method": "Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "A",
+      "title": "Clean Antiphonal Refinement",
+      "explanation": "Splits the dense eight-part doubling into a transparent double-choir dialogue—Choir I (S1, A1, T1, B1) sings 'Gloria in excelsis Deo' and Choir II (S2, A2, T2, B2) answers with 'Gloria in excelsis'—while preserving your harmonic framework. Each line moves mostly by step with recovered leaps, all parallel perfects are eliminated, and every leading tone (C#) resolves cleanly up to D.",
+      "techniques": [
+        "voice-leading.avoid-parallel-perfects",
+        "melody.stepwise-contour",
+        "melody.leading-tone-resolution"
+      ],
+      "file": "outputs/T1-P1__TIDY-app-then-A-neon-medium__A.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 0,
+        "byRule": {},
+        "sungNotes": 64,
+        "sungShortShare": 0,
+        "pianoNotes": 32,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 1,
+        "dynamicsMarks": 12,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 1,
+        "promptTokens": 4658,
+        "completionTokens": 4361,
+        "thinkingTokens": 30036,
+        "seconds": 241,
+        "optionsOffered": 3,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "The original eight-part block chords lock the voices into constant parallel fifths and octaves, double the leading tone (C#) across multiple parts, and include awkward tritone leaps (G5 to C#5) and very low bass notes (D2–E2). Below are three options that clear up the voice leading, give the choir singable stepwise lines with proper leading-tone resolutions, and bring out the two-phrase structure of the text through antiphonal dialogue, rhythmic flow, and richer harmony."
+      },
+      "at": "2026-11-24T23:18:09.975Z"
+    },
+    {
+      "id": "T1-P1__TIDY-app-then-A-neon-medium__B",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-app.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "TIDY-app+A-neon:medium",
+      "method": "Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "B",
+      "title": "Flowing Rhythm & Building Texture",
+      "explanation": "Breaks up the uniform half notes with dotted-half and quarter-note phrasing, an expressive melisma on 'De-o', and a flowing quarter-note piano accompaniment. Opens lightly with the upper choir (S1, S2, A1, A2) climbing to a peak on G5, then expands into the full mixed choir (S1, A1, T1, B1) for a resonant finish.",
+      "techniques": [
+        "melody.stepwise-contour",
+        "melody.leading-tone-resolution",
+        "voice-leading.avoid-parallel-perfects"
+      ],
+      "file": "outputs/T1-P1__TIDY-app-then-A-neon-medium__B.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 13,
+        "byRule": {
+          "info:voice-spacing": 12,
+          "info:hidden-perfects": 1
+        },
+        "sungNotes": 68,
+        "sungShortShare": 0,
+        "pianoNotes": 45,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 3,
+        "dynamicsMarks": 12,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 1,
+        "promptTokens": 4658,
+        "completionTokens": 4361,
+        "thinkingTokens": 30036,
+        "seconds": 241,
+        "optionsOffered": 3,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "The original eight-part block chords lock the voices into constant parallel fifths and octaves, double the leading tone (C#) across multiple parts, and include awkward tritone leaps (G5 to C#5) and very low bass notes (D2–E2). Below are three options that clear up the voice leading, give the choir singable stepwise lines with proper leading-tone resolutions, and bring out the two-phrase structure of the text through antiphonal dialogue, rhythmic flow, and richer harmony."
+      },
+      "at": "2026-11-24T23:18:09.976Z"
+    },
+    {
+      "id": "T1-P1__TIDY-app-then-A-neon-medium__C",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-app.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "TIDY-app+A-neon:medium",
+      "method": "Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "C",
+      "title": "Stepwise Bass & Expressive Reharmonization",
+      "explanation": "Reharmonizes the first phrase over an ascending stepwise bass line (D–E–F#–G–A–B) using passing and first-inversion chords, and introduces a tender mediant (F#m) color in bar 6 for Choir II. Both cadences (bars 4 and 8) feature an expressive 4–3 resolution (D5 to C#5) over the dominant seventh before resolving cleanly to D.",
+      "techniques": [
+        "voice-leading.avoid-parallel-perfects",
+        "melody.leading-tone-resolution",
+        "melody.stepwise-contour"
+      ],
+      "file": "outputs/T1-P1__TIDY-app-then-A-neon-medium__C.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 0,
+        "byRule": {},
+        "sungNotes": 66,
+        "sungShortShare": 0,
+        "pianoNotes": 34,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 2,
+        "dynamicsMarks": 12,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 1,
+        "promptTokens": 4658,
+        "completionTokens": 4361,
+        "thinkingTokens": 30036,
+        "seconds": 241,
+        "optionsOffered": 3,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "The original eight-part block chords lock the voices into constant parallel fifths and octaves, double the leading tone (C#) across multiple parts, and include awkward tritone leaps (G5 to C#5) and very low bass notes (D2–E2). Below are three options that clear up the voice leading, give the choir singable stepwise lines with proper leading-tone resolutions, and bring out the two-phrase structure of the text through antiphonal dialogue, rhythmic flow, and richer harmony."
+      },
+      "at": "2026-11-24T23:18:09.977Z"
+    },
+    {
+      "id": "T1-P1__TIDY-strict-then-A-neon-medium__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-strict.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "TIDY-strict+A-neon:medium",
+      "method": "Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "A",
+      "title": "Refined Homophony & Gradual Swell",
+      "explanation": "Starts intimately in four parts (S1, A1, T1, B1) so the soprano can trace a smooth, stepwise arch toward a single high G5 in bar 6, then brings in the full eight-part choir in bar 5 for a resonant crescendo. Every leading tone (C#) appears in only one voice and resolves up by semitone to D, and all voices sit in comfortable ranges without crossings or parallel fifths/octaves.",
+      "techniques": [
+        "melody.stepwise-contour",
+        "melody.leading-tone-resolution",
+        "voice-leading.spacing-and-range"
+      ],
+      "file": "outputs/T1-P1__TIDY-strict-then-A-neon-medium__A.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 2,
+        "byRule": {
+          "warning:suspension-resolution": 1,
+          "info:voice-spacing": 1
+        },
+        "sungNotes": 92,
+        "sungShortShare": 0,
+        "pianoNotes": 32,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 3,
+        "dynamicsMarks": 23,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 1,
+        "promptTokens": 4591,
+        "completionTokens": 5059,
+        "thinkingTokens": 40629,
+        "seconds": 348,
+        "optionsOffered": 3,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now the passage moves in unrelenting half-note block chords with several awkward leaps (such as the soprano's G5–C#5 tritones), doubled and unresolved leading tones, and harmonic clashes between the choir and piano. Below are three ways to make it more singable and expressive: a refined homophonic build, a buoyant antiphonal double-choir setting, and a lyrical version with suspensions and flowing piano arpeggios."
+      },
+      "at": "2026-11-24T23:24:00.153Z"
+    },
+    {
+      "id": "T1-P1__TIDY-strict-then-A-neon-medium__B",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-strict.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "TIDY-strict+A-neon:medium",
+      "method": "Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "B",
+      "title": "Antiphonal Double Choir",
+      "explanation": "Splits the eight voices into upper (SSAA) and lower (TTBB) choirs that answer each other with a buoyant dotted-quarter rhythm over a crisp quarter-note piano accompaniment, before uniting in bars 7-8 for a triumphant fortissimo cadence. Keeping the phrases stepwise and resolving every leading tone cleanly makes the antiphonal exchanges joyful and effortless to sing.",
+      "techniques": [
+        "melody.stepwise-contour",
+        "melody.leading-tone-resolution",
+        "voice-leading.spacing-and-range"
+      ],
+      "file": "outputs/T1-P1__TIDY-strict-then-A-neon-medium__B.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 9,
+        "byRule": {
+          "info:voice-spacing": 9
+        },
+        "sungNotes": 83,
+        "sungShortShare": 0.04,
+        "pianoNotes": 62,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 3,
+        "dynamicsMarks": 27,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 1,
+        "promptTokens": 4591,
+        "completionTokens": 5059,
+        "thinkingTokens": 40629,
+        "seconds": 348,
+        "optionsOffered": 3,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now the passage moves in unrelenting half-note block chords with several awkward leaps (such as the soprano's G5–C#5 tritones), doubled and unresolved leading tones, and harmonic clashes between the choir and piano. Below are three ways to make it more singable and expressive: a refined homophonic build, a buoyant antiphonal double-choir setting, and a lyrical version with suspensions and flowing piano arpeggios."
+      },
+      "at": "2026-11-24T23:24:00.155Z"
+    },
+    {
+      "id": "T1-P1__TIDY-strict-then-A-neon-medium__C",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-strict.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "TIDY-strict+A-neon:medium",
+      "method": "Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "C",
+      "title": "Lyrical Suspensions & Flowing Arpeggios",
+      "explanation": "Recasts the opening in a tender, flowing mood with eighth-note piano arpeggios and expressive soprano suspensions (a 9-8 suspension in bar 2 and a 4-3 suspension on \"De-o\" in bar 4) that resolve smoothly down by step. The full eight-part choir blooms in bar 5 and arches to a single high G5 in bar 6 before a warm authentic cadence.",
+      "techniques": [
+        "melody.stepwise-contour",
+        "melody.leading-tone-resolution",
+        "voice-leading.spacing-and-range"
+      ],
+      "file": "outputs/T1-P1__TIDY-strict-then-A-neon-medium__C.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 1,
+        "byRule": {
+          "info:voice-spacing": 1
+        },
+        "sungNotes": 94,
+        "sungShortShare": 0,
+        "pianoNotes": 77,
+        "pianoShortShare": 0.78,
+        "distinctSungDurations": 3,
+        "dynamicsMarks": 23,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 1,
+        "promptTokens": 4591,
+        "completionTokens": 5059,
+        "thinkingTokens": 40629,
+        "seconds": 348,
+        "optionsOffered": 3,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now the passage moves in unrelenting half-note block chords with several awkward leaps (such as the soprano's G5–C#5 tritones), doubled and unresolved leading tones, and harmonic clashes between the choir and piano. Below are three ways to make it more singable and expressive: a refined homophonic build, a buoyant antiphonal double-choir setting, and a lyrical version with suspensions and flowing piano arpeggios."
+      },
+      "at": "2026-11-24T23:24:00.156Z"
+    },
+    {
+      "id": "T1-P2__TIDY-app-then-A-hydrogen-low__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-app.musicxml",
+      "promptId": "P2",
+      "prompt": "ok - make this truly exciting. Throw as many barque period embelishments at it you can muster. The piano part needs to be far more complex and interesting, and I expect vocal parts to have runs and flourishes, and to have lovels runs in thrids - the sort of thing you'd expect in baroque music",
+      "condition": "TIDY-app+A-hydrogen:low",
+      "method": "Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort low",
+      "model": "gemini-4-hydrogen",
+      "option": "A",
+      "title": "Baroque Flourishes & Runs in Thirds",
+      "explanation": "My own idea: Adds Baroque-style eighth-note runs in parallel thirds between Soprano 1 and Soprano 2, with an active broken-chord piano accompaniment and a walking bass line. (The rules engine moved 3 notes to fix: m5 S2/A2: parallel octaves (C#5-C#4 to B4-B3); m5 S2/B1: parallel octaves (C#5-C#3 to B4-B2).)",
+      "techniques": [],
+      "file": "outputs/T1-P2__TIDY-app-then-A-hydrogen-low__A.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 29,
+        "ruleWarnings": 76,
+        "byRule": {
+          "warning:voice-range": 1,
+          "info:voice-spacing": 37,
+          "warning:leading-tone": 7,
+          "warning:doubled-leading-tone": 23,
+          "warning:parallel-perfects": 3,
+          "warning:melodic-leap": 4,
+          "warning:voice-crossing": 1
+        },
+        "sungNotes": 192,
+        "sungShortShare": 0.38,
+        "pianoNotes": 122,
+        "pianoShortShare": 0.98,
+        "distinctSungDurations": 3,
+        "dynamicsMarks": 2,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 3,
+        "promptTokens": 17906,
+        "completionTokens": 7407,
+        "thinkingTokens": 6961,
+        "seconds": 53,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now the whole choir and piano move in plain half-note block chords, which leaves plenty of room for Baroque energy. Here are two ways to bring it to life: a modest refinement with eighth-note runs in thirds and a broken-chord accompaniment, and a full Handel-style cantata texture with sixteenth-note melismas and rhythmic choral punctuation."
+      },
+      "at": "2026-11-24T23:24:55.404Z"
+    },
+    {
+      "id": "T1-P2__TIDY-app-then-A-hydrogen-low__B",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-app.musicxml",
+      "promptId": "P2",
+      "prompt": "ok - make this truly exciting. Throw as many barque period embelishments at it you can muster. The piano part needs to be far more complex and interesting, and I expect vocal parts to have runs and flourishes, and to have lovels runs in thrids - the sort of thing you'd expect in baroque music",
+      "condition": "TIDY-app+A-hydrogen:low",
+      "method": "Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort low",
+      "model": "gemini-4-hydrogen",
+      "option": "B",
+      "title": "Baroque Flourishes & Arpeggiated Piano",
+      "explanation": "My own idea: Soprano 1 and 2 trade glittering sixteenth-note runs in parallel thirds while the lower voices punctuate the harmony cleanly. The piano drives the texture forward with continuous Baroque-style sixteenth-note arpeggiations in the right hand over an active eighth-note bass.",
+      "techniques": [],
+      "file": "outputs/T1-P2__TIDY-app-then-A-hydrogen-low__B.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 42,
+        "byRule": {
+          "warning:voice-range": 1,
+          "info:voice-spacing": 14,
+          "warning:doubled-leading-tone": 15,
+          "warning:voice-crossing": 6,
+          "warning:melodic-leap": 4,
+          "warning:leading-tone": 2
+        },
+        "sungNotes": 218,
+        "sungShortShare": 0.42,
+        "pianoNotes": 182,
+        "pianoShortShare": 0.99,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 2,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 3,
+        "promptTokens": 17906,
+        "completionTokens": 7407,
+        "thinkingTokens": 6961,
+        "seconds": 53,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now the whole choir and piano move in plain half-note block chords, which leaves plenty of room for Baroque energy. Here are two ways to bring it to life: a modest refinement with eighth-note runs in thirds and a broken-chord accompaniment, and a full Handel-style cantata texture with sixteenth-note melismas and rhythmic choral punctuation."
+      },
+      "at": "2026-11-24T23:24:55.406Z"
+    },
+    {
+      "id": "T1-P2__TIDY-strict-then-A-hydrogen-low__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-strict.musicxml",
+      "promptId": "P2",
+      "prompt": "ok - make this truly exciting. Throw as many barque period embelishments at it you can muster. The piano part needs to be far more complex and interesting, and I expect vocal parts to have runs and flourishes, and to have lovels runs in thrids - the sort of thing you'd expect in baroque music",
+      "condition": "TIDY-strict+A-hydrogen:low",
+      "method": "Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort low",
+      "model": "gemini-4-hydrogen",
+      "option": "A",
+      "title": "Flowing Baroque thirds and eighth-note continuo",
+      "explanation": "Adds passing-tone flourishes in parallel thirds between Soprano 1 and Soprano 2 while keeping the rich eight-part choral foundation intact, and transforms the piano into an active eighth-note broken-chord accompaniment. Soprano 1's leading tone in bar 8 resolves cleanly up to the tonic. (The rules engine moved 5 notes to fix: m4 S1/A2: parallel octaves (F#5-F#4 to C#5-C#4); m5 S1/A2: parallel octaves (D5-D4 to B4-B3).)",
+      "techniques": [
+        "choral.eight-part-writing",
+        "melody.leading-tone-resolution"
+      ],
+      "file": "outputs/T1-P2__TIDY-strict-then-A-hydrogen-low__A.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 54,
+        "byRule": {
+          "info:voice-spacing": 23,
+          "warning:doubled-leading-tone": 17,
+          "warning:leading-tone": 10,
+          "warning:melodic-leap": 3,
+          "warning:voice-crossing": 1
+        },
+        "sungNotes": 176,
+        "sungShortShare": 0.27,
+        "pianoNotes": 92,
+        "pianoShortShare": 0.65,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 0,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 2,
+        "promptTokens": 11039,
+        "completionTokens": 3855,
+        "thinkingTokens": 5179,
+        "seconds": 36,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Your choral and piano setting has a solid harmonic foundation, but the half-note rhythm makes it feel static. Here are two ways to bring it to life with Baroque embellishments, runs in thirds, and an active keyboard part."
+      },
+      "at": "2026-11-24T23:25:33.952Z"
+    },
+    {
+      "id": "T1-P2__TIDY-strict-then-A-hydrogen-low__B",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-strict.musicxml",
+      "promptId": "P2",
+      "prompt": "ok - make this truly exciting. Throw as many barque period embelishments at it you can muster. The piano part needs to be far more complex and interesting, and I expect vocal parts to have runs and flourishes, and to have lovels runs in thrids - the sort of thing you'd expect in baroque music",
+      "condition": "TIDY-strict+A-hydrogen:low",
+      "method": "Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort low",
+      "model": "gemini-4-hydrogen",
+      "option": "B",
+      "title": "Baroque Flourishes and Alberti Bass",
+      "explanation": "My own idea: Soprano 1 and 2 are embellished with scalar sixteenth-note runs in parallel thirds, while the piano right hand plays a continuous sixteenth-note Alberti-style figuration over a steady eighth-note bass. (The rules engine moved 1 note to fix: m8 S2/T2: parallel fifths (B4-E3 to A4-D3).)",
+      "techniques": [],
+      "file": "outputs/T1-P2__TIDY-strict-then-A-hydrogen-low__B.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 74,
+        "byRule": {
+          "info:voice-spacing": 43,
+          "warning:voice-crossing": 4,
+          "warning:leading-tone": 8,
+          "warning:doubled-leading-tone": 16,
+          "warning:melodic-leap": 3
+        },
+        "sungNotes": 204,
+        "sungShortShare": 0.37,
+        "pianoNotes": 182,
+        "pianoShortShare": 0.99,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 0,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 2,
+        "promptTokens": 11039,
+        "completionTokens": 3855,
+        "thinkingTokens": 5179,
+        "seconds": 36,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Your choral and piano setting has a solid harmonic foundation, but the half-note rhythm makes it feel static. Here are two ways to bring it to life with Baroque embellishments, runs in thirds, and an active keyboard part."
+      },
+      "at": "2026-11-24T23:25:33.954Z"
+    },
+    {
+      "id": "T1-P2__TIDY-app-then-A-neon-medium__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-app.musicxml",
+      "promptId": "P2",
+      "prompt": "ok - make this truly exciting. Throw as many barque period embelishments at it you can muster. The piano part needs to be far more complex and interesting, and I expect vocal parts to have runs and flourishes, and to have lovels runs in thrids - the sort of thing you'd expect in baroque music",
+      "condition": "TIDY-app+A-neon:medium",
+      "method": "Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "A",
+      "title": "Baroque Concertato Duet & Figured Piano",
+      "explanation": "Soprano 1 and Soprano 2 spin continuous Baroque flourishes and turns in parallel thirds capped at G5, while the lower six voices split into two antiphonal choirs punctuating each half-bar without parallel fifths or octaves. The piano drives the texture with sixteenth-note broken-chord figuration kept below the vocal duet over an active eighth-note walking bass, and every leading tone (C#5) resolves cleanly upward to D5.",
+      "techniques": [
+        "texture.voice-and-piano",
+        "melody.leading-tone-resolution",
+        "voice-leading.avoid-parallel-perfects"
+      ],
+      "file": "outputs/T1-P2__TIDY-app-then-A-neon-medium__A.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 14,
+        "byRule": {
+          "info:voice-spacing": 14
+        },
+        "sungNotes": 234,
+        "sungShortShare": 0.56,
+        "pianoNotes": 182,
+        "pianoShortShare": 0.99,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 10,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 3,
+        "promptTokens": 18489,
+        "completionTokens": 9413,
+        "thinkingTokens": 37688,
+        "seconds": 366,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now all eight bars move in plain half-note block chords, which creates static rhythm, doubled C# leading tones across the choir, and heavy voice-leading overlaps. To bring out genuine Baroque brilliance, we can add florid runs in parallel thirds, written-out cadential trills, antiphonal choral textures that clear away the voice-leading clutter, and a driving harpsichord-style continuo keyboard."
+      },
+      "at": "2026-11-24T23:31:42.063Z"
+    },
+    {
+      "id": "T1-P2__TIDY-app-then-A-neon-medium__B",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-app.musicxml",
+      "promptId": "P2",
+      "prompt": "ok - make this truly exciting. Throw as many barque period embelishments at it you can muster. The piano part needs to be far more complex and interesting, and I expect vocal parts to have runs and flourishes, and to have lovels runs in thrids - the sort of thing you'd expect in baroque music",
+      "condition": "TIDY-app+A-neon:medium",
+      "method": "Tidied first with the rules engine (the app's rules): 13 notes moved, 29 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "B",
+      "title": "Baroque Concertato with Runs in Thirds",
+      "explanation": "This setting transforms the texture into a Baroque concertato: pairs of voices trade florid sixteenth-note runs in parallel thirds over a continuous motoric keyboard part kept mostly below the singers for clarity. Leading tones in Soprano 2 resolve cleanly by semitone to D5 at cadences without doubling, and all voices remain comfortably in range. (The rules engine moved 1 note to fix: m8 S1/T1: parallel fifths (F#5-B3 to E5-A3).)",
+      "techniques": [
+        "melody.leading-tone-resolution",
+        "voice-leading.avoid-parallel-perfects",
+        "texture.voice-and-piano"
+      ],
+      "file": "outputs/T1-P2__TIDY-app-then-A-neon-medium__B.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 10,
+        "byRule": {
+          "info:voice-spacing": 10
+        },
+        "sungNotes": 175,
+        "sungShortShare": 0.77,
+        "pianoNotes": 182,
+        "pianoShortShare": 0.99,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 18,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 3,
+        "promptTokens": 18489,
+        "completionTokens": 9413,
+        "thinkingTokens": 37688,
+        "seconds": 366,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now all eight bars move in plain half-note block chords, which creates static rhythm, doubled C# leading tones across the choir, and heavy voice-leading overlaps. To bring out genuine Baroque brilliance, we can add florid runs in parallel thirds, written-out cadential trills, antiphonal choral textures that clear away the voice-leading clutter, and a driving harpsichord-style continuo keyboard."
+      },
+      "at": "2026-11-24T23:31:42.065Z"
+    },
+    {
+      "id": "T1-P2__TIDY-strict-then-A-neon-medium__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected. Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after.",
+      "startFile": "starts/T1__start-tidied-strict.musicxml",
+      "promptId": "P2",
+      "prompt": "ok - make this truly exciting. Throw as many barque period embelishments at it you can muster. The piano part needs to be far more complex and interesting, and I expect vocal parts to have runs and flourishes, and to have lovels runs in thrids - the sort of thing you'd expect in baroque music",
+      "condition": "TIDY-strict+A-neon:medium",
+      "method": "Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "A",
+      "title": "Baroque Concertato — Antiphonal Runs in Thirds",
+      "explanation": "Recasts the passage in a Handel/Vivaldi concertato texture where voice pairs trade cascading sixteenth-note runs in thirds—S1/S2 in bars 1-2, A1/A2 in bar 3, and a rapid S1/S2 -> A1/A2 -> T1/T2 relay across bars 5-6—before uniting in a full eight-part dotted-rhythm half cadence (bar 4) and a triumphant final climax with a full sixteenth-note cadential trill (bar 8). During the solo-pair passages, the piano stays largely below the vocal lines in a crisp toccata-style continuo figuration so the runs cut through clearly.",
+      "techniques": [
+        "texture.voice-and-piano",
+        "choral.eight-part-writing",
+        "melody.leading-tone-resolution"
+      ],
+      "file": "outputs/T1-P2__TIDY-strict-then-A-neon-medium__A.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 31,
+        "byRule": {
+          "info:voice-spacing": 31
+        },
+        "sungNotes": 214,
+        "sungShortShare": 0.64,
+        "pianoNotes": 172,
+        "pianoShortShare": 0.98,
+        "distinctSungDurations": 5,
+        "dynamicsMarks": 54,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 2,
+        "promptTokens": 11778,
+        "completionTokens": 7671,
+        "thinkingTokens": 72224,
+        "seconds": 599,
+        "optionsOffered": 2,
+        "optionsDropped": 1,
+        "droppedWhy": [
+          "Baroque Flourishes and Runs in Thirds: 1 problems (range)"
+        ],
+        "note": "Right now the choir moves in solid half-note blocks with several doubled leading tones (C#) and an unresolved C#5 at the final cadence, while the piano simply doubles the chords. To bring this alive in the Baroque style, we can add sparkling sixteenth-note melismas, parallel runs in thirds, a written-out cadential trill, and a driving harpsichord-style accompaniment."
+      },
+      "at": "2026-11-24T23:41:43.212Z"
     }
   ],
   "tally": {
-    "requests": 22,
-    "promptTokens": 74063,
-    "completionTokens": 57455,
-    "thinkingTokens": 343674,
-    "totalTokens": 475192,
+    "requests": 39,
+    "promptTokens": 173476,
+    "completionTokens": 106544,
+    "thinkingTokens": 569555,
+    "totalTokens": 849575,
     "byModel": {
       "gemini-4-hydrogen": {
-        "requests": 5,
-        "promptTokens": 20538,
-        "completionTokens": 8357,
-        "thinkingTokens": 12140
+        "requests": 15,
+        "promptTokens": 80435,
+        "completionTokens": 30942,
+        "thinkingTokens": 57444
       },
       "gemini-4-neon": {
-        "requests": 11,
-        "promptTokens": 40495,
-        "completionTokens": 35445,
-        "thinkingTokens": 210546
+        "requests": 18,
+        "promptTokens": 80011,
+        "completionTokens": 61949,
+        "thinkingTokens": 391123
       },
       "gemini-4-carbon": {
         "requests": 6,

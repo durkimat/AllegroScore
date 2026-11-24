@@ -25,8 +25,8 @@ import { request } from 'node:https';
 import { join } from 'node:path';
 import { describe, it } from 'vitest';
 import {
-  DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, applyCommand, applyNotation, checkRules, clearRegion, createSequentialIds, harmonisationFor, harmonise, measureLength, parseMusicXml,
-  resolveRules, serializeNotation, soundOf, timeAt, writeMusicXml,
+  DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, applyCommand, applyNotation, checkRules, checkScoreRules, clearRegion, createSequentialIds, harmonisationFor, harmonise, measureLength, parseMusicXml,
+  resolveRules, serializeNotation, soundOf, tidyScore, timeAt, writeMusicXml,
 } from '@allegroscore/core';
 import type { Command, ProposalRange, Score } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
@@ -115,7 +115,10 @@ const TASKS: Task[] = [
 /* ---- measuring ---- */
 
 interface Metrics {
+  /** Rule errors with the app's rules (a long unison or octave doubling is a warning, not an error). */
   ruleErrors: number;
+  /** Rule errors with doubling counted as parallel octaves, as the engine did before 2026-11-24 (so earlier numbers can be compared). */
+  strictRuleErrors: number;
   ruleWarnings: number;
   byRule: Record<string, number>;
   /** Sung note events (a note or chord) and what share are shorter than a quarter note. */
@@ -131,6 +134,8 @@ interface Metrics {
 function measure(score: Score): Metrics {
   const rules = resolveRules(DEFAULT_REGISTRY, score.style ?? DEFAULT_STYLE, DEFAULT_RULE_SETTINGS).ruleSet;
   const problems = checkRules(score, rules);
+  const strictRules = rules.rules.map((r) => (r.rule === 'parallel-perfects' ? { ...r, params: { ...(r.params ?? {}), doublingRun: 0 } } : r));
+  const strictRuleErrors = checkRules(score, strictRules).filter((p) => p.severity === 'error').length;
   const byRule: Record<string, number> = {};
   for (const p of problems) byRule[`${p.severity}:${p.code}`] = (byRule[`${p.severity}:${p.code}`] ?? 0) + 1;
   const vocal = new Set(score.parts.filter((p) => ['choir', 'voice'].includes(soundOf(p))).map((p) => p.id));
@@ -151,6 +156,7 @@ function measure(score: Score): Metrics {
   }
   return {
     ruleErrors: problems.filter((p) => p.severity === 'error').length,
+    strictRuleErrors,
     ruleWarnings: problems.filter((p) => p.severity !== 'error').length,
     byRule, sungNotes: sung, sungShortShare: sung ? Math.round((sungShort / sung) * 100) / 100 : 0,
     pianoNotes: piano, pianoShortShare: piano ? Math.round((pianoShort / piano) * 100) / 100 : 0,
@@ -186,6 +192,7 @@ const METHOD: Record<string, string> = {
   B: 'The same model asked bare: no library, no analysis, no checks; only the notation must parse and each bar must add up; rule problems are counted, nothing is dropped',
   D: 'Hand-written by Claude, then measured with the same rule checks (no model service used)',
   E: "The library's own harmoniser, no AI",
+  T: 'The rules engine alone tidied the starting score (no AI)',
 };
 
 function manifestPath() { return join(OUT, 'manifest.json'); }
@@ -225,20 +232,49 @@ function writeScore(score: Score, id: string, folder: 'outputs' | 'starts', titl
   return rel;
 }
 
+/**
+ * Tidy a starting score with the rules engine, as the app's Tidy button does. `app` uses the app's rules; `strict` counts doubling as parallel octaves (the harshest
+ * reading, which breaks up doubled lines to clear them).
+ */
+function tidyStart(score: Score, mode: 'app' | 'strict'): { score: Score; moved: number; before: number; after: number; byPart: Record<string, number> } {
+  const rules = resolveRules(DEFAULT_REGISTRY, score.style ?? DEFAULT_STYLE, DEFAULT_RULE_SETTINGS).ruleSet;
+  const strictRules = rules.rules.map((r) => (r.rule === 'parallel-perfects' ? { ...r, params: { ...(r.params ?? {}), doublingRun: 0 } } : r));
+  const check = mode === 'strict'
+    ? (s: Score, w: { fromMeasure: number; toMeasure: number }) => checkRules(s, strictRules, w)
+    : (s: Score, w: { fromMeasure: number; toMeasure: number }) => checkScoreRules(s, w, DEFAULT_RULE_SETTINGS).problems;
+  const r = tidyScore(score, { fromMeasure: 0, toMeasure: score.measures.length - 1, check, maxMoves: 400, maxMs: 120_000 });
+  return { score: applyCommand(score, { type: 'batch', commands: r.commands }), moved: r.moved, before: r.before, after: r.after, byPart: r.byPart };
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const baseName = (c: string) => c.split(':')[0]!;
+const isTidy = (c: string) => c.startsWith('TIDY');
 const effortOf = (c: string): 'minimal' | 'low' | 'medium' | 'high' | undefined => c.split(':')[1] as 'low' | undefined;
 const modelKey = (c: string) => baseName(c).split('-').slice(1).join('-');
 /** A file-name-safe label: `A-hydrogen:low` becomes `A-hydrogen-low`. */
-const labelOf = (c: string) => c.replace(':', '-');
+const labelOf = (c: string) => c.replace(':', '-').replace('+', '-then-');
 
-async function runOne(task: Task, prompt: { id: string; text: string }, condition: string): Promise<Entry[]> {
-  const kind = condition[0]!;
-  const effort = effortOf(condition);
-  const start = task.start();
+async function runOne(task: Task, prompt: { id: string; text: string }, fullCondition: string): Promise<Entry[]> {
+  // "TIDY-strict+A-neon:medium": the engine tidies the starting score first, then the rest of the condition runs on the tidied score ("TIDY-app" alone: just the tidy).
+  const [tidyPart, rest] = isTidy(fullCondition) ? fullCondition.split('+') : [undefined, fullCondition];
+  const condition = rest ?? '';
+  const kind = condition ? condition[0]! : 'T';
+  const effort = condition ? effortOf(condition) : undefined;
+  let start = task.start();
+  let startFile = `starts/${task.id}__start.musicxml`;
+  let startingPoint = task.startingPoint;
+  let tidyNote = '';
+  if (tidyPart) {
+    const mode = tidyPart.endsWith('strict') ? 'strict' : 'app';
+    const t = tidyStart(start, mode);
+    start = t.score;
+    startFile = `starts/${task.id}__start-tidied-${mode}.musicxml`;
+    writeScore(start, `${task.id}__start-tidied-${mode}`, 'starts', `${task.title}: starting point tidied by the engine (${mode} rules)`);
+    tidyNote = `Tidied first with the rules engine (${mode === 'strict' ? 'doubling counted as parallel octaves' : "the app's rules"}): ${t.moved} notes moved, ${t.before} errors before, ${t.after} after`;
+    startingPoint = `${task.startingPoint} ${tidyNote}.`;
+  }
   const range = task.range(start);
   const base = `${task.id}-${prompt.id}`;
-  const startFile = `starts/${task.id}__start.musicxml`;
   const t0 = Date.now();
   const before = { requests: meter.requests, prompt: meter.promptTokens, completion: meter.completionTokens, thinking: meter.thinkingTokens };
   const nextId = createSequentialIds(20000);
@@ -293,6 +329,9 @@ async function runOne(task: Task, prompt: { id: string; text: string }, conditio
         offered = 1;
       }
     } else note = 'no reference written for this task and prompt';
+  } else if (kind === 'T') {
+    results.push({ title: 'Tidy voice leading, engine only', explanation: tidyNote, techniques: [], score: start });
+    offered = 1;
   } else if (kind === 'E' && task.engine !== false) {
     const req = harmonisationFor(start, range);
     const h = req ? harmonise(start, req) : undefined;
@@ -305,12 +344,12 @@ async function runOne(task: Task, prompt: { id: string; text: string }, conditio
   const run = { requests: meter.requests - before.requests, promptTokens: meter.promptTokens - before.prompt, completionTokens: meter.completionTokens - before.completion, thinkingTokens: meter.thinkingTokens - before.thinking, seconds: Math.round((Date.now() - t0) / 1000), optionsOffered: offered, optionsDropped: dropped.length, droppedWhy: dropped, ...(note ? { note } : {}) };
   const entries: Entry[] = results.map((r, i) => {
     const letter = String.fromCharCode(65 + i);
-    const id = `${base}__${labelOf(condition)}__${letter}`;
+    const id = `${base}__${labelOf(fullCondition)}__${letter}`;
     const file = writeScore(r.score, id, 'outputs', `${task.title}: ${prompt.id} ${condition} option ${letter}`);
-    return { id, task: task.id, taskTitle: task.title, startingPoint: task.startingPoint, startFile, promptId: prompt.id, prompt: prompt.text, condition, method: `${METHOD[kind]!}${effort ? `; thinking effort ${effort}` : ''}`, model: model ?? null, option: letter, title: r.title, explanation: r.explanation, techniques: r.techniques, file, metrics: measure(r.score), run, at: new Date().toISOString() };
+    return { id, task: task.id, taskTitle: task.title, startingPoint, startFile, promptId: prompt.id, prompt: prompt.text, condition: fullCondition, method: `${tidyPart ? `${tidyNote}. Then: ` : ''}${METHOD[kind]!}${effort ? `; thinking effort ${effort}` : ''}`, model: model ?? null, option: letter, title: r.title, explanation: r.explanation, techniques: r.techniques, file, metrics: measure(r.score), run, at: new Date().toISOString() };
   });
   // a model run that produced nothing is still recorded, so the failure is visible (conditions that simply do not apply are not)
-  if (entries.length === 0 && (kind === 'A' || kind === 'B')) entries.push({ id: `${base}__${labelOf(condition)}__none`, task: task.id, taskTitle: task.title, startingPoint: task.startingPoint, startFile, promptId: prompt.id, prompt: prompt.text, condition, method: METHOD[kind]!, model: model ?? null, option: '-', title: '(no usable option)', explanation: note ?? '', techniques: [], file: '', metrics: measure(start), run, at: new Date().toISOString() });
+  if (entries.length === 0 && (kind === 'A' || kind === 'B')) entries.push({ id: `${base}__${labelOf(fullCondition)}__none`, task: task.id, taskTitle: task.title, startingPoint, startFile, promptId: prompt.id, prompt: prompt.text, condition: fullCondition, method: METHOD[kind]!, model: model ?? null, option: '-', title: '(no usable option)', explanation: note ?? '', techniques: [], file: '', metrics: measure(start), run, at: new Date().toISOString() });
   console.log(`${base} ${condition}: ${results.length} option(s) kept, ${dropped.length} dropped; ${run.requests} requests, ${run.promptTokens + run.completionTokens + run.thinkingTokens} tokens (${run.thinkingTokens} thinking), ${run.seconds}s; TALLY ${meter.line()}`);
   return entries;
 }
@@ -329,18 +368,36 @@ describe.skipIf(!live)('quality benchmark', () => {
     }
     save(starts);
     for (const task of TASKS) {
+      if (only && !only.some((o) => o === task.id || o.startsWith(`${task.id}-`))) continue;
       for (const prompt of task.prompts) {
         if (only && !only.includes(`${task.id}-${prompt.id}`) && !only.includes(task.id)) continue;
         for (const condition of conditions) {
+          if (isTidy(condition) && !condition.includes('+')) continue; // tidy-only pieces are made once per task, below
           try {
             save(await runOne(task, prompt, condition));
           } catch (e) {
             console.log(`${task.id}-${prompt.id} ${condition}: STOPPED ${(e as Error).message}`);
-            if (/Request limit/.test((e as Error).message)) return;
+            if (/Request limit|Token limit/.test((e as Error).message)) return;
           }
-          if (['A', 'B'].includes(condition[0]!)) await sleep(delay);
+          if (['A', 'B'].includes(baseName(condition.split('+').at(-1)!)[0]!)) await sleep(delay);
+        }
+      }
+      // the engine alone, no request and no model: one piece per tidy mode for the whole-score task
+      if (task.id === 'T1') {
+        for (const condition of conditions.filter((c) => isTidy(c) && !c.includes('+'))) {
+          save(await runOne(task, { id: 'P0', text: '(no request: the rules engine alone tidied the starting score)' }, condition));
         }
       }
     }
   }, 4 * 60 * 60 * 1000);
+
+  it.skipIf(!process.env.QUALITY_REMEASURE)('re-measures every saved piece with the current rules', () => {
+    const m = readManifest() as { entries: Entry[]; tally: unknown };
+    for (const e of m.entries) {
+      if (!e.file) continue;
+      const score = parseMusicXml(readFileSync(join(OUT, e.file)), createSequentialIds(1)).score;
+      e.metrics = measure(score);
+    }
+    writeFileSync(manifestPath(), JSON.stringify({ ...m, measuredWith: `rules as of ${new Date().toISOString().slice(0, 10)} (a long unison or octave doubling is a warning); strictRuleErrors counts doubling as parallel octaves` }, null, 2));
+  });
 });
