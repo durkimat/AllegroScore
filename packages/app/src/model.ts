@@ -133,6 +133,14 @@ export class AppModel {
   modelSettings: ModelSettings = DEFAULT_MODEL_SETTINGS;
   /** Tokens the model service reported for this session (every request, retries included). The cost of a big question is visible, not capped. */
   readonly usage = new UsageMeter();
+  /** The question being worked on, what Prof is doing now, and when it started (so the panel can show progress and a Cancel button). */
+  pendingTask: string | null = null;
+  thinkingNote = '';
+  askStartedAt: number | null = null;
+  #abort: AbortController | null = null;
+  cancelAsk(): void {
+    this.#abort?.abort();
+  }
   /** What the most recent question to the model used (also when it failed part-way). */
   lastUsage: { requests: number; promptTokens: number; completionTokens: number } | null = null;
   /** How far from the existing music Prof's options should go. */
@@ -1412,6 +1420,11 @@ export class AppModel {
     const history = this.#history();
     this.thinking = true;
     this.error = null;
+    this.pendingTask = task;
+    this.thinkingNote = 'Starting…';
+    this.askStartedAt = Date.now();
+    this.#abort = new AbortController();
+    const signal = this.#abort.signal;
     this.proposals.clear();
     this.#bump();
     const before = { requests: this.usage.requests, promptTokens: this.usage.promptTokens, completionTokens: this.usage.completionTokens };
@@ -1429,6 +1442,8 @@ export class AppModel {
         library: LIBRARY,
         quality,
         ambition: this.ambition,
+        signal,
+        onProgress: (note: string) => { this.thinkingNote = note; this.#bump(); },
         ...(history.length > 0 ? { history } : {}),
       });
       this.log = { task, message: result.message, rejected: result.rejected, ...(this.hasCarefulModel ? { tier: result.tier, tierReason: result.tierReason, escalated: result.escalated } : {}) };
@@ -1446,9 +1461,13 @@ export class AppModel {
       });
       if (this.conversation.turns.length > MAX_HISTORY_SENT + 2) this.conversation.turns.splice(0, this.conversation.turns.length - MAX_HISTORY_SENT - 2);
     } catch (e) {
-      this.error = (e as Error).message;
+      if ((e as Error).message === 'Cancelled') this.#flash('Cancelled. Nothing was changed.');
+      else this.error = (e as Error).message;
     } finally {
       this.thinking = false;
+      this.pendingTask = null;
+      this.askStartedAt = null;
+      this.#abort = null;
       if (this.usage.requests > before.requests) {
         this.lastUsage = { requests: this.usage.requests - before.requests, promptTokens: this.usage.promptTokens - before.promptTokens, completionTokens: this.usage.completionTokens - before.completionTokens };
       }

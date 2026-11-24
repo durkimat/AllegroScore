@@ -180,7 +180,7 @@ export class HttpProvider implements ProfProvider {
     } catch (e) {
       // Some models cut replies off (or return nothing) when they think for long. The limit is soft: ask once more, for less, with twice the room
       // (up to a ceiling). The tokens used are still counted, so the cost of a big question stays visible.
-      if (/cut off|ran out of room|returned nothing/.test((e as Error).message)) return this.#askOnce(request, true, Math.min(limit * 2, Math.max(limit, MAX_TOKENS_CEILING)));
+      if (!request.signal?.aborted && /cut off|ran out of room|returned nothing/.test((e as Error).message)) return this.#askOnce(request, true, Math.min(limit * 2, Math.max(limit, MAX_TOKENS_CEILING)));
       throw e;
     }
   }
@@ -190,6 +190,8 @@ export class HttpProvider implements ProfProvider {
     const earlier = historyMessages(request.history);
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), this.o.timeoutMs ?? 240_000);
+    if (request.signal?.aborted) throw new Error('Cancelled');
+    request.signal?.addEventListener('abort', () => ctrl.abort(), { once: true });
     try {
       const send = () => (this.o.meter?.take(this.o.model), f)(`${this.o.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
         method: 'POST',
@@ -222,7 +224,7 @@ export class HttpProvider implements ProfProvider {
         throw new Error(`${(e as Error).message}${choice?.finish_reason === 'length' ? ` (reply was cut off at ${limit} tokens: raise the token limit in Prof's model settings)` : ''}`, { cause: e });
       }
     } catch (e) {
-      if ((e as Error).name === 'AbortError') throw new Error('The model took too long to answer', { cause: e });
+      if ((e as Error).name === 'AbortError') throw new Error(request.signal?.aborted ? 'Cancelled' : 'The model took too long to answer', { cause: e });
       if (e instanceof TypeError) throw new Error(unreachableMessage(this.o.baseUrl), { cause: e });
       throw e;
     } finally {

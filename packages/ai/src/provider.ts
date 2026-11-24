@@ -29,6 +29,8 @@ export interface ProfRequest {
   ambition?: Ambition;
   /** Earlier questions and answers about the same passage, oldest first. The SCORE above is always the music as it is now. */
   history?: HistoryTurn[];
+  /** Lets the composer cancel a question that is taking too long. Never sent to a model. */
+  signal?: AbortSignal;
   /** Routing hint for a provider that has more than one model: which one should answer. Never sent to a model. */
   tier?: 'fast' | 'strong';
 }

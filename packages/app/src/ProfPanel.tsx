@@ -13,6 +13,15 @@ const ACTIONS = ['Rework this', 'Harmonise', 'Fill empty bars', 'Explain', 'Chec
 export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () => void }) {
   const [text, setText] = useState('');
   const box = useRef<HTMLTextAreaElement>(null);
+  // Seconds since the question was sent, ticking while Prof works.
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    if (!model.thinking) return;
+    setNow(Date.now());
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [model.thinking]);
+  const elapsed = model.askStartedAt ? Math.max(0, Math.round((now - model.askStartedAt) / 1000)) : 0;
   // "Build on this" puts the start of a question in the box and moves the cursor to the end.
   useEffect(() => {
     if (model.promptSeed.seq === 0) return;
@@ -91,11 +100,23 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           ))}
         </div>
 
-        {thinking && <div className="bubble muted">Prof is thinking about {regions.length > 1 ? `${regions.length} regions` : label(sel)}…</div>}
-        {error && <div className="bubble error">{error}</div>}
+        {thinking && (
+          <>
+            <div className="bubble me" data-testid="pending-task">{model.pendingTask}</div>
+            <div className="bubble muted" data-testid="thinking">
+              <div>
+                Prof is thinking about {regions.length > 1 ? `${regions.length} regions` : label(sel)}… <b>{elapsed}s</b>{' '}
+                <button className="btn small" data-testid="prof-cancel" onClick={() => model.cancelAsk()}>Cancel</button>
+              </div>
+              <div data-testid="thinking-note">{model.thinkingNote}</div>
+              <div>Big selections can take a minute or more, and each retry is another request.</div>
+            </div>
+          </>
+        )}
+        {!thinking && error && <div className="bubble error">{error}</div>}
         {!thinking && !log && !error && <div className="bubble">Select a passage or empty bars on the score, then choose what you would like help with.</div>}
 
-        {log && (
+        {!thinking && log && (
           <>
             <div className="bubble me">{log.task}</div>
             <div className="bubble" data-testid="prof-message">{log.message}</div>

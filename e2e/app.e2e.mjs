@@ -1192,6 +1192,27 @@ await lay.getByRole('button', { name: 'Explain' }).click();
 await lay.waitForFunction(() => window.__reqs.length === 4 && !__model.thinking, null, { timeout: 15000 });
 check('the ambition setting travels with the question', await lay.evaluate(() => window.__reqs[3].ambition === 'adventurous' && window.__reqs[3].history === undefined));
 await lay.evaluate(() => { __model.setAmbition('balanced'); __model.newConversation(); __model.undo(); });
+// ---- a slow question: the question stays visible, progress is shown, and it can be cancelled ----
+await lay.evaluate(() => {
+  __model.select({ staves: [{ part: 'S1', staff: 0 }], fromMeasure: 4, toMeasure: 5 });
+  __model.newConversation();
+  const orig = __model.provider.ask.bind(__model.provider);
+  __model.provider.ask = (r) => new Promise((resolve, reject) => {
+    const t = setTimeout(() => orig(r).then(resolve, reject), 3500);
+    r.signal?.addEventListener('abort', () => { clearTimeout(t); reject(new Error('Cancelled')); });
+  });
+});
+await lay.getByTestId('prof-input').fill('Why does the line leap in bar 5?');
+await lay.getByTestId('prof-input').press('Enter');
+await lay.waitForSelector('[data-testid="thinking"]', { timeout: 5000 });
+check('the question stays visible while Prof works', (await lay.getByTestId('pending-task').textContent()) === 'Why does the line leap in bar 5?');
+check('the panel says what Prof is doing and how long it has taken', (await lay.getByTestId('thinking-note').textContent()).includes('Asking the model') && /\d+s/.test(await lay.getByTestId('thinking').textContent()));
+await lay.waitForTimeout(1300);
+check('the seconds tick up', Number((/(\d+)s/.exec(await lay.getByTestId('thinking').textContent()) ?? [])[1]) >= 1);
+await lay.getByTestId('prof-cancel').click();
+await lay.waitForFunction(() => !__model.thinking, null, { timeout: 5000 });
+check('Cancel stops it, says so, and changes nothing', (await lay.getByTestId('notice').textContent()).includes('Cancelled') && (await lay.evaluate(() => __model.error === null && __model.pendingTask === null)));
+await lay.evaluate(() => { __model.setModelSettings({ kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '', maxTokens: 8000 }); });
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
 await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
 

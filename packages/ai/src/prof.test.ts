@@ -126,3 +126,30 @@ describe('askProf with several regions', () => {
     expect(r.proposals).toHaveLength(1);
   });
 });
+
+describe('progress and cancelling', () => {
+  const good = '#allegro 0.2\nm5\nS1: D5h{-o} F#5h{Glo-}\nm6\nS1: E5h{-ri-} C#5h{-a}';
+  it('says what it is doing as it goes', async () => {
+    const notes: string[] = [];
+    const provider = new ScriptedProvider(() => ({ message: 'ok', options: [{ title: 'Smoother', explanation: '', techniques: [], notation: good }] }));
+    await askProf({ provider, score: choir(), task: 'x', range, nextId: createSequentialIds(9000), onProgress: (n) => notes.push(n) });
+    expect(notes[0]).toBe('Asking the model…');
+    expect(notes.some((n) => /Checking 1 option against the theory rules/.test(n))).toBe(true);
+  });
+
+  it('announces a retry for an option that breaks the checks', async () => {
+    const notes: string[] = [];
+    const bad = '#allegro 0.2\nm5\nS1: D5h{-o} F#5h{Glo-} C5q\nm6\nS1: E5h{-ri-} C#5h{-a}'; // bar 5 is 5 beats
+    const provider = new ScriptedProvider((req) => ({ message: 'ok', options: [{ title: 'Bad', explanation: '', techniques: [], notation: req.errors ? good : bad }] }));
+    await askProf({ provider, score: choir(), task: 'x', range, nextId: createSequentialIds(9000), onProgress: (n) => notes.push(n) });
+    expect(notes.some((n) => /"Bad" broke 1 check: asking again/.test(n))).toBe(true);
+  });
+
+  it('stops when cancelled, without asking again', async () => {
+    const ctrl = new AbortController();
+    const bad = '#allegro 0.2\nm5\nS1: D5h{-o} F#5h{Glo-} C5q\nm6\nS1: E5h{-ri-} C#5h{-a}';
+    const provider = new ScriptedProvider(() => { ctrl.abort(); return { message: 'ok', options: [{ title: 'Bad', explanation: '', techniques: [], notation: bad }] }; });
+    await expect(askProf({ provider, score: choir(), task: 'x', range, nextId: createSequentialIds(9000), signal: ctrl.signal })).rejects.toThrow('Cancelled');
+    expect(provider.requests).toHaveLength(1);
+  });
+});

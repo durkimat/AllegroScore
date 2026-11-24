@@ -20,6 +20,10 @@ export interface AskProfOptions {
    * any option that alters anything else is rejected.
    */
   regions?: ProposalRange[];
+  /** Cancels the question: nothing more is sent and `askProf` throws "Cancelled". */
+  signal?: AbortSignal;
+  /** Called as the work moves along ("Asking the model…", "Checking 3 options…"), so the app can say what is happening during a long wait. */
+  onProgress?: (note: string) => void;
   /** Earlier questions and answers about this passage, so the new question can build on them. */
   history?: HistoryTurn[];
   /** How far from the existing music the options should go. */
@@ -106,8 +110,10 @@ export async function askProf(input: AskProfOptions): Promise<AskProfResult> {
   } catch (e) {
     failure = e;
   }
+  if (opts.signal?.aborted) throw new Error('Cancelled');
   const failed = failure !== undefined || (result !== undefined && result.proposals.length === 0 && result.rejected.length > 0);
   if (tiers && first === 'fast' && quality !== 'quick' && failed) {
+    opts.onProgress?.('The fast model could not make this work: asking the careful model…');
     try {
       const second = await askProfWith(opts, 'strong', 'the fast model could not make this work');
       return { ...second, escalated: true };
@@ -162,6 +168,7 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
       return `Bar ${mi + 1}: ${t.beats}/${t.beatType}, every voice must total exactly ${beats} quarter-note beats`;
     }),
     tier,
+    ...(opts.signal ? { signal: opts.signal } : {}),
     ...(opts.ambition ? { ambition: opts.ambition } : {}),
     ...(opts.history && opts.history.length > 0 ? { history: opts.history } : {}),
     scope: multi
@@ -189,6 +196,7 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
   const withDraft = engine ? { ...base, draft: engine.notation } : base;
 
   let reply: ProfReply;
+  opts.onProgress?.(`Asking the ${opts.provider.tiers === true ? (tier === 'strong' ? 'careful ' : 'fast ') : ''}model…`);
   try {
     reply = await opts.provider.ask(withDraft);
   } catch (e) {
@@ -216,7 +224,9 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
     return { errors: bad.map((p) => p.message), problems: bad, report: reportRules(rules!, added) };
   };
 
+  opts.onProgress?.(`Checking ${reply.options.length} option${reply.options.length === 1 ? '' : 's'} against the theory rules…`);
   for (const option of engineOption ? [engineOption, ...reply.options] : reply.options) {
+    if (opts.signal?.aborted) throw new Error('Cancelled');
     const isEngine = option === engineOption;
     let attempt: ProfOption = option;
     let errors: string[] = [];
@@ -282,6 +292,7 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
       }
       if (isEngine) break;
       if (tries === 0) {
+        opts.onProgress?.(`"${option.title}" broke ${errors.length} check${errors.length === 1 ? '' : 's'}: asking again to fix ${errors.length === 1 ? 'it' : 'them'}…`);
         const retry: ProfReply = await opts.provider.ask({ ...withDraft, errors: annotateDurationErrors(attempt.notation, errors), previous: attempt.notation });
         const fixed = retry.options[0];
         if (!fixed) break;

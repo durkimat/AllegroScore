@@ -182,3 +182,19 @@ describe('a conversation with Prof', () => {
     expect(bodies[0]!.messages).toHaveLength(2);
   });
 });
+
+
+describe('cancelling a question', () => {
+  it('aborts the request, reports Cancelled and does not ask again', async () => {
+    const ctrl = new AbortController();
+    let calls = 0;
+    const f = ((_u: unknown, init: { signal: AbortSignal }) => new Promise((_res, rej) => {
+      calls++;
+      init.signal.addEventListener('abort', () => rej(Object.assign(new Error('aborted'), { name: 'AbortError' })));
+      setTimeout(() => ctrl.abort(), 5);
+    })) as unknown as typeof fetch;
+    const p = new HttpProvider({ baseUrl: 'http://x/v1', apiKey: 'k', model: 'm', fetch: f });
+    await expect(p.ask({ task: 't', notation: 'n', signal: ctrl.signal })).rejects.toThrow('Cancelled');
+    expect(calls).toBe(1);
+  });
+});
