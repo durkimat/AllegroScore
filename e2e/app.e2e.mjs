@@ -95,6 +95,7 @@ await p.getByTestId('pal-delete').click();
 check('delete turns the note into a rest of the same length', JSON.stringify(await bar3()) === JSON.stringify(['R:half', original[1]]), JSON.stringify(await bar3()));
 
 // Note tool: hover shows a ghost with the pitch name; click places a quarter note on the A space.
+await p.waitForFunction(() => __model.player.state === 'stopped', null, { timeout: 10000 }); // picking a note plays it; the score redraws when that ends
 await p.getByTestId('pal-note').click();
 await p.getByTestId('pal-quarter').click();
 pos = await at(2, 0, 3, 'm3-S1-1');
