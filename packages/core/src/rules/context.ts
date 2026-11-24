@@ -48,7 +48,7 @@ function buildLines(score: Score, fromBar: number, toBar: number, starts: number
       const part = partOf.get(v.part);
       if (!part) continue;
       let line = lines.get(key);
-      if (!line) lines.set(key, (line = { key, part: v.part, staffOrder: (staffIndex.get(`${v.part}:${v.staff}`) ?? 0) * 10 + v.voice, type: voiceTypeOf(part), notes: [], polyphonic: false }));
+      if (!line) lines.set(key, (line = { key, part: v.part, staffOrder: (staffIndex.get(`${v.part}:${v.staff}`) ?? 0) * 10 + v.voice, type: voiceTypeOf(part), vocal: ['choir', 'voice'].includes(soundOf({ name: part.name, ...(part.sound ? { sound: part.sound } : {}) })), notes: [], polyphonic: false }));
       let offset = 0;
       for (const e of events) {
         const len = eventTicks(e);
@@ -100,14 +100,20 @@ export function createContext(score: Score, range: RuleRange | undefined, sink: 
   const wanted = range?.staves ? new Set(range.staves.map((s) => s.part)) : undefined;
   const involves = (...keys: string[]) => !wanted || keys.some((k) => wanted.has(parseVoiceKey(k).part));
   const usable = lines.filter((l) => !l.polyphonic && l.notes.length > 0);
-  const outer = usable.length > 1 ? [usable[0]!, usable.at(-1)!] : [];
+  // With two or more sung parts, "the outer voices" are the highest and lowest of those: a piano part doubles and supports the voices.
+  const sung = usable.filter((l) => l.vocal);
+  const outerSet = sung.length >= 2 ? sung : usable;
+  const outer = outerSet.length > 1 ? [outerSet[0]!, outerSet.at(-1)!] : [];
+  // Two lines are compared only if they are independent: not the two staves of one instrument (a piano's hands, an organ's manuals), and not a sung
+  // part against an instrument (an accompaniment doubles the voices on purpose).
+  const independent = (a: Line, b: Line) => !(a.part === b.part && !a.vocal) && a.vocal === b.vocal;
   let pairs: LinePair[] | undefined;
   return {
     score, lines, lo, hi, usable, outer, involves,
     pairs() {
       if (!pairs) {
         pairs = [];
-        for (let i = 0; i < usable.length; i++) for (let j = i + 1; j < usable.length; j++) if (involves(usable[i]!.key, usable[j]!.key)) pairs.push(buildPair(usable[i]!, usable[j]!));
+        for (let i = 0; i < usable.length; i++) for (let j = i + 1; j < usable.length; j++) if (independent(usable[i]!, usable[j]!) && involves(usable[i]!.key, usable[j]!.key)) pairs.push(buildPair(usable[i]!, usable[j]!));
       }
       return pairs;
     },

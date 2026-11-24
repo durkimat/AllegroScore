@@ -35,6 +35,8 @@ Every request carries the **style**, the **checks in force** (with strength and 
 
 Voice-leading and range: parallel fifths/octaves, hidden fifths/octaves (outer voices), voice range, voice spacing, voice crossing, awkward leaps, static line (experimental, level 0).
 
+**Which lines are compared.** The pair rules (parallels, hidden perfects, crossing, spacing, suspension resolution) compare *independent* lines only: the two staves of one instrument (a piano's hands, an organ's manuals) are not compared with each other, and a sung part is not compared with an instrument (an accompaniment doubles and supports the voices on purpose). Two different instruments are still compared with each other, and every pair of sung parts is. "The outer voices" means the highest and lowest sung parts when there are two or more.
+
 Tonal behaviour (added with the key in force at each bar):
 - **Leading tone**: a leading tone that leaps away is flagged. Allowed: up to the tonic, stepping down (passing), ending on it, or an inner voice dropping a third to the dominant. Not applied in modal (Renaissance) music.
 - **Doubled leading tone**: two voices on the leading tone together.

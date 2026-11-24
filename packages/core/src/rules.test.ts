@@ -132,3 +132,35 @@ describe('rule sets and reports', () => {
     expect(reportRules(rs, checkRules(good, rs)).every((r) => r.status === 'pass')).toBe(true);
   });
 });
+
+describe('an accompaniment is not held against the voices', () => {
+  // A piano that doubles the choir an octave apart, with both hands in parallel octaves, is ordinary writing.
+  const withPiano = (body: string, partsExtra: { id: string; name: string; sound: string; staves?: number }[]): Score => {
+    let s = createScore({
+      parts: [
+        { id: 'S', name: 'Soprano', clefs: ['treble'], sound: 'choir' }, { id: 'B', name: 'Bass', clefs: ['bass'], sound: 'choir' },
+        ...partsExtra.map((p) => ({ id: p.id, name: p.name, clefs: p.staves === 2 ? (['treble', 'bass'] as never) : (['treble'] as never), sound: p.sound })),
+      ],
+      measures: 2,
+    }, createSequentialIds());
+    const staves = s.parts.flatMap((p) => p.staves.map((_, i) => ({ part: p.id, staff: i })));
+    const r = applyNotation(s, `#allegro 0.2\n${body}`, { nextId, range: { fromMeasure: 0, toMeasure: 1, staves } });
+    expect(r.errors).toEqual([]);
+    s = applyCommand(s, { type: 'batch', commands: r.commands });
+    return s;
+  };
+
+  it('ignores the piano against the voices, and the piano hands against each other', () => {
+    // S and B are in contrary motion (fine); the piano's right hand doubles S, its left hand doubles B: octaves between the hands and with the voices
+    const s = withPiano('m1\nS: E5h D5h\nB: C3h G2h\nPNO@1: C5h D5h\nPNO@2: C3h D3h\nm2\nS: C5w\nB: C3w\nPNO@1: C5w\nPNO@2: C3w', [{ id: 'PNO', name: 'Piano', sound: 'piano', staves: 2 }]);
+    expect(checkRules(s, only('parallel-perfects'))).toEqual([]);
+    expect(checkRules(s, only('hidden-perfects'))).toEqual([]);
+  });
+
+  it('still finds parallels between two voices, and between two different instruments', () => {
+    const voices = withPiano('m1\nS: C5h D5h\nB: C4h D4h\nPNO: C5h D5h\nm2\nS: C5w\nB: C4w\nPNO: C5w', [{ id: 'PNO', name: 'Piano', sound: 'piano' }]);
+    expect(checkRules(voices, only('parallel-perfects')).some((p) => /parallel octaves/.test(p.message) && /S\/B/.test(p.message))).toBe(true);
+    const duo = withPiano('m1\nS: C5h D5h\nB: C3h D3h\nVLN: C5h D5h\nCLO: C4h D4h\nm2\nS: C5w\nB: C3w\nVLN: C5w\nCLO: C4w', [{ id: 'VLN', name: 'Violin', sound: 'violin' }, { id: 'CLO', name: 'Cello', sound: 'cello' }]);
+    expect(checkRules(duo, only('parallel-perfects')).some((p) => /VLN\/CLO|Violin\/Cello/.test(p.message))).toBe(true);
+  });
+});

@@ -190,7 +190,7 @@ const suspensionResolution: RuleCheck = (ctx, cfg) => {
     return into === 0 || (len % 1920 === 0 && into % (len / 2) === 0);
   };
   for (const pair of ctx.pairs()) {
-    const lowest = ctx.usable.at(-1);
+    const lowest = ctx.outer.at(-1) ?? ctx.usable.at(-1);
     for (const m of pair.moments) {
       if (!m.a || !m.b || m.t < ctx.lo || m.t >= ctx.hi) continue;
       const bar = Math.max(m.a.bar, m.b.bar);

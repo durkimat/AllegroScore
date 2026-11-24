@@ -73,6 +73,8 @@ export interface Line {
   part: string;
   staffOrder: number;
   type: VoiceType | undefined;
+  /** A sung part (choir or solo voice), as opposed to an instrument. */
+  vocal: boolean;
   notes: LineNote[];
   polyphonic: boolean;
 }
@@ -101,9 +103,9 @@ export interface RuleContext {
   hi: number;
   /** Lines suitable for two-voice rules (single notes, no chords). */
   usable: Line[];
-  /** The highest and lowest usable lines, or empty if fewer than two. */
+  /** The highest and lowest lines (of the sung parts, when there are two or more), or empty if fewer than two. */
   outer: Line[];
-  /** Line pairs involving the staves being reported on, built on first use. */
+  /** Pairs of independent lines involving the staves being reported on (not a piano's two hands, not an accompaniment against the voices), built on first use. */
   pairs(): LinePair[];
   /** True if any of these voice keys belongs to a staff being reported on. */
   involves(...keys: string[]): boolean;
