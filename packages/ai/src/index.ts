@@ -1,5 +1,5 @@
 export type { ProfOption, ProfProvider, ProfReply, ProfRequest } from './provider';
-export { askProf, addProposals } from './prof';
+export { askProf, addProposals, boundingRange } from './prof';
 export type { AskProfOptions, AskProfResult, RejectedOption } from './prof';
 export { ScriptedProvider, gloriaDemoProvider } from './scripted';
 export { HttpProvider, UsageMeter, PROF_SYSTEM_PROMPT, NOTATION_GUIDE, buildUserPrompt, extractJson, toReply } from './http';

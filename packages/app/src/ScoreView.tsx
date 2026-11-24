@@ -16,6 +16,8 @@ interface EventBox {
 }
 
 interface Cell {
+  /** Which system (row of staves) of the page this bar is in. */
+  system: number;
   measure: number;
   staffIndex: number;
   staff: StaffRef;
@@ -81,15 +83,16 @@ export function ScoreView({ model }: { model: AppModel }) {
   const wantScroll = useRef(true);
 
   const focus = view === 'focus';
-  const frame = frameFor(displayed, sel, focus);
-  const renderKey = `${focus}|${frame.fromMeasure}|${frame.parts.join(',')}|${focus ? sel.toMeasure + 1 : ''}`;
+  const frameSel = model.regionsBounds;
+  const frame = frameFor(displayed, frameSel, focus);
+  const renderKey = `${focus}|${frame.fromMeasure}|${frame.parts.join(',')}|${focus ? frameSel.toMeasure + 1 : ''}`;
 
   // Render (cached) whenever the displayed score or the view frame changes.
   useEffect(() => {
     let cancelled = false;
     const run = async () => {
       try {
-        const toMeasure = focus ? Math.min(displayed.measures.length - 1, sel.toMeasure + 1) : displayed.measures.length - 1;
+        const toMeasure = focus ? Math.min(displayed.measures.length - 1, frameSel.toMeasure + 1) : displayed.measures.length - 1;
         const result = focus
           ? await model.renderer.render(sliceScore(displayed, { fromMeasure: frame.fromMeasure, toMeasure, parts: frame.parts }), FOCUS_RENDER_OPTIONS)
           : await model.renderer.render(displayed, DEFAULT_RENDER_OPTIONS);
@@ -117,6 +120,7 @@ export function ScoreView({ model }: { model: AppModel }) {
     if (!svg || !margin) return;
 
     const measureEls = [...svg.querySelectorAll('g.measure')];
+    const systemEls = [...svg.querySelectorAll('g.system')];
     cells.current = [];
     measureEls.forEach((m, mi) => {
       const measureIndex = rendered.frame.fromMeasure + mi;
@@ -143,6 +147,7 @@ export function ScoreView({ model }: { model: AppModel }) {
           }
         }
         cells.current.push({
+          system: Math.max(0, systemEls.indexOf(m.closest('g.system') as Element)),
           measure: measureIndex, staffIndex: si, staff,
           x: bb.x, y: bb.y - 120, w: bb.width, h: bb.height + 240,
           bottomLine: lines.length === 5 ? bottom : bb.y + bb.height, spacing, events,
@@ -210,32 +215,49 @@ export function ScoreView({ model }: { model: AppModel }) {
       margin.appendChild(pg);
     }
 
-    const inSel = cells.current.filter(
-      (c) => c.measure >= sel.fromMeasure && c.measure <= sel.toMeasure && sel.staves.some((s) => s.part === c.staff.part && s.staff === c.staff.staff),
-    );
-    if (inSel.length > 0) {
-      const x0 = Math.min(...inSel.map((c) => c.x));
-      const x1 = Math.max(...inSel.map((c) => c.x + c.w));
-      const y0 = Math.min(...inSel.map((c) => c.y));
-      const y1 = Math.max(...inSel.map((c) => c.y + c.h));
-      const g = document.createElementNS(NS, 'g');
-      g.setAttribute('id', 'sel-layer');
-      const r = document.createElementNS(NS, 'rect');
-      r.setAttribute('class', model.selectedEventId && model.tool === 'select' ? 'sel-rect note-picked' : 'sel-rect');
-      Object.entries({ x: x0, y: y0, width: x1 - x0, height: y1 - y0 }).forEach(([k, v]) => r.setAttribute(k, String(v)));
-      g.appendChild(r);
+    // One box per system and run of neighbouring staves, for every selected region (a region that runs over several systems must not
+    // be drawn as one big box that covers the parts in between).
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('id', 'sel-layer');
+    const noteMode = Boolean(model.selectedEventId) && model.tool === 'select';
+    const boxes: SVGRectElement[] = [];
+    model.regions.forEach((region, ri) => {
+      const inSel = cells.current.filter(
+        (c) => c.measure >= region.fromMeasure && c.measure <= region.toMeasure && region.staves.some((x) => x.part === c.staff.part && x.staff === c.staff.staff),
+      );
+      for (const system of [...new Set(inSel.map((c) => c.system))]) {
+        const rows = inSel.filter((c) => c.system === system);
+        const idx = [...new Set(rows.map((c) => c.staffIndex))].sort((x, y) => x - y);
+        const runs: number[][] = [];
+        for (const i of idx) (runs.at(-1)?.at(-1) === i - 1 ? runs.at(-1)! : runs[runs.push([]) - 1]!).push(i);
+        for (const run of runs) {
+          const cs = rows.filter((c) => run.includes(c.staffIndex));
+          const x0 = Math.min(...cs.map((c) => c.x));
+          const x1 = Math.max(...cs.map((c) => c.x + c.w));
+          const y0 = Math.min(...cs.map((c) => c.y));
+          const y1 = Math.max(...cs.map((c) => c.y + c.h));
+          const r = document.createElementNS(NS, 'rect');
+          r.setAttribute('class', `sel-rect${noteMode ? ' note-picked' : ''}${ri < model.regions.length - 1 ? ' earlier' : ''}`);
+          Object.entries({ x: x0, y: y0, width: x1 - x0, height: y1 - y0 }).forEach(([k, v]) => r.setAttribute(k, String(v)));
+          g.appendChild(r);
+          boxes.push(r);
+        }
+      }
+    });
+    if (boxes.length > 0) {
       margin.appendChild(g);
       if (wantScroll.current) {
         wantScroll.current = false;
         const sc = scoreRef.current;
+        const last = boxes.at(-1)!;
         if (sc) {
-          const a = r.getBoundingClientRect();
+          const a = last.getBoundingClientRect();
           const c = sc.getBoundingClientRect();
           sc.scrollTo({ left: Math.max(0, a.left - c.left + sc.scrollLeft - 60), top: Math.max(0, a.top - c.top + sc.scrollTop - 60) });
         }
       }
     }
-  }, [rendered, sel, model.passages, model.passageOverlay, model.proposals.visible, model.selectedEventId, model.rangeEndId, model]);
+  }, [rendered, sel, model.extraRegions, model.passages, model.passageOverlay, model.proposals.visible, model.selectedEventId, model.rangeEndId, model]);
 
   useEffect(() => {
     wantScroll.current = true;
@@ -369,6 +391,7 @@ export function ScoreView({ model }: { model: AppModel }) {
 
   function onClick(e: React.MouseEvent) {
     clearGhost();
+    if (justDragged.current) return; // this click is the end of a drag-select
     if (model.tool === 'note' || model.tool === 'rest') {
       const t = entryTarget(e);
       if (t) model.placeAt(t);
@@ -404,6 +427,11 @@ export function ScoreView({ model }: { model: AppModel }) {
       const near = hit.cell.events.filter((x) => Math.abs(x.cx - p.x) <= x.halfW).sort((a, b) => Math.abs(a.cx - p.x) - Math.abs(b.cx - p.x))[0];
       picked = near?.id ?? null;
     }
+    if (e.ctrlKey || e.metaKey) {
+      // Ctrl-click adds this bar and staff as another region to work on.
+      model.addRegion({ staves: [hit.cell.staff], fromMeasure: hit.cell.measure, toMeasure: hit.cell.measure });
+      return;
+    }
     if (e.shiftKey && picked && model.selectedEventId) {
       model.extendEventRange(picked);
       return;
@@ -419,6 +447,63 @@ export function ScoreView({ model }: { model: AppModel }) {
     } else {
       model.select({ staves: [c.staff], fromMeasure: c.measure, toMeasure: c.measure });
       if (picked) model.selectEvent(picked); // select() clears nothing about notes, but keep it explicit (the sound already played above)
+    }
+  }
+
+  // Drag a box on empty paper to select what it touches; Ctrl-drag adds another region. (Starting on a note does not start a box.)
+  const drag = useRef<{ x: number; y: number; ctrl: boolean; active: boolean } | null>(null);
+  const justDragged = useRef(false);
+  const [box, setBox] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
+
+  function isNote(target: EventTarget | null): boolean {
+    const owned = new Set<string>();
+    for (const cell of cells.current) for (const ev of cell.events) owned.add(ev.id);
+    for (let el = target as Element | null; el && el !== sheetRef.current; el = el.parentElement) if (el.id && owned.has(el.id)) return true;
+    return false;
+  }
+  function boxFrom(e: { clientX: number; clientY: number }, d: { x: number; y: number }) {
+    const sc = scoreRef.current!;
+    const r = sc.getBoundingClientRect();
+    return {
+      left: Math.min(d.x, e.clientX) - r.left + sc.scrollLeft,
+      top: Math.min(d.y, e.clientY) - r.top + sc.scrollTop,
+      width: Math.abs(e.clientX - d.x),
+      height: Math.abs(e.clientY - d.y),
+    };
+  }
+  function onPointerDown(e: React.PointerEvent) {
+    if (model.tool !== 'select' || e.button !== 0 || !e.isPrimary || e.pointerType === 'touch' || isNote(e.target)) return;
+    drag.current = { x: e.clientX, y: e.clientY, ctrl: e.ctrlKey || e.metaKey, active: false };
+  }
+  function onPointerMove(e: React.PointerEvent) {
+    const d = drag.current;
+    if (!d) return;
+    if (!d.active) {
+      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return;
+      d.active = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    setBox(boxFrom(e, d));
+  }
+  function onPointerUp(e: React.PointerEvent) {
+    const d = drag.current;
+    drag.current = null;
+    if (!d?.active || !rendered) return;
+    setBox(null);
+    justDragged.current = true;
+    setTimeout(() => { justDragged.current = false; }, 0); // the click that follows this release is not a click on the score
+    const p0 = pointOf({ clientX: d.x, clientY: d.y });
+    const p1 = pointOf(e);
+    if (!p0 || !p1) return;
+    const [x0, x1, y0, y1] = [Math.min(p0.x, p1.x), Math.max(p0.x, p1.x), Math.min(p0.y, p1.y), Math.max(p0.y, p1.y)];
+    const hit = cells.current.filter((c) => c.x < x1 && c.x + c.w > x0 && c.y < y1 && c.y + c.h > y0);
+    if (hit.length === 0) return;
+    const staves = rendered.frame.staves.filter((o) => hit.some((c) => c.staff.part === o.part && c.staff.staff === o.staff));
+    const region = { staves, fromMeasure: Math.min(...hit.map((c) => c.measure)), toMeasure: Math.max(...hit.map((c) => c.measure)) };
+    if (d.ctrl) model.addRegion(region);
+    else {
+      model.selectEvent(null);
+      model.select(region);
     }
   }
 
@@ -453,7 +538,8 @@ export function ScoreView({ model }: { model: AppModel }) {
     <div className="score" ref={scoreRef} data-testid="score" data-tool={model.tool}>
       {error && <div className="render-error">Could not render: {error}</div>}
       {!rendered && !error && <div className="loading">Laying out the score…</div>}
-      <div className="sheet" ref={sheetRef} onClick={onClick} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} style={{ '--zoom': model.zoom } as React.CSSProperties} />
+      <div className="sheet" ref={sheetRef} onClick={onClick} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} style={{ '--zoom': model.zoom } as React.CSSProperties} />
+      {box && <div className="marquee" data-testid="marquee" style={{ left: box.left, top: box.top, width: box.width, height: box.height }} />}
       {lyricBox && (
         <div className="lyric-editor" style={{ left: lyricBox.left, top: lyricBox.top }}>
           <input

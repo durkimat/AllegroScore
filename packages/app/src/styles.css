@@ -248,3 +248,14 @@ header { overflow: visible; }
 header.compact .full-only { display: none; }
 header.compact .title { display: none; }
 @media (min-width: 701px) { header.compact { min-height: 36px; padding-top: 2px; padding-bottom: 2px; } }
+
+/* ---- Select / Write mode switch ---- */
+.palette .mode { flex-basis: 100%; display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 2px; }
+.palette .mode button { flex: 1; width: auto; height: 28px; border: 0; border-radius: 0; font-size: 12px; font-weight: 600; background: #fff; }
+.palette .mode button + button { border-left: 1px solid var(--line); }
+.palette .mode button.on { background: var(--ink); color: #fff; }
+@media (max-width: 700px) { .palette .mode { flex-basis: auto; } .palette .mode button { width: 56px; height: 40px; } }
+
+/* ---- several regions and drag-select ---- */
+.sel-rect.earlier { fill: rgba(59,91,219,.12); stroke-dasharray: 60 40; }
+.marquee { position: absolute; z-index: 6; border: 1.5px dashed var(--accent); background: rgba(59,91,219,.10); pointer-events: none; border-radius: 3px; }

@@ -15,6 +15,11 @@ export interface AskProfOptions {
   score: Score;
   task: string;
   range: ProposalRange;
+  /**
+   * Several separate regions to work on (all of them are "the selection"). `range` is then their bounding box; Prof is told which places it may change and
+   * any option that alters anything else is rejected.
+   */
+  regions?: ProposalRange[];
   /** Bars of read-only context to include before and after the selection. */
   contextBars?: number;
   nextId: IdGenerator;
@@ -68,7 +73,22 @@ const key = (p: Problem) => `${p.code}|${p.message}`;
  * the notation must parse and fit the range and bar lengths; the voice-leading rules must find no new errors; citations must exist.
  * Options that fail get exactly one retry with the complaints; if they still fail they are reported, never shown as proposals.
  */
-export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
+/** The smallest rectangle (bars and staves, staves in score order) that holds every region. */
+export function boundingRange(score: Score, regions: ProposalRange[]): ProposalRange {
+  const order = score.parts.flatMap((p) => p.staves.map((_, i) => ({ part: p.id, staff: i })));
+  const used = order.filter((o) => regions.some((r) => r.staves.some((s) => s.part === o.part && s.staff === o.staff)));
+  return { fromMeasure: Math.min(...regions.map((r) => r.fromMeasure)), toMeasure: Math.max(...regions.map((r) => r.toMeasure)), staves: used };
+}
+
+const regionText = (score: Score, r: ProposalRange): string => {
+  const names = r.staves.map((s) => score.parts.find((p) => p.id === s.part)?.name ?? s.part);
+  const who = names.length === 1 ? names[0] : `${names[0]} to ${names.at(-1)}`;
+  return `${who}, ${r.fromMeasure === r.toMeasure ? `bar ${r.fromMeasure + 1}` : `bars ${r.fromMeasure + 1}-${r.toMeasure + 1}`}`;
+};
+
+export async function askProf(input: AskProfOptions): Promise<AskProfResult> {
+  const multi = input.regions !== undefined && input.regions.length > 1;
+  const opts: AskProfOptions = multi ? { ...input, range: boundingRange(input.score, input.regions!) } : input;
   const { score, range } = opts;
   const quality = opts.quality ?? 'auto';
   const empty = selectionEvents(score, { staves: range.staves, fromMeasure: range.fromMeasure, toMeasure: range.toMeasure }).length === 0;
@@ -98,6 +118,7 @@ export async function askProf(opts: AskProfOptions): Promise<AskProfResult> {
 
 async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string): Promise<AskProfResult> {
   const { score, range } = opts;
+  const multi = opts.regions !== undefined && opts.regions.length > 1;
   const settings = opts.settings;
   const rules: RuleSet | undefined = settings ? undefined : opts.resolved?.ruleSet ?? opts.rules;
   const ctx = opts.contextBars ?? 2;
@@ -137,7 +158,9 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
       return `Bar ${mi + 1}: ${t.beats}/${t.beatType}, every voice must total exactly ${beats} quarter-note beats`;
     }),
     tier,
-    scope: `Change only bars ${range.fromMeasure + 1}${range.toMeasure > range.fromMeasure ? `-${range.toMeasure + 1}` : ''}. Any other bars shown are read-only context.`,
+    scope: multi
+      ? `Change only these places: ${opts.regions!.map((r) => regionText(score, r)).join('; ')}. Everything else shown is read-only context: if you write it out, copy it exactly. Treat the places as parts of one piece of music, not as separate exercises.`
+      : `Change only bars ${range.fromMeasure + 1}${range.toMeasure > range.fromMeasure ? `-${range.toMeasure + 1}` : ''}. Any other bars shown are read-only context.`,
     ...(styleText && grounded ? { style: styleText } : {}),
     ...(analysis ? { analysis: analysisToPrompt(analysis, partName) } : {}),
     ...(techniques ? { techniques } : {}),
@@ -146,7 +169,7 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
   };
 
   // The engine's own harmonisation (no AI): offered as an option and also given to the model as a draft to improve on.
-  const harmRequest = grounded && /harmoni[sz]e/i.test(opts.task) ? harmonisationFor(score, { fromMeasure: range.fromMeasure, toMeasure: range.toMeasure, staves: range.staves }) : undefined;
+  const harmRequest = grounded && !multi && /harmoni[sz]e/i.test(opts.task) ? harmonisationFor(score, { fromMeasure: range.fromMeasure, toMeasure: range.toMeasure, staves: range.staves }) : undefined;
   const harmResult = harmRequest ? harmonise(score, harmRequest) : undefined;
   const engine = harmResult && 'notation' in harmResult ? harmResult : undefined;
   const engineOption: ProfOption | undefined = engine
@@ -192,13 +215,13 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
     let attempt: ProfOption = option;
     let errors: string[] = [];
     for (let tries = 0; tries < (isEngine ? 1 : 2); tries++) {
-      const r = applyNotation(score, attempt.notation, { nextId: opts.nextId, range, ...(opts.validation ? { validation: opts.validation } : {}) });
+      const r = applyNotation(score, attempt.notation, { nextId: opts.nextId, range, ...(multi ? { regions: opts.regions! } : {}), ...(opts.validation ? { validation: opts.validation } : {}) });
       errors = r.errors;
       let padNote = '';
       // A bar that is merely too short can be completed with silence without a second trip to the model.
       const padded = errors.length > 0 ? padShortBars(attempt.notation, errors) : undefined;
       if (padded) {
-        const r2 = applyNotation(score, padded.notation, { nextId: opts.nextId, range, ...(opts.validation ? { validation: opts.validation } : {}) });
+        const r2 = applyNotation(score, padded.notation, { nextId: opts.nextId, range, ...(multi ? { regions: opts.regions! } : {}), ...(opts.validation ? { validation: opts.validation } : {}) });
         if (r2.errors.length === 0) {
           Object.assign(r, r2);
           errors = [];

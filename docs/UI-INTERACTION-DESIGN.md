@@ -21,8 +21,11 @@ Status: decisions agreed on 2026-11-24; the keyboard scheme is a proposal to agr
 - **Live loop** (top bar, next to playback): plays the selected bars round and round. Edits make no tone; they are heard as the loop comes round (the player hands the edited version over without stopping; notes already handed to the audio engine, about 0.2 s ahead, finish as they were). Tempo changes restart it; Stop ends it. Starting it again takes the bars from the current selection.
 - **Collapsible top bar:** the chevron at the right collapses it to the playback controls, Live loop and Hear edits; the choice is remembered.
 
+- **Select / Write** switch at the top of the tools panel (N toggles, Esc returns to Select). The old Edit tab is now **Arrange**.
+- **Several regions:** drag a box on empty paper to select what it touches; Ctrl-drag or Ctrl-click adds another region. Each region is drawn as one box per system and run of staves (a region over several systems no longer draws one big box over the parts in between). Prof shows a chip per region and works on all of them: it gets the bounding box as context, is told exactly which places it may change, and any option that alters anything else is rejected (`applyNotation` `regions`). The engine's own harmonisation is not offered for several regions. Copy, cut, paste, transpose and Play selection still use the most recent region only.
+
 ## Not built yet
-Several regions and marquee selection, dragging notes, the Select/Write mode switch, cut/paste of notes, part popovers, Prof working from every region.
+Dragging notes with the mouse, cut/paste of individual notes, part popovers on the score, copy/cut/paste/transpose across several regions, and note-level (not bar-level) box selection.
 
 ## Keyboard scheme (built)
 Plain arrows move through the score, Shift grows the selection, Ctrl edits. Active in Select mode.

@@ -804,7 +804,7 @@ await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-6-phone-entr
 const lay = await open({ viewport: { width: 1440, height: 800 } });
 await lay.waitForSelector('.sheet svg', { timeout: 30000 });
 const wOf = (sel) => lay.evaluate((q) => document.querySelector(q).getBoundingClientRect().width, sel);
-check('tools panel shows what each tab is for', (await lay.locator('.palette .tabcap').first().isVisible()) && (await lay.locator('.palette .tabcap').first().textContent()).includes('Pick a tool'));
+check('tools panel shows what each tab is for', (await lay.locator('.palette .tabcap').first().isVisible()) && (await lay.locator('.palette .tabcap').first().textContent()).includes('Select picks and edits'));
 check('tool groups carry headings', (await lay.locator('.palette .grp span').first().isVisible()));
 const w0 = await wOf('.palette');
 const splitA = await lay.getByTestId('split-palette').boundingBox();
@@ -922,6 +922,43 @@ check('and expands again', await lay.getByTestId('file-new').isVisible());
 await lay.getByTestId('stop').click();
 check('Stop ends the live loop', await lay.evaluate(() => __model.loopEdit === null && __model.player.state === 'stopped'));
 check('and picking a note is heard again afterwards', await lay.evaluate((id) => { __model.selectEvent(id, true); return __model.lastAudition !== null; }, firstId));
+// ---- Select / Write mode, drag-select, several regions ----
+await lay.evaluate(() => { __model.selectEvent(null); __model.setTool('select'); });
+await lay.getByTestId('mode-write').click();
+check('Write mode switches to note entry', await lay.evaluate(() => __model.tool === 'note'));
+await lay.keyboard.press('Escape');
+check('Esc returns to Select mode', await lay.evaluate(() => __model.tool === 'select'));
+await lay.keyboard.press('n');
+check('N switches to Write', await lay.evaluate(() => __model.tool === 'note'));
+await lay.keyboard.press('n');
+check('and back to Select', await lay.evaluate(() => __model.tool === 'select'));
+const staffRect = (bar, staff) => lay.evaluate(({ bar, staff }) => { const st = document.querySelectorAll('.sheet g.measure')[bar].querySelectorAll(':scope > g.staff')[staff]; const r = st.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; }, { bar, staff });
+const drag = async (a, b, ctrl = false) => { if (ctrl) await lay.keyboard.down('Control'); await lay.mouse.move(a.x, a.y); await lay.mouse.down(); await lay.mouse.move((a.x + b.x) / 2, (a.y + b.y) / 2, { steps: 4 }); await lay.mouse.move(b.x, b.y, { steps: 4 }); await lay.mouse.up(); if (ctrl) await lay.keyboard.up('Control'); };
+const r23a = await staffRect(1, 0), r23b = await staffRect(2, 1);
+await drag({ x: r23a.l + 3, y: r23a.t + 1 }, { x: r23b.r - 3, y: r23b.b - 1 });
+check('dragging a box on the paper selects the bars and staves it touches', await lay.evaluate(() => __model.selection.fromMeasure === 1 && __model.selection.toMeasure === 2 && __model.selection.staves.map((x) => x.part).join() === 'S1,S2' && __model.regions.length === 1));
+await lay.waitForTimeout(100);
+check('and the box does not select text or start a note edit', await lay.evaluate(() => window.getSelection().toString() === '' && __model.selectedEventId === null));
+const r5 = await staffRect(4, 3);
+await drag({ x: r5.l + 3, y: r5.t + 1 }, { x: r5.r - 3, y: r5.b - 1 }, true);
+check('Ctrl-drag adds a second region and keeps the first', await lay.evaluate(() => __model.regions.length === 2 && __model.regions[0].fromMeasure === 1 && __model.selection.staves[0].part === 'A2' && __model.selection.fromMeasure === 4));
+await lay.waitForTimeout(100);
+check('both regions are drawn, the older one fainter', (await lay.locator('.sel-rect').count()) >= 2 && (await lay.locator('.sel-rect.earlier').count()) >= 1);
+check('Prof shows a chip for each region and says it works on all of them', (await lay.getByTestId('selection-chip-0').textContent()).includes('Soprano 1 – Soprano 2') && (await lay.getByTestId('selection-chip').textContent()).includes('Alto 2') && (await lay.getByTestId('prof').textContent()).includes('2 regions'));
+const r2 = await staffRect(6, 0);
+await lay.keyboard.down('Control'); await lay.mouse.click((r2.l + r2.r) / 2, r2.t + 2); await lay.keyboard.up('Control');
+check('Ctrl-click adds a bar and staff as a third region', await lay.evaluate(() => __model.regions.length === 3));
+await lay.mouse.click((r2.l + r2.r) / 2, r2.t + 2);
+check('a plain click goes back to a single selection', await lay.evaluate(() => __model.regions.length === 1));
+// a selection that runs over two systems is drawn per system, not as one box over the parts in between
+await lay.evaluate(() => { __model.selectEvent(null); __model.select({ staves: [{ part: 'A1', staff: 0 }], fromMeasure: 0, toMeasure: 7 }); });
+await lay.waitForTimeout(300);
+check('a selection over two systems is drawn as one box per system, only as tall as its own staff', await lay.evaluate(() => {
+  const boxes = [...document.querySelectorAll('.sel-rect')].map((e) => e.getBoundingClientRect());
+  const staff = document.querySelectorAll('.sheet g.measure')[0].querySelectorAll(':scope > g.staff')[2].getBoundingClientRect();
+  return boxes.length === 2 && boxes.every((b) => b.height < staff.height * 3);
+}));
+check('Select all selects every staff and bar as one region', await lay.evaluate(() => { __model.selectAll(); return __model.regions.length === 1 && __model.selection.staves.length >= 9; }));
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
 await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
 

@@ -13,10 +13,13 @@ const ACTIONS = ['Rework this', 'Harmonise', 'Fill empty bars', 'Explain', 'Chec
 export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () => void }) {
   const [text, setText] = useState('');
   const { selection: sel, log, thinking, error, level } = model;
-  const names = sel.staves.map((s) => model.doc.score.parts.find((p) => p.id === s.part)!.name);
-  const partLabel = names.length === 1 ? names[0] : `${names[0]} – ${names.at(-1)}`;
-  const bars = sel.fromMeasure === sel.toMeasure ? `bar ${sel.fromMeasure + 1}` : `bars ${sel.fromMeasure + 1}–${sel.toMeasure + 1}`;
-  const empty = selectionEvents(model.doc.score, sel).length === 0;
+  const label = (r: typeof sel) => {
+    const names = r.staves.map((st) => model.doc.score.parts.find((p) => p.id === st.part)!.name);
+    const who = names.length === 1 ? names[0] : `${names[0]} – ${names.at(-1)}`;
+    return `${who} · ${r.fromMeasure === r.toMeasure ? `bar ${r.fromMeasure + 1}` : `bars ${r.fromMeasure + 1}–${r.toMeasure + 1}`}`;
+  };
+  const regions = model.regions;
+  const empty = regions.every((r) => selectionEvents(model.doc.score, r).length === 0);
 
   const submit = () => {
     const t = text.trim();
@@ -43,8 +46,10 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
 
       <div className="prof-body">
         <div>
-          <span className="chip" data-testid="selection-chip">{partLabel} · {bars}</span>{' '}
-          <span className="muted">{empty ? 'empty bars' : 'existing music'}</span>
+          {regions.map((r, i) => (
+            <span key={i}><span className="chip" data-testid={i === regions.length - 1 ? 'selection-chip' : `selection-chip-${i}`}>{label(r)}</span>{' '}</span>
+          ))}
+          <span className="muted">{regions.length > 1 ? `${regions.length} regions: Prof works on all of them` : empty ? 'empty bars' : 'existing music'}</span>
         </div>
         <div>
           <button className="chip link" data-testid="style-chip" title="Change the style or which theory checks are used" onClick={() => model.openDialog('checks')}>Style: {styleInfo(styleAt(model.doc.score, sel.fromMeasure, sel.staves).style)?.name} · Checks…</button>
@@ -64,7 +69,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           ))}
         </div>
 
-        {thinking && <div className="bubble muted">Prof is thinking about {partLabel}, {bars}…</div>}
+        {thinking && <div className="bubble muted">Prof is thinking about {regions.length > 1 ? `${regions.length} regions` : label(sel)}…</div>}
         {error && <div className="bubble error">{error}</div>}
         {!thinking && !log && !error && <div className="bubble">Select a passage or empty bars on the score, then choose what you would like help with.</div>}
 

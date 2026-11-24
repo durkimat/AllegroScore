@@ -130,6 +130,8 @@ export class AppModel {
   #fixedProvider = false;
   readonly nextId = createRandomIds();
   selection!: Selection;
+  /** Other regions selected at the same time (Ctrl-click or Ctrl-drag adds one); `selection` is the most recent. Prof works from all of them. */
+  extraRegions: Selection[] = [];
   view: ViewMode = typeof window !== 'undefined' && window.innerWidth <= 700 ? 'focus' : 'full';
   level: Level = 'learn';
   thinking = false;
@@ -186,6 +188,7 @@ export class AppModel {
     // The demo choir opens with Soprano 1, bars 5-6 selected (where the demo Prof has an answer).
     if (score.parts.some((p) => p.id === 'S1') && score.measures.length >= 6 && score.title === 'Gloria (draft)') {
       this.selection = { staves: [{ part: 'S1', staff: 0 }], fromMeasure: 4, toMeasure: 5 };
+      this.extraRegions = [];
     }
   }
 
@@ -205,6 +208,7 @@ export class AppModel {
       this.proposals.subscribe(() => this.#bump()),
     ];
     this.selection = { staves: [staffList(score)[0]!], fromMeasure: 0, toMeasure: 0 };
+    this.extraRegions = [];
     this.selectedEventId = null;
     this.rangeEndId = null;
     this.lyricEditId = null;
@@ -629,6 +633,7 @@ export class AppModel {
       const all = staffList(this.doc.score);
       if (!this.selection.staves.every((s) => all.some((a) => a.part === s.part && a.staff === s.staff))) {
         this.selection = { staves: [all[0]!], fromMeasure: this.selection.fromMeasure, toMeasure: this.selection.toMeasure };
+        this.extraRegions = [];
       }
       this.selectedEventId = null;
     });
@@ -654,6 +659,34 @@ export class AppModel {
 
   select(sel: Selection): void {
     this.selection = normalizeSelection(this.doc.score, sel);
+    this.extraRegions = [];
+    this.proposals.clear();
+    this.log = null;
+    this.error = null;
+    this.#bump();
+  }
+  /** Every selected region, oldest first; the last one is `selection`. */
+  get regions(): Selection[] {
+    return [...this.extraRegions, this.selection];
+  }
+  /** The bars and staves that hold every region (what the Focus view shows). */
+  get regionsBounds(): Selection {
+    const all = this.regions;
+    if (all.length === 1) return this.selection;
+    const order = staffOrder(this.doc.score);
+    const staves = order.filter((o) => all.some((r) => r.staves.some((x) => x.part === o.part && x.staff === o.staff)));
+    return { staves, fromMeasure: Math.min(...all.map((r) => r.fromMeasure)), toMeasure: Math.max(...all.map((r) => r.toMeasure)) };
+  }
+  /** Adds a region to the selection (Ctrl-click, Ctrl-drag). A region already selected is not added twice. */
+  addRegion(sel: Selection): void {
+    const next = normalizeSelection(this.doc.score, sel);
+    const same = (a: Selection, b: Selection) => a.fromMeasure === b.fromMeasure && a.toMeasure === b.toMeasure && a.staves.length === b.staves.length && a.staves.every((x) => b.staves.some((y) => y.part === x.part && y.staff === x.staff));
+    if (this.regions.some((r) => same(r, next))) return;
+    const earlier = this.regions;
+    this.selection = next;
+    this.extraRegions = earlier;
+    this.selectedEventId = null;
+    this.rangeEndId = null;
     this.proposals.clear();
     this.log = null;
     this.error = null;
@@ -1101,6 +1134,7 @@ export class AppModel {
       const at = staffList(this.doc.score);
       const start = at.findIndex((s) => s.part === first.part && s.staff === first.staff);
       this.selection = { staves: at.slice(start, start + clip.staves.length), fromMeasure: target.measure, toMeasure: target.measure + clip.barLengths.length - 1 };
+      this.extraRegions = [];
       this.selectedEventId = null;
     });
   }
@@ -1124,6 +1158,7 @@ export class AppModel {
       this.doc.execute(insertBarsAt(this.doc.score, at, 1, this.nextId));
       const m = where === 'before' ? this.selection.fromMeasure : this.selection.toMeasure + 1;
       this.selection = { staves: this.selection.staves, fromMeasure: m, toMeasure: m };
+      this.extraRegions = [];
     });
   }
   /** Deletes the selected bars (not allowed if it would remove them all). */
@@ -1135,6 +1170,7 @@ export class AppModel {
       const last = this.doc.score.measures.length - 1;
       const m = Math.min(fromMeasure, last);
       this.selection = { staves: this.selection.staves, fromMeasure: m, toMeasure: m };
+      this.extraRegions = [];
       this.selectedEventId = null;
     });
   }
@@ -1210,6 +1246,7 @@ export class AppModel {
         score: this.doc.score,
         task,
         range: { fromMeasure: sel.fromMeasure, toMeasure: sel.toMeasure, staves: sel.staves },
+        ...(this.regions.length > 1 ? { regions: this.regions.map((r) => ({ fromMeasure: r.fromMeasure, toMeasure: r.toMeasure, staves: r.staves })) } : {}),
         nextId: this.nextId,
         // The checks that apply to this score's style, at the trust level the user has chosen.
         settings: this.ruleSettings,

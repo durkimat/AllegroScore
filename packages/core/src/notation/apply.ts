@@ -23,6 +23,11 @@ export interface ApplyNotationOptions {
   nextId: IdGenerator;
   /** The range the AI was allowed to change (0-based inclusive measures, and which staves). Anything outside is an error. */
   range: { fromMeasure: number; toMeasure: number; staves: StaffRef[] };
+  /**
+   * When the selection is several separate regions, `range` is their bounding box and this lists the regions. A bar and staff outside every region
+   * may be written out unchanged (so the AI can show context) but any difference there is an error.
+   */
+  regions?: { fromMeasure: number; toMeasure: number; staves: StaffRef[] }[];
   validation?: ValidationOptions;
 }
 
@@ -102,6 +107,13 @@ export function applyNotation(score: Score, text: string, options: ApplyNotation
         continue;
       }
       const key = voiceKey({ ...resolved.staff, voice: resolved.voice });
+      if (options.regions && !options.regions.some((r) => mi >= r.fromMeasure && mi <= r.toMeasure && r.staves.some((x) => x.part === resolved.staff.part && x.staff === resolved.staff.staff))) {
+        const here = measure.voices[key] ?? [];
+        if (here.length !== nv.events.length || here.some((o, i) => !sameContent(nv.events[i]!, o))) {
+          errors.push(`m${nm.number} ${nv.label}: this bar and staff are outside the regions you may change; leave it exactly as it is`);
+        }
+        continue;
+      }
       if (seen.has(`${mi}|${key}`)) {
         errors.push(`m${nm.number} ${nv.label}: written more than once`);
         continue;

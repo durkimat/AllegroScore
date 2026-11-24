@@ -45,12 +45,16 @@ export function Palette({ model }: { model: AppModel }) {
 
   return (
     <nav className="palette" aria-label="Note entry">
+      <div className="mode" role="group" aria-label="Mode" title="Select: pick, move and edit what is there. Write: enter new notes and rests (N switches, Esc returns to Select).">
+        <button className={model.tool === 'select' ? 'on' : ''} data-testid="mode-select" aria-pressed={model.tool === 'select'} onClick={() => model.setTool('select')}>Select</button>
+        <button className={model.tool !== 'select' ? 'on' : ''} data-testid="mode-write" aria-pressed={model.tool !== 'select'} onClick={() => model.tool === 'select' && model.setTool('note')}>Write</button>
+      </div>
       <div className="tabs" role="tablist">
         <button role="tab" aria-selected={tab === 'notes'} className={tab === 'notes' ? 'on' : ''} data-testid="pal-tab-notes" onClick={() => setTab('notes')}>Notes</button>
         <button role="tab" aria-selected={tab === 'marks'} className={tab === 'marks' ? 'on' : ''} data-testid="pal-tab-marks" onClick={() => setTab('marks')}>Marks</button>
-        <button role="tab" aria-selected={tab === 'edit'} className={tab === 'edit' ? 'on' : ''} data-testid="pal-tab-edit" onClick={() => setTab('edit')}>Edit</button>
+        <button role="tab" aria-selected={tab === 'edit'} className={tab === 'edit' ? 'on' : ''} data-testid="pal-tab-edit" onClick={() => setTab('edit')}>Arrange</button>
       </div>
-      <p className="tabcap">{tab === 'notes' ? 'Pick a tool, then click the score. Select picks notes and bars.' : tab === 'marks' ? 'Added to the selected note. Select a note first.' : 'Acts on the selected bars.'}</p>
+      <p className="tabcap">{tab === 'notes' ? 'Select picks and edits what is there; Write enters new notes. Choose a tool, then click the score.' : tab === 'marks' ? 'Added to the selected note. Select a note first.' : 'Acts on the selected bars: copy, paste, transpose, add or remove bars.'}</p>
       {tab === 'notes' && <>
       {grp('Tools')}
       {tool('select', 'Select', ICON.select)}

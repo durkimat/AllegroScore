@@ -80,3 +80,49 @@ describe('askProf retry loop', () => {
     expect(r.rejected[0]!.errors).toEqual(['m1: outside the selected range m5-m6; do not change other bars']);
   });
 });
+
+describe('askProf with several regions', () => {
+  // Soprano 1 bar 5 and Alto 1 bar 6 are two separate places to work on; everything else is context.
+  const regions = [
+    { fromMeasure: 4, toMeasure: 4, staves: [{ part: 'S1', staff: 0 }] },
+    { fromMeasure: 5, toMeasure: 5, staves: [{ part: 'A1', staff: 0 }] },
+  ];
+  const s = choir();
+  const lineOf = (notation: string, bar: number, label: string) => notation.split(/\n(?=m\d+\n)/).find((b) => b.startsWith(`m${bar}\n`))?.split('\n').find((l) => l.startsWith(`${label}:`)) ?? '';
+
+  it('is told every place it may change and sends the bounding box as context', async () => {
+    const provider = new ScriptedProvider(() => ({ message: 'ok', options: [] }));
+    await askProf({ provider, score: s, task: 'make these more singable', range: regions[0]!, regions, nextId: createSequentialIds(9000) });
+    const req = provider.requests[0]!;
+    expect(req.scope).toMatch(/Change only these places: .*bar 5.*bar 6/);
+    expect(req.notation).toContain('S1:');
+    expect(req.notation).toContain('A1:');
+    expect(req.notation).not.toContain('T1:'); // staves that are in no region stay out of the context
+  });
+
+  it('accepts an option that changes only the regions, with the bounding box as the proposal range', async () => {
+    const provider = new ScriptedProvider(() => ({ message: 'ok', options: [{ title: 'Both', explanation: '', techniques: [], notation: '#allegro 0.2\nm5\nS1: D5h F#5h\nm6\nA1: A4h E4h' }] }));
+    const r = await askProf({ provider, score: s, task: 'x', range: regions[0]!, regions, nextId: createSequentialIds(9000) });
+    expect(r.rejected).toEqual([]);
+    expect(r.proposals).toHaveLength(1);
+    expect(r.proposals[0]!.range).toEqual({ fromMeasure: 4, toMeasure: 5, staves: [{ part: 'S1', staff: 0 }, { part: 'A1', staff: 0 }] });
+  });
+
+  it('rejects an option that changes a bar or staff outside the regions, and says where', async () => {
+    const provider = new ScriptedProvider(() => ({ message: 'ok', options: [{ title: 'Too much', explanation: '', techniques: [], notation: '#allegro 0.2\nm5\nS1: D5h F#5h\nA1: C5w' }] })); // A1 bar 5 is not a region
+    const r = await askProf({ provider, score: s, task: 'x', range: regions[0]!, regions, nextId: createSequentialIds(9000) });
+    expect(r.proposals).toEqual([]);
+    expect(r.rejected[0]!.errors.join(' ')).toMatch(/m5 A1: this bar and staff are outside the regions/);
+  });
+
+  it('lets unchanged context be written out', async () => {
+    const provider = new ScriptedProvider((req) => ({
+      message: 'ok',
+      options: [{ title: 'With context', explanation: '', techniques: [], notation: `#allegro 0.2\nm5\nS1: D5h F#5h\n${lineOf(req.notation, 5, 'A1')}\nm6\nA1: A4h E4h` }],
+    }));
+    const r = await askProf({ provider, score: s, task: 'x', range: regions[0]!, regions, nextId: createSequentialIds(9000) });
+    expect(lineOf(provider.requests[0]!.notation, 5, 'A1')).toMatch(/^A1:/);
+    expect(r.rejected).toEqual([]);
+    expect(r.proposals).toHaveLength(1);
+  });
+});
