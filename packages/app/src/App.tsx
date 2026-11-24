@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Dialogs } from './Dialogs';
 import { Palette } from './Palette';
+import { PartMenu } from './PartMenu';
 import { ProfPanel } from './ProfPanel';
 import { ScoreView } from './ScoreView';
 import { TopBar } from './TopBar';
@@ -82,6 +83,7 @@ export function App({ model }: { model: AppModel }) {
         <Palette model={model} />
         <Splitter pane="palette" container={mainRef} widths={panes} onChange={setPanes} onAuto={fitPalette} />
         <Dialogs model={model} />
+        <PartMenu model={model} />
         <ScoreView model={model} />
         <Splitter pane="prof" container={mainRef} widths={panes} onChange={setPanes} />
         <div className={`prof-wrap ${sheetOpen ? 'open' : ''}`}>

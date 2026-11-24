@@ -122,6 +122,14 @@ export function ScoreView({ model }: { model: AppModel }) {
     const margin = svg?.querySelector('g.page-margin');
     if (!svg || !margin) return;
 
+    // Part names on the score open that part's popover; match each label to its part by name.
+    for (const label of svg.querySelectorAll('g.label')) {
+      const part = displayed.parts.find((x) => x.name === label.textContent?.trim());
+      if (part) {
+        label.setAttribute('data-part', part.id);
+        label.classList.add('part-label');
+      }
+    }
     const measureEls = [...svg.querySelectorAll('g.measure')];
     const systemEls = [...svg.querySelectorAll('g.system')];
     cells.current = [];
@@ -396,6 +404,11 @@ export function ScoreView({ model }: { model: AppModel }) {
   function onClick(e: React.MouseEvent) {
     clearGhost();
     if (justDragged.current) return; // this click is the end of a drag-select
+    const label = (e.target as Element).closest?.('g.part-label');
+    if (label) {
+      model.openPartMenu(label.getAttribute('data-part')!, e.clientX + 8, e.clientY - 8);
+      return;
+    }
     if (model.tool === 'note' || model.tool === 'rest') {
       const t = entryTarget(e);
       if (t) model.placeAt(t);
@@ -510,7 +523,7 @@ export function ScoreView({ model }: { model: AppModel }) {
         return;
       }
     }
-    if (model.tool !== 'select' || e.button !== 0 || !e.isPrimary || e.pointerType === 'touch' || noteUnder(e)) return;
+    if (model.tool !== 'select' || e.button !== 0 || !e.isPrimary || e.pointerType === 'touch' || (e.target as Element).closest?.('g.part-label') || noteUnder(e)) return;
     drag.current = { x: e.clientX, y: e.clientY, ctrl: e.ctrlKey || e.metaKey, active: false };
   }
   function onPointerMove(e: React.PointerEvent) {

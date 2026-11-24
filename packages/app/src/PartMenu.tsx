@@ -1,0 +1,42 @@
+import { useEffect, useRef } from 'react';
+import { SOUNDS, soundOf } from '@allegroscore/core';
+import type { AppModel } from './model';
+
+/** The small panel that opens from a part's name on the score: instrument, volume, mute and solo for that part. */
+export function PartMenu({ model }: { model: AppModel }) {
+  const open = model.partMenu;
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) model.closePartMenu(); };
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && model.closePartMenu();
+    window.addEventListener('mousedown', away);
+    window.addEventListener('keydown', esc);
+    return () => { window.removeEventListener('mousedown', away); window.removeEventListener('keydown', esc); };
+  }, [open, model]);
+  const part = open ? model.doc.score.parts.find((p) => p.id === open.partId) : undefined;
+  if (!open || !part) return null;
+  const volume = model.partVolume[part.id] ?? 1;
+  const left = Math.max(8, Math.min(open.x, window.innerWidth - 300));
+  const top = Math.max(8, Math.min(open.y, window.innerHeight - 260));
+  return (
+    <div className="popover part-menu" ref={ref} role="dialog" aria-label={`${part.name} sound`} data-testid="part-menu" style={{ left, top, right: 'auto' }}>
+      <h4>{part.name}</h4>
+      <label className="field">Instrument
+        <select data-testid="part-menu-sound" value={soundOf(part)} onChange={(e) => model.setSound(part.id, e.target.value)}>
+          {SOUNDS.map((s) => <option key={s.key} value={s.key}>{s.name}</option>)}
+        </select>
+      </label>
+      <label className="slider" title="How loud this part is when you play or hear edits">
+        <span>Volume</span>
+        <input type="range" min={0} max={150} step={5} data-testid="part-menu-volume" value={Math.round(volume * 100)} onChange={(e) => model.setPartVolume(part.id, Number(e.target.value) / 100)} />
+        <span className="muted">{Math.round(volume * 100)}%</span>
+      </label>
+      <div className="row">
+        <button className={`btn small${model.muted.has(part.id) ? ' primary' : ''}`} data-testid="part-menu-mute" aria-pressed={model.muted.has(part.id)} onClick={() => model.toggleMute(part.id)}>Mute</button>
+        <button className={`btn small${model.soloed.has(part.id) ? ' primary' : ''}`} data-testid="part-menu-solo" aria-pressed={model.soloed.has(part.id)} onClick={() => model.toggleSolo(part.id)}>Solo</button>
+      </div>
+      <p className="muted">Click a part name on the score to open this. Tone (brightness) is not available yet.</p>
+    </div>
+  );
+}

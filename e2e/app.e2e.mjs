@@ -985,6 +985,25 @@ await lay.keyboard.press('Control+z');
 check('and that is undone in one step too', (await startOf()) === dstart0);
 await lay.mouse.click(hd.x, hd.y);
 check('a plain click on a note still just selects it', await lay.evaluate((id) => __model.selectedEventId === id, firstId));
+// ---- part popover on the score ----
+await lay.evaluate(() => { __model.selectEvent(null); __model.setTool('select'); __model.select({ staves: [{ part: 'S1', staff: 0 }], fromMeasure: 0, toMeasure: 0 }); });
+await lay.waitForTimeout(300);
+await lay.locator('.sheet g.part-label[data-part="A1"]').first().click();
+check('clicking a part name on the score opens its popover', (await lay.getByTestId('part-menu').isVisible()) && (await lay.getByTestId('part-menu').textContent()).includes('Alto 1'));
+await lay.getByTestId('part-menu-sound').selectOption('organ');
+check('the instrument can be changed from the popover (and is undoable)', await lay.evaluate(() => __model.doc.score.parts.find((p) => p.id === 'A1').sound === 'organ' && __model.doc.canUndo));
+await lay.getByTestId('part-menu-volume').fill('50');
+check('the volume slider sets the part volume', await lay.evaluate(() => __model.partVolume.A1 === 0.5));
+await lay.getByTestId('part-menu-mute').click();
+check('mute and solo work from the popover', await lay.evaluate(() => __model.muted.has('A1')));
+await lay.getByTestId('part-menu-mute').click();
+await lay.getByTestId('part-menu-solo').click();
+check('solo too', await lay.evaluate(() => __model.soloed.has('A1')));
+await lay.getByTestId('part-menu-solo').click();
+await lay.keyboard.press('Escape');
+check('Escape closes the popover', (await lay.getByTestId('part-menu').count()) === 0);
+check('part volume changes how loud that part plays', await lay.evaluate((id) => { __model.selectEvent(id); __model.setAuditionScope('single'); __model.setAuditionBoost(0); __model.setPartVolume('S1', 1); void __model.audition(); const full = __model.lastAudition.editedVelocity; __model.setPartVolume('S1', 0.5); void __model.audition(); const half = __model.lastAudition.editedVelocity; __model.setPartVolume('S1', 1); __model.setAuditionScope('all'); __model.setAuditionBoost(6); return half < full; }, firstId));
+await lay.evaluate(() => { __model.undo(); __model.partVolume = {}; });
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
 await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
 

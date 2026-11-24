@@ -279,10 +279,10 @@ export class AppModel {
     const opts = { tempoScale: this.tempoScale, parts: this.audibleParts };
     const pb =
       from === 'selection'
-        ? buildPlayback(score, { ...opts, fromBar: sel.fromMeasure, toBar: sel.toMeasure })
+        ? this.#build(score, { ...opts, fromBar: sel.fromMeasure, toBar: sel.toMeasure })
         : from === 'cursor' && sel.fromMeasure > 0
-          ? buildPlayback(score, { ...opts, fromBar: sel.fromMeasure })
-          : buildPlayback(score, opts);
+          ? this.#build(score, { ...opts, fromBar: sel.fromMeasure })
+          : this.#build(score, opts);
     if (pb.notes.length === 0) {
       this.#flash('Nothing to play here yet.');
       this.#bump();
@@ -306,6 +306,31 @@ export class AppModel {
       localStorage.setItem('allegroscore:audition-boost', String(this.auditionBoostDb));
     } catch { /* the choices just are not remembered */ }
   }
+  /** Per-part volume (1 = as written), set from the part popover on the score. */
+  partVolume: Record<string, number> = {};
+  /** The part popover that is open (the click position is in window coordinates). */
+  partMenu: { partId: string; x: number; y: number } | null = null;
+  openPartMenu(partId: string, x: number, y: number): void {
+    this.partMenu = { partId, x, y };
+    this.#bump();
+  }
+  closePartMenu(): void {
+    if (!this.partMenu) return;
+    this.partMenu = null;
+    this.#bump();
+  }
+  setPartVolume(partId: string, volume: number): void {
+    this.partVolume = { ...this.partVolume, [partId]: Math.max(0, Math.min(1.5, volume)) };
+    if (this.loopEdit) this.#refreshLoop();
+    this.#bump();
+  }
+  /** Builds a playback with each part's volume applied (notes are never louder than the engine's maximum). */
+  #build(score: Score, options: Parameters<typeof buildPlayback>[1]): ReturnType<typeof buildPlayback> {
+    const pb = buildPlayback(score, options);
+    const gains = this.partVolume;
+    if (Object.keys(gains).length === 0) return pb;
+    return { ...pb, notes: pb.notes.map((n) => (gains[n.partId] !== undefined && gains[n.partId] !== 1 ? { ...n, velocity: Math.max(1, Math.min(127, Math.round(n.velocity * gains[n.partId]!))) } : n)) };
+  }
   setTopbarCompact(compact: boolean): void {
     this.topbarCompact = compact;
     try { localStorage.setItem('allegroscore:topbar', compact ? 'compact' : 'full'); } catch { /* the choice just is not remembered */ }
@@ -315,7 +340,7 @@ export class AppModel {
   #loopWas = false;
   #loopPlayback() {
     const l = this.loopEdit!;
-    return buildPlayback(this.doc.score, { fromBar: l.fromBar, toBar: l.toBar, tempoScale: this.tempoScale, parts: this.audibleParts });
+    return this.#build(this.doc.score, { fromBar: l.fromBar, toBar: l.toBar, tempoScale: this.tempoScale, parts: this.audibleParts });
   }
   #refreshLoop(): void {
     try {
@@ -337,7 +362,7 @@ export class AppModel {
    */
   async startLoopEdit(bars?: { fromBar: number; toBar: number }): Promise<void> {
     const range = bars ?? { fromBar: this.selection.fromMeasure, toBar: this.selection.toMeasure };
-    const pb = buildPlayback(this.doc.score, { ...range, tempoScale: this.tempoScale, parts: this.audibleParts });
+    const pb = this.#build(this.doc.score, { ...range, tempoScale: this.tempoScale, parts: this.audibleParts });
     if (pb.notes.length === 0) {
       this.#flash('There is nothing to play in these bars yet.');
       this.#bump();
@@ -401,7 +426,7 @@ export class AppModel {
     if (!loc || loc.event.pitches.length === 0) return;
     const part = parseVoiceKey(loc.voice).part;
     const parts = scope === 'selected' ? [...new Set([...this.auditionParts, part])] : [...new Set([...this.audibleParts, part])];
-    const pb = buildPlayback(this.doc.score, { fromBar: loc.measureIndex, toBar: loc.measureIndex, tempoScale: this.tempoScale, parts });
+    const pb = this.#build(this.doc.score, { fromBar: loc.measureIndex, toBar: loc.measureIndex, tempoScale: this.tempoScale, parts });
     const mine = pb.notes.filter((n) => n.eventId === loc.event.id);
     if (mine.length === 0) return;
     const t0 = Math.min(...mine.map((n) => n.startSec));
@@ -475,7 +500,7 @@ export class AppModel {
     const p = this.proposals.get(id);
     const from = Math.max(0, p.range.fromMeasure - 1);
     const to = Math.min(p.preview.measures.length - 1, p.range.toMeasure + 1);
-    const pb = buildPlayback(p.preview, { fromBar: from, toBar: to, tempoScale: this.tempoScale, parts: this.audibleParts });
+    const pb = this.#build(p.preview, { fromBar: from, toBar: to, tempoScale: this.tempoScale, parts: this.audibleParts });
     this.player.load(pb, undefined, false);
     try {
       await this.player.play();
