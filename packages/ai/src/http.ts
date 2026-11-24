@@ -1,4 +1,4 @@
-import type { ProfOption, ProfProvider, ProfReply, ProfRequest } from './provider';
+import type { HistoryTurn, ProfOption, ProfProvider, ProfReply, ProfRequest } from './provider';
 
 /** Counts requests and tokens across providers, and refuses to send more than `limit` requests. Used to keep paid test runs on a budget. */
 /** Room for the reply plus any hidden reasoning, unless the settings say otherwise. A reply that runs out is asked again with twice this, up to the ceiling. */
@@ -75,13 +75,37 @@ You reply with ONE JSON object and nothing else (no markdown fences, no commenta
  "options": [ {"title": "<short name>", "explanation": "<why this works, 1-3 sentences>", "techniques": [{"id": "<technique id>", "applied": "<where, e.g. bar 6 beat 3>"}], "notation": "<replacement notation, see below, with \\n for line breaks>"} ] }
 Give 2 or 3 genuinely different options unless the task is a question (then "options" may be empty and the answer goes in "message"). You work from the AllegroScore theory library: prefer the techniques you are offered (apply their steps, cite their ids, and base your explanation on them), follow the theory rules you are given, and use the engine's analysis as fact. You may use your own musical ideas where the library has nothing suitable; then leave "techniques" empty and begin the explanation with "My own idea:". Never cite a technique id you were not offered. Respect the style and the composer's notes, and avoid anything the checks would flag.
 
+This may be a conversation: earlier questions and your earlier answers can come before the current one, and the options you offered are lettered A, B, C as the composer saw them. If the composer refers to an option by letter or title, start from that option's notation in your earlier reply. The SCORE in the current message is always the music as it is now (it includes anything the composer accepted), so write against that.
+
 ${NOTATION_GUIDE}`;
+
+export const AMBITION_TEXT: Record<'conservative' | 'balanced' | 'adventurous', string> = {
+  conservative: 'conservative. Keep the composer\'s material and make small, careful refinements.',
+  balanced: 'balanced. Offer a mix: one modest refinement and at least one clearly different idea (new rhythm, texture or harmony), still respecting the style.',
+  adventurous: 'adventurous. Offer genuinely bold options that rework rhythm, texture, harmony or structure, not just ornament what is there. Say what you changed and what you kept.',
+};
+
+/** The earlier turns of a conversation as chat messages: each question, Prof's answer, and (on the next question) what the composer did with the options. */
+export function historyMessages(history: HistoryTurn[] | undefined): { messages: { role: 'user' | 'assistant'; content: string }[]; carry: string } {
+  const messages: { role: 'user' | 'assistant'; content: string }[] = [];
+  let carry = '';
+  for (const t of history ?? []) {
+    messages.push({ role: 'user', content: `${carry}TASK: ${t.task}` });
+    messages.push({
+      role: 'assistant',
+      content: JSON.stringify({ message: t.message, options: t.options.map((o) => ({ title: `${o.id}) ${o.title}`, explanation: o.explanation, techniques: [], ...(o.notation ? { notation: o.notation } : {}) })) }),
+    });
+    carry = t.outcome ? `WHAT THE COMPOSER DID WITH YOUR OPTIONS: ${t.outcome}\n\n` : '';
+  }
+  return { messages, carry };
+}
 
 /** Builds the user message for one request. */
 export function buildUserPrompt(r: ProfRequest): string {
   const parts: string[] = [];
   parts.push(`TASK: ${r.task}`);
   if (r.style) parts.push(`STYLE: ${r.style}`);
+  if (r.ambition) parts.push(`AMBITION: ${AMBITION_TEXT[r.ambition]}`);
   if (r.notes?.length) parts.push(`THE COMPOSER'S NOTES ON THIS PASSAGE:\n${r.notes.join('\n')}`);
   if (r.techniques) parts.push(`TECHNIQUES YOU MAY CITE (by id):\n${r.techniques}`);
   if (r.checks?.length) parts.push(`CHECKS YOUR OPTIONS WILL BE RUN THROUGH:\n${r.checks.join('\n')}`);
@@ -163,6 +187,7 @@ export class HttpProvider implements ProfProvider {
 
   async #askOnce(request: ProfRequest, shorter: boolean, limit: number): Promise<ProfReply> {
     const f = this.o.fetch ?? fetch;
+    const earlier = historyMessages(request.history);
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), this.o.timeoutMs ?? 240_000);
     try {
@@ -173,7 +198,7 @@ export class HttpProvider implements ProfProvider {
           model: this.o.model,
           max_tokens: limit,
           temperature: this.o.temperature ?? 0.7,
-          messages: [{ role: 'system', content: PROF_SYSTEM_PROMPT }, { role: 'user', content: buildUserPrompt(request) + (shorter ? '\n\nYour previous reply was cut off. Reply again with at most 2 options, one short sentence of explanation each, and no extra commentary.' : '') }],
+          messages: [{ role: 'system', content: PROF_SYSTEM_PROMPT }, ...earlier.messages, { role: 'user', content: earlier.carry + buildUserPrompt(request) + (shorter ? '\n\nYour previous reply was cut off. Reply again with at most 2 options, one short sentence of explanation each, and no extra commentary.' : '') }],
         }),
         signal: ctrl.signal,
       });

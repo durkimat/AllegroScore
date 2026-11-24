@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { selectionEvents } from '@allegroscore/core';
 import { CERTAINTY_LEVELS, styleAt, styleInfo } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
@@ -13,6 +13,13 @@ const ACTIONS = ['Rework this', 'Harmonise', 'Fill empty bars', 'Explain', 'Chec
 export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () => void }) {
   const [text, setText] = useState('');
   const box = useRef<HTMLTextAreaElement>(null);
+  // "Build on this" puts the start of a question in the box and moves the cursor to the end.
+  useEffect(() => {
+    if (model.promptSeed.seq === 0) return;
+    setText(model.promptSeed.text);
+    box.current?.focus();
+    requestAnimationFrame(() => { const el = box.current; if (el) el.setSelectionRange(el.value.length, el.value.length); });
+  }, [model.promptSeed.seq]);
   // The prompt box grows with what is typed (up to 40% of the window) and can also be dragged taller by its corner.
   useLayoutEffect(() => {
     const el = box.current;
@@ -71,6 +78,12 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
             </span>
           </div>
         )}
+        <div className="quality" data-testid="ambition">
+          <span className="muted">Ambition</span>
+          <span className="seg">
+            {(['conservative', 'balanced', 'adventurous'] as const).map((a) => <button key={a} data-testid={`ambition-${a}`} className={model.ambition === a ? 'on' : ''} title={{ conservative: 'Small, careful refinements that keep your material', balanced: 'A modest refinement plus at least one clearly different idea', adventurous: 'Bold options that rework rhythm, texture, harmony or structure' }[a]} onClick={() => model.setAmbition(a)}>{a[0]!.toUpperCase() + a.slice(1)}</button>)}
+          </span>
+        </div>
         <PassageSection model={model} />
         <div className="actions">
           {ACTIONS.map((a) => (
@@ -140,6 +153,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
                   <button className="btn small" onClick={() => model.proposals.showOnly(on ? null : p.id)}>{on ? 'Show original' : 'Show on score'}</button>
                   <span className="spacer" />
                   {status !== 'fresh' && <span className="muted">{status}</span>}
+                  <button className="btn small" data-testid={`build-on-${p.id}`} title="Start your next question from this option" onClick={() => model.buildOn(p.id)}>Build on this</button>
                   <button className="btn small" onClick={() => model.reject(p.id)}>Reject</button>
                   <button className="btn small primary" disabled={status !== 'fresh'} onClick={() => model.accept(p.id)}>Accept</button>
                 </div>
@@ -149,6 +163,12 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
         </div>
       </div>
 
+      {model.conversationTurns > 0 && (
+        <div className="usage muted" data-testid="conversation-line">
+          Conversation: {model.conversationTurns} earlier question{model.conversationTurns > 1 ? 's' : ''} (and what you did with the options) will be sent with your next one.{' '}
+          <button className="btn-link" data-testid="prof-fresh" onClick={() => model.newConversation()}>Start fresh</button>
+        </div>
+      )}
       {model.lastUsage && (
         <div className="usage muted" data-testid="usage-line" title="Tokens the model service reported. A reply that runs out of room is asked again with twice the room, which counts here too.">
           Last question: {(model.lastUsage.promptTokens + model.lastUsage.completionTokens).toLocaleString()} tokens ({model.lastUsage.promptTokens.toLocaleString()} sent, {model.lastUsage.completionTokens.toLocaleString()} back

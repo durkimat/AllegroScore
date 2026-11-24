@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { UsageMeter, HttpProvider, buildUserPrompt, extractJson, toReply } from './index';
+import { UsageMeter, HttpProvider, buildUserPrompt, extractJson, historyMessages, toReply } from './index';
 
 const reply = { message: 'hi', options: [{ title: 'A', explanation: 'e', techniques: [{ id: 'x', applied: 'bar 1' }, 'y', { id: '[suspension.4-3@1]', applied: '' }], notation: 'm1\nS1: C5w' }] };
 const fakeFetch = (content: string, status = 200, finish = 'stop') => (async (_u: unknown, init: { body: string }) => {
@@ -138,5 +138,47 @@ describe('when the browser cannot make the call at all', () => {
   });
   it('gives a plain hint for a relative address', async () => {
     expect(await ask('/llm/v1')).toContain('service behind it is running');
+  });
+});
+
+
+describe('a conversation with Prof', () => {
+  const make = (f: typeof fetch) => new HttpProvider({ baseUrl: 'http://x/v1/', apiKey: 'k', model: 'auto', fetch: f });
+  const turn = (over: Record<string, unknown> = {}) => ({
+    task: 'Rework this', message: 'Two ideas.', outcome: '',
+    options: [{ id: 'A', title: 'Passing notes', explanation: 'Fills the leap.', notation: 'm5\nS1: D5h F#5h' }, { id: 'B', title: 'Suspension', explanation: 'Delays the cadence.', notation: 'm5\nS1: E5h F#5h' }],
+    ...over,
+  });
+
+  it('sends earlier questions and answers as chat messages, with the options lettered and their music kept', () => {
+    const { messages, carry } = historyMessages([turn({ outcome: 'B: accepted, it is in the score now. A: rejected.' })]);
+    expect(messages.map((m) => m.role)).toEqual(['user', 'assistant']);
+    expect(messages[0]!.content).toBe('TASK: Rework this');
+    const a = JSON.parse(messages[1]!.content);
+    expect(a.options.map((o: { title: string }) => o.title)).toEqual(['A) Passing notes', 'B) Suspension']);
+    expect(a.options[1].notation).toContain('E5h F#5h');
+    expect(carry).toContain('WHAT THE COMPOSER DID WITH YOUR OPTIONS: B: accepted');
+  });
+
+  it('puts what the composer did with the options at the start of the next question', async () => {
+    const bodies: { messages: { role: string; content: string }[] }[] = [];
+    const f = (async (_u: unknown, init: { body: string }) => {
+      bodies.push(JSON.parse(init.body));
+      return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: 'stop' }] }));
+    }) as unknown as typeof fetch;
+    await make(f).ask({ task: 'Build on option B: more daring', notation: 'n', history: [turn({ outcome: 'B: accepted.' })], ambition: 'adventurous' });
+    const m = bodies[0]!.messages;
+    expect(m.map((x) => x.role)).toEqual(['system', 'user', 'assistant', 'user']);
+    expect(m[3]!.content.startsWith('WHAT THE COMPOSER DID WITH YOUR OPTIONS: B: accepted.')).toBe(true);
+    expect(m[3]!.content).toContain('TASK: Build on option B: more daring');
+    expect(m[3]!.content).toContain('AMBITION: adventurous');
+    expect(m[0]!.content).toContain('option by letter or title');
+  });
+
+  it('with no history it is a single question, as before', async () => {
+    const bodies: { messages: unknown[] }[] = [];
+    const f = (async (_u: unknown, init: { body: string }) => { bodies.push(JSON.parse(init.body)); return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: 'stop' }] })); }) as unknown as typeof fetch;
+    await make(f).ask({ task: 't', notation: 'n' });
+    expect(bodies[0]!.messages).toHaveLength(2);
   });
 });

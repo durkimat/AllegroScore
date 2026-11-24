@@ -1,5 +1,5 @@
 import { DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
-import type { Quality } from '@allegroscore/ai';
+import type { Ambition, HistoryTurn, Quality } from '@allegroscore/ai';
 import { Player, SampleLibrary, buildPlayback, exportMidi } from '@allegroscore/audio';
 import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
@@ -56,6 +56,8 @@ export interface ModelSettings {
   maxTokens: number;
 }
 const MODEL_SETTINGS_KEY = 'allegroscore:model-settings';
+/** Earlier questions sent with a new one (older ones are dropped to keep the cost down). */
+const MAX_HISTORY_SENT = 4;
 const DEFAULT_MODEL_SETTINGS: ModelSettings = { kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '', maxTokens: DEFAULT_MAX_TOKENS };
 
 const AUTOSAVE_KEY = 'allegroscore:autosave';
@@ -133,6 +135,53 @@ export class AppModel {
   readonly usage = new UsageMeter();
   /** What the most recent question to the model used (also when it failed part-way). */
   lastUsage: { requests: number; promptTokens: number; completionTokens: number } | null = null;
+  /** How far from the existing music Prof's options should go. */
+  ambition: Ambition = ((): Ambition => { try { const v = localStorage.getItem('allegroscore:ambition'); return v === 'conservative' || v === 'adventurous' ? v : 'balanced'; } catch { return 'balanced'; } })();
+  setAmbition(a: Ambition): void {
+    this.ambition = a;
+    try { localStorage.setItem('allegroscore:ambition', a); } catch { /* the choice just is not remembered */ }
+    this.#bump();
+  }
+  /**
+   * The conversation with Prof about the current selection: each question, the answer, and what the composer did with the options. It is sent with the next
+   * question so Prof can build on it, and starts again when the selection changes or the composer asks for a fresh start.
+   */
+  conversation: { key: string; turns: (HistoryTurn & { decisions: Record<string, 'accepted' | 'rejected'> })[] } = { key: '', turns: [] };
+  /** Text for the prompt box to show (set by "Build on this"); `seq` changes each time so the panel notices. */
+  promptSeed: { text: string; seq: number } = { text: '', seq: 0 };
+  get conversationKey(): string {
+    return JSON.stringify(this.regions.map((r) => [r.fromMeasure, r.toMeasure, r.staves.map((x) => `${x.part}:${x.staff}`)]));
+  }
+  /** How many earlier questions about this selection will be sent with the next one. */
+  get conversationTurns(): number {
+    return this.conversation.key === this.conversationKey ? Math.min(this.conversation.turns.length, MAX_HISTORY_SENT) : 0;
+  }
+  newConversation(): void {
+    this.conversation = { key: '', turns: [] };
+    this.log = null;
+    this.#bump();
+  }
+  /** Starts the next question from one of Prof's options ("Build on option B (Suspension): "). */
+  buildOn(id: string): void {
+    const p = this.proposals.proposals.find((x) => x.id === id);
+    this.promptSeed = { text: `Build on option ${id}${p ? ` (${p.title})` : ''}: `, seq: this.promptSeed.seq + 1 };
+    this.#bump();
+  }
+  #decide(id: string, decision: 'accepted' | 'rejected'): void {
+    const turn = this.conversation.turns.at(-1);
+    if (turn?.options.some((o) => o.id === id)) turn.decisions[id] = decision;
+  }
+  #history(): HistoryTurn[] {
+    if (this.conversation.key !== this.conversationKey) return [];
+    const turns = this.conversation.turns.slice(-MAX_HISTORY_SENT);
+    return turns.map((t, i) => ({
+      task: t.task,
+      message: t.message,
+      // Only the latest answer keeps the music of its options (to build on); older ones are summaries, to keep the cost down.
+      options: t.options.map((o) => (i === turns.length - 1 ? o : { id: o.id, title: o.title, explanation: o.explanation })),
+      outcome: t.options.length === 0 ? '' : t.options.map((o) => `${o.id}: ${t.decisions[o.id] === 'accepted' ? 'accepted, it is in the score now.' : t.decisions[o.id] === 'rejected' ? 'rejected.' : 'not chosen.'}`).join(' '),
+    }));
+  }
   #fixedProvider = false;
   readonly nextId = createRandomIds();
   selection!: Selection;
@@ -226,6 +275,7 @@ export class AppModel {
     this.lyricEditId = null;
     this.log = null;
     this.error = null;
+    this.conversation = { key: '', turns: [] };
   }
 
   #restore(): Score | undefined {
@@ -1347,15 +1397,19 @@ export class AppModel {
   }
   /** Asks the same question again with the careful model. */
   askHarder(): Promise<void> {
-    return this.ask(this.log?.task ?? 'Give me options', 'careful');
+    return this.ask(this.log?.task ?? 'Give me options', 'careful', true);
   }
 
-  async ask(task: string, quality: Quality = this.quality): Promise<void> {
+  async ask(task: string, quality: Quality = this.quality, replaceLast = false): Promise<void> {
     if (this.deselected) {
       this.error = 'Nothing is selected. Click a bar, or drag a box around what you want help with.';
       this.#bump();
       return;
     }
+    // A different selection is a different conversation. Asking the same question again (Think harder) replaces the last answer rather than adding to it.
+    if (this.conversation.key !== this.conversationKey) this.conversation = { key: this.conversationKey, turns: [] };
+    if (replaceLast) this.conversation.turns.pop();
+    const history = this.#history();
     this.thinking = true;
     this.error = null;
     this.proposals.clear();
@@ -1374,10 +1428,23 @@ export class AppModel {
         settings: this.ruleSettings,
         library: LIBRARY,
         quality,
+        ambition: this.ambition,
+        ...(history.length > 0 ? { history } : {}),
       });
       this.log = { task, message: result.message, rejected: result.rejected, ...(this.hasCarefulModel ? { tier: result.tier, tierReason: result.tierReason, escalated: result.escalated } : {}) };
       const ids = addProposals(this.proposals, result);
       if (ids[0]) this.proposals.showOnly(ids[0]);
+      this.conversation.turns.push({
+        task,
+        message: result.message,
+        outcome: '',
+        decisions: {},
+        options: ids.map((id) => {
+          const p = this.proposals.proposals.find((x) => x.id === id)!;
+          return { id, title: p.title, explanation: p.explanation ?? '', notation: serializeNotation(this.proposals.get(id).preview, p.range) };
+        }),
+      });
+      if (this.conversation.turns.length > MAX_HISTORY_SENT + 2) this.conversation.turns.splice(0, this.conversation.turns.length - MAX_HISTORY_SENT - 2);
     } catch (e) {
       this.error = (e as Error).message;
     } finally {
@@ -1441,6 +1508,7 @@ export class AppModel {
     try {
       this.proposals.accept(id);
       this.error = null;
+      this.#decide(id, 'accepted');
       if (p) this.#recordProposal('accepted', p, before, others);
       // Options made against the old score are stale now; keep only those that still apply cleanly.
       for (const q of [...this.proposals.proposals]) if (this.proposals.status(q.id) !== 'fresh') this.proposals.reject(q.id);
@@ -1456,6 +1524,7 @@ export class AppModel {
       this.#recordProposal('rejected', p, '', others, false);
     }
     this.proposals.reject(id);
+    this.#decide(id, 'rejected');
     this.#bump();
   }
 

@@ -25,10 +25,27 @@ export interface ProfRequest {
   analysis?: string[];
   /** A rule-checked draft written by the engine's harmoniser (notation), to improve on or replace. */
   draft?: string;
+  /** How far from the existing music the options should go (the composer's choice). */
+  ambition?: Ambition;
+  /** Earlier questions and answers about the same passage, oldest first. The SCORE above is always the music as it is now. */
+  history?: HistoryTurn[];
   /** Routing hint for a provider that has more than one model: which one should answer. Never sent to a model. */
   tier?: 'fast' | 'strong';
 }
 
+
+export type Ambition = 'conservative' | 'balanced' | 'adventurous';
+
+/** One earlier question and Prof's answer, kept so the next question can build on it. */
+export interface HistoryTurn {
+  task: string;
+  /** What Prof said. */
+  message: string;
+  /** The options Prof offered, with letters as the composer saw them. `notation` is kept only for the latest turn, so "build on B" has something to build on. */
+  options: { id: string; title: string; explanation: string; notation?: string }[];
+  /** What the composer did with them, in words ("A: accepted, it is in the score now. B: rejected."). Empty if nothing yet. */
+  outcome: string;
+}
 
 export interface ProfOption {
   title: string;

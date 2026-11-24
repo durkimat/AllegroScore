@@ -8,7 +8,7 @@ import { chooseTier } from './router';
 import type { Quality, Tier } from './router';
 import { repairErrors } from './repair';
 import type { Judgement } from './repair';
-import type { ProfOption, ProfProvider, ProfReply } from './provider';
+import type { Ambition, HistoryTurn, ProfOption, ProfProvider, ProfReply } from './provider';
 
 export interface AskProfOptions {
   provider: ProfProvider;
@@ -20,6 +20,10 @@ export interface AskProfOptions {
    * any option that alters anything else is rejected.
    */
   regions?: ProposalRange[];
+  /** Earlier questions and answers about this passage, so the new question can build on them. */
+  history?: HistoryTurn[];
+  /** How far from the existing music the options should go. */
+  ambition?: Ambition;
   /** Bars of read-only context to include before and after the selection. */
   contextBars?: number;
   nextId: IdGenerator;
@@ -158,6 +162,8 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
       return `Bar ${mi + 1}: ${t.beats}/${t.beatType}, every voice must total exactly ${beats} quarter-note beats`;
     }),
     tier,
+    ...(opts.ambition ? { ambition: opts.ambition } : {}),
+    ...(opts.history && opts.history.length > 0 ? { history: opts.history } : {}),
     scope: multi
       ? `Change only these places: ${opts.regions!.map((r) => regionText(score, r)).join('; ')}. Everything else shown is read-only context: if you write it out, copy it exactly. Treat the places as parts of one piece of music, not as separate exercises.`
       : `Change only bars ${range.fromMeasure + 1}${range.toMeasure > range.fromMeasure ? `-${range.toMeasure + 1}` : ''}. Any other bars shown are read-only context.`,

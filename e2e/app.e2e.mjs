@@ -1157,6 +1157,41 @@ await lay.evaluate(() => { for (const id of __model.proposals.proposals.map((p) 
 // a long list of rule problems is summarised
 await lay.evaluate(() => { __model.log = { task: 'x', message: 'm', rejected: [{ title: 'Big', errors: Array.from({ length: 50 }, (_, i) => `m${i + 1} B2/PNO: parallel octaves (D3-D3 to G2-G2)`).concat(['m9 A1/B1: parallel fifths (E4-A2 to D4-G2)']) }] }; __model.setLevel('learn'); });
 check('a long list of problems is summarised by kind, with the full list on request', (await lay.getByTestId('prof').textContent()).includes('51 problems (50 parallel octaves, 1 parallel fifths)') && (await lay.getByTestId('error-details').count()) === 1);
+// ---- conversation with Prof, ambition ----
+await lay.evaluate(() => {
+  __model.setModelSettings({ kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '', maxTokens: 8000 });
+  __model.newConversation(); __model.setAmbition('balanced');
+  __model.select({ staves: [{ part: 'S1', staff: 0 }], fromMeasure: 4, toMeasure: 5 });
+  window.__reqs = [];
+  const orig = __model.provider.ask.bind(__model.provider);
+  __model.provider.ask = (r) => { window.__reqs.push(JSON.parse(JSON.stringify(r))); return orig(r); };
+});
+await lay.getByRole('button', { name: 'Rework this' }).click();
+await lay.waitForSelector('[data-testid="card-C"]', { timeout: 15000 });
+check('the first question carries no history, and the ambition (balanced by default)', await lay.evaluate(() => window.__reqs[0].history === undefined && window.__reqs[0].ambition === 'balanced'));
+check('the panel says earlier questions will be sent with the next one', (await lay.getByTestId('conversation-line').textContent()).includes('1 earlier question'));
+await lay.getByTestId('build-on-B').click();
+check('Build on this starts the next question from that option', (await lay.getByTestId('prof-input').inputValue()).startsWith('Build on option B ('));
+await lay.locator('[data-testid="card-A"]').getByRole('button', { name: 'Reject' }).click();
+await lay.locator('[data-testid="card-B"]').getByRole('button', { name: 'Accept' }).click();
+await lay.getByTestId('prof-input').press('End');
+await lay.getByTestId('prof-input').pressSequentially('make it more daring');
+await lay.getByTestId('prof-input').press('Enter');
+await lay.waitForFunction(() => window.__reqs.length === 2 && !__model.thinking, null, { timeout: 15000 });
+const second = await lay.evaluate(() => window.__reqs[1]);
+check('the second question carries the first: its options, the music of each, and what was done with them', second.history.length === 1 && second.history[0].task === 'Rework this' && second.history[0].options.length === 3 && second.history[0].options[1].notation.includes('S1') && /A: rejected\. B: accepted, it is in the score now\. C: not chosen\./.test(second.history[0].outcome), JSON.stringify(second.history?.[0]?.outcome));
+check('and its own words', second.task.startsWith('Build on option B (') && second.task.endsWith('make it more daring'));
+await lay.evaluate(() => { __model.select({ staves: [{ part: 'A1', staff: 0 }], fromMeasure: 0, toMeasure: 1 }); });
+check('selecting somewhere else is a different conversation: nothing is sent from the old one', (await lay.getByTestId('conversation-line').count()) === 0);
+await lay.getByRole('button', { name: 'Explain' }).click();
+await lay.waitForFunction(() => window.__reqs.length === 3 && !__model.thinking, null, { timeout: 15000 });
+check('and the question on the new selection starts clean', await lay.evaluate(() => window.__reqs[2].history === undefined));
+check('Start fresh forgets the conversation', await (async () => { await lay.getByTestId('prof-fresh').click(); return (await lay.getByTestId('conversation-line').count()) === 0; })().catch(() => (lay.getByTestId('conversation-line').count().then((n) => n === 0))));
+await lay.getByTestId('ambition-adventurous').click();
+await lay.getByRole('button', { name: 'Explain' }).click();
+await lay.waitForFunction(() => window.__reqs.length === 4 && !__model.thinking, null, { timeout: 15000 });
+check('the ambition setting travels with the question', await lay.evaluate(() => window.__reqs[3].ambition === 'adventurous' && window.__reqs[3].history === undefined));
+await lay.evaluate(() => { __model.setAmbition('balanced'); __model.newConversation(); __model.undo(); });
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
 await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
 
