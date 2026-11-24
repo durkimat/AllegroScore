@@ -23,7 +23,8 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
   const { selection: sel, log, thinking, error, level } = model;
   const label = (r: typeof sel) => {
     const names = r.staves.map((st) => model.doc.score.parts.find((p) => p.id === st.part)!.name);
-    const who = names.length === 1 ? names[0] : `${names[0]} – ${names.at(-1)}`;
+    const whole = r.staves.length === model.doc.score.parts.reduce((n, p) => n + p.staves.length, 0) && r.fromMeasure === 0 && r.toMeasure === model.doc.score.measures.length - 1;
+    const who = whole ? 'Whole score' : names.length === 1 ? names[0] : `${names[0]} – ${names.at(-1)}`;
     return `${who} · ${r.fromMeasure === r.toMeasure ? `bar ${r.fromMeasure + 1}` : `bars ${r.fromMeasure + 1}–${r.toMeasure + 1}`}`;
   };
   const regions = model.regions;

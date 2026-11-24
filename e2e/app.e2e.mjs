@@ -1092,6 +1092,19 @@ check('the Gemini preset fills the app route and a model name', (await lay.getBy
 await lay.getByTestId('model-preset-llm').click();
 check('the FreeLLMAPI preset fills the other route', (await lay.getByTestId('model-url').inputValue()) === '/llm/v1');
 await lay.keyboard.press('Escape');
+// ---- ids on a page without crypto.randomUUID (plain http on the local network) ----
+const idCheck = await lay.evaluate(async () => {
+  const real = crypto.randomUUID;
+  Object.defineProperty(crypto, 'randomUUID', { value: undefined, configurable: true });
+  try {
+    const next = __core.createRandomIds();
+    const a = next('note'), b = next('note');
+    return { ok: /^n[0-9a-f]{12}$/.test(a) && a !== b };
+  } finally { Object.defineProperty(crypto, 'randomUUID', { value: real, configurable: true }); }
+});
+check('ids can still be made where crypto.randomUUID is missing', idCheck.ok);
+await lay.evaluate(() => { __model.selectAll(); });
+check('selecting everything is called the whole score in the Prof panel', (await lay.getByTestId('selection-chip').textContent()).startsWith('Whole score'));
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
 await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
 

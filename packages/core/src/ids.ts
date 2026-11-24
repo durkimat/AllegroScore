@@ -23,12 +23,22 @@ export function createSequentialIds(start = 1): IdGenerator {
   return (kind) => `${PREFIX[kind]}${next++}`;
 }
 
-/** Random generator for live editing. Collision-resistant without coordination (e.g. across devices). */
+/**
+ * Random generator for live editing. Collision-resistant without coordination (e.g. across devices).
+ * `crypto.randomUUID` only exists on secure pages (HTTPS or localhost), so on a plain-HTTP address such as a home server on the local network it is
+ * missing; `crypto.getRandomValues` works everywhere, so it is used then (same 48 random bits per id).
+ */
 export function createRandomIds(): IdGenerator {
   // Web Crypto exists in browsers, Workers and Node; typed locally so core needs no DOM lib.
-  const webCrypto = (globalThis as { crypto?: { randomUUID(): string } }).crypto;
-  if (!webCrypto) throw new Error('Web Crypto (crypto.randomUUID) is not available in this environment');
-  return (kind) => `${PREFIX[kind]}${webCrypto.randomUUID().replace(/-/g, '').slice(0, 12)}`;
+  const c = (globalThis as { crypto?: { randomUUID?: () => string; getRandomValues?: (a: Uint8Array) => Uint8Array } }).crypto;
+  if (c?.randomUUID) return (kind) => `${PREFIX[kind]}${c.randomUUID!().replace(/-/g, '').slice(0, 12)}`;
+  if (c?.getRandomValues) {
+    return (kind) => {
+      const bytes = c.getRandomValues!(new Uint8Array(6));
+      return `${PREFIX[kind]}${Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')}`;
+    };
+  }
+  throw new Error('Web Crypto is not available in this environment, so random ids cannot be made');
 }
 
 const XML_ID = /^[A-Za-z][A-Za-z0-9_-]*$/;
