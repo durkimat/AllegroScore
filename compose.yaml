@@ -14,7 +14,7 @@ services:
       LLM_TARGET: http://192.168.1.138:3001
     command: >
       sh -c "mkdir -p /src &&
-      tar -C /repo --exclude=node_modules --exclude=dist --exclude=.git -cf - . | tar -C /src -xf - &&
+      tar -C /repo --exclude=node_modules --exclude=dist --exclude=dist-types --exclude='*.tsbuildinfo' --exclude=.git -cf - . | tar -C /src -xf - &&
       cd /src && npm ci && npm run build &&
       cd packages/app && npx vite preview --host 0.0.0.0 --port 4173 --strictPort"
     restart: unless-stopped
