@@ -609,7 +609,7 @@ await mp.waitForSelector('.sheet svg', { timeout: 30000 });
 let sentBody = null;
 await mp.route('**/llm/v1/chat/completions', async (route) => {
   sentBody = JSON.parse(route.request().postData());
-  const reply = { message: 'Here is one idea.', options: [{ title: 'Held note', explanation: 'Simplest line.', techniques: [{ id: '[melody.stepwise-contour@1]', applied: 'bar 5' }], notation: 'm5\nS1: B4h{-o} D5h{Glo-}\nm6\nS1: C#5w{-ri-}' }] };
+  const reply = { message: 'Here is one idea.', options: [{ title: 'Held note', explanation: 'Simplest line.', techniques: [{ id: '[melody.stepwise-contour@1]', applied: 'bar 5' }], notation: 'm5\nS1: !mp B4h{-o} F#5h{Glo-}\nm6\nS1: G5h{-ri-} C#5h{-a}' }] }; // the same notes with a dynamic added: it introduces no new rule problems
   await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ choices: [{ message: { content: '```json\n' + JSON.stringify(reply) + '\n```' }, finish_reason: 'stop' }] }) });
 });
 await mp.getByTestId('model-open').click();
@@ -740,7 +740,7 @@ const modelsAsked = [];
 await rp.route('**/llm/v1/chat/completions', async (route) => {
   const body = JSON.parse(route.request().postData());
   modelsAsked.push(body.model);
-  const reply = { message: `Answer from ${body.model}.`, options: [{ title: 'Idea', explanation: 'x', techniques: [], notation: 'm5\nS1: B4h{-o} D5h{Glo-}\nm6\nS1: C#5w{-ri-}' }] };
+  const reply = { message: `Answer from ${body.model}.`, options: [{ title: 'Idea', explanation: 'x', techniques: [], notation: 'm5\nS1: !mp B4h{-o} F#5h{Glo-}\nm6\nS1: G5h{-ri-} C#5h{-a}' }] }; // the same notes with a dynamic added: no new rule problems
   await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: 'stop' }] }) });
 });
 await rp.getByTestId('model-open').click();
@@ -1290,6 +1290,40 @@ await bm.waitForSelector('.sheet svg', { timeout: 30000 });
 await bm.getByTestId('file-input').setInputFiles({ name: 'runs.musicxml', mimeType: 'application/xml', buffer: readFixture(new URL('../benchmarks/quality-2026-11/outputs/T1-P2__D-claude__A.musicxml', import.meta.url)) });
 await bm.waitForFunction(() => document.querySelectorAll('.sheet g.beam').length > 20, null, { timeout: 30000 });
 check('runs of eighths and sixteenths are drawn beamed, not as separate flagged notes', await bm.evaluate(() => document.querySelectorAll('.sheet g.beam').length > 20));
+
+// ---------- Problems panel and Tidy ----------
+const pb = await open({ viewport: { width: 1400, height: 900 } });
+await pb.waitForSelector('.sheet svg', { timeout: 30000 });
+await pb.getByTestId('file-input').setInputFiles({ name: 'broken.musicxml', mimeType: 'application/xml', buffer: readFixture(new URL('../benchmarks/quality-2026-11/outputs/T1-P1__B-neon-medium__B.musicxml', import.meta.url)) });
+await pb.waitForFunction(() => /option/i.test(__model.doc.score.title), null, { timeout: 30000 });
+await pb.waitForTimeout(1500);
+const errCount = () => pb.evaluate(() => __model.problems.filter((p) => p.severity === 'error').length);
+const e0 = await errCount();
+check('the rules are run on the composer\'s own music, with no model: this piece has rule errors', e0 > 0, String(e0));
+check('a summary says how many errors and warnings there are', /Problems: \d+ errors?, \d+ warnings?/.test(await pb.getByTestId('problems-summary').textContent()));
+await pb.getByTestId('problems-summary').click();
+check('opening it lists them, each with the bar and voices', (await pb.getByTestId('problem-item').count()) > 0 && /^m\d+/.test(await pb.getByTestId('problem-item').first().textContent()));
+check('they are marked on the score, red for errors', (await pb.locator('.problem-mark.error').count()) > 0);
+await pb.getByTestId('problem-item').first().click();
+check('clicking one selects the bar and voices it is about', await pb.evaluate(() => { const p = __model.problems.filter((x) => x.severity !== 'info')[0]; return __model.selection.fromMeasure === p.measureNumber - 1 && __model.selection.toMeasure === p.measureNumber - 1 && __model.regions.length === 1; }));
+await pb.getByRole('button', { name: 'Why?' }).first().click();
+check('"Why?" gives the rule\'s own explanation, not a model\'s', (await pb.getByTestId('problem-why').textContent()).length > 40);
+await pb.getByTestId('problems-marks').uncheck();
+check('the marks can be switched off', (await pb.locator('.problem-mark').count()) === 0);
+await pb.getByTestId('problems-marks').check();
+await pb.getByTestId('problems-scope').selectOption('selection');
+check('the check can be limited to the selection', await pb.evaluate(() => __model.problems.every((p) => p.measureNumber - 1 === __model.selection.fromMeasure)));
+await pb.getByTestId('problems-scope').selectOption('score');
+await pb.getByTestId('problems-tidy').click();
+await pb.waitForSelector('[data-testid="card-T"]', { timeout: 30000 });
+check('Tidy offers a proposal, labelled as made by the engine with no AI', (await pb.getByTestId('library-T').textContent()).includes('no AI model used') && (await pb.locator('[data-testid="card-T"]').textContent()).includes('Tidy voice leading'));
+check('and does not touch the score until it is accepted', (await errCount()) === e0 || (await pb.evaluate(() => __model.displayed !== __model.doc.score)));
+await pb.locator('[data-testid="card-T"]').getByRole('button', { name: 'Accept' }).click();
+await pb.waitForTimeout(500);
+const e1 = await errCount();
+check('accepting it leaves fewer rule errors', e1 < e0, `${e0} -> ${e1}`);
+await pb.getByTestId('undo').click();
+check('and it is one undo step', (await errCount()) === e0);
 
 console.log('browser errors:', errs.length ? errs : 'none');
 await b.close();

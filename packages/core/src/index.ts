@@ -24,3 +24,4 @@ export * from './parts';
 export * from './analysis';
 export * from './harmonise';
 export * from './navigate';
+export * from './tidy';

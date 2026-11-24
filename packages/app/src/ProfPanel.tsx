@@ -93,6 +93,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
             {(['conservative', 'balanced', 'adventurous'] as const).map((a) => <button key={a} data-testid={`ambition-${a}`} className={model.ambition === a ? 'on' : ''} title={{ conservative: 'Small, careful refinements that keep your material', balanced: 'A modest refinement plus at least one clearly different idea', adventurous: 'Bold options that rework rhythm, texture, harmony or structure' }[a]} onClick={() => model.setAmbition(a)}>{a[0]!.toUpperCase() + a.slice(1)}</button>)}
           </span>
         </div>
+        <ProblemsSection model={model} />
         <PassageSection model={model} />
         <div className="actions">
           {ACTIONS.map((a) => (
@@ -153,7 +154,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
                   })}
                 </div>
                 {level === 'learn' && <p className="why">{p.explanation}</p>}
-                {p.source === 'library' && <div className="muted lib-source" data-testid={`library-${p.id}`}>Built by the library's own harmoniser, no AI model used</div>}
+                {p.source === 'library' && <div className="muted lib-source" data-testid={`library-${p.id}`}>Built by the library's own engine, no AI model used</div>}
                 {p.techniques.length === 0 && p.source !== 'library' && <div className="muted own-idea" data-testid={`own-${p.id}`}>Prof's own idea, not from the library</div>}
                 {level === 'learn' && p.techniques.map((t) => {
                   const entry = TECHNIQUE_BY_ID.get(t.id);
@@ -233,5 +234,56 @@ export function ErrorSummary({ errors }: { errors: string[] }) {
         <ul className="muted">{errors.map((e, i) => <li key={i}>{e}</li>)}</ul>
       </details>
     </>
+  );
+}
+
+
+/** The rules engine run on the composer's own music, with no AI: how many problems, where, why, and a button that tidies what it can. */
+function ProblemsSection({ model }: { model: AppModel }) {
+  const [open, setOpen] = useState(false);
+  const [why, setWhy] = useState<string | null>(null);
+  const [all, setAll] = useState(false);
+  const problems = model.problems;
+  const errors = problems.filter((p) => p.severity === 'error');
+  const warnings = problems.filter((p) => p.severity === 'warning');
+  const notes = problems.length - errors.length - warnings.length;
+  const shown = [...errors, ...warnings];
+  const list = all ? shown : shown.slice(0, 40);
+  return (
+    <div className="problems" data-testid="problems">
+      <button className={`chip link ${errors.length ? 'bad' : warnings.length ? 'warn' : ''}`} data-testid="problems-summary" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {errors.length === 0 && warnings.length === 0 ? 'No problems found' : `Problems: ${errors.length} error${errors.length === 1 ? '' : 's'}, ${warnings.length} warning${warnings.length === 1 ? '' : 's'}`} {open ? '▾' : '▸'}
+      </button>
+      {open && (
+        <div className="problems-body">
+          <div className="row">
+            <label>Check <select data-testid="problems-scope" value={model.problemsScope} onChange={(e) => model.setProblemsScope(e.target.value as 'score' | 'selection')}>
+              <option value="score">the whole score</option>
+              <option value="selection">the selection</option>
+            </select></label>
+            <label><input type="checkbox" data-testid="problems-marks" checked={model.showProblemMarks} onChange={(e) => model.setShowProblemMarks(e.target.checked)} /> Mark them on the score</label>
+          </div>
+          <div className="row">
+            <button className="btn small primary" data-testid="problems-tidy" disabled={errors.length === 0} title="The rules engine moves the notes involved in errors a step or two where that helps, with no AI. You preview it and accept or reject." onClick={() => model.tidy()}>Tidy voice leading</button>
+            <span className="muted">Free and instant. Warnings are left for you to decide.</span>
+          </div>
+          {shown.length === 0 && <p className="muted">Nothing the rules object to{notes > 0 ? ` (${notes} note${notes === 1 ? '' : 's'} for information)` : ''}.</p>}
+          <ul className="problem-list">
+            {list.map((p, i) => {
+              const key = `${p.code}|${p.measureNumber}|${p.message}`;
+              const info = model.ruleInfo(p.code);
+              return (
+                <li key={`${key}|${i}`} className={p.severity}>
+                  <button className="btn-link" data-testid="problem-item" title="Select where this is" onClick={() => model.focusProblem(p)}>{p.message}</button>{' '}
+                  <button className="btn-link why" onClick={() => setWhy(why === key ? null : key)}>{why === key ? 'Hide' : 'Why?'}</button>
+                  {why === key && info && <div className="muted" data-testid="problem-why"><b>{info.name}.</b> {info.summary} {info.description}</div>}
+                </li>
+              );
+            })}
+          </ul>
+          {shown.length > 40 && <button className="btn-link" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${shown.length}`}</button>}
+        </div>
+      )}
+    </div>
   );
 }

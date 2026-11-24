@@ -244,6 +244,24 @@ export function ScoreView({ model }: { model: AppModel }) {
       }
     });
     if (boxes.length > 0) margin.appendChild(g);
+    // Bars the rules object to, marked under the staff (red for an error, amber for a warning). Hover for the message.
+    if (model.showProblemMarks) {
+      const pg = document.createElementNS(NS, 'g');
+      pg.setAttribute('id', 'problem-layer');
+      pg.setAttribute('pointer-events', 'none');
+      for (const m of model.problemMarks) {
+        const cell = cells.current.find((c) => c.measure === m.measure && c.staff.part === m.staff.part && c.staff.staff === m.staff.staff);
+        if (!cell) continue;
+        const r = document.createElementNS(NS, 'rect');
+        r.setAttribute('class', `problem-mark ${m.severity}`);
+        Object.entries({ x: cell.x + cell.w * 0.08, y: cell.sy + cell.sh + 110, width: cell.w * 0.84, height: 55, rx: 27 }).forEach(([k, v]) => r.setAttribute(k, String(v)));
+        const t = document.createElementNS(NS, 'title');
+        t.textContent = m.text;
+        r.appendChild(t);
+        pg.appendChild(r);
+      }
+      margin.appendChild(pg);
+    }
     // Scroll to the selection only when the model asks (keyboard moves, going to a passage, changing view), never because the mouse selected something.
     const reveal = model.revealSeq !== revealed.current;
     revealed.current = model.revealSeq;
@@ -255,7 +273,7 @@ export function ScoreView({ model }: { model: AppModel }) {
         sc.scrollTo({ left: Math.max(0, a.left - c.left + sc.scrollLeft - 60), top: Math.max(0, a.top - c.top + sc.scrollTop - 60) });
       }
     }
-  }, [rendered, sel, model.extraRegions, model.deselected, model.revealSeq, model.passages, model.passageOverlay, model.proposals.visible, model.selectedEventId, model.rangeEndId, model]);
+  }, [rendered, sel, model.extraRegions, model.deselected, model.revealSeq, model.showProblemMarks, model.ruleSettings, model.passages, model.passageOverlay, model.proposals.visible, model.selectedEventId, model.rangeEndId, model]);
 
   // Light up the notes that are sounding while playback runs, and keep them in view.
   useEffect(() => {

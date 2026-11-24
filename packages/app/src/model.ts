@@ -7,9 +7,9 @@ import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
-  setTupletSlot, stepPitch, applyCommand, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
+  setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
-import type { ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
+import type { Problem, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
 import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
 import type { AccidentalChoice, Articulation, Clip, ClefSign, Command, Dots, Dynamic, DurationBase, IntervalName, MeasurePatch, Score, ScoreEvent, Selection } from '@allegroscore/core';
 import { ScoreRenderer, WorkerBackend, wrapWorker } from '@allegroscore/render';
@@ -411,6 +411,110 @@ export class AppModel {
     const gains = this.partVolume;
     if (Object.keys(gains).length === 0) return pb;
     return { ...pb, notes: pb.notes.map((n) => (gains[n.partId] !== undefined && gains[n.partId] !== 1 ? { ...n, velocity: Math.max(1, Math.min(127, Math.round(n.velocity * gains[n.partId]!))) } : n)) };
+  }
+  /* ---------- problems: the rules engine run on the composer's own music (no AI) ---------- */
+
+  /** Check the whole score or only the selection. */
+  problemsScope: 'score' | 'selection' = 'score';
+  /** Mark bars with problems on the score. */
+  showProblemMarks = ((): boolean => { try { return localStorage.getItem('allegroscore:problem-marks') !== 'off'; } catch { return true; } })();
+  setProblemsScope(scope: 'score' | 'selection'): void {
+    this.problemsScope = scope;
+    this.#bump();
+  }
+  setShowProblemMarks(on: boolean): void {
+    this.showProblemMarks = on;
+    try { localStorage.setItem('allegroscore:problem-marks', on ? 'on' : 'off'); } catch { /* the choice just is not remembered */ }
+    this.#bump();
+  }
+  #problemCache: { key: unknown[]; problems: Problem[] } | null = null;
+  /** Every rule problem in the score (or the selection), worst first within each bar. Cached until the score, the checks or the selection change. */
+  get problems(): Problem[] {
+    const score = this.displayed;
+    const scoped = this.problemsScope === 'selection' && !this.deselected;
+    const key = [score, this.ruleSettings, scoped, scoped ? JSON.stringify(this.regions) : ''];
+    const c = this.#problemCache;
+    if (c && c.key.every((k, i) => k === key[i])) return c.problems;
+    const all = staffList(score);
+    const ranges = scoped ? this.regions : [{ fromMeasure: 0, toMeasure: score.measures.length - 1, staves: all }];
+    const seen = new Set<string>();
+    const problems: Problem[] = [];
+    for (const r of ranges) {
+      for (const p of checkScoreRules(score, { fromMeasure: r.fromMeasure, toMeasure: r.toMeasure, staves: r.staves }, this.ruleSettings).problems) {
+        const k = `${p.code}|${p.measureNumber}|${p.message}`;
+        if (!seen.has(k)) { seen.add(k); problems.push(p); }
+      }
+    }
+    const rank = { error: 0, warning: 1, info: 2 } as const;
+    problems.sort((a, b) => a.measureNumber - b.measureNumber || rank[a.severity] - rank[b.severity] || a.message.localeCompare(b.message));
+    this.#problemCache = { key, problems };
+    return problems;
+  }
+  /** The bars and staves to mark on the score: the worst problem for each (bar, staff). */
+  get problemMarks(): { measure: number; staff: { part: string; staff: number }; severity: 'error' | 'warning'; text: string }[] {
+    const worst = new Map<string, { measure: number; staff: { part: string; staff: number }; severity: 'error' | 'warning'; text: string }>();
+    for (const p of this.problems) {
+      if (p.severity === 'info') continue;
+      for (const key of p.voice.split('+')) {
+        const v = parseVoiceKey(key);
+        const k = `${p.measureNumber}|${v.part}:${v.staff}`;
+        const have = worst.get(k);
+        if (!have || (p.severity === 'error' && have.severity === 'warning')) worst.set(k, { measure: p.measureNumber - 1, staff: { part: v.part, staff: v.staff }, severity: p.severity, text: p.message });
+      }
+    }
+    return [...worst.values()];
+  }
+  /** Selects the bar and the voices a problem is about, and brings it into view. */
+  focusProblem(p: Problem): void {
+    const staves = [...new Set(p.voice.split('+').map((k) => { const v = parseVoiceKey(k); return `${v.part}:${v.staff}`; }))].map((k) => { const [part, staff] = k.split(':'); return { part: part!, staff: Number(staff) }; });
+    this.revealSeq++;
+    this.selectEvent(null);
+    this.select({ staves, fromMeasure: p.measureNumber - 1, toMeasure: p.measureNumber - 1 });
+  }
+  /** What a rule says about itself, for "why is this a problem?" (the rule's own words, not a model's). */
+  ruleInfo(code: string): { name: string; summary: string; description: string } | undefined {
+    try {
+      const m = DEFAULT_REGISTRY.get(code).meta;
+      return { name: m.name, summary: m.summary, description: m.description };
+    } catch {
+      return code === 'measure-duration' ? { name: 'Bar length', summary: 'Every voice must fill its bar exactly.', description: 'Each voice in a bar must add up to the length of the time signature.' } : undefined;
+    }
+  }
+  /**
+   * Tidy voice leading with the rules engine (no AI): moves the notes involved in rule errors a step or two where that leaves fewer errors, and offers the
+   * result as a proposal to preview, accept or reject. Says plainly what it fixed and what is left.
+   */
+  tidy(): void {
+    this.#dropOldTidy();
+    const score = this.doc.score;
+    const ranges = this.problemsScope === 'selection' && !this.deselected ? this.regions : [{ fromMeasure: 0, toMeasure: score.measures.length - 1, staves: staffList(score) }];
+    const from = Math.min(...ranges.map((r) => r.fromMeasure));
+    const to = Math.max(...ranges.map((r) => r.toMeasure));
+    const result = tidyScore(score, { fromMeasure: from, toMeasure: to, check: (s, w) => checkScoreRules(s, { fromMeasure: w.fromMeasure, toMeasure: w.toMeasure }, this.ruleSettings).problems });
+    if (result.moved === 0) {
+      this.#flash(result.before === 0 ? 'No rule errors to tidy.' : `The engine could not fix the ${result.before} error${result.before === 1 ? '' : 's'} by moving notes. See the Problems list for what is wrong.`);
+      this.#bump();
+      return;
+    }
+    const parts = Object.entries(result.byPart).map(([id, n]) => `${score.parts.find((p) => p.id === id)?.name ?? id} ${n}`).join(', ');
+    const id = (() => { let i = 1; const ids = new Set(this.proposals.proposals.map((p) => p.id)); while (ids.has(i === 1 ? 'T' : `T${i}`)) i++; return i === 1 ? 'T' : `T${i}`; })();
+    const after = applyCommand(score, { type: 'batch', commands: result.commands });
+    const segments = checkScoreRules(after, { fromMeasure: from, toMeasure: to }, this.ruleSettings).segments;
+    this.proposals.add({
+      id,
+      title: 'Tidy voice leading (rule-checked)',
+      explanation: `The rules engine moved ${result.moved} note${result.moved === 1 ? '' : 's'} (${parts}), fixing ${result.before - result.after} of ${result.before} rule error${result.before === 1 ? '' : 's'}${result.after > 0 ? `; ${result.after} remain and need a decision from you or Prof` : ''}. Warnings, such as doubled lines, are left for you.`,
+      techniques: [],
+      source: 'library',
+      range: { fromMeasure: from, toMeasure: to, staves: staffList(score) },
+      commands: result.commands,
+      checks: reportSegments(segments, []),
+    });
+    this.proposals.showOnly(id);
+    this.#bump();
+  }
+  #dropOldTidy(): void {
+    for (const p of [...this.proposals.proposals]) if (p.id.startsWith('T')) this.proposals.reject(p.id); // an earlier tidy is replaced by the new one
   }
   setTopbarCompact(compact: boolean): void {
     this.topbarCompact = compact;
