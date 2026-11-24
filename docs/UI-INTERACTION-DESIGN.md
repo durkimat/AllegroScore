@@ -11,12 +11,20 @@ Status: decisions agreed on 2026-11-24; the keyboard scheme is a proposal to agr
 - **Top bar:** icon plus short label, grouped (project, edit, play, view, Prof, listening test). It replaces the File menu.
 - **Panes** are resizable and remembered (done).
 
+## Built so far
+- Tools panel and Prof panel resize; tool captions; Ctrl-A; the score is not text-selectable.
+- Top bar with labelled buttons (New, Open, Save, Export, Print, Setup, Undo, Redo, playback, view, Listening test). No File menu.
+- With a note selected: ↑/↓ step it in the key, Shift+↑/↓ an octave, Tab and Shift+Tab move to the next and previous note, Esc drops the selection. Selecting a note no longer draws a box around its bar.
+
+## Not built yet
+Several regions and marquee selection, dragging notes, ←/→ move and Shift+←/→ length, note-entry mode switch (N), Esc to Select mode, cut/paste of notes, part popovers, the Prof chip listing every region.
+
 ## Keyboard scheme (proposal)
 Keys must work for editing and for selecting, and Shift is wanted for length. Two layers, by what is selected:
 
 | Keys | With notes selected | With only bars selected |
 |---|---|---|
-| ↑ / ↓ | pitch by semitone (Alt: diatonic step, Shift: octave) | move to staff above / below |
+| ↑ / ↓ | pitch by one step in the key (Shift: octave; sharps and flats from the ♯ ♭ tools) | move to staff above / below |
 | ← / → | move the note, inserting rests as needed | move to previous / next bar |
 | Shift + ← / → | shorten / lengthen the note | extend the selection by a bar |
 | Tab / Shift+Tab | next / previous note | first note of the bar |

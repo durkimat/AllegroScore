@@ -218,3 +218,16 @@ main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidd
 }
 @media (max-width: 700px) { .splitter { display: none; } }
 @media print { .splitter { display: none !important; } }
+
+/* ---- top bar ---- */
+.sel-rect.note-picked { opacity: 0; }
+header { overflow: visible; }
+.tb-group { display: flex; align-items: center; gap: 2px; padding: 0 6px; border-left: 1px solid var(--line); height: 30px; }
+.tb { display: inline-flex; align-items: center; gap: 5px; border: 1px solid transparent; background: transparent; border-radius: 8px; padding: 4px 8px; white-space: nowrap; font-size: 13px; }
+.tb:hover:not(:disabled) { background: #f1efe9; }
+.tb.on { background: #e8edff; border-color: #c5d0ff; }
+.tb svg { width: 18px; height: 18px; flex: none; }
+.tb-menu { position: relative; }
+.tb-menu .menu { position: absolute; top: 100%; left: 0; z-index: 40; }
+@media (max-width: 1250px) { .tb .lb { display: none; } .tb-menu .tb .lb { display: inline; } }
+@media (max-width: 700px) { header { overflow-x: auto; } .tb-group { padding: 0 3px; } .tb-menu .tb .lb { display: none; } }

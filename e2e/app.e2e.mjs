@@ -303,7 +303,7 @@ console.log('browser errors (editing):', errs.length ? errs : 'none');
 import { readFileSync as readFixture } from 'node:fs';
 // FIXTURE can point at the choir file when this script is run from another folder.
 const fixtureXml = readFixture(process.env.FIXTURE ?? new URL('../packages/core/fixtures/choir-gloria.musicxml', import.meta.url));
-const menu = async (id) => { await p.getByTestId('file-menu').click(); await p.getByTestId(id).click(); };
+const menu = async (id) => { if (['file-export', 'file-save-mxl', 'file-midi', 'file-save-full-mxl'].includes(id)) await p.getByTestId('export-menu').click(); await p.getByTestId(id).click(); };
 
 const widthBefore = await p.evaluate(() => document.querySelector('.sheet svg').getBoundingClientRect().width);
 await p.getByTestId('zoom-in').click(); await p.getByTestId('zoom-in').click(); await waitIdle();
@@ -312,15 +312,14 @@ check('zoom in makes the score larger', widthAfter > widthBefore * 1.15 && (awai
 await p.getByTestId('zoom-out').click(); await p.getByTestId('zoom-out').click();
 
 // Save downloads: MusicXML and compressed
-await p.getByTestId('file-menu').click();
 let [dl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-save').click()]);
 const xmlSaved = readFixture(await dl.path(), 'utf8');
 check('Full export writes a MusicXML file named after the title', dl.suggestedFilename() === 'Gloria-draft.allegro.musicxml' && xmlSaved.includes('<score-partwise') && xmlSaved.includes('<work-title>Gloria (draft)</work-title>'), dl.suggestedFilename());
-await p.getByTestId('file-menu').click();
+await p.getByTestId('export-menu').click();
 [dl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-export').click()]);
 const xmlClean = readFixture(await dl.path(), 'utf8');
 check('Standard export is plain: no AllegroScore data or IDs', dl.suggestedFilename() === 'Gloria-draft.musicxml' && !xmlClean.includes('allegroscore') && !/<note id=/.test(xmlClean) && xmlClean.includes('<score-partwise'));
-await p.getByTestId('file-menu').click();
+await p.getByTestId('export-menu').click();
 [dl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-save-mxl').click()]);
 const mxl = readFixture(await dl.path());
 check('Export compressed writes a zip (.mxl)', dl.suggestedFilename().endsWith('.mxl') && mxl[0] === 0x50 && mxl[1] === 0x4b);
@@ -482,7 +481,7 @@ await p.getByTestId('part-mute-Mel').click(); await waitIdle();
 check('muting the only part leaves nothing to play, and says so', await p.evaluate(() => __model.audibleParts.length === 0));
 await p.getByTestId('part-mute-Mel').click();
 await p.getByTestId('dialog-ok').click();
-await p.getByTestId('file-menu').click();
+await p.getByTestId('export-menu').click();
 const [midiDl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-midi').click()]);
 const midiBytes = readFixture(await midiDl.path());
 check('Export MIDI writes a standard MIDI file', midiDl.suggestedFilename().endsWith('.mid') && midiBytes.slice(0, 4).toString('latin1') === 'MThd' && midiBytes.length > 40);
@@ -573,10 +572,9 @@ check('the reason box is cleared for the next decision', await ps.evaluate(() =>
 check('the log shows in the panel', (await ps.getByTestId('passage-decisions').textContent()).includes('Accepted B'));
 await ps.getByTestId('undo').click();
 check('undoing the music keeps the log', await ps.evaluate(() => __model.passages[0].decisions.some((d) => d.kind === 'accepted') && !__model.doc.canUndo));
-await ps.getByTestId('file-menu').click();
 const [pd] = await Promise.all([ps.waitForEvent('download'), ps.getByTestId('file-save').click()]);
 const projXml = readFixture(await pd.path(), 'utf8');
-await ps.getByTestId('file-menu').click();
+await ps.getByTestId('export-menu').click();
 const [cd] = await Promise.all([ps.waitForEvent('download'), ps.getByTestId('file-export').click()]);
 const cleanXml = readFixture(await cd.path(), 'utf8');
 check('the project file keeps the passages and log; the export has none of it and is smaller', projXml.includes('allegroscore-passages') && projXml.includes('Keeps the line stepwise') && !cleanXml.includes('Keeps the line stepwise') && !cleanXml.includes('allegroscore') && cleanXml.length < projXml.length);
@@ -664,7 +662,6 @@ console.log('browser errors (cross-staff):', errs.length ? errs : 'none');
 // ---------- Parts, pages and printing ----------
 const pr = await open({ viewport: { width: 1440, height: 900 } });
 await pr.waitForSelector('.sheet svg', { timeout: 30000 });
-await pr.getByTestId('file-menu').click();
 await pr.getByTestId('file-print').click();
 await pr.waitForSelector('[data-testid="print-part-S1"]');
 check('the print dialog lists every instrument', (await pr.locator('[data-testid^="print-part-"]').count()) === 9);
@@ -833,13 +830,29 @@ await lay.keyboard.press('Control+a');
 check('Ctrl-A selects every bar of every staff', await lay.evaluate(() => __model.selection.fromMeasure === 0 && __model.selection.toMeasure === __model.doc.score.measures.length - 1 && __model.selection.staves.length === __model.doc.score.parts.reduce((n, p) => n + p.staves.length, 0)));
 check('and does not highlight page text', await lay.evaluate(() => window.getSelection().toString() === ''));
 check('the score is not text-selectable', await lay.evaluate(() => getComputedStyle(document.querySelector('.sheet')).userSelect === 'none'));
+check('the top bar has labelled project buttons and no File menu', (await lay.getByTestId('file-new').textContent()).includes('New') && (await lay.getByRole('button', { name: /^File/ }).count()) === 0);
+const firstId = await lay.evaluate(() => { const ev = __model.doc.score.measures[0].voices['S1:0:1'][0]; return ev.id; });
+await lay.evaluate((id) => { __model.setTool('select'); __model.selectEvent(id); }, firstId);
+await lay.waitForTimeout(300);
+check('selecting a note does not draw a box around the bar', await lay.evaluate(() => getComputedStyle(document.querySelector('.sel-rect')).opacity === '0'));
+const pitch0 = await lay.evaluate((id) => JSON.stringify(__core.locateEvent(__model.doc.score, id).event.pitches), firstId);
+const scroll0 = await lay.evaluate(() => document.querySelector('.score').scrollTop + document.scrollingElement.scrollTop);
+await lay.keyboard.press('ArrowUp');
+const pitch1 = await lay.evaluate((id) => JSON.stringify(__core.locateEvent(__model.doc.score, id).event.pitches), firstId);
+check('Up arrow moves the selected note up a step and does not scroll the page', pitch1 !== pitch0 && (await lay.evaluate(() => document.querySelector('.score').scrollTop + document.scrollingElement.scrollTop)) === scroll0);
+await lay.keyboard.press('Shift+ArrowDown');
+const pitch2 = await lay.evaluate((id) => __core.locateEvent(__model.doc.score, id).event.pitches[0].octave, firstId);
+check('Shift+Down moves it down an octave', pitch2 === JSON.parse(pitch0)[0].octave - 1 + 0 || pitch2 === JSON.parse(pitch1)[0].octave - 1, String(pitch2));
+await lay.keyboard.press('Tab');
+check('Tab selects the next note', await lay.evaluate((id) => __model.selectedEventId !== id && __model.selectedEventId !== null, firstId));
+await lay.keyboard.press('Escape');
+check('Escape drops the note selection', await lay.evaluate(() => __model.selectedEventId === null));
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
 await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
 
 // ---------- Listening test ----------
 const lp = await open({ viewport: { width: 1000, height: 900 } });
 await lp.waitForSelector('.sheet svg', { timeout: 30000 });
-await lp.getByTestId('file-menu').click();
 await lp.getByTestId('file-listening').click();
 check('listening test opens with a start button', await lp.getByTestId('lt-start').isVisible());
 await lp.getByTestId('lt-start').click();

@@ -221,7 +221,7 @@ export function ScoreView({ model }: { model: AppModel }) {
       const g = document.createElementNS(NS, 'g');
       g.setAttribute('id', 'sel-layer');
       const r = document.createElementNS(NS, 'rect');
-      r.setAttribute('class', 'sel-rect');
+      r.setAttribute('class', model.selectedEventId && model.tool === 'select' ? 'sel-rect note-picked' : 'sel-rect');
       Object.entries({ x: x0, y: y0, width: x1 - x0, height: y1 - y0 }).forEach(([k, v]) => r.setAttribute(k, String(v)));
       g.appendChild(r);
       margin.appendChild(g);

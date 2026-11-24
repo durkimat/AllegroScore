@@ -6,7 +6,7 @@ import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
-  extractParts, locateEvent, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
+  extractParts, locateEvent, nextEventInVoice, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
 import type { ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
@@ -606,14 +606,33 @@ export class AppModel {
     } else this.#bump();
   }
   /** Moves the selected note up or down by a letter step. */
-  stepSelected(direction: 1 | -1): void {
+  stepSelected(direction: 1 | -1, count = 1): void {
     const sel = this.selectedEvent;
     if (!sel || sel.pitches.length === 0) return;
     this.#edit(() => {
       this.#guardPreview();
       const key = keyAt(this.doc.score, locateEvent(this.doc.score, sel.id)!.measureIndex);
-      this.doc.execute({ type: 'setPitches', eventId: sel.id, pitches: sel.pitches.map((p) => stepPitch(p, direction, key)) }, direction > 0 ? 'Move up' : 'Move down');
+      this.doc.execute({ type: 'setPitches', eventId: sel.id, pitches: sel.pitches.map((p) => stepPitch(p, direction * count, key)) }, `${direction > 0 ? 'Move up' : 'Move down'}${count === 7 ? ' an octave' : ''}`);
     });
+  }
+  /** Selects the next or previous note in the same voice (Tab and Shift-Tab), continuing across bars. */
+  selectNeighbour(direction: 1 | -1): void {
+    const id = this.selectedEventId;
+    const loc = id ? locateEvent(this.doc.score, id) : undefined;
+    if (!loc) return;
+    let target: { id: string } | undefined;
+    if (direction > 0) target = nextEventInVoice(this.doc.score, loc.event.id);
+    else {
+      target = this.doc.score.measures[loc.measureIndex]!.voices[loc.voice]![loc.index - 1];
+      for (let mi = loc.measureIndex - 1; !target && mi >= 0; mi--) target = this.doc.score.measures[mi]!.voices[loc.voice]?.at(-1);
+    }
+    if (!target) return;
+    this.selectEvent(target.id);
+    const at = locateEvent(this.doc.score, target.id)!;
+    const staff = parseVoiceKey(at.voice);
+    this.select({ staves: [{ part: staff.part, staff: staff.staff }], fromMeasure: at.measureIndex, toMeasure: at.measureIndex });
+    this.selectedEventId = target.id; // select() above is about the bar; keep the note picked
+    this.#bump();
   }
   deleteSelected(): void {
     const id = this.selectedEventId;

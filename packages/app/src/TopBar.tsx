@@ -1,0 +1,96 @@
+import { useEffect, useRef, useState } from 'react';
+import type { AppModel } from './model';
+
+const I = (d: string) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden dangerouslySetInnerHTML={{ __html: d }} />;
+const ICONS = {
+  new: I('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 11v6M9 14h6"/>'),
+  open: I('<path d="M3 7h6l2 2h10v10H3z"/>'),
+  save: I('<path d="M5 3h12l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>'),
+  export: I('<path d="M12 3v12M7 8l5-5 5 5M4 15v6h16v-6"/>'),
+  print: I('<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>'),
+  setup: I('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
+  listen: I('<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="17" y="14" width="4" height="7" rx="1"/>'),
+  undo: I('<path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 12"/>'),
+  redo: I('<path d="M15 7l5 5-5 5M20 12H10a6 6 0 000 12"/>'),
+};
+
+function Tb({ id, icon, label, title, onClick, disabled, on }: { id: string; icon: keyof typeof ICONS; label: string; title?: string; onClick: () => void; disabled?: boolean; on?: boolean }) {
+  return (
+    <button className={`tb${on ? ' on' : ''}`} data-testid={id} title={title ?? label} aria-label={label} disabled={disabled} onClick={onClick}>
+      {ICONS[icon]}
+      <span className="lb">{label}</span>
+    </button>
+  );
+}
+
+/** The top bar: labelled buttons in groups (project, history, playback, view, tools), replacing the old File menu. */
+export function TopBar({ model }: { model: AppModel }) {
+  const { doc } = model;
+  const [exportOpen, setExportOpen] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!exportOpen) return;
+    const away = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setExportOpen(false); };
+    window.addEventListener('mousedown', away);
+    return () => window.removeEventListener('mousedown', away);
+  }, [exportOpen]);
+
+  return (
+    <header>
+      <span className="logo">AllegroScore</span>
+      <button className="title btn-link" title="Score setup" onClick={() => model.openDialog('setup')} data-testid="score-title">{doc.score.title}</button>
+      <div className="tb-group" role="group" aria-label="Project">
+        <Tb id="file-new" icon="new" label="New" title="New score…" onClick={() => model.openDialog('new')} />
+        <Tb id="file-open" icon="open" label="Open" title="Open a MusicXML file…" onClick={() => fileInput.current?.click()} />
+        <Tb id="file-save" icon="save" label="Save" title="Save the project (keeps passages, style and the decision log)" disabled={!model.exportPolicy.full} onClick={() => model.saveProject()} />
+        <div className="tb-menu" ref={menuRef}>
+          <button className={`tb${exportOpen ? ' on' : ''}`} data-testid="export-menu" aria-haspopup="menu" aria-expanded={exportOpen} title="Export, share or print" onClick={() => setExportOpen(!exportOpen)}>
+            {ICONS.export}<span className="lb">Export ▾</span>
+          </button>
+          {exportOpen && (
+            <div className="menu" role="menu" onClick={() => setExportOpen(false)}>
+              <div className="menu-label">Standard (plain music only, for sharing)</div>
+              <button role="menuitem" data-testid="file-export" title="No passages, style or AllegroScore IDs" onClick={() => model.exportMusicXml()}>MusicXML</button>
+              <button role="menuitem" data-testid="file-save-mxl" onClick={() => model.exportMxl()}>MusicXML, compressed (.mxl)</button>
+              <button role="menuitem" data-testid="file-midi" onClick={() => model.exportMidiFile()}>MIDI</button>
+              <div className="menu-label">Full (keeps passages, style, decision log)</div>
+              <button role="menuitem" data-testid="file-save-full-mxl" disabled={!model.exportPolicy.full} onClick={() => model.exportFullMxl()}>Full, compressed (.mxl)</button>
+            </div>
+          )}
+        </div>
+        <Tb id="file-print" icon="print" label="Print" title="Print and parts…" onClick={() => model.openDialog('print')} />
+        <Tb id="file-setup" icon="setup" label="Setup" title="Score setup: title, parts, sounds, style…" onClick={() => model.openDialog('setup')} />
+        <input ref={fileInput} type="file" accept=".musicxml,.xml,.mxl" hidden data-testid="file-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFile(f); e.target.value = ''; }} />
+      </div>
+      <div className="tb-group" role="group" aria-label="History">
+        <button className="tb" disabled={!doc.canUndo} title={doc.undoLabel ? `Undo: ${doc.undoLabel}` : 'Undo'} onClick={() => model.undo()} data-testid="undo">{ICONS.undo}<span className="lb">Undo</span></button>
+        <button className="tb" disabled={!doc.canRedo} title={doc.redoLabel ? `Redo: ${doc.redoLabel}` : 'Redo'} onClick={() => model.redo()} data-testid="redo">{ICONS.redo}<span className="lb">Redo</span></button>
+      </div>
+      <span className="spacer" />
+      <div className="tb-group transport" role="group" aria-label="Playback">
+        <button className="btn small primary" data-testid="play" title="Play from the selected bar (Space)" onClick={() => model.togglePlay()}>{model.player.state === 'playing' ? '⏸' : '▶'}</button>
+        <button className="btn small" data-testid="stop" title="Stop" disabled={model.player.state === 'stopped'} onClick={() => model.stopPlayback()}>■</button>
+        <button className="btn small hide-phone" data-testid="play-selection" title="Play just the selected bars" onClick={() => void model.play('selection')}>▶ Sel</button>
+        <button className={`btn small ${model.player.loop ? 'primary' : ''}`} data-testid="loop" aria-pressed={model.player.loop} title="Loop the selected bars" onClick={() => model.setLoop(!model.player.loop)}>↻</button>
+        <select className="hide-phone" data-testid="tempo" aria-label="Playback speed" title="Playback speed" value={model.tempoScale} onChange={(e) => model.setTempoScale(Number(e.target.value))}>
+          {[0.5, 0.75, 1, 1.25, 1.5].map((v) => <option key={v} value={v}>{Math.round(v * 100)}%</option>)}
+        </select>
+      </div>
+      <div className="tb-group" role="group" aria-label="View">
+        <span className="zoom">
+          <button className="btn small" aria-label="Zoom out" data-testid="zoom-out" onClick={() => model.setZoom(model.zoom - 0.1)}>−</button>
+          <span className="muted" data-testid="zoom-level">{Math.round(model.zoom * 100)}%</span>
+          <button className="btn small" aria-label="Zoom in" data-testid="zoom-in" onClick={() => model.setZoom(model.zoom + 0.1)}>+</button>
+        </span>
+        <span className="seg" title="Show every part, or only the selected ones">
+          <button className={model.view === 'full' ? 'on' : ''} onClick={() => model.setView('full')}>Full score</button>
+          <button className={model.view === 'focus' ? 'on' : ''} onClick={() => model.setView('focus')}>Focus</button>
+        </span>
+      </div>
+      <div className="tb-group" role="group" aria-label="Tools">
+        <Tb id="file-listening" icon="listen" label="Listening test" title="Quick listening test" onClick={() => model.openDialog('listening')} />
+      </div>
+    </header>
+  );
+}
