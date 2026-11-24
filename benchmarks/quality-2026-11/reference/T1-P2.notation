@@ -1,0 +1,89 @@
+#allegro 0.2
+m1
+S1: !mp F#5q.{Glo-} E5e G5e{-ri-} A5e G5s F#5s E5s D5s
+S2: Rh E5e{-ri-} F#5e E5s D5s C#5s B4s
+A1: A4h{Glo-} G4h{-ri-}
+A2: Rw
+T1: D4h{Glo-} D4h{-ri-}
+T2: Rw
+B1: D3h{Glo-} B2h{-ri-}
+B2: Rw
+PNO@1: !mp D4s F#4s A4s F#4s A4s F#4s D4s F#4s D4s G4s B4s G4s B4s G4s D4s G4s
+PNO@2: D2q D3e D2e G2q G3e G2e
+m2
+S1: C#5q.{-a} D5e F#5e{in} A5e A5s G5s F#5s E5s
+S2: Rh D5e{in} F#5e F#5s E5s D5s C#5s
+A1: A4h{-a} A4q{in} A4q
+A2: Rw
+T1: E4h{-a} D4q{in} F#4q
+T2: Rw
+B1: A2h{-a} D3q{in} D3q
+B2: Rw
+PNO@1: C#4s E4s A4s E4s A4s E4s C#4s E4s D4s F#4s A4s F#4s A4s F#4s D4s F#4s
+PNO@2: A2q A3e A2e D2q D3e D2e
+m3
+S1: D5q.{ex-} F#5e G5q{-cel-} E5s D5s C#5s B4s
+S2: Rw
+A1: B4h{ex-} B4q{-cel-} B4q
+A2: Rw
+T1: F#4h{ex-} E4q{-cel-} E4q
+T2: Rw
+B1: B2h{ex-} E2q{-cel-} G2q
+B2: Rw
+PNO@1: D4s F#4s B4s F#4s B4s F#4s D4s F#4s E4s G4s B4s G4s B4s G4s E4s G4s
+PNO@2: B2q B3e B2e E2q E3e E2e
+m4
+S1: C#5q.{-sis} D5e E5q{De-} !trill C#5q
+S2: Rw
+A1: A4h{-sis} C#5q{De-} A4q
+A2: Rw
+T1: E4h{-sis} E4q{De-} E4q
+T2: Rw
+B1: A2h{-sis} A2q{De-} A2q
+B2: Rw
+PNO@1: C#4s E4s A4s E4s A4s E4s C#4s E4s C#4s E4s A4s E4s A4s E4s C#4s E4s
+PNO@2: A2q A3e A2e A2q A3e A2e
+m5
+S1: !mf B4q.{-o} A4e F#5e{Glo-} A5e D5s E5s F#5s G5s
+S2: Rh D5e{Glo-} F#5e B4s C#5s D5s E5s
+A1: G4h{-o} A4q{Glo-} A4q
+A2: Rw
+T1: D4h{-o} D4q{Glo-} F#4q
+T2: Rw
+B1: G3h{-o} D3q{Glo-} D3q
+B2: Rw
+PNO@1: !mf D4s G4s B4s G4s B4s G4s D4s G4s D4s F#4s A4s F#4s A4s F#4s D4s F#4s
+PNO@2: G2q G3e G2e D2q D3e D2e
+m6
+S1: G5q.{-ri-} F#5e E5q{-a} C#5s B4s C#5s D5s
+S2: Rw
+A1: B4h{-ri-} C#5q{-a} A4q
+A2: Rw
+T1: E4h{-ri-} E4q{-a} E4q
+T2: Rw
+B1: E2h{-ri-} A2q{-a} A2q
+B2: Rw
+PNO@1: E4s G4s B4s G4s B4s G4s E4s G4s C#4s E4s A4s E4s A4s E4s C#4s E4s
+PNO@2: E2q E3e E2e A2q A3e A2e
+m7
+S1: !f D5q.{in} C#5e B4q{ex-} G5s F#5s E5s D5s
+S2: Rh G4q{ex-} E5s D5s C#5s B4s
+A1: F#4h{in} G4h{ex-}
+A2: Rw
+T1: B3h{in} B3h{ex-}
+T2: Rw
+B1: B2h{in} G2h{ex-}
+B2: Rw
+PNO@1: !f D4s F#4s B4s F#4s B4s F#4s D4s F#4s D4s G4s B4s G4s B4s G4s D4s G4s
+PNO@2: B2q B3e B2e G2q G3e G2e
+m8
+S1: D5q.{-cel-} C#5e !trill D5h{-sis}
+S2: Rh A4h{-sis}
+A1: E4h{-cel-} F#4h{-sis}
+A2: Rw
+T1: C#4h{-cel-} A3h{-sis}
+T2: Rw
+B1: A2h{-cel-} D3h{-sis}
+B2: Rw
+PNO@1: C#4s E4s A4s E4s C#4s E4s A4s E4s [D4 F#4 A4 D5]h
+PNO@2: A2q A3e A2e [D3 D2]h

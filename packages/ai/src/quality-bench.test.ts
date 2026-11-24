@@ -192,11 +192,30 @@ function manifestPath() { return join(OUT, 'manifest.json'); }
 function readManifest(): { entries: Entry[]; tally: unknown } {
   return existsSync(manifestPath()) ? JSON.parse(readFileSync(manifestPath(), 'utf8')) : { entries: [], tally: null };
 }
+/** What this process had already added to the manifest's running tally, so each save adds only what is new (the tally spans every stage of a benchmark). */
+const counted = { requests: 0, promptTokens: 0, completionTokens: 0, thinkingTokens: 0, byModel: {} as Record<string, { requests: number; promptTokens: number; completionTokens: number; thinkingTokens: number }> };
 function save(entries: Entry[]) {
-  const m = readManifest();
+  const m = readManifest() as { entries: Entry[]; tally: { requests: number; promptTokens: number; completionTokens: number; thinkingTokens: number; totalTokens: number; byModel: typeof counted.byModel } | null };
   const ids = new Set(entries.map((e) => e.id));
   const merged = [...m.entries.filter((e) => !ids.has(e.id)), ...entries];
-  writeFileSync(manifestPath(), JSON.stringify({ entries: merged, tally: { requests: meter.requests, limit: meter.limit, promptTokens: meter.promptTokens, completionTokens: meter.completionTokens, thinkingTokens: meter.thinkingTokens, totalTokens: meter.totalTokens, byModel: meter.byModel } }, null, 2));
+  const prev = m.tally ?? { requests: 0, promptTokens: 0, completionTokens: 0, thinkingTokens: 0, totalTokens: 0, byModel: {} };
+  const tally = {
+    requests: prev.requests + meter.requests - counted.requests,
+    promptTokens: prev.promptTokens + meter.promptTokens - counted.promptTokens,
+    completionTokens: prev.completionTokens + meter.completionTokens - counted.completionTokens,
+    thinkingTokens: prev.thinkingTokens + meter.thinkingTokens - counted.thinkingTokens,
+    totalTokens: 0,
+    byModel: { ...prev.byModel },
+  };
+  tally.totalTokens = tally.promptTokens + tally.completionTokens + tally.thinkingTokens;
+  for (const [model, u] of Object.entries(meter.byModel)) {
+    const before = counted.byModel[model] ?? { requests: 0, promptTokens: 0, completionTokens: 0, thinkingTokens: 0 };
+    const was = tally.byModel[model] ?? { requests: 0, promptTokens: 0, completionTokens: 0, thinkingTokens: 0 };
+    tally.byModel[model] = { requests: was.requests + u.requests - before.requests, promptTokens: was.promptTokens + u.promptTokens - before.promptTokens, completionTokens: was.completionTokens + u.completionTokens - before.completionTokens, thinkingTokens: was.thinkingTokens + u.thinkingTokens - before.thinkingTokens };
+  }
+  counted.requests = meter.requests; counted.promptTokens = meter.promptTokens; counted.completionTokens = meter.completionTokens; counted.thinkingTokens = meter.thinkingTokens;
+  counted.byModel = JSON.parse(JSON.stringify(meter.byModel));
+  writeFileSync(manifestPath(), JSON.stringify({ entries: merged, tally }, null, 2));
 }
 
 function writeScore(score: Score, id: string, folder: 'outputs' | 'starts', title: string): string {

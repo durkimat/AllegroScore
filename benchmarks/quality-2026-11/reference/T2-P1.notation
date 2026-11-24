@@ -1,0 +1,81 @@
+#allegro 0.2
+m1
+S2: Rw
+A1: A4h{Glo-} G4h{-ri-}
+A2: Rw
+T1: D4h{Glo-} D4h{-ri-}
+T2: Rw
+B1: D3h{Glo-} G3h{-ri-}
+B2: Rw
+PNO@1: !mp D4e F#4e A4e F#4e D4e G4e B4e G4e
+PNO@2: [D3 D2]h [G3 G2]h
+m2
+S2: Rw
+A1: A4h{-a} A4h{in}
+A2: Rw
+T1: E4h{-a} D4h{in}
+T2: Rw
+B1: A2h{-a} D3h{in}
+B2: Rw
+PNO@1: C#4e E4e A4e E4e D4e F#4e A4e F#4e
+PNO@2: [A3 A2]h [D3 D2]h
+m3
+S2: Rw
+A1: B4h{ex-} B4h{-cel-}
+A2: Rw
+T1: F#4h{ex-} E4h{-cel-}
+T2: Rw
+B1: B2h{ex-} E3h{-cel-}
+B2: Rw
+PNO@1: D4e F#4e B4e F#4e E4e G4e B4e G4e
+PNO@2: [B3 B2]h [E3 E2]h
+m4
+S2: Rw
+A1: A4h{-sis} G4h{De-}
+A2: Rw
+T1: E4h{-sis} E4h{De-}
+T2: Rw
+B1: A2h{-sis} A2h{De-}
+B2: Rw
+PNO@1: C#4e E4e A4e E4e C#4e E4e G4e E4e
+PNO@2: [A3 A2]h [A3 A2]h
+m5
+S2: Rw
+A1: G4h{-o} A4h{Glo-}
+A2: Rw
+T1: D4h{-o} D4h{Glo-}
+T2: Rw
+B1: G3h{-o} D3h{Glo-}
+B2: Rw
+PNO@1: !mf D4e G4e B4e G4e D4e F#4e A4e F#4e
+PNO@2: [G3 G2]h [D3 D2]h
+m6
+S2: Rw
+A1: G4h{-ri-} A4h{-a}
+A2: Rw
+T1: B3h{-ri-} A3h{-a}
+T2: Rw
+B1: E3h{-ri-} A3h{-a}
+B2: Rw
+PNO@1: E4e G4e B4e G4e C#4e E4e A4e E4e
+PNO@2: [E3 E2]h [A3 A2]h
+m7
+S2: Rw
+A1: F#4h{in} G4h{ex-}
+A2: Rw
+T1: B3h{in} D4h{ex-}
+T2: Rw
+B1: B2h{in} G2h{ex-}
+B2: Rw
+PNO@1: !f D4e F#4e B4e F#4e D4e G4e B4e G4e
+PNO@2: [B3 B2]h [G3 G2]h
+m8
+S2: Rw
+A1: E4h{-cel-} F#4h{-sis}
+A2: Rw
+T1: C#4h{-cel-} A3h{-sis}
+T2: Rw
+B1: A2h{-cel-} D3h{-sis}
+B2: Rw
+PNO@1: C#4e E4e A4e E4e [D4 F#4 A4 D5]h
+PNO@2: [A3 A2]h [D3 D2]h
