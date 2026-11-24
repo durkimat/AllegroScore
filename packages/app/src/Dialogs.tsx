@@ -312,11 +312,16 @@ function ModelDialog({ model }: { model: AppModel }) {
       </label>
       {m.kind === 'http' && (
         <>
-          <label>Address (up to /v1)<input data-testid="model-url" value={m.baseUrl} placeholder="/llm/v1 or http://host:3001/v1" onChange={(e) => setM({ ...m, baseUrl: e.target.value })} /></label>
+          <div className="row" role="group" aria-label="Presets">
+            <span className="muted">Quick setup:</span>
+            <button className="btn small" type="button" data-testid="model-preset-gemini" title="Google Gemini through this app's own route. You still need to paste your Gemini API key below." onClick={() => setM({ ...m, baseUrl: '/gemini/v1beta/openai', model: m.model && m.model !== 'auto' ? m.model : 'gemini-3.5-flash' })}>Gemini</button>
+            <button className="btn small" type="button" data-testid="model-preset-llm" title="The service set in LLM_TARGET (FreeLLMAPI), through this app's own route." onClick={() => setM({ ...m, baseUrl: '/llm/v1' })}>FreeLLMAPI</button>
+          </div>
+          <label>Address (up to /v1)<input data-testid="model-url" value={m.baseUrl} placeholder="/gemini/v1beta/openai or /llm/v1" onChange={(e) => setM({ ...m, baseUrl: e.target.value })} /></label>
           <label>Key<input data-testid="model-key" type="password" value={m.apiKey} onChange={(e) => setM({ ...m, apiKey: e.target.value })} /></label>
           <label>Fast model (answers questions and small changes)<input data-testid="model-name" value={m.model} placeholder="auto" onChange={(e) => setM({ ...m, model: e.target.value })} /></label>
           <label>Careful model for hard writing (optional, same address and key)<input data-testid="model-strong" value={m.strongModel} placeholder="leave empty to use one model for everything" onChange={(e) => setM({ ...m, strongModel: e.target.value })} /></label>
-          <p className="muted">The key is kept in this browser only. Use an address starting with /llm to go through the app's own server (see docs/PROF-MODEL.md), which avoids browser cross-origin limits.</p>
+          <p className="muted">The key is kept in this browser only. Use an address starting with /gemini or /llm to go through the app's own server (see docs/PROF-MODEL.md): browsers often refuse to call another address directly, which shows up as "Failed to fetch". Gemini needs a model name (for example gemini-3.5-flash); "auto" only works with FreeLLMAPI.</p>
         </>
       )}
     </Modal>

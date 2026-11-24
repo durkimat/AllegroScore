@@ -2,6 +2,8 @@
 
 Prof talks to any **OpenAI-compatible** chat-completions service (`POST {base}/chat/completions`): hosted APIs, routers such as FreeLLMAPI, or a local server. Choose it in the Prof panel (model name ▾): address, key, model name. Settings and key live in this browser only, never in a score file.
 
+**Gemini:** in the model dialog click the Gemini preset (address `/gemini/v1beta/openai`, model `gemini-3.5-flash`, which you can change) and paste your key. The app forwards `/gemini/*` to Google. Typing Google's address in directly, or ending it in `/v1`, shows up as "Failed to fetch": the error now says what to use instead.
+
 **Cross-origin:** a browser may refuse to call another address. The dev and preview servers therefore proxy `/llm/*` to `LLM_TARGET` (default `http://freellmapi:3001`), so use address `/llm/v1`. For a hosted product the proxy becomes the product's own server (which also keeps keys off the client).
 
 **What is sent:** a system prompt with the notation guide, then the task, style, the composer's passage notes, offered techniques, the checks, the scope (which bars may change) and the selected staves with two bars of context. Replies are one JSON object; every option is parsed, bar-length checked, range checked, run through the theory checks and given one retry before the user sees it.

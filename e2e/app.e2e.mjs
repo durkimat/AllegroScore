@@ -1084,6 +1084,14 @@ await promptBox.fill('Explain');
 await promptBox.press('Enter');
 await lay.waitForFunction(() => __model.log !== null, null, { timeout: 15000 });
 check('Enter sends the prompt and clears the box', (await promptBox.inputValue()) === '' && (await lay.evaluate(() => __model.log.task === 'Explain')));
+// ---- model dialog presets ----
+await lay.getByTestId('model-open').click();
+await lay.getByTestId('model-kind').selectOption('http');
+await lay.getByTestId('model-preset-gemini').click();
+check('the Gemini preset fills the app route and a model name', (await lay.getByTestId('model-url').inputValue()) === '/gemini/v1beta/openai' && (await lay.getByTestId('model-name').inputValue()) === 'gemini-3.5-flash');
+await lay.getByTestId('model-preset-llm').click();
+check('the FreeLLMAPI preset fills the other route', (await lay.getByTestId('model-url').inputValue()) === '/llm/v1');
+await lay.keyboard.press('Escape');
 await lay.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/app-8-layout.png' });
 await lay.evaluate(() => localStorage.removeItem('allegroscore.panes.v1'));
 

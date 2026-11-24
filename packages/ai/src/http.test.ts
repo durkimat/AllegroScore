@@ -101,3 +101,22 @@ describe('UsageMeter', () => {
     expect(sent).toBe(2);
   });
 });
+
+
+describe('when the browser cannot make the call at all', () => {
+  const failing = (baseUrl: string) => new HttpProvider({ baseUrl, apiKey: 'k', model: 'm', fetch: (() => Promise.reject(new TypeError('Failed to fetch'))) as unknown as typeof fetch });
+  const ask = (baseUrl: string) => failing(baseUrl).ask({ task: 'x', notation: '', bars: [], tier: 'fast', scope: '' } as never).then(() => '', (e: Error) => e.message);
+
+  it('tells someone who typed Google\'s address to use the app\'s route and the /v1beta/openai address', async () => {
+    const m = await ask('https://generativelanguage.googleapis.com/v1');
+    expect(m).toContain('Could not reach the model at https://generativelanguage.googleapis.com/v1');
+    expect(m).toContain('/gemini/v1beta/openai');
+    expect(m).toContain('model name');
+  });
+  it('suggests the app\'s own routes for any other absolute address', async () => {
+    expect(await ask('http://192.168.1.138:3001/v1')).toContain('/llm/v1');
+  });
+  it('gives a plain hint for a relative address', async () => {
+    expect(await ask('/llm/v1')).toContain('service behind it is running');
+  });
+});

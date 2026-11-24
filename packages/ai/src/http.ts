@@ -192,9 +192,25 @@ export class HttpProvider implements ProfProvider {
       }
     } catch (e) {
       if ((e as Error).name === 'AbortError') throw new Error('The model took too long to answer', { cause: e });
+      if (e instanceof TypeError) throw new Error(unreachableMessage(this.o.baseUrl), { cause: e });
       throw e;
     } finally {
       clearTimeout(timer);
     }
   }
+}
+
+/**
+ * What to tell someone when the browser could not make the call at all ("Failed to fetch"): a browser hides the reason, so say the likely ones,
+ * starting with the mistakes seen in practice (Google's address typed in directly, or without /v1beta/openai).
+ */
+export function unreachableMessage(baseUrl: string): string {
+  const base = `Could not reach the model at ${baseUrl}.`;
+  if (/generativelanguage\.googleapis\.com/i.test(baseUrl)) {
+    return `${base} For Gemini, enter /gemini/v1beta/openai as the address (the app forwards it to Google, which browsers will not call directly from this page), and a model name such as gemini-3.5-flash. Google's own address for this format ends in /v1beta/openai, not /v1.`;
+  }
+  if (/^https?:\/\//i.test(baseUrl)) {
+    return `${base} The browser may be blocking a call to another address: try the app's own route instead (/llm/v1 for the service set in LLM_TARGET, /gemini/v1beta/openai for Gemini). Also check the address and that the service is running.`;
+  }
+  return `${base} Check the address, and that the service behind it is running and reachable from the app's server.`;
 }
