@@ -1,10 +1,10 @@
 {
   "id": "pop.schemas-classical-and-modal",
-  "version": 1,
+  "version": 2,
   "name": "Pop schemas from classical and modal sources: lament, circle of fifths, Mixolydian bVII",
   "category": "harmony",
   "summary": "Pop uses the descending lament bass and the circle of fifths, and modal shifts such as the flat-seven of Mixolydian.",
-  "description": "Classical schemas turn up in pop: the lament bass (a descending line from tonic to dominant), the circle of fifths, and the puff schemas (I-III#-IV). Modal schemas are drawn from the modes: Mixolydian (bVII), Aeolian (bVII and bVI), Dorian (IV over a minor tonic) and Lydian (II#). Each gives a recognisable colour, from folk and rock to film music.",
+  "description": "Some pop schemas come from common-practice music. The lament schema descends the minor tetrachord from the tonic to the dominant (do, te, le, sol), most typically harmonised I, bVII, bVI, V, though the te can be harmonised in many ways. The circle-of-fifths schema is at least four chords long, with chord roots descending by a perfect fifth, has many variations and need not start on the tonic. Modal schemas use harmonies from the modes: Mixolydian (bVII), Aeolian (bVII and bVI), Dorian (IV with a minor tonic) and Lydian (raised II), each giving a recognisable colour from folk and rock to film music.",
   "whenToUse": "To borrow an established harmonic character for a pop or film setting.",
   "howToApply": [
     "Choose the schema and the mode.",
@@ -52,9 +52,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Classical Schemas (in a Pop Context)\", viva.pressbooks.pub/openmusictheory/chapter/classical-schemas/ (read via the Internet Archive, 2026-11-25). Describes the lament and circle-of-fifths schemas and modal schemas in pop.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/classical-schemas/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

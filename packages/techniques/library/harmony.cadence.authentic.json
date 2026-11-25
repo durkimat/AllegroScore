@@ -1,14 +1,22 @@
 {
-  "version": 1,
+  "version": 2,
   "styles": [
     "common-practice"
   ],
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Introduction to Harmony, Cadences, and Phrase Endings\", viva.pressbooks.pub/openmusictheory/chapter/intro-to-harmony/ (read via the Internet Archive, 2026-11-25). Defines authentic cadences, perfect (root position, tonic in the soprano) and imperfect, and the half cadence as x to V.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/intro-to-harmony/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -17,7 +25,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-25",
   "related": [
     "harmony.cadence.deceptive"
   ],
@@ -54,7 +62,7 @@
   "name": "Authentic cadence (V to I)",
   "category": "harmony",
   "summary": "End a phrase by moving from the dominant chord to the tonic chord.",
-  "description": "An authentic cadence moves from the dominant chord (V, often V7) to the tonic chord (I). The leading tone in V rises to the tonic and the seventh, if present, falls by step. When both chords are in root position and the melody ends on the tonic, it is a perfect authentic cadence, the strongest ending.",
+  "description": "An authentic cadence is the progression V to I. It is perfect (a PAC) when both chords are in root position and the tonic note is in the soprano over the final chord; if either condition is missing it is imperfect (an IAC), which sounds less conclusive. Adding a seventh to the V (V7) strengthens the pull to the tonic, and a strong predominant (IV or ii6) before the V strengthens the whole ending. The authentic cadence is the strongest way of ending a phrase or a piece.",
   "whenToUse": "To close a phrase or a piece with a strong sense of arrival.",
   "howToApply": [
     "Use V (or V7) followed by I in the final two chords of the phrase.",

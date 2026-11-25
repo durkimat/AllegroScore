@@ -1,10 +1,10 @@
 {
   "id": "jazz.swing-rhythm",
-  "version": 1,
+  "version": 2,
   "name": "Swing rhythm",
   "category": "rhythm",
   "summary": "Pairs of eighth notes played long-short (roughly as the first and third of a triplet), with accents on the off-beats.",
-  "description": "In swing, eighth notes are not played evenly: the first of each pair is longer than the second, roughly two-thirds to one-third (the first and third of a triplet). Accents fall on the off-beats and the backbeat (beats 2 and 4), and the bass walks in steady quarters. Scores are written in straight eighths with a marking (\"swing\") because the swing is understood by the players. In a notation tool it is realised in playback and not in the written rhythm.",
+  "description": "Swing eighths are written as ordinary even eighth notes but played unevenly, in a quasi-triplet rhythm in which the first note of each pair is about twice as long as the second. The backbeat, an accent on beats 2 and 4 of a quadruple metre, is common in jazz, and syncopation (when the hierarchy of the metre is obscured) is used widely. A score marks the style (\"swing\") because the performers know how to play it; in a notation tool the uneven feel is applied in playback and not in the written rhythm.",
   "whenToUse": "For jazz, swing and some blues and gospel styles.",
   "howToApply": [
     "Write the rhythm in straight eighth notes and mark it \"swing\".",
@@ -48,9 +48,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Swing Rhythms\", viva.pressbooks.pub/openmusictheory/chapter/swing-rhythms/ (read via the Internet Archive, 2026-11-25). Describes swing eighths (first note about twice the second), the backbeat and syncopation.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/swing-rhythms/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

@@ -1,10 +1,10 @@
 {
   "id": "jazz.ii-v-i",
-  "version": 1,
+  "version": 2,
   "name": "The ii-V-I progression",
   "category": "harmony",
   "summary": "The central jazz progression: a minor seventh, a dominant seventh a fourth higher, then the tonic, each step a fifth down.",
-  "description": "The ii-V-I (Dm7, G7, Cmaj7 in C major) is the building block of jazz harmony. Each chord moves down by a fifth. The seventh of each chord falls by step to the third of the next, so the voice leading is smooth. It appears in the major form and the minor (m7b5, V7b9, m). A phrase may stack several, in different keys, as applied ii-Vs that lead to other chords. Learning it gives the basic idiom of jazz progressions.",
+  "description": "The ii-V-I is ii7 to V7 to Imaj7 in major, or ii half-diminished to V7 to i7 in minor. It is recognised by root motion down a fifth together with its distinctive run of chord qualities (minor 7, dominant 7, major 7 in major; half-diminished, dominant 7, minor 7 in minor). Because it is so important in jazz, the idea of applied chords extends to applied ii chords, and an incomplete ii-V (one that does not reach its I) can be identified the same way. It appears in the major and minor forms and can be stacked to move through keys.",
   "whenToUse": "For any jazz progression, a cadence, or a turn to a new key.",
   "howToApply": [
     "Build the chords on the second, fifth and first degrees.",
@@ -59,9 +59,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"ii-V-I\", viva.pressbooks.pub/openmusictheory/chapter/ii-v-i/ (read via the Internet Archive, 2026-11-25). Describes the ii7-V7-Imaj7 progression and its minor form, and applied ii-Vs.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/ii-v-i/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

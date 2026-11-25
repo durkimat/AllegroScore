@@ -1,10 +1,10 @@
 {
   "id": "jazz.blues-12-bar",
-  "version": 1,
+  "version": 2,
   "name": "The 12-bar blues",
   "category": "form",
   "summary": "A twelve-bar form on three chords (I, IV, V), with a call-response melody on the blues scale.",
-  "description": "The 12-bar blues lasts twelve bars: four on I, two on IV, two on I, one on V, one on IV, and two on I (or a turnaround). In jazz blues the chords are extended and substituted (a ii-V in the last four bars, passing diminished chords). The melody has three lines, the first two the same and the third different, in call-and-response over the changes, often on the blues scale. The words follow the same A A B pattern.",
+  "description": "In a standard 12-bar blues every chord is a dominant seventh (I7, IV7, V7), which differs from tonal and jazz harmony in its treatment of the dominant seventh. The blues is a schema that can be altered a great deal and still be a blues: common variations are the 16-bar blues, the minor blues and the jazz blues, which blends the blues and jazz harmonic languages (adding ii-Vs, passing chords and substitutions). The melody usually sets a line, repeats it, and follows with a contrasting line (aab), leaving gaps for call and response.",
   "whenToUse": "For a blues, a jazz tune or any song with a repeating twelve-bar frame.",
   "howToApply": [
     "Lay out the twelve bars with I, IV, V.",
@@ -52,9 +52,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Blues Harmony\", viva.pressbooks.pub/openmusictheory/chapter/blues-harmony/ (read via the Internet Archive, 2026-11-25). Describes the 12-bar blues with all dominant sevenths and its variations (16-bar, minor, jazz blues).",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/blues-harmony/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

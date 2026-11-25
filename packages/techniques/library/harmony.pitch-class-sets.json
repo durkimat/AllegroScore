@@ -1,10 +1,10 @@
 {
   "id": "harmony.pitch-class-sets",
-  "version": 1,
+  "version": 2,
   "name": "Pitch-class sets",
   "category": "harmony",
   "summary": "Describing and composing with small groups of notes by their intervals, regardless of octave or order.",
-  "description": "A pitch-class set is a collection of notes treated as a unit, independent of octave and spelling. Sets can be transposed and inverted and grouped into set classes by their interval content (their normal order and prime form). Composers use a small set as a motif and transform it, and analysts use sets to describe music that is not tonal. The technique is abstract and needs a table of set classes.",
+  "description": "A pitch-class set is a group of pitch classes, written as integers (C is 0). Its standard name is its normal order, the smallest possible arrangement of the pitch classes in ascending order. To transpose a set (Tn) add n to each integer (mod 12); to invert it (In) take each integer's complement mod 12 and then transpose by n. A clock face makes these operations easy to see. Sets related by transposition or inversion belong to one set class, written as its prime form, and the interval-class vector counts the intervals a set contains. Composers use a small set as a motif and transform it, and analysts use sets to describe music that is not tonal.",
   "whenToUse": "For composing or analysing non-tonal music built from small motifs.",
   "howToApply": [
     "Choose a small set (three to six notes).",
@@ -47,9 +47,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Pitch-Class Sets, Normal Order, and Transformations\", viva.pressbooks.pub/openmusictheory/chapter/pc-sets-normal-order-and-transformations/ (read via the Internet Archive, 2026-11-25). Defines pitch-class sets, normal order, transposition and inversion.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/pc-sets-normal-order-and-transformations/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

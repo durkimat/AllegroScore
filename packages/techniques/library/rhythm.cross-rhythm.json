@@ -1,10 +1,10 @@
 {
   "id": "rhythm.cross-rhythm",
-  "version": 1,
+  "version": 2,
   "name": "Cross-rhythm",
   "category": "rhythm",
   "summary": "Running one rhythmic grouping against another (three against two, four against three) at the same time.",
-  "description": "In a cross-rhythm two parts divide the same span into different numbers of equal parts, such as triplets in one hand against pairs in the other. The cross creates a shimmering, unstable, floating quality, as in many Romantic piano pieces. The listener hears the two pulses interfering; the notes line up only at the start and end of the span.",
+  "description": "Open Music Theory calls this metrical dissonance: two or more unaligned metrical layers in one passage. It comes in two kinds. In displacement dissonance two layers have the same metre or grouping but are displaced against each other. In grouping dissonance the layers have different groupings that are not simple multiples of each other (three against two, four against three), often with an ostinato repeated against a context that does not repeat the same way. The result is a shimmering, floating, unstable quality, as in many Romantic piano pieces; the layers line up only at the start and end of the span.",
   "whenToUse": "When a gentle, floating or dreamlike texture is wanted, or when two parts need to feel independent of each other.",
   "howToApply": [
     "Choose the relationship (three against two is the simplest).",
@@ -63,9 +63,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Metrical Dissonance\", viva.pressbooks.pub/openmusictheory/chapter/metrical-dissonance/ (read via the Internet Archive, 2026-11-25). Defines displacement and grouping dissonance.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/metrical-dissonance/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

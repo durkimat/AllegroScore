@@ -1,10 +1,10 @@
 {
   "id": "melody.blues-scale",
-  "version": 1,
+  "version": 2,
   "name": "Blues scale",
   "category": "melody",
-  "summary": "Blues scale: bluesy and earthy, with a bent, in-between quality.",
-  "description": "The Blues scale is built from the minor pentatonic with an added flat fifth (C E-flat F F-sharp G B-flat). It sounds bluesy and earthy, with a bent, in-between quality. Because of its symmetry it does not point to a single tonic in the way a major scale does, so the composer must choose a centre by repetition and emphasis. It is used for a particular colour, for a passage that floats, or to depart from ordinary key harmony.",
+  "summary": "The minor pentatonic scale with an added flat fifth (do-me-fa-fi-sol-te), giving a bent, in-between, bluesy colour.",
+  "description": "The blues scale is a minor pentatonic scale with one added chromatic passing note: do, me, fa, fi, sol, te (in C: C, E-flat, F, F-sharp, G, B-flat). Rotating it to begin on its second note gives the major blues scale: do, re, ri, mi, sol, la (in C: C, D, D-sharp, E, G, A). Blues melodies often leave large gaps to allow call and response between the melody and other instruments, and with words the lyric is typically a line, its repetition and a contrasting line (aab), and the melody follows that shape.",
   "whenToUse": "For a particular colour, a floating or dreamlike passage, or a departure from normal key harmony.",
   "howToApply": [
     "Choose the starting note and write it out, keeping every note inside the scale.",
@@ -60,9 +60,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Blues Melodies and the Blues Scale\", viva.pressbooks.pub/openmusictheory/chapter/blues-melodies-and-the-blues-scale/ (read via the Internet Archive, 2026-11-25). Defines the blues scale (minor pentatonic plus a chromatic passing note) and the major blues scale, and the aab structure.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/blues-melodies-and-the-blues-scale/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

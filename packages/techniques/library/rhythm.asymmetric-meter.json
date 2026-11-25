@@ -1,10 +1,10 @@
 {
   "id": "rhythm.asymmetric-meter",
-  "version": 1,
+  "version": 2,
   "name": "Asymmetrical meter (5/8, 7/8 and similar)",
   "category": "rhythm",
   "summary": "Bars whose beats are uneven (2+3, 3+2, 2+2+3), giving a limping or driving feel.",
-  "description": "An asymmetrical meter groups its beats unevenly: a bar of 5/8 is 2+3 or 3+2, a bar of 7/8 is 2+2+3 or 3+2+2. The unequal groups give a distinctive, limping, driving or dance-like character, as in Balkan folk music and the twentieth century. The groups should be made clear by the melody and the accompaniment, often by beaming and by the placement of the bass.",
+  "description": "Asymmetrical meters have bars divided into unequal groupings of beats or divisions, making an uneven pulse: 5/8 as 2+3 or 3+2, 7/8 as 2+2+3, 3+2+2 or 2+3+2. The grouping should be made clear by the melody and the accompaniment, by beaming and by the placement of the bass. Open Music Theory also distinguishes perceived metre from notated metre (the metre written may not be the one the listener hears), ametric music with no perceivable metre, changing metre, polymeter and metric modulation.",
   "whenToUse": "For a driving, irregular or folk-dance feel.",
   "howToApply": [
     "Choose the time signature and the grouping (for example 2+3).",
@@ -58,9 +58,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Twentieth-Century Rhythmic Techniques\", viva.pressbooks.pub/openmusictheory/chapter/twentieth-century-rhythmic-techniques/ (read via the Internet Archive, 2026-11-25). Defines asymmetrical meter, ametric music, perceived versus notated metre, changing meter, polymeter and metric modulation.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/twentieth-century-rhythmic-techniques/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

@@ -1,17 +1,17 @@
 {
   "id": "form.binary-and-ternary",
-  "version": 1,
+  "version": 2,
   "name": "Binary and ternary form",
   "category": "form",
   "summary": "Two-part (A B) and three-part (A B A) shapes that give a piece contrast and a sense of return.",
-  "description": "Binary form divides a piece into two sections, the first often ending away from the tonic (on the dominant, or the relative major in a minor piece) and the second bringing it home. Ternary form states a section, contrasts it, then returns to the first. The contrast can be a new key, a new texture, a new rhythm or a change of mood. The return is what makes the listener feel the piece has gone somewhere and come back.",
+  "description": "Binary form has two main parts (reprises), each usually repeated. It is common in 17th- to 19th-century music and heavily used in dances. There are two types: in rounded binary the first idea returns near the end of the second reprise; in simple binary it does not. Either type can have a balanced aspect, in which the ending of the first reprise comes back, transposed, as the ending of the second. The first reprise often ends away from the tonic (on the dominant, or the relative major in a minor piece) and the second brings it home. Ternary form states a section, contrasts it, then returns to the first; each section is complete in itself.",
   "whenToUse": "When planning a piece longer than a single phrase, or when an eight-bar idea needs a shape.",
   "howToApply": [
     "Decide the number of sections and the length of each (eight or sixteen bars is common).",
-    "End the first section on a half cadence or in a closely related key.",
-    "Make the middle section differ in at least one of: key, register, rhythm or texture.",
-    "For ternary form, bring the first music back, complete or shortened, in the home key.",
-    "Mark the join between sections with a clear cadence, and tidy it with a transition if the keys are far apart."
+    "End the first reprise on a half cadence or in a closely related key.",
+    "In the second reprise, bring the first idea back near the end for a rounded binary form, or leave it out for a simple binary.",
+    "For a balanced binary, let the end of the first reprise return transposed at the end of the second.",
+    "For ternary form, make the middle section differ in key, register, rhythm or texture, and bring the first section back in the home key."
   ],
   "impact": "Shape and satisfaction: contrast creates interest and the return gives a sense of homecoming.",
   "constraints": [
@@ -63,9 +63,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Binary Form\", viva.pressbooks.pub/openmusictheory/chapter/binary-form/ (read via the Internet Archive, 2026-11-25). Defines simple, rounded and balanced binary forms.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/binary-form/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

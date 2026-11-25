@@ -1,18 +1,17 @@
 {
   "id": "harmony.cadential-six-four",
-  "version": 1,
+  "version": 2,
   "name": "The cadential six-four",
   "category": "harmony",
-  "summary": "A tonic chord in second inversion placed on a strong beat to create tension, acting as a double suspension that resolves step-by-step into the dominant.",
-  "description": "The cadential six-four occurs when a I6/4 chord appears on a metrically strong beat immediately preceding a dominant V chord. Despite containing the notes of the tonic triad, it functions harmonic-wise as an embellished dominant chord because the bass note is the fifth scale degree. The upper voices forming the sixth and fourth above the bass act as accented suspensions or appoggiaturas that must resolve downward by step to the fifth and third of the dominant chord (6-5 and 4-3 movement). This delayed arrival of the true dominant heightens harmonic expectation at major structural cadences.",
+  "summary": "A chord that embellishes the dominant: the sixth and fourth above the bass note 5 fall to the fifth and third as V resolves.",
+  "description": "The cadential 6/4 looks like a tonic chord in second inversion but works as an embellishment of the dominant: two embellishing notes, a sixth and a fourth above the bass note sol, both resolve down by step (the sixth to a fifth, the fourth to a third) as the chord becomes V or V7. The two chords are labelled and heard as a single unit. Any chord that normally leads to V can lead to the cadential 6/4, most often one of the strong predominants. It usually falls on a strong beat, with the resolution on the weaker one.",
   "whenToUse": "Use this technique at important structural points such as section endings or phrase terminations to signal a final authentic cadence. It is particularly effective when you want to intensify the harmonic drive toward the tonic resolution.",
   "howToApply": [
-    "Place the dominant scale degree (scale degree 5) in the bass on a strong metrical beat.",
-    "Form a second-inversion tonic triad above this bass note by adding the sixth and fourth scale degrees in the upper voices, along with a doubled bass note.",
-    "Keep the bass stationary across the bar or beat as the chord shifts from six-four to dominant position.",
-    "Resolve the sixth scale degree downward by step to the fifth scale degree (6-5 motion).",
-    "Resolve the fourth scale degree downward by step to the third scale degree (4-3 motion).",
-    "Follow the resulting dominant chord with a root-position tonic chord on the subsequent beat."
+    "Approach it from a predominant (IV, ii6 or similar), on a strong beat.",
+    "Keep the bass on 5 as the 6/4 changes to V or V7.",
+    "Resolve the sixth above the bass down to a fifth and the fourth down to a third.",
+    "Do not double the bass note carelessly; check for parallels.",
+    "Follow with the tonic to finish the cadence."
   ],
   "impact": "It creates a brief sense of heightened tension and delay; the listener expects the dominant stability, but the dissonant fourth and sixth briefly suspend that arrival before yielding satisfying resolution.",
   "constraints": [
@@ -80,9 +79,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Strengthening Endings with Cadential 6/4\", viva.pressbooks.pub/openmusictheory/chapter/cadential-64/ (read via the Internet Archive, 2026-11-25). Describes the cadential 6/4 as an embellishment of the dominant and how its figures resolve.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/cadential-64/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -91,7 +98,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-25",
   "effect": {
     "reason": "The fourth above the bass creates harmonic instability and tension; resolving it downward along with the sixth provides acoustic relaxation and psychological closure.",
     "emotions": [

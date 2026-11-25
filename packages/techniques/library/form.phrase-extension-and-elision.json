@@ -1,10 +1,10 @@
 {
   "id": "form.phrase-extension-and-elision",
-  "version": 1,
+  "version": 2,
   "name": "Phrase extension and elision",
   "category": "form",
   "summary": "Stretching a phrase past its expected length, or overlapping the end of one phrase with the start of the next.",
-  "description": "Four-bar phrases are the default, and a composer breaks the default on purpose. An extension adds bars before the cadence (a repeated cadential figure, a held dominant, an extra sequence step). An elision lets the last chord of one phrase double as the first of the next, so there is no pause. Both make a melody feel more spontaneous and less square, and both only work because the listener expects the regular length.",
+  "description": "Expansions make a phrase last longer than expected. Internal expansions occur between the beginning and the cadence of the phrase and use repetition, stretching, the \"one-more-time\" technique, or an alternative path. External expansions are prefixes before the start (an introduction) and suffixes after the cadence (post-cadential extensions, codettas and codas). Contractions do the opposite and make a phrase shorter than expected. An elision overlaps the last chord of one phrase with the first of the next so there is no pause. All of these only work because the listener expects the regular length.",
   "whenToUse": "When a regular four-bar pattern starts to sound mechanical, near a climax that needs more room, or to push the music across a section boundary without a stop.",
   "howToApply": [
     "Set up a clear regular pattern first so the break is audible.",
@@ -61,9 +61,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Expansion and Contraction at the Phrase Level\", viva.pressbooks.pub/openmusictheory/chapter/expansion-and-contraction/ (read via the Internet Archive, 2026-11-25). Describes internal and external expansion types and contraction.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/expansion-and-contraction/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

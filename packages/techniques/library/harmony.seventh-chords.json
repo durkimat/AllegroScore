@@ -1,10 +1,10 @@
 {
   "id": "harmony.seventh-chords",
-  "version": 1,
+  "version": 2,
   "name": "Seventh chords and their resolution",
   "category": "harmony",
   "summary": "Adding a chord seventh to a dominant triad creates directional harmonic dissonance that resolves when the seventh falls by step and the leading tone ascends to the tonic.",
-  "description": "In common-practice harmony, introducing the seventh to a dominant triad creates strong dynamic drive toward the tonic. The tendency intervals within the V7 chord dictate strict voice leading: the chord seventh must fall by step to the third of the tonic chord. Concurrently, the leading tone (the third of the V chord) must ascend by step to the tonic root. Following these canonical motion tendencies yields smooth voice leading while fully releasing harmonic tension at cadential points.",
+  "description": "Adding a chordal seventh to the dominant strengthens its pull toward the tonic. A V7 can resolve to the tonic in three ways. In the default resolution every active note follows its tendency (the leading note up, the seventh down). In the incomplete V7 the fifth is left out and the root doubled so that the tonic chord is complete. In the leading-tone drop the leading note of a complete V7 leaps down to the fifth, again giving a complete tonic. The seventh must always resolve down by step. Seventh chords on other degrees, such as ii7, work the same way but are weaker.",
   "whenToUse": "Apply dominant seventh resolutions at authentic cadences to mark strong structural boundaries. Use them whenever you need clear harmonic direction and unambiguous resolution to the tonic.",
   "howToApply": [
     "Build a complete dominant seventh chord containing root, third, fifth, and seventh.",
@@ -73,9 +73,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Strengthening Endings with V7\", viva.pressbooks.pub/openmusictheory/chapter/strengthening-endings-with-v7/ (read via the Internet Archive, 2026-11-25). Describes the default, incomplete and leading-tone-drop resolutions of V7 to I.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/strengthening-endings-with-v7/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -84,7 +92,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-25",
   "effect": {
     "reason": "Dissonant seventh chords introduce acoustic tension and longing that transform into stability and valence relief when proper voice leading guides the tendential notes to their resolutions.",
     "emotions": [

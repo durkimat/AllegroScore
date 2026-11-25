@@ -1,14 +1,22 @@
 {
-  "version": 1,
+  "version": 2,
   "styles": [
     "common-practice"
   ],
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Plagal Motion as a Form of Prolongation\", viva.pressbooks.pub/openmusictheory/chapter/plagal-motion/ (read via the Internet Archive, 2026-11-25). Describes IV to I as a tonic prolongation after an authentic cadence or at a phrase start, and why it is called plagal motion rather than a cadence.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/plagal-motion/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -17,7 +25,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-25",
   "related": [
     "harmony.cadence.authentic"
   ],
@@ -55,15 +63,15 @@
     "amen",
     "closure"
   ],
-  "summary": "Close a phrase by moving from the subdominant (IV) to the tonic (I), the 'Amen' cadence.",
-  "description": "The plagal cadence moves from the chord on the fourth degree to the tonic. It is gentler and less final than an authentic cadence because there is no leading tone pulling to the tonic, and it is often used after an authentic cadence as an 'Amen', or to end a hymn softly.",
-  "whenToUse": "To close a phrase gently, to follow an authentic cadence with an afterthought, or when you want a warm, restful ending rather than a strong one.",
+  "summary": "Moving from IV to I, the \"Amen\" progression: in classical music it usually prolongs the tonic after an authentic cadence or at a phrase start; in hymns, gospel and pop it can close a phrase.",
+  "description": "Plagal motion is IV to I. In eighteenth- and nineteenth-century music this usually serves to prolong the tonic, either after an authentic cadence (the \"Amen\") or at the beginning of a phrase, so it is better called plagal motion than a plagal cadence; the IV is written in brackets to tell it from the more usual IV as a predominant. In hymns, gospel and much popular music the same motion is used as a real ending. Writing it is easy when both chords are in root position; watch for parallels when either chord is inverted.",
+  "whenToUse": "For a gentle, relaxed close after an authentic cadence, a calm opening, or a hymn-like or gospel ending.",
   "howToApply": [
-    "Put the subdominant chord (IV, or iv in minor) on the penultimate chord, keeping the tonic note in one voice if you can.",
-    "Move the bass up a fourth (or down a fifth) from the fourth degree to the tonic.",
-    "Let the upper voices move by the smallest steps: the sixth above the bass falls to the fifth, the tonic stays.",
-    "Land on the tonic chord on a strong beat in root position.",
-    "Check for parallel fifths and octaves between the outer voices."
+    "Place IV before I, after an authentic cadence or at a phrase start.",
+    "Keep both chords in root position, with the common tone held and the other voices moving by step.",
+    "If either chord is inverted, check carefully for parallel fifths and octaves.",
+    "For a gospel or hymn ending, make it the last two chords with the tonic held.",
+    "In a minor key a minor iv (borrowed) gives a bittersweet version."
   ],
   "impact": "Sounds warm and settled rather than decisive; it softens the end of a phrase.",
   "constraints": [

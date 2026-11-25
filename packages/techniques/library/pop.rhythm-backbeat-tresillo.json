@@ -1,10 +1,10 @@
 {
   "id": "pop.rhythm-backbeat-tresillo",
-  "version": 1,
+  "version": 2,
   "name": "Pop rhythm: backbeat, syncopation and the tresillo",
   "category": "rhythm",
   "summary": "A steady pulse with the snare on beats 2 and 4 and a syncopated 3+3+2 pattern.",
-  "description": "In most pop and rock the beat is a steady pulse with a backbeat, the snare on beats 2 and 4. The tresillo is a syncopated pattern of eight eighths grouped 3+3+2; it underlies many Latin, rock and hip-hop rhythms. Syncopation in the melody places notes between the beats. Compound and triple versions use groups of three. In a choral setting, the same patterns can be given to the voices as a rhythmic ostinato.",
+  "description": "Straight syncopation takes a \"square\" rhythm and shifts some notes early by half their duration. Other syncopations come from dividing a unit into nearly even parts; a very common one is the tresillo, 3+3+2. In most pop and rock the beat is a steady pulse with a backbeat, the snare on beats 2 and 4. Compound and triple versions use groups of three. In a choral setting the same patterns can be given to some voices as a rhythmic ostinato.",
   "whenToUse": "For a pop, rock or Latin feel, or a modern choral arrangement.",
   "howToApply": [
     "Set the pulse and the backbeat on 2 and 4.",
@@ -50,9 +50,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Rhythm and Meter in Pop Music\", viva.pressbooks.pub/openmusictheory/chapter/rhythm-and-meter-in-pop-music/ (read via the Internet Archive, 2026-11-25). Describes straight syncopation and the tresillo pattern 3+3+2.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/rhythm-and-meter-in-pop-music/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

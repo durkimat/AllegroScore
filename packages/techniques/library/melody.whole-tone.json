@@ -1,10 +1,10 @@
 {
   "id": "melody.whole-tone",
-  "version": 1,
+  "version": 2,
   "name": "Whole-tone scale",
   "category": "melody",
   "summary": "Whole-tone scale: dreamlike and floating, with no leading note and no clear key.",
-  "description": "The Whole-tone scale is built from six notes a whole tone apart (C D E F-sharp G-sharp B-flat). It sounds dreamlike and floating, with no leading note and no clear key. Because of its symmetry it does not point to a single tonic in the way a major scale does, so the composer must choose a centre by repetition and emphasis. It is used for a particular colour, for a passage that floats, or to depart from ordinary key harmony.",
+  "description": "The whole-tone collection is a six-note collection made up entirely of notes a whole step apart (in C: C, D, E, F-sharp, G-sharp, B-flat). It is one of several collections that attracted many twentieth-century composers, with the diatonic, pentatonic, octatonic, hexatonic and acoustic collections. Because every step is the same it has no leading note, no tritone-based pull, and no single tonic, so it sounds dreamlike and floating; a centre has to be made by repetition and emphasis. Much music in it is not tonal.",
   "whenToUse": "For a particular colour, a floating or dreamlike passage, or a departure from normal key harmony.",
   "howToApply": [
     "Choose the starting note and write it out, keeping every note inside the scale.",
@@ -59,9 +59,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Collections\", viva.pressbooks.pub/openmusictheory/chapter/collections/ (read via the Internet Archive, 2026-11-25). Defines the diatonic, pentatonic, whole-tone, octatonic, hexatonic and acoustic collections.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/collections/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

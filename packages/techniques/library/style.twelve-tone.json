@@ -1,10 +1,10 @@
 {
   "id": "style.twelve-tone",
-  "version": 1,
+  "version": 2,
   "name": "Twelve-tone (serial) technique",
   "category": "style",
   "summary": "Composing from an ordered row of all twelve notes, used in its original, inverted, reversed and reversed-inverted forms.",
-  "description": "In twelve-tone technique the composer begins with a row, an ordering of the twelve pitch classes, and builds all the melodic and harmonic material from the row and its forms: the original (prime), its inversion, its retrograde, and the retrograde inversion, each transposable to any of twelve starting notes, written as a matrix. No note is repeated until the others have sounded, which avoids a tonal centre. The row is audible in outline through consistent rhythm and shape.",
+  "description": "Twelve-tone composition uses all twelve pitch classes roughly equally, so it is usually not appropriate to look for a key, mode or tonic. Composers often use a fixed ordering of the twelve pitch classes, a row, but adapt it in many ways, notably by transposition (T), inversion (I), retrograde (R) and retrograde inversion (RI), usually laid out in a matrix. In practice composers handle the technique in a great variety of ways: the row need not be used rigidly, segments of it can be used as chords, and a row may be chosen for its special properties (for example an all-interval row). The row is audible in outline through consistent rhythm and shape.",
   "whenToUse": "For atonal music with a rigorous unity, or to analyse Schoenberg, Berg and Webern.",
   "howToApply": [
     "Choose a row of all twelve notes in an order you like.",
@@ -49,9 +49,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Basics of Twelve-Tone Theory\", viva.pressbooks.pub/openmusictheory/chapter/basics-of-twelve-tone-theory/ (read via the Internet Archive, 2026-11-25). Describes rows and the four operations T, I, R and RI, and the variety of practice.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/basics-of-twelve-tone-theory/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

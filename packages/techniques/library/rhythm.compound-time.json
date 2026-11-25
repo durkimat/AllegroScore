@@ -1,10 +1,10 @@
 {
   "id": "rhythm.compound-time",
-  "version": 1,
+  "version": 2,
   "name": "Compound time (6/8, 9/8, 12/8)",
   "category": "rhythm",
   "summary": "Beats that divide into three, giving a lilting, rolling feel.",
-  "description": "In compound time each beat divides into three (6/8 has two beats of three eighths, 12/8 four). The result is a lilt used in gigues, lullabies, barcarolles and many folk tunes. Triplets are a way to get the same feel inside a simple time signature. The bar groups into dotted beats, so the strong notes fall every three eighths.",
+  "description": "In compound meters the beat divides into three and then into six. The time signature tells two things: how many divisions are in a bar, and the note value of each division (6/8 is two dotted-quarter beats of three eighths, 9/8 three beats and 12/8 four). Duple, triple and quadruple groupings use the same conducting patterns in compound as in simple meter. The three-way division produces a lilt used in gigues, lullabies, barcarolles and many folk tunes; triplets and duplets are the borrowed divisions that bring the other feel into the other kind of meter.",
   "whenToUse": "For a lilting, rocking or dance-like feel.",
   "howToApply": [
     "Choose the time signature and group the notes in threes.",
@@ -57,9 +57,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Compound Meter and Time Signatures\", viva.pressbooks.pub/openmusictheory/chapter/compound-meters-and-time-signatures/ (read via the Internet Archive, 2026-11-25). Defines compound meters, their time signatures and grouping.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/compound-meters-and-time-signatures/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

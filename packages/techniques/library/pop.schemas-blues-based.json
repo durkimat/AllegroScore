@@ -1,17 +1,17 @@
 {
   "id": "pop.schemas-blues-based",
-  "version": 1,
+  "version": 2,
   "name": "Blues-based pop schemas: plagal, minor iv and double-plagal",
   "category": "harmony",
-  "summary": "Progressions in which the subdominant or flat-seventh moves toward the tonic, giving a bluesy, gospel sound.",
-  "description": "Blues-based rock and pop use plagal motion (IV to I), the minor iv borrowed from the parallel minor (a bittersweet sound), the double plagal (bVII to IV to I), and the extended plagal. They sound relaxed and open, and avoid the V-I cadence. They are common in gospel, rock and soul.",
+  "summary": "Pop schemas built on plagal (\"flat-side\") motion: the I-IV vamp, the plagal sigh IV-iv-I, the double plagal bVII-IV-I and longer extended plagals.",
+  "description": "Blues-based pop schemas all include some kind of plagal motion. Many songs simply use the two-chord vamp I-IV, very common in R&B and soul. The \"plagal sigh\" is IV-iv-I, with the voice leading la-le-sol, and is often found at phrase endings. Applied IV chords give the double-plagal schema bVII-IV-I, and these can be extended into progressions such as bVI-bIII-bVII-IV-I. They are called \"flat-side\" schemas because they mostly use harmonies from the flat side of the circle of fifths.",
   "whenToUse": "For a gospel, blues-rock or soul feel.",
   "howToApply": [
-    "Choose the schema (IV-I, iv-I, bVII-IV-I).",
+    "Choose the schema: the I-IV vamp, the plagal sigh (IV-iv-I), the double plagal (bVII-IV-I) or an extended plagal.",
     "Keep the harmony simple and the bass steady.",
-    "Put the plagal motion at the end of a phrase as an amen cadence.",
-    "Add the minor iv for a touch of sadness.",
-    "Use pentatonic or blues-scale melodies."
+    "Use the plagal sigh at the end of a phrase, with the voice leading la-le-sol.",
+    "Pair it with pentatonic or blues-scale melodies.",
+    "Keep the V-I cadence out, or use it only for contrast."
   ],
   "impact": "Open, warm, gospel colour.",
   "constraints": [
@@ -50,9 +50,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Blues-Based Schemas\", viva.pressbooks.pub/openmusictheory/chapter/blues-based-schemas/ (read via the Internet Archive, 2026-11-25). Describes the I-IV vamp, the plagal sigh IV-iv-I, double plagal bVII-IV-I and extended plagal progressions.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/blues-based-schemas/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

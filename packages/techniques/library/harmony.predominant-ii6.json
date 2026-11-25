@@ -1,10 +1,10 @@
 {
   "id": "harmony.predominant-ii6",
-  "version": 1,
+  "version": 2,
   "name": "The predominant chord (ii6 and IV)",
   "category": "harmony",
   "summary": "The predominant chord (ii6 or IV) sits between tonic harmony and the dominant to create a smooth, stepwise bass motion while building harmonic drive toward a cadence.",
-  "description": "In common-practice voice leading, ii6 (and IV) serves as the primary subdominant or predominant harmony preparing the cadence. By placing the third of the ii triad in the bass, the bass voice rises stepwise from tonic-adjacent scale degrees up to scale degree 5 at the dominant arrival. This stepwise bass movement avoids awkward leaps while establishing strong directional momentum. Voice leading into ii6 requires careful contrary motion in upper voices to prevent parallel fifths and octaves.",
+  "description": "The two strong predominants are IV and ii6; both harmonise fa (scale degree 4) in the bass and typically come before a dominant chord, predicting that a dominant is on its way. A phrase ending is commonly strengthened with the bass pattern fa to sol in a half cadence, or fa-sol-do in an authentic cadence. The commonest part-writing error with them is parallel octaves or fifths into the dominant, so check the upper voices against the bass. Using ii in root position is also possible, and IV and ii6 can be combined.",
   "whenToUse": "Use ii6 before a half or authentic cadence when preparing a major structural arrival. It is ideal when you want a smoother, more elegant bass transition to V than the root-position leap of IV to V.",
   "howToApply": [
     "Identify your cadential goal (V or V7 resolving to I).",
@@ -80,9 +80,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Strengthening Endings with Strong Predominants\", viva.pressbooks.pub/openmusictheory/chapter/strong-predominants/ (read via the Internet Archive, 2026-11-25). Describes IV and ii6 as strong predominants harmonising fa in the bass, and the parallels to watch for.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/strong-predominants/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -91,7 +99,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-25",
   "effect": {
     "reason": "Stepwise bass motion through predominant scale degrees creates directional tension toward the dominant, raising listener anticipation for cadential resolution.",
     "emotions": [

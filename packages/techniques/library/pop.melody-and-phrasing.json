@@ -1,10 +1,10 @@
 {
   "id": "pop.melody-and-phrasing",
-  "version": 1,
+  "version": 2,
   "name": "Pop melody and phrasing",
   "category": "melody",
   "summary": "Short repeating phrases of two, three or four parts, built on a hook.",
-  "description": "Pop melodies are built from short phrases. A two-part phrase asks and answers, a three-part phrase repeats twice and finishes differently, and a four-part phrase pairs two questions with two answers. A hook, a short, memorable idea, returns often. Melodies are mostly stepwise with a few leaps, in a narrow range, and match the rhythm of the words.",
+  "description": "Sections in pop and rock (verse, chorus, bridge) typically consist of two, three or four phrases, each usually four bars long and matching one line of the lyrics. The shapes are: two-part (a a-prime), three-part (a a-prime b, often a twelve-bar blues) and four-part (s r d c: statement, restatement or response, departure, conclusion). A short memorable idea, a hook, returns often. Melodies are mostly stepwise with a few leaps, in a narrow range, and match the rhythm of the words.",
   "whenToUse": "For a song a listener should remember after one hearing.",
   "howToApply": [
     "Write a hook of one or two bars.",
@@ -48,9 +48,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Melody and Phrasing\", viva.pressbooks.pub/openmusictheory/chapter/melody-and-phrasing/ (read via the Internet Archive, 2026-11-25). Describes two-, three- and four-part phrase structures (aa-prime, aa-prime-b, srdc) in pop.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/melody-and-phrasing/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
