@@ -1,0 +1,84 @@
+{
+  "id": "counterpoint.invertible",
+  "version": 1,
+  "name": "Invertible (double) counterpoint",
+  "category": "counterpoint",
+  "summary": "Two lines written so they still work when the upper and lower voice are swapped.",
+  "description": "In invertible counterpoint, two lines can swap places (the upper line moves down an octave, the lower up an octave) and still make good harmony. Because the interval between the lines changes (a third becomes a sixth, a fifth becomes a fourth), the lines must be written to avoid the intervals that become dissonant on inversion. It lets a fugue reuse a subject and countersubject in different voices, and gives a composer free variation.",
+  "whenToUse": "When a theme and its companion line will be heard in both arrangements, as in a fugue.",
+  "howToApply": [
+    "Write the two lines with mostly thirds and sixths between them.",
+    "Avoid a perfect fifth between the lines (it inverts to a fourth, which counts as a dissonance).",
+    "Use contrary motion so the lines stay independent.",
+    "Test the swap: move the top line down an octave and the lower line up an octave and check the result.",
+    "Keep suspensions and dissonances prepared so they still resolve after inversion."
+  ],
+  "impact": "Economy: the same material, heard in a different arrangement, that still sounds right.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "The lines in their first arrangement",
+      "kind": "before",
+      "notation": "S: E5h G5h F5h E5h\nA: C4h E4h D4h C4h",
+      "commentary": "A melody above a companion line, moving in tenths.",
+      "key": "C major"
+    },
+    {
+      "title": "The same lines swapped at the octave",
+      "kind": "after",
+      "notation": "S: C5h E5h D5h C5h\nA: E4h G4h F4h E4h",
+      "commentary": "The upper line has moved down an octave and the lower one up; the tenths have become sixths, which sound equally good.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "counterpoint.first-species",
+    "voice-leading.contrary-motion"
+  ],
+  "related": [
+    "counterpoint.canon",
+    "counterpoint.fugal-exposition"
+  ],
+  "tags": [
+    "invertible",
+    "double-counterpoint",
+    "fugue",
+    "swap"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

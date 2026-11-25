@@ -1,0 +1,75 @@
+{
+  "id": "texture.drone",
+  "version": 1,
+  "name": "Drone (held tonic and fifth)",
+  "category": "texture",
+  "summary": "A held note or open fifth sounding under a melody that moves freely above it.",
+  "description": "A drone is a continuous note or a pair of notes, usually the tonic and the fifth, sustained under a melody. It does not change when the melody does, so the melody can move through notes that clash with it for a moment and then settle. Drones belong to folk, bagpipe and medieval music, and they give a static, ancient or pastoral feeling. In a choir, the basses or a divided section hold the drone while others sing.",
+  "whenToUse": "For a folk, modal or pastoral sound, or to create tension against a sustained pitch.",
+  "howToApply": [
+    "Choose the drone: the tonic, or tonic and fifth together.",
+    "Hold it for the whole phrase (or sing it on a repeated syllable).",
+    "Write a melody that returns to notes of the drone chord at phrase ends.",
+    "Avoid heavy chord changes on top; modal tunes work best.",
+    "End by letting the drone go, or by moving it to a new pitch for the next section."
+  ],
+  "impact": "A static, ancient sound that makes the melody stand out.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A tune over a held open fifth",
+      "kind": "good",
+      "notation": "S: E5h D5h C5h E5h\nA: G3w G3w\nB: C3w C3w",
+      "commentary": "The bass and alto hold C and G while the soprano sings freely above them.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "folk",
+    "medieval",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "harmony.pedal-point",
+    "style.folk-conventions"
+  ],
+  "tags": [
+    "drone",
+    "fifth",
+    "bagpipe",
+    "static"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

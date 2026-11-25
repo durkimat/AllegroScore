@@ -1,0 +1,75 @@
+{
+  "id": "counterpoint.second-species",
+  "version": 1,
+  "name": "Second species counterpoint (two notes against one)",
+  "category": "counterpoint",
+  "summary": "Two notes in the added line against each note of the given line, with consonance on the strong beat and a stepwise dissonance allowed on the weak one.",
+  "description": "Second species adds a second note to each bar of the added line. The first note of each pair (the strong beat) must be consonant with the given line. The second (weak) note may be dissonant only if it is a passing note, approached and left by step in the same direction. The exercise teaches how to fill the space between consonances with stepwise motion, and the last bar is a whole note on a perfect consonance, approached by a leading tone in a minor mode.",
+  "whenToUse": "To learn or check a line written against a plainchant-style given line, and to understand how passing notes behave.",
+  "howToApply": [
+    "Start and end on a perfect consonance (octave, unison or fifth at the start).",
+    "Put a consonance on every strong beat, preferring thirds and sixths and avoiding two perfect consonances in a row on successive strong beats.",
+    "On weak beats use a consonance, or a dissonant note that is a step between two notes of the same direction.",
+    "Keep the line singable: mostly steps, small leaps, no more than one large leap at a time.",
+    "Finish with a whole note on the octave, approached by a leading tone."
+  ],
+  "impact": "A line that moves more freely but is still strictly governed, so the harmony underneath stays clear.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Two notes against each note of the given line",
+      "kind": "good",
+      "notation": "S: A4h F4h C5h A4h B4h G4h D5w\nB: D3w F3w E3w D3w",
+      "commentary": "The given line is in the bass. Every strong beat is a consonance and the last bar is an octave.",
+      "key": "D minor"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "counterpoint.first-species"
+  ],
+  "related": [
+    "counterpoint.third-species",
+    "melody.passing-tones"
+  ],
+  "tags": [
+    "species",
+    "two-to-one",
+    "passing-tone"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

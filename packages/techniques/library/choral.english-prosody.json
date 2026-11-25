@@ -1,0 +1,77 @@
+{
+  "id": "choral.english-prosody",
+  "version": 1,
+  "name": "Setting English text: stress and rhythm",
+  "category": "orchestration",
+  "summary": "Placing stressed syllables on strong beats and giving important words longer notes.",
+  "description": "English has strong stress: some syllables are heavy and others light. A setting sounds natural when stressed syllables fall on strong beats or on longer notes, and unstressed syllables fall on weak beats or shorter notes. A word set against its stress sounds wrong (\"pro-GRESS\" set as \"PRO-gress\" on the wrong beat). Short function words (the, of, and) are lightly stressed and usually quick. Key words get a long note, a high note or a melisma.",
+  "whenToUse": "Whenever English words are set to music, or when words and music are not working together.",
+  "howToApply": [
+    "Speak the text and mark the stressed syllables.",
+    "Place them on strong beats, or give them longer notes.",
+    "Set unstressed syllables on weak beats and shorter notes.",
+    "Give important words a long note, a high note or a melisma.",
+    "Let phrases follow the natural pauses of the text and breathe at punctuation."
+  ],
+  "impact": "Words that sound as they would when spoken, with the music reinforcing the meaning.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Short-long rhythm setting a rising stress pattern",
+      "kind": "good",
+      "notation": "S: E5e E5e G5h E5e E5e D5h\nA: C5e C5e E5h C5e C5e B4h\nT: G4e G4e G4h G4e G4e G4h\nB: C3e C3e C3h G2e G2e G2h",
+      "commentary": "A light-light-heavy pattern: the unstressed pair is quick and the stressed syllable lands on a long note on the next beat.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "folk"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "choral.word-setting"
+  ],
+  "related": [
+    "choral.word-setting",
+    "choral.melisma",
+    "choral.vowels-and-high-notes"
+  ],
+  "tags": [
+    "text-setting",
+    "english",
+    "stress",
+    "prosody"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

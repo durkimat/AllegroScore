@@ -1,0 +1,76 @@
+{
+  "id": "texture.piano-bass-patterns",
+  "version": 1,
+  "name": "Piano bass patterns (oom-pah and walking bass)",
+  "category": "texture",
+  "summary": "Simple left-hand patterns: a bass note and chord alternately, or a bass line walking in steps.",
+  "description": "An oom-pah pattern alternates a low bass note on the strong beat with a chord on the weak beat, giving a clear pulse (waltz, march, polka). A walking bass moves in steady quarter notes, often by steps or arpeggios, between chord roots, and gives a baroque or jazz drive. Both patterns keep the harmony clear and free the right hand for the melody. The bass note should be the chord root on strong beats, and the chord on the weak beat should sit in a middle register.",
+  "whenToUse": "For a clear, dance-like or marching accompaniment, or a steady supporting line under a melody.",
+  "howToApply": [
+    "Choose the pattern: bass and chord, or a walking line.",
+    "Put the root of each chord in the bass on the strong beat.",
+    "Place the weak-beat chord in the middle register, close to the melody but below it.",
+    "Let the bass step or leap to the next root so the line has a shape.",
+    "Change the pattern at the cadence or the new section for variety."
+  ],
+  "impact": "A steady, danceable pulse under the melody.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Bass note and chord alternating",
+      "kind": "good",
+      "notation": "S: E5h D5h C5h B4h\nA: Rq E4q Rq E4q Rq E4q Rq D4q\nB: C3q Rq C3q Rq C3q Rq G2q Rq",
+      "commentary": "The bass plays the root on beats one and three and the chord note answers on beats two and four.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "classical",
+    "folk",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "texture.piano-arpeggiated-accompaniment",
+    "style.march",
+    "accompaniment.alberti-bass"
+  ],
+  "tags": [
+    "piano",
+    "bass-pattern",
+    "oom-pah",
+    "walking-bass"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

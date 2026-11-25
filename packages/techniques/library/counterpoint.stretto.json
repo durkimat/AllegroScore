@@ -1,0 +1,77 @@
+{
+  "id": "counterpoint.stretto",
+  "version": 1,
+  "name": "Stretto",
+  "category": "counterpoint",
+  "summary": "Entries of the theme that overlap, each starting before the previous one has finished.",
+  "description": "In a stretto the second voice comes in with the theme while the first is still playing it, so the entries crowd together. It raises tension, so it is used near the end of a fugue or a section. The theme must be built so that it works against itself at a short delay. The closer the entries, the more intense the passage.",
+  "whenToUse": "To build excitement toward a climax or the end of a fugal passage.",
+  "howToApply": [
+    "Check the theme against a copy of itself at a short delay (one or two beats).",
+    "Choose the delay that gives consonance on strong beats.",
+    "Bring the entries in more closely each time to raise tension.",
+    "Support the stretto with a simple, firm bass.",
+    "End with a cadence once the overlap has done its work."
+  ],
+  "impact": "Urgency and climax: the same subject piles up on itself.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "The answer enters two beats after the subject",
+      "kind": "good",
+      "notation": "S: C5q D5q E5q F5q G5h Rh\nA: Rh C4q D4q E4q F4q G4h\nB: C3h C3h G2h C3h",
+      "commentary": "The alto enters while the soprano is still playing the same theme.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "counterpoint.canon",
+    "counterpoint.fugal-exposition"
+  ],
+  "related": [
+    "counterpoint.canon",
+    "rhythm.acceleration"
+  ],
+  "tags": [
+    "stretto",
+    "fugue",
+    "overlap",
+    "climax"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,78 @@
+{
+  "id": "choral.latin-prosody",
+  "version": 1,
+  "name": "Setting Latin text: stress and vowels",
+  "category": "orchestration",
+  "summary": "Latin words are stressed on a known syllable and sung on pure vowels; the music should fall with the stress and not cut words in half.",
+  "description": "Latin text, as in Mass settings and motets, has a clear stress on one syllable of each word (usually the second from the end in a longer word). Vowels are pure and consonants light, so syllables flow. The stress should land on a longer or stronger note, and a long melisma should sit on a stressed vowel, not a weak one. In older styles the final syllable of a word is never the longest note. Repeating a phrase for emphasis is normal.",
+  "whenToUse": "When writing liturgical or classical choral music in Latin.",
+  "howToApply": [
+    "Mark the stressed syllable in each word.",
+    "Put the stress on a strong beat or a longer note.",
+    "Put melismas on stressed open vowels (a, o), not on closed or weak syllables.",
+    "Do not end a word on a longer or stronger note than its stressed syllable.",
+    "Repeat key phrases (Kyrie eleison, Sanctus) for emphasis and variety."
+  ],
+  "impact": "Text that flows naturally in the Latin tradition.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Stressed syllable on a long note in all four parts",
+      "kind": "good",
+      "notation": "S: E5q E5q G5h F5q F5q E5h\nA: C5q C5q E5h D5q D5q C5h\nT: G4q G4q C5h B4q B4q G4h\nB: C3q C3q C3h G2q G2q C3h",
+      "commentary": "Light syllables are short and the stressed syllable of each word falls on a half note.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "baroque",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "choral.word-setting"
+  ],
+  "related": [
+    "choral.english-prosody",
+    "choral.melisma",
+    "counterpoint.first-species"
+  ],
+  "tags": [
+    "text-setting",
+    "latin",
+    "vowels",
+    "liturgical"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

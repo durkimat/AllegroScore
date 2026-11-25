@@ -1,0 +1,77 @@
+{
+  "id": "texture.piano-arpeggiated-accompaniment",
+  "version": 1,
+  "name": "Arpeggiated piano accompaniment",
+  "category": "texture",
+  "summary": "The left hand (or both) plays a chord as a flowing broken pattern while the melody sings above it.",
+  "description": "A broken-chord pattern spreads each chord over a bar in eighth notes, rising and falling through the chord notes. It carries the harmony without the weight of block chords, leaves room for the melody, and gives a continuous motion under it. The pattern changes with the chord and is usually the same across a phrase. It is a Romantic piano staple. The pedal blends the notes, so the pattern should stay within one chord at a time.",
+  "whenToUse": "To accompany a melody on piano with a flowing texture, or to set a sung line over piano.",
+  "howToApply": [
+    "Choose one pattern per phrase (bass, then up through the chord and back).",
+    "Use the chord notes only, changing the pattern with the chord.",
+    "Keep the pattern in a middle register under the melody so they do not collide.",
+    "Put the bass note on the downbeat.",
+    "Let the pattern thin to a held chord at the cadence."
+  ],
+  "impact": "Warmth and flow: a gentle current under the tune.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A broken-chord left hand under a melody",
+      "kind": "good",
+      "notation": "S: E5h D5h C5h B4h\nB: C3e E3e G3e E3e C3e E3e G3e E3e G2e B2e D3e B2e G2e B2e D3e B2e",
+      "commentary": "The left hand outlines C major, then G major in steady eighths while the soprano sings above.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "accompaniment.alberti-bass"
+  ],
+  "related": [
+    "accompaniment.alberti-bass",
+    "texture.voice-and-piano",
+    "style.romantic-conventions"
+  ],
+  "tags": [
+    "piano",
+    "arpeggio",
+    "broken-chord",
+    "accompaniment"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

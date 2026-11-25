@@ -1,0 +1,76 @@
+{
+  "id": "counterpoint.fifth-species",
+  "version": 1,
+  "name": "Fifth species (florid) counterpoint",
+  "category": "counterpoint",
+  "summary": "A free line that mixes note values from the earlier species, with a clear rhythmic shape.",
+  "description": "Florid counterpoint combines half notes, quarters, eighths, ties and suspensions in one line. The rules stay the same: consonance on strong beats, stepwise dissonances, no parallel perfects. The skill is rhythmic: the line should have a recognisable pattern (long-short groups, a moment of eighths for climax), not a random mix. It is the closest exercise to real contrapuntal writing.",
+  "whenToUse": "To write a free melodic line against a given line that sounds composed.",
+  "howToApply": [
+    "Choose a rhythmic character for each bar (long, then moving).",
+    "Use eighths only in stepwise pairs on weak beats.",
+    "Keep consonances on strong beats and approach dissonances by step.",
+    "Plan a high point and a cadence with a suspension if possible.",
+    "Check every bar for parallel fifths and octaves between successive downbeats."
+  ],
+  "impact": "Fluidity and character: counterpoint that sounds like music, not an exercise.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A mixed-rhythm line over the given line",
+      "kind": "good",
+      "notation": "S: A4h F4q G4q A4q C5q D5e C5e A4q E5h D5q C#5q D5w\nB: D3w F3w E3w D3w",
+      "commentary": "Halves, quarters and a pair of eighths in one line, ending on an octave from the leading tone.",
+      "key": "D minor"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "baroque",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "counterpoint.fourth-species"
+  ],
+  "related": [
+    "rhythm.single-voice-decoration",
+    "melody.embellishment-and-diminution"
+  ],
+  "tags": [
+    "species",
+    "florid",
+    "free"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

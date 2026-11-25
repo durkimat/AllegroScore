@@ -1,0 +1,76 @@
+{
+  "id": "melody.pentatonic",
+  "version": 1,
+  "name": "Pentatonic melody",
+  "category": "melody",
+  "summary": "A tune built from five notes of the scale (no fourth or seventh in major), which never clashes with a drone or a tonic chord.",
+  "description": "A major pentatonic scale leaves out the fourth and seventh degrees (C D E G A). With those notes gone there are no semitones and no tritone, so every note works against the tonic chord and the melody sounds open and natural. Many folk songs and children's songs use it. It is easy to sing and hard to get wrong, though the result can sound plain if the rhythm is plain.",
+  "whenToUse": "For a folk, children's or simple tune, or when a singable melody is needed.",
+  "howToApply": [
+    "Choose the five notes (in C major: C, D, E, G, A).",
+    "Build the melody from steps and small leaps within them.",
+    "End the phrases on the tonic or the third.",
+    "Vary the rhythm to avoid sounding plain.",
+    "Add a drone or simple chords made from the same five notes."
+  ],
+  "impact": "Openness and simplicity: a tune that is easy to sing and to remember.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A tune from C, D, E, G, A",
+      "kind": "good",
+      "notation": "S: C5q D5q E5q G5q A5q G5q E5q D5q\nA: E4w G4w\nB: C3w C3w",
+      "commentary": "No F or B appears, so the melody never clashes with the held C.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "folk",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.stepwise-contour"
+  ],
+  "related": [
+    "style.folk-conventions",
+    "texture.drone"
+  ],
+  "tags": [
+    "pentatonic",
+    "folk",
+    "scale",
+    "singable"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

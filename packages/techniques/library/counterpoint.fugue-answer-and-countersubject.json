@@ -1,0 +1,75 @@
+{
+  "id": "counterpoint.fugue-answer-and-countersubject",
+  "version": 1,
+  "name": "The fugal answer and countersubject",
+  "category": "counterpoint",
+  "summary": "How the second voice answers the subject (at the dominant, with small changes) and the line it plays against it.",
+  "description": "In a fugue the subject enters alone, then the second voice enters with the answer, the subject transposed to the dominant. If the subject starts by leaping from the tonic to the dominant, a tonal answer changes that leap so the music stays in the home key (a fifth becomes a fourth). While the answer sounds, the first voice plays a countersubject, a companion line that is written to work with the subject and is often reused. The result is a texture where every voice has the same thematic importance.",
+  "whenToUse": "When writing the exposition of a fugue.",
+  "howToApply": [
+    "State the subject alone in the first voice.",
+    "Answer it at the fifth above or fourth below; change the opening leap if the subject outlines tonic and dominant (tonal answer).",
+    "Give the first voice a countersubject against the answer.",
+    "Check the countersubject for thirds, sixths and clean dissonances.",
+    "Bring in the remaining voices in turn, keeping the countersubject going where possible."
+  ],
+  "impact": "Coherence: every voice carries the subject, with a countermelody that grows with it.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A tonal answer over its countersubject",
+      "kind": "good",
+      "notation": "S: C5q G5q A5q G5q E5q E5q F5q E5q\nA: Rw G4q C5q D5q C5q",
+      "commentary": "The subject leaps up a fifth; the answer, starting on the dominant, leaps a fourth to stay in the key while the soprano plays a countersubject.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "counterpoint.fugal-exposition"
+  ],
+  "related": [
+    "counterpoint.fugal-exposition",
+    "counterpoint.invertible"
+  ],
+  "tags": [
+    "fugue",
+    "answer",
+    "countersubject",
+    "tonal"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

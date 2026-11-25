@@ -3,12 +3,23 @@ import e_accompanimentAlbertiBass from '../library/accompaniment.alberti-bass.js
 import e_choralBreathAndPhrasing from '../library/choral.breath-and-phrasing.json';
 import e_choralDivisiAndDoubling from '../library/choral.divisi-and-doubling.json';
 import e_choralEightPartWriting from '../library/choral.eight-part-writing.json';
+import e_choralEnglishProsody from '../library/choral.english-prosody.json';
 import e_choralHomophonicChoraleTexture from '../library/choral.homophonic-chorale-texture.json';
+import e_choralLatinProsody from '../library/choral.latin-prosody.json';
 import e_choralMelisma from '../library/choral.melisma.json';
 import e_choralTextPainting from '../library/choral.text-painting.json';
+import e_choralVowelsAndHighNotes from '../library/choral.vowels-and-high-notes.json';
 import e_choralWordSetting from '../library/choral.word-setting.json';
+import e_counterpointCanon from '../library/counterpoint.canon.json';
+import e_counterpointFifthSpecies from '../library/counterpoint.fifth-species.json';
 import e_counterpointFirstSpecies from '../library/counterpoint.first-species.json';
+import e_counterpointFourthSpecies from '../library/counterpoint.fourth-species.json';
 import e_counterpointFugalExposition from '../library/counterpoint.fugal-exposition.json';
+import e_counterpointFugueAnswerAndCountersubject from '../library/counterpoint.fugue-answer-and-countersubject.json';
+import e_counterpointInvertible from '../library/counterpoint.invertible.json';
+import e_counterpointSecondSpecies from '../library/counterpoint.second-species.json';
+import e_counterpointStretto from '../library/counterpoint.stretto.json';
+import e_counterpointThirdSpecies from '../library/counterpoint.third-species.json';
 import e_formAntecedentConsequent from '../library/form.antecedent-consequent.json';
 import e_formBinaryAndTernary from '../library/form.binary-and-ternary.json';
 import e_formClimaxAndDynamics from '../library/form.climax-and-dynamics.json';
@@ -54,6 +65,7 @@ import e_melodyMotifDevelopment from '../library/melody.motif-development.json';
 import e_melodyMotifTransformation from '../library/melody.motif-transformation.json';
 import e_melodyNeighbourTones from '../library/melody.neighbour-tones.json';
 import e_melodyPassingTones from '../library/melody.passing-tones.json';
+import e_melodyPentatonic from '../library/melody.pentatonic.json';
 import e_melodySequence from '../library/melody.sequence.json';
 import e_melodyStepwiseContour from '../library/melody.stepwise-contour.json';
 import e_rhythmAcceleration from '../library/rhythm.acceleration.json';
@@ -68,6 +80,7 @@ import e_rhythmSingleVoiceDecoration from '../library/rhythm.single-voice-decora
 import e_rhythmSyncopation from '../library/rhythm.syncopation.json';
 import e_styleBaroqueConventions from '../library/style.baroque-conventions.json';
 import e_styleClassicalConventions from '../library/style.classical-conventions.json';
+import e_styleFolkConventions from '../library/style.folk-conventions.json';
 import e_styleLullaby from '../library/style.lullaby.json';
 import e_styleMarch from '../library/style.march.json';
 import e_styleRomanticConventions from '../library/style.romantic-conventions.json';
@@ -79,8 +92,12 @@ import e_textureCallAndResponse from '../library/texture.call-and-response.json'
 import e_textureChangeOfTexture from '../library/texture.change-of-texture.json';
 import e_textureCountermelody from '../library/texture.countermelody.json';
 import e_textureCumulativeEntry from '../library/texture.cumulative-entry.json';
+import e_textureDrone from '../library/texture.drone.json';
+import e_textureGroundBass from '../library/texture.ground-bass.json';
 import e_textureImitation from '../library/texture.imitation.json';
 import e_textureOstinato from '../library/texture.ostinato.json';
+import e_texturePianoArpeggiatedAccompaniment from '../library/texture.piano-arpeggiated-accompaniment.json';
+import e_texturePianoBassPatterns from '../library/texture.piano-bass-patterns.json';
 import e_textureUnisonToHarmony from '../library/texture.unison-to-harmony.json';
 import e_textureVoiceAndPiano from '../library/texture.voice-and-piano.json';
 import e_voiceLeadingAvoidParallelPerfects from '../library/voice-leading.avoid-parallel-perfects.json';
@@ -98,12 +115,23 @@ export const LIBRARY: Technique[] = [
   e_choralBreathAndPhrasing,
   e_choralDivisiAndDoubling,
   e_choralEightPartWriting,
+  e_choralEnglishProsody,
   e_choralHomophonicChoraleTexture,
+  e_choralLatinProsody,
   e_choralMelisma,
   e_choralTextPainting,
+  e_choralVowelsAndHighNotes,
   e_choralWordSetting,
+  e_counterpointCanon,
+  e_counterpointFifthSpecies,
   e_counterpointFirstSpecies,
+  e_counterpointFourthSpecies,
   e_counterpointFugalExposition,
+  e_counterpointFugueAnswerAndCountersubject,
+  e_counterpointInvertible,
+  e_counterpointSecondSpecies,
+  e_counterpointStretto,
+  e_counterpointThirdSpecies,
   e_formAntecedentConsequent,
   e_formBinaryAndTernary,
   e_formClimaxAndDynamics,
@@ -149,6 +177,7 @@ export const LIBRARY: Technique[] = [
   e_melodyMotifTransformation,
   e_melodyNeighbourTones,
   e_melodyPassingTones,
+  e_melodyPentatonic,
   e_melodySequence,
   e_melodyStepwiseContour,
   e_rhythmAcceleration,
@@ -163,6 +192,7 @@ export const LIBRARY: Technique[] = [
   e_rhythmSyncopation,
   e_styleBaroqueConventions,
   e_styleClassicalConventions,
+  e_styleFolkConventions,
   e_styleLullaby,
   e_styleMarch,
   e_styleRomanticConventions,
@@ -174,8 +204,12 @@ export const LIBRARY: Technique[] = [
   e_textureChangeOfTexture,
   e_textureCountermelody,
   e_textureCumulativeEntry,
+  e_textureDrone,
+  e_textureGroundBass,
   e_textureImitation,
   e_textureOstinato,
+  e_texturePianoArpeggiatedAccompaniment,
+  e_texturePianoBassPatterns,
   e_textureUnisonToHarmony,
   e_textureVoiceAndPiano,
   e_voiceLeadingAvoidParallelPerfects,

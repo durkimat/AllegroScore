@@ -1,0 +1,76 @@
+{
+  "id": "counterpoint.third-species",
+  "version": 1,
+  "name": "Third species counterpoint (four notes against one)",
+  "category": "counterpoint",
+  "summary": "Four notes of the added line against each note of the given line, using passing notes, neighbour notes and the cambiata.",
+  "description": "Third species has four quarter notes per bar. The first must be consonant. The others may be consonances, passing notes, neighbour notes, or the cambiata figure (a stepwise dissonance that leaps a third away). The line should have a clear shape with a high point and not just run up and down. It prepares the florid writing of fifth species.",
+  "whenToUse": "To learn how a smooth, moving line sits over a slow one, and to check passing and neighbour notes.",
+  "howToApply": [
+    "Begin with a consonance on the first beat of each bar.",
+    "Fill the bar with steps, using a leap of a third or fourth only between consonances.",
+    "Allow a dissonance on beats two or four only as a passing note or neighbour note.",
+    "Avoid repeating a note and avoid leaps larger than a fifth except the octave.",
+    "Aim for one highest note in the phrase, and a leading tone at the cadence."
+  ],
+  "impact": "A flowing line that feels alive over a still one.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Four quarters against each note",
+      "kind": "good",
+      "notation": "S: A4q G4q F4q A4q A4q C5q D5q C5q E5q D5q B4q C#5q D5w\nB: D3w F3w E3w D3w",
+      "commentary": "Passing notes fill between consonances; the last bar is an octave reached from the leading tone.",
+      "key": "D minor"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "counterpoint.second-species"
+  ],
+  "related": [
+    "counterpoint.fourth-species",
+    "melody.neighbour-tones",
+    "melody.escape-tone-cambiata"
+  ],
+  "tags": [
+    "species",
+    "four-to-one",
+    "cambiata"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

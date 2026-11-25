@@ -1,0 +1,78 @@
+{
+  "id": "counterpoint.canon",
+  "version": 1,
+  "name": "Canon",
+  "category": "counterpoint",
+  "summary": "A melody followed exactly by one or more voices, entering after a fixed delay, and still working as harmony.",
+  "description": "In a canon every voice plays the same melody, each entering after a set number of beats, possibly at another pitch (the octave, fifth or fourth). Because the second voice copies the first exactly, the melody must be written so that it works against its own delayed copy. A round is a canon at the unison that can loop. A canon may have free parts under it. It is strict imitation, the opposite of a free texture.",
+  "whenToUse": "For a strict imitative passage, a round, or a build-up in which the same tune is layered.",
+  "howToApply": [
+    "Choose the delay (one or two bars) and the interval of the follower (unison, octave, fifth or fourth).",
+    "Write the leader so that each note is consonant, or a correct dissonance, against what the follower plays at the same time.",
+    "Test it by laying the melody against itself, offset by the delay.",
+    "Check for parallel fifths and octaves between the two voices at the offset.",
+    "Add free parts underneath, or end by letting the follower finish alone."
+  ],
+  "impact": "Order and growth: the listener hears the same tune weave against itself.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A canon at the octave, one bar apart",
+      "kind": "good",
+      "notation": "S: C5q D5q E5q C5q F5q E5q D5q C5q Rw\nA: Rw C4q D4q E4q C4q F4q E4q D4q C4q\nB: C3w A2w C3w",
+      "commentary": "The alto copies the soprano exactly, one octave lower and four beats later, over a simple bass.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "baroque",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "texture.imitation"
+  ],
+  "related": [
+    "counterpoint.stretto",
+    "texture.imitation",
+    "counterpoint.invertible"
+  ],
+  "tags": [
+    "canon",
+    "imitation",
+    "round",
+    "strict"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

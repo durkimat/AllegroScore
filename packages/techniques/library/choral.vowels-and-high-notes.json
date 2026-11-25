@@ -1,0 +1,76 @@
+{
+  "id": "choral.vowels-and-high-notes",
+  "version": 1,
+  "name": "Vowels and high notes",
+  "category": "orchestration",
+  "summary": "Placing open vowels on high or long notes and closed vowels on short or low ones.",
+  "description": "Singers find it much easier to sing open vowels (ah, oh) on high notes than closed ones (ee, oo). A high note on a closed vowel sounds pinched. Words with strong consonants (t, k, st) are hard on a long note. A melisma works best on an open vowel. The composer cannot always choose the text, but can choose where the climax falls and which word lands on it, and can give hard words a short note.",
+  "whenToUse": "When a vocal line has a climax, a high long note, or a melisma, and in checking whether it is singable.",
+  "howToApply": [
+    "Find the highest and longest notes in the line.",
+    "Check the vowel on each: prefer open vowels there.",
+    "If the word has a closed vowel, move the climax to a neighbouring open word or change the note.",
+    "Put consonant clusters on short notes or on the weak beat.",
+    "Keep a long note on a voiced syllable (such as ah or oh) in a melisma."
+  ],
+  "impact": "Lines that singers can sing with a full tone.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A climax held on a long note",
+      "kind": "good",
+      "notation": "S: E5q F5q G5q A5h G5q F5q E5q\nA: C5h C5h B4h B4h\nT: G4h A4h G4h G4h\nB: C3h F3h G3h C3h",
+      "commentary": "The highest note, A, is long and approached by step, so the vowel there can be an open one.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "choral.word-setting"
+  ],
+  "related": [
+    "choral.english-prosody",
+    "choral.melisma",
+    "melody.contour-and-climax"
+  ],
+  "tags": [
+    "vowels",
+    "range",
+    "singability",
+    "high-notes"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

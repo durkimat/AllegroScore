@@ -1,0 +1,82 @@
+{
+  "id": "counterpoint.fourth-species",
+  "version": 1,
+  "name": "Fourth species counterpoint (syncopation and suspension)",
+  "category": "counterpoint",
+  "summary": "Tying a note across the barline so it becomes a dissonance against the new note, then resolving it down by step.",
+  "description": "In fourth species the added line is shifted half a bar and each note is tied over the barline. When the given line moves, the tied note may become a dissonance, which must resolve down by step on the weak half of the bar. A chain of these gives the 4-3, 7-6 and 9-8 suspensions. If the tied note is still consonant, there is no dissonance and the line simply continues. This is the most expressive species and the direct ancestor of the suspensions in common-practice harmony.",
+  "whenToUse": "To write or check suspensions, or to give a line tension against a slow moving part.",
+  "howToApply": [
+    "Start with a half rest, then a note on the weak half of the bar.",
+    "Tie it across the barline to the next bar.",
+    "If the tie creates a dissonance, resolve it down by step on the next beat.",
+    "If it does not, move on by step; you can break the tie and fill in.",
+    "End with a suspension into an octave or a cadence and avoid ending on a dissonance."
+  ],
+  "impact": "Tension and release: a dissonance that is held, then gives way.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    },
+    {
+      "rule": "suspension-resolution",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A chain of 4-3 suspensions",
+      "kind": "good",
+      "notation": "S: Rh A4h~ A4h G4h~ G4h F4h\nB: D3w E3w D3w",
+      "commentary": "The tied A is a fourth over E (a 4-3 suspension) and resolves to G; the same happens again over D.",
+      "key": "D minor"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "counterpoint.third-species",
+    "suspension.4-3"
+  ],
+  "related": [
+    "suspension.4-3",
+    "suspension.7-6",
+    "suspension.chain"
+  ],
+  "tags": [
+    "species",
+    "syncopation",
+    "suspension",
+    "tie"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

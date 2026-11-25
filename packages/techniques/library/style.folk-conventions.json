@@ -1,0 +1,76 @@
+{
+  "id": "style.folk-conventions",
+  "version": 1,
+  "name": "Folk style conventions",
+  "category": "style",
+  "summary": "Simple, singable tunes in short repeating phrases, often modal or pentatonic, with plain harmony or a drone.",
+  "description": "Folk writing uses a strophic form (the same tune repeated for each verse), short phrases, a narrow range, and a modal or pentatonic scale. Harmony is limited to a few chords (often I, IV and V, or a drone). Rhythm follows the words. Doubling is normal and part-writing is looser than in classical style: parallel thirds and sixths are common, parallel fifths less so. The aim is easy singing, not elaborate part-writing.",
+  "whenToUse": "When asked to write or arrange something in a folk or simple traditional style.",
+  "howToApply": [
+    "Use a narrow range of about an octave and mostly stepwise motion.",
+    "Keep phrases short, with a regular two- or four-bar pattern.",
+    "Use a pentatonic or modal scale, and a drone or a few plain chords.",
+    "Double the tune in thirds or sixths for the harmony parts.",
+    "Repeat the tune for each verse, varying the accompaniment, not the melody."
+  ],
+  "impact": "Warmth and familiarity: music that sounds as though it has always existed.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A tune in thirds over plain chords",
+      "kind": "good",
+      "notation": "S: G4q A4q G4q E4q D4h C4h\nA: E4q F4q E4q C4q B3h C4h\nB: C3h C3h G2h C3h",
+      "commentary": "A short, narrow tune with the second voice in parallel thirds below it, over a simple bass.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "folk"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.pentatonic"
+  ],
+  "related": [
+    "texture.drone",
+    "melody.pentatonic",
+    "harmony.modal-writing"
+  ],
+  "tags": [
+    "folk",
+    "strophic",
+    "modal",
+    "simple"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}
