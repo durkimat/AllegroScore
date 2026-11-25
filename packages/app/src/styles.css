@@ -320,3 +320,7 @@ header.compact .title { display: none; }
 .rhythm-map .rm-bar { stroke: currentColor; opacity: 0.25; stroke-width: 0.6; }
 .rhythm-map .rm-barnum, .rhythm-map .rm-name { fill: currentColor; font-size: 8px; opacity: 0.7; }
 .chip.info { border-color: #4a8fd0; }
+.bc-pair { display: flex; gap: 16px; flex-wrap: wrap; margin: 10px 0; }
+.bc-card { flex: 1 1 220px; border: 1px solid var(--line, #8884); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.bc-table { border-collapse: collapse; margin-top: 8px; }
+.bc-table th, .bc-table td { border: 1px solid var(--line, #8884); padding: 4px 10px; text-align: left; }

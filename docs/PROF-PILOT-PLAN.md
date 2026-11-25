@@ -40,10 +40,10 @@ A condition counts as better only if it wins on average over at least three runs
 - A library of 209 techniques covering every topic in four curricula, checked in part against Open Music Theory and Rubin's text (`docs/CURRICULUM-COVERAGE.md`).
 - Retrieval measured honestly (`docs/RETRIEVAL-QUALITY.md`): 46% right first and 67% in the top three on fresh wording, so condition 4 should not rely on word matching alone.
 - Engine facts: rhythm, texture notes, the melody profile, and a check of the chord detector against human analyses (65% root agreement, a baseline to improve).
-- Brief builder, benchmark harness with blind review and repeat runs.
+- Brief builder, benchmark harness with blind review and repeat runs, and pairwise "which would you rather hear again?" with a win-share table and CSV export.
 
 ## What is not ready
 - The melodies, entered from checked sources.
-- Pairwise comparison, anchors and hidden repeats in the review screen.
+- Anchors and hidden repeats in the review screen (pairwise comparison is built: Listening test, "Which do you prefer? (pairs)"; methods stay hidden until the results table).
 - Model-assisted retrieval (the word ranker proposes candidates and the model picks), which should be measured on the fresh set first.
 - A tune-aware brief (condition 4) and a revise loop (condition 5) in the harness.

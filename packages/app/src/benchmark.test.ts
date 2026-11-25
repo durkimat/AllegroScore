@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { groupOf, orderPieces, percent, ratedCount, rateable, ratingsToCsv } from './benchmark';
-import type { BenchEntry, Rating } from './benchmark';
+import { groupOf, orderPieces, pairsFor, percent, prefsToCsv, ratedCount, rateable, ratingsToCsv, winTable } from './benchmark';
+import type { BenchEntry, Preference, Rating } from './benchmark';
 
 const entry = (over: Partial<BenchEntry>): BenchEntry => ({
   id: 'x', task: 'T1', taskTitle: 'Whole score', startingPoint: 'start', startFile: 'starts/T1__start.musicxml', promptId: 'P1', prompt: 'p', condition: 'A-neon:medium', method: 'm',
@@ -53,5 +53,30 @@ describe('progress', () => {
   it('puts pieces made with a brief in their own group', () => {
     expect(groupOf({ task: 'T1', promptId: 'P1', condition: 'F2-neon:medium' })).toBe('T1-P1 briefs');
     expect(groupOf({ task: 'T1', promptId: 'P1', condition: 'B-neon:medium' })).toBe('T1-P1');
+  });
+});
+
+describe('pairwise preferences', () => {
+  const mk = (id: string, condition: string, task = 'T1', promptId = 'P1') => entry({ id, condition, task, promptId, file: `outputs/${id}.musicxml` });
+  const set = [mk('a1', 'A-neon'), mk('a2', 'A-neon'), mk('b1', 'B-neon'), mk('f1', 'F1-neon'), mk('x1', 'A-neon', 'T3')];
+  it('pairs pieces from different methods within one request, and the same pairs for the same seed', () => {
+    const pairs = pairsFor(set, 5);
+    expect(pairs.length).toBeGreaterThan(0);
+    for (const [p, q] of pairs) { expect(groupOf(p)).toBe(groupOf(q)); expect(p.condition).not.toBe(q.condition); }
+    expect(pairsFor(set, 5).map(([p, q]) => `${p.id}${q.id}`)).toEqual(pairs.map(([p, q]) => `${p.id}${q.id}`));
+  });
+  it('caps the pairs per request', () => {
+    expect(pairsFor(set, 5, 1).filter(([p]) => p.task === 'T1')).toHaveLength(1);
+  });
+  it('tallies wins per method, a tie counting half, and exports the choices', () => {
+    const prefs: Preference[] = [{ a: 'a1', b: 'b1', choice: 'a', at: 'x' }, { a: 'b1', b: 'f1', choice: 'tie', at: 'x' }, { a: 'a2', b: 'f1', choice: 'b', at: 'x' }];
+    const t = winTable(set, prefs);
+    expect(t.find((r) => r.method === 'A-neon')).toMatchObject({ n: 2, wins: 1 });
+    expect(t.find((r) => r.method === 'F1-neon')).toMatchObject({ n: 2, wins: 1.5 });
+    expect(t.find((r) => r.method === 'B-neon')).toMatchObject({ n: 2, wins: 0.5 });
+    const csv = prefsToCsv(set, prefs).split('\n');
+    expect(csv[0]).toContain('preferred');
+    expect(csv[1]).toContain('outputs/a1.musicxml');
+    expect(csv[2]!.endsWith('tie')).toBe(true);
   });
 });

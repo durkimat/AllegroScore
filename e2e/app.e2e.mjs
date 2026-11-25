@@ -1347,6 +1347,26 @@ check('accepting it leaves fewer rule errors', e1 < e0, `${e0} -> ${e1}`);
 await pb.getByTestId('undo').click();
 check('and it is one undo step', (await errCount()) === e0);
 
+// ---------- Pairwise preferences ----------
+const pw = await open({ viewport: { width: 1200, height: 900 } });
+await pw.waitForSelector('.sheet svg', { timeout: 30000 });
+await pw.evaluate(() => { try { localStorage.removeItem('allegroscore.benchmark-prefs.v1'); } catch { /* none */ } });
+await pw.getByTestId('file-listening').click();
+check('the listening test offers pairwise comparison', await pw.getByTestId('lt-compare').isVisible());
+await pw.getByTestId('lt-compare').click();
+await pw.waitForSelector('[data-testid="bc"]', { timeout: 20000 });
+check('it starts at pair 1 with none answered', /Pair 1 of \d+/.test(await pw.getByTestId('bc-where').textContent()) && /^0 of \d+ answered$/.test((await pw.getByTestId('bc-progress').textContent()).replace(/\s+/g, ' ')));
+check('the methods are not shown while choosing', !/neon|hydrogen|carbon|TIDY|^A-|^B-/.test(await pw.getByTestId('bc').textContent()));
+await pw.getByTestId('bc-play-a').click();
+await pw.waitForFunction(() => document.querySelector('[data-testid="bc-play-a"]').textContent.includes('Stop'), null, { timeout: 15000 });
+check('Play plays piece 1', true);
+await pw.getByTestId('bc-pick-a').click();
+check('choosing moves to the next pair and counts it', /Pair 2 of \d+/.test(await pw.getByTestId('bc-where').textContent()) && /^1 of \d+ answered$/.test((await pw.getByTestId('bc-progress').textContent()).replace(/\s+/g, ' ')));
+await pw.getByTestId('bc-pick-tie').click();
+await pw.getByTestId('bc-results').click();
+check('the results table shows each method\'s share of wins only after choosing', (await pw.getByTestId('bc-row').count()) >= 2);
+check('and the choices are remembered in this browser', (await pw.evaluate(() => JSON.parse(localStorage.getItem('allegroscore.benchmark-prefs.v1') ?? '[]').length)) === 2);
+
 // ---------- Texture notes and the rhythm map ----------
 const tx = await open({ viewport: { width: 1400, height: 900 } });
 await tx.waitForSelector('.sheet svg', { timeout: 30000 });

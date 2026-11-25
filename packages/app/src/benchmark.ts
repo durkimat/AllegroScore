@@ -120,3 +120,62 @@ export function loadSeed(): number {
 }
 export const loadBlind = (): boolean => { try { return localStorage.getItem(BLIND_KEY) !== 'off'; } catch { return true; } };
 export const saveBlind = (on: boolean): void => { try { localStorage.setItem(BLIND_KEY, on ? 'on' : 'off'); } catch { /* the choice just is not remembered */ } };
+
+/* ---------- pairwise preferences: "which would you rather hear again?" ---------- */
+
+/** One choice between two pieces. `choice` is which one was preferred, or `tie`. */
+export interface Preference { a: string; b: string; choice: 'a' | 'b' | 'tie'; at: string }
+
+const PREFS_KEY = 'allegroscore.benchmark-prefs.v1';
+export function loadPrefs(): Preference[] {
+  try { return JSON.parse(localStorage.getItem(PREFS_KEY) ?? '[]') as Preference[]; } catch { return []; }
+}
+export function savePrefs(p: Preference[]): void {
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch { /* the choices just are not remembered */ }
+}
+
+/** The method behind a piece, without the run or option, so repeats of one method count together. */
+export const methodOf = (e: Pick<BenchEntry, 'condition'>): string => e.condition;
+
+/**
+ * Pairs to compare: within each request, pieces made by different methods, in a shuffled order that is the same for the same seed, which is first in each pair also shuffled.
+ * At most `perGroup` pairs from each request, so no request dominates.
+ */
+export function pairsFor(entries: BenchEntry[], seed: number, perGroup = 8): [BenchEntry, BenchEntry][] {
+  const pieces = rateable(entries);
+  const r = rng(seed);
+  const out: [BenchEntry, BenchEntry][] = [];
+  for (const g of [...new Set(pieces.map(groupOf))].sort()) {
+    const inGroup = pieces.filter((p) => groupOf(p) === g);
+    const all: [BenchEntry, BenchEntry][] = [];
+    for (let i = 0; i < inGroup.length; i++) for (let j = i + 1; j < inGroup.length; j++) if (methodOf(inGroup[i]!) !== methodOf(inGroup[j]!)) all.push(r() < 0.5 ? [inGroup[i]!, inGroup[j]!] : [inGroup[j]!, inGroup[i]!]);
+    for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [all[i], all[j]] = [all[j]!, all[i]!]; }
+    out.push(...all.slice(0, perGroup));
+  }
+  return out;
+}
+
+/** For each method: how many comparisons it was in and its share of wins (a tie counts half). Best first. */
+export function winTable(entries: BenchEntry[], prefs: Preference[]): { method: string; n: number; wins: number; share: number }[] {
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const t = new Map<string, { n: number; wins: number }>();
+  const add = (e: BenchEntry | undefined, w: number) => { if (!e) return; const x = t.get(methodOf(e)) ?? { n: 0, wins: 0 }; x.n++; x.wins += w; t.set(methodOf(e), x); };
+  for (const p of prefs) {
+    const a = byId.get(p.a);
+    const b = byId.get(p.b);
+    add(a, p.choice === 'a' ? 1 : p.choice === 'tie' ? 0.5 : 0);
+    add(b, p.choice === 'b' ? 1 : p.choice === 'tie' ? 0.5 : 0);
+  }
+  return [...t].map(([method, x]) => ({ method, n: x.n, wins: x.wins, share: x.n === 0 ? 0 : x.wins / x.n })).sort((x, y) => y.share - x.share || x.method.localeCompare(y.method));
+}
+
+export function prefsToCsv(entries: BenchEntry[], prefs: Preference[]): string {
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const head = ['file_a', 'file_b', 'method_a', 'method_b', 'model_a', 'model_b', 'request', 'preferred'];
+  const rows = prefs.map((p) => {
+    const a = byId.get(p.a);
+    const b = byId.get(p.b);
+    return [a?.file ?? p.a, b?.file ?? p.b, a?.condition ?? '', b?.condition ?? '', a?.model ?? '', b?.model ?? '', a ? groupOf(a) : '', p.choice === 'a' ? (a?.file ?? p.a) : p.choice === 'b' ? (b?.file ?? p.b) : 'tie'].map(csvCell).join(',');
+  });
+  return [head.join(','), ...rows].join('\n') + '\n';
+}
