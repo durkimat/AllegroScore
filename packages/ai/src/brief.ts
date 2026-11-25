@@ -1,5 +1,6 @@
-import { analyse, analysisToPrompt, rhythmFacts, soundOf } from '@allegroscore/core';
+import { analyse, analysisToPrompt, melodyProfile, rhythmFacts, soundOf, suggestStyles, textureNotes } from '@allegroscore/core';
 import type { ProposalRange, Score } from '@allegroscore/core';
+import { selectTechniques } from '@allegroscore/techniques';
 import type { Technique } from '@allegroscore/techniques';
 
 /**
@@ -109,4 +110,43 @@ export function briefRequestMessage(input: Omit<BriefInput, 'techniques'>): { sy
       'Write the brief in plain text, at most 350 words, with these parts: (1) INTENT: what the composer wants, in musical terms; (2) TECHNIQUES: four to six ids from the catalogue, each with where and how to use it in this score; (3) PLAN: bar by bar, which parts lead, decorate, sustain or rest, so the parts do different things; (4) CAUTIONS: three short things to avoid (including voice-leading problems in this style). Do not write any notes.',
     ].join('\n'),
   };
+}
+
+/**
+ * A brief built from the melody itself (the "tune-aware" brief): the engine reads the top singing line, proposes the style that fits it best, names that style's techniques and a few more
+ * found for the request, and adds the texture plan and the rules as guidance. `style` picks one of the suggestions (0 is the best fit); `techniqueLimit` caps the techniques named.
+ * Returns undefined when the line has too few notes to read.
+ */
+export function composeTuneAwareBrief(input: BriefInput & { style?: number; techniqueLimit?: number }): { brief: string; style: string; techniques: string[] } | undefined {
+  const profile = melodyProfile(input.score, { fromMeasure: input.range.fromMeasure, toMeasure: input.range.toMeasure });
+  if (!profile) return undefined;
+  const ideas = suggestStyles(profile, 3);
+  const pick = ideas[Math.min(input.style ?? 0, ideas.length - 1)]!;
+  const found = selectTechniques(input.library, { text: input.request }, 4).map((r) => r.technique.id);
+  const limit = input.techniqueLimit ?? 5;
+  const ids = [...new Set([...pick.techniques, ...found, 'rhythm.layering'])].filter((id) => input.library.some((t) => t.id === id)).slice(0, limit);
+  const parts = [
+    `WHAT THE COMPOSER WANTS: ${input.request}`,
+    `STYLE: ${pick.name}. The melody suggests it because it is ${pick.why.join(', ') || 'a reasonable fit'}. Keep the melody exactly as written; write the other parts and the piano to fit it.`,
+    '',
+    ...techniqueLines({ ...input, techniques: ids }),
+    '',
+    ...texturePlan(input.score, input.range),
+    '',
+    ...RULE_GUIDANCE,
+  ];
+  return { brief: parts.join('\n'), style: pick.name, techniques: ids };
+}
+
+/**
+ * The follow-up for the "draft then revise" method: the engine's observations about a draft (rule errors and texture notes), phrased as a request to improve it without changing what already works.
+ * Returns undefined when there is nothing to say.
+ */
+export function reviseRequest(draft: Score, range: ProposalRange, errors: string[]): string | undefined {
+  const notes = textureNotes(draft, { fromMeasure: range.fromMeasure, toMeasure: range.toMeasure });
+  if (errors.length === 0 && notes.length === 0) return undefined;
+  const lines: string[] = ['Here is your draft. The music engine checked it and found the following. Improve the draft to deal with them, and keep everything that already works (the melody, the harmony and the best moments).'];
+  if (errors.length > 0) lines.push(`Voice-leading problems (fix these): ${errors.slice(0, 8).join('; ')}${errors.length > 8 ? `; and ${errors.length - 8} more` : ''}.`);
+  for (const n of notes) lines.push(`Texture, bars ${n.fromBar + 1}-${n.toBar + 1}: ${n.message}`);
+  return lines.join('\n');
 }

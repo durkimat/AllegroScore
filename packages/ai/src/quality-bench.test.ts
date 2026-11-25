@@ -31,7 +31,7 @@ import {
 } from '@allegroscore/core';
 import type { Command, ProposalRange, Score } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
-import { HttpProvider, UsageMeter, askProf, briefRequestMessage, composeBrief } from './index';
+import { HttpProvider, UsageMeter, askProf, briefRequestMessage, composeBrief, composeTuneAwareBrief, reviseRequest } from './index';
 import type { BriefLevel } from './index';
 import type { ProfRequest } from './index';
 
@@ -197,7 +197,8 @@ const METHOD: Record<string, string> = {
   D: 'Hand-written by Claude, then measured with the same rule checks (no model service used)',
   E: "The library's own harmoniser, no AI",
   T: 'The rules engine alone tidied the starting score (no AI)',
-  F: 'The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request; the brief layers are named in the condition: F0 none, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found, FA a brief the model wrote itself from the request, the engine facts and the technique catalogue',
+  R: 'Draft then revise: the same model asked directly for a draft (no brief), then shown what the engine found in it (rule errors and texture notes) and asked to improve it without losing what works',
+  F: 'The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request; the brief layers are named in the condition: F0 none, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found, FA a brief the model wrote itself from the request, the engine facts and the technique catalogue, F5 a tune-aware brief built from the melody (QUALITY_STYLE picks which suggested style, 0 is the best fit)',
 };
 
 function manifestPath() { return join(OUT, 'manifest.json'); }
@@ -257,7 +258,7 @@ const isTidy = (c: string) => c.startsWith('TIDY');
 const effortOf = (c: string): 'minimal' | 'low' | 'medium' | 'high' | undefined => c.split(':')[1] as 'low' | undefined;
 const modelKey = (c: string) => baseName(c).split('-').slice(1).join('-');
 /** A file-name-safe label: `A-hydrogen:low` becomes `A-hydrogen-low`. */
-const labelOf = (c: string) => `${c.replace(':', '-').replace('+', '-then-')}${process.env.QUALITY_RUN ? `-run${process.env.QUALITY_RUN}` : ''}`;
+const labelOf = (c: string) => `${c.replace(':', '-').replace('+', '-then-')}${c.startsWith('F5') && process.env.QUALITY_STYLE ? `-style${process.env.QUALITY_STYLE}` : ''}${process.env.QUALITY_RUN ? `-run${process.env.QUALITY_RUN}` : ''}`;
 
 async function runOne(task: Task, prompt: { id: string; text: string }, fullCondition: string): Promise<Entry[]> {
   // "TIDY-strict+A-neon:medium": the engine tidies the starting score first, then the rest of the condition runs on the tidied score ("TIDY-app" alone: just the tidy).
@@ -287,17 +288,22 @@ async function runOne(task: Task, prompt: { id: string; text: string }, fullCond
   const dropped: string[] = [];
   let offered = 0;
   let note: string | undefined;
-  const model = kind === 'A' || kind === 'B' || kind === 'F' ? MODELS[modelKey(condition)] : undefined;
+  const model = kind === 'A' || kind === 'B' || kind === 'F' || kind === 'R' ? MODELS[modelKey(condition)] : undefined;
 
   // what the model is asked: for brief conditions the request is preceded by a brief (F1-F4 built from rules and facts, FA written by the model first)
   let taskText = prompt.text;
   let briefText = '';
-  if (kind === 'A' || kind === 'B' || kind === 'F') {
+  if (kind === 'A' || kind === 'B' || kind === 'F' || kind === 'R') {
     const provider = new HttpProvider({ baseUrl: BASE, apiKey: key(), model: model!, maxTokens: MAX_TOKENS, ...(effort ? { reasoningEffort: effort } : {}), meter, timeoutMs: 2_400_000, fetch: longFetch });
     try {
       if (kind === 'F') {
         const level = condition[1]!;
         if (level >= '1' && level <= '4') briefText = composeBrief(Number(level) as BriefLevel, { request: prompt.text, score: start, range, library: LIBRARY });
+        else if (level === '5') {
+          const t = composeTuneAwareBrief({ request: prompt.text, score: start, range, library: LIBRARY, style: Number(process.env.QUALITY_STYLE ?? 0) });
+          briefText = t?.brief ?? '';
+          if (!t) note = 'the melody has too few notes to read, so no tune-aware brief was made';
+        }
         else if (level === 'A') {
           const m = briefRequestMessage({ request: prompt.text, score: start, range, library: LIBRARY });
           meter.take(model!);
@@ -318,25 +324,51 @@ async function runOne(task: Task, prompt: { id: string; text: string }, fullCond
         for (const x of r.rejected) dropped.push(`${x.title}: ${x.errors.length} problems (${[...new Set(x.errors.map((e) => /parallel (octaves|fifths)|hidden \w+|spacing|crossing|range|leap|duration|bar/i.exec(e)?.[0] ?? 'other'))].join(', ')})`);
         note = r.message;
       } else {
-        const last = start.measures.length - 1;
-        const request: ProfRequest = {
-          task: taskText,
-          notation: serializeNotation(start, { fromMeasure: Math.max(0, range.fromMeasure - 2), toMeasure: Math.min(last, range.toMeasure + 2), staves: range.staves }),
-          bars: Array.from({ length: range.toMeasure - range.fromMeasure + 1 }, (_, i) => { const mi = range.fromMeasure + i; const t = timeAt(start, mi); return `Bar ${mi + 1}: ${t.beats}/${t.beatType}, every voice must total exactly ${measureLength(start, mi) / 960} quarter-note beats`; }),
-          scope: `Change only bars ${range.fromMeasure + 1}${range.toMeasure > range.fromMeasure ? `-${range.toMeasure + 1}` : ''}. Any other bars shown are read-only context.`,
-        };
-        const reply = await provider.ask(request);
-        note = reply.message;
-        offered = reply.options.length;
-        for (const o of reply.options.slice(0, 3)) {
-          let attempt = o;
-          let applied = applyNotation(start, attempt.notation, { nextId, range });
-          if (applied.errors.length > 0) {
-            const retry = await provider.ask({ ...request, errors: applied.errors, previous: attempt.notation });
-            if (retry.options[0]) { attempt = retry.options[0]; applied = applyNotation(start, attempt.notation, { nextId, range }); }
+        // one direct request about a base score (no checks, nothing dropped): up to `optionLimit` options, each with one retry if the notation did not add up
+        const rawAsk = async (task: string, from: Score, optionLimit = 3): Promise<{ message: string; offered: number; kept: typeof results }> => {
+          const last = from.measures.length - 1;
+          const request: ProfRequest = {
+            task,
+            notation: serializeNotation(from, { fromMeasure: Math.max(0, range.fromMeasure - 2), toMeasure: Math.min(last, range.toMeasure + 2), staves: range.staves }),
+            bars: Array.from({ length: range.toMeasure - range.fromMeasure + 1 }, (_, i) => { const mi = range.fromMeasure + i; const t = timeAt(from, mi); return `Bar ${mi + 1}: ${t.beats}/${t.beatType}, every voice must total exactly ${measureLength(from, mi) / 960} quarter-note beats`; }),
+            scope: `Change only bars ${range.fromMeasure + 1}${range.toMeasure > range.fromMeasure ? `-${range.toMeasure + 1}` : ''}. Any other bars shown are read-only context.`,
+          };
+          const reply = await provider.ask(request);
+          const kept: typeof results = [];
+          for (const o of reply.options.slice(0, optionLimit)) {
+            let attempt = o;
+            let applied = applyNotation(from, attempt.notation, { nextId, range });
+            if (applied.errors.length > 0) {
+              const retry = await provider.ask({ ...request, errors: applied.errors, previous: attempt.notation });
+              if (retry.options[0]) { attempt = retry.options[0]; applied = applyNotation(from, attempt.notation, { nextId, range }); }
+            }
+            if (applied.errors.length > 0) { dropped.push(`${o.title}: could not be read or had bars that did not add up (${applied.errors.length} problems)`); continue; }
+            kept.push({ title: attempt.title, explanation: attempt.explanation, techniques: attempt.techniques.map((t) => (typeof t === 'string' ? t : t.id)), score: applyCommand(from, { type: 'batch', commands: applied.commands }) });
           }
-          if (applied.errors.length > 0) { dropped.push(`${o.title}: could not be read or had bars that did not add up (${applied.errors.length} problems)`); continue; }
-          results.push({ title: attempt.title, explanation: attempt.explanation, techniques: attempt.techniques.map((t) => (typeof t === 'string' ? t : t.id)), score: applyCommand(start, { type: 'batch', commands: applied.commands }) });
+          return { message: reply.message, offered: reply.options.length, kept };
+        };
+        if (kind === 'R') {
+          // draft, then the engine's observations (rule errors and texture notes), then a revision
+          const draft = await rawAsk(taskText, start, 1);
+          note = draft.message;
+          offered = draft.offered;
+          const first = draft.kept[0];
+          if (first) {
+            const errs = checkScoreRules(first.score, { fromMeasure: range.fromMeasure, toMeasure: range.toMeasure }, DEFAULT_RULE_SETTINGS).problems.filter((p) => p.severity === 'error').map((p) => p.message);
+            const follow = reviseRequest(first.score, range, errs);
+            if (!follow) results.push(first);
+            else {
+              const revised = await rawAsk(follow, first.score, 3);
+              note = `${draft.message} | revised after ${errs.length} rule errors and the texture notes: ${revised.message}`;
+              offered = revised.offered;
+              results.push(...revised.kept.map((k) => ({ ...k, explanation: `Revised draft. ${k.explanation}` })));
+            }
+          }
+        } else {
+          const r = await rawAsk(taskText, start);
+          note = r.message;
+          offered = r.offered;
+          results.push(...r.kept);
         }
       }
     } catch (e) {
@@ -373,7 +405,7 @@ async function runOne(task: Task, prompt: { id: string; text: string }, fullCond
     return { id, task: task.id, taskTitle: task.title, startingPoint, startFile, promptId: prompt.id, prompt: prompt.text, condition: fullCondition, method: `${tidyPart ? `${tidyNote}. Then: ` : ''}${METHOD[kind]!}${effort ? `; thinking effort ${effort}` : ''}`, model: model ?? null, option: letter, title: r.title, explanation: r.explanation, techniques: r.techniques, file, metrics: measure(r.score), run, ...(briefText ? { brief: briefText } : {}), at: new Date().toISOString() };
   });
   // a model run that produced nothing is still recorded, so the failure is visible (conditions that simply do not apply are not)
-  if (entries.length === 0 && (kind === 'A' || kind === 'B' || kind === 'F')) entries.push({ id: `${base}__${labelOf(fullCondition)}__none`, task: task.id, taskTitle: task.title, startingPoint, startFile, promptId: prompt.id, prompt: prompt.text, condition: fullCondition, method: METHOD[kind]!, model: model ?? null, option: '-', title: '(no usable option)', explanation: note ?? '', techniques: [], file: '', metrics: measure(start), run, at: new Date().toISOString() });
+  if (entries.length === 0 && (kind === 'A' || kind === 'B' || kind === 'F' || kind === 'R')) entries.push({ id: `${base}__${labelOf(fullCondition)}__none`, task: task.id, taskTitle: task.title, startingPoint, startFile, promptId: prompt.id, prompt: prompt.text, condition: fullCondition, method: METHOD[kind]!, model: model ?? null, option: '-', title: '(no usable option)', explanation: note ?? '', techniques: [], file: '', metrics: measure(start), run, at: new Date().toISOString() });
   console.log(`${base} ${condition}: ${results.length} option(s) kept, ${dropped.length} dropped; ${run.requests} requests, ${run.promptTokens + run.completionTokens + run.thinkingTokens} tokens (${run.thinkingTokens} thinking), ${run.seconds}s; TALLY ${meter.line()}`);
   return entries;
 }
@@ -403,7 +435,7 @@ describe.skipIf(!live)('quality benchmark', () => {
             console.log(`${task.id}-${prompt.id} ${condition}: STOPPED ${(e as Error).message}`);
             if (/Request limit|Token limit/.test((e as Error).message)) return;
           }
-          if (['A', 'B', 'F'].includes(baseName(condition.split('+').at(-1)!)[0]!)) await sleep(delay);
+          if (['A', 'B', 'F', 'R'].includes(baseName(condition.split('+').at(-1)!)[0]!)) await sleep(delay);
         }
       }
       // the engine alone, no request and no model: one piece per tidy mode for the whole-score task

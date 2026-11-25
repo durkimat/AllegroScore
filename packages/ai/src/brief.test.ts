@@ -3,7 +3,7 @@ import { createSequentialIds, parseMusicXml } from '@allegroscore/core';
 import type { ProposalRange } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
 import { readFileSync } from 'node:fs';
-import { briefRequestMessage, composeBrief, DEFAULT_BRIEF_TECHNIQUES, texturePlan } from './brief';
+import { briefRequestMessage, composeBrief, composeTuneAwareBrief, DEFAULT_BRIEF_TECHNIQUES, reviseRequest, texturePlan } from './brief';
 
 const score = parseMusicXml(readFileSync(new URL('../../core/fixtures/choir-gloria.musicxml', import.meta.url), 'utf8'), createSequentialIds(5000)).score;
 const range: ProposalRange = { fromMeasure: 0, toMeasure: score.measures.length - 1, staves: score.parts.flatMap((p) => p.staves.map((_, i) => ({ part: p.id, staff: i }))) };
@@ -34,4 +34,22 @@ describe('brief', () => {
     expect(m.user).toContain('rhythm.layering:');
     expect(m.user).toContain('Do not write any notes');
   });
+  it('builds a tune-aware brief: a style from the melody, its techniques, the plan and the rules', () => {
+    const r = composeTuneAwareBrief(input)!;
+    expect(r.brief).toContain('STYLE:');
+    expect(r.brief).toContain('Keep the melody exactly as written');
+    expect(r.brief).toContain('Rhythm and texture plan');
+    expect(r.brief).toContain('Voice-leading guidance');
+    expect(r.techniques.length).toBeGreaterThan(2);
+    expect(r.techniques.length).toBeLessThanOrEqual(5);
+    const second = composeTuneAwareBrief({ ...input, style: 1 })!;
+    expect(second.style).not.toBe(r.style);
+  });
+  it('says nothing for a revise request when the draft is clean, and lists problems and texture notes when it is not', () => {
+    expect(reviseRequest(score, range, [])).toContain('Texture');
+    const text = reviseRequest(score, range, ['m3 S/A: parallel fifths'])!;
+    expect(text).toContain('parallel fifths');
+    expect(text).toContain('keep everything that already works');
+  });
 });
+
