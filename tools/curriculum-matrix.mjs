@@ -5,10 +5,12 @@ import { readdirSync, writeFileSync } from 'node:fs';
 
 const AP = 'AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics';
 const RCM = 'Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis';
+const OMT = 'Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive';
+const UMN = 'Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents';
 const OWN = 'Found by listening to Prof outputs (2026-11-25), not from a curriculum';
 
 // kind: fundamental = notation facts the engine must know (not a technique); technique = something a composer applies.
-// status: covered | partial | gap | engine (fundamental, handled by the engine) | engine-gap (fundamental the engine does not yet model)
+// status: covered | partial | gap | parked (deliberately not now: jazz, pop, orchestration) | engine (fundamental, handled by the engine) | engine-gap (fundamental the engine does not yet model)
 const T = (source, ref, label, kind, status, ids = [], note = '') => ({ source, ref, label, kind, status, ids, note });
 const items = [
   // ---- AP Music Theory ----
@@ -94,6 +96,67 @@ const items = [
   T(RCM, 'ARCT analysis', 'Post-1900 chords: quartal, quintal, polychords, clusters, added-note chords', 'technique', 'partial', ['harmony.quartal-chords', 'harmony.clusters-and-seconds', 'harmony.added-note-chords'], 'Missing: quintal chords and polychords.'),
   T(RCM, 'ARCT analysis', 'Post-1900 procedures: ostinato, imitation, pedal', 'technique', 'covered', ['texture.ostinato', 'texture.imitation', 'harmony.pedal-point']),
   T(RCM, 'ARCT analysis', 'Non-tonal organisation: transposition, inversion, retrograde, twelve-tone rows', 'technique', 'gap'),
+
+  // ---- Open Music Theory (technique-level topics; the fundamentals chapters are covered by the engine) ----
+  T(OMT, 'II species', 'Species counterpoint, first to fifth species', 'technique', 'covered', ['counterpoint.first-species', 'counterpoint.second-species', 'counterpoint.third-species', 'counterpoint.fourth-species', 'counterpoint.fifth-species']),
+  T(OMT, 'II 16th c.', '16th-century contrapuntal style: imitation, melody, rhythm, text setting, texture, harmony', 'technique', 'gap', [], 'Renaissance polyphony as a style (modal, imitative, even note flow).'),
+  T(OMT, 'II fugue', 'High Baroque fugal exposition: subject, answer, countersubject, free counterpoint, links', 'technique', 'covered', ['counterpoint.fugal-exposition', 'counterpoint.fugue-answer-and-countersubject']),
+  T(OMT, 'II ground', 'Ground bass and multiple harmonisations of a given bass', 'technique', 'partial', ['texture.ground-bass'], 'Missing: harmonising one bass in several ways.'),
+  T(OMT, 'II galant', 'Galant schemas: Meyer, Prinner, Romanesca and others', 'technique', 'gap', [], 'Stock opening and closing patterns of the 18th century, each a bass and melody pair.'),
+  T(OMT, 'II octave', 'Rule of the octave and harmonising the scale with sequences', 'technique', 'gap'),
+  T(OMT, 'III phrase', 'Phrase archetypes: sentence and period', 'technique', 'covered', ['form.sentence', 'form.antecedent-consequent']),
+  T(OMT, 'III phrase', 'Repeated phrase, compound and hybrid phrase-level forms', 'technique', 'gap'),
+  T(OMT, 'III expansion', 'Expansion and contraction of phrases', 'technique', 'partial', ['form.phrase-extension-and-elision'], 'Contraction (shortening a phrase) is not covered.'),
+  T(OMT, 'III sections', 'Formal sections: core and auxiliary (introduction, transition, retransition, closing, coda)', 'technique', 'partial', ['form.transition', 'form.coda-and-endings'], 'Introduction and retransition missing.'),
+  T(OMT, 'III binary', 'Binary form: rounded, simple, balanced', 'technique', 'partial', ['form.binary-and-ternary'], 'The three binary types are not separated.'),
+  T(OMT, 'III ternary', 'Ternary form: simple and compound, contrasting B section', 'technique', 'partial', ['form.binary-and-ternary']),
+  T(OMT, 'III sonata', 'Sonata form: exposition, development, recapitulation, MC, EEC, ESC', 'technique', 'gap'),
+  T(OMT, 'III rondo', 'Rondo: refrains, episodes, five-part and sonata rondo', 'technique', 'gap'),
+  T(OMT, 'III song', 'Strophic and AABA forms; verse-chorus form', 'technique', 'gap'),
+  T(OMT, 'IV cadences', 'Authentic and half cadences, cadential strength, imperfect authentic', 'technique', 'covered', ['harmony.cadence.authentic', 'harmony.cadence.half']),
+  T(OMT, 'IV predom', 'Strong predominants: ii6, IV, root position ii, ii7 and other predominant sevenths', 'technique', 'partial', ['harmony.predominant-ii6', 'harmony.seventh-chords']),
+  T(OMT, 'IV tonic', 'Prolonging tonic: V6, inverted V7s, leading-tone chord, plagal motion', 'technique', 'partial', ['harmony.tonic-prolongation', 'harmony.cadence.plagal']),
+  T(OMT, 'IV 6/4', '6/4 chords: cadential, passing, pedal, arpeggiated', 'technique', 'partial', ['harmony.cadential-six-four']),
+  T(OMT, 'IV la', 'Scale degree 6 in the bass; the iii chord with 3 in the bass', 'technique', 'gap'),
+  T(OMT, 'IV tonic.', 'Tonicisation and extended tonicisation; modulation to closely related keys with pivot chords', 'technique', 'partial', ['harmony.secondary-dominant', 'harmony.modulation-to-dominant', 'harmony.modulation-to-relative'], 'Pivot-chord technique missing.'),
+  T(OMT, 'V mixture', 'Modal mixture and the Picardy third', 'technique', 'covered', ['harmony.borrowed-chord', 'harmony.picardy-third']),
+  T(OMT, 'V chords', 'Neapolitan sixth; augmented sixth chords', 'technique', 'covered', ['harmony.neapolitan-sixth', 'harmony.augmented-sixth']),
+  T(OMT, 'V ct', 'Common-tone chords (CTo7, CT+6) and harmonic elision', 'technique', 'partial', ['harmony.diminished-seventh'], 'Harmonic elision missing.'),
+  T(OMT, 'V modulation', 'Chromatic modulation: enharmonic reinterpretation, equal divisions of the octave', 'technique', 'gap'),
+  T(OMT, 'V sequences', 'Chromatic sequences: descending fifths, 5-6 (ascending and descending), parallel 6/3', 'technique', 'partial', ['harmony.circle-of-fifths'], '5-6 and parallel 6/3 missing.'),
+  T(OMT, 'V omnibus', 'The omnibus progression', 'technique', 'gap'),
+  T(OMT, 'V altered', 'Altered and extended chords', 'technique', 'partial', ['harmony.dominant-ninth-thirteenth', 'harmony.jazz-extensions'], 'Altered dominants missing.'),
+  T(OMT, 'V neoR', 'Neo-Riemannian transformations (P, L, R) and the Tonnetz', 'technique', 'gap'),
+  T(OMT, 'V mediants', 'Diatonic and chromatic mediants', 'technique', 'partial', ['harmony.chromatic-mediant'], 'Diatonic and doubly-chromatic mediants missing.'),
+  T(OMT, 'VI jazz', 'Jazz: swing, chord symbols, voicings, ii-V-I, substitutions, chord-scale theory, blues', 'technique', 'parked', ['harmony.jazz-extensions'], 'Parked on purpose (a large area).'),
+  T(OMT, 'VII pop', 'Popular music: rhythm and meter, forms, texture layers, harmonic schemas', 'technique', 'parked', [], 'Parked for now.'),
+  T(OMT, 'VIII rhythm', 'Twentieth-century rhythm: asymmetrical meter, ametric, changing meter, polymeter, metric modulation', 'technique', 'gap'),
+  T(OMT, 'VIII sets', 'Pitch-class sets, normal order, prime form, interval-class vectors', 'technique', 'gap'),
+  T(OMT, 'VIII collections', 'Pandiatonicism and scale collections: whole-tone, octatonic, hexatonic, acoustic', 'technique', 'gap'),
+  T(OMT, 'VIII modes', 'Diatonic modes in the 20th century and globally', 'technique', 'partial', ['harmony.modal-writing']),
+  T(OMT, 'IX twelve-tone', 'Twelve-tone rows, operations, matrices, composing with a row', 'technique', 'gap'),
+  T(OMT, 'X orch', 'Orchestration: combinations, color changes, transcription from piano', 'technique', 'parked', [], 'Beyond choir and piano.'),
+  // ---- Music Composition & Theory (Rubin, UMN) ----
+  T(UMN, 'Part I ch.1', 'Composing a basso ostinato', 'technique', 'covered', ['texture.ground-bass', 'texture.ostinato']),
+  T(UMN, 'Part I ch.2', 'Composing in binary forms', 'technique', 'partial', ['form.binary-and-ternary']),
+  T(UMN, 'Part I ch.3', 'Composing in ternary forms', 'technique', 'partial', ['form.binary-and-ternary']),
+  T(UMN, 'Part I ch.4', 'Composing a sonata', 'technique', 'gap'),
+  T(UMN, 'Part I ch.5', 'Composing canons', 'technique', 'covered', ['counterpoint.canon', 'counterpoint.stretto']),
+  T(UMN, 'Part I ch.6', 'Composing a fugue', 'technique', 'partial', ['counterpoint.fugal-exposition', 'counterpoint.fugue-answer-and-countersubject'], 'Beyond the exposition: episodes, development, final entries.'),
+  T(UMN, 'Part I ch.7', 'Composing chorale settings', 'technique', 'covered', ['harmony.harmonise-chorale-melody', 'choral.homophonic-chorale-texture']),
+  T(UMN, 'Part I ch.8', 'Composing a theme and variations', 'technique', 'covered', ['form.variation']),
+  T(UMN, 'Part I ch.9', 'Composing an aria (da capo and recitative)', 'technique', 'gap'),
+  T(UMN, 'Part II ch.10', 'Quartal harmony', 'technique', 'covered', ['harmony.quartal-chords']),
+  T(UMN, 'Part II ch.11', 'Synthetic scales (whole-tone, octatonic, others)', 'technique', 'gap'),
+  T(UMN, 'Part II ch.12', 'Polytonality', 'technique', 'gap'),
+  T(UMN, 'Part II ch.13', 'Nonfunctional tonality', 'technique', 'gap'),
+  T(UMN, 'Part II ch.14', 'Composing with sets', 'technique', 'gap'),
+  T(UMN, 'Part II ch.15', 'Dodecaphony (12-tone technique)', 'technique', 'gap'),
+  T(UMN, 'Part II ch.16', 'Process music (minimalism)', 'technique', 'gap'),
+  T(UMN, 'Part II ch.17', 'Aleatoric music', 'technique', 'gap', [], 'Chance and indeterminate procedures; hard to notate for this app.'),
+  T(UMN, 'Part II ch.18', 'Mass sonority (clusters, textures as masses)', 'technique', 'partial', ['harmony.clusters-and-seconds']),
+  T(UMN, 'Part II ch.19', 'Microtonality', 'technique', 'gap', [], 'The score model has no microtones.'),
+  T(UMN, 'Part III ch.20', 'Techniques of orchestration', 'technique', 'parked', [], 'Beyond choir and piano.'),
   // ---- Found by listening ----
   T(OWN, 'triplets', 'Triplet figures, triplet accompaniment against duplets', 'technique', 'covered', ['rhythm.triplets', 'texture.piano-triplet-accompaniment', 'rhythm.cross-rhythm'], 'Added 2026-11-25 after no Prof piece used one (13% of bars in real songs do).'),
   T(OWN, 'piano role', 'Independent piano part: echo, counter-melody, rhythmic contrast to the choir', 'technique', 'covered', ['texture.piano-independent-role', 'texture.piano-triplet-accompaniment']),
@@ -110,7 +173,7 @@ if (bad.length) { console.error('Unknown library ids:\n' + bad.join('\n')); proc
 
 const tech = items.filter((i) => i.kind === 'technique');
 const count = (s) => tech.filter((i) => i.status === s).length;
-const summary = { techniqueTopics: tech.length, covered: count('covered'), partial: count('partial'), gap: count('gap'), fundamental: items.filter((i) => i.kind === 'fundamental').length, fundamentalEngineGap: items.filter((i) => i.status === 'engine-gap').length };
+const summary = { techniqueTopics: tech.length, covered: count('covered'), partial: count('partial'), gap: count('gap'), parked: count('parked'), fundamental: items.filter((i) => i.kind === 'fundamental').length, fundamentalEngineGap: items.filter((i) => i.status === 'engine-gap').length };
 writeFileSync('docs/coverage/curriculum-matrix.json', JSON.stringify({ generated: new Date().toISOString().slice(0, 10), summary, items }, null, 2) + '\n');
 
 const row = (i) => `| ${i.ref} | ${i.label} | ${i.status} | ${i.ids.map((x) => `\`${x}\``).join(', ') || '-'} | ${i.note} |`;
@@ -120,10 +183,10 @@ const md = `# Curriculum coverage (${new Date().toISOString().slice(0, 10)})
 
 Which topics from public curricula the technique library covers, and what is missing. Curricula are used as **topic lists only**: what is taught, never their text. Generated by \`tools/curriculum-matrix.mjs\`; the data is in \`docs/coverage/curriculum-matrix.json\`.
 
-**Sources:** ${AP}; ${RCM}. The ABRSM and Trinity syllabuses, Open Music Theory and the Minnesota text are still to be added (the last two could not be fetched automatically).
+**Sources:** ${AP}; ${RCM}; ${OMT}; ${UMN}. Their contents lists are kept in docs/coverage/source-toc/. The ABRSM and Trinity syllabuses could not be obtained.
 
 ## Summary
-- ${summary.techniqueTopics} compositional topics: **${summary.covered} covered**, **${summary.partial} partial**, **${summary.gap} gaps**.
+- ${summary.techniqueTopics} compositional topics: **${summary.covered} covered**, **${summary.partial} partial**, **${summary.gap} gaps**, ${summary.parked} parked on purpose (jazz, pop, orchestration).
 - ${summary.fundamental} notation fundamentals (pitch, scales, intervals, meter, chord symbols): the engine must know these as facts; they are not techniques. ${summary.fundamentalEngineGap} the engine does not model (transposing instruments).
 
 ## Gaps (no entry at all)
@@ -135,7 +198,7 @@ ${tech.filter((i) => i.status === 'partial').map((i) => `- **${i.label}**: ${i.n
 ## Detail
 ${section('AP Music Theory', AP)}
 ${section('Royal Conservatory advanced theory', RCM)}
-${section('Found by listening', OWN)}
+${section('Open Music Theory', OMT)}\n${section('Music Composition & Theory (Rubin)', UMN)}\n${section('Found by listening', OWN)}
 `;
 writeFileSync('docs/CURRICULUM-COVERAGE.md', md);
 console.log(JSON.stringify(summary));
