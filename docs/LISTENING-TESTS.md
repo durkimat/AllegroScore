@@ -25,3 +25,6 @@ Each pair carries claims taken from the effect wording of the techniques involve
 
 ## Hosted version (backlog)
 Consent and privacy notice, anonymous participant ids, rate limiting, attention checks as above, credits as incentive, server-side storage and aggregation, a minimum number of listeners per pair before a claim is upgraded.
+
+## Reviewing benchmark pieces
+Listening test, then **Compare Prof's pieces…** plays the pieces from `benchmarks/<run>/` one after another and takes ratings (interest and musicality 1 to 5, keep or not, notes), saved in the browser and exportable as CSV. One list of pieces: the big **Piece N of M** at the top left says where you are, the progress bar and percentage on the right say how many you have rated, and a row of numbered squares (green when rated, outlined for the current one, grouped and labelled by request) jumps to any piece. Previous and Next always walk the whole list in order (or skip rated pieces if you ask); the left and right arrows do the same. It opens at the first piece you have not rated. The method and model are hidden until you save a rating (switchable). The order within each request is shuffled once per listener and remembered.

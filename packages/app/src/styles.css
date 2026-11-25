@@ -295,3 +295,17 @@ header.compact .title { display: none; }
 .problem-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow-y: auto; }
 .problem-list li { font-size: 12.5px; border-left: 3px solid var(--line); padding-left: 6px; } .problem-list li.error { border-left-color: #d92d20; } .problem-list li.warning { border-left-color: #f79009; }
 .problem-list .btn-link { text-align: left; } .problem-list .why { font-size: 11.5px; }
+
+/* ---- benchmark review: where you are, how far you have got, and a map of all the pieces ---- */
+.bm-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 24px; }
+.bm-num { font-size: 24px; font-weight: 700; line-height: 1.1; }
+.bm-prog { min-width: 220px; display: flex; flex-direction: column; gap: 4px; text-align: right; }
+.bm-bar { height: 8px; background: #e6e3da; border-radius: 99px; overflow: hidden; } .bm-bar > div { height: 100%; background: #2f9e44; transition: width .2s; }
+.bm-strip { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 6px 8px; background: #f6f5f1; border-radius: 8px; }
+.bm-strip-group { display: flex; flex-direction: column; gap: 2px; }
+.bm-strip-label { font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.bm-strip-dots { display: flex; flex-wrap: wrap; gap: 3px; }
+.bm-dot { min-width: 26px; height: 26px; padding: 0 4px; border: 1px solid var(--line); border-radius: 6px; background: #fff; font-size: 11.5px; }
+.bm-dot.rated { background: #d9f2dd; border-color: #8fd19e; }
+.bm-dot.current { outline: 3px solid var(--accent); outline-offset: 1px; font-weight: 700; }
+.bm-options { display: flex; flex-wrap: wrap; gap: 4px 18px; }

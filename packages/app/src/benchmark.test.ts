@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupOf, orderPieces, ratedCount, rateable, ratingsToCsv } from './benchmark';
+import { groupOf, orderPieces, percent, ratedCount, rateable, ratingsToCsv } from './benchmark';
 import type { BenchEntry, Rating } from './benchmark';
 
 const entry = (over: Partial<BenchEntry>): BenchEntry => ({
@@ -40,5 +40,14 @@ describe('benchmark pieces', () => {
     const rated = csv.find((l) => l.includes('outputs/x.musicxml') && l.includes('bold'))!;
     expect(rated).toContain(',4,3,yes,"nice, ""bold"" ending",');
     expect(csv.filter((l) => l.includes(',,,,')).length).toBeGreaterThan(0);
+  });
+});
+
+describe('progress', () => {
+  it('is a whole-number percentage and never divides by nothing', () => {
+    expect(percent(0, 59)).toBe(0);
+    expect(percent(2, 59)).toBe(3);
+    expect(percent(59, 59)).toBe(100);
+    expect(percent(0, 0)).toBe(0);
   });
 });

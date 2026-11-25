@@ -68,6 +68,9 @@ export function orderPieces(entries: BenchEntry[], seed: number): BenchEntry[] {
   });
 }
 
+/** A whole-number percentage (0 when there is nothing to count). */
+export const percent = (done: number, total: number): number => (total > 0 ? Math.round((done / total) * 100) : 0);
+
 export const ratedCount = (pieces: BenchEntry[], ratings: Record<string, Rating>): number => pieces.filter((p) => ratings[p.id] !== undefined).length;
 
 const csvCell = (v: string | number): string => {

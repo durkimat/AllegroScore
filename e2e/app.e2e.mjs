@@ -1276,8 +1276,27 @@ check('going back shows the saved rating', (await bp.getByTestId('bm-notes').inp
 await bp.getByTestId('bm-blind').uncheck();
 await bp.getByTestId('bm-next').click();
 check('with the hiding switched off the method is shown straight away', !(await bp.getByTestId('bm-method').textContent()).includes('hidden until'));
-await bp.getByTestId('bm-filter').selectOption('T3-P1');
-check('the list can be narrowed to one request', (await bp.getByTestId('bm').textContent()).includes(`of ${benchT3}`));
+// navigation: one list, always walked in order; the strip jumps to any piece; the progress counts the same list
+check('the current piece number is shown large, out of all of them', (await bp.getByTestId('bm-piece').textContent()) === `Piece 2 of ${benchTotal}`);
+check('and the progress is on the right as a bar with a percentage', (await bp.getByTestId('bm-percent').textContent()) === `${Math.round(100 / benchTotal)}%` && (await bp.getByRole('progressbar').count()) === 1);
+check('there is a numbered square for every piece, the rated one marked and the current one highlighted', (await bp.getByTestId('bm-strip').locator('.bm-dot').count()) === benchTotal && (await bp.locator('.bm-dot.rated').count()) === 1 && (await bp.locator('.bm-dot.current').textContent()) === '2');
+await bp.getByTestId(`bm-jump-${benchTotal}`).click();
+check('clicking a square jumps straight to that piece', (await bp.getByTestId('bm-piece').textContent()) === `Piece ${benchTotal} of ${benchTotal}` && (await bp.getByTestId('bm-next').isDisabled()) && !(await bp.getByTestId('bm-prev').isDisabled()));
+await bp.getByTestId('bm-jump-1').click();
+check('the first piece has no Previous, and Next always works from anywhere before the end', (await bp.getByTestId('bm-prev').isDisabled()) && !(await bp.getByTestId('bm-next').isDisabled()));
+// the bug that was reported: having rated a piece must never stop you moving on
+await bp.getByTestId('bm-jump-1').click();
+check('a piece you have rated can still be left with Next', !(await bp.getByTestId('bm-next').isDisabled()));
+await bp.getByTestId('bm-next').click();
+check('Next goes to the next piece in the one list', (await bp.getByTestId('bm-piece').textContent()) === 'Piece 2 of ' + benchTotal);
+await bp.getByTestId('bm-skip').check();
+check('with "skip pieces I have rated" Previous passes over piece 1 (rated), so there is nothing before piece 2', await bp.getByTestId('bm-prev').isDisabled());
+await bp.getByTestId('bm-skip').uncheck();
+await bp.getByTestId('bm-next-unrated').focus(); // (the Save button is disabled until both scores are chosen, so it cannot hold focus)
+await bp.keyboard.press('ArrowRight');
+check('the right arrow also moves on (when a button, not a field, has focus)', (await bp.getByTestId('bm-piece').textContent()) === 'Piece 3 of ' + benchTotal);
+await bp.keyboard.press('ArrowLeft');
+check('and the left arrow moves back', (await bp.getByTestId('bm-piece').textContent()) === 'Piece 2 of ' + benchTotal);
 await bp.getByTestId('bm-show-csv').click();
 const csv = await bp.getByTestId('bm-csv').inputValue();
 check('the ratings can be shown as a spreadsheet, with the unrated left blank', csv.split('\n')[0].includes('interest_1to5') && csv.includes(',4,3,yes,"nice, with a ""bold"" ending",') && csv.trim().split('\n').length === benchTotal + 1);
