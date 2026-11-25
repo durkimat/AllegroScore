@@ -1,0 +1,78 @@
+{
+  "id": "rhythm.ties-and-syncopated-sustain",
+  "version": 1,
+  "name": "Ties across the beat and the barline",
+  "category": "rhythm",
+  "summary": "Holding a note across a beat or a barline so the pulse is felt but not struck, which keeps a line flowing instead of landing on every beat.",
+  "description": "A tie joins two notes of the same pitch into one longer sound. Tying across a strong beat hides that beat in that part, and tying across the barline makes the new bar start without a fresh attack. Real music uses it constantly: in a sample of 128 19th-century songs about 12% of bars had a note tied over the barline, and in Bach chorales and Monteverdi madrigals about 15%. In the pieces Prof wrote there were none, so every bar started with a fresh note and everything felt square. Ties also create syncopation without changing the rhythm of the other parts.",
+  "whenToUse": "When a part restarts on every bar line or beat, when you want a line to float over the pulse, or to prepare a suspension or syncopation.",
+  "howToApply": [
+    "Pick the note that should sound over the beat or barline and write it as two notes of the same pitch joined by a tie.",
+    "Tie across the strong beat in one part while other parts mark it, so the pulse stays audible.",
+    "Use a tie over the barline into a note that is a consonance or a suspension that then resolves.",
+    "Do not tie in every part at once: the pulse disappears.",
+    "Make sure the tied note is a chord note at the point where it is struck again."
+  ],
+  "impact": "Flow and lift: lines seem to float across the bar instead of stepping on each beat.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A note held across the middle of the bar",
+      "kind": "good",
+      "notation": "S: E5q G5h~ G5q F5q E5h D5q\nA: C5h C5h B4h B4h\nT: E4h E4h D4h D4h\nB: C3h C3h G2h G2h",
+      "commentary": "The soprano G is tied from beat 2 across beat 3 so beat 3 is not struck in that voice; the other voices keep the pulse.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "baroque",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "rhythm.syncopation"
+  ],
+  "related": [
+    "rhythm.syncopation",
+    "rhythm.offbeat-entries",
+    "rhythm.hemiola"
+  ],
+  "tags": [
+    "tie",
+    "sustain",
+    "syncopation",
+    "barline"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

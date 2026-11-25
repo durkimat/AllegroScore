@@ -1,0 +1,78 @@
+{
+  "id": "suspension.retardation",
+  "version": 1,
+  "name": "The retardation (a suspension that resolves up)",
+  "category": "harmony",
+  "summary": "A held note that clashes with the new bass, then rises a step to the consonance.",
+  "description": "A retardation is like a suspension, but the held note resolves upward by step instead of downward. The commonest is the 7-8: the leading note held over the tonic bass, resolving up to the tonic. It sounds more yearning than a suspension and is common in the Classical and Romantic periods. The rule for suspensions (resolve down) does not apply, so the engine's suspension rule should not be applied to it.",
+  "whenToUse": "For a yearning approach to the tonic or another stable chord.",
+  "howToApply": [
+    "Hold a note over the change of bass so it clashes (for example the leading note over the tonic bass).",
+    "Keep the other voices still.",
+    "Resolve the held note up by step to a chord note of the new chord.",
+    "Use it on a strong beat before a cadence.",
+    "Do not overuse it: one per phrase."
+  ],
+  "impact": "Yearning: the note seems to reach upward to its goal.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "The leading note held over the tonic, rising to it",
+      "kind": "good",
+      "notation": "S: B4h~ B4q C5q\nB: G2h C3h",
+      "commentary": "B is a third above G; when the bass moves to C, B is a seventh against it and then rises to C, the octave.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "suspension.4-3"
+  ],
+  "related": [
+    "suspension.4-3",
+    "suspension.7-6",
+    "harmony.dissonance-treatment"
+  ],
+  "tags": [
+    "suspension",
+    "retardation",
+    "upward",
+    "resolution"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

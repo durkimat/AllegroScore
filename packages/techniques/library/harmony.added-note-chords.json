@@ -1,0 +1,79 @@
+{
+  "id": "harmony.added-note-chords",
+  "version": 1,
+  "name": "Added-note chords (add9, add6, sus2, sus4)",
+  "category": "harmony",
+  "summary": "A triad with one extra note, such as the second or sixth, left unresolved for a shimmering, open colour.",
+  "description": "An added-note chord is an ordinary triad plus a note that is not a third: the ninth (a second above the octave), the sixth, or a suspended second or fourth in place of the third. The extra note is not treated as a dissonance to be resolved; it is a colour that stays. They are common in the late Romantic period, in folk-influenced and choral music, and in popular styles. In a choir they are easy to sing because the extra note can be a held note in one voice against a stable chord.",
+  "whenToUse": "To add shimmer or openness to a chord, especially at a cadence or a held chord.",
+  "howToApply": [
+    "Choose a triad and add the second (ninth) or sixth above the root.",
+    "Give the added note to a single voice and let it sit on a long note.",
+    "Keep the other voices on a plain triad.",
+    "Approach the added note by step or let it be held from the previous chord.",
+    "Resolve it, or leave it unresolved at the end of a phrase."
+  ],
+  "impact": "Colour without harshness: a glowing, open chord.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A C chord with an added ninth, then F with an added ninth",
+      "kind": "good",
+      "notation": "S: D5h G5h\nA: E4h F4h\nT: G3h A3h\nB: C3h F3h",
+      "commentary": "The soprano is the added ninth over each chord: D over C, then G over F.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "romantic",
+    "jazz",
+    "folk"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.seventh-chords"
+  ],
+  "related": [
+    "harmony.jazz-extensions",
+    "harmony.dissonance-treatment",
+    "harmony.clusters-and-seconds"
+  ],
+  "tags": [
+    "added-note",
+    "add9",
+    "sus2",
+    "colour",
+    "extension"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

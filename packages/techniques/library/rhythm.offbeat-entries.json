@@ -1,0 +1,77 @@
+{
+  "id": "rhythm.offbeat-entries",
+  "version": 1,
+  "name": "Off-beat entries and anacrusis",
+  "category": "rhythm",
+  "summary": "Starting a line between beats, or just before a strong beat, so voices do not all begin together on the downbeat.",
+  "description": "An anacrusis (pick-up) begins a phrase on a weak beat or a fraction of a beat before the strong one, so the phrase leans into its first strong beat. Off-beat entries do the same inside the music: a voice enters on the second half of a beat. About 46% of notes in a sample of songs started between beats; in Prof's pieces only 19% did. Starting parts at different points in the bar is one of the simplest ways to make several voices sound independent.",
+  "whenToUse": "To give a phrase momentum, to stagger the voices, or to avoid every part starting each bar together.",
+  "howToApply": [
+    "Begin the phrase with a rest, then a short note that leads to the strong beat.",
+    "Stagger the voices: let some enter on a beat and others a half beat later.",
+    "Keep the first strong beat a chord note.",
+    "Use a short rest before the entry so it is audible.",
+    "Do not start every phrase this way; keep some downbeat starts for contrast."
+  ],
+  "impact": "Momentum and independence: phrases that lean forward.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A pick-up into the first strong beat",
+      "kind": "good",
+      "notation": "S: Re E5e G5q E5q C5q\nA: Rq C5q B4q C5q\nT: G4w\nB: C3w",
+      "commentary": "The soprano enters on the second half of beat 1 and leans into the following beat while the alto enters a beat later.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "rhythm.syncopation",
+    "rhythm.ties-and-syncopated-sustain",
+    "rhythm.layering"
+  ],
+  "tags": [
+    "anacrusis",
+    "pickup",
+    "offbeat",
+    "entries"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

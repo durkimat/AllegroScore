@@ -1,0 +1,77 @@
+{
+  "id": "harmony.quartal-chords",
+  "version": 1,
+  "name": "Quartal chords",
+  "category": "harmony",
+  "summary": "Chords built by stacking fourths instead of thirds, for an open, modern, ambiguous sound.",
+  "description": "A quartal chord is built from fourths (for example C, F, B-flat, E-flat) instead of the thirds of a triad. It sounds open and without a clear root, so it suits modal or modern music. They are often used in parallel motion, a stack moving up or down a step at a time. In a choir, each voice sings a fourth above the one below. The sound is stable but not tonal, so it needs a clear context (a pedal, a mode) to feel intentional.",
+  "whenToUse": "For an open, modern or modal sound, or to avoid the pull of ordinary harmony.",
+  "howToApply": [
+    "Stack three or four notes a fourth apart.",
+    "Move the whole stack in parallel by step.",
+    "Keep a pedal note or a clear mode so the sound feels intended.",
+    "Use stepwise voice-leading; avoid leaps in the individual voices.",
+    "End on a more stable chord or a pedal for closure."
+  ],
+  "impact": "An open, ambiguous, modern colour.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A stack of fourths moving up a step",
+      "kind": "good",
+      "notation": "S: Eb5h F5h\nA: Bb4h C5h\nT: F4h G4h\nB: C4h D4h",
+      "commentary": "Four notes a fourth apart (C, F, B-flat, E-flat) move up a step as a block.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "20th-century",
+    "jazz"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.added-note-chords"
+  ],
+  "related": [
+    "harmony.clusters-and-seconds",
+    "harmony.jazz-extensions",
+    "harmony.modal-writing"
+  ],
+  "tags": [
+    "quartal",
+    "fourths",
+    "open",
+    "modern"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

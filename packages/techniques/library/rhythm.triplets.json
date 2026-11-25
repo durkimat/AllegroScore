@@ -1,0 +1,79 @@
+{
+  "id": "rhythm.triplets",
+  "version": 1,
+  "name": "Triplet figures",
+  "category": "rhythm",
+  "summary": "Three notes in the time of two, used for a rolling, flowing or lilting feel inside a duple beat.",
+  "description": "A triplet fits three equal notes into the space of two of the same kind (three eighths in the time of two). It gives a rolling quality that duple eighths do not. In a sample of 128 19th-century songs about 13% of bars contained a tuplet, and 7% of all notes were part of one; in the pieces Prof wrote there were none at all. Triplets are common in vocal lines (a lilting turn on one word), in a bass or inner part (a rolling figure), and at cadences. A single triplet group in a line is enough to change its character.",
+  "whenToUse": "To add flow or lilt to a line, to ornament a long note, or to set a different pulse against duple parts.",
+  "howToApply": [
+    "Choose one beat to carry the triplet and write three equal notes in it.",
+    "Use stepwise or arpeggio motion inside the group so it sounds like one gesture.",
+    "Land on a chord note on the first note of the group.",
+    "Return to duple notes after the group so the triplet stands out.",
+    "In a part with words, give the triplet to three syllables or to a melisma on one syllable."
+  ],
+  "impact": "A rolling, swaying feel that makes plain duple rhythm feel alive.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "One beat of triplets in a vocal line",
+      "kind": "good",
+      "notation": "S: E5q 3:2< D5e C5e D5e > E5h\nA: C5h B4h\nT: G4w\nB: C3h G2h",
+      "commentary": "Three eighths in the time of two on beat 2 give a small turn before the long note.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "romantic",
+    "baroque",
+    "jazz"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "rhythm.syncopation"
+  ],
+  "related": [
+    "rhythm.cross-rhythm",
+    "texture.piano-triplet-accompaniment",
+    "rhythm.dotted-rhythms"
+  ],
+  "tags": [
+    "triplet",
+    "tuplet",
+    "subdivision",
+    "three-in-the-time-of-two"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

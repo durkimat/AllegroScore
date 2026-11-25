@@ -1,0 +1,81 @@
+{
+  "id": "harmony.dissonance-treatment",
+  "version": 1,
+  "name": "Treating dissonance: preparation and resolution",
+  "category": "harmony",
+  "summary": "How to use a clash on purpose: prepare it, strike it on a strong beat, and release it by step.",
+  "description": "A dissonance is a sound that wants to move. In common-practice music a dissonance is usually prepared (the note was already there as a consonance), struck on a strong beat, and resolved, normally down by step, to a consonance. How strictly this is done depends on the style: strict in Renaissance counterpoint, freer in the Romantic period, and in later styles the dissonance may be left unresolved as colour. The decisions to make are: how sharp the clash is, whether it is prepared, how long it lasts, and where it resolves. Weak dissonances (passing and neighbour notes) pass unnoticed; strong ones (suspensions, appoggiaturas, unprepared sevenths and ninths) make the tension.",
+  "whenToUse": "Whenever a passage feels too bland or too consonant, or when choosing how much tension a chord should carry.",
+  "howToApply": [
+    "Decide how strong the tension should be: passing note, suspension, appoggiatura, or an unprepared clash.",
+    "Prepare it: hold the note over from the previous consonant chord, if the style asks for that.",
+    "Put it on the strong beat and make it last about as long as the preparation.",
+    "Resolve it by step, usually downward, onto a consonance, while the other parts stay still.",
+    "In a later or freer style, leave the dissonance unresolved or resolve it late for colour."
+  ],
+  "impact": "Tension and release: the heart of expressive harmony.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A prepared clash resolved by step",
+      "kind": "good",
+      "notation": "S: E5h~ E5q D5q\nB: C3h D3h",
+      "commentary": "E is a consonant third over C, is held over the bass change to D (a ninth, the clash), and resolves down to D, an octave over the bass.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.passing-tones",
+    "suspension.4-3"
+  ],
+  "related": [
+    "suspension.4-3",
+    "melody.appoggiatura",
+    "harmony.added-note-chords",
+    "harmony.clusters-and-seconds"
+  ],
+  "tags": [
+    "dissonance",
+    "preparation",
+    "resolution",
+    "tension"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

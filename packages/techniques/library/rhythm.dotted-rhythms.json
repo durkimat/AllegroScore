@@ -1,0 +1,77 @@
+{
+  "id": "rhythm.dotted-rhythms",
+  "version": 1,
+  "name": "Dotted rhythms",
+  "category": "rhythm",
+  "summary": "A long note followed by a short one (dotted quarter and eighth), giving a lilt, a march or a stately, pointed character.",
+  "description": "A dot adds half the note's length, so a dotted quarter followed by an eighth gives a long-short pattern with a lilting or pointed feel. It is the basis of marches, French overtures, siciliano and many folk and hymn tunes. About 8% of notes in a sample of 19th-century songs were dotted, against 2% in Prof's pieces. A dotted figure repeated through a phrase gives character; mixed with smooth notes it prevents a line from sounding like a row of equal notes.",
+  "whenToUse": "To add character or energy to a plain line, or to suggest a march, a dance or a stately opening.",
+  "howToApply": [
+    "Choose a pattern (dotted quarter and eighth, or dotted eighth and sixteenth).",
+    "Use it on repeated or stepwise notes, and keep the long note on the strong beat.",
+    "Repeat it for a phrase, then break it at the cadence.",
+    "Give other parts plain values so the dotted line stands out.",
+    "In a vocal part, put the long note on the stressed syllable."
+  ],
+  "impact": "Character and lift: a pointed, rhythmic energy.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A dotted figure over plain notes",
+      "kind": "good",
+      "notation": "S: E5q. D5e C5q. B4e\nA: C5h G4h\nT: G4h E4h\nB: C3h E3h",
+      "commentary": "The soprano uses long-short pairs while the other parts hold half notes.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "classical",
+    "romantic",
+    "folk"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "rhythm.triplets",
+    "style.march",
+    "style.baroque-conventions"
+  ],
+  "tags": [
+    "dotted",
+    "lilt",
+    "march",
+    "overture"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

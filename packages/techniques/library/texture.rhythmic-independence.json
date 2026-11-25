@@ -1,0 +1,79 @@
+{
+  "id": "texture.rhythmic-independence",
+  "version": 1,
+  "name": "Equal activity, independent rhythm (polyphonic parts)",
+  "category": "texture",
+  "summary": "Every voice stays active, but each moves at its own moments, so the parts rarely all start together.",
+  "description": "In Bach chorales and Monteverdi madrigals the voices are about equally busy (the spread in attack counts between parts is about 0.1) but they start notes at different moments: only about half the moments where three or more voices sound have all of them starting together. In Prof's pieces some voices carry quick notes while others hold long ones (spread 0.3 to 0.4), so the texture is either block chords or a busy part over static ones. A real polyphonic texture is different: each part has its own rhythm, they take turns to move and to hold, and the notes line up to harmony without all being struck together.",
+  "whenToUse": "For choral writing that should sound like independent singers instead of a chord progression or a solo with a backing.",
+  "howToApply": [
+    "Give each voice its own rhythm pattern in the bar (for example long-short-short, short-long, long-long).",
+    "Offset them: when one voice holds, another moves.",
+    "Keep the total activity similar across the voices over a phrase.",
+    "Make sure the notes that sound together form chords on the strong beats.",
+    "Allow the voices to meet on a common note at the cadence."
+  ],
+  "impact": "The sense of several lines, each with a life of its own.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Four voices with four different rhythms",
+      "kind": "good",
+      "notation": "S: E5h D5q E5q\nA: Rq C5q D5h\nT: G4q G4h F4q\nB: C3h G2q C3q",
+      "commentary": "No two voices have the same rhythm, but each moves and holds in turn and the strong beats still form chords.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "baroque",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "rhythm.layering",
+    "texture.imitation"
+  ],
+  "related": [
+    "rhythm.layering",
+    "counterpoint.canon",
+    "choral.eight-part-writing"
+  ],
+  "tags": [
+    "independence",
+    "polyphony",
+    "offset",
+    "equal-activity"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

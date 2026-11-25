@@ -1,0 +1,79 @@
+{
+  "id": "harmony.clusters-and-seconds",
+  "version": 1,
+  "name": "Clusters and close seconds",
+  "category": "harmony",
+  "summary": "Several adjacent notes sounding together (seconds), used as a dense, glowing sound or an unresolved harshness.",
+  "description": "A cluster is three or more adjacent scale notes sounded together. In a choir it produces a dense, humming sound. Used softly, it sounds luminous, as in much twentieth-century choral writing; used loudly, it is harsh. A cluster can be held, moved in parallel as a block, or built up one voice at a time. In an eight-part choir it is easy to produce, because the voices can divide into close seconds. The pitches need not resolve; the cluster is the colour.",
+  "whenToUse": "For a dense or shimmering sound, a climax, or an unresolved ending.",
+  "howToApply": [
+    "Choose three or more adjacent scale notes and give them to adjacent voices.",
+    "Keep it soft for glow, loud for violence.",
+    "Let a cluster build by entering one voice at a time, or release by dropping voices out.",
+    "Keep a clear bass note under it so the harmony stays anchored.",
+    "Move it in parallel only briefly; use a changing top note to give it direction."
+  ],
+  "impact": "A dense, shimmering sound: glowing or harsh depending on loudness.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A soft cluster above a clear bass",
+      "kind": "good",
+      "notation": "S: D5h E5h\nA: C5h D5h\nT: B4h C5h\nB: G2h C3h",
+      "commentary": "Three adjacent notes (B, C, D) over G, then (C, D, E) over C: a close cluster above a firm bass.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "romantic",
+    "20th-century"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.dissonance-treatment",
+    "harmony.added-note-chords"
+  ],
+  "related": [
+    "harmony.quartal-chords",
+    "harmony.dissonance-treatment",
+    "choral.eight-part-writing"
+  ],
+  "tags": [
+    "cluster",
+    "second",
+    "dissonance",
+    "choir",
+    "colour"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

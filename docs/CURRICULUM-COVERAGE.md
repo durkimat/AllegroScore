@@ -5,7 +5,7 @@ Which topics from public curricula the technique library covers, and what is mis
 **Sources:** AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics; Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis. The ABRSM and Trinity syllabuses, Open Music Theory and the Minnesota text are still to be added (the last two could not be fetched automatically).
 
 ## Summary
-- 75 compositional topics: **24 covered**, **26 partial**, **25 gaps**.
+- 75 compositional topics: **32 covered**, **24 partial**, **19 gaps**.
 - 13 notation fundamentals (pitch, scales, intervals, meter, chord symbols): the engine must know these as facts; they are not techniques. 1 the engine does not model (transposing instruments).
 
 ## Gaps (no entry at all)
@@ -16,7 +16,6 @@ Which topics from public curricula the technique library covers, and what is mis
 - **The iii chord** (AP 5.4)
 - **Additional 6-4 chords (passing, pedal, arpeggiated)** (AP 5.7)
 - **Dance types: sarabande, gigue, minuet, bourree, gavotte** (Royal L9 genres): Rhythm and phrase profile of each dance.
-- **Dominant 9th and 13th chords** (Royal L10 harmony): Only jazz-extensions touches this.
 - **Chords from the melodic minor scale** (Royal L10 harmony)
 - **Descending and ascending 5-6 sequences** (Royal L10 procedures)
 - **Ascending fifths sequence** (Royal L10 procedures)
@@ -28,12 +27,7 @@ Which topics from public curricula the technique library covers, and what is mis
 - **Figured bass realisation** (Royal ARCT harmony)
 - **19th-century art song structure: strophic, modified strophic, through-composed** (Royal ARCT analysis): Related: text and music (choral.text-painting).
 - **Post-1900 scales: whole-tone, octatonic, blues, modes** (Royal ARCT analysis)
-- **Post-1900 chords: quartal, quintal, polychords, clusters, added-note chords** (Royal ARCT analysis): The discord family: see the dissonance plan.
 - **Non-tonal organisation: transposition, inversion, retrograde, twelve-tone rows** (Royal ARCT analysis)
-- **Independent piano part: echo, counter-melody, rhythmic contrast to the choir** (Found piano role)
-- **Ties across the barline and across beats (sustained and syncopated notes)** (Found ties): In 12% of bars of a sample of 128 real songs; none in any of 58 Prof pieces (docs/coverage/corpus-gap-report.md).
-- **Dotted rhythms as a character (lilt, march, French overture)** (Found dotted): 8% of notes in real songs, 2% in Prof pieces.
-- **Dissonance as colour: added-note chords, clusters, unprepared and sharp dissonance** (Found dissonance): Treatment of dissonance by style, and its resolution.
 
 ## Partial (an entry touches it, with something missing)
 - **Rhythmic patterns**: Missing: dotted and swung patterns, triplet patterns, anacrusis, rhythmic motifs as a device. (`rhythm.syncopation`, `rhythm.hemiola`, `rhythm.layering`)
@@ -47,7 +41,6 @@ Which topics from public curricula the technique library covers, and what is mis
 - **Predominant function: IV and ii**: IV is not covered on its own. (`harmony.predominant-ii6`)
 - **The vi chord**: vi as a tonic substitute is not covered. (`harmony.cadence.deceptive`)
 - **Predominant seventh chords**: see entries (`harmony.seventh-chords`)
-- **Suspensions and retardations**: Missing: 9-8 and bass suspensions, retardations (suspension that resolves up). (`suspension.4-3`, `suspension.7-6`, `suspension.chain`)
 - **Harmonic sequence**: Missing: ascending fifths, descending 5-6, ascending 5-6, descending thirds, parallel 6-3. (`harmony.circle-of-fifths`, `harmony.sequential-modulation`)
 - **Part writing of secondary dominants**: see entries (`harmony.secondary-dominant`)
 - **Tonicisation through secondary leading-tone chords**: see entries (`harmony.diminished-seventh`)
@@ -59,9 +52,8 @@ Which topics from public curricula the technique library covers, and what is mis
 - **Two-part contrapuntal composition over a bass; invention**: No entry for the two-part invention or free two-part counterpoint. (`counterpoint.first-species`, `counterpoint.fifth-species`, `texture.imitation`)
 - **Common-tone diminished seventh chords**: see entries (`harmony.diminished-seventh`)
 - **Modulation to any key: pivot chord, common-tone and enharmonic**: Missing: pivot-chord modulation, direct and enharmonic modulation. (`harmony.sequential-modulation`, `harmony.modulation-to-dominant`, `harmony.modulation-to-relative`)
-- **Triplet figures, triplet accompaniment against duplets**: No piece Prof wrote used a triplet; only cross-rhythm mentions it. (`rhythm.cross-rhythm`)
-- **Varied note lengths in a vocal line (not all long notes)**: Real songs use about 6 different note lengths per vocal part; Prof pieces about 2.5. (`rhythm.layering`, `rhythm.single-voice-decoration`)
-- **Starting notes between the beats (anacrusis, offbeat entries, syncopation)**: 46% of notes in real songs start between beats; 19% in Prof pieces. (`rhythm.syncopation`)
+- **Post-1900 chords: quartal, quintal, polychords, clusters, added-note chords**: Missing: quintal chords and polychords. (`harmony.quartal-chords`, `harmony.clusters-and-seconds`, `harmony.added-note-chords`)
+- **Dissonance as colour: treatment, added-note chords, clusters, unprepared clashes**: Missing: dissonance by style (how strict), roughness, unprepared sevenths, polytonality. (`harmony.dissonance-treatment`, `harmony.added-note-chords`, `harmony.clusters-and-seconds`, `harmony.quartal-chords`)
 
 ## Detail
 ### AP Music Theory
@@ -98,7 +90,7 @@ Which topics from public curricula the technique library covers, and what is mis
 | 6.1 | Passing and neighbour tones (identify) | covered | `melody.passing-tones`, `melody.neighbour-tones` |  |
 | 6.2 | Passing and neighbour tones (write) | covered | `melody.passing-tones`, `melody.neighbour-tones`, `melody.embellishment-and-diminution` |  |
 | 6.3 | Anticipation, escape tone, appoggiatura, pedal | covered | `melody.anticipation`, `melody.escape-tone-cambiata`, `melody.appoggiatura`, `harmony.pedal-point` |  |
-| 6.4 | Suspensions and retardations | partial | `suspension.4-3`, `suspension.7-6`, `suspension.chain` | Missing: 9-8 and bass suspensions, retardations (suspension that resolves up). |
+| 6.4 | Suspensions and retardations | covered | `suspension.4-3`, `suspension.7-6`, `suspension.9-8`, `suspension.chain`, `suspension.retardation` |  |
 | 6.5 | Motive and motivic transformation | covered | `melody.motif-development`, `melody.motif-transformation`, `melody.fragmentation` |  |
 | 6.6 | Melodic sequence | covered | `melody.sequence` |  |
 | 6.7 | Harmonic sequence | partial | `harmony.circle-of-fifths`, `harmony.sequential-modulation` | Missing: ascending fifths, descending 5-6, ascending 5-6, descending thirds, parallel 6-3. |
@@ -117,7 +109,7 @@ Which topics from public curricula the technique library covers, and what is mis
 | L9 genres | Dance types: sarabande, gigue, minuet, bourree, gavotte | gap | - | Rhythm and phrase profile of each dance. |
 | L9 form | Balanced and rounded binary form | partial | `form.binary-and-ternary` |  |
 | L9 counterpoint | Two-part contrapuntal composition over a bass; invention | partial | `counterpoint.first-species`, `counterpoint.fifth-species`, `texture.imitation` | No entry for the two-part invention or free two-part counterpoint. |
-| L10 harmony | Dominant 9th and 13th chords | gap | - | Only jazz-extensions touches this. |
+| L10 harmony | Dominant 9th and 13th chords | covered | `harmony.dominant-ninth-thirteenth`, `harmony.jazz-extensions` |  |
 | L10 harmony | Chords from the melodic minor scale | gap | - |  |
 | L10 procedures | Descending and ascending 5-6 sequences | gap | - |  |
 | L10 procedures | Ascending fifths sequence | gap | - |  |
@@ -138,7 +130,7 @@ Which topics from public curricula the technique library covers, and what is mis
 | ARCT analysis | Fugue devices: inversion, augmentation, diminution | covered | `rhythm.augmentation-diminution`, `melody.motif-transformation` |  |
 | ARCT analysis | 19th-century art song structure: strophic, modified strophic, through-composed | gap | - | Related: text and music (choral.text-painting). |
 | ARCT analysis | Post-1900 scales: whole-tone, octatonic, blues, modes | gap | - |  |
-| ARCT analysis | Post-1900 chords: quartal, quintal, polychords, clusters, added-note chords | gap | - | The discord family: see the dissonance plan. |
+| ARCT analysis | Post-1900 chords: quartal, quintal, polychords, clusters, added-note chords | partial | `harmony.quartal-chords`, `harmony.clusters-and-seconds`, `harmony.added-note-chords` | Missing: quintal chords and polychords. |
 | ARCT analysis | Post-1900 procedures: ostinato, imitation, pedal | covered | `texture.ostinato`, `texture.imitation`, `harmony.pedal-point` |  |
 | ARCT analysis | Non-tonal organisation: transposition, inversion, retrograde, twelve-tone rows | gap | - |  |
 
@@ -146,11 +138,11 @@ Which topics from public curricula the technique library covers, and what is mis
 
 | Ref | Topic | Status | Library entries | Missing |
 |---|---|---|---|---|
-| triplets | Triplet figures, triplet accompaniment against duplets | partial | `rhythm.cross-rhythm` | No piece Prof wrote used a triplet; only cross-rhythm mentions it. |
-| piano role | Independent piano part: echo, counter-melody, rhythmic contrast to the choir | gap | - |  |
-| ties | Ties across the barline and across beats (sustained and syncopated notes) | gap | - | In 12% of bars of a sample of 128 real songs; none in any of 58 Prof pieces (docs/coverage/corpus-gap-report.md). |
-| dotted | Dotted rhythms as a character (lilt, march, French overture) | gap | - | 8% of notes in real songs, 2% in Prof pieces. |
-| vocal rhythm | Varied note lengths in a vocal line (not all long notes) | partial | `rhythm.layering`, `rhythm.single-voice-decoration` | Real songs use about 6 different note lengths per vocal part; Prof pieces about 2.5. |
-| off-beat | Starting notes between the beats (anacrusis, offbeat entries, syncopation) | partial | `rhythm.syncopation` | 46% of notes in real songs start between beats; 19% in Prof pieces. |
-| dissonance | Dissonance as colour: added-note chords, clusters, unprepared and sharp dissonance | gap | - | Treatment of dissonance by style, and its resolution. |
+| triplets | Triplet figures, triplet accompaniment against duplets | covered | `rhythm.triplets`, `texture.piano-triplet-accompaniment`, `rhythm.cross-rhythm` | Added 2026-11-25 after no Prof piece used one (13% of bars in real songs do). |
+| piano role | Independent piano part: echo, counter-melody, rhythmic contrast to the choir | covered | `texture.piano-independent-role`, `texture.piano-triplet-accompaniment` |  |
+| ties | Ties across the barline and across beats (sustained and syncopated notes) | covered | `rhythm.ties-and-syncopated-sustain` | Measured gap: 12% of bars in real songs, none in 58 Prof pieces. |
+| dotted | Dotted rhythms as a character (lilt, march, French overture) | covered | `rhythm.dotted-rhythms` | Measured gap: 8% of notes in real songs, 2% in Prof pieces. |
+| vocal rhythm | Varied note lengths in a vocal line; equal activity with independent rhythm in choral parts | covered | `texture.rhythmic-independence`, `rhythm.layering`, `rhythm.single-voice-decoration` | Real choral music: parts equally busy (spread 0.11) but not in lockstep; Prof pieces uneven (0.29). |
+| off-beat | Starting notes between the beats (anacrusis, offbeat entries, syncopation) | covered | `rhythm.offbeat-entries`, `rhythm.syncopation` | Measured gap: 46% of notes in real songs, 19% in Prof pieces. |
+| dissonance | Dissonance as colour: treatment, added-note chords, clusters, unprepared clashes | partial | `harmony.dissonance-treatment`, `harmony.added-note-chords`, `harmony.clusters-and-seconds`, `harmony.quartal-chords` | Missing: dissonance by style (how strict), roughness, unprepared sevenths, polytonality. |
 

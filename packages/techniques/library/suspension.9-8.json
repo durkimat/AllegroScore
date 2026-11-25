@@ -1,0 +1,82 @@
+{
+  "id": "suspension.9-8",
+  "version": 1,
+  "name": "The 9-8 suspension",
+  "category": "harmony",
+  "summary": "A note held over from the previous chord becomes a ninth above the new bass, then falls a step to the octave.",
+  "description": "In a 9-8 suspension the upper voice holds a note while the bass moves to a note a step below it, creating a ninth. The held note then resolves down a step to the octave over the bass. It is the upper-voice counterpart of the 2-3 in the bass. It is stronger than the 4-3 because the clash is a second (or ninth), and it is a classic way to build tension before a cadence.",
+  "whenToUse": "Before a cadence, or to give a held note an expressive pull.",
+  "howToApply": [
+    "Prepare: the upper voice has a consonant note over the old bass.",
+    "Tie the note across the change of bass so it becomes a ninth over the new bass.",
+    "Keep the other voices still while the dissonance sounds.",
+    "Resolve the upper voice down a step to the octave on the next beat.",
+    "Do not double the resolution note in another voice."
+  ],
+  "impact": "A pointed ache that melts when it resolves.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    },
+    {
+      "rule": "suspension-resolution",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A 9-8 over a falling bass step",
+      "kind": "good",
+      "notation": "S: F5h~ F5q E5q\nB: D3h E3h",
+      "commentary": "F is consonant over D, is held over the bass change to E (a ninth with F over E), and resolves to E, the octave.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "baroque",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "suspension.4-3"
+  ],
+  "related": [
+    "suspension.4-3",
+    "suspension.7-6",
+    "suspension.chain",
+    "harmony.dissonance-treatment"
+  ],
+  "tags": [
+    "suspension",
+    "ninth",
+    "upper-voice"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

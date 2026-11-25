@@ -1,0 +1,78 @@
+{
+  "id": "harmony.dominant-ninth-thirteenth",
+  "version": 1,
+  "name": "Dominant ninth and thirteenth chords",
+  "category": "harmony",
+  "summary": "A dominant seventh with a ninth (and sometimes a thirteenth) added for a richer lead into the tonic.",
+  "description": "The dominant ninth chord adds a note a ninth above the root to a dominant seventh; the thirteenth adds the sixth above the octave. In SATB writing the fifth is usually left out so there is room. The ninth and thirteenth are dissonances that typically resolve down by step with the seventh as the chord moves to the tonic. They are a staple of the Romantic and later cadence and of jazz harmony.",
+  "whenToUse": "For a richer approach to a cadence, or to intensify the dominant before the tonic.",
+  "howToApply": [
+    "Build a dominant seventh chord and add the ninth above the root.",
+    "In four voices, leave out the fifth.",
+    "Put the ninth in the top voice for the strongest effect.",
+    "Resolve the ninth down by step to the fifth of the tonic chord, and the seventh down to the third.",
+    "Use it on the strong beat before the tonic."
+  ],
+  "impact": "Richness and anticipation: the dominant feels bigger.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A dominant ninth resolving to the tonic",
+      "kind": "good",
+      "notation": "S: A4h G4h\nA: F4h E4h\nT: B3h C4h\nB: G2h C3h",
+      "commentary": "The soprano A is the ninth over G, with the seventh F below it; both fall by step as the chord resolves to C.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "romantic",
+    "jazz"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.seventh-chords",
+    "harmony.dissonance-treatment"
+  ],
+  "related": [
+    "harmony.jazz-extensions",
+    "harmony.seventh-chords",
+    "harmony.cadence.authentic"
+  ],
+  "tags": [
+    "dominant",
+    "ninth",
+    "thirteenth",
+    "extension"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

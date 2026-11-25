@@ -1,0 +1,78 @@
+{
+  "id": "texture.piano-triplet-accompaniment",
+  "version": 1,
+  "name": "Triplet arpeggios under a duple melody",
+  "category": "texture",
+  "summary": "The piano rolls a broken chord in triplets while the voices sing in even notes, giving a gentle three-against-two.",
+  "description": "A classic Romantic accompaniment: the piano plays continuous triplet arpeggios (eight triplets in a 4/4 bar, or twelve in 12/8) under a melody in even notes or longer values. The voices and the piano do not line up beat by beat, so the texture shimmers. It is very common in songs and in choral works with piano. The harmony changes only with the chord, so the pattern stays simple. In a sample of real songs the keyboard started a note at a time when no singer did about 58% of the time; this is one of the main ways it does that.",
+  "whenToUse": "To give a song or choral piece a flowing, rocking or sea-like accompaniment, or to make the piano independent of the voices.",
+  "howToApply": [
+    "Write the piano part as groups of three notes per beat, outlining the chord (low, middle, high).",
+    "Change the group only when the chord changes, usually every bar or half bar.",
+    "Keep the voices on even notes, longer notes, or a clear melody so the two rhythms are heard.",
+    "Put the bass note on the first note of each group.",
+    "Thin the pattern to plain chords at cadences or at a climax."
+  ],
+  "impact": "A shimmering, flowing support, as in many nineteenth-century songs.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Eighths in the voice against triplets in the bass",
+      "kind": "good",
+      "notation": "S: E5e F5e G5e A5e G5h\nA: C5w\nT: G4w\nB: 3:2< C3e G3e E3e > 3:2< C3e G3e E3e > 3:2< C3e G3e E3e > 3:2< C3e G3e E3e >",
+      "commentary": "The bass plays four groups of triplets while the soprano moves in even eighths and a long note: three against two.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "rhythm.triplets",
+    "texture.piano-arpeggiated-accompaniment"
+  ],
+  "related": [
+    "rhythm.cross-rhythm",
+    "rhythm.triplets",
+    "texture.piano-independent-role"
+  ],
+  "tags": [
+    "piano",
+    "triplet",
+    "arpeggio",
+    "three-against-two",
+    "accompaniment"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

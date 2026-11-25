@@ -1,0 +1,79 @@
+{
+  "id": "texture.piano-independent-role",
+  "version": 1,
+  "name": "An independent piano part (echo, counter-melody, contrast)",
+  "category": "texture",
+  "summary": "Giving the piano its own job: echoing the voices, playing a counter-melody, or moving when they hold.",
+  "description": "In real songs the piano starts notes when no singer does about 58% of the time. In Prof's pieces it did that about 23% of the time: mostly it doubled or followed the choir. A piano part can do other things: echo the last phrase after the voices rest, play a counter-melody against a held note, supply a rhythmic figure the voices do not have, or take over entirely in an interlude. Writing the piano to fill the gaps in the voices is the easiest way to make it independent.",
+  "whenToUse": "When the piano only doubles the choir, or when a choral phrase ends and needs a response.",
+  "howToApply": [
+    "Find where the voices hold a long note or rest.",
+    "Put a short figure in the piano at that point (an echo of the previous phrase, a rising scale, a chord arpeggio).",
+    "Keep the piano off the beats where the voices move so the two do not duplicate.",
+    "Let the piano take the lead for a bar between phrases.",
+    "Check that the piano line does not cover the voices (stay out of their register when they sing)."
+  ],
+  "impact": "Dialogue and depth: the piano becomes a character, not a copy of the choir.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "The piano answers when the voices hold",
+      "kind": "good",
+      "notation": "S: E5h D5h\nA: C5h B4h\nB: C3h G2h\nP: Rq G5q Rq F5q",
+      "commentary": "The piano fills the gaps on the weak beats above the sustained voices.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "romantic",
+    "classical",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "texture.voice-and-piano"
+  ],
+  "related": [
+    "texture.piano-triplet-accompaniment",
+    "texture.countermelody",
+    "texture.call-and-response"
+  ],
+  "tags": [
+    "piano",
+    "independence",
+    "echo",
+    "countermelody",
+    "interlude"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}
