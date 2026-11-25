@@ -8,9 +8,9 @@ import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
-  setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
+  setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, textureNotes, rhythmMap, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
-import type { Problem, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
+import type { Problem, TextureNote, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
 import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
 import type { AccidentalChoice, Articulation, Clip, ClefSign, Command, Dots, Dynamic, DurationBase, IntervalName, MeasurePatch, Score, ScoreEvent, Selection } from '@allegroscore/core';
 import { ScoreRenderer, WorkerBackend, wrapWorker } from '@allegroscore/render';
@@ -458,6 +458,60 @@ export class AppModel {
     this.#problemCache = { key, problems };
     return problems;
   }
+  /* ---------- texture notes: advice about rhythm and texture, from the engine alone (no AI) ---------- */
+
+  /** Texture notes the composer has marked "I meant this", by id (kind and bars). Kept in this browser. */
+  textureIntended = ((): Set<string> => { try { return new Set(JSON.parse(localStorage.getItem('allegroscore:texture-intended') ?? '[]') as string[]); } catch { return new Set<string>(); } })();
+  /** The bars the texture advice looks at: the whole score, or the selected bars when "the selection" is chosen. */
+  get textureRange(): { fromMeasure: number; toMeasure: number } {
+    const score = this.displayed;
+    if (this.problemsScope === 'selection' && !this.deselected && this.regions.length > 0) {
+      return { fromMeasure: Math.min(...this.regions.map((r) => r.fromMeasure)), toMeasure: Math.max(...this.regions.map((r) => r.toMeasure)) };
+    }
+    return { fromMeasure: 0, toMeasure: score.measures.length - 1 };
+  }
+  #textureCache: { key: unknown[]; notes: TextureNote[] } | null = null;
+  /** Every texture note for the chosen bars, including ones marked intended. */
+  get allTextureNotes(): TextureNote[] {
+    const score = this.displayed;
+    const r = this.textureRange;
+    const key = [score, r.fromMeasure, r.toMeasure];
+    const c = this.#textureCache;
+    if (c && c.key.every((k, i) => k === key[i])) return c.notes;
+    const notes = textureNotes(score, r);
+    this.#textureCache = { key, notes };
+    return notes;
+  }
+  /** The texture notes still to consider (not marked intended). */
+  get textureNotes(): TextureNote[] {
+    return this.allTextureNotes.filter((n) => !this.textureIntended.has(n.id));
+  }
+  get textureHiddenCount(): number {
+    return this.allTextureNotes.length - this.textureNotes.length;
+  }
+  markTextureIntended(id: string): void {
+    this.textureIntended.add(id);
+    this.#saveTextureIntended();
+  }
+  showAllTexture(): void {
+    this.textureIntended.clear();
+    this.#saveTextureIntended();
+  }
+  #saveTextureIntended(): void {
+    try { localStorage.setItem('allegroscore:texture-intended', JSON.stringify([...this.textureIntended])); } catch { /* the choice just is not remembered */ }
+    this.#bump();
+  }
+  /** Selects the bars (every staff) a texture note is about, and brings them into view. */
+  focusTexture(n: TextureNote): void {
+    this.revealSeq++;
+    this.selectEvent(null);
+    this.select({ staves: staffList(this.displayed), fromMeasure: n.fromBar, toMeasure: n.toBar });
+  }
+  /** The data for the rhythm map of the chosen bars. */
+  get rhythmMapData() {
+    return rhythmMap(this.displayed, this.textureRange);
+  }
+
   /** The bars and staves to mark on the score: the worst problem for each (bar, staff). */
   get problemMarks(): { measure: number; staff: { part: string; staff: number }; severity: 'error' | 'warning'; text: string }[] {
     const worst = new Map<string, { measure: number; staff: { part: string; staff: number }; severity: 'error' | 'warning'; text: string }>();

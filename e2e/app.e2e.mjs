@@ -1347,5 +1347,24 @@ check('accepting it leaves fewer rule errors', e1 < e0, `${e0} -> ${e1}`);
 await pb.getByTestId('undo').click();
 check('and it is one undo step', (await errCount()) === e0);
 
+// ---------- Texture notes and the rhythm map ----------
+const tx = await open({ viewport: { width: 1400, height: 900 } });
+await tx.waitForSelector('.sheet svg', { timeout: 30000 });
+await tx.evaluate(() => { try { localStorage.removeItem('allegroscore:texture-intended'); } catch { /* none */ } });
+await tx.reload();
+await tx.waitForSelector('.sheet svg', { timeout: 30000 });
+check('the demo\'s block chords are pointed out as texture notes (engine only, no model)', /Texture: \d+ notes?/.test(await tx.getByTestId('texture-summary').textContent()));
+await tx.getByTestId('texture-summary').click();
+check('each note says what was seen and offers ideas from the library', (await tx.getByTestId('texture-item').count()) > 0 && /block chords/.test(await tx.getByTestId('texture-item').first().textContent()) && /Ideas:/.test(await tx.getByTestId('texture-item').first().textContent()));
+await tx.getByTestId('texture-map-toggle').check();
+check('the rhythm map shows every part, with the moments where the voices start together shaded', (await tx.locator('.rhythm-map .rm-note').count()) > 20 && (await tx.locator('.rhythm-map .rm-together').count()) > 3);
+await tx.getByTestId('texture-show').first().click();
+check('Show where selects the bars the note is about', await tx.evaluate(() => __model.regions.length >= 1 && __model.selection.fromMeasure === 0));
+const n0 = await tx.getByTestId('texture-item').count();
+await tx.getByTestId('texture-intended').first().click();
+check('"I meant this" quiets that note and says so', (await tx.getByTestId('texture-item').count()) === n0 - 1 && (await tx.getByTestId('texture-restore').count()) === 1);
+await tx.getByTestId('texture-restore').click();
+check('and the marked notes can be brought back', (await tx.getByTestId('texture-item').count()) === n0);
+
 console.log('browser errors:', errs.length ? errs : 'none');
 await b.close();

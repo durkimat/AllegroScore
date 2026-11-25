@@ -310,3 +310,13 @@ header.compact .title { display: none; }
 .bm-dot.current { outline: 3px solid var(--accent); outline-offset: 1px; font-weight: 700; }
 .bm-options { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .bm-brief { white-space: pre-wrap; font-size: 0.8rem; max-height: 14rem; overflow: auto; background: rgba(127,127,127,0.12); padding: 0.5rem; border-radius: 4px; }
+.texture { margin-top: 6px; }
+.texture-body { display: flex; flex-direction: column; gap: 6px; padding: 6px 2px; }
+.texture-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.texture-list li { border-left: 3px solid var(--line, #8884); padding-left: 8px; display: flex; flex-direction: column; gap: 3px; }
+.rhythm-map { width: 100%; height: auto; background: rgba(127,127,127,0.07); border-radius: 4px; }
+.rhythm-map .rm-note { fill: currentColor; opacity: 0.8; }
+.rhythm-map .rm-together { fill: #e0a030; opacity: 0.35; }
+.rhythm-map .rm-bar { stroke: currentColor; opacity: 0.25; stroke-width: 0.6; }
+.rhythm-map .rm-barnum, .rhythm-map .rm-name { fill: currentColor; font-size: 8px; opacity: 0.7; }
+.chip.info { border-color: #4a8fd0; }

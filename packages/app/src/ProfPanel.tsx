@@ -94,6 +94,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           </span>
         </div>
         <ProblemsSection model={model} />
+        <TextureSection model={model} />
         <PassageSection model={model} />
         <div className="actions">
           {ACTIONS.map((a) => (
@@ -282,6 +283,70 @@ function ProblemsSection({ model }: { model: AppModel }) {
             })}
           </ul>
           {shown.length > 40 && <button className="btn-link" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${shown.length}`}</button>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A map of when each part starts its notes, bar by bar, with the moments where the voices all start together shaded: block chords show as solid shaded columns. */
+function RhythmMapView({ model }: { model: AppModel }) {
+  const m = model.rhythmMapData;
+  const W = 600;
+  const rowH = 13;
+  const left = 74;
+  const H = m.rows.length * rowH + 16;
+  const x = (t: number) => left + (m.length === 0 ? 0 : (t / m.length) * (W - left - 4));
+  return (
+    <svg className="rhythm-map" data-testid="rhythm-map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Rhythm map: when each part starts its notes">
+      {m.together.map((t, i) => <rect key={`t${i}`} className="rm-together" x={x(t) - 1.5} y={12} width={3} height={m.rows.length * rowH} />)}
+      {m.bars.map((b) => (
+        <g key={b.bar}>
+          <line className="rm-bar" x1={x(b.start)} x2={x(b.start)} y1={10} y2={H - 2} />
+          <text className="rm-barnum" x={x(b.start) + 2} y={9}>{b.bar + 1}</text>
+        </g>
+      ))}
+      {m.rows.map((r, i) => (
+        <g key={r.part}>
+          <text className="rm-name" x={2} y={12 + i * rowH + 10}>{r.name.length > 11 ? `${r.name.slice(0, 10)}…` : r.name}</text>
+          {r.attacks.map((a, k) => <rect key={k} className="rm-note" x={x(a.start)} y={12 + i * rowH + 3} width={Math.max(2, x(a.start + a.dur) - x(a.start) - 1)} height={6} />)}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Advice about rhythm and texture from the engine alone: voices moving together, everything busy, everything static, a piano that only doubles. */
+function TextureSection({ model }: { model: AppModel }) {
+  const [open, setOpen] = useState(false);
+  const [map, setMap] = useState(false);
+  const notes = model.textureNotes;
+  const hidden = model.textureHiddenCount;
+  const name = (id: string) => LIBRARY.find((t) => t.id === id)?.name ?? id;
+  return (
+    <div className="texture" data-testid="texture">
+      <button className={`chip link ${notes.length ? 'info' : ''}`} data-testid="texture-summary" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {notes.length === 0 ? 'No texture notes' : `Texture: ${notes.length} note${notes.length === 1 ? '' : 's'}`} {open ? '▾' : '▸'}
+      </button>
+      {open && (
+        <div className="texture-body">
+          <p className="muted">Observations about rhythm and texture, not errors. Block chords are right for a chorale; mark a note "I meant this" and it stays quiet.</p>
+          <label><input type="checkbox" data-testid="texture-map-toggle" checked={map} onChange={(e) => setMap(e.target.checked)} /> Show the rhythm map</label>
+          {map && <RhythmMapView model={model} />}
+          {notes.length === 0 && <p className="muted">Nothing to point out{hidden > 0 ? ` (${hidden} marked as intended)` : ''}.</p>}
+          <ul className="texture-list">
+            {notes.map((n) => (
+              <li key={n.id} data-testid="texture-item">
+                <div><b>Bars {n.fromBar + 1}{n.toBar > n.fromBar ? `-${n.toBar + 1}` : ''}.</b> {n.message}</div>
+                <div className="muted">Ideas: {n.techniques.map(name).join('; ')}.</div>
+                <div className="row">
+                  <button className="btn small" data-testid="texture-show" onClick={() => model.focusTexture(n)}>Show where</button>
+                  <button className="btn small" data-testid="texture-intended" onClick={() => model.markTextureIntended(n.id)}>I meant this</button>
+                </div>
+              </li>
+            ))}
+          </ul>
+          {hidden > 0 && <button className="btn-link" data-testid="texture-restore" onClick={() => model.showAllTexture()}>Show the {hidden} marked as intended</button>}
         </div>
       )}
     </div>
