@@ -1,0 +1,25 @@
+# Retrieval quality (2026-11-25, 193 entries)
+
+How well does `selectTechniques` find the right technique for a composer's request? Measured on three sets of realistic requests (`packages/techniques/src/retrieval-set-natural.ts`; a request counts as found when any of its acceptable entries is ranked first, or in the top three).
+
+| Set | What it is | First | Top three |
+|---|---|---|---|
+| Original library set | 70 requests written when the library had 65 entries | 90%+ | 98%+ (the older retrieval test) |
+| Tuned set | 87 requests the ranker was developed against, and whose wording was copied into the asked-as phrases | 94% | 99% |
+| Held-out set | 39 requests written after tuning, but later partly copied into asked-as (so contaminated) | 90% | 97% |
+| **Fresh set** | 39 requests written after the asked-as phrases existed and never added to them; includes the composer's own early requests ("make this truly exciting", "the piano part needs to be far more complex") | **46%** | **67%** |
+
+**The fresh set is the honest number.** The first two climbed because I wrote the phrases while looking at those requests; that proves the mechanism works for known wording, not that it copes with new wording. A test fails if a fresh request is ever added to the phrase list.
+
+## What was done
+1. Retrieval now also matches each entry's plain-language "when to use" and "impact" text.
+2. A small table of everyday-to-technical bridges (for example "faster and louder" to acceleration, "upside down" to inversion). Each adds one or two discriminating words; generic words made things worse and were removed.
+3. Common filler words are ignored ("music", "sound", "piece", "want").
+4. Every entry has three or so "asked as" phrases in everyday language (`asked-as.ts`).
+5. A bug found along the way: my first set of bridge patterns lost their word-boundary markers when written, so most never fired. Fixed; the numbers above are after the fix.
+
+## Why word matching stops here
+The fresh misses are abstract or figurative requests ("a feeling of waiting and anticipation", "something spacious and slightly eerie", "sing the same words over and over with small changes"). A person maps these to techniques by knowing what the techniques do; a word counter cannot. More phrases help only for requests close to the phrases.
+
+## Recommended next step (not yet built)
+A two-stage retrieval: the word ranker proposes about 15 candidates, and the model that is already answering the request picks the best three to five from their one-line descriptions. The extra cost is a few hundred words in a prompt that is already being sent, and no extra request. This also fits "Prof as a brief builder". It should be measured on the fresh set before it is trusted: when the model-written brief was tried in the benchmark (condition FA) it chose cautious techniques and scored lowest, so the picking prompt needs to ask for variety and the engine's rhythm and texture facts should be part of it.

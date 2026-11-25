@@ -1,5 +1,6 @@
 import { certaintyLevel, styleChain } from '@allegroscore/core';
 import type { CertaintyLevel } from '@allegroscore/core';
+import { ASKED_AS } from './asked-as';
 import type { ConstraintRef, Technique } from './schema';
 
 export interface Query {
@@ -33,7 +34,7 @@ export function techniqueFitsStyle(t: Technique, style: string): boolean {
   return t.styles.some((s) => chain.includes(s));
 }
 
-const STOP = new Set('a an and are as at be by for from in into is it of on or that the this to with make more less can you please how what why'.split(' '));
+const STOP = new Set('a an and are as at be by for from in into is it of on or that the this to with make more less can you please how what why music musical piece sound sounds want get gets getting use using write writing give need needs something little bit does do here there'.split(' '));
 /** A light stemmer so "suspensions", "crossed" and "crossing" meet "suspension" and "cross". */
 const stem = (w: string): string => (w.length > 4 ? w.replace(/(ings|ing|ed|es|s)$/, '') : w);
 const words = (s: string): string[] => s.toLowerCase().split(/[^a-z0-9#]+/).filter((w) => w.length > 1 && !STOP.has(w)).map(stem);
@@ -46,9 +47,67 @@ function rarity(library: Technique[]): (w: string) => number {
   return (w) => Math.max(0.15, Math.log((n + 1) / ((df.get(w) ?? 0) + 0.5)) / Math.log(n + 1));
 }
 
+/**
+ * Everyday wording bridged to the library's vocabulary, so a request like "the notes get faster and louder" finds acceleration and "play it upside down" finds
+ * inversion. General musical vocabulary only: each rule adds words to the request, nothing is tuned to one query.
+ */
+const BRIDGES: [RegExp, string][] = [
+  [/\b(faster|quicker|speeds? up|speeding up|racing|rush(es|ing)?)\b/, 'acceleration'],
+  [/\b(louder|crescendo|gets? loud|getting loud)\b/, 'crescendo climax'],
+  [/\b(runs?|flourish(es)?|virtuoso|lots of notes|many notes)\b/, 'decoration ornament'],
+  [/\b(on|to) (one|a single|the same) (syllable|word|vowel)\b/, 'melisma'],
+  [/\bupside[- ]down|mirror(ed)?|inverted?\b/, 'inversion'],
+  [/\bbackwards?\b|\breverse(d)?\b/, 'retrograde'],
+  [/\b(round|follow(s|ing)? (each other|the first)|same tune|echo(es)?)\b/, 'canon imitation'],
+  [/\b(joins?|one at a time|one by one|come in|comes in)\b/, 'imitation entries'],
+  [/\b(higher|lower) each time|step(s|ped)? up\b|repeat(s|ed)? .*(higher|lower)/, 'sequence'],
+  [/\b(new key|different key|change of key|key change|change key|switch(es)? key|distant key)\b/, 'modulation'],
+  [/\b(suddenly|sudden|abrupt(ly)?)\b/, 'chromatic'],
+  [/\b(unresolved|inconclusive|searching|hanging|open[- ]ended|not finished)\b/, 'half deceptive'],
+  [/\b(tension|clash(es)?|crunch(y)?|dissonan(t|ce)|friction)\b/, 'dissonance'],
+  [/\b(shimmer(ing)?|glow(ing)?|wall of sound)\b/, 'cluster'],
+  [/\b(dream(y|like)|floating|hazy|ambiguous|impressionis(t|m))\b/, 'nonfunctional'],
+  [/\b(dark|sinister|urgent|ominous|menacing)\b.*\b(chord|harmony)\b/, 'neapolitan augmented diminished altered'],
+  [/\b(second inversion|6\/4|six[- ]four)\b/, 'six-four'],
+  [/\b(hymn|chorale|psalm|satb)\b/, 'chorale'],
+  [/\b(boring|bland|plain|monotonous|dull|lifeless|samey|predictable|square)\b/, 'variety'],
+  [/\b(both leap|leap(s)? to an? (octave|fifth)|same direction)\b/, 'hidden'],
+  [/\b(parallel|consecutive)\b/, 'parallel'],
+  [/\b(too (high|low)|hard to sing|difficult to sing|strained)\b/, 'range register'],
+  [/\b(piano|keyboard)\b.*\b(copies|copy|doubles|follows|same as|just plays)\b/, 'independent role'],
+  [/\b(bluesy|twelve[- ]bar|12[- ]bar)\b/, 'blues'],
+  [/\b(swing(ing)?)\b/, 'swing'],
+  [/\b(jazz(y)?|lead sheet)\b/, 'jazz'],
+  [/\b(pop|rock|backbeat|groove)\b/, 'pop'],
+  [/\b(medieval|renaissance|early music|palestrina|madrigal)\b/, 'renaissance polyphony'],
+  [/\b(limping|odd (meter|metre|time)|irregular (bar|meter|metre)|five[- ]beat)\b/, 'asymmetric'],
+  [/\b(triplets?|three (in|against)|rolling|lilting|swaying|rocking)\b/, 'triplet lilt'],
+  [/\b(dotted|long[- ]short)\b/, 'dotted'],
+  [/\b(over the bar ?line|across the (bar|beat)|tied|tie)\b/, 'tie'],
+  [/\b(before the beat|off[- ]?beat|pick[- ]?up|upbeat|anacrusis)\b/, 'offbeat anacrusis'],
+  [/\b(drone|bagpipes?)\b/, 'drone'],
+  [/\b(folk|traditional)\b/, 'folk'],
+  [/\b(walking|walks)\b/, 'walking'],
+  [/\b(broken chords?|arpeggios?)\b/, 'arpeggio'],
+  [/\b(climax|build(s|ing)? up)\b/, 'climax'],
+  [/\b(episodes?|refrain|returning (main )?(tune|theme))\b/, 'rondo'],
+  [/\b(opera|recitative)\b/, 'aria'],
+  [/\b(twelve[- ]note|12[- ]note|serial|note row)\b/, 'twelve-tone'],
+  [/\b(minimal(ist|ism)?|hypnotic|phasing)\b/, 'minimalism'],
+  [/\b(two keys|bitonal|polytonal)\b/, 'polytonality'],
+  [/\b(fourths|quartal)\b/, 'quartal'],
+  [/\b(embellish|ornament(s|ation)?|decorat(e|ion)|trill)\b/, 'embellishment'],
+  [/\b(keeps? going|run on|longer melody|four bar)\b/, 'extension sentence'],
+];
+function bridge(text: string): string {
+  const t = text.toLowerCase();
+  return BRIDGES.filter(([re]) => re.test(t)).map(([, add]) => add).join(' ');
+}
+
 /** Scores techniques against a query by overlap with name, tags, summary, category and description. Returns the best matches first. */
 export function selectTechniques(library: Technique[], query: Query, limit = 3): { technique: Technique; score: number }[] {
   const q = new Set(words(query.text ?? ''));
+  const qb = new Set(words(bridge(query.text ?? '')).filter((w) => !q.has(w)));
   const rare = rarity(library);
   const scored: { technique: Technique; score: number }[] = [];
   for (const t of library) {
@@ -58,10 +117,11 @@ export function selectTechniques(library: Technique[], query: Query, limit = 3):
     if (query.category && t.category !== query.category) continue;
     if (query.level && !t.levels.some((l) => l.curriculum === query.level!.curriculum && l.level === query.level!.level)) continue;
     let score = 0;
-    const fields: [string, number][] = [[t.name, 4], [t.tags.join(' '), 4], [t.id.replace(/[.-]/g, ' '), 3], [t.summary, 2], [t.category, 2], [t.description, 1]];
+    const fields: [string, number][] = [[t.name, 4], [t.tags.join(' '), 4], [t.id.replace(/[.-]/g, ' '), 3], [t.summary, 2], [t.whenToUse, 2], [ASKED_AS[t.id]?.replace(/\|/g, ' ') ?? '', 4], [t.category, 2], [t.impact, 1], [t.description, 1]];
     for (const [text, weight] of fields) {
       const tokens = new Set(words(text));
       for (const w of q) if (tokens.has(w)) score += weight * rare(w);
+      for (const w of qb) if (tokens.has(w)) score += 1.2 * weight * rare(w);
     }
     for (const tag of query.tags ?? []) if (t.tags.includes(tag)) score += 5;
     score = Math.round(score * 100) / 100;
