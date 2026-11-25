@@ -3,7 +3,7 @@ import { createSequentialIds, parseMusicXml } from '@allegroscore/core';
 import type { Score } from '@allegroscore/core';
 import { Player, buildPlayback } from '@allegroscore/audio';
 import type { AppModel } from './model';
-import { groupOf, loadPrefs, loadSeed, pairsFor, percent, prefsToCsv, savePrefs, winTable } from './benchmark';
+import { consistency, groupOf, loadPrefs, loadSeed, pairsFor, percent, prefsToCsv, savePrefs, winTable, withRepeats } from './benchmark';
 import type { BenchEntry, Preference } from './benchmark';
 
 const manifestLoaders = import.meta.glob('../../../benchmarks/*/manifest.json', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
@@ -39,8 +39,9 @@ export function BenchmarkCompare({ model, onBack }: { model: AppModel; onBack: (
     return () => { off(); p.stop(); };
   }, []);
 
-  const pairs = useMemo(() => (entries ? pairsFor(entries, seed) : []), [entries, seed]);
-  const answered = (i: number) => prefs.some((p) => p.a === pairs[i]![0].id && p.b === pairs[i]![1].id);
+  const items = useMemo(() => (entries ? withRepeats(pairsFor(entries, seed), seed) : []), [entries, seed]);
+  const pairs = useMemo(() => items.map((x) => x.pair), [items]);
+  const answered = (i: number) => prefs.some((p) => p.a === pairs[i]![0].id && p.b === pairs[i]![1].id && Boolean(p.repeat) === items[i]!.repeat);
   useEffect(() => {
     if (started.current || pairs.length === 0) return;
     started.current = true;
@@ -81,7 +82,8 @@ export function BenchmarkCompare({ model, onBack }: { model: AppModel; onBack: (
   const choose = (choice: Preference['choice']) => {
     if (!pair) return;
     player.current?.stop();
-    const next = [...prefs.filter((p) => !(p.a === pair[0].id && p.b === pair[1].id)), { a: pair[0].id, b: pair[1].id, choice, at: new Date().toISOString() }];
+    const isRepeat = items[index]?.repeat ?? false;
+    const next = [...prefs.filter((p) => !(p.a === pair[0].id && p.b === pair[1].id && Boolean(p.repeat) === isRepeat)), { a: pair[0].id, b: pair[1].id, choice, at: new Date().toISOString(), ...(isRepeat ? { repeat: true } : {}) }];
     setPrefs(next);
     savePrefs(next);
     setIndex(index + 1);
@@ -100,7 +102,8 @@ export function BenchmarkCompare({ model, onBack }: { model: AppModel; onBack: (
   if (error && !entries) return <div className="bm"><p className="muted">{error}</p><button className="btn" onClick={onBack}>Back</button></div>;
   if (!entries) return <div className="bm"><p className="muted">Loading the pieces…</p></div>;
   const finished = index >= pairs.length;
-  const table = winTable(entries, prefs);
+  const table = winTable(entries, prefs.filter((p) => !p.repeat));
+  const self = consistency(prefs);
   const card = (which: 'a' | 'b', e: BenchEntry) => (
     <div className="bc-card">
       <div className="bm-num">{which === 'a' ? 'Piece 1' : 'Piece 2'}</div>
@@ -144,6 +147,7 @@ export function BenchmarkCompare({ model, onBack }: { model: AppModel; onBack: (
           <tbody>{table.map((r) => <tr key={r.method} data-testid="bc-row"><td>{r.method}</td><td>{r.n}</td><td>{Math.round(r.share * 100)}%</td></tr>)}</tbody>
         </table>
       )}
+      {showResults && self.repeats > 0 && <p data-testid="bc-consistency">You gave the same answer on {self.same} of the {self.repeats} pair{self.repeats === 1 ? '' : 's'} you heard twice. Differences between methods smaller than this are not worth much.</p>}
     </div>
   );
 }

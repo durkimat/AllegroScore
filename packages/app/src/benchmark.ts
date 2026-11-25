@@ -124,7 +124,7 @@ export const saveBlind = (on: boolean): void => { try { localStorage.setItem(BLI
 /* ---------- pairwise preferences: "which would you rather hear again?" ---------- */
 
 /** One choice between two pieces. `choice` is which one was preferred, or `tie`. */
-export interface Preference { a: string; b: string; choice: 'a' | 'b' | 'tie'; at: string }
+export interface Preference { a: string; b: string; choice: 'a' | 'b' | 'tie'; at: string; /** A pair shown a second time, unlabelled, with the order swapped, to measure how consistent the listener is. */ repeat?: boolean }
 
 const PREFS_KEY = 'allegroscore.benchmark-prefs.v1';
 export function loadPrefs(): Preference[] {
@@ -171,11 +171,42 @@ export function winTable(entries: BenchEntry[], prefs: Preference[]): { method: 
 
 export function prefsToCsv(entries: BenchEntry[], prefs: Preference[]): string {
   const byId = new Map(entries.map((e) => [e.id, e]));
-  const head = ['file_a', 'file_b', 'method_a', 'method_b', 'model_a', 'model_b', 'request', 'preferred'];
+  const head = ['file_a', 'file_b', 'method_a', 'method_b', 'model_a', 'model_b', 'request', 'repeat', 'preferred'];
   const rows = prefs.map((p) => {
     const a = byId.get(p.a);
     const b = byId.get(p.b);
-    return [a?.file ?? p.a, b?.file ?? p.b, a?.condition ?? '', b?.condition ?? '', a?.model ?? '', b?.model ?? '', a ? groupOf(a) : '', p.choice === 'a' ? (a?.file ?? p.a) : p.choice === 'b' ? (b?.file ?? p.b) : 'tie'].map(csvCell).join(',');
+    return [a?.file ?? p.a, b?.file ?? p.b, a?.condition ?? '', b?.condition ?? '', a?.model ?? '', b?.model ?? '', a ? groupOf(a) : '', p.repeat ? 'yes' : 'no', p.choice === 'a' ? (a?.file ?? p.a) : p.choice === 'b' ? (b?.file ?? p.b) : 'tie'].map(csvCell).join(',');
   });
   return [head.join(','), ...rows].join('\n') + '\n';
+}
+
+/**
+ * The pairs, with a few of them coming back later (order swapped, not labelled as repeats) so the listener's consistency can be measured. A repeat is placed well after its original.
+ */
+export function withRepeats(pairs: [BenchEntry, BenchEntry][], seed: number, count = 3, gap = 6): { pair: [BenchEntry, BenchEntry]; repeat: boolean }[] {
+  const out = pairs.map((pair) => ({ pair, repeat: false }));
+  if (pairs.length < gap + 2) return out;
+  const r = rng(seed ^ 0x9e3779b9);
+  const picks = [...Array(pairs.length - gap).keys()];
+  for (let i = picks.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [picks[i], picks[j]] = [picks[j]!, picks[i]!]; }
+  const chosen = picks.slice(0, Math.min(count, picks.length)).sort((x, y) => y - x);
+  for (const idx of chosen) {
+    const at = idx + gap + Math.floor(r() * Math.max(1, Math.min(gap, out.length - idx - gap)));
+    out.splice(Math.min(out.length, at), 0, { pair: [pairs[idx]![1], pairs[idx]![0]], repeat: true });
+  }
+  return out;
+}
+
+/** How consistent the listener was: of the pairs heard twice, how many got the same winner both times (a tie both times counts as the same). */
+export function consistency(prefs: Preference[]): { repeats: number; same: number } {
+  const winner = (p: Preference) => (p.choice === 'a' ? p.a : p.choice === 'b' ? p.b : 'tie');
+  let repeats = 0;
+  let same = 0;
+  for (const rep of prefs.filter((p) => p.repeat)) {
+    const orig = prefs.find((p) => !p.repeat && ((p.a === rep.a && p.b === rep.b) || (p.a === rep.b && p.b === rep.a)));
+    if (!orig) continue;
+    repeats++;
+    if (winner(orig) === winner(rep)) same++;
+  }
+  return { repeats, same };
 }

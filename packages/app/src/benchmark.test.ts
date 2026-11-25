@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupOf, orderPieces, pairsFor, percent, prefsToCsv, ratedCount, rateable, ratingsToCsv, winTable } from './benchmark';
+import { consistency, groupOf, orderPieces, pairsFor, percent, prefsToCsv, ratedCount, rateable, ratingsToCsv, winTable, withRepeats } from './benchmark';
 import type { BenchEntry, Preference, Rating } from './benchmark';
 
 const entry = (over: Partial<BenchEntry>): BenchEntry => ({
@@ -79,4 +79,23 @@ describe('pairwise preferences', () => {
     expect(csv[1]).toContain('outputs/a1.musicxml');
     expect(csv[2]!.endsWith('tie')).toBe(true);
   });
+
+  it('brings a few pairs back later with the order swapped, and measures consistency', () => {
+    const many = Array.from({ length: 12 }, (_, i) => [mk(`p${i}`, 'A-neon'), mk(`q${i}`, 'B-neon')] as [BenchEntry, BenchEntry]);
+    const items = withRepeats(many, 7, 3);
+    expect(items.filter((x) => x.repeat)).toHaveLength(3);
+    for (const [k, x] of items.entries()) {
+      if (!x.repeat) continue;
+      const orig = items.findIndex((y) => !y.repeat && y.pair[0].id === x.pair[1].id && y.pair[1].id === x.pair[0].id);
+      expect(orig).toBeGreaterThanOrEqual(0);
+      expect(k).toBeGreaterThan(orig + 4);
+    }
+    const prefs: Preference[] = [
+      { a: 'p1', b: 'q1', choice: 'a', at: 'x' }, { a: 'q1', b: 'p1', choice: 'b', at: 'x', repeat: true },
+      { a: 'p2', b: 'q2', choice: 'a', at: 'x' }, { a: 'q2', b: 'p2', choice: 'a', at: 'x', repeat: true },
+    ];
+    expect(consistency(prefs)).toEqual({ repeats: 2, same: 1 });
+    expect(withRepeats(many.slice(0, 3), 7, 3).filter((x) => x.repeat)).toHaveLength(0);
+  });
 });
+
