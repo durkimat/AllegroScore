@@ -32,7 +32,7 @@ describe('library grounding', () => {
     expect(req.analysis!.join('\n')).toContain('Harmony: m1 beat 1 C (I); m1 beat 3 G (V); m2 beat 1 C (I)');
     expect(req.analysis!.join('\n')).toContain('authentic');
     expect(req.checks!.join('\n')).toContain('Two voices should not move in the same direction from one perfect fifth');
-    expect(req.techniques.some((t: string) => t.startsWith('[harmony.cadence.authentic@'))).toBe(true); // chosen because the music has an authentic cadence, not because the request says "cadence"
+    expect(req.techniques).toMatch(/\[harmony\.cadence\.authentic@\d+\]/); // chosen because the music has an authentic cadence, not because the request says "cadence"
   });
 
   it('plain mode asks the bare question: no analysis, rules, techniques or style text', async () => {
