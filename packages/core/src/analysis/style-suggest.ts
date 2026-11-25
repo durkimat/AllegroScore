@@ -96,6 +96,8 @@ export interface StyleSuggestion {
   name: string;
   /** The library entry that describes it. */
   entry: string;
+  /** The score style (see `STYLES` in knowledge.ts) that goes with it, when there is one. */
+  styleId?: string;
   /** Techniques that characterise it, to put in front of Prof. */
   techniques: string[];
   /** 0 to 1: how well the melody fits (a comparison between styles, not a probability). */
@@ -104,27 +106,27 @@ export interface StyleSuggestion {
   why: string[];
 }
 
-interface StyleRule { name: string; entry: string; techniques: string[]; score: (p: MelodyProfile, why: string[]) => number }
+interface StyleRule { name: string; entry: string; styleId?: string; techniques: string[]; score: (p: MelodyProfile, why: string[]) => number }
 const note = (cond: boolean, points: number, why: string[], text: string): number => { if (cond) why.push(text); return cond ? points : 0; };
 
 const STYLES: StyleRule[] = [
-  { name: 'Renaissance polyphony (modal, imitative)', entry: 'style.renaissance-polyphony', techniques: ['texture.imitation', 'harmony.modal-writing', 'counterpoint.first-species'],
+  { name: 'Renaissance polyphony (modal, imitative)', styleId: 'renaissance', entry: 'style.renaissance-polyphony', techniques: ['texture.imitation', 'harmony.modal-writing', 'counterpoint.first-species'],
     score: (p, w) => note(p.stepwise >= 0.65, 2, w, 'mostly stepwise') + note(p.range <= 12, 1, w, 'narrow range') + note(p.leadingNote === 'absent', 2, w, 'no leading note, so it can be modal') + note(p.dotted < 0.1, 1, w, 'even, undotted rhythm') + note(p.chromatic < 0.03, 1, w, 'no chromatic notes') + note(p.density <= 1.5, 1, w, 'moves at an even, moderate pace') },
-  { name: 'Baroque (continuous motion, sequences, walking bass)', entry: 'style.baroque-conventions', techniques: ['melody.sequence', 'texture.piano-bass-patterns', 'rhythm.single-voice-decoration'],
+  { name: 'Baroque (continuous motion, sequences, walking bass)', styleId: 'baroque', entry: 'style.baroque-conventions', techniques: ['melody.sequence', 'texture.piano-bass-patterns', 'rhythm.single-voice-decoration'],
     score: (p, w) => note(!p.compound || p.density >= 2, 1, w, 'a steady stream of notes') + note(p.density >= 1.5, 2, w, 'busy enough for continuous motion') + note(p.stepwise >= 0.5, 1, w, 'mostly stepwise, good for sequences') + note(p.chromatic < 0.12, 1, w, 'diatonic') + note(p.range >= 9, 1, w, 'a good range for runs') },
-  { name: 'Classical (balanced phrases, light accompaniment)', entry: 'style.classical-conventions', techniques: ['form.antecedent-consequent', 'accompaniment.alberti-bass', 'galant.do-re-mi'],
+  { name: 'Classical (balanced phrases, light accompaniment)', styleId: 'classical', entry: 'style.classical-conventions', techniques: ['form.antecedent-consequent', 'accompaniment.alberti-bass', 'galant.do-re-mi'],
     score: (p, w) => note(p.mode === 'major', 2, w, 'in a major key') + note(p.chromatic < 0.05, 2, w, 'diatonic') + note(p.range <= 16, 1, w, 'a singable range') + note(p.leaps <= 0.3, 1, w, 'a balance of steps and leaps') + note(!p.compound, 1, w, 'a simple metre') },
-  { name: 'Romantic (long line, rich harmony, flowing accompaniment)', entry: 'style.romantic-conventions', techniques: ['texture.piano-arpeggiated-accompaniment', 'harmony.chromatic-mediant', 'harmony.borrowed-chord'],
+  { name: 'Romantic (long line, rich harmony, flowing accompaniment)', styleId: 'romantic', entry: 'style.romantic-conventions', techniques: ['texture.piano-arpeggiated-accompaniment', 'harmony.chromatic-mediant', 'harmony.borrowed-chord'],
     score: (p, w) => note(p.chromatic >= 0.06, 2, w, 'some chromatic notes') + note(p.range >= 12, 2, w, 'a wide range') + note(p.mode === 'minor', 1, w, 'in a minor key') + note(p.long >= 0.15, 1, w, 'long notes to sing out') + note(p.leaps >= 0.15, 1, w, 'expressive leaps') },
-  { name: 'Folk song or hymn (simple, strophic)', entry: 'style.folk-conventions', techniques: ['melody.pentatonic', 'texture.drone', 'harmony.harmonise-chorale-melody'],
+  { name: 'Folk song or hymn (simple, strophic)', styleId: 'popular', entry: 'style.folk-conventions', techniques: ['melody.pentatonic', 'texture.drone', 'harmony.harmonise-chorale-melody'],
     score: (p, w) => note(p.pentatonic, 3, w, 'built from five notes or fewer') + note(p.range <= 12, 2, w, 'narrow range') + note(p.stepwise >= 0.6, 1, w, 'mostly stepwise') + note(p.chromatic < 0.03, 1, w, 'no chromatic notes') + note(p.offBeat < 0.3, 1, w, 'on the beat') },
   { name: 'Lullaby or barcarolle (rocking, lilting)', entry: 'style.lullaby', techniques: ['rhythm.compound-time', 'texture.piano-arpeggiated-accompaniment', 'rhythm.triplets'],
     score: (p, w) => note(p.compound, 4, w, 'in a rocking compound metre') + note(p.triple, 2, w, 'in triple time') + note(p.stepwise >= 0.55, 1, w, 'smooth, mostly stepwise') + note(p.leaps <= 0.2, 1, w, 'few leaps') + note(p.range <= 14, 1, w, 'a gentle range') },
   { name: 'March or processional (steady, pointed)', entry: 'style.march', techniques: ['rhythm.dotted-rhythms', 'texture.piano-bass-patterns', 'style.march'],
     score: (p, w) => note(!p.triple && !p.compound, 2, w, 'in duple time') + note(p.dotted >= 0.12, 2, w, 'dotted rhythms') + note(p.offBeat < 0.25, 1, w, 'on the beat') + note(p.leaps >= 0.15, 1, w, 'bold leaps') + note(p.mode === 'major', 1, w, 'in a major key') },
-  { name: 'Jazz or pop (syncopated, chord-led)', entry: 'jazz.ii-v-i', techniques: ['jazz.chord-symbols-and-extensions', 'pop.schemas-four-chord', 'rhythm.syncopation'],
+  { name: 'Jazz or pop (syncopated, chord-led)', styleId: 'jazz', entry: 'jazz.ii-v-i', techniques: ['jazz.chord-symbols-and-extensions', 'pop.schemas-four-chord', 'rhythm.syncopation'],
     score: (p, w) => note(p.offBeat >= 0.3, 3, w, 'many notes between the beats') + note(p.long >= 0.1, 1, w, 'held notes') + note(p.chromatic >= 0.04 && p.chromatic < 0.25, 1, w, 'a few blue or passing notes') + note(p.leaps >= 0.2, 1, w, 'leaps typical of a lead line') },
-  { name: 'Minimalist or process music (repeating, gradual change)', entry: 'style.minimalism-process-music', techniques: ['texture.ostinato', 'texture.cumulative-entry', 'melody.motif-development'],
+  { name: 'Minimalist or process music (repeating, gradual change)', styleId: 'modern', entry: 'style.minimalism-process-music', techniques: ['texture.ostinato', 'texture.cumulative-entry', 'melody.motif-development'],
     score: (p, w) => note(p.pentatonic || p.chromatic < 0.02, 2, w, 'a small, repeatable set of notes') + note(p.stepwise >= 0.6, 1, w, 'a stepwise figure that can repeat') + note(p.density >= 2, 1, w, 'a steady stream of notes') + note(p.range <= 10, 1, w, 'a compact range') },
 ];
 
@@ -133,7 +135,7 @@ export function suggestStyles(profile: MelodyProfile, count = 3): StyleSuggestio
   const scored = STYLES.map((s) => {
     const why: string[] = [];
     const points = s.score(profile, why);
-    return { name: s.name, entry: s.entry, techniques: s.techniques, fit: Math.min(1, points / 8), why };
+    return { name: s.name, entry: s.entry, ...(s.styleId ? { styleId: s.styleId } : {}), techniques: s.techniques, fit: Math.min(1, points / 8), why };
   });
   return scored.sort((a, b) => b.fit - a.fit || a.name.localeCompare(b.name)).slice(0, count);
 }

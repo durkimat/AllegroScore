@@ -17,7 +17,7 @@ How to get the latest build: restart the docker stack (it rebuilds from the proj
 - [ ] **"Which do you prefer? (pairs)"** (Listening test). Try ten pairs. Is it easier and more natural than 1-5 ratings? Are the pairs sensible (same request, different methods)? Is anything missing (a replay button, a way to hear both in a row)? Press "Results so far" and check the table makes sense.
 
 ### Judgement
-- [ ] **Style suggestions** (not in the app yet, so nothing to click): when it is, you will judge whether the three suggested styles for a tune are sensible. For now, tell me if you disagree with the rules in `docs/STYLE-SELECTION.md`.
+- [ ] **Style ideas for a melody** (Prof panel, under Texture: "Style ideas for this melody"). Open a score or type a short tune, open the section. Are the three suggested styles sensible for the tune, and are the reasons right? Try a hymn-like tune, a dotted march rhythm, a tune in 6/8, a chromatic minor tune. "Ask Prof for this" only fills the prompt box (nothing is sent); "Set the score's style" changes the style setting. Tell me where the suggestions are wrong, and if you want styles added. (The rules are in `docs/STYLE-SELECTION.md`.)
 - [ ] **Library entries** (209 drafts). When you have a moment, read any five you know well (for example `texture.piano-triplet-accompaniment`, `harmony.cadential-six-four`, `rhythm.ties-and-syncopated-sustain`) and tell me what is wrong or missing. A music theorist reviewing is the real quality gate; your reading is the next best thing.
 
 ## Needed from you (so I can carry on)

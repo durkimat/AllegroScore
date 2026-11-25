@@ -8,9 +8,9 @@ import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
-  setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, textureNotes, rhythmMap, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
+  setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
-import type { Problem, TextureNote, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
+import type { Problem, TextureNote, StyleSuggestion, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
 import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
 import type { AccidentalChoice, Articulation, Clip, ClefSign, Command, Dots, Dynamic, DurationBase, IntervalName, MeasurePatch, Score, ScoreEvent, Selection } from '@allegroscore/core';
 import { ScoreRenderer, WorkerBackend, wrapWorker } from '@allegroscore/render';
@@ -506,6 +506,26 @@ export class AppModel {
     this.revealSeq++;
     this.selectEvent(null);
     this.select({ staves: staffList(this.displayed), fromMeasure: n.fromBar, toMeasure: n.toBar });
+  }
+  /* ---------- style ideas: the engine reads the melody and offers styles (no AI, the composer chooses) ---------- */
+  #styleCache: { key: unknown[]; ideas: StyleSuggestion[] } | null = null;
+  /** Up to three contrasting styles that fit the top singing line of the chosen bars, with the reasons. Empty when there are too few notes. */
+  get styleIdeas(): StyleSuggestion[] {
+    const score = this.displayed;
+    const r = this.textureRange;
+    const key = [score, r.fromMeasure, r.toMeasure];
+    const c = this.#styleCache;
+    if (c && c.key.every((k, i) => k === key[i])) return c.ideas;
+    const profile = melodyProfile(score, r);
+    const ideas = profile ? suggestStyles(profile, 3) : [];
+    this.#styleCache = { key, ideas };
+    return ideas;
+  }
+  /** Puts a request for a style into the prompt box (the composer sends it). */
+  askForStyle(s: StyleSuggestion): void {
+    const short = s.name.replace(/\s*\(.*$/, '');
+    this.promptSeed = { text: `Write this in the style of ${short.toLowerCase()}, using ${s.techniques.map((id) => LIBRARY.find((t) => t.id === id)?.name ?? id).join(', ')}. `, seq: this.promptSeed.seq + 1 };
+    this.#bump();
   }
   /** The data for the rhythm map of the chosen bars. */
   get rhythmMapData() {

@@ -1385,6 +1385,10 @@ await tx.getByTestId('texture-intended').first().click();
 check('"I meant this" quiets that note and says so', (await tx.getByTestId('texture-item').count()) === n0 - 1 && (await tx.getByTestId('texture-restore').count()) === 1);
 await tx.getByTestId('texture-restore').click();
 check('and the marked notes can be brought back', (await tx.getByTestId('texture-item').count()) === n0);
+await tx.getByTestId('style-ideas-summary').click();
+check('the engine offers three contrasting style ideas for the melody, each with reasons', (await tx.getByTestId('style-idea').count()) === 3 && /Why:/.test(await tx.getByTestId('style-idea').first().textContent()));
+await tx.getByTestId('style-ask').first().click();
+check('"Ask Prof for this" puts the request in the prompt box for the composer to send', (await tx.getByTestId('prof-input').inputValue()).startsWith('Write this in the style of '));
 
 console.log('browser errors:', errs.length ? errs : 'none');
 await b.close();

@@ -95,6 +95,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
         </div>
         <ProblemsSection model={model} />
         <TextureSection model={model} />
+        <StyleIdeasSection model={model} />
         <PassageSection model={model} />
         <div className="actions">
           {ACTIONS.map((a) => (
@@ -348,6 +349,33 @@ function TextureSection({ model }: { model: AppModel }) {
           </ul>
           {hidden > 0 && <button className="btn-link" data-testid="texture-restore" onClick={() => model.showAllTexture()}>Show the {hidden} marked as intended</button>}
         </div>
+      )}
+    </div>
+  );
+}
+
+/** The engine reads the melody and offers a few contrasting styles with its reasons. The composer chooses; nothing is changed until a button is pressed. */
+function StyleIdeasSection({ model }: { model: AppModel }) {
+  const [open, setOpen] = useState(false);
+  const ideas = model.styleIdeas;
+  if (ideas.length === 0) return null;
+  const name = (id: string) => LIBRARY.find((t) => t.id === id)?.name ?? id;
+  return (
+    <div className="style-ideas" data-testid="style-ideas">
+      <button className="chip link info" data-testid="style-ideas-summary" aria-expanded={open} onClick={() => setOpen(!open)}>Style ideas for this melody {open ? '▾' : '▸'}</button>
+      {open && (
+        <ul className="texture-list">
+          {ideas.map((s) => (
+            <li key={s.name} data-testid="style-idea">
+              <div><b>{s.name}</b></div>
+              <div className="muted">Why: {s.why.join('; ') || 'a weak fit'}. Ideas: {s.techniques.map(name).join('; ')}.</div>
+              <div className="row">
+                <button className="btn small" data-testid="style-ask" onClick={() => model.askForStyle(s)}>Ask Prof for this</button>
+                {s.styleId && <button className="btn small" data-testid="style-set" title="Sets the score's style, which changes which rules and techniques apply" onClick={() => model.setStyle(s.styleId!)}>Set the score's style</button>}
+              </div>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );
