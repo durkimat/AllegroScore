@@ -5,8 +5,9 @@ import type { EventPiece, NoteEvent } from './events';
 import { toMidi } from '../pitch';
 
 /** One of our scores as a flat list of notes (rests are kept, with no pitches, so silence can be measured too). */
-export function eventsFromScore(score: Score): EventPiece {
-  const roleOf = new Map(score.parts.map((p) => [p.id, ['choir', 'voice'].includes(soundOf(p)) ? 'voice' : soundOf(p) === 'piano' || soundOf(p) === 'organ' ? 'keys' : 'other'] as const));
+/** `allVoices` treats every part as a voice (for choral files whose parts carry no usable instrument information). */
+export function eventsFromScore(score: Score, options: { allVoices?: boolean } = {}): EventPiece {
+  const roleOf = new Map(score.parts.map((p) => [p.id, options.allVoices || ['choir', 'voice'].includes(soundOf(p)) ? 'voice' : soundOf(p) === 'piano' || soundOf(p) === 'organ' ? 'keys' : 'other'] as const));
   const barLengths = score.measures.map((_, i) => measureLength(score, i));
   const barStarts: number[] = [];
   let at = 0;

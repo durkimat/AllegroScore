@@ -26,6 +26,10 @@ export interface PieceFeatures {
   keysRepeatedChords: number | undefined;
   /** Distinct note lengths per voice part, averaged (how varied the rhythm of the singing is). */
   voiceRhythmVariety: number | undefined;
+  /** Of the moments where three or more voice parts sound, the share where nearly all of them start a note together (1 = block chords). */
+  voiceLockstep: number | undefined;
+  /** How unevenly busy the voice parts are (spread of attack counts over their mean; 0 = every part equally busy). */
+  voiceSpread: number | undefined;
 }
 
 const attacksOf = (es: NoteEvent[]) => es.filter((e) => e.pitches.length > 0 && !e.tiedFromPrev && !e.grace);
@@ -61,6 +65,23 @@ export function pieceFeatures(piece: EventPiece): PieceFeatures {
   }
   const voiceParts = [...new Set(piece.events.filter((e) => e.role === 'voice').map((e) => e.part))];
   const variety = mean(voiceParts.map((p) => new Set(attacksOf(piece.events.filter((e) => e.role === 'voice' && e.part === p)).map((e) => Math.round(e.dur / 30))).size));
+  let lockstep: number | undefined;
+  let spread: number | undefined;
+  if (voiceParts.length >= 3) {
+    const times = [...new Set(voices.map((e) => e.start))].sort((a, b) => a - b);
+    const sounding = piece.events.filter((e) => e.role === 'voice' && e.pitches.length > 0 && !e.grace);
+    let counted = 0;
+    let locked = 0;
+    for (const t of times) {
+      const active = new Set(sounding.filter((e) => e.start <= t && t < e.start + e.dur).map((e) => e.part));
+      const starting = new Set(voices.filter((e) => e.start === t).map((e) => e.part));
+      if (active.size >= 3) { counted++; if (starting.size / active.size >= 0.8) locked++; }
+    }
+    lockstep = counted === 0 ? undefined : locked / counted;
+    const counts = voiceParts.map((p) => voices.filter((e) => e.part === p).length);
+    const m = counts.reduce((a, b) => a + b, 0) / counts.length;
+    spread = m === 0 ? undefined : Math.sqrt(counts.reduce((a, b) => a + (b - m) ** 2, 0) / counts.length) / m;
+  }
   const totalKeyBeats = piece.barLengths.reduce((a, b) => a + b, 0) / beat;
   const hasPair = keys.length > 0 && voices.length > 0;
   return {
@@ -77,6 +98,8 @@ export function pieceFeatures(piece: EventPiece): PieceFeatures {
     keysBroken: keyBars.size > 0 ? broken / keyBars.size : undefined,
     keysRepeatedChords: keyBars.size > 0 ? repeated / keyBars.size : undefined,
     voiceRhythmVariety: variety,
+    voiceLockstep: lockstep,
+    voiceSpread: spread,
   };
 }
 
@@ -86,7 +109,7 @@ export function averageFeatures(list: PieceFeatures[]): Record<string, number> {
   const flat = (f: PieceFeatures): Record<string, number | undefined> => ({
     tupletBars: f.tupletBars, tupletAttacks: f.tupletAttacks, long: f.valueShare.long, quarter: f.valueShare.quarter, eighth: f.valueShare.eighth, short: f.valueShare.short,
     dotted: f.dotted, offBeat: f.offBeat, tiedOverBar: f.tiedOverBar, keysIndependence: f.keysIndependence, keysDensity: f.keysDensity, keysBroken: f.keysBroken,
-    keysRepeatedChords: f.keysRepeatedChords, voiceRhythmVariety: f.voiceRhythmVariety,
+    keysRepeatedChords: f.keysRepeatedChords, voiceRhythmVariety: f.voiceRhythmVariety, voiceLockstep: f.voiceLockstep, voiceSpread: f.voiceSpread,
   });
   const keys = Object.keys(flat(list[0]!));
   for (const k of keys) {

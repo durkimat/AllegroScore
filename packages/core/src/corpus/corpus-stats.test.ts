@@ -5,11 +5,12 @@
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, it } from 'vitest';
-import { createSequentialIds, parseMusicXml } from '../index';
+import { createSequentialIds, parseMusicXml, parseMusicXmlFile } from '../index';
 import { averageFeatures, eventsFromScore, pieceFeatures, readMscx } from './index';
 import type { PieceFeatures } from './index';
 
 const dir = process.env.CORPUS_DIR;
+const choralDir = process.env.CORPUS_CHORAL_DIR;
 const BENCH = 'benchmarks/quality-2026-11';
 
 const csv = (l: string): string[] => { const o: string[] = []; let c = ''; let q = false; for (let i = 0; i < l.length; i++) { const ch = l[i]!; if (q) { if (ch === '"' && l[i + 1] === '"') { c += '"'; i++; } else if (ch === '"') q = false; else c += ch; } else if (ch === '"') q = true; else if (ch === ',') { o.push(c); c = ''; } else c += ch; } o.push(c); return o; };
@@ -41,7 +42,15 @@ describe.skipIf(!dir)('corpus statistics', () => {
       if ((rated.get(`outputs/${f}`) ?? 0) >= 4) profGood.push(feats);
     }
 
+    const choral: PieceFeatures[] = [];
+    let choralUnreadable = 0;
+    if (choralDir) {
+      for (const f of readdirSync(choralDir).filter((x) => /\.(mxl|xml)$/.test(x))) {
+        try { choral.push(pieceFeatures(eventsFromScore(parseMusicXmlFile(new Uint8Array(readFileSync(`${choralDir}/${f}`)), createSequentialIds(1)).score, { allVoices: true }))); } catch { choralUnreadable++; }
+      }
+    }
     const A = averageFeatures(songs);
+    const D = averageFeatures(choral);
     const B = averageFeatures(prof);
     const C = averageFeatures(profGood);
     const rows: { key: string; label: string; pct: boolean }[] = [
@@ -59,20 +68,22 @@ describe.skipIf(!dir)('corpus statistics', () => {
       { key: 'keysRepeatedChords', label: 'Keyboard bars of repeated chords', pct: true },
       { key: 'keysDensity', label: 'Keyboard notes per beat', pct: false },
       { key: 'voiceRhythmVariety', label: 'Different note lengths per vocal part', pct: false },
+      { key: 'voiceLockstep', label: 'Moments where the voices all start together (block chords)', pct: true },
+      { key: 'voiceSpread', label: 'How unevenly busy the voices are (0 = equal)', pct: false },
     ];
     const fmt = (v: number | undefined, p: boolean) => (v === undefined ? '-' : p ? pct(v) : v.toFixed(2));
-    const table = rows.map((r) => `| ${r.label} | ${fmt(A[r.key], r.pct)} | ${fmt(B[r.key], r.pct)} | ${fmt(C[r.key], r.pct)} |`).join('\n');
+    const table = rows.map((r) => `| ${r.label} | ${fmt(A[r.key], r.pct)} | ${fmt(D[r.key], r.pct)} | ${fmt(B[r.key], r.pct)} | ${fmt(C[r.key], r.pct)} |`).join('\n');
     const md = `# Real songs against Prof's pieces (${new Date().toISOString().slice(0, 10)})
 
-Same measures, taken by the same code, on **${songs.length} real songs** (a random sample of the OpenScore Lieder Corpus, CC0 per its repository: 19th-century voice and piano songs; ${unreadable} files could not be read: they are in the older MuseScore 1.0 format, which the reader does not handle) and on **${prof.length} of Prof's whole-score pieces** from the benchmark, of which **${profGood.length}** were rated 4 or 5 for interest. Songs are read for statistics only.
+Same measures, taken by the same code, on **${songs.length} real songs** (a random sample of the OpenScore Lieder Corpus, CC0 per its repository: 19th-century voice and piano songs; ${unreadable} files could not be read: they are in the older MuseScore 1.0 format, which the reader does not handle) and on **${choral.length} choral pieces** (100 Bach chorales and 40 Monteverdi madrigals from the music21 corpus, a cappella; ${choralUnreadable} unreadable; read for statistics only, since the corpus's encodings carry varied licences) and on **${prof.length} of Prof's whole-score pieces** from the benchmark, of which **${profGood.length}** were rated 4 or 5 for interest. Songs are read for statistics only.
 
-| Measure | Real songs | Prof, all | Prof, rated 4-5 |
-|---|---|---|---|
+| Measure | Real songs (voice and piano) | Real choral (Bach chorales, Monteverdi madrigals) | Prof, all | Prof, rated 4-5 |
+|---|---|---|---|---|
 ${table}
 
-How to read it: where Prof's figure is far from the songs', Prof is not doing something real composers do (or does far more of it). The songs are voice and piano; Prof's pieces are an eight-part choir and piano, so the vocal figures differ for that reason too; the keyboard and rhythm figures compare directly. This is a sample of one repertoire, not the whole of music.
+How to read it: where Prof's figure is far from the real music's, Prof is not doing something real composers do (or does far more of it). The keyboard columns only apply to the songs (the chorales and madrigals have no keyboard). Prof's pieces are an eight-part choir with piano, the songs have one singer, and the choral pieces have four or five parts, so the voice figures differ partly for that reason; the rhythm figures (tuplets, ties, note lengths, off-beat starts) compare directly. Two samples of two repertoires, not the whole of music.
 `;
     writeFileSync('docs/coverage/corpus-gap-report.md', md);
-    writeFileSync('docs/coverage/corpus-gap-report.json', JSON.stringify({ songs: songs.length, unreadable, prof: prof.length, profGood: profGood.length, realSongs: A, profAll: B, profRated4to5: C }, null, 2));
+    writeFileSync('docs/coverage/corpus-gap-report.json', JSON.stringify({ choral: choral.length, realChoral: D, songs: songs.length, unreadable, prof: prof.length, profGood: profGood.length, realSongs: A, profAll: B, profRated4to5: C }, null, 2));
   });
 });
