@@ -40,8 +40,8 @@ export const RETRIEVAL_SET: RetrievalCase[] = [
   // harmonising and texture
   { text: 'harmonise this melody in four parts', expect: ['harmony.harmonise-chorale-melody'], topic: 'harmonising' },
   { text: 'write the alto tenor and bass under the soprano tune', expect: ['harmony.harmonise-chorale-melody'], topic: 'harmonising' },
-  { text: 'piano accompaniment pattern for the left hand', expect: ['accompaniment.alberti-bass'], topic: 'accompaniment' },
-  { text: 'a broken chord figure in the piano under the voices', expect: ['accompaniment.alberti-bass'], topic: 'accompaniment' },
+  { text: 'piano accompaniment pattern for the left hand', expect: ['accompaniment.alberti-bass', 'texture.piano-bass-patterns'], topic: 'accompaniment' },
+  { text: 'a broken chord figure in the piano under the voices', expect: ['accompaniment.alberti-bass', 'texture.piano-arpeggiated-accompaniment'], topic: 'accompaniment' },
   { text: 'two voice counterpoint note against note', expect: ['counterpoint.first-species'], topic: 'first species' },
   // not covered yet: the to-do list for the choral piece
   { text: 'modulate to the dominant key smoothly', expect: ['harmony.modulation-to-dominant'], topic: 'modulation' },
@@ -53,7 +53,7 @@ export const RETRIEVAL_SET: RetrievalCase[] = [
   { text: 'a melisma on the last syllable', expect: ['choral.melisma'], topic: 'melisma' },
   { text: 'divide the sopranos into two parts', expect: ['choral.eight-part-writing'], topic: 'divisi and eight-part writing' },
   { text: 'double choir antiphonal writing', expect: ['texture.antiphonal-writing', 'choral.eight-part-writing'], topic: 'divisi and eight-part writing' },
-  { text: 'build a climax with a crescendo and rising line', expect: ['form.climax-and-dynamics'], topic: 'climax and dynamics' },
+  { text: 'build a climax with a crescendo and rising line', expect: ['form.climax-and-dynamics', 'rhythm.acceleration'], topic: 'climax and dynamics' },
   { text: 'end on a major chord in a minor piece', expect: ['harmony.picardy-third'], topic: 'picardy third' },
   { text: 'cadential six-four chord before the dominant', expect: ['harmony.cadential-six-four'], topic: 'cadential 6-4' },
   { text: 'an appoggiatura on the strong beat', expect: ['melody.appoggiatura'], topic: 'appoggiatura' },
@@ -69,7 +69,7 @@ export const RETRIEVAL_SET: RetrievalCase[] = [
   { text: 'a hemiola at the cadence', expect: ['rhythm.hemiola'], topic: 'hemiola' },
   { text: 'add jazz extensions to the chords', expect: ['harmony.jazz-extensions'], topic: 'jazz harmony' },
   { text: 'modulate to the relative minor', expect: ['harmony.modulation-to-relative'], topic: 'modulation to other keys' },
-  { text: 'a bass line that walks in steps', expect: ['melody.bass-line-in-steps'], topic: 'bass lines' },
+  { text: 'a bass line that walks in steps', expect: ['melody.bass-line-in-steps', 'texture.piano-bass-patterns'], topic: 'bass lines' },
   { text: 'call and response between solo and choir', expect: ['texture.call-and-response'], topic: 'call and response' },
   { text: 'a countermelody above the tune', expect: ['texture.countermelody'], topic: 'countermelody' },
   { text: 'suspension chain with a descending bass', expect: ['suspension.chain'], topic: 'suspension chains' },

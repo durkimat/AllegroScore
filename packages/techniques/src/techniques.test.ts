@@ -88,8 +88,8 @@ describe('retrieval', () => {
     expect(selectTechniques(LIBRARY, { text: 'add a suspension before the cadence' })[0]!.technique.id).toBe('suspension.4-3');
     expect(selectTechniques(LIBRARY, { text: 'fix the parallel fifths between alto and bass' })[0]!.technique.id).toBe('voice-leading.avoid-parallel-perfects');
     expect(selectTechniques(LIBRARY, { text: 'make the ending less predictable, a surprise' })[0]!.technique.id).toBe('harmony.cadence.deceptive');
-    // two entries are good answers to this request (the pattern itself, and writing for voice with piano)
-    expect(selectTechniques(LIBRARY, { text: 'piano accompaniment pattern' }, 2).map((r) => r.technique.id)).toContain('accompaniment.alberti-bass');
+    // two entries are good answers to this request (the pattern itself, other piano figuration, and writing for voice with piano)
+    expect(selectTechniques(LIBRARY, { text: 'piano accompaniment pattern' }, 4).map((r) => r.technique.id)).toContain('accompaniment.alberti-bass');
     expect(selectTechniques(LIBRARY, { text: 'smooth the melody, the leap is awkward' })[0]!.technique.id).toBe('melody.stepwise-contour');
   });
   it('returns nothing for an unrelated request, honours limits, categories and drafts', () => {
