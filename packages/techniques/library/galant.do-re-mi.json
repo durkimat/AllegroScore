@@ -1,0 +1,72 @@
+{
+  "id": "galant.do-re-mi",
+  "version": 1,
+  "name": "The Do-Re-Mi (galant schema)",
+  "category": "harmony",
+  "summary": "A simple opening: the melody rises 1-2-3 while the bass moves 1-7-1 beneath it.",
+  "description": "The Do-Re-Mi is a very common opening: the melody climbs the first three scale degrees while the bass goes tonic, leading note (often as V6), tonic. It sounds light, bright and open, and is the opening of countless classical themes. Because it sits so simply over tonic and dominant harmony, it is an easy pattern to place at the start of a phrase.",
+  "whenToUse": "To open a classical-style theme or phrase simply and brightly.",
+  "howToApply": [
+    "Write the melody rising on scale degrees 1, 2, 3.",
+    "Put the bass on 1, 7, 1 (tonic, then the leading note under a dominant chord, then tonic).",
+    "Use I, V6, I as the chords.",
+    "Continue with a Prinner or a cadence.",
+    "Keep the texture light."
+  ],
+  "impact": "A bright, open start.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Do-Re-Mi in C major",
+      "kind": "good",
+      "notation": "S: C5h D5h E5h\nA: G4h G4h G4h\nT: E4h B3h E4h\nB: C3h B2h C3h",
+      "commentary": "The melody rises C, D, E over a bass C, B, C (I, V6, I).",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "galant.prinner",
+    "style.classical-conventions"
+  ],
+  "tags": [
+    "do-re-mi"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

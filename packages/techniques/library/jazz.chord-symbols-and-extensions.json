@@ -1,0 +1,66 @@
+{
+  "id": "jazz.chord-symbols-and-extensions",
+  "version": 1,
+  "name": "Jazz chord symbols and extensions",
+  "category": "harmony",
+  "summary": "Naming chords by letter and quality (Cmaj7, Dm7, G7, G7b9) and adding extensions: ninths, elevenths, thirteenths.",
+  "description": "Jazz harmony is written with chord symbols: a letter for the root and a code for the quality (maj7, m7, 7, dim7, m7b5) plus extensions (9, 11, 13) and alterations (b9, #9, #11, b13), and added or suspended notes (add9, sus4). A symbol tells the player which notes to use and leaves the exact voicing to them. Seventh chords are the basic building block; extensions give colour. Chord symbols and roman numerals describe the same harmony in two ways.",
+  "whenToUse": "To write or read lead-sheet harmony and to describe chord colours.",
+  "howToApply": [
+    "Choose the root and the quality (major seventh, minor seventh, dominant seventh).",
+    "Add extensions for colour (9, 11, 13) where the melody allows.",
+    "Add alterations on dominants for tension (b9, #9, #11, b13).",
+    "Omit notes that clash with the melody.",
+    "Write the symbol above the stave at the chord change."
+  ],
+  "impact": "A compact, flexible way to name harmony.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "jazz"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.seventh-chords"
+  ],
+  "related": [
+    "harmony.jazz-extensions",
+    "harmony.dominant-ninth-thirteenth",
+    "harmony.altered-dominant",
+    "harmony.added-note-chords"
+  ],
+  "tags": [
+    "chord-symbols-and-extensions"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

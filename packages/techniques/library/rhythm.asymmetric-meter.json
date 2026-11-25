@@ -1,0 +1,73 @@
+{
+  "id": "rhythm.asymmetric-meter",
+  "version": 1,
+  "name": "Asymmetrical meter (5/8, 7/8 and similar)",
+  "category": "rhythm",
+  "summary": "Bars whose beats are uneven (2+3, 3+2, 2+2+3), giving a limping or driving feel.",
+  "description": "An asymmetrical meter groups its beats unevenly: a bar of 5/8 is 2+3 or 3+2, a bar of 7/8 is 2+2+3 or 3+2+2. The unequal groups give a distinctive, limping, driving or dance-like character, as in Balkan folk music and the twentieth century. The groups should be made clear by the melody and the accompaniment, often by beaming and by the placement of the bass.",
+  "whenToUse": "For a driving, irregular or folk-dance feel.",
+  "howToApply": [
+    "Choose the time signature and the grouping (for example 2+3).",
+    "Put the strong notes at the start of each group.",
+    "Beam the notes in the groups so the pulse is readable.",
+    "Repeat the grouping for several bars so it becomes familiar.",
+    "Vary the grouping or return to a regular meter for contrast."
+  ],
+  "impact": "A limping, driving pulse.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A bar of 5/8 grouped 2+3",
+      "kind": "good",
+      "notation": "S: E5q D5e C5q\nA: G4q G4q G4e\nB: C3q. G2q",
+      "commentary": "Five eighths grouped 2+3 in the soprano, 2+2+1 in the alto and 3+2 in the bass.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "20th-century",
+    "folk"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "rhythm.compound-time"
+  ],
+  "related": [
+    "rhythm.changing-meter",
+    "rhythm.polymeter"
+  ],
+  "tags": [
+    "asymmetric-meter"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

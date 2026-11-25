@@ -1,0 +1,65 @@
+{
+  "id": "harmony.omnibus",
+  "version": 1,
+  "name": "The omnibus progression",
+  "category": "harmony",
+  "summary": "A chromatic chain in which two voices move in contrary motion by semitones through a series of dominant-type chords.",
+  "description": "The omnibus progression is a chromatic voice-leading pattern in which a dominant seventh chord moves to another chord of the same kind by two voices moving outward (or inward) in semitones, while the others hold still. It converges or diverges and can lead through a series of chords to the dominant. It is a rare, striking device from the Romantic period.",
+  "whenToUse": "For a long chromatic build or a surprising route to the dominant.",
+  "howToApply": [
+    "Start with a dominant seventh chord.",
+    "Move two voices by semitone in contrary motion.",
+    "Hold the other voices still.",
+    "Repeat through the chain.",
+    "End on the dominant or tonic."
+  ],
+  "impact": "A chromatic glide through shifting dominant colours.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.diminished-seventh",
+    "voice-leading.chromatic-line"
+  ],
+  "related": [
+    "voice-leading.chromatic-line",
+    "harmony.sequence-5-6"
+  ],
+  "tags": [
+    "omnibus"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "form.phrase-hybrids",
+  "version": 1,
+  "name": "Hybrid, compound and repeated phrase forms",
+  "category": "form",
+  "summary": "Combining phrase types: a repeated phrase, a sentence joined to a period, or a beginning of one type and an end of another.",
+  "description": "Beyond the sentence and the period, phrases combine in other ways. The repeated phrase states a phrase and repeats it (with or without change). A compound form joins several archetypes into a longer unit. A hybrid form begins like one archetype and ends like another (a presentation like a sentence followed by a cadence like a period). Recognising these helps a composer plan a long melody without sounding square.",
+  "whenToUse": "When a melody has to run on beyond eight bars without becoming square.",
+  "howToApply": [
+    "Choose the archetypes you will combine.",
+    "Write the beginning in the first style and the ending in the second.",
+    "Repeat a phrase if the idea is strong, varying the ending.",
+    "Mark each cadence so the structure is audible.",
+    "Avoid more than two phrases of the same shape in a row."
+  ],
+  "impact": "Longer, less predictable melodic shapes.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "form.sentence",
+    "form.antecedent-consequent"
+  ],
+  "related": [
+    "form.sentence",
+    "form.antecedent-consequent",
+    "form.phrase-extension-and-elision"
+  ],
+  "tags": [
+    "phrase-hybrids"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

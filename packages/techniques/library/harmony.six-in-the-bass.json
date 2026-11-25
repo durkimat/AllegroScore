@@ -1,0 +1,64 @@
+{
+  "id": "harmony.six-in-the-bass",
+  "version": 1,
+  "name": "Scale degree 6 in the bass",
+  "category": "harmony",
+  "summary": "Using the sixth degree as a bass note at the beginning, middle or end of a phrase.",
+  "description": "The sixth scale degree in the bass can be a harmony in its own right (vi), part of a deceptive cadence, the root of the subdominant in first inversion (IV6), or part of a descending bass (6-5, with a lament shape). At the start of a phrase it gives a gentler opening than the tonic; in the middle it keeps the music moving; at the end it delays the close. In minor keys, it leads to the descending lament line.",
+  "whenToUse": "To open, extend or delay a phrase with a bass that is not the tonic or the dominant.",
+  "howToApply": [
+    "Choose the job: open, link or delay the cadence.",
+    "Put the sixth degree in the bass with vi or IV6 above it.",
+    "Follow it by stepping down to the fifth or up to the seventh.",
+    "Resolve to V and I as the phrase closes.",
+    "In minor, use it in a descending lament line."
+  ],
+  "impact": "Softness and delay: the phrase leans before it lands.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.deceptive"
+  ],
+  "related": [
+    "harmony.cadence.deceptive",
+    "harmony.mediant-iii-chord"
+  ],
+  "tags": [
+    "six-in-the-bass"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

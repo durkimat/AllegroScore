@@ -1,0 +1,63 @@
+{
+  "id": "harmony.harmonic-elision",
+  "version": 1,
+  "name": "Harmonic elision",
+  "category": "harmony",
+  "summary": "Skipping or overlapping part of an expected progression so a chord seems to be missing or doubles as two things.",
+  "description": "In harmonic elision a chord that normally comes between two others is left out or merged into the next. A raised-root elision, for example, can jump from a chord to the next in a sequence so that a step appears missing. It is a way to keep a sequence moving faster or to create a surprising turn. It is commonly found in late-Romantic music.",
+  "whenToUse": "To give a familiar progression a surprising turn.",
+  "howToApply": [
+    "Choose a standard progression.",
+    "Omit one chord or merge two.",
+    "Make sure the bass still moves logically.",
+    "Check that the listener can still hear the intended direction.",
+    "Use it once, not repeatedly."
+  ],
+  "impact": "Surprise within a familiar frame.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.diminished-seventh"
+  ],
+  "related": [
+    "harmony.chromatic-modulation"
+  ],
+  "tags": [
+    "harmonic-elision"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

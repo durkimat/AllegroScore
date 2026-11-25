@@ -1,0 +1,63 @@
+{
+  "id": "jazz.swing-rhythm",
+  "version": 1,
+  "name": "Swing rhythm",
+  "category": "rhythm",
+  "summary": "Pairs of eighth notes played long-short (roughly as the first and third of a triplet), with accents on the off-beats.",
+  "description": "In swing, eighth notes are not played evenly: the first of each pair is longer than the second, roughly two-thirds to one-third (the first and third of a triplet). Accents fall on the off-beats and the backbeat (beats 2 and 4), and the bass walks in steady quarters. Scores are written in straight eighths with a marking (\"swing\") because the swing is understood by the players. In a notation tool it is realised in playback and not in the written rhythm.",
+  "whenToUse": "For jazz, swing and some blues and gospel styles.",
+  "howToApply": [
+    "Write the rhythm in straight eighth notes and mark it \"swing\".",
+    "Make the walking bass steady quarter notes.",
+    "Place the accents on beats 2 and 4 and on the off-beats.",
+    "Leave space with rests; swing breathes.",
+    "For playback, apply a triplet feel to the eighth pairs."
+  ],
+  "impact": "Lilt and drive: the rhythmic feel that defines jazz.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "jazz"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "rhythm.triplets",
+    "rhythm.syncopation",
+    "rhythm.dotted-rhythms"
+  ],
+  "tags": [
+    "swing-rhythm"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

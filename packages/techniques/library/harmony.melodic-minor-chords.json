@@ -1,0 +1,64 @@
+{
+  "id": "harmony.melodic-minor-chords",
+  "version": 1,
+  "name": "Chords from the melodic minor scale",
+  "category": "harmony",
+  "summary": "Chords built on the raised sixth and seventh of the minor scale, such as the major IV and the half-diminished vi.",
+  "description": "In a minor key, the melodic minor scale raises the sixth and seventh degrees when ascending. Chords built with those raised notes include a major IV (the sixth raised), a diminished vii, and a half-diminished vi. Composers use them to colour a minor passage or to lead upward with a smooth line. The major IV in minor is a Dorian colour.",
+  "whenToUse": "To colour a minor-key passage or to move upward smoothly in a minor key.",
+  "howToApply": [
+    "Choose the chord (for example the major IV in minor).",
+    "Use the raised sixth and seventh degrees in the ascending line.",
+    "Revert to natural minor when descending.",
+    "Follow with the dominant.",
+    "Keep the voice leading stepwise."
+  ],
+  "impact": "A brighter, lifted colour in a minor key.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.borrowed-chord"
+  ],
+  "related": [
+    "harmony.borrowed-chord",
+    "harmony.modal-writing"
+  ],
+  "tags": [
+    "melodic-minor-chords"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

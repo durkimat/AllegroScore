@@ -1,0 +1,68 @@
+{
+  "id": "jazz.chord-scale-theory",
+  "version": 1,
+  "name": "Chord-scale theory",
+  "category": "harmony",
+  "summary": "Matching each chord to a scale (a mode) that a soloist can use over it.",
+  "description": "Chord-scale theory pairs each chord with a scale whose notes fit it: Dorian over a minor seventh, Mixolydian over a dominant seventh, Lydian over a major seventh, Locrian over a half-diminished chord. The scale tells an improviser which notes sound consonant, which are tensions, and which to avoid. It is a guide, not a rule: the melody and the context decide.",
+  "whenToUse": "To improvise or to write a melody over jazz chords.",
+  "howToApply": [
+    "Identify each chord and its quality.",
+    "Choose the scale that matches it (Dorian, Mixolydian, Lydian).",
+    "Build the melody mostly from chord tones on strong beats.",
+    "Use the other scale notes as passing notes and tensions.",
+    "Avoid the notes the scale marks as clashes."
+  ],
+  "impact": "A map of what notes work over each chord.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "jazz"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.mode-dorian",
+    "harmony.mode-mixolydian",
+    "harmony.mode-lydian",
+    "jazz.ii-v-i"
+  ],
+  "related": [
+    "harmony.mode-dorian",
+    "harmony.mode-mixolydian",
+    "harmony.mode-lydian"
+  ],
+  "tags": [
+    "chord-scale-theory"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "harmony.sequence-parallel-63",
+  "version": 1,
+  "name": "Parallel 6/3 chords (fauxbourdon)",
+  "category": "harmony",
+  "summary": "A run of first-inversion chords moving together by step, a smooth, hymn-like sound.",
+  "description": "Parallel 6/3 chords are triads in first inversion moving in parallel, usually the upper voices in parallel thirds or sixths over a bass moving by step. They produce a smooth stepwise texture without parallel fifths, because first-inversion triads have no perfect fifth above the bass. The technique is old (fauxbourdon in the Renaissance) and still used for flowing passages. It is easy to sing in a choir.",
+  "whenToUse": "To move smoothly along a stepwise bass, to fill a long passage, or for a medieval or Renaissance colour.",
+  "howToApply": [
+    "Choose a stepwise bass line, up or down.",
+    "Put a first-inversion triad on each bass note.",
+    "Move the upper voices in parallel thirds or sixths with the bass.",
+    "Change texture or add a cadence at the end of the run.",
+    "Keep it to one run per phrase."
+  ],
+  "impact": "Smooth flow with an old-fashioned sound.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "First-inversion triads over a rising bass",
+      "kind": "good",
+      "notation": "S: C5h D5h E5h\nA: G4h A4h B4h\nB: E3h F3h G3h",
+      "commentary": "Three first-inversion triads (C over E, D minor over F, E minor over G): the bass and soprano move in parallel sixths and the middle voice in thirds above the bass.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "baroque"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.first-inversion-chords"
+  ],
+  "related": [
+    "harmony.sequence-5-6",
+    "harmony.first-inversion-chords"
+  ],
+  "tags": [
+    "sequence-parallel-63"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

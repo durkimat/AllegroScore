@@ -1,0 +1,64 @@
+{
+  "id": "jazz.turnarounds",
+  "version": 1,
+  "name": "Turnarounds",
+  "category": "harmony",
+  "summary": "A short progression at the end of a chorus that leads back to the start: I-vi-ii-V is the commonest.",
+  "description": "A turnaround is a pattern of chords, one or two bars long, that carries the harmony from the end of a form back to its beginning. The standard version is I-vi-ii-V; variations substitute dominant chords or tritone substitutions for some steps. It keeps the music moving forward at the point where it would otherwise stop.",
+  "whenToUse": "At the end of a jazz chorus or a blues, to lead back to the top.",
+  "howToApply": [
+    "Choose the pattern (I, vi, ii, V).",
+    "Keep the bass moving by fifths or steps.",
+    "Substitute dominant sevenths for vi or ii for extra drive.",
+    "Resolve to the tonic of the next chorus.",
+    "Let the melody pause or hold a note across the turnaround."
+  ],
+  "impact": "Forward momentum at the end of the chorus.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "jazz"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "jazz.ii-v-i"
+  ],
+  "related": [
+    "jazz.ii-v-i",
+    "jazz.substitutions"
+  ],
+  "tags": [
+    "turnarounds"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

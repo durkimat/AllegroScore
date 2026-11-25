@@ -1,0 +1,65 @@
+{
+  "id": "harmony.neo-riemannian",
+  "version": 1,
+  "name": "Neo-Riemannian transformations (P, L, R)",
+  "category": "harmony",
+  "summary": "Moving between major and minor triads by changing one note (parallel, leading-tone exchange, relative), producing smooth chromatic harmony.",
+  "description": "Three simple transformations change a major or minor triad into another by moving a single note by a semitone or tone: P (parallel) changes the third, L (leading-tone exchange) moves the root or fifth, R (relative) moves the fifth or root. Chaining them gives smooth, chromatic, non-functional progressions common in late-Romantic and film music. Because only one voice moves each time, they are easy to voice lead.",
+  "whenToUse": "For smooth chromatic progressions that do not follow functional harmony.",
+  "howToApply": [
+    "Choose a starting triad.",
+    "Apply P, L or R (one note moves).",
+    "Chain two or three transformations.",
+    "Keep the other voices still.",
+    "End on a stable chord or a pedal."
+  ],
+  "impact": "A smooth, shifting chromatic colour.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "film"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.chromatic-mediant"
+  ],
+  "related": [
+    "harmony.chromatic-mediant",
+    "harmony.diatonic-mediants"
+  ],
+  "tags": [
+    "neo-riemannian"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

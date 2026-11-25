@@ -1,0 +1,67 @@
+{
+  "id": "harmony.chromatic-modulation",
+  "version": 1,
+  "name": "Chromatic and enharmonic modulation",
+  "category": "harmony",
+  "summary": "Changing key by a chromatic shift or by re-spelling a chord (for example a diminished seventh) so it points somewhere new.",
+  "description": "In chromatic modulation a note of the old key is altered by a semitone to point at the new key. In enharmonic modulation a chord is re-spelled so the same sounds mean something different: a diminished seventh chord, symmetrical, can resolve to four different keys, and a German sixth can be re-spelled as a dominant seventh. These routes can reach distant keys quickly and are common in the Romantic period. A sudden change by equal divisions of the octave (up a major third, a minor third, a tritone) is a related device.",
+  "whenToUse": "To reach a distant key quickly, or to create surprise.",
+  "howToApply": [
+    "Choose the new key and the chord that will serve as a hinge.",
+    "Re-spell the chord (diminished seventh or German sixth) or alter a note chromatically to point at the new key.",
+    "Resolve it as a member of the new key.",
+    "Confirm with a cadence.",
+    "Use it once or twice in a piece; it is a strong effect."
+  ],
+  "impact": "Surprise and range: a distant key reached in a single step.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.diminished-seventh",
+    "harmony.augmented-sixth",
+    "harmony.pivot-chord-modulation"
+  ],
+  "related": [
+    "harmony.diminished-seventh",
+    "harmony.augmented-sixth",
+    "harmony.chromatic-mediant"
+  ],
+  "tags": [
+    "chromatic-modulation"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "form.song-forms",
+  "version": 1,
+  "name": "Strophic, through-composed and AABA song forms",
+  "category": "form",
+  "summary": "The ways a song is laid out: the same music for every verse, new music throughout, or a 32-bar A A B A plan.",
+  "description": "In strophic form every verse of text is set to the same music. In modified strophic form the music is changed a little for some verses. In through-composed form the music is new for each verse and follows the text. The 32-bar AABA form has two statements of a tune, a contrasting bridge, and a final statement of the tune. Verse-chorus form alternates a changing verse with a returning chorus. Nineteenth-century art songs use the first three; popular songs use the last two.",
+  "whenToUse": "When setting words: choose how the music will follow the text.",
+  "howToApply": [
+    "Decide whether the music should repeat for each verse (strophic) or follow the changing words (through-composed).",
+    "For repeating music, keep the tune the same and vary the accompaniment.",
+    "For AABA, write a tune, repeat it, write a contrasting bridge, and return to the tune.",
+    "For verse-chorus, write a strong, repeated chorus and a lighter verse.",
+    "Mark the ends of sections with cadences."
+  ],
+  "impact": "A form that matches how the text is shaped.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "folk",
+    "pop"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "form.binary-and-ternary",
+    "style.folk-conventions",
+    "form.rondo"
+  ],
+  "tags": [
+    "song-forms"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

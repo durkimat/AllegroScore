@@ -1,0 +1,74 @@
+{
+  "id": "harmony.sequence-ascending-fifths",
+  "version": 1,
+  "name": "Ascending-fifths sequence",
+  "category": "harmony",
+  "summary": "A chain of chords whose roots rise by a fifth (or fall by a fourth), moving the music steadily away from the home key.",
+  "description": "In an ascending-fifths sequence each chord root is a fifth above the last (C, G, D, A...). It is the circle of fifths run in reverse, and because each chord feels like a dominant of the next only in the descending direction, the ascending version sounds brighter and less settled. It is rarer than the descending sequence and is used for lift and for moving away from home. Voice leading is smoothest when upper voices keep common tones or move by step.",
+  "whenToUse": "To build energy, to climb toward a climax, or to travel to a distant key.",
+  "howToApply": [
+    "Choose the starting chord and how many steps the chain will take (three to five).",
+    "Move the bass up a fifth each time (or down a fourth) and keep the upper voices on common tones or stepwise motion.",
+    "Avoid parallel fifths and octaves between the outer voices at each link.",
+    "Let the sequence end by turning into a cadence in the key you arrive in.",
+    "Repeat a rhythmic pattern at each step so the sequence is audible."
+  ],
+  "impact": "Lift and brightness: the music seems to climb.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "C, G, D rising by fifths",
+      "kind": "good",
+      "notation": "S: E5h D5h F#5h\nA: C5h B4h A4h\nT: G4h B3h D4h\nB: C3h G2h D3h",
+      "commentary": "The bass rises a fifth, then falls a fourth, the upper voices keep a smooth line, and the chain arrives on D.",
+      "key": "D major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.circle-of-fifths"
+  ],
+  "related": [
+    "harmony.circle-of-fifths",
+    "harmony.sequence-5-6",
+    "melody.sequence"
+  ],
+  "tags": [
+    "sequence-ascending-fifths"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

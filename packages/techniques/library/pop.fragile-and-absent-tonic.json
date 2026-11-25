@@ -1,0 +1,64 @@
+{
+  "id": "pop.fragile-and-absent-tonic",
+  "version": 1,
+  "name": "Fragile, emergent and absent tonics",
+  "category": "harmony",
+  "summary": "Pop songs that never settle: the tonic is weak, arrives late or never comes.",
+  "description": "In many pop songs the tonic chord is not the main resting point. A fragile tonic appears briefly and gives way again; an emergent tonic becomes clear only late in the song; an absent tonic is never played, so the key is implied by the other chords and by the melody. The effect is yearning or unease. A listener hears the key without being given it.",
+  "whenToUse": "For a song that should feel unresolved or searching.",
+  "howToApply": [
+    "Choose the implied key.",
+    "Avoid the tonic chord at the phrase ends, or play it briefly.",
+    "Loop chords that imply the key (for example vi-IV-I-V ending on V).",
+    "Let the melody point to the tonic note.",
+    "Resolve at last (emergent) or never (absent)."
+  ],
+  "impact": "Yearning: a home that is only hinted at.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "pop"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "pop.schemas-four-chord"
+  ],
+  "related": [
+    "pop.schemas-four-chord",
+    "harmony.nonfunctional-tonality"
+  ],
+  "tags": [
+    "fragile-and-absent-tonic"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

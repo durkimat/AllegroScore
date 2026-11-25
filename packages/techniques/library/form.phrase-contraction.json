@@ -1,0 +1,64 @@
+{
+  "id": "form.phrase-contraction",
+  "version": 1,
+  "name": "Phrase contraction",
+  "category": "form",
+  "summary": "Shortening a phrase below its expected length, for a rush toward the cadence.",
+  "description": "The opposite of expansion, contraction cuts a phrase short: a four-bar phrase becomes three bars, or the last unit is compressed. It speeds the music up, heightens tension, and can be used at the end of a section to hurry toward a cadence. Like expansion, it only works because the expected length has been set up first.",
+  "whenToUse": "To create urgency before a cadence or at the end of a section.",
+  "howToApply": [
+    "Set up a regular phrase length first.",
+    "Drop a bar or compress the last unit so the cadence comes early.",
+    "Raise the activity (shorter notes, faster harmonic rhythm).",
+    "Resolve with a clear cadence.",
+    "Use it sparingly."
+  ],
+  "impact": "Urgency: the phrase rushes to its end.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "form.phrase-extension-and-elision"
+  ],
+  "related": [
+    "form.phrase-extension-and-elision",
+    "rhythm.acceleration"
+  ],
+  "tags": [
+    "phrase-contraction"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

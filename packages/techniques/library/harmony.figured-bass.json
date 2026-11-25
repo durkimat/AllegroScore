@@ -1,0 +1,64 @@
+{
+  "id": "harmony.figured-bass",
+  "version": 1,
+  "name": "Figured bass and its realisation",
+  "category": "harmony",
+  "summary": "A bass line with numbers under it that tell the player which intervals to add above it.",
+  "description": "In figured bass the numbers show the intervals above the bass note: 6 means a first-inversion triad, 6/4 a second-inversion triad, 7 a seventh chord. A bare bass note means a root-position triad. A keyboard player realises it by filling in the chords in a smooth, idiomatic way, and a composer can read a bass line this way too. It is the foundation of Baroque accompaniment and of Roman-numeral analysis.",
+  "whenToUse": "To read or write Baroque-style accompaniment from a bass line, or to analyse one.",
+  "howToApply": [
+    "Read the bass note and its figures.",
+    "Add the intervals above the bass in the right hand (two or three notes).",
+    "Keep the upper voices smooth, with common tones where possible.",
+    "Avoid parallel fifths and octaves with the bass.",
+    "Add decoration only after the chords are correct."
+  ],
+  "impact": "A compact way to specify and read harmony.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "baroque"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.first-inversion-chords"
+  ],
+  "related": [
+    "harmony.rule-of-the-octave",
+    "harmony.six-four-chords"
+  ],
+  "tags": [
+    "figured-bass"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

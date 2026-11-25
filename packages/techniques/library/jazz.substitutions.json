@@ -1,0 +1,67 @@
+{
+  "id": "jazz.substitutions",
+  "version": 1,
+  "name": "Chord substitutions: tritone, applied and modal-mixture",
+  "category": "harmony",
+  "summary": "Replacing a chord with another that has the same function or shares its key notes, for a fresh colour.",
+  "description": "A tritone substitution replaces a dominant seventh with the dominant seventh a tritone away: the two share the same third and seventh (reversed), so the bass moves by semitone to the tonic. An applied chord substitutes a dominant or a ii-V for a chord that would otherwise be diatonic. Borrowed chords from the parallel minor (mode mixture) give darker colour. Each gives an unexpected but logical sound.",
+  "whenToUse": "To refresh a standard progression or to give a bass line a stepwise motion.",
+  "howToApply": [
+    "Choose the chord to replace and its function.",
+    "For a tritone substitution, play the dominant seventh a tritone away so the bass falls by semitone to the target.",
+    "For an applied chord, insert the dominant of the next chord.",
+    "For mode mixture, borrow the chord from the parallel key.",
+    "Check the melody still fits the new chord."
+  ],
+  "impact": "Fresh colour inside a familiar structure.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "jazz"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "jazz.ii-v-i",
+    "harmony.secondary-dominant",
+    "harmony.borrowed-chord"
+  ],
+  "related": [
+    "jazz.ii-v-i",
+    "jazz.turnarounds",
+    "harmony.altered-dominant"
+  ],
+  "tags": [
+    "substitutions"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "style.renaissance-polyphony",
+  "version": 1,
+  "name": "16th-century polyphony",
+  "category": "style",
+  "summary": "Imitative vocal writing with smooth modal lines, even note flow, careful dissonance and text-led rhythm.",
+  "description": "Sixteenth-century choral music, from Palestrina to the madrigalists, is built from interwoven lines. Each voice enters in imitation on the same phrase of text, the lines are smooth and mostly stepwise, the rhythm flows in even note values without strong accents, and dissonance is carefully prepared and resolved. The harmony is modal, with clear cadences at the ends of phrases. Text setting is syllabic with occasional melismas on important words.",
+  "whenToUse": "For an a cappella choral piece with a Renaissance sound.",
+  "howToApply": [
+    "Choose a mode and a short motif for each phrase of text.",
+    "Bring the voices in one after another with the same motif, at the fifth or octave.",
+    "Keep lines mostly stepwise with small leaps balanced by a step back.",
+    "Treat dissonances strictly: passing notes on weak beats and prepared suspensions.",
+    "Cadence at the end of each text phrase, then start the next phrase with a new motif."
+  ],
+  "impact": "The glow of the high Renaissance: lines that seem to float.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "renaissance"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "counterpoint.first-species",
+    "texture.imitation",
+    "harmony.modal-writing"
+  ],
+  "related": [
+    "counterpoint.canon",
+    "texture.rhythmic-independence",
+    "choral.latin-prosody"
+  ],
+  "tags": [
+    "renaissance-polyphony"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

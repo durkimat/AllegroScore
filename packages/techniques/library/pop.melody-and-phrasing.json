@@ -1,0 +1,63 @@
+{
+  "id": "pop.melody-and-phrasing",
+  "version": 1,
+  "name": "Pop melody and phrasing",
+  "category": "melody",
+  "summary": "Short repeating phrases of two, three or four parts, built on a hook.",
+  "description": "Pop melodies are built from short phrases. A two-part phrase asks and answers, a three-part phrase repeats twice and finishes differently, and a four-part phrase pairs two questions with two answers. A hook, a short, memorable idea, returns often. Melodies are mostly stepwise with a few leaps, in a narrow range, and match the rhythm of the words.",
+  "whenToUse": "For a song a listener should remember after one hearing.",
+  "howToApply": [
+    "Write a hook of one or two bars.",
+    "Choose the phrase shape (two, three or four parts).",
+    "Repeat the hook with a small change.",
+    "Keep the range within an octave and a half.",
+    "Match the rhythm to the words."
+  ],
+  "impact": "Memorability.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "pop"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "form.sentence",
+    "form.antecedent-consequent",
+    "melody.motif-development"
+  ],
+  "tags": [
+    "melody-and-phrasing"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

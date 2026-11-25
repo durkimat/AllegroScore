@@ -1,0 +1,64 @@
+{
+  "id": "harmony.polytonality",
+  "version": 1,
+  "name": "Polytonality",
+  "category": "harmony",
+  "summary": "Two or more keys sounding at once, for a clash that stays organised.",
+  "description": "In polytonality different parts are in different keys at the same time (C major over F-sharp major, for example). Each part is simple and tonal on its own; the clash comes from their combination. It was used by Milhaud, Stravinsky and Ives. To keep it audible as two keys, each layer should be clear and distinct in register, rhythm or timbre, and a final resolution to one key can close the piece.",
+  "whenToUse": "For a bright, clashing, modern sound that is still organised.",
+  "howToApply": [
+    "Choose two keys, often a tritone or a second apart.",
+    "Give each key to a separate group of voices or hands.",
+    "Keep each layer simple, tonal and clear.",
+    "Separate the layers by register and rhythm so they can be heard as two.",
+    "Resolve both to a single key at the end, or let them stay apart."
+  ],
+  "impact": "Organised clash: two worlds at once.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "20th-century"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.added-note-chords"
+  ],
+  "related": [
+    "harmony.quartal-chords",
+    "harmony.clusters-and-seconds"
+  ],
+  "tags": [
+    "polytonality"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "harmony.pitch-class-sets",
+  "version": 1,
+  "name": "Pitch-class sets",
+  "category": "harmony",
+  "summary": "Describing and composing with small groups of notes by their intervals, regardless of octave or order.",
+  "description": "A pitch-class set is a collection of notes treated as a unit, independent of octave and spelling. Sets can be transposed and inverted and grouped into set classes by their interval content (their normal order and prime form). Composers use a small set as a motif and transform it, and analysts use sets to describe music that is not tonal. The technique is abstract and needs a table of set classes.",
+  "whenToUse": "For composing or analysing non-tonal music built from small motifs.",
+  "howToApply": [
+    "Choose a small set (three to six notes).",
+    "Write its normal order and prime form.",
+    "Transpose and invert it to produce related collections.",
+    "Use the forms as melodies and chords.",
+    "Keep a clear rhythmic profile so the set is audible."
+  ],
+  "impact": "Unity in music without a key.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "20th-century"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "style.twelve-tone",
+    "melody.motif-transformation"
+  ],
+  "tags": [
+    "pitch-class-sets"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

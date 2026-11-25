@@ -1,0 +1,67 @@
+{
+  "id": "counterpoint.fugue-beyond-exposition",
+  "version": 1,
+  "name": "Fugue after the exposition: episodes, middle entries, redundant entry, final entries",
+  "category": "counterpoint",
+  "summary": "What happens in a fugue once all voices have entered: episodes, subject entries in other keys, and a final return.",
+  "description": "After the exposition, a fugue alternates episodes with middle entries. An episode is a passage without the full subject, built from fragments of it in sequence, which modulates. Middle entries state the subject in new keys. A redundant entry is an extra subject statement in the exposition. A counter-exposition re-states the subject in the opposite keys. The fugue usually builds to a pedal on the dominant, a final entry in the home key, sometimes with stretto, and a coda.",
+  "whenToUse": "To extend a fugue beyond its opening, or to analyse one.",
+  "howToApply": [
+    "After the exposition, write an episode using fragments of the subject in a sequence.",
+    "Modulate to a related key and state the subject there (a middle entry).",
+    "Alternate episodes and entries, using stretto, inversion or augmentation to build interest.",
+    "Prepare the return with a dominant pedal.",
+    "Make a final entry in the home key and a cadence."
+  ],
+  "impact": "Growth and return: a fugue that develops, not just repeats.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "baroque"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "counterpoint.fugal-exposition",
+    "counterpoint.stretto",
+    "harmony.sequential-modulation"
+  ],
+  "related": [
+    "counterpoint.fugal-exposition",
+    "counterpoint.stretto",
+    "counterpoint.invention"
+  ],
+  "tags": [
+    "fugue-beyond-exposition"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

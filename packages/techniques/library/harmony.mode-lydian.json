@@ -1,0 +1,76 @@
+{
+  "id": "harmony.mode-lydian",
+  "version": 1,
+  "name": "Lydian mode",
+  "category": "harmony",
+  "summary": "The F G A B C D E mode (F): a major sound with a raised fourth, bright and floating.",
+  "description": "The Lydian mode is the scale F G A B C D E starting on F. Its character comes from a major sound with a raised fourth, bright and floating. Music in the mode keeps the tonic as a centre, uses its characteristic note prominently, and avoids the strong dominant-to-tonic cadence of the major and minor keys, so it sounds modal rather than tonal. It is found in plainchant, folk music, Renaissance polyphony and again in the music of the twentieth century and in pop.",
+  "whenToUse": "For a a major sound with a raised fourth sound, or for folk, medieval or Renaissance flavour.",
+  "howToApply": [
+    "Choose F as the final note and use only the notes of the mode.",
+    "Feature the characteristic note in the melody, on a strong beat or a high point.",
+    "Support it with a drone or with simple chords from the mode, not a V-I cadence.",
+    "End on the tonic with a stepwise approach.",
+    "Keep the harmony plain so the mode is audible."
+  ],
+  "impact": "A a major sound with a raised fourth colour that major and minor do not give.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A Lydian tune over a drone",
+      "kind": "good",
+      "notation": "S: F5q G5q A5q B5q C6h A5h\nB: F3w F3w",
+      "commentary": "The tune uses the notes of Lydian over a held F.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "folk",
+    "jazz",
+    "pop"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.modal-writing"
+  ],
+  "related": [
+    "harmony.modal-writing",
+    "melody.pentatonic",
+    "texture.drone"
+  ],
+  "tags": [
+    "mode-lydian"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "harmony.diatonic-mediants",
+  "version": 1,
+  "name": "Diatonic mediants",
+  "category": "harmony",
+  "summary": "Moving between chords a third apart that both belong to the key (I to iii, I to vi).",
+  "description": "A diatonic mediant move goes up or down a third to another chord of the same key. I to vi, I to iii and IV to ii share two notes, so the change is smooth. These are the gentlest of the third relations (the chromatic and doubly chromatic mediants are more striking). They are common in pop and folk harmony and in classical music as substitutes for the tonic.",
+  "whenToUse": "To change colour gently without leaving the key.",
+  "howToApply": [
+    "Choose two chords a third apart in the key.",
+    "Keep the two common notes in the same voices.",
+    "Move the other voice by step.",
+    "Use them as substitutes for the tonic or as links in a sequence.",
+    "Resolve to a dominant or a predominant afterwards."
+  ],
+  "impact": "A smooth, gentle change of colour.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.tonic-prolongation"
+  ],
+  "related": [
+    "harmony.chromatic-mediant",
+    "harmony.mediant-iii-chord"
+  ],
+  "tags": [
+    "diatonic-mediants"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

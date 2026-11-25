@@ -1,0 +1,65 @@
+{
+  "id": "form.introduction-retransition",
+  "version": 1,
+  "name": "Introductions and retransitions",
+  "category": "form",
+  "summary": "A slow or sparse opening before the main theme, and a passage that leads back to the main theme.",
+  "description": "An introduction sets the mood, key and tempo before the main material. It is often slow, on the dominant or tonic, and sometimes hints at the main theme. A retransition is the passage in the middle of a form that leads back to the returning theme, usually ending on a dominant chord to prepare the return. Both are connective sections and make a form feel planned.",
+  "whenToUse": "To open a piece gradually, or to lead the music back to an earlier theme.",
+  "howToApply": [
+    "For an introduction, use a slow tempo, a held chord or a quiet motif.",
+    "End it on the dominant to lead into the main theme.",
+    "For a retransition, hold or repeat the dominant chord.",
+    "Reduce the activity just before the return, then bring the theme back at full strength.",
+    "Keep both short in proportion to the main sections."
+  ],
+  "impact": "Preparation: the arrival of the theme feels earned.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "form.transition"
+  ],
+  "related": [
+    "form.transition",
+    "form.sonata",
+    "form.rondo"
+  ],
+  "tags": [
+    "introduction-retransition"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

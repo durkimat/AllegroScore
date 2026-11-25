@@ -1,0 +1,64 @@
+{
+  "id": "form.aria",
+  "version": 1,
+  "name": "The aria (da capo and recitative)",
+  "category": "form",
+  "summary": "A solo vocal piece in A B A form (da capo), usually introduced by a recitative.",
+  "description": "The Baroque da capo aria has three parts: a first section (A) in the home key, a contrasting middle (B) in a related key, and a return of A (the da capo, usually decorated by the singer). It is preceded by a recitative, which sets the text speech-like over sparse accompaniment to move the story along. The aria expresses a single emotion and often opens with an instrumental ritornello.",
+  "whenToUse": "For a vocal solo or a concerted vocal section in a larger work.",
+  "howToApply": [
+    "Write a recitative that follows the rhythm of the words, with simple chords.",
+    "Write an instrumental introduction that previews the main theme.",
+    "Write section A in the home key, ending with a full cadence.",
+    "Write a contrasting section B in a related key and a different mood.",
+    "Return to A, adding decoration to the repeat."
+  ],
+  "impact": "A single emotion explored in depth, with a satisfying return.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "baroque"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "form.binary-and-ternary"
+  ],
+  "related": [
+    "form.binary-and-ternary",
+    "form.song-forms"
+  ],
+  "tags": [
+    "aria"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "voice-leading.seventh-chord-inversions",
+  "version": 1,
+  "name": "Voice leading with seventh chords and their inversions",
+  "category": "voice-leading",
+  "summary": "Resolving the seventh down by step and handling each inversion so the parts move smoothly.",
+  "description": "A seventh chord has four notes, so all four voices play a chord note, and the seventh must resolve down by step. In root position the chord is often complete; the fifth may be left out and the root doubled in the resolution. Inversions (6/5, 4/3, 4/2) change which note is in the bass, and the voice leading changes with it: the bass of 4/2 steps down, the bass of 6/5 (on the leading tone) steps up. Keeping the common tones and resolving the tendency tones correctly keeps the chords smooth.",
+  "whenToUse": "Whenever seventh chords appear in a four-part choral or keyboard texture.",
+  "howToApply": [
+    "Identify the chord and its inversion.",
+    "Hold the common tone with the next chord.",
+    "Resolve the seventh down a step.",
+    "Resolve the leading tone up a step to the tonic.",
+    "Check for parallel fifths and octaves and for doubled tendency tones."
+  ],
+  "impact": "Smooth, correct motion through dissonant chords.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.seventh-chords",
+    "voice-leading.avoid-parallel-perfects"
+  ],
+  "related": [
+    "harmony.seventh-chords",
+    "melody.leading-tone-resolution"
+  ],
+  "tags": [
+    "seventh-chord-inversions"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

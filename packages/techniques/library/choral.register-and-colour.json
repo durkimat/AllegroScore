@@ -1,0 +1,65 @@
+{
+  "id": "choral.register-and-colour",
+  "version": 1,
+  "name": "Choral register, timbre and colour",
+  "category": "orchestration",
+  "summary": "How the voice sounds in each part of its range, and how to use that for colour: low and dark, high and bright, soft and loud.",
+  "description": "Each voice has colour that depends on register. Basses are dark and weighty at the bottom and strained at the top; sopranos are bright at the top and weak at the bottom; altos and tenors have a warm middle and a harder top. Writing a melody in the colourful part of a voice, spacing chords so that the low voices are wider apart than the high ones, and reserving extreme notes for climaxes all make the choir sound better. The piano shapes the same colour: a low register under a bright choir and a bright register against a low choir.",
+  "whenToUse": "When placing a melody, spacing chords for a choir, or balancing choir and piano.",
+  "howToApply": [
+    "Check the range of each part against its comfortable middle.",
+    "Put the melody in the best part of the voice that carries it.",
+    "Space chords widely at the bottom and closely at the top.",
+    "Save the extreme high or low notes for the climax.",
+    "Place the piano register to complement, not duplicate, the choir."
+  ],
+  "impact": "A choir that sounds warm and balanced.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "voice-leading.spacing-and-range"
+  ],
+  "related": [
+    "voice-leading.spacing-and-range",
+    "choral.vowels-and-high-notes",
+    "choral.eight-part-writing"
+  ],
+  "tags": [
+    "register-and-colour"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

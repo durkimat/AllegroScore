@@ -1,0 +1,66 @@
+{
+  "id": "style.dance-types",
+  "version": 1,
+  "name": "Baroque dance types: sarabande, gigue, minuet, bourrée and gavotte",
+  "category": "style",
+  "summary": "Each dance has a metre, a tempo and a characteristic rhythm that make it recognisable.",
+  "description": "The sarabande is slow, in triple time, with an emphasis on the second beat. The gigue is fast, in compound duple (6/8 or 12/8), with a lilting skipping rhythm. The minuet is moderate, in 3/4, elegant, with regular four-bar phrases. The bourrée is quick, in duple time, beginning on an upbeat. The gavotte is moderate, in duple time, beginning on the half bar. Dances are usually in binary form and with regular phrases, and are the building blocks of the Baroque suite.",
+  "whenToUse": "When asked for a piece in a dance style, or when a rhythm needs character.",
+  "howToApply": [
+    "Choose the dance and set its metre and tempo.",
+    "Use its characteristic rhythm in the melody (long second beat for the sarabande, skipping rhythm for the gigue, an upbeat for the bourrée).",
+    "Keep four- or eight-bar phrases.",
+    "Write it in binary form with a cadence on the dominant at the end of the first half.",
+    "Keep the texture light and the bass clear."
+  ],
+  "impact": "Instant style and character.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "baroque"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "form.binary-and-ternary",
+    "rhythm.dotted-rhythms"
+  ],
+  "related": [
+    "style.baroque-conventions",
+    "form.compound-ternary",
+    "style.march"
+  ],
+  "tags": [
+    "dance-types"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

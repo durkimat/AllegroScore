@@ -1,0 +1,65 @@
+{
+  "id": "pop.schemas-blues-based",
+  "version": 1,
+  "name": "Blues-based pop schemas: plagal, minor iv and double-plagal",
+  "category": "harmony",
+  "summary": "Progressions in which the subdominant or flat-seventh moves toward the tonic, giving a bluesy, gospel sound.",
+  "description": "Blues-based rock and pop use plagal motion (IV to I), the minor iv borrowed from the parallel minor (a bittersweet sound), the double plagal (bVII to IV to I), and the extended plagal. They sound relaxed and open, and avoid the V-I cadence. They are common in gospel, rock and soul.",
+  "whenToUse": "For a gospel, blues-rock or soul feel.",
+  "howToApply": [
+    "Choose the schema (IV-I, iv-I, bVII-IV-I).",
+    "Keep the harmony simple and the bass steady.",
+    "Put the plagal motion at the end of a phrase as an amen cadence.",
+    "Add the minor iv for a touch of sadness.",
+    "Use pentatonic or blues-scale melodies."
+  ],
+  "impact": "Open, warm, gospel colour.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "pop"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.plagal"
+  ],
+  "related": [
+    "harmony.cadence.plagal",
+    "harmony.borrowed-chord",
+    "melody.blues-scale"
+  ],
+  "tags": [
+    "schemas-blues-based"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

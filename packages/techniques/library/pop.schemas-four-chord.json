@@ -1,0 +1,71 @@
+{
+  "id": "pop.schemas-four-chord",
+  "version": 1,
+  "name": "Four-chord pop schemas: doo-wop, singer-songwriter and hopscotch",
+  "category": "harmony",
+  "summary": "Looping four-chord progressions: I-vi-IV-V, I-V-vi-IV and vi-IV-I-V.",
+  "description": "Pop songs frequently loop a four-chord cycle. The doo-wop progression is I-vi-IV-V, the singer-songwriter progression I-V-vi-IV, and the hopscotch vi-IV-I-V. The same four chords in a different order change the feel from nostalgic to bright to wistful, and the loop gives the song a steady frame for the melody to vary over. Recognising them lets a composer set many melodies with convincing harmony.",
+  "whenToUse": "To set a pop melody quickly or to write a loop-based song.",
+  "howToApply": [
+    "Choose a four-chord cycle and the key.",
+    "Loop it for each phrase of the melody.",
+    "Vary the bass pattern and the rhythm of the chords each time round.",
+    "Change the cycle, or leave out a chord, for the bridge.",
+    "End on the tonic or a half cadence."
+  ],
+  "impact": "A familiar, catchy harmonic frame.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Doo-wop: I, vi, IV, V in C major",
+      "kind": "good",
+      "notation": "S: E5h E5h F5h D5h\nA: G4h A4h A4h B4h\nT: C4h C4h C4h B3h\nB: C3h A2h F2h G2h",
+      "commentary": "C, Am, F, G with a steady bass and held upper voices.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "pop"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "harmony.circle-of-fifths",
+    "harmony.diatonic-mediants",
+    "form.song-forms"
+  ],
+  "tags": [
+    "schemas-four-chord"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

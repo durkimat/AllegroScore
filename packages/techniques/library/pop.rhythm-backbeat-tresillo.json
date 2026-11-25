@@ -1,0 +1,65 @@
+{
+  "id": "pop.rhythm-backbeat-tresillo",
+  "version": 1,
+  "name": "Pop rhythm: backbeat, syncopation and the tresillo",
+  "category": "rhythm",
+  "summary": "A steady pulse with the snare on beats 2 and 4 and a syncopated 3+3+2 pattern.",
+  "description": "In most pop and rock the beat is a steady pulse with a backbeat, the snare on beats 2 and 4. The tresillo is a syncopated pattern of eight eighths grouped 3+3+2; it underlies many Latin, rock and hip-hop rhythms. Syncopation in the melody places notes between the beats. Compound and triple versions use groups of three. In a choral setting, the same patterns can be given to the voices as a rhythmic ostinato.",
+  "whenToUse": "For a pop, rock or Latin feel, or a modern choral arrangement.",
+  "howToApply": [
+    "Set the pulse and the backbeat on 2 and 4.",
+    "Group the eighths 3+3+2 for a tresillo.",
+    "Place the melody on and between the beats for syncopation.",
+    "Keep the bass steady and the accents regular.",
+    "In a choir, give the pattern to a few voices as an ostinato."
+  ],
+  "impact": "Groove: a pulse you can move to.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "pop"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "rhythm.syncopation"
+  ],
+  "related": [
+    "rhythm.syncopation",
+    "rhythm.offbeat-entries",
+    "texture.ostinato"
+  ],
+  "tags": [
+    "rhythm-backbeat-tresillo"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

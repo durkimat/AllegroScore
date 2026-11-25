@@ -1,0 +1,75 @@
+{
+  "id": "melody.blues-scale",
+  "version": 1,
+  "name": "Blues scale",
+  "category": "melody",
+  "summary": "Blues scale: bluesy and earthy, with a bent, in-between quality.",
+  "description": "The Blues scale is built from the minor pentatonic with an added flat fifth (C E-flat F F-sharp G B-flat). It sounds bluesy and earthy, with a bent, in-between quality. Because of its symmetry it does not point to a single tonic in the way a major scale does, so the composer must choose a centre by repetition and emphasis. It is used for a particular colour, for a passage that floats, or to depart from ordinary key harmony.",
+  "whenToUse": "For a particular colour, a floating or dreamlike passage, or a departure from normal key harmony.",
+  "howToApply": [
+    "Choose the starting note and write it out, keeping every note inside the scale.",
+    "Emphasise the note you want to feel as the centre by repetition and long values.",
+    "Use leaps and steps within the scale for the melody.",
+    "Support with a drone, a repeated figure or chords built from the scale.",
+    "Return to a normal scale or end on the centre note to close."
+  ],
+  "impact": "A distinctive colour: bluesy and earthy, with a bent, in-between quality.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Blues scale",
+      "kind": "good",
+      "notation": "S: C5q Eb5q F5q F#5q G5q Bb5q C6h\nB: C3w C3w",
+      "commentary": "A tune on the Blues scale over a held bass.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "jazz",
+    "pop",
+    "folk"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.pentatonic"
+  ],
+  "related": [
+    "melody.pentatonic",
+    "harmony.modal-writing",
+    "harmony.pandiatonicism"
+  ],
+  "tags": [
+    "blues-scale"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

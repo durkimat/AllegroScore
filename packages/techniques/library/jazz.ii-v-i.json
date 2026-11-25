@@ -1,0 +1,74 @@
+{
+  "id": "jazz.ii-v-i",
+  "version": 1,
+  "name": "The ii-V-I progression",
+  "category": "harmony",
+  "summary": "The central jazz progression: a minor seventh, a dominant seventh a fourth higher, then the tonic, each step a fifth down.",
+  "description": "The ii-V-I (Dm7, G7, Cmaj7 in C major) is the building block of jazz harmony. Each chord moves down by a fifth. The seventh of each chord falls by step to the third of the next, so the voice leading is smooth. It appears in the major form and the minor (m7b5, V7b9, m). A phrase may stack several, in different keys, as applied ii-Vs that lead to other chords. Learning it gives the basic idiom of jazz progressions.",
+  "whenToUse": "For any jazz progression, a cadence, or a turn to a new key.",
+  "howToApply": [
+    "Build the chords on the second, fifth and first degrees.",
+    "Move the seventh of each chord to the third of the next by step.",
+    "Add extensions on the dominant (9, 13) for colour.",
+    "Chain several, each leading to a new key, to modulate.",
+    "In minor, use the half-diminished ii and the altered V."
+  ],
+  "impact": "The sound of jazz resolving.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Dm7, G7, Cmaj7 in C major",
+      "kind": "good",
+      "notation": "S: C5h B4h C5h\nA: A4h F4h G4h\nT: F4h D4h E4h\nB: D3h G2h C3h",
+      "commentary": "The seventh of Dm7 (C) falls to the third of G7 (B), and the seventh of G7 (F) falls to the third of Cmaj7 (E).",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "jazz"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "jazz.chord-symbols-and-extensions",
+    "harmony.circle-of-fifths"
+  ],
+  "related": [
+    "jazz.turnarounds",
+    "jazz.substitutions",
+    "harmony.secondary-dominant"
+  ],
+  "tags": [
+    "ii-v-i"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

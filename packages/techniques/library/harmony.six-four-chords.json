@@ -1,0 +1,65 @@
+{
+  "id": "harmony.six-four-chords",
+  "version": 1,
+  "name": "Six-four chords: passing, pedal and arpeggiated",
+  "category": "harmony",
+  "summary": "Second-inversion triads that are used as a passing or neighbouring harmony over a held or stepwise bass.",
+  "description": "A second-inversion triad (a 6/4 chord) is unstable and almost always has a specific job. The cadential 6/4 is the commonest. The passing 6/4 occurs when the bass moves by step between two chords. The pedal (or neighbour) 6/4 occurs when the bass is held and two upper voices move by step and return. The arpeggiated 6/4 occurs when the bass leaps through the chord in an arpeggio. Each is approached and left in a specific way and is never a stable resting place.",
+  "whenToUse": "To add smooth harmony over a stepwise or held bass, or to decorate the tonic.",
+  "howToApply": [
+    "Identify the job: cadential, passing, pedal or arpeggiated.",
+    "For a passing 6/4, move the bass by step between a root-position or first-inversion chord and the next.",
+    "For a pedal 6/4, hold the bass and move two upper voices by step and back.",
+    "Put the 6/4 on a weak beat unless it is cadential.",
+    "Resolve upper voices by step."
+  ],
+  "impact": "Smooth motion over a bass that does not change.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadential-six-four"
+  ],
+  "related": [
+    "harmony.cadential-six-four",
+    "harmony.pedal-point",
+    "harmony.first-inversion-chords"
+  ],
+  "tags": [
+    "six-four-chords"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

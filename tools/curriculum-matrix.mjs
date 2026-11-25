@@ -167,6 +167,68 @@ const items = [
   T(OWN, 'dissonance', 'Dissonance as colour: treatment, added-note chords, clusters, unprepared clashes', 'technique', 'partial', ['harmony.dissonance-treatment', 'harmony.added-note-chords', 'harmony.clusters-and-seconds', 'harmony.quartal-chords'], 'Missing: dissonance by style (how strict), roughness, unprepared sevenths, polytonality.'),
 ];
 
+
+// Library growth after the matrix was first written: each rule sets status and entries for every topic whose label matches (a regular expression).
+const GROW = [
+  [/^Simple and compound beat division/, 'covered', ['rhythm.compound-time', 'rhythm.triplets']],
+  [/^Tempo$/, 'covered', ['rhythm.tempo-and-rubato']],
+  [/^Timbre$/, 'covered', ['choral.register-and-colour']],
+  [/^Voice leading with seventh chords/, 'covered', ['voice-leading.seventh-chord-inversions', 'harmony.seventh-chords']],
+  [/^The iii chord$/, 'covered', ['harmony.mediant-iii-chord']],
+  [/^Additional 6-4 chords/, 'covered', ['harmony.six-four-chords']],
+  [/^6\/4 chords: cadential/, 'covered', ['harmony.cadential-six-four', 'harmony.six-four-chords']],
+  [/^Dance types/, 'covered', ['style.dance-types']],
+  [/^Chords from the melodic minor/, 'covered', ['harmony.melodic-minor-chords']],
+  [/^Descending and ascending 5-6/, 'covered', ['harmony.sequence-5-6']],
+  [/^Ascending fifths sequence/, 'covered', ['harmony.sequence-ascending-fifths']],
+  [/^Harmonic sequence$/, 'covered', ['harmony.circle-of-fifths', 'harmony.sequence-5-6', 'harmony.sequence-ascending-fifths', 'harmony.sequence-parallel-63', 'harmony.sequential-modulation']],
+  [/^Chromatic sequences/, 'covered', ['harmony.circle-of-fifths', 'harmony.sequence-5-6', 'harmony.sequence-parallel-63', 'harmony.sequence-ascending-fifths']],
+  [/^Sonata form|^Composing a sonata/, 'covered', ['form.sonata']],
+  [/^Compound ternary/, 'covered', ['form.compound-ternary']],
+  [/^Five-part rondo|^Rondo:/, 'covered', ['form.rondo']],
+  [/^Redundant entry/, 'covered', ['counterpoint.fugue-beyond-exposition']],
+  [/^Composing a fugue/, 'covered', ['counterpoint.fugal-exposition', 'counterpoint.fugue-answer-and-countersubject', 'counterpoint.fugue-beyond-exposition']],
+  [/^Altered dominants|^Altered and extended chords/, 'covered', ['harmony.altered-dominant', 'harmony.dominant-ninth-thirteenth', 'harmony.jazz-extensions']],
+  [/^Figured bass realisation/, 'covered', ['harmony.figured-bass']],
+  [/^Chord inversions and figured bass/, 'covered', ['harmony.first-inversion-chords', 'harmony.figured-bass', 'harmony.six-four-chords']],
+  [/^19th-century art song|^Strophic and AABA/, 'covered', ['form.song-forms']],
+  [/^Post-1900 scales|^Pandiatonicism and scale|^Synthetic scales/, 'covered', ['melody.whole-tone', 'melody.octatonic', 'melody.blues-scale', 'melody.hexatonic-and-acoustic', 'harmony.pandiatonicism']],
+  [/^Other scales/, 'covered', ['melody.pentatonic', 'melody.whole-tone', 'melody.octatonic', 'melody.blues-scale', 'voice-leading.chromatic-line']],
+  [/^Non-tonal organisation|^Twelve-tone rows|^Dodecaphony|^Composing with sets|^Pitch-class sets/, 'covered', ['style.twelve-tone', 'harmony.pitch-class-sets']],
+  [/^16th-century contrapuntal/, 'covered', ['style.renaissance-polyphony']],
+  [/^Galant schemas/, 'partial', ['galant.prinner', 'galant.romanesca', 'galant.do-re-mi'], 'Prinner, Romanesca and Do-Re-Mi are written; the Meyer, Fonte, Monte and others need checking against a source before they are added.'],
+  [/^Rule of the octave/, 'covered', ['harmony.rule-of-the-octave', 'harmony.sequence-5-6']],
+  [/^Repeated phrase, compound/, 'covered', ['form.phrase-hybrids']],
+  [/^Expansion and contraction/, 'covered', ['form.phrase-extension-and-elision', 'form.phrase-contraction']],
+  [/^Formal sections|^Common formal sections/, 'covered', ['form.transition', 'form.coda-and-endings', 'form.introduction-retransition', 'form.song-forms', 'form.variation']],
+  [/^Scale degree 6 in the bass/, 'covered', ['harmony.six-in-the-bass', 'harmony.mediant-iii-chord']],
+  [/^Chromatic modulation/, 'covered', ['harmony.chromatic-modulation', 'harmony.pivot-chord-modulation']],
+  [/^Tonicisation and extended/, 'covered', ['harmony.secondary-dominant', 'harmony.pivot-chord-modulation', 'harmony.modulation-to-dominant', 'harmony.modulation-to-relative']],
+  [/^Modulation to any key/, 'covered', ['harmony.pivot-chord-modulation', 'harmony.chromatic-modulation', 'harmony.sequential-modulation']],
+  [/^The omnibus/, 'covered', ['harmony.omnibus']],
+  [/^Neo-Riemannian/, 'covered', ['harmony.neo-riemannian']],
+  [/^Diatonic and chromatic mediants/, 'covered', ['harmony.chromatic-mediant', 'harmony.diatonic-mediants']],
+  [/^Common-tone/, 'covered', ['harmony.diminished-seventh', 'harmony.harmonic-elision']],
+  [/^Twentieth-century rhythm/, 'covered', ['rhythm.asymmetric-meter', 'rhythm.changing-meter', 'rhythm.polymeter', 'rhythm.ametric-music', 'texture.ostinato']],
+  [/^Diatonic modes in the 20th|^Modes$/, 'covered', ['harmony.modal-writing', 'harmony.mode-dorian', 'harmony.mode-phrygian', 'harmony.mode-lydian', 'harmony.mode-mixolydian']],
+  [/^Jazz:/, 'covered', ['jazz.swing-rhythm', 'jazz.chord-symbols-and-extensions', 'jazz.voicings', 'jazz.ii-v-i', 'jazz.turnarounds', 'jazz.substitutions', 'jazz.chord-scale-theory', 'jazz.blues-12-bar', 'melody.blues-scale']],
+  [/^Popular music:/, 'covered', ['pop.rhythm-backbeat-tresillo', 'pop.melody-and-phrasing', 'pop.texture-layers', 'pop.schemas-blues-based', 'pop.schemas-four-chord', 'pop.schemas-classical-and-modal', 'pop.fragile-and-absent-tonic', 'form.song-forms']],
+  [/^Mass sonority/, 'covered', ['harmony.clusters-and-seconds']],
+  [/^Aleatoric/, 'partial', ['style.aleatoric-music'], 'Described, but chance procedures cannot be checked or fully notated by this app.'],
+  [/^Microtonality/, 'partial', ['style.microtonality'], 'Described, but the score model has no microtones, so it cannot be written or played here.'],
+  [/^Process music/, 'covered', ['style.minimalism-process-music']],
+  [/^Polytonality/, 'covered', ['harmony.polytonality']],
+  [/^Nonfunctional tonality/, 'covered', ['harmony.nonfunctional-tonality']],
+  [/^Composing an aria/, 'covered', ['form.aria']],
+  [/^Post-1900 chords/, 'covered', ['harmony.quartal-chords', 'harmony.clusters-and-seconds', 'harmony.added-note-chords', 'harmony.polytonality']],
+  [/^Common-tone diminished seventh/, 'covered', ['harmony.diminished-seventh', 'harmony.harmonic-elision']],
+];
+for (const [re, status, ids, note] of GROW) {
+  const hits = items.filter((i) => re.test(i.label));
+  if (hits.length === 0) { console.error(`No matrix topic matches ${re}`); process.exit(1); }
+  for (const i of hits) { i.status = status; i.ids = ids; i.note = note ?? ''; }
+}
+
 const library = new Set(readdirSync('packages/techniques/library').filter((f) => f.endsWith('.json')).map((f) => f.replace(/\.json$/, '')));
 const bad = items.flatMap((i) => i.ids.filter((id) => !library.has(id)).map((id) => `${i.ref} ${i.label}: ${id}`));
 if (bad.length) { console.error('Unknown library ids:\n' + bad.join('\n')); process.exit(1); }

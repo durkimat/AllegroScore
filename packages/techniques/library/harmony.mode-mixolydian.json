@@ -1,0 +1,76 @@
+{
+  "id": "harmony.mode-mixolydian",
+  "version": 1,
+  "name": "Mixolydian mode",
+  "category": "harmony",
+  "summary": "The G A B C D E F mode (G): a major sound with a lowered seventh, relaxed and earthy.",
+  "description": "The Mixolydian mode is the scale G A B C D E F starting on G. Its character comes from a major sound with a lowered seventh, relaxed and earthy. Music in the mode keeps the tonic as a centre, uses its characteristic note prominently, and avoids the strong dominant-to-tonic cadence of the major and minor keys, so it sounds modal rather than tonal. It is found in plainchant, folk music, Renaissance polyphony and again in the music of the twentieth century and in pop.",
+  "whenToUse": "For a a major sound with a lowered seventh sound, or for folk, medieval or Renaissance flavour.",
+  "howToApply": [
+    "Choose G as the final note and use only the notes of the mode.",
+    "Feature the characteristic note in the melody, on a strong beat or a high point.",
+    "Support it with a drone or with simple chords from the mode, not a V-I cadence.",
+    "End on the tonic with a stepwise approach.",
+    "Keep the harmony plain so the mode is audible."
+  ],
+  "impact": "A a major sound with a lowered seventh colour that major and minor do not give.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A Mixolydian tune over a drone",
+      "kind": "good",
+      "notation": "S: G4q A4q B4q C5q D5q E5q F5q G5q\nB: G2w G2w",
+      "commentary": "The tune uses the notes of Mixolydian over a held G.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "renaissance",
+    "folk",
+    "jazz",
+    "pop"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.modal-writing"
+  ],
+  "related": [
+    "harmony.modal-writing",
+    "melody.pentatonic",
+    "texture.drone"
+  ],
+  "tags": [
+    "mode-mixolydian"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

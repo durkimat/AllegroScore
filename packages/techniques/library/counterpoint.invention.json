@@ -1,0 +1,67 @@
+{
+  "id": "counterpoint.invention",
+  "version": 1,
+  "name": "The two-part invention",
+  "category": "counterpoint",
+  "summary": "A short piece for two voices built from one motif, answered in imitation, developed through sequences, and ended with a return.",
+  "description": "The two-part invention works a single short motif through the whole piece. The first voice states it, the second answers at the fifth or octave while the first plays a countersubject. The pair then develops the motif through sequences, inversions and modulations to related keys, and returns to the home key for a final statement. The texture stays at exactly two lines and the harmony is implied by their interplay.",
+  "whenToUse": "To write a short two-voice piece, or to practise counterpoint with a musical goal.",
+  "howToApply": [
+    "Write a motif of one or two bars with a clear rhythm and shape.",
+    "State it in the first voice and answer in the second, with a countersubject against it.",
+    "Develop through sequences, inversion and modulation.",
+    "Keep the two voices independent, with a mix of contrary and oblique motion.",
+    "Return to the home key and close with a cadence."
+  ],
+  "impact": "Economy and wit: a whole piece from one idea.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "baroque"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "texture.imitation",
+    "counterpoint.fifth-species",
+    "melody.sequence"
+  ],
+  "related": [
+    "counterpoint.canon",
+    "counterpoint.fugal-exposition",
+    "melody.motif-transformation"
+  ],
+  "tags": [
+    "invention"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

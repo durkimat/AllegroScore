@@ -1,0 +1,65 @@
+{
+  "id": "form.compound-ternary",
+  "version": 1,
+  "name": "Compound ternary form",
+  "category": "form",
+  "summary": "A large A B A in which each section is itself a small binary or ternary form, as in a minuet and trio.",
+  "description": "In compound ternary form each of the three sections is a complete piece in its own right. The minuet and trio is the classic example: the minuet (itself in rounded binary) is followed by a contrasting trio (also binary), then the minuet returns without repeats. Transitions and a coda may link the sections. It gives a long piece an easily heard plan.",
+  "whenToUse": "For a dance movement or a longer piece with a contrasting middle.",
+  "howToApply": [
+    "Write the first section as a complete small form that ends in the home key.",
+    "Write a contrasting middle section (often in a related key and with a lighter texture).",
+    "Return to the first section, usually without repeats.",
+    "Add a short transition or coda if needed.",
+    "Keep all three sections in the same metre and tempo."
+  ],
+  "impact": "A clear, balanced large shape.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "form.binary-and-ternary"
+  ],
+  "related": [
+    "form.binary-and-ternary",
+    "form.rondo",
+    "style.dance-types"
+  ],
+  "tags": [
+    "compound-ternary"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

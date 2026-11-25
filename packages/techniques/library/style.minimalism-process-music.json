@@ -1,0 +1,65 @@
+{
+  "id": "style.minimalism-process-music",
+  "version": 1,
+  "name": "Process music (minimalism)",
+  "category": "style",
+  "summary": "A piece built by a slow, audible process: repeating a short pattern and changing it gradually by adding, removing or shifting notes.",
+  "description": "Minimalist process music starts from a short repeating pattern and changes it by a simple, audible rule: adding a note at a time (additive), removing notes (subtractive), or letting two copies drift out of step (phasing). The harmony changes slowly or not at all, the texture is transparent, and the interest is in the gradual change. It works well in a choir with repeated syllables and in piano ostinatos.",
+  "whenToUse": "For hypnotic, patient music, or a long build from a simple idea.",
+  "howToApply": [
+    "Write a short pattern (a few notes) that repeats.",
+    "Choose a process: add a note each repeat, shift one voice by a beat, or change one note at a time.",
+    "Apply it slowly and steadily so the listener hears the change.",
+    "Keep the harmony static or move it very slowly.",
+    "End by completing the process or fading the pattern away."
+  ],
+  "impact": "Hypnosis: patterns that shift almost imperceptibly.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "20th-century"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "texture.ostinato"
+  ],
+  "related": [
+    "texture.ostinato",
+    "texture.cumulative-entry",
+    "rhythm.cross-rhythm"
+  ],
+  "tags": [
+    "minimalism-process-music"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

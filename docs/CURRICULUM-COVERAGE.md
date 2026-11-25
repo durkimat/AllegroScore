@@ -5,97 +5,37 @@ Which topics from public curricula the technique library covers, and what is mis
 **Sources:** AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics; Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis; Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive; Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents. Their contents lists are kept in docs/coverage/source-toc/. The ABRSM and Trinity syllabuses could not be obtained.
 
 ## Summary
-- 133 compositional topics: **43 covered**, **42 partial**, **44 gaps**, 4 parked on purpose (jazz, pop, orchestration).
+- 133 compositional topics: **106 covered**, **25 partial**, **0 gaps**, 2 parked on purpose (jazz, pop, orchestration).
 - 13 notation fundamentals (pitch, scales, intervals, meter, chord symbols): the engine must know these as facts; they are not techniques. 1 the engine does not model (transposing instruments).
 
 ## Gaps (no entry at all)
-- **Simple and compound beat division** (AP 1.6): Writing in compound time (6/8, 12/8) and its feel; triplet subdivision of the beat.
-- **Tempo** (AP 1.9): Tempo choice, rubato, ritardando and accelerando as expressive devices.
-- **Timbre** (AP 2.8): Choice of voices and registers for colour (choir and piano only for now).
-- **Voice leading with seventh chords in inversions** (AP 4.5)
-- **The iii chord** (AP 5.4)
-- **Additional 6-4 chords (passing, pedal, arpeggiated)** (AP 5.7)
-- **Dance types: sarabande, gigue, minuet, bourree, gavotte** (Royal L9 genres): Rhythm and phrase profile of each dance.
-- **Chords from the melodic minor scale** (Royal L10 harmony)
-- **Descending and ascending 5-6 sequences** (Royal L10 procedures)
-- **Ascending fifths sequence** (Royal L10 procedures)
-- **Sonata form: exposition, bridge, development, dominant preparation, recapitulation, coda** (Royal L10 form)
-- **Compound ternary form** (Royal L10 form)
-- **Five-part rondo and sonata-rondo** (Royal L10 form)
-- **Redundant entry, link or codetta, episode, counter-exposition** (Royal ARCT fugue)
-- **Altered dominants (flat 9, flat 13)** (Royal ARCT harmony)
-- **Figured bass realisation** (Royal ARCT harmony)
-- **19th-century art song structure: strophic, modified strophic, through-composed** (Royal ARCT analysis): Related: text and music (choral.text-painting).
-- **Post-1900 scales: whole-tone, octatonic, blues, modes** (Royal ARCT analysis)
-- **Non-tonal organisation: transposition, inversion, retrograde, twelve-tone rows** (Royal ARCT analysis)
-- **16th-century contrapuntal style: imitation, melody, rhythm, text setting, texture, harmony** (Open II 16th c.): Renaissance polyphony as a style (modal, imitative, even note flow).
-- **Galant schemas: Meyer, Prinner, Romanesca and others** (Open II galant): Stock opening and closing patterns of the 18th century, each a bass and melody pair.
-- **Rule of the octave and harmonising the scale with sequences** (Open II octave)
-- **Repeated phrase, compound and hybrid phrase-level forms** (Open III phrase)
-- **Sonata form: exposition, development, recapitulation, MC, EEC, ESC** (Open III sonata)
-- **Rondo: refrains, episodes, five-part and sonata rondo** (Open III rondo)
-- **Strophic and AABA forms; verse-chorus form** (Open III song)
-- **Scale degree 6 in the bass; the iii chord with 3 in the bass** (Open IV la)
-- **Chromatic modulation: enharmonic reinterpretation, equal divisions of the octave** (Open V modulation)
-- **The omnibus progression** (Open V omnibus)
-- **Neo-Riemannian transformations (P, L, R) and the Tonnetz** (Open V neoR)
-- **Twentieth-century rhythm: asymmetrical meter, ametric, changing meter, polymeter, metric modulation** (Open VIII rhythm)
-- **Pitch-class sets, normal order, prime form, interval-class vectors** (Open VIII sets)
-- **Pandiatonicism and scale collections: whole-tone, octatonic, hexatonic, acoustic** (Open VIII collections)
-- **Twelve-tone rows, operations, matrices, composing with a row** (Open IX twelve-tone)
-- **Composing a sonata** (Music Part I ch.4)
-- **Composing an aria (da capo and recitative)** (Music Part I ch.9)
-- **Synthetic scales (whole-tone, octatonic, others)** (Music Part II ch.11)
-- **Polytonality** (Music Part II ch.12)
-- **Nonfunctional tonality** (Music Part II ch.13)
-- **Composing with sets** (Music Part II ch.14)
-- **Dodecaphony (12-tone technique)** (Music Part II ch.15)
-- **Process music (minimalism)** (Music Part II ch.16)
-- **Aleatoric music** (Music Part II ch.17): Chance and indeterminate procedures; hard to notate for this app.
-- **Microtonality** (Music Part II ch.19): The score model has no microtones.
+
 
 ## Partial (an entry touches it, with something missing)
 - **Rhythmic patterns**: Missing: dotted and swung patterns, triplet patterns, anacrusis, rhythmic motifs as a device. (`rhythm.syncopation`, `rhythm.hemiola`, `rhythm.layering`)
 - **Dynamics and articulation**: Missing: articulation (staccato, legato, accent) as a technique and shaping phrases with dynamics. (`form.climax-and-dynamics`)
 - **Key relationships: parallel, closely and distantly related**: Missing: moving to the parallel key, distant key relationships. (`harmony.modulation-to-dominant`, `harmony.modulation-to-relative`, `harmony.borrowed-chord`)
-- **Other scales: chromatic, whole-tone, pentatonic**: Missing: whole-tone, octatonic, blues scale. (`melody.pentatonic`, `voice-leading.chromatic-line`)
 - **Rhythmic devices**: Missing: hocket as a named device, ties across the bar, rhythmic ostinato. (`rhythm.syncopation`, `rhythm.hemiola`, `rhythm.augmentation-diminution`, `rhythm.cross-rhythm`, `rhythm.complementary-rhythm`)
-- **Chord inversions and figured bass**: Missing: second inversion beyond the cadential, figured bass notation and realisation. (`harmony.first-inversion-chords`, `harmony.cadential-six-four`)
 - **Seventh chord inversions and figures**: Inversions are not treated separately. (`harmony.seventh-chords`)
-- **Voice leading with seventh chords**: Resolution of the seventh is mentioned; no dedicated voice-leading entry. (`harmony.seventh-chords`)
 - **Predominant function: IV and ii**: IV is not covered on its own. (`harmony.predominant-ii6`)
 - **The vi chord**: vi as a tonic substitute is not covered. (`harmony.cadence.deceptive`)
 - **Predominant seventh chords**: see entries (`harmony.seventh-chords`)
-- **Harmonic sequence**: Missing: ascending fifths, descending 5-6, ascending 5-6, descending thirds, parallel 6-3. (`harmony.circle-of-fifths`, `harmony.sequential-modulation`)
 - **Part writing of secondary dominants**: see entries (`harmony.secondary-dominant`)
 - **Tonicisation through secondary leading-tone chords**: see entries (`harmony.diminished-seventh`)
 - **Part writing of secondary leading-tone chords**: see entries (`harmony.diminished-seventh`)
-- **Modes**: Each mode (Dorian, Phrygian, Lydian, Mixolydian) and its characteristic notes could have its own entry. (`harmony.modal-writing`)
 - **Phrase relationships**: Missing: parallel versus contrasting period as separate entries, phrase group, double period. (`form.antecedent-consequent`, `form.sentence`, `form.phrase-extension-and-elision`)
-- **Common formal sections**: Missing: introduction, retransition, verse and refrain, strophic and through-composed. (`form.binary-and-ternary`, `form.transition`, `form.coda-and-endings`, `form.variation`)
 - **Balanced and rounded binary form**: see entries (`form.binary-and-ternary`)
 - **Two-part contrapuntal composition over a bass; invention**: No entry for the two-part invention or free two-part counterpoint. (`counterpoint.first-species`, `counterpoint.fifth-species`, `texture.imitation`)
-- **Common-tone diminished seventh chords**: see entries (`harmony.diminished-seventh`)
-- **Modulation to any key: pivot chord, common-tone and enharmonic**: Missing: pivot-chord modulation, direct and enharmonic modulation. (`harmony.sequential-modulation`, `harmony.modulation-to-dominant`, `harmony.modulation-to-relative`)
-- **Post-1900 chords: quartal, quintal, polychords, clusters, added-note chords**: Missing: quintal chords and polychords. (`harmony.quartal-chords`, `harmony.clusters-and-seconds`, `harmony.added-note-chords`)
 - **Ground bass and multiple harmonisations of a given bass**: Missing: harmonising one bass in several ways. (`texture.ground-bass`)
-- **Expansion and contraction of phrases**: Contraction (shortening a phrase) is not covered. (`form.phrase-extension-and-elision`)
-- **Formal sections: core and auxiliary (introduction, transition, retransition, closing, coda)**: Introduction and retransition missing. (`form.transition`, `form.coda-and-endings`)
+- **Galant schemas: Meyer, Prinner, Romanesca and others**: Prinner, Romanesca and Do-Re-Mi are written; the Meyer, Fonte, Monte and others need checking against a source before they are added. (`galant.prinner`, `galant.romanesca`, `galant.do-re-mi`)
 - **Binary form: rounded, simple, balanced**: The three binary types are not separated. (`form.binary-and-ternary`)
 - **Ternary form: simple and compound, contrasting B section**: see entries (`form.binary-and-ternary`)
 - **Strong predominants: ii6, IV, root position ii, ii7 and other predominant sevenths**: see entries (`harmony.predominant-ii6`, `harmony.seventh-chords`)
 - **Prolonging tonic: V6, inverted V7s, leading-tone chord, plagal motion**: see entries (`harmony.tonic-prolongation`, `harmony.cadence.plagal`)
-- **6/4 chords: cadential, passing, pedal, arpeggiated**: see entries (`harmony.cadential-six-four`)
-- **Tonicisation and extended tonicisation; modulation to closely related keys with pivot chords**: Pivot-chord technique missing. (`harmony.secondary-dominant`, `harmony.modulation-to-dominant`, `harmony.modulation-to-relative`)
-- **Common-tone chords (CTo7, CT+6) and harmonic elision**: Harmonic elision missing. (`harmony.diminished-seventh`)
-- **Chromatic sequences: descending fifths, 5-6 (ascending and descending), parallel 6/3**: 5-6 and parallel 6/3 missing. (`harmony.circle-of-fifths`)
-- **Altered and extended chords**: Altered dominants missing. (`harmony.dominant-ninth-thirteenth`, `harmony.jazz-extensions`)
-- **Diatonic and chromatic mediants**: Diatonic and doubly-chromatic mediants missing. (`harmony.chromatic-mediant`)
-- **Diatonic modes in the 20th century and globally**: see entries (`harmony.modal-writing`)
 - **Composing in binary forms**: see entries (`form.binary-and-ternary`)
 - **Composing in ternary forms**: see entries (`form.binary-and-ternary`)
-- **Composing a fugue**: Beyond the exposition: episodes, development, final entries. (`counterpoint.fugal-exposition`, `counterpoint.fugue-answer-and-countersubject`)
-- **Mass sonority (clusters, textures as masses)**: see entries (`harmony.clusters-and-seconds`)
+- **Aleatoric music**: Described, but chance procedures cannot be checked or fully notated by this app. (`style.aleatoric-music`)
+- **Microtonality**: Described, but the score model has no microtones, so it cannot be written or played here. (`style.microtonality`)
 - **Dissonance as colour: treatment, added-note chords, clusters, unprepared clashes**: Missing: dissonance by style (how strict), roughness, unprepared sevenths, polytonality. (`harmony.dissonance-treatment`, `harmony.added-note-chords`, `harmony.clusters-and-seconds`, `harmony.quartal-chords`)
 
 ## Detail
@@ -103,121 +43,121 @@ Which topics from public curricula the technique library covers, and what is mis
 
 | Ref | Topic | Status | Library entries | Missing |
 |---|---|---|---|---|
-| 1.6 | Simple and compound beat division | gap | - | Writing in compound time (6/8, 12/8) and its feel; triplet subdivision of the beat. |
+| 1.6 | Simple and compound beat division | covered | `rhythm.compound-time`, `rhythm.triplets` |  |
 | 1.8 | Rhythmic patterns | partial | `rhythm.syncopation`, `rhythm.hemiola`, `rhythm.layering` | Missing: dotted and swung patterns, triplet patterns, anacrusis, rhythmic motifs as a device. |
-| 1.9 | Tempo | gap | - | Tempo choice, rubato, ritardando and accelerando as expressive devices. |
+| 1.9 | Tempo | covered | `rhythm.tempo-and-rubato` |  |
 | 1.10 | Dynamics and articulation | partial | `form.climax-and-dynamics` | Missing: articulation (staccato, legato, accent) as a technique and shaping phrases with dynamics. |
 | 2.3 | Key relationships: parallel, closely and distantly related | partial | `harmony.modulation-to-dominant`, `harmony.modulation-to-relative`, `harmony.borrowed-chord` | Missing: moving to the parallel key, distant key relationships. |
-| 2.4 | Other scales: chromatic, whole-tone, pentatonic | partial | `melody.pentatonic`, `voice-leading.chromatic-line` | Missing: whole-tone, octatonic, blues scale. |
-| 2.8 | Timbre | gap | - | Choice of voices and registers for colour (choir and piano only for now). |
+| 2.4 | Other scales: chromatic, whole-tone, pentatonic | covered | `melody.pentatonic`, `melody.whole-tone`, `melody.octatonic`, `melody.blues-scale`, `voice-leading.chromatic-line` |  |
+| 2.8 | Timbre | covered | `choral.register-and-colour` |  |
 | 2.9 | Melodic features | covered | `melody.contour-and-climax`, `melody.stepwise-contour`, `melody.leading-tone-resolution` |  |
 | 2.10 | Melodic transposition | covered | `melody.sequence`, `melody.motif-transformation` |  |
 | 2.11 | Texture and texture types | covered | `texture.change-of-texture`, `texture.unison-to-harmony`, `choral.homophonic-chorale-texture`, `texture.voice-and-piano` |  |
 | 2.12 | Texture devices | covered | `texture.imitation`, `texture.ostinato`, `texture.drone`, `texture.countermelody`, `texture.call-and-response` |  |
 | 2.13 | Rhythmic devices | partial | `rhythm.syncopation`, `rhythm.hemiola`, `rhythm.augmentation-diminution`, `rhythm.cross-rhythm`, `rhythm.complementary-rhythm` | Missing: hocket as a named device, ties across the bar, rhythmic ostinato. |
-| 3.3 | Chord inversions and figured bass | partial | `harmony.first-inversion-chords`, `harmony.cadential-six-four` | Missing: second inversion beyond the cadential, figured bass notation and realisation. |
+| 3.3 | Chord inversions and figured bass | covered | `harmony.first-inversion-chords`, `harmony.figured-bass`, `harmony.six-four-chords` |  |
 | 3.4 | Seventh chords | covered | `harmony.seventh-chords` |  |
 | 3.5 | Seventh chord inversions and figures | partial | `harmony.seventh-chords` | Inversions are not treated separately. |
 | 4.1 | Soprano-bass counterpoint | covered | `counterpoint.first-species`, `voice-leading.contrary-motion`, `melody.bass-line-in-steps` |  |
 | 4.2 | SATB voice leading | covered | `voice-leading.avoid-parallel-perfects`, `voice-leading.spacing-and-range`, `voice-leading.common-tones`, `voice-leading.hidden-perfects` |  |
 | 4.3 | Harmonic progression, functional harmony and cadences | covered | `harmony.cadence.authentic`, `harmony.cadence.half`, `harmony.cadence.plagal`, `harmony.cadence.deceptive`, `harmony.tonic-prolongation`, `harmony.circle-of-fifths` |  |
-| 4.4 | Voice leading with seventh chords | partial | `harmony.seventh-chords` | Resolution of the seventh is mentioned; no dedicated voice-leading entry. |
-| 4.5 | Voice leading with seventh chords in inversions | gap | - |  |
+| 4.4 | Voice leading with seventh chords | covered | `voice-leading.seventh-chord-inversions`, `harmony.seventh-chords` |  |
+| 4.5 | Voice leading with seventh chords in inversions | covered | `voice-leading.seventh-chord-inversions`, `harmony.seventh-chords` |  |
 | 5.1 | Predominant function: IV and ii | partial | `harmony.predominant-ii6` | IV is not covered on its own. |
 | 5.2 | The vi chord | partial | `harmony.cadence.deceptive` | vi as a tonic substitute is not covered. |
 | 5.3 | Predominant seventh chords | partial | `harmony.seventh-chords` |  |
-| 5.4 | The iii chord | gap | - |  |
+| 5.4 | The iii chord | covered | `harmony.mediant-iii-chord` |  |
 | 5.5 | Cadences and predominant function | covered | `harmony.cadence.authentic`, `harmony.predominant-ii6` |  |
 | 5.6 | Cadential 6-4 | covered | `harmony.cadential-six-four` |  |
-| 5.7 | Additional 6-4 chords (passing, pedal, arpeggiated) | gap | - |  |
+| 5.7 | Additional 6-4 chords (passing, pedal, arpeggiated) | covered | `harmony.six-four-chords` |  |
 | 6.1 | Passing and neighbour tones (identify) | covered | `melody.passing-tones`, `melody.neighbour-tones` |  |
 | 6.2 | Passing and neighbour tones (write) | covered | `melody.passing-tones`, `melody.neighbour-tones`, `melody.embellishment-and-diminution` |  |
 | 6.3 | Anticipation, escape tone, appoggiatura, pedal | covered | `melody.anticipation`, `melody.escape-tone-cambiata`, `melody.appoggiatura`, `harmony.pedal-point` |  |
 | 6.4 | Suspensions and retardations | covered | `suspension.4-3`, `suspension.7-6`, `suspension.9-8`, `suspension.chain`, `suspension.retardation` |  |
 | 6.5 | Motive and motivic transformation | covered | `melody.motif-development`, `melody.motif-transformation`, `melody.fragmentation` |  |
 | 6.6 | Melodic sequence | covered | `melody.sequence` |  |
-| 6.7 | Harmonic sequence | partial | `harmony.circle-of-fifths`, `harmony.sequential-modulation` | Missing: ascending fifths, descending 5-6, ascending 5-6, descending thirds, parallel 6-3. |
+| 6.7 | Harmonic sequence | covered | `harmony.circle-of-fifths`, `harmony.sequence-5-6`, `harmony.sequence-ascending-fifths`, `harmony.sequence-parallel-63`, `harmony.sequential-modulation` |  |
 | 7.1 | Tonicisation through secondary dominants | covered | `harmony.secondary-dominant` |  |
 | 7.2 | Part writing of secondary dominants | partial | `harmony.secondary-dominant` |  |
 | 7.3 | Tonicisation through secondary leading-tone chords | partial | `harmony.diminished-seventh` |  |
 | 7.4 | Part writing of secondary leading-tone chords | partial | `harmony.diminished-seventh` |  |
-| 8.1 | Modes | partial | `harmony.modal-writing` | Each mode (Dorian, Phrygian, Lydian, Mixolydian) and its characteristic notes could have its own entry. |
+| 8.1 | Modes | covered | `harmony.modal-writing`, `harmony.mode-dorian`, `harmony.mode-phrygian`, `harmony.mode-lydian`, `harmony.mode-mixolydian` |  |
 | 8.2 | Phrase relationships | partial | `form.antecedent-consequent`, `form.sentence`, `form.phrase-extension-and-elision` | Missing: parallel versus contrasting period as separate entries, phrase group, double period. |
-| 8.3 | Common formal sections | partial | `form.binary-and-ternary`, `form.transition`, `form.coda-and-endings`, `form.variation` | Missing: introduction, retransition, verse and refrain, strophic and through-composed. |
+| 8.3 | Common formal sections | covered | `form.transition`, `form.coda-and-endings`, `form.introduction-retransition`, `form.song-forms`, `form.variation` |  |
 
 ### Royal Conservatory advanced theory
 
 | Ref | Topic | Status | Library entries | Missing |
 |---|---|---|---|---|
-| L9 genres | Dance types: sarabande, gigue, minuet, bourree, gavotte | gap | - | Rhythm and phrase profile of each dance. |
+| L9 genres | Dance types: sarabande, gigue, minuet, bourree, gavotte | covered | `style.dance-types` |  |
 | L9 form | Balanced and rounded binary form | partial | `form.binary-and-ternary` |  |
 | L9 counterpoint | Two-part contrapuntal composition over a bass; invention | partial | `counterpoint.first-species`, `counterpoint.fifth-species`, `texture.imitation` | No entry for the two-part invention or free two-part counterpoint. |
 | L10 harmony | Dominant 9th and 13th chords | covered | `harmony.dominant-ninth-thirteenth`, `harmony.jazz-extensions` |  |
-| L10 harmony | Chords from the melodic minor scale | gap | - |  |
-| L10 procedures | Descending and ascending 5-6 sequences | gap | - |  |
-| L10 procedures | Ascending fifths sequence | gap | - |  |
-| L10 form | Sonata form: exposition, bridge, development, dominant preparation, recapitulation, coda | gap | - |  |
-| L10 form | Compound ternary form | gap | - |  |
-| L10 form | Five-part rondo and sonata-rondo | gap | - |  |
+| L10 harmony | Chords from the melodic minor scale | covered | `harmony.melodic-minor-chords` |  |
+| L10 procedures | Descending and ascending 5-6 sequences | covered | `harmony.sequence-5-6` |  |
+| L10 procedures | Ascending fifths sequence | covered | `harmony.sequence-ascending-fifths` |  |
+| L10 form | Sonata form: exposition, bridge, development, dominant preparation, recapitulation, coda | covered | `form.sonata` |  |
+| L10 form | Compound ternary form | covered | `form.compound-ternary` |  |
+| L10 form | Five-part rondo and sonata-rondo | covered | `form.rondo` |  |
 | L10 fugue | Fugal exposition: subject, tonal and real answer, countersubject | covered | `counterpoint.fugal-exposition`, `counterpoint.fugue-answer-and-countersubject` |  |
 | L10 fugue | Stretto and invertible counterpoint | covered | `counterpoint.stretto`, `counterpoint.invertible` |  |
-| ARCT fugue | Redundant entry, link or codetta, episode, counter-exposition | gap | - |  |
+| ARCT fugue | Redundant entry, link or codetta, episode, counter-exposition | covered | `counterpoint.fugue-beyond-exposition` |  |
 | ARCT harmony | Neapolitan chord | covered | `harmony.neapolitan-sixth` |  |
 | ARCT harmony | Augmented sixth chords (Italian, French, German) | covered | `harmony.augmented-sixth` |  |
-| ARCT harmony | Common-tone diminished seventh chords | partial | `harmony.diminished-seventh` |  |
-| ARCT harmony | Altered dominants (flat 9, flat 13) | gap | - |  |
+| ARCT harmony | Common-tone diminished seventh chords | covered | `harmony.diminished-seventh`, `harmony.harmonic-elision` |  |
+| ARCT harmony | Altered dominants (flat 9, flat 13) | covered | `harmony.altered-dominant`, `harmony.dominant-ninth-thirteenth`, `harmony.jazz-extensions` |  |
 | ARCT harmony | Chords from modal mixture | covered | `harmony.borrowed-chord` |  |
-| ARCT harmony | Modulation to any key: pivot chord, common-tone and enharmonic | partial | `harmony.sequential-modulation`, `harmony.modulation-to-dominant`, `harmony.modulation-to-relative` | Missing: pivot-chord modulation, direct and enharmonic modulation. |
-| ARCT harmony | Figured bass realisation | gap | - |  |
+| ARCT harmony | Modulation to any key: pivot chord, common-tone and enharmonic | covered | `harmony.pivot-chord-modulation`, `harmony.chromatic-modulation`, `harmony.sequential-modulation` |  |
+| ARCT harmony | Figured bass realisation | covered | `harmony.figured-bass` |  |
 | ARCT harmony | Chorale harmonisation in the style of Bach | covered | `harmony.harmonise-chorale-melody`, `choral.homophonic-chorale-texture` |  |
 | ARCT analysis | Fugue devices: inversion, augmentation, diminution | covered | `rhythm.augmentation-diminution`, `melody.motif-transformation` |  |
-| ARCT analysis | 19th-century art song structure: strophic, modified strophic, through-composed | gap | - | Related: text and music (choral.text-painting). |
-| ARCT analysis | Post-1900 scales: whole-tone, octatonic, blues, modes | gap | - |  |
-| ARCT analysis | Post-1900 chords: quartal, quintal, polychords, clusters, added-note chords | partial | `harmony.quartal-chords`, `harmony.clusters-and-seconds`, `harmony.added-note-chords` | Missing: quintal chords and polychords. |
+| ARCT analysis | 19th-century art song structure: strophic, modified strophic, through-composed | covered | `form.song-forms` |  |
+| ARCT analysis | Post-1900 scales: whole-tone, octatonic, blues, modes | covered | `melody.whole-tone`, `melody.octatonic`, `melody.blues-scale`, `melody.hexatonic-and-acoustic`, `harmony.pandiatonicism` |  |
+| ARCT analysis | Post-1900 chords: quartal, quintal, polychords, clusters, added-note chords | covered | `harmony.quartal-chords`, `harmony.clusters-and-seconds`, `harmony.added-note-chords`, `harmony.polytonality` |  |
 | ARCT analysis | Post-1900 procedures: ostinato, imitation, pedal | covered | `texture.ostinato`, `texture.imitation`, `harmony.pedal-point` |  |
-| ARCT analysis | Non-tonal organisation: transposition, inversion, retrograde, twelve-tone rows | gap | - |  |
+| ARCT analysis | Non-tonal organisation: transposition, inversion, retrograde, twelve-tone rows | covered | `style.twelve-tone`, `harmony.pitch-class-sets` |  |
 
 ### Open Music Theory
 
 | Ref | Topic | Status | Library entries | Missing |
 |---|---|---|---|---|
 | II species | Species counterpoint, first to fifth species | covered | `counterpoint.first-species`, `counterpoint.second-species`, `counterpoint.third-species`, `counterpoint.fourth-species`, `counterpoint.fifth-species` |  |
-| II 16th c. | 16th-century contrapuntal style: imitation, melody, rhythm, text setting, texture, harmony | gap | - | Renaissance polyphony as a style (modal, imitative, even note flow). |
+| II 16th c. | 16th-century contrapuntal style: imitation, melody, rhythm, text setting, texture, harmony | covered | `style.renaissance-polyphony` |  |
 | II fugue | High Baroque fugal exposition: subject, answer, countersubject, free counterpoint, links | covered | `counterpoint.fugal-exposition`, `counterpoint.fugue-answer-and-countersubject` |  |
 | II ground | Ground bass and multiple harmonisations of a given bass | partial | `texture.ground-bass` | Missing: harmonising one bass in several ways. |
-| II galant | Galant schemas: Meyer, Prinner, Romanesca and others | gap | - | Stock opening and closing patterns of the 18th century, each a bass and melody pair. |
-| II octave | Rule of the octave and harmonising the scale with sequences | gap | - |  |
+| II galant | Galant schemas: Meyer, Prinner, Romanesca and others | partial | `galant.prinner`, `galant.romanesca`, `galant.do-re-mi` | Prinner, Romanesca and Do-Re-Mi are written; the Meyer, Fonte, Monte and others need checking against a source before they are added. |
+| II octave | Rule of the octave and harmonising the scale with sequences | covered | `harmony.rule-of-the-octave`, `harmony.sequence-5-6` |  |
 | III phrase | Phrase archetypes: sentence and period | covered | `form.sentence`, `form.antecedent-consequent` |  |
-| III phrase | Repeated phrase, compound and hybrid phrase-level forms | gap | - |  |
-| III expansion | Expansion and contraction of phrases | partial | `form.phrase-extension-and-elision` | Contraction (shortening a phrase) is not covered. |
-| III sections | Formal sections: core and auxiliary (introduction, transition, retransition, closing, coda) | partial | `form.transition`, `form.coda-and-endings` | Introduction and retransition missing. |
+| III phrase | Repeated phrase, compound and hybrid phrase-level forms | covered | `form.phrase-hybrids` |  |
+| III expansion | Expansion and contraction of phrases | covered | `form.phrase-extension-and-elision`, `form.phrase-contraction` |  |
+| III sections | Formal sections: core and auxiliary (introduction, transition, retransition, closing, coda) | covered | `form.transition`, `form.coda-and-endings`, `form.introduction-retransition`, `form.song-forms`, `form.variation` |  |
 | III binary | Binary form: rounded, simple, balanced | partial | `form.binary-and-ternary` | The three binary types are not separated. |
 | III ternary | Ternary form: simple and compound, contrasting B section | partial | `form.binary-and-ternary` |  |
-| III sonata | Sonata form: exposition, development, recapitulation, MC, EEC, ESC | gap | - |  |
-| III rondo | Rondo: refrains, episodes, five-part and sonata rondo | gap | - |  |
-| III song | Strophic and AABA forms; verse-chorus form | gap | - |  |
+| III sonata | Sonata form: exposition, development, recapitulation, MC, EEC, ESC | covered | `form.sonata` |  |
+| III rondo | Rondo: refrains, episodes, five-part and sonata rondo | covered | `form.rondo` |  |
+| III song | Strophic and AABA forms; verse-chorus form | covered | `form.song-forms` |  |
 | IV cadences | Authentic and half cadences, cadential strength, imperfect authentic | covered | `harmony.cadence.authentic`, `harmony.cadence.half` |  |
 | IV predom | Strong predominants: ii6, IV, root position ii, ii7 and other predominant sevenths | partial | `harmony.predominant-ii6`, `harmony.seventh-chords` |  |
 | IV tonic | Prolonging tonic: V6, inverted V7s, leading-tone chord, plagal motion | partial | `harmony.tonic-prolongation`, `harmony.cadence.plagal` |  |
-| IV 6/4 | 6/4 chords: cadential, passing, pedal, arpeggiated | partial | `harmony.cadential-six-four` |  |
-| IV la | Scale degree 6 in the bass; the iii chord with 3 in the bass | gap | - |  |
-| IV tonic. | Tonicisation and extended tonicisation; modulation to closely related keys with pivot chords | partial | `harmony.secondary-dominant`, `harmony.modulation-to-dominant`, `harmony.modulation-to-relative` | Pivot-chord technique missing. |
+| IV 6/4 | 6/4 chords: cadential, passing, pedal, arpeggiated | covered | `harmony.cadential-six-four`, `harmony.six-four-chords` |  |
+| IV la | Scale degree 6 in the bass; the iii chord with 3 in the bass | covered | `harmony.six-in-the-bass`, `harmony.mediant-iii-chord` |  |
+| IV tonic. | Tonicisation and extended tonicisation; modulation to closely related keys with pivot chords | covered | `harmony.secondary-dominant`, `harmony.pivot-chord-modulation`, `harmony.modulation-to-dominant`, `harmony.modulation-to-relative` |  |
 | V mixture | Modal mixture and the Picardy third | covered | `harmony.borrowed-chord`, `harmony.picardy-third` |  |
 | V chords | Neapolitan sixth; augmented sixth chords | covered | `harmony.neapolitan-sixth`, `harmony.augmented-sixth` |  |
-| V ct | Common-tone chords (CTo7, CT+6) and harmonic elision | partial | `harmony.diminished-seventh` | Harmonic elision missing. |
-| V modulation | Chromatic modulation: enharmonic reinterpretation, equal divisions of the octave | gap | - |  |
-| V sequences | Chromatic sequences: descending fifths, 5-6 (ascending and descending), parallel 6/3 | partial | `harmony.circle-of-fifths` | 5-6 and parallel 6/3 missing. |
-| V omnibus | The omnibus progression | gap | - |  |
-| V altered | Altered and extended chords | partial | `harmony.dominant-ninth-thirteenth`, `harmony.jazz-extensions` | Altered dominants missing. |
-| V neoR | Neo-Riemannian transformations (P, L, R) and the Tonnetz | gap | - |  |
-| V mediants | Diatonic and chromatic mediants | partial | `harmony.chromatic-mediant` | Diatonic and doubly-chromatic mediants missing. |
-| VI jazz | Jazz: swing, chord symbols, voicings, ii-V-I, substitutions, chord-scale theory, blues | parked | `harmony.jazz-extensions` | Parked on purpose (a large area). |
-| VII pop | Popular music: rhythm and meter, forms, texture layers, harmonic schemas | parked | - | Parked for now. |
-| VIII rhythm | Twentieth-century rhythm: asymmetrical meter, ametric, changing meter, polymeter, metric modulation | gap | - |  |
-| VIII sets | Pitch-class sets, normal order, prime form, interval-class vectors | gap | - |  |
-| VIII collections | Pandiatonicism and scale collections: whole-tone, octatonic, hexatonic, acoustic | gap | - |  |
-| VIII modes | Diatonic modes in the 20th century and globally | partial | `harmony.modal-writing` |  |
-| IX twelve-tone | Twelve-tone rows, operations, matrices, composing with a row | gap | - |  |
+| V ct | Common-tone chords (CTo7, CT+6) and harmonic elision | covered | `harmony.diminished-seventh`, `harmony.harmonic-elision` |  |
+| V modulation | Chromatic modulation: enharmonic reinterpretation, equal divisions of the octave | covered | `harmony.chromatic-modulation`, `harmony.pivot-chord-modulation` |  |
+| V sequences | Chromatic sequences: descending fifths, 5-6 (ascending and descending), parallel 6/3 | covered | `harmony.circle-of-fifths`, `harmony.sequence-5-6`, `harmony.sequence-parallel-63`, `harmony.sequence-ascending-fifths` |  |
+| V omnibus | The omnibus progression | covered | `harmony.omnibus` |  |
+| V altered | Altered and extended chords | covered | `harmony.altered-dominant`, `harmony.dominant-ninth-thirteenth`, `harmony.jazz-extensions` |  |
+| V neoR | Neo-Riemannian transformations (P, L, R) and the Tonnetz | covered | `harmony.neo-riemannian` |  |
+| V mediants | Diatonic and chromatic mediants | covered | `harmony.chromatic-mediant`, `harmony.diatonic-mediants` |  |
+| VI jazz | Jazz: swing, chord symbols, voicings, ii-V-I, substitutions, chord-scale theory, blues | covered | `jazz.swing-rhythm`, `jazz.chord-symbols-and-extensions`, `jazz.voicings`, `jazz.ii-v-i`, `jazz.turnarounds`, `jazz.substitutions`, `jazz.chord-scale-theory`, `jazz.blues-12-bar`, `melody.blues-scale` |  |
+| VII pop | Popular music: rhythm and meter, forms, texture layers, harmonic schemas | covered | `pop.rhythm-backbeat-tresillo`, `pop.melody-and-phrasing`, `pop.texture-layers`, `pop.schemas-blues-based`, `pop.schemas-four-chord`, `pop.schemas-classical-and-modal`, `pop.fragile-and-absent-tonic`, `form.song-forms` |  |
+| VIII rhythm | Twentieth-century rhythm: asymmetrical meter, ametric, changing meter, polymeter, metric modulation | covered | `rhythm.asymmetric-meter`, `rhythm.changing-meter`, `rhythm.polymeter`, `rhythm.ametric-music`, `texture.ostinato` |  |
+| VIII sets | Pitch-class sets, normal order, prime form, interval-class vectors | covered | `style.twelve-tone`, `harmony.pitch-class-sets` |  |
+| VIII collections | Pandiatonicism and scale collections: whole-tone, octatonic, hexatonic, acoustic | covered | `melody.whole-tone`, `melody.octatonic`, `melody.blues-scale`, `melody.hexatonic-and-acoustic`, `harmony.pandiatonicism` |  |
+| VIII modes | Diatonic modes in the 20th century and globally | covered | `harmony.modal-writing`, `harmony.mode-dorian`, `harmony.mode-phrygian`, `harmony.mode-lydian`, `harmony.mode-mixolydian` |  |
+| IX twelve-tone | Twelve-tone rows, operations, matrices, composing with a row | covered | `style.twelve-tone`, `harmony.pitch-class-sets` |  |
 | X orch | Orchestration: combinations, color changes, transcription from piano | parked | - | Beyond choir and piano. |
 
 ### Music Composition & Theory (Rubin)
@@ -227,22 +167,22 @@ Which topics from public curricula the technique library covers, and what is mis
 | Part I ch.1 | Composing a basso ostinato | covered | `texture.ground-bass`, `texture.ostinato` |  |
 | Part I ch.2 | Composing in binary forms | partial | `form.binary-and-ternary` |  |
 | Part I ch.3 | Composing in ternary forms | partial | `form.binary-and-ternary` |  |
-| Part I ch.4 | Composing a sonata | gap | - |  |
+| Part I ch.4 | Composing a sonata | covered | `form.sonata` |  |
 | Part I ch.5 | Composing canons | covered | `counterpoint.canon`, `counterpoint.stretto` |  |
-| Part I ch.6 | Composing a fugue | partial | `counterpoint.fugal-exposition`, `counterpoint.fugue-answer-and-countersubject` | Beyond the exposition: episodes, development, final entries. |
+| Part I ch.6 | Composing a fugue | covered | `counterpoint.fugal-exposition`, `counterpoint.fugue-answer-and-countersubject`, `counterpoint.fugue-beyond-exposition` |  |
 | Part I ch.7 | Composing chorale settings | covered | `harmony.harmonise-chorale-melody`, `choral.homophonic-chorale-texture` |  |
 | Part I ch.8 | Composing a theme and variations | covered | `form.variation` |  |
-| Part I ch.9 | Composing an aria (da capo and recitative) | gap | - |  |
+| Part I ch.9 | Composing an aria (da capo and recitative) | covered | `form.aria` |  |
 | Part II ch.10 | Quartal harmony | covered | `harmony.quartal-chords` |  |
-| Part II ch.11 | Synthetic scales (whole-tone, octatonic, others) | gap | - |  |
-| Part II ch.12 | Polytonality | gap | - |  |
-| Part II ch.13 | Nonfunctional tonality | gap | - |  |
-| Part II ch.14 | Composing with sets | gap | - |  |
-| Part II ch.15 | Dodecaphony (12-tone technique) | gap | - |  |
-| Part II ch.16 | Process music (minimalism) | gap | - |  |
-| Part II ch.17 | Aleatoric music | gap | - | Chance and indeterminate procedures; hard to notate for this app. |
-| Part II ch.18 | Mass sonority (clusters, textures as masses) | partial | `harmony.clusters-and-seconds` |  |
-| Part II ch.19 | Microtonality | gap | - | The score model has no microtones. |
+| Part II ch.11 | Synthetic scales (whole-tone, octatonic, others) | covered | `melody.whole-tone`, `melody.octatonic`, `melody.blues-scale`, `melody.hexatonic-and-acoustic`, `harmony.pandiatonicism` |  |
+| Part II ch.12 | Polytonality | covered | `harmony.polytonality` |  |
+| Part II ch.13 | Nonfunctional tonality | covered | `harmony.nonfunctional-tonality` |  |
+| Part II ch.14 | Composing with sets | covered | `style.twelve-tone`, `harmony.pitch-class-sets` |  |
+| Part II ch.15 | Dodecaphony (12-tone technique) | covered | `style.twelve-tone`, `harmony.pitch-class-sets` |  |
+| Part II ch.16 | Process music (minimalism) | covered | `style.minimalism-process-music` |  |
+| Part II ch.17 | Aleatoric music | partial | `style.aleatoric-music` | Described, but chance procedures cannot be checked or fully notated by this app. |
+| Part II ch.18 | Mass sonority (clusters, textures as masses) | covered | `harmony.clusters-and-seconds` |  |
+| Part II ch.19 | Microtonality | partial | `style.microtonality` | Described, but the score model has no microtones, so it cannot be written or played here. |
 | Part III ch.20 | Techniques of orchestration | parked | - | Beyond choir and piano. |
 
 ### Found by listening

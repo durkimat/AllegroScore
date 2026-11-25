@@ -1,0 +1,64 @@
+{
+  "id": "jazz.voicings",
+  "version": 1,
+  "name": "Jazz voicings and smooth voice leading",
+  "category": "harmony",
+  "summary": "Choosing which notes of a chord to play and in what order, omitting some and moving each voice by the smallest step.",
+  "description": "A jazz voicing picks the important notes of a chord (the third and the seventh above all) and leaves out the less important ones (often the root and the fifth, which the bass supplies). Voicings are chosen so each voice moves by step or stays still from one chord to the next. Spread (open) voicings sound spacious, close ones dense. Rootless voicings leave the root to the bass. The guidelines serve smoothness, not rules.",
+  "whenToUse": "To voice jazz chords on piano or for a vocal group.",
+  "howToApply": [
+    "Choose the third and seventh of each chord as the core of the voicing.",
+    "Add extensions (ninth, thirteenth) on top.",
+    "Leave out the root and fifth when a bass is present.",
+    "Move each voice by step or hold it to the next chord.",
+    "Check the top voice forms a pleasing melody."
+  ],
+  "impact": "Smooth, rich chords with little motion.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "jazz"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "jazz.chord-symbols-and-extensions"
+  ],
+  "related": [
+    "jazz.chord-symbols-and-extensions",
+    "voice-leading.common-tones"
+  ],
+  "tags": [
+    "voicings"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

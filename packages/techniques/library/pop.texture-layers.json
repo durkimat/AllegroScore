@@ -1,0 +1,63 @@
+{
+  "id": "pop.texture-layers",
+  "version": 1,
+  "name": "Pop texture: the layers of an arrangement",
+  "category": "texture",
+  "summary": "A pop arrangement has layers: the beat, the bass, the melody, the harmony and a novelty layer.",
+  "description": "A pop texture is built from layers. The explicit beat layer (drums, claps), the functional bass layer (bass line, lower harmony), the melodic layer (the lead, the vocal), the harmonic filler layer (pads, rhythm guitar, piano chords), and a novelty layer (a hook or a sound that appears occasionally). Entering and removing layers shapes a song from verse to chorus. A choir can take any layer.",
+  "whenToUse": "To arrange a pop song or to plan build and release in a song.",
+  "howToApply": [
+    "List the five layers.",
+    "Assign each to instruments or voices.",
+    "Start thin (beat and bass) and add layers for the chorus.",
+    "Strip layers back for a breakdown.",
+    "Add the novelty layer sparingly."
+  ],
+  "impact": "A song that builds and breathes.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "pop"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "texture.change-of-texture",
+    "texture.cumulative-entry",
+    "rhythm.layering"
+  ],
+  "tags": [
+    "texture-layers"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

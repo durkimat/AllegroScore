@@ -1,0 +1,64 @@
+{
+  "id": "harmony.pandiatonicism",
+  "version": 1,
+  "name": "Pandiatonicism",
+  "category": "harmony",
+  "summary": "Using all the notes of one diatonic scale freely, without the usual rules of chord function.",
+  "description": "Pandiatonic writing keeps to the seven notes of a single key but treats them as equal, with no leading-tone pull and no required chord progressions. Chords can be made of any combination of the scale notes, and parts move freely among them. The result is bright, clean and open, as in Copland and Stravinsky. A clear tonic and a steady rhythm keep it grounded.",
+  "whenToUse": "For a bright, open, American-sounding or neoclassical texture.",
+  "howToApply": [
+    "Choose a key and use only its notes.",
+    "Build chords from any combination of the scale tones.",
+    "Keep a clear tonic by repetition and a steady bass.",
+    "Let the parts move stepwise and in contrary motion.",
+    "End on an open chord of the key."
+  ],
+  "impact": "Bright, open clarity.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "20th-century"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.added-note-chords"
+  ],
+  "related": [
+    "harmony.clusters-and-seconds",
+    "harmony.quartal-chords"
+  ],
+  "tags": [
+    "pandiatonicism"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "harmony.rule-of-the-octave",
+  "version": 1,
+  "name": "The rule of the octave",
+  "category": "harmony",
+  "summary": "A standard way to harmonise a bass scale, giving each scale degree a chord, rising and falling.",
+  "description": "The rule of the octave is a formula, used in the Baroque and Galant periods, that assigns a chord to each degree of a scale in the bass. In its simplest form, tonic gets a root-position triad, the second degree a 6/5 or first-inversion chord, the third a first-inversion chord, the fourth a 6/5 or root position, and so on. It gave performers a quick way to improvise an accompaniment over a bass line, and it is the source of many sequence patterns. Harmonising a bass scale with sequences extends it.",
+  "whenToUse": "To harmonise a stepwise bass line quickly, or as a model for a sequential accompaniment.",
+  "howToApply": [
+    "Write or choose a bass line that moves by step, up and down a scale.",
+    "Assign each bass note its standard chord from the rule (root position on one, four and five; first inversion on the other steps).",
+    "Keep the upper voices moving smoothly with common tones.",
+    "Check for parallel fifths and octaves.",
+    "Vary with a sequence so the rule is heard as a pattern, not a list."
+  ],
+  "impact": "A ready-made, idiomatic harmonisation for a stepwise bass.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "baroque",
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.first-inversion-chords"
+  ],
+  "related": [
+    "harmony.sequence-5-6",
+    "melody.bass-line-in-steps"
+  ],
+  "tags": [
+    "rule-of-the-octave"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "rhythm.tempo-and-rubato",
+  "version": 1,
+  "name": "Tempo, rubato and expressive timing",
+  "category": "rhythm",
+  "summary": "Choosing the speed of a piece and bending it: slowing at cadences, pressing forward in climbs, pausing on a high point.",
+  "description": "The tempo of a piece sets its character. Within it, small flexibilities (rubato) bring phrases to life: slowing toward a cadence, pressing forward through a rising line, pausing on a held chord (a fermata), or marking a tempo change (ritardando, accelerando, a tempo). Over-use sounds sentimental; none sounds mechanical. The marks go in the score where a conductor or performer will see them.",
+  "whenToUse": "When writing or editing any score, especially at cadences, climaxes and section changes.",
+  "howToApply": [
+    "Choose a tempo that suits the mood and the fastest notes.",
+    "Mark a slight slowing at the end of long phrases and the final cadence.",
+    "Mark a pause (fermata) on a point of rest.",
+    "Mark a return to the tempo after a slowing.",
+    "Avoid changing tempo more than once or twice per phrase."
+  ],
+  "impact": "Breath and shape: the music seems to be played, not computed.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "form.climax-and-dynamics",
+    "rhythm.rests-and-silence"
+  ],
+  "tags": [
+    "tempo-and-rubato"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

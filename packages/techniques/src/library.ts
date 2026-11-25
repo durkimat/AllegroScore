@@ -7,6 +7,7 @@ import e_choralEnglishProsody from '../library/choral.english-prosody.json';
 import e_choralHomophonicChoraleTexture from '../library/choral.homophonic-chorale-texture.json';
 import e_choralLatinProsody from '../library/choral.latin-prosody.json';
 import e_choralMelisma from '../library/choral.melisma.json';
+import e_choralRegisterAndColour from '../library/choral.register-and-colour.json';
 import e_choralTextPainting from '../library/choral.text-painting.json';
 import e_choralVowelsAndHighNotes from '../library/choral.vowels-and-high-notes.json';
 import e_choralWordSetting from '../library/choral.word-setting.json';
@@ -16,19 +17,33 @@ import e_counterpointFirstSpecies from '../library/counterpoint.first-species.js
 import e_counterpointFourthSpecies from '../library/counterpoint.fourth-species.json';
 import e_counterpointFugalExposition from '../library/counterpoint.fugal-exposition.json';
 import e_counterpointFugueAnswerAndCountersubject from '../library/counterpoint.fugue-answer-and-countersubject.json';
+import e_counterpointFugueBeyondExposition from '../library/counterpoint.fugue-beyond-exposition.json';
+import e_counterpointInvention from '../library/counterpoint.invention.json';
 import e_counterpointInvertible from '../library/counterpoint.invertible.json';
 import e_counterpointSecondSpecies from '../library/counterpoint.second-species.json';
 import e_counterpointStretto from '../library/counterpoint.stretto.json';
 import e_counterpointThirdSpecies from '../library/counterpoint.third-species.json';
 import e_formAntecedentConsequent from '../library/form.antecedent-consequent.json';
+import e_formAria from '../library/form.aria.json';
 import e_formBinaryAndTernary from '../library/form.binary-and-ternary.json';
 import e_formClimaxAndDynamics from '../library/form.climax-and-dynamics.json';
 import e_formCodaAndEndings from '../library/form.coda-and-endings.json';
+import e_formCompoundTernary from '../library/form.compound-ternary.json';
+import e_formIntroductionRetransition from '../library/form.introduction-retransition.json';
+import e_formPhraseContraction from '../library/form.phrase-contraction.json';
 import e_formPhraseExtensionAndElision from '../library/form.phrase-extension-and-elision.json';
+import e_formPhraseHybrids from '../library/form.phrase-hybrids.json';
+import e_formRondo from '../library/form.rondo.json';
 import e_formSentence from '../library/form.sentence.json';
+import e_formSonata from '../library/form.sonata.json';
+import e_formSongForms from '../library/form.song-forms.json';
 import e_formTransition from '../library/form.transition.json';
 import e_formVariation from '../library/form.variation.json';
+import e_galantDoReMi from '../library/galant.do-re-mi.json';
+import e_galantPrinner from '../library/galant.prinner.json';
+import e_galantRomanesca from '../library/galant.romanesca.json';
 import e_harmonyAddedNoteChords from '../library/harmony.added-note-chords.json';
+import e_harmonyAlteredDominant from '../library/harmony.altered-dominant.json';
 import e_harmonyAugmentedSixth from '../library/harmony.augmented-sixth.json';
 import e_harmonyBorrowedChord from '../library/harmony.borrowed-chord.json';
 import e_harmonyCadenceAuthentic from '../library/harmony.cadence.authentic.json';
@@ -37,62 +52,116 @@ import e_harmonyCadenceHalf from '../library/harmony.cadence.half.json';
 import e_harmonyCadencePlagal from '../library/harmony.cadence.plagal.json';
 import e_harmonyCadentialSixFour from '../library/harmony.cadential-six-four.json';
 import e_harmonyChromaticMediant from '../library/harmony.chromatic-mediant.json';
+import e_harmonyChromaticModulation from '../library/harmony.chromatic-modulation.json';
 import e_harmonyCircleOfFifths from '../library/harmony.circle-of-fifths.json';
 import e_harmonyClustersAndSeconds from '../library/harmony.clusters-and-seconds.json';
+import e_harmonyDiatonicMediants from '../library/harmony.diatonic-mediants.json';
 import e_harmonyDiminishedSeventh from '../library/harmony.diminished-seventh.json';
 import e_harmonyDissonanceTreatment from '../library/harmony.dissonance-treatment.json';
 import e_harmonyDominantNinthThirteenth from '../library/harmony.dominant-ninth-thirteenth.json';
+import e_harmonyFiguredBass from '../library/harmony.figured-bass.json';
 import e_harmonyFirstInversionChords from '../library/harmony.first-inversion-chords.json';
+import e_harmonyHarmonicElision from '../library/harmony.harmonic-elision.json';
 import e_harmonyHarmoniseChoraleMelody from '../library/harmony.harmonise-chorale-melody.json';
 import e_harmonyJazzExtensions from '../library/harmony.jazz-extensions.json';
+import e_harmonyMediantIiiChord from '../library/harmony.mediant-iii-chord.json';
+import e_harmonyMelodicMinorChords from '../library/harmony.melodic-minor-chords.json';
 import e_harmonyModalWriting from '../library/harmony.modal-writing.json';
+import e_harmonyModeDorian from '../library/harmony.mode-dorian.json';
+import e_harmonyModeLydian from '../library/harmony.mode-lydian.json';
+import e_harmonyModeMixolydian from '../library/harmony.mode-mixolydian.json';
+import e_harmonyModePhrygian from '../library/harmony.mode-phrygian.json';
 import e_harmonyModulationToDominant from '../library/harmony.modulation-to-dominant.json';
 import e_harmonyModulationToRelative from '../library/harmony.modulation-to-relative.json';
 import e_harmonyNeapolitanSixth from '../library/harmony.neapolitan-sixth.json';
+import e_harmonyNeoRiemannian from '../library/harmony.neo-riemannian.json';
+import e_harmonyNonfunctionalTonality from '../library/harmony.nonfunctional-tonality.json';
+import e_harmonyOmnibus from '../library/harmony.omnibus.json';
+import e_harmonyPandiatonicism from '../library/harmony.pandiatonicism.json';
 import e_harmonyPedalPoint from '../library/harmony.pedal-point.json';
 import e_harmonyPicardyThird from '../library/harmony.picardy-third.json';
+import e_harmonyPitchClassSets from '../library/harmony.pitch-class-sets.json';
+import e_harmonyPivotChordModulation from '../library/harmony.pivot-chord-modulation.json';
+import e_harmonyPolytonality from '../library/harmony.polytonality.json';
 import e_harmonyPredominantIi6 from '../library/harmony.predominant-ii6.json';
 import e_harmonyQuartalChords from '../library/harmony.quartal-chords.json';
+import e_harmonyRuleOfTheOctave from '../library/harmony.rule-of-the-octave.json';
 import e_harmonySecondaryDominant from '../library/harmony.secondary-dominant.json';
+import e_harmonySequence56 from '../library/harmony.sequence-5-6.json';
+import e_harmonySequenceAscendingFifths from '../library/harmony.sequence-ascending-fifths.json';
+import e_harmonySequenceParallel63 from '../library/harmony.sequence-parallel-63.json';
 import e_harmonySequentialModulation from '../library/harmony.sequential-modulation.json';
 import e_harmonySeventhChords from '../library/harmony.seventh-chords.json';
+import e_harmonySixFourChords from '../library/harmony.six-four-chords.json';
+import e_harmonySixInTheBass from '../library/harmony.six-in-the-bass.json';
 import e_harmonyTonicProlongation from '../library/harmony.tonic-prolongation.json';
 import e_harmonyVoiceExchange from '../library/harmony.voice-exchange.json';
+import e_jazzBlues12Bar from '../library/jazz.blues-12-bar.json';
+import e_jazzChordScaleTheory from '../library/jazz.chord-scale-theory.json';
+import e_jazzChordSymbolsAndExtensions from '../library/jazz.chord-symbols-and-extensions.json';
+import e_jazzIiVI from '../library/jazz.ii-v-i.json';
+import e_jazzSubstitutions from '../library/jazz.substitutions.json';
+import e_jazzSwingRhythm from '../library/jazz.swing-rhythm.json';
+import e_jazzTurnarounds from '../library/jazz.turnarounds.json';
+import e_jazzVoicings from '../library/jazz.voicings.json';
 import e_melodyAnticipation from '../library/melody.anticipation.json';
 import e_melodyAppoggiatura from '../library/melody.appoggiatura.json';
 import e_melodyBassLineInSteps from '../library/melody.bass-line-in-steps.json';
+import e_melodyBluesScale from '../library/melody.blues-scale.json';
 import e_melodyContourAndClimax from '../library/melody.contour-and-climax.json';
 import e_melodyEmbellishmentAndDiminution from '../library/melody.embellishment-and-diminution.json';
 import e_melodyEscapeToneCambiata from '../library/melody.escape-tone-cambiata.json';
 import e_melodyFragmentation from '../library/melody.fragmentation.json';
+import e_melodyHexatonicAndAcoustic from '../library/melody.hexatonic-and-acoustic.json';
 import e_melodyLeadingToneResolution from '../library/melody.leading-tone-resolution.json';
 import e_melodyMotifDevelopment from '../library/melody.motif-development.json';
 import e_melodyMotifTransformation from '../library/melody.motif-transformation.json';
 import e_melodyNeighbourTones from '../library/melody.neighbour-tones.json';
+import e_melodyOctatonic from '../library/melody.octatonic.json';
 import e_melodyPassingTones from '../library/melody.passing-tones.json';
 import e_melodyPentatonic from '../library/melody.pentatonic.json';
 import e_melodySequence from '../library/melody.sequence.json';
 import e_melodyStepwiseContour from '../library/melody.stepwise-contour.json';
+import e_melodyWholeTone from '../library/melody.whole-tone.json';
+import e_popFragileAndAbsentTonic from '../library/pop.fragile-and-absent-tonic.json';
+import e_popMelodyAndPhrasing from '../library/pop.melody-and-phrasing.json';
+import e_popRhythmBackbeatTresillo from '../library/pop.rhythm-backbeat-tresillo.json';
+import e_popSchemasBluesBased from '../library/pop.schemas-blues-based.json';
+import e_popSchemasClassicalAndModal from '../library/pop.schemas-classical-and-modal.json';
+import e_popSchemasFourChord from '../library/pop.schemas-four-chord.json';
+import e_popTextureLayers from '../library/pop.texture-layers.json';
 import e_rhythmAcceleration from '../library/rhythm.acceleration.json';
+import e_rhythmAmetricMusic from '../library/rhythm.ametric-music.json';
+import e_rhythmAsymmetricMeter from '../library/rhythm.asymmetric-meter.json';
 import e_rhythmAugmentationDiminution from '../library/rhythm.augmentation-diminution.json';
+import e_rhythmChangingMeter from '../library/rhythm.changing-meter.json';
 import e_rhythmComplementaryRhythm from '../library/rhythm.complementary-rhythm.json';
+import e_rhythmCompoundTime from '../library/rhythm.compound-time.json';
 import e_rhythmCrossRhythm from '../library/rhythm.cross-rhythm.json';
 import e_rhythmDottedRhythms from '../library/rhythm.dotted-rhythms.json';
 import e_rhythmHarmonicRhythm from '../library/rhythm.harmonic-rhythm.json';
 import e_rhythmHemiola from '../library/rhythm.hemiola.json';
 import e_rhythmLayering from '../library/rhythm.layering.json';
 import e_rhythmOffbeatEntries from '../library/rhythm.offbeat-entries.json';
+import e_rhythmPolymeter from '../library/rhythm.polymeter.json';
 import e_rhythmRestsAndSilence from '../library/rhythm.rests-and-silence.json';
 import e_rhythmSingleVoiceDecoration from '../library/rhythm.single-voice-decoration.json';
 import e_rhythmSyncopation from '../library/rhythm.syncopation.json';
+import e_rhythmTempoAndRubato from '../library/rhythm.tempo-and-rubato.json';
 import e_rhythmTiesAndSyncopatedSustain from '../library/rhythm.ties-and-syncopated-sustain.json';
 import e_rhythmTriplets from '../library/rhythm.triplets.json';
+import e_styleAleatoricMusic from '../library/style.aleatoric-music.json';
 import e_styleBaroqueConventions from '../library/style.baroque-conventions.json';
 import e_styleClassicalConventions from '../library/style.classical-conventions.json';
+import e_styleDanceTypes from '../library/style.dance-types.json';
 import e_styleFolkConventions from '../library/style.folk-conventions.json';
 import e_styleLullaby from '../library/style.lullaby.json';
 import e_styleMarch from '../library/style.march.json';
+import e_styleMicrotonality from '../library/style.microtonality.json';
+import e_styleMinimalismProcessMusic from '../library/style.minimalism-process-music.json';
+import e_styleRenaissancePolyphony from '../library/style.renaissance-polyphony.json';
 import e_styleRomanticConventions from '../library/style.romantic-conventions.json';
+import e_styleTwelveTone from '../library/style.twelve-tone.json';
 import e_suspension43 from '../library/suspension.4-3.json';
 import e_suspension76 from '../library/suspension.7-6.json';
 import e_suspension98 from '../library/suspension.9-8.json';
@@ -121,6 +190,7 @@ import e_voiceLeadingContraryMotion from '../library/voice-leading.contrary-moti
 import e_voiceLeadingDeliberateRuleBreaking from '../library/voice-leading.deliberate-rule-breaking.json';
 import e_voiceLeadingDoublingAndUnison from '../library/voice-leading.doubling-and-unison.json';
 import e_voiceLeadingHiddenPerfects from '../library/voice-leading.hidden-perfects.json';
+import e_voiceLeadingSeventhChordInversions from '../library/voice-leading.seventh-chord-inversions.json';
 import e_voiceLeadingSpacingAndRange from '../library/voice-leading.spacing-and-range.json';
 
 /** The technique library. Every entry is a draft until a qualified person has reviewed it (see library/README.md). Generated by tools/update-library-index.mjs. */
@@ -133,6 +203,7 @@ export const LIBRARY: Technique[] = [
   e_choralHomophonicChoraleTexture,
   e_choralLatinProsody,
   e_choralMelisma,
+  e_choralRegisterAndColour,
   e_choralTextPainting,
   e_choralVowelsAndHighNotes,
   e_choralWordSetting,
@@ -142,19 +213,33 @@ export const LIBRARY: Technique[] = [
   e_counterpointFourthSpecies,
   e_counterpointFugalExposition,
   e_counterpointFugueAnswerAndCountersubject,
+  e_counterpointFugueBeyondExposition,
+  e_counterpointInvention,
   e_counterpointInvertible,
   e_counterpointSecondSpecies,
   e_counterpointStretto,
   e_counterpointThirdSpecies,
   e_formAntecedentConsequent,
+  e_formAria,
   e_formBinaryAndTernary,
   e_formClimaxAndDynamics,
   e_formCodaAndEndings,
+  e_formCompoundTernary,
+  e_formIntroductionRetransition,
+  e_formPhraseContraction,
   e_formPhraseExtensionAndElision,
+  e_formPhraseHybrids,
+  e_formRondo,
   e_formSentence,
+  e_formSonata,
+  e_formSongForms,
   e_formTransition,
   e_formVariation,
+  e_galantDoReMi,
+  e_galantPrinner,
+  e_galantRomanesca,
   e_harmonyAddedNoteChords,
+  e_harmonyAlteredDominant,
   e_harmonyAugmentedSixth,
   e_harmonyBorrowedChord,
   e_harmonyCadenceAuthentic,
@@ -163,62 +248,116 @@ export const LIBRARY: Technique[] = [
   e_harmonyCadencePlagal,
   e_harmonyCadentialSixFour,
   e_harmonyChromaticMediant,
+  e_harmonyChromaticModulation,
   e_harmonyCircleOfFifths,
   e_harmonyClustersAndSeconds,
+  e_harmonyDiatonicMediants,
   e_harmonyDiminishedSeventh,
   e_harmonyDissonanceTreatment,
   e_harmonyDominantNinthThirteenth,
+  e_harmonyFiguredBass,
   e_harmonyFirstInversionChords,
+  e_harmonyHarmonicElision,
   e_harmonyHarmoniseChoraleMelody,
   e_harmonyJazzExtensions,
+  e_harmonyMediantIiiChord,
+  e_harmonyMelodicMinorChords,
   e_harmonyModalWriting,
+  e_harmonyModeDorian,
+  e_harmonyModeLydian,
+  e_harmonyModeMixolydian,
+  e_harmonyModePhrygian,
   e_harmonyModulationToDominant,
   e_harmonyModulationToRelative,
   e_harmonyNeapolitanSixth,
+  e_harmonyNeoRiemannian,
+  e_harmonyNonfunctionalTonality,
+  e_harmonyOmnibus,
+  e_harmonyPandiatonicism,
   e_harmonyPedalPoint,
   e_harmonyPicardyThird,
+  e_harmonyPitchClassSets,
+  e_harmonyPivotChordModulation,
+  e_harmonyPolytonality,
   e_harmonyPredominantIi6,
   e_harmonyQuartalChords,
+  e_harmonyRuleOfTheOctave,
   e_harmonySecondaryDominant,
+  e_harmonySequence56,
+  e_harmonySequenceAscendingFifths,
+  e_harmonySequenceParallel63,
   e_harmonySequentialModulation,
   e_harmonySeventhChords,
+  e_harmonySixFourChords,
+  e_harmonySixInTheBass,
   e_harmonyTonicProlongation,
   e_harmonyVoiceExchange,
+  e_jazzBlues12Bar,
+  e_jazzChordScaleTheory,
+  e_jazzChordSymbolsAndExtensions,
+  e_jazzIiVI,
+  e_jazzSubstitutions,
+  e_jazzSwingRhythm,
+  e_jazzTurnarounds,
+  e_jazzVoicings,
   e_melodyAnticipation,
   e_melodyAppoggiatura,
   e_melodyBassLineInSteps,
+  e_melodyBluesScale,
   e_melodyContourAndClimax,
   e_melodyEmbellishmentAndDiminution,
   e_melodyEscapeToneCambiata,
   e_melodyFragmentation,
+  e_melodyHexatonicAndAcoustic,
   e_melodyLeadingToneResolution,
   e_melodyMotifDevelopment,
   e_melodyMotifTransformation,
   e_melodyNeighbourTones,
+  e_melodyOctatonic,
   e_melodyPassingTones,
   e_melodyPentatonic,
   e_melodySequence,
   e_melodyStepwiseContour,
+  e_melodyWholeTone,
+  e_popFragileAndAbsentTonic,
+  e_popMelodyAndPhrasing,
+  e_popRhythmBackbeatTresillo,
+  e_popSchemasBluesBased,
+  e_popSchemasClassicalAndModal,
+  e_popSchemasFourChord,
+  e_popTextureLayers,
   e_rhythmAcceleration,
+  e_rhythmAmetricMusic,
+  e_rhythmAsymmetricMeter,
   e_rhythmAugmentationDiminution,
+  e_rhythmChangingMeter,
   e_rhythmComplementaryRhythm,
+  e_rhythmCompoundTime,
   e_rhythmCrossRhythm,
   e_rhythmDottedRhythms,
   e_rhythmHarmonicRhythm,
   e_rhythmHemiola,
   e_rhythmLayering,
   e_rhythmOffbeatEntries,
+  e_rhythmPolymeter,
   e_rhythmRestsAndSilence,
   e_rhythmSingleVoiceDecoration,
   e_rhythmSyncopation,
+  e_rhythmTempoAndRubato,
   e_rhythmTiesAndSyncopatedSustain,
   e_rhythmTriplets,
+  e_styleAleatoricMusic,
   e_styleBaroqueConventions,
   e_styleClassicalConventions,
+  e_styleDanceTypes,
   e_styleFolkConventions,
   e_styleLullaby,
   e_styleMarch,
+  e_styleMicrotonality,
+  e_styleMinimalismProcessMusic,
+  e_styleRenaissancePolyphony,
   e_styleRomanticConventions,
+  e_styleTwelveTone,
   e_suspension43,
   e_suspension76,
   e_suspension98,
@@ -247,5 +386,6 @@ export const LIBRARY: Technique[] = [
   e_voiceLeadingDeliberateRuleBreaking,
   e_voiceLeadingDoublingAndUnison,
   e_voiceLeadingHiddenPerfects,
+  e_voiceLeadingSeventhChordInversions,
   e_voiceLeadingSpacingAndRange,
 ] as unknown as Technique[];

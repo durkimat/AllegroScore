@@ -1,0 +1,67 @@
+{
+  "id": "harmony.nonfunctional-tonality",
+  "version": 1,
+  "name": "Nonfunctional tonality",
+  "category": "harmony",
+  "summary": "A tonal centre without the usual dominant-to-tonic pull: chords chosen for colour and smooth motion rather than function.",
+  "description": "In nonfunctional harmony chords are not governed by the tonic-dominant hierarchy. Instead they follow each other by colour, by parallel motion, by smooth voice-leading or by symmetry, while a centre is still established by repetition, a pedal or an emphasised note. It is typical of Impressionist music and of film music. A progression in parallel chords, or a series of chords linked by common tones, is the commonest form.",
+  "whenToUse": "For a colouristic, atmospheric, floating harmony.",
+  "howToApply": [
+    "Choose the chords for sound rather than for function.",
+    "Link them by common tones or parallel motion.",
+    "Establish a centre by a pedal or a repeated note.",
+    "Avoid the dominant-tonic cadence or treat it only as a colour.",
+    "End on the centre chord or a drone."
+  ],
+  "impact": "Colour without compulsion.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "20th-century",
+    "film"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.chromatic-mediant",
+    "harmony.added-note-chords"
+  ],
+  "related": [
+    "harmony.chromatic-mediant",
+    "harmony.neo-riemannian",
+    "harmony.quartal-chords"
+  ],
+  "tags": [
+    "nonfunctional-tonality"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

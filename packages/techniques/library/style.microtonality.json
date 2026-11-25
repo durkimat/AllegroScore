@@ -1,0 +1,62 @@
+{
+  "id": "style.microtonality",
+  "version": 1,
+  "name": "Microtonality",
+  "category": "style",
+  "summary": "Using intervals smaller than a semitone (quarter tones and other divisions of the octave).",
+  "description": "Microtonal music uses pitches between the notes of the usual twelve-note scale: quarter tones, or scales dividing the octave into other numbers of steps. It appears in many world musics and in twentieth-century experiments. Voices and strings can sing and play microtones; pianos cannot. Notation uses accidentals with arrows or half sharps. The score model in this app does not yet represent microtones, so they cannot be written or played back here.",
+  "whenToUse": "For music from traditions that use fine intervals, or for exploratory sounds with voices and strings.",
+  "howToApply": [
+    "Choose the division of the octave.",
+    "Use accidentals that mark quarter tones.",
+    "Give microtonal notes to voices or instruments that can produce them.",
+    "Provide a reference pitch or drone.",
+    "Rehearse carefully; intonation is the main challenge."
+  ],
+  "impact": "Shades of pitch that the piano cannot make.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "20th-century"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "harmony.clusters-and-seconds",
+    "melody.whole-tone"
+  ],
+  "tags": [
+    "microtonality"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

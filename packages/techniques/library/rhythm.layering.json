@@ -1,16 +1,16 @@
 {
   "id": "rhythm.layering",
-  "version": 1,
+  "version": 2,
   "name": "Rhythmic layering (independent parts)",
   "category": "rhythm",
-  "summary": "Giving each part its own rhythmic role (long, steady, moving) so the parts do not all do the same thing at once.",
-  "description": "When every part moves on the same beats the result is a block of chords. A richer texture gives the parts different jobs: one part carries the melody, one moves in steady pulse, one sustains long notes, and one rests. The mix changes through a piece, and the roles can swap. This is the single biggest difference between a hymn texture and a composed texture, and it is easy to overdo: if every part is busy, nothing stands out.",
-  "whenToUse": "When a score sounds blocky because every part has the same rhythm, or when it sounds frantic because every part is moving.",
+  "summary": "Giving each part its own rhythmic role so the parts do not all do the same thing at once; for a melody with accompaniment this means a lead, a pulse and sustained notes.",
+  "description": "When every part moves on the same beats the result is a block of chords. A richer texture gives the parts different jobs. In melody-with-accompaniment writing (a song, a voice with piano) there is a clear division: one part carries the melody, one keeps a steady pulse, one sustains, and the roles change from phrase to phrase. In polyphonic choral writing the division is different: measurements of Bach chorales and Monteverdi madrigals show the voices are about equally busy but start their notes at different moments (see texture.rhythmic-independence), whereas a texture where one voice is busy over static ones sounds like a solo with a backing. Choose the model that suits the music: lead and support for a tune with accompaniment, equal activity and offset rhythm for a polyphonic choir. In either case avoid every part doing the same thing at once, and avoid every part being busy at the same fastest note value.",
+  "whenToUse": "When a score sounds blocky because every part has the same rhythm, or frantic because every part is moving.",
   "howToApply": [
-    "Choose a lead part for each bar or phrase (the melody or the most active line).",
-    "Give a second part steady medium motion (quarters or eighths) and the rest long notes or rests.",
+    "Decide the texture type first: a lead with accompaniment, or independent polyphonic lines.",
+    "For a lead with accompaniment, give a second part steady medium motion and the rest long notes or rests; swap the roles at the next phrase.",
+    "For polyphonic lines, give each voice its own rhythm pattern and keep their total activity similar, with the voices taking turns to move and to hold.",
     "Offset the entries: do not start every part on the same beat, and let a part rest through a bar.",
-    "Swap the roles at the next phrase so no part is always the busy one.",
     "Keep at most one part at the fastest note value at a time unless the passage is a climax."
   ],
   "impact": "Depth and clarity: the ear can follow separate lines and the music feels composed rather than harmonised.",
@@ -59,7 +59,8 @@
   "related": [
     "rhythm.single-voice-decoration",
     "rhythm.complementary-rhythm",
-    "texture.countermelody"
+    "texture.countermelody",
+    "texture.rhythmic-independence"
   ],
   "tags": [
     "rhythm",

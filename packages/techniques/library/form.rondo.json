@@ -1,0 +1,64 @@
+{
+  "id": "form.rondo",
+  "version": 1,
+  "name": "Rondo form",
+  "category": "form",
+  "summary": "A returning refrain alternating with contrasting episodes (ABACA, or ABACABA).",
+  "description": "In a rondo a main theme (the refrain) comes back several times, separated by contrasting episodes in other keys. The five-part rondo is ABACA; the seven-part is ABACABA; the sonata-rondo joins the plan to a sonata exposition and recapitulation. The refrain stays in the home key, so every return is a homecoming. It is lighter than sonata form and common in the finales of Classical works.",
+  "whenToUse": "For a light, cheerful movement with a strong, catchy theme, or a piece that keeps returning to its opening.",
+  "howToApply": [
+    "Write a short, memorable refrain in the home key.",
+    "Write a contrasting episode in a related key.",
+    "Return to the refrain, then add a second, different episode.",
+    "Bring the refrain back one last time, possibly with a coda.",
+    "Vary the refrain slightly on each return so it stays fresh."
+  ],
+  "impact": "Familiarity and surprise: a theme you wait for.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "form.binary-and-ternary"
+  ],
+  "related": [
+    "form.sonata",
+    "form.binary-and-ternary"
+  ],
+  "tags": [
+    "rondo"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

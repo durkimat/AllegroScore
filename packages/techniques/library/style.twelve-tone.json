@@ -1,0 +1,64 @@
+{
+  "id": "style.twelve-tone",
+  "version": 1,
+  "name": "Twelve-tone (serial) technique",
+  "category": "style",
+  "summary": "Composing from an ordered row of all twelve notes, used in its original, inverted, reversed and reversed-inverted forms.",
+  "description": "In twelve-tone technique the composer begins with a row, an ordering of the twelve pitch classes, and builds all the melodic and harmonic material from the row and its forms: the original (prime), its inversion, its retrograde, and the retrograde inversion, each transposable to any of twelve starting notes, written as a matrix. No note is repeated until the others have sounded, which avoids a tonal centre. The row is audible in outline through consistent rhythm and shape.",
+  "whenToUse": "For atonal music with a rigorous unity, or to analyse Schoenberg, Berg and Webern.",
+  "howToApply": [
+    "Choose a row of all twelve notes in an order you like.",
+    "Write the matrix of its transpositions and inversions.",
+    "Take notes from a row form in order for melody or chords.",
+    "Keep the order inside each row form.",
+    "Use consistent rhythms so that the row is heard."
+  ],
+  "impact": "Rigorous atonal unity.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "20th-century"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.pitch-class-sets"
+  ],
+  "related": [
+    "harmony.pitch-class-sets",
+    "melody.motif-transformation"
+  ],
+  "tags": [
+    "twelve-tone"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

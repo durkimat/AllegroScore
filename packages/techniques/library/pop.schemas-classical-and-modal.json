@@ -1,0 +1,67 @@
+{
+  "id": "pop.schemas-classical-and-modal",
+  "version": 1,
+  "name": "Pop schemas from classical and modal sources: lament, circle of fifths, Mixolydian bVII",
+  "category": "harmony",
+  "summary": "Pop uses the descending lament bass and the circle of fifths, and modal shifts such as the flat-seven of Mixolydian.",
+  "description": "Classical schemas turn up in pop: the lament bass (a descending line from tonic to dominant), the circle of fifths, and the puff schemas (I-III#-IV). Modal schemas are drawn from the modes: Mixolydian (bVII), Aeolian (bVII and bVI), Dorian (IV over a minor tonic) and Lydian (II#). Each gives a recognisable colour, from folk and rock to film music.",
+  "whenToUse": "To borrow an established harmonic character for a pop or film setting.",
+  "howToApply": [
+    "Choose the schema and the mode.",
+    "For a lament, descend the bass step by step from tonic to dominant.",
+    "For Mixolydian, use bVII (and avoid V-I).",
+    "For Dorian, use IV against a minor tonic.",
+    "Keep the melody within the mode."
+  ],
+  "impact": "Borrowed character: lament, rock or folk.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "pop"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.mode-mixolydian",
+    "harmony.mode-dorian"
+  ],
+  "related": [
+    "harmony.circle-of-fifths",
+    "harmony.mode-mixolydian",
+    "harmony.mode-dorian",
+    "harmony.mode-lydian"
+  ],
+  "tags": [
+    "schemas-classical-and-modal"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "harmony.mediant-iii-chord",
+  "version": 1,
+  "name": "The iii chord",
+  "category": "harmony",
+  "summary": "The chord on the third scale degree: a quiet, in-between chord that links the tonic and what follows.",
+  "description": "The iii chord (E minor in C major) shares two notes with both the tonic and the dominant, so it can substitute for either in some places. It is used as a link between I and IV, in a descending sequence (iii, vi, ii, V), or in a first-inversion form in the bass (the third scale degree in the bass). It is gentle and sometimes ambiguous. In modal and folk-influenced music it can be a main chord.",
+  "whenToUse": "To soften a progression, to link the tonic to the subdominant, or in a descending-thirds or fifths sequence.",
+  "howToApply": [
+    "Place iii between I and IV, or between I and vi.",
+    "Follow it with vi, IV or a predominant chord, not V directly.",
+    "Use it in a descending sequence (I, iii, vi, ii, V).",
+    "Keep it on a weak beat or short unless it is a deliberate colour.",
+    "In minor, the equivalent is III."
+  ],
+  "impact": "A gentle, in-between colour.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.tonic-prolongation"
+  ],
+  "related": [
+    "harmony.circle-of-fifths",
+    "harmony.diatonic-mediants"
+  ],
+  "tags": [
+    "mediant-iii-chord"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

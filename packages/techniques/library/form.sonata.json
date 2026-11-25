@@ -1,0 +1,67 @@
+{
+  "id": "form.sonata",
+  "version": 1,
+  "name": "Sonata form",
+  "category": "form",
+  "summary": "A three-part plan: exposition (two themes in two keys), development (themes broken up and travelled), recapitulation (both themes home).",
+  "description": "Sonata form organises a movement around a conflict of keys. The exposition presents a first theme in the home key, a transition (ending on a half cadence, the medial caesura), a second theme in a related key (the dominant or relative major), and closes in that key. The development takes the material through many keys and fragments it. The recapitulation brings the themes back with the second theme now in the home key, resolving the conflict, followed by a coda. An introduction and a closing area are common. It is the standard large form of the Classical period.",
+  "whenToUse": "For a long instrumental or choral movement that needs a dramatic arc, or to understand the shape of a Classical piece.",
+  "howToApply": [
+    "Write a first theme in the home key and end it with a clear cadence.",
+    "Write a transition that moves to the new key and stops on a half cadence.",
+    "Write a contrasting second theme in the new key, then a closing section that confirms that key.",
+    "Develop the material: fragment, sequence and modulate; end on a dominant (the dominant preparation).",
+    "Bring back both themes in the home key and finish with a coda."
+  ],
+  "impact": "A long arc of tension and homecoming.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "form.binary-and-ternary",
+    "harmony.modulation-to-dominant",
+    "form.transition"
+  ],
+  "related": [
+    "form.binary-and-ternary",
+    "form.rondo",
+    "melody.fragmentation"
+  ],
+  "tags": [
+    "sonata"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}
