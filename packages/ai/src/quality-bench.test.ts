@@ -22,7 +22,8 @@
  * Other: QUALITY_ONLY=T1-P2 (only that task and prompt), QUALITY_DELAY_MS, QUALITY_OUT. The key is read from QUALITY_KEY_FILE and never printed.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { request } from 'node:https';
+import { request as httpRequest } from 'node:http';
+import { request as httpsRequest } from 'node:https';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -37,8 +38,13 @@ import type { ProfRequest } from './index';
 
 const live = Boolean(process.env.QUALITY_BENCH);
 const OUT = process.env.QUALITY_OUT ?? 'benchmarks/quality-2026-11';
-const BASE = 'https://generativelanguage.googleapis.com/v1beta/openai';
-const MODELS: Record<string, string> = { hydrogen: 'gemini-4-hydrogen', neon: 'gemini-4-neon', carbon: 'gemini-4-carbon', 'flash-lite': 'gemini-3.5-flash-lite' };
+/** The service to ask: Google's OpenAI-compatible address by default, or any other with QUALITY_BASE (for example the project's own router, http://192.168.1.138:3001/v1). */
+const BASE = process.env.QUALITY_BASE ?? 'https://generativelanguage.googleapis.com/v1beta/openai';
+const MODELS: Record<string, string> = {
+  hydrogen: 'gemini-4-hydrogen', neon: 'gemini-4-neon', carbon: 'gemini-4-carbon', 'flash-lite': 'gemini-3.5-flash-lite',
+  // named models on the project's free router (a named model is used, not "auto", so every request of a condition goes to the same model)
+  'free-gptoss': 'gpt-oss-120b', 'free-qwen': 'qwen3.5-397b', 'free-nemotron': 'nemotron-3-ultra-550b', 'free-gemini': 'gemini-3.8-flash', 'free-gemma': 'gemma-4-31b-it', 'free-auto': 'auto',
+};
 const meter = new UsageMeter(Number(process.env.QUALITY_MAX_REQUESTS ?? 45), Number(process.env.QUALITY_MAX_TOTAL_TOKENS ?? 1_500_000));
 const MAX_TOKENS = Number(process.env.QUALITY_MAX_TOKENS ?? 65536);
 const key = (): string => readFileSync(process.env.QUALITY_KEY_FILE!, 'utf8').trim();
@@ -53,6 +59,7 @@ const delay = Number(process.env.QUALITY_DELAY_MS ?? 2000);
 function longFetch(url: string | URL | Request, init?: RequestInit): Promise<Response> {
   return new Promise((resolve, reject) => {
     const u = new URL(typeof url === 'string' ? url : url instanceof URL ? url.href : url.url);
+    const request = u.protocol === 'http:' ? httpRequest : httpsRequest;
     const req = request(u, { method: init?.method ?? 'GET', headers: init?.headers as Record<string, string> }, (res) => {
       const chunks: Buffer[] = [];
       res.on('data', (c: Buffer) => chunks.push(c));
@@ -291,6 +298,22 @@ function tidyStart(score: Score, mode: 'app' | 'strict'): { score: Score; moved:
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/**
+ * For rate-limited services (a free router): QUALITY_GAP_MS waits at least that long between requests, and a 429 or a gateway error (502, 503, 504) is retried after a growing pause (up to four times)
+ * instead of failing the whole condition. Off by default.
+ */
+const GAP_MS = Number(process.env.QUALITY_GAP_MS ?? 0);
+let lastRequestAt = 0;
+async function politeFetch(url: string | URL | Request, init?: RequestInit): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    await sleep(Math.max(0, lastRequestAt + GAP_MS - Date.now()));
+    lastRequestAt = Date.now();
+    const res = await longFetch(url, init);
+    if ([429, 502, 503, 504].includes(res.status) && attempt < 4) { await sleep(Math.min(150_000, 30_000 * (attempt + 1))); continue; }
+    return res;
+  }
+}
+const requester = (): typeof longFetch => (GAP_MS > 0 ? politeFetch : longFetch);
 const baseName = (c: string) => c.split(':')[0]!;
 const isTidy = (c: string) => c.startsWith('TIDY');
 const effortOf = (c: string): 'minimal' | 'low' | 'medium' | 'high' | undefined => c.split(':')[1] as 'low' | undefined;
@@ -332,7 +355,7 @@ async function runOne(task: Task, prompt: { id: string; text: string }, fullCond
   let taskText = prompt.text;
   let briefText = '';
   if (kind === 'A' || kind === 'B' || kind === 'F' || kind === 'R') {
-    const provider = new HttpProvider({ baseUrl: BASE, apiKey: key(), model: model!, maxTokens: MAX_TOKENS, ...(effort ? { reasoningEffort: effort } : {}), meter, timeoutMs: 2_400_000, fetch: longFetch });
+    const provider = new HttpProvider({ baseUrl: BASE, apiKey: key(), model: model!, maxTokens: MAX_TOKENS, ...(effort ? { reasoningEffort: effort } : {}), meter, timeoutMs: Number(process.env.QUALITY_TIMEOUT_MS ?? 2_400_000), fetch: requester() });
     try {
       if (kind === 'F') {
         const level = condition[1]!;
@@ -345,7 +368,7 @@ async function runOne(task: Task, prompt: { id: string; text: string }, fullCond
         else if (level === 'A') {
           const m = briefRequestMessage({ request: prompt.text, score: start, range, library: LIBRARY });
           meter.take(model!);
-          const res = await longFetch(`${BASE}/chat/completions`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${key()}` }, body: JSON.stringify({ model: model!, max_tokens: MAX_TOKENS, ...(effort ? { reasoning_effort: effort } : {}), messages: [{ role: 'system', content: m.system }, { role: 'user', content: m.user }] }) });
+          const res = await requester()(`${BASE}/chat/completions`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${key()}` }, body: JSON.stringify({ model: model!, max_tokens: MAX_TOKENS, ...(effort ? { reasoning_effort: effort } : {}), messages: [{ role: 'system', content: m.system }, { role: 'user', content: m.user }] }) });
           if (res.status !== 200) throw new Error(`the model service answered ${res.status} when asked for the brief: ${(await res.text()).slice(0, 300)}`);
           const json = await res.json() as { choices?: { message?: { content?: string } }[]; usage?: unknown };
           meter.add(model!, json.usage);
