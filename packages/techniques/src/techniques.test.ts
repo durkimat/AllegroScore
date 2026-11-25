@@ -129,7 +129,9 @@ describe('style and trust in retrieval', () => {
     expect(selectTechniques(LIBRARY, { text: 'cadence', style: 'jazz' }).length).toBeGreaterThan(0);
   });
   it('techniques have a certainty level on the same scale as rules, and a threshold can filter on it', () => {
-    expect(LIBRARY.every((t) => techniqueLevel(t) === 1)).toBe(true); // all drafts from our own writing
+    // drafts from our own writing are level 1; one that cites an outside source (not just 'original') is level 2
+    expect(LIBRARY.every((t) => techniqueLevel(t) === (t.sources.some((x) => x.kind !== 'original') ? 2 : 1))).toBe(true);
+    expect(LIBRARY.filter((t) => techniqueLevel(t) === 2).map((t) => t.id)).toContain('galant.romanesca');
     expect(selectTechniques(LIBRARY, { text: 'cadence', minLevel: 3 })).toEqual([]);
     expect(selectTechniques(LIBRARY, { text: 'cadence', minLevel: 1 }).length).toBeGreaterThan(0);
     const reviewed = { ...LIBRARY[0]!, reviews: [{ reviewer: 'R', qualification: 'Lecturer', date: '2027-01-01', verdict: 'approve' as const, comment: 'ok' }] };

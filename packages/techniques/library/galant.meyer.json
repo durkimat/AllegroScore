@@ -1,0 +1,91 @@
+{
+  "id": "galant.meyer",
+  "version": 1,
+  "name": "The Meyer (galant schema)",
+  "category": "harmony",
+  "summary": "A four-stage opening in two halves: melody 1-7 then 4-3 over bass 1-2 then 7-1 (I, V, V, I).",
+  "description": "The Meyer is an opening gambit made of a question and an answer. The first half rises or leans from the tonic: melody 1 to 7 over a bass 1 to 2 (I then a V chord in 4/3 position). The second half closes it: melody 4 to 3 over bass 7 to 1 (V6/5 resolving to I). The melody falls by step while the bass rises, so the two lines move in contrary motion. It gives a classical opening a clear question-and-answer shape.",
+  "whenToUse": "To open a theme in the classical style with an immediate question and answer.",
+  "howToApply": [
+    "Write the first half: melody 1-7 over bass 1-2 (I, then V4/3).",
+    "Write the second half: melody 4-3 over bass 7-1 (V6/5, then I).",
+    "Keep the melody and bass in contrary motion.",
+    "Fill the inner voices with the chord notes, resolving the seventh of the dominant down.",
+    "Continue with a Prinner or another answering schema."
+  ],
+  "impact": "A neat question and answer in four notes.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Meyer in C major",
+      "kind": "good",
+      "notation": "S: C5h B4h F5h E5h\nA: G4h G4h D5h C5h\nT: E4h F4h G4h G4h\nB: C3h D3h B2h C3h",
+      "commentary": "The melody falls 1-7 then 4-3 (C, B, F, E) over the bass C, D, B, C.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "galant.prinner",
+    "galant.jupiter",
+    "galant.pastorella",
+    "galant.do-re-mi"
+  ],
+  "tags": [
+    "galant",
+    "schema",
+    "meyer"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, with the schema's scale degrees and figures checked against the reference below, then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant Schemas - Summary\", viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/ (read via the Internet Archive, 2026-11-25). Scale degrees, bass lines and figures taken from its tables.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Gjerdingen, R. (2007). Music in the Galant Style. Oxford University Press. The source of the schema names and of the idea of schemata as stock phrases; not read directly here.",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "Reference only; check it before relying on details beyond the table above."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

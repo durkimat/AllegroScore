@@ -39,9 +39,20 @@ import e_formSonata from '../library/form.sonata.json';
 import e_formSongForms from '../library/form.song-forms.json';
 import e_formTransition from '../library/form.transition.json';
 import e_formVariation from '../library/form.variation.json';
+import e_galantCadences from '../library/galant.cadences.json';
 import e_galantDoReMi from '../library/galant.do-re-mi.json';
+import e_galantFenaroli from '../library/galant.fenaroli.json';
+import e_galantFonte from '../library/galant.fonte.json';
+import e_galantJupiter from '../library/galant.jupiter.json';
+import e_galantMeyer from '../library/galant.meyer.json';
+import e_galantModulatingPrinner from '../library/galant.modulating-prinner.json';
+import e_galantMonte from '../library/galant.monte.json';
+import e_galantPastorella from '../library/galant.pastorella.json';
+import e_galantPonte from '../library/galant.ponte.json';
 import e_galantPrinner from '../library/galant.prinner.json';
+import e_galantQuiescenza from '../library/galant.quiescenza.json';
 import e_galantRomanesca from '../library/galant.romanesca.json';
+import e_galantSolFaMi from '../library/galant.sol-fa-mi.json';
 import e_harmonyAddedNoteChords from '../library/harmony.added-note-chords.json';
 import e_harmonyAlteredDominant from '../library/harmony.altered-dominant.json';
 import e_harmonyAugmentedSixth from '../library/harmony.augmented-sixth.json';
@@ -235,9 +246,20 @@ export const LIBRARY: Technique[] = [
   e_formSongForms,
   e_formTransition,
   e_formVariation,
+  e_galantCadences,
   e_galantDoReMi,
+  e_galantFenaroli,
+  e_galantFonte,
+  e_galantJupiter,
+  e_galantMeyer,
+  e_galantModulatingPrinner,
+  e_galantMonte,
+  e_galantPastorella,
+  e_galantPonte,
   e_galantPrinner,
+  e_galantQuiescenza,
   e_galantRomanesca,
+  e_galantSolFaMi,
   e_harmonyAddedNoteChords,
   e_harmonyAlteredDominant,
   e_harmonyAugmentedSixth,

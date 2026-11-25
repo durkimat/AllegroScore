@@ -196,7 +196,7 @@ const GROW = [
   [/^Other scales/, 'covered', ['melody.pentatonic', 'melody.whole-tone', 'melody.octatonic', 'melody.blues-scale', 'voice-leading.chromatic-line']],
   [/^Non-tonal organisation|^Twelve-tone rows|^Dodecaphony|^Composing with sets|^Pitch-class sets/, 'covered', ['style.twelve-tone', 'harmony.pitch-class-sets']],
   [/^16th-century contrapuntal/, 'covered', ['style.renaissance-polyphony']],
-  [/^Galant schemas/, 'partial', ['galant.prinner', 'galant.romanesca', 'galant.do-re-mi'], 'Prinner, Romanesca and Do-Re-Mi are written; the Meyer, Fonte, Monte and others need checking against a source before they are added.'],
+  [/^Galant schemas/, 'covered', ['galant.prinner', 'galant.romanesca', 'galant.do-re-mi', 'galant.meyer', 'galant.jupiter', 'galant.pastorella', 'galant.sol-fa-mi', 'galant.fonte', 'galant.monte', 'galant.ponte', 'galant.fenaroli', 'galant.modulating-prinner', 'galant.cadences', 'galant.quiescenza'], 'Checked against Open Music Theory\'s summary tables (2026-11-25). The Prinner and Do-Re-Mi were written earlier and agree with it.'],
   [/^Rule of the octave/, 'covered', ['harmony.rule-of-the-octave', 'harmony.sequence-5-6']],
   [/^Repeated phrase, compound/, 'covered', ['form.phrase-hybrids']],
   [/^Expansion and contraction/, 'covered', ['form.phrase-extension-and-elision', 'form.phrase-contraction']],

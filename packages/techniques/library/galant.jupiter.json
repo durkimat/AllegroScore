@@ -1,0 +1,82 @@
+{
+  "id": "galant.jupiter",
+  "version": 1,
+  "name": "The Jupiter (galant schema)",
+  "category": "harmony",
+  "summary": "An opening: melody 1-2-4-3 over a bass 1-7-5-1.",
+  "description": "The Jupiter is named for the opening of the finale of Mozart's \"Jupiter\" Symphony (C, D, F, E). Its melody runs 1, 2, 4, 3 over a bass that goes 1, 7, 5, 1, a strong, confident opening gesture. It sits among the opening gambits and is often followed by a closing or answering schema.",
+  "whenToUse": "To open a theme with a confident, step-wise rise and a drop to the third.",
+  "howToApply": [
+    "Write the melody 1-2-4-3 (C, D, F, E).",
+    "Put the bass under it on 1-7-5-1 (C, B, G, C).",
+    "Use the chords I, V6, V and I (figures 5, 6, 5, 5).",
+    "Fill the inner voices smoothly and avoid parallel fifths.",
+    "Answer it with a Prinner."
+  ],
+  "impact": "Confidence and clarity.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "galant.meyer",
+    "galant.pastorella",
+    "galant.prinner"
+  ],
+  "tags": [
+    "galant",
+    "schema",
+    "jupiter"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, with the schema's scale degrees and figures checked against the reference below, then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant Schemas - Summary\", viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/ (read via the Internet Archive, 2026-11-25). Scale degrees, bass lines and figures taken from its tables.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Gjerdingen, R. (2007). Music in the Galant Style. Oxford University Press. The source of the schema names and of the idea of schemata as stock phrases; not read directly here.",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "Reference only; check it before relying on details beyond the table above."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

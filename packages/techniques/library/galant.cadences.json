@@ -1,0 +1,84 @@
+{
+  "id": "galant.cadences",
+  "version": 1,
+  "name": "The galant cadence schemas (Cadenza semplice, composta, doppia, and the pre-cadential Indugio, Comma, Passo indietro, evaded and converging cadences)",
+  "category": "harmony",
+  "summary": "Stock cadential patterns: simple, compound and double cadences, and the lead-ins that delay or avoid them.",
+  "description": "The galant style has a repertoire of cadence patterns. The Cadenza semplice has melody 1-2-2-1 over bass 3-4-5-1. The Cadenza composta adds a cadential 6/4: melody 1-2-3-2-1 over bass 3-4-5-5-1. The Cadenza doppia has melody 4-3-2-1 over bass 5-1 with a 6/4 and a 4/2. Before the cadence, an Indugio (a lingering, in which the melody rises 2-4-6-1-7 over a bass hovering on 4) delays it; a Passo indietro (7-1 over 4-3) steps back from it; a Comma (4-3 over 7-1) is a small closing gesture; a converging cadence brings melody and bass together, and the deceptive and evaded cadences avoid the expected arrival. Recognising them is a way to read and write classical phrase endings.",
+  "whenToUse": "To write a phrase ending in the classical style, or to analyse one.",
+  "howToApply": [
+    "Choose the cadence schema: simple, compound or double.",
+    "Write the melody and bass degrees listed for it.",
+    "For the compound and double forms add the cadential 6/4 before the dominant.",
+    "Before it, place a lingering or pre-cadential schema to delay the arrival.",
+    "Resolve to the tonic on a strong beat."
+  ],
+  "impact": "Classical-sounding phrase endings with a choice of weight.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic",
+    "harmony.cadential-six-four"
+  ],
+  "related": [
+    "harmony.cadence.authentic",
+    "harmony.cadential-six-four",
+    "galant.fenaroli",
+    "galant.prinner"
+  ],
+  "tags": [
+    "galant",
+    "schema",
+    "cadences"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, with the schema's scale degrees and figures checked against the reference below, then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant Schemas - Summary\", viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/ (read via the Internet Archive, 2026-11-25). Scale degrees, bass lines and figures taken from its tables.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Gjerdingen, R. (2007). Music in the Galant Style. Oxford University Press. The source of the schema names and of the idea of schemata as stock phrases; not read directly here.",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "Reference only; check it before relying on details beyond the table above."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

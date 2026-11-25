@@ -1,0 +1,83 @@
+{
+  "id": "galant.pastorella",
+  "version": 1,
+  "name": "The Pastorella (galant schema)",
+  "category": "harmony",
+  "summary": "A gentle opening: melody 3-2-4-3 over a bass 1-5-5-1, often with a pastoral lilt.",
+  "description": "The Pastorella is an opening gambit in which the melody moves 3, 2, 4, 3 over a bass 1, 5, 5, 1, often in a gentle compound metre with drone-like fifths. It is associated with pastoral, rustic and Christmas-like music. Its tonic-dominant bass gives it a relaxed, open feel.",
+  "whenToUse": "To open a theme with a rustic or pastoral feel.",
+  "howToApply": [
+    "Write the melody 3-2-4-3.",
+    "Put the bass under it on 1-5-5-1, with a drone-like feel.",
+    "Use a lilting compound metre (6/8 or 12/8).",
+    "Keep the harmony on the tonic and dominant.",
+    "Answer it with a closing schema."
+  ],
+  "impact": "A relaxed, pastoral opening.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "galant.meyer",
+    "galant.jupiter",
+    "rhythm.compound-time",
+    "texture.drone"
+  ],
+  "tags": [
+    "galant",
+    "schema",
+    "pastorella"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, with the schema's scale degrees and figures checked against the reference below, then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant Schemas - Summary\", viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/ (read via the Internet Archive, 2026-11-25). Scale degrees, bass lines and figures taken from its tables.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Gjerdingen, R. (2007). Music in the Galant Style. Oxford University Press. The source of the schema names and of the idea of schemata as stock phrases; not read directly here.",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "Reference only; check it before relying on details beyond the table above."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

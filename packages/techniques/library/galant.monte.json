@@ -1,0 +1,82 @@
+{
+  "id": "galant.monte",
+  "version": 1,
+  "name": "The Monte (galant schema)",
+  "category": "harmony",
+  "summary": "A rising sequence: melody 1-flat7-6-2-1-7 over bass 3-4-sharp4-5, each pair a step higher than the last.",
+  "description": "The Monte (Italian for mountain) is the rising counterpart of the Fonte. The melody and the bass climb together: the bass rises 3, 4, raised-4, 5 under chords that tonicise the next chord up (a V/IV then IV, then V/V then V), and each pair of chords is a step above the last. It is used to lift the music toward a higher point or toward the dominant before a return. Because each step is a copy of the last, it is easy to hear and to write.",
+  "whenToUse": "To build energy and rise toward the dominant or a high point.",
+  "howToApply": [
+    "Write the first pair: melody 1 to flat-7 over bass 3 to 4 (a dominant of IV, then IV).",
+    "Write the second pair a step higher: melody 6 to 2 and 1 to 7 over bass raised-4 to 5.",
+    "Keep the sequence regular so the pattern is clear.",
+    "Check that voice leading is smooth and that there are no parallel fifths.",
+    "Arrive on the dominant and prepare a return."
+  ],
+  "impact": "Lift: the music climbs the mountain.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "galant.fonte",
+    "harmony.sequence-ascending-fifths",
+    "melody.sequence"
+  ],
+  "tags": [
+    "galant",
+    "schema",
+    "monte"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, with the schema's scale degrees and figures checked against the reference below, then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant Schemas - Summary\", viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/ (read via the Internet Archive, 2026-11-25). Scale degrees, bass lines and figures taken from its tables.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Gjerdingen, R. (2007). Music in the Galant Style. Oxford University Press. The source of the schema names and of the idea of schemata as stock phrases; not read directly here.",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "Reference only; check it before relying on details beyond the table above."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

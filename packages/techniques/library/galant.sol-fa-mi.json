@@ -1,0 +1,82 @@
+{
+  "id": "galant.sol-fa-mi",
+  "version": 1,
+  "name": "The Sol-Fa-Mi (galant schema)",
+  "category": "harmony",
+  "summary": "A four-stage opening or answer: melody 5-4-4-3 over a bass 1-2-7-1 (I, ii, V, I).",
+  "description": "In the Sol-Fa-Mi the melody falls from the fifth degree, 5, 4, 4, 3, while the bass moves 1, 2, 7, 1 under the chords I, ii, V6/5 and I. It splits naturally into a Sol-Fa opening (I to ii) and a Fa-Mi answer (V to I). A variant puts vii in place of ii. It is a smooth, gently falling phrase.",
+  "whenToUse": "To write an opening or an answer with a gently falling melody.",
+  "howToApply": [
+    "Write the melody 5-4-4-3 (G, F, F, E in C).",
+    "Put the bass under it on 1-2-7-1 (C, D, B, C).",
+    "Use the chords I, ii, V6/5, I.",
+    "Think of it as two halves: an opening question and an answering close.",
+    "Keep the inner voices smooth."
+  ],
+  "impact": "A smooth, gentle fall.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "galant.fonte",
+    "galant.prinner",
+    "galant.do-re-mi"
+  ],
+  "tags": [
+    "galant",
+    "schema",
+    "sol-fa-mi"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, with the schema's scale degrees and figures checked against the reference below, then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant Schemas - Summary\", viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/ (read via the Internet Archive, 2026-11-25). Scale degrees, bass lines and figures taken from its tables.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Gjerdingen, R. (2007). Music in the Galant Style. Oxford University Press. The source of the schema names and of the idea of schemata as stock phrases; not read directly here.",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "Reference only; check it before relying on details beyond the table above."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

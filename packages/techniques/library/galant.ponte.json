@@ -1,0 +1,82 @@
+{
+  "id": "galant.ponte",
+  "version": 1,
+  "name": "The Ponte (galant schema)",
+  "category": "harmony",
+  "summary": "A delaying device: melody 5-7-2 over a held dominant bass, building tension before a return.",
+  "description": "The Ponte (Italian for bridge) sits on the dominant. The melody moves 5, 7, 2 (and around the dominant triad) over a bass that stays on 5, a dominant pedal. It does not move the music on but delays it, building tension before the main theme returns. It is common at the end of the middle section of a form.",
+  "whenToUse": "To hold the music in suspense before a return of the main theme.",
+  "howToApply": [
+    "Hold the dominant in the bass as a pedal.",
+    "Write a melody that outlines the dominant chord (5, 7, 2).",
+    "Keep the rhythm steady or quicken it a little.",
+    "Build dynamics and register toward the return.",
+    "Resolve with the return of the tonic and the main theme."
+  ],
+  "impact": "Suspense before the homecoming.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "harmony.pedal-point",
+    "form.introduction-retransition",
+    "galant.fonte"
+  ],
+  "tags": [
+    "galant",
+    "schema",
+    "ponte"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, with the schema's scale degrees and figures checked against the reference below, then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant Schemas - Summary\", viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/ (read via the Internet Archive, 2026-11-25). Scale degrees, bass lines and figures taken from its tables.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Gjerdingen, R. (2007). Music in the Galant Style. Oxford University Press. The source of the schema names and of the idea of schemata as stock phrases; not read directly here.",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "Reference only; check it before relying on details beyond the table above."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

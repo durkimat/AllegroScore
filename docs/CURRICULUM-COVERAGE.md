@@ -5,7 +5,7 @@ Which topics from public curricula the technique library covers, and what is mis
 **Sources:** AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics; Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis; Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive; Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents. Their contents lists are kept in docs/coverage/source-toc/. The ABRSM and Trinity syllabuses could not be obtained.
 
 ## Summary
-- 133 compositional topics: **106 covered**, **25 partial**, **0 gaps**, 2 parked on purpose (jazz, pop, orchestration).
+- 133 compositional topics: **107 covered**, **24 partial**, **0 gaps**, 2 parked on purpose (jazz, pop, orchestration).
 - 13 notation fundamentals (pitch, scales, intervals, meter, chord symbols): the engine must know these as facts; they are not techniques. 1 the engine does not model (transposing instruments).
 
 ## Gaps (no entry at all)
@@ -27,7 +27,6 @@ Which topics from public curricula the technique library covers, and what is mis
 - **Balanced and rounded binary form**: see entries (`form.binary-and-ternary`)
 - **Two-part contrapuntal composition over a bass; invention**: No entry for the two-part invention or free two-part counterpoint. (`counterpoint.first-species`, `counterpoint.fifth-species`, `texture.imitation`)
 - **Ground bass and multiple harmonisations of a given bass**: Missing: harmonising one bass in several ways. (`texture.ground-bass`)
-- **Galant schemas: Meyer, Prinner, Romanesca and others**: Prinner, Romanesca and Do-Re-Mi are written; the Meyer, Fonte, Monte and others need checking against a source before they are added. (`galant.prinner`, `galant.romanesca`, `galant.do-re-mi`)
 - **Binary form: rounded, simple, balanced**: The three binary types are not separated. (`form.binary-and-ternary`)
 - **Ternary form: simple and compound, contrasting B section**: see entries (`form.binary-and-ternary`)
 - **Strong predominants: ii6, IV, root position ii, ii7 and other predominant sevenths**: see entries (`harmony.predominant-ii6`, `harmony.seventh-chords`)
@@ -125,7 +124,7 @@ Which topics from public curricula the technique library covers, and what is mis
 | II 16th c. | 16th-century contrapuntal style: imitation, melody, rhythm, text setting, texture, harmony | covered | `style.renaissance-polyphony` |  |
 | II fugue | High Baroque fugal exposition: subject, answer, countersubject, free counterpoint, links | covered | `counterpoint.fugal-exposition`, `counterpoint.fugue-answer-and-countersubject` |  |
 | II ground | Ground bass and multiple harmonisations of a given bass | partial | `texture.ground-bass` | Missing: harmonising one bass in several ways. |
-| II galant | Galant schemas: Meyer, Prinner, Romanesca and others | partial | `galant.prinner`, `galant.romanesca`, `galant.do-re-mi` | Prinner, Romanesca and Do-Re-Mi are written; the Meyer, Fonte, Monte and others need checking against a source before they are added. |
+| II galant | Galant schemas: Meyer, Prinner, Romanesca and others | covered | `galant.prinner`, `galant.romanesca`, `galant.do-re-mi`, `galant.meyer`, `galant.jupiter`, `galant.pastorella`, `galant.sol-fa-mi`, `galant.fonte`, `galant.monte`, `galant.ponte`, `galant.fenaroli`, `galant.modulating-prinner`, `galant.cadences`, `galant.quiescenza` | Checked against Open Music Theory's summary tables (2026-11-25). The Prinner and Do-Re-Mi were written earlier and agree with it. |
 | II octave | Rule of the octave and harmonising the scale with sequences | covered | `harmony.rule-of-the-octave`, `harmony.sequence-5-6` |  |
 | III phrase | Phrase archetypes: sentence and period | covered | `form.sentence`, `form.antecedent-consequent` |  |
 | III phrase | Repeated phrase, compound and hybrid phrase-level forms | covered | `form.phrase-hybrids` |  |

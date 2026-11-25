@@ -1,0 +1,82 @@
+{
+  "id": "galant.modulating-prinner",
+  "version": 1,
+  "name": "The modulating Prinner (galant schema)",
+  "category": "harmony",
+  "summary": "A Prinner whose melody runs 3-2-1-7 over a bass 1-7-6-5, moving the music to the dominant key.",
+  "description": "A variant of the Prinner that modulates: the melody falls 3, 2, 1, 7 while the bass falls 1, 7, 6, 5, with the sixth degree raised so the passage lands on the dominant. It is a standard way to move from the tonic to the dominant key in a classical exposition.",
+  "whenToUse": "To modulate from the tonic to the dominant in a classical-style phrase.",
+  "howToApply": [
+    "Write the melody falling 3-2-1-7.",
+    "Write the bass falling 1-7-6(raised)-5.",
+    "Use the raised sixth degree to point to the dominant key.",
+    "Confirm the new key with a cadence.",
+    "Keep the voices in parallel tenths."
+  ],
+  "impact": "A smooth fall into the dominant key.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "galant.prinner",
+    "harmony.modulation-to-dominant",
+    "harmony.sequential-modulation"
+  ],
+  "tags": [
+    "galant",
+    "schema",
+    "modulating-prinner"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, with the schema's scale degrees and figures checked against the reference below, then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant Schemas - Summary\", viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/ (read via the Internet Archive, 2026-11-25). Scale degrees, bass lines and figures taken from its tables.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Gjerdingen, R. (2007). Music in the Galant Style. Oxford University Press. The source of the schema names and of the idea of schemata as stock phrases; not read directly here.",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "Reference only; check it before relying on details beyond the table above."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

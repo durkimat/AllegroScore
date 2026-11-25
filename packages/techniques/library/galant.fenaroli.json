@@ -1,0 +1,82 @@
+{
+  "id": "galant.fenaroli",
+  "version": 1,
+  "name": "The Fenaroli (galant schema)",
+  "category": "harmony",
+  "summary": "A pre-cadential schema: melody 4-3-7-1 over a rising bass 7-1-2-3.",
+  "description": "The Fenaroli is a pattern that leads toward a cadence. The melody moves 4, 3, 7, 1 while the bass rises 7, 1, 2, 3 in contrary motion. The harmony alternates first-inversion chords with root-position chords (V6, I, ii6, I6). It is a gentle, rising approach to a cadence, the opposite of the falling Prinner.",
+  "whenToUse": "To approach a cadence with a rising bass instead of a falling one.",
+  "howToApply": [
+    "Write the melody 4-3-7-1 (F, E, B, C).",
+    "Put the bass under it rising 7-1-2-3 (B, C, D, E).",
+    "Use the chords V6, I, ii6, I6.",
+    "Keep the outer voices in contrary motion.",
+    "Follow with a cadence."
+  ],
+  "impact": "A rising lead-in to a cadence.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "galant.prinner",
+    "galant.cadences",
+    "harmony.cadence.authentic"
+  ],
+  "tags": [
+    "galant",
+    "schema",
+    "fenaroli"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, with the schema's scale degrees and figures checked against the reference below, then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant Schemas - Summary\", viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/ (read via the Internet Archive, 2026-11-25). Scale degrees, bass lines and figures taken from its tables.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Gjerdingen, R. (2007). Music in the Galant Style. Oxford University Press. The source of the schema names and of the idea of schemata as stock phrases; not read directly here.",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "Reference only; check it before relying on details beyond the table above."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

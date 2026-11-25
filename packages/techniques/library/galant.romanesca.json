@@ -1,19 +1,19 @@
 {
   "id": "galant.romanesca",
-  "version": 1,
+  "version": 2,
   "name": "The Romanesca (galant schema)",
   "category": "harmony",
-  "summary": "A stock opening: a bass that steps down by third and fifth (1-5-6-3) under a melody falling 3-2-1.",
-  "description": "The Romanesca is an old pattern, popular from the Renaissance through the galant era, in which the bass runs 1-5-6-3 (then often 4-1-5-1) and the melody above falls by step. It sounds like an opening and is used for the first phrase of a theme or as the bass of a set of variations. Its strong, stately motion makes it easy to recognise.",
-  "whenToUse": "To open a piece or a set of variations with a stately, recognisable bass.",
+  "summary": "A stately four-stage opening: melody 1-5-1-1 over a bass that falls 1-7-6-3, on the chords I, V6, vi, I6.",
+  "description": "In the galant style the Romanesca is an opening gambit of four stages, alternating strong and weak. The melody sits mostly on scale degrees 1 and 5 (1, 5, 1, 1) while the bass descends (1, 7, 6, 3) under the chords I, V6, vi and I6. Its slow, stately fall gives a theme a dignified start and marks the first phrase clearly. It is usually followed by a continuation or a closing schema. (An older ground bass of the same name, from the Renaissance, moves differently; this entry is the eighteenth-century schema.)",
+  "whenToUse": "To open a classical-style theme with weight and dignity, or to recognise one.",
   "howToApply": [
-    "Write the bass line 1-5-6-3 (in C: C, G, A, E).",
-    "Put the melody above it so the two lines move in contrary motion where possible.",
-    "Complete the pattern with 4-1-5-1 for the second half.",
-    "Check the voice leading for parallel fifths between the upper voices.",
-    "Repeat the pattern with variations."
+    "Write the bass descending 1, 7, 6, 3 (in C: C, B, A, E) with the chords I, V6, vi, I6.",
+    "Put the melody on 1, 5, 1, 1 (C, G, C, C) above it, a note to each bass note.",
+    "Keep strong beats on stages 1 and 3 and weak on 2 and 4.",
+    "Fill the inner voices smoothly with common tones, avoiding parallel fifths and octaves with the bass.",
+    "Follow it with a continuation or a closing schema such as the Prinner."
   ],
-  "impact": "A stately, familiar opening.",
+  "impact": "A stately, unmistakable opening.",
   "constraints": [
     {
       "rule": "parallel-perfects",
@@ -26,15 +26,14 @@
   ],
   "examples": [
     {
-      "title": "Romanesca bass 1-5-6-3 in C major",
+      "title": "Romanesca in C major: C, V6, vi, I6",
       "kind": "good",
-      "notation": "S: E5h D5h C5h B4h\nA: C5h B4h A4h G4h\nT: G4h G4h E4h E4h\nB: C3h G2h A2h E3h",
-      "commentary": "The bass runs C, G, A, E while the soprano falls by step above it.",
+      "notation": "S: C5h G4h C5h C5h\nA: E4h D4h E4h G4h\nT: G3h G3h E3h C4h\nB: C3h B2h A2h E3h",
+      "commentary": "The melody runs 1-5-1-1 (C, G, C, C) over the bass C, B, A, E: the chords are I, V6, vi and I6.",
       "key": "C major"
     }
   ],
   "styles": [
-    "baroque",
     "classical"
   ],
   "levels": [
@@ -46,22 +45,40 @@
     }
   ],
   "prerequisites": [
-    "texture.ground-bass"
+    "harmony.cadence.authentic"
   ],
   "related": [
     "galant.prinner",
-    "texture.ground-bass",
-    "form.variation"
+    "galant.do-re-mi",
+    "galant.meyer",
+    "style.classical-conventions"
   ],
   "tags": [
+    "galant",
+    "schema",
     "romanesca"
   ],
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft: written by Claude in our own words, with the schema's scale degrees and figures checked against the reference below, then machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant Schemas - Summary\", viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/ (read via the Internet Archive, 2026-11-25). Scale degrees, bass lines and figures taken from its tables.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Gjerdingen, R. (2007). Music in the Galant Style. Oxford University Press. The source of the schema names and of the idea of schemata as stock phrases; not read directly here.",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "Reference only; check it before relying on details beyond the table above."
     }
   ],
   "status": "draft",

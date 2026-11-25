@@ -1,0 +1,83 @@
+{
+  "id": "galant.fonte",
+  "version": 1,
+  "name": "The Fonte (galant schema)",
+  "category": "harmony",
+  "summary": "A sequence that begins the contrasting middle of a piece: melody 5-4-4-3 over bass raised-1, 2, 7, 1, repeated a step lower.",
+  "description": "The Fonte (Italian for fountain) is a two-part sequence that typically opens the middle section of a small ternary or binary form. Its first half tonicises the second degree (the bass moves raised-1 to 2 under a V/ii and then ii), and its second half returns to the tonic (bass 7 to 1). The whole pattern is then repeated a step lower, which drops the music toward the home key. It is a standard way of starting a contrasting section with momentum.",
+  "whenToUse": "To begin the middle section of a piece in the classical style.",
+  "howToApply": [
+    "Write the first half: melody 5-4 over bass raised-1 to 2 (V6/5 of ii, then ii).",
+    "Write the second half: melody 4-3 over bass 7 to 1 (V6/5 then I).",
+    "Repeat the whole pair a step lower.",
+    "Keep the voice leading smooth and avoid parallel fifths at the join.",
+    "Follow it with a cadence that returns the tune."
+  ],
+  "impact": "Momentum into a contrasting section: a fall toward home.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "galant.monte",
+    "galant.sol-fa-mi",
+    "harmony.secondary-dominant",
+    "form.binary-and-ternary"
+  ],
+  "tags": [
+    "galant",
+    "schema",
+    "fonte"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, with the schema's scale degrees and figures checked against the reference below, then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant Schemas - Summary\", viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/ (read via the Internet Archive, 2026-11-25). Scale degrees, bass lines and figures taken from its tables.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Gjerdingen, R. (2007). Music in the Galant Style. Oxford University Press. The source of the schema names and of the idea of schemata as stock phrases; not read directly here.",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "Reference only; check it before relying on details beyond the table above."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

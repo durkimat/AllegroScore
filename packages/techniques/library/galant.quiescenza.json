@@ -1,0 +1,82 @@
+{
+  "id": "galant.quiescenza",
+  "version": 1,
+  "name": "The Quiescenza (galant schema)",
+  "category": "harmony",
+  "summary": "A post-cadential schema over a tonic pedal: melody flat7-6-7-1, a gentle settling after the main cadence.",
+  "description": "The Quiescenza (Italian for resting) comes after the main cadence and lets the music settle. The bass stays on the tonic while the melody moves flat-7, 6, 7, 1 over harmony that wanders a little (V4/2 of IV, then a 6/4 chord, then back). It is a quiet extension that rounds off an ending.",
+  "whenToUse": "To add a gentle coda or settling phrase after the main cadence.",
+  "howToApply": [
+    "Hold the tonic in the bass.",
+    "Write the melody flat-7, 6, 7, 1.",
+    "Colour the harmony with the V7 of IV and a passing 6/4 chord.",
+    "Keep the rhythm slow and the dynamics soft.",
+    "End on the tonic."
+  ],
+  "impact": "Rest and closure after the cadence.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "form.coda-and-endings",
+    "harmony.pedal-point",
+    "harmony.six-four-chords"
+  ],
+  "tags": [
+    "galant",
+    "schema",
+    "quiescenza"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, with the schema's scale degrees and figures checked against the reference below, then machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant Schemas - Summary\", viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/ (read via the Internet Archive, 2026-11-25). Scale degrees, bass lines and figures taken from its tables.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas-summary/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Gjerdingen, R. (2007). Music in the Galant Style. Oxford University Press. The source of the schema names and of the idea of schemata as stock phrases; not read directly here.",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "Reference only; check it before relying on details beyond the table above."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}
