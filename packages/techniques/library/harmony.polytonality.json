@@ -1,10 +1,10 @@
 {
   "id": "harmony.polytonality",
-  "version": 1,
+  "version": 2,
   "name": "Polytonality",
   "category": "harmony",
   "summary": "Two or more keys sounding at once, for a clash that stays organised.",
-  "description": "In polytonality different parts are in different keys at the same time (C major over F-sharp major, for example). Each part is simple and tonal on its own; the clash comes from their combination. It was used by Milhaud, Stravinsky and Ives. To keep it audible as two keys, each layer should be clear and distinct in register, rhythm or timbre, and a final resolution to one key can close the piece.",
+  "description": "Polytonality is a catch-all term for several separate ideas. Charles Ives wrote works made of strata, each mostly diatonic but in a different key, a juxtaposition of keys or modes that can mark clear lines between contrasting material in a dense texture, or blend harmonies when the material is more unified. Sorabji drew freely from a triad-based vocabulary that does not belong to any one key, with chords and scales sounding in succession and together. A more systematic technique is planing, often associated with the Impressionists: a series of chords of identical quality on different roots. The melody may stay in one key while the chord qualities beneath it add chromaticism that conflicts with the key, creating a distinctive clash. To keep two keys audible as two, make each layer clear and distinct in register, rhythm or timbre.",
   "whenToUse": "For a bright, clashing, modern sound that is still organised.",
   "howToApply": [
     "Choose two keys, often a tritone or a second apart.",
@@ -49,9 +49,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, J. H. (2024). Music Composition & Theory: A Step-by-Step Method for the Student Composer, University of Minnesota Duluth, chapter 12, Polytonality. Describes strata in different keys (Ives), free triadic vocabulary (Sorabji) and planing.",
+      "url": "https://open.lib.umn.edu/musiccomposition/",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited with attribution; the wording here is ours."
     }
   ],
   "status": "draft",

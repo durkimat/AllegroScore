@@ -1,10 +1,10 @@
 {
   "id": "harmony.nonfunctional-tonality",
-  "version": 1,
+  "version": 2,
   "name": "Nonfunctional tonality",
   "category": "harmony",
   "summary": "A tonal centre without the usual dominant-to-tonic pull: chords chosen for colour and smooth motion rather than function.",
-  "description": "In nonfunctional harmony chords are not governed by the tonic-dominant hierarchy. Instead they follow each other by colour, by parallel motion, by smooth voice-leading or by symmetry, while a centre is still established by repetition, a pedal or an emphasised note. It is typical of Impressionist music and of film music. A progression in parallel chords, or a series of chords linked by common tones, is the commonest form.",
+  "description": "In nonfunctional harmony chords no longer form a hierarchical progression toward a tonic. One of the most direct techniques is planing: the parallel motion of a single sonority, as the Impressionists (Debussy, Ravel, Griffes, Baines) loved to do, beginning with an evocative chord and moving it in parallel. Because Roman numerals describe function, nonfunctional chords are better named simply by root and quality. The second main technique is a series of chord \"progressions\" chosen for sound, smooth voice leading or symmetry rather than function. A centre can still be established by a pedal, a repeated note or an emphasised sonority, but it is not reached by dominant-to-tonic motion.",
   "whenToUse": "For a colouristic, atmospheric, floating harmony.",
   "howToApply": [
     "Choose the chords for sound rather than for function.",
@@ -52,9 +52,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, J. H. (2024). Music Composition & Theory: A Step-by-Step Method for the Student Composer, University of Minnesota Duluth, chapter 13, Nonfunctional Tonality. Describes planing and chord progressions without function, and why Roman numerals are not used.",
+      "url": "https://open.lib.umn.edu/musiccomposition/",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited with attribution; the wording here is ours."
     }
   ],
   "status": "draft",

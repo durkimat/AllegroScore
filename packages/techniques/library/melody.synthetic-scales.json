@@ -1,0 +1,79 @@
+{
+  "id": "melody.synthetic-scales",
+  "version": 1,
+  "name": "Inventing a synthetic scale",
+  "category": "melody",
+  "summary": "Making up a new scale for a piece, with its own properties, and using it quasi-tonally (rhythmic, centred) or non-tonally (lyrical, floating).",
+  "description": "At the start of the twentieth century composers who felt the common practice was exhausted looked to folk idioms and found scales that did not fit conservatory theory. That led to the idea of the synthetic scale: the composer can invent a new scale for each composition, with its own individual properties. How far the scale is treated as tonal varies. Rubin's model composes two contrasting pieces on one such scale, both in ternary form: a lyrical piece with a non-tonal interpretation and a rhythmic piece in a more clearly quasi-tonal realm. Traditional forms are often used to explore what a new scale can do. The established collections (whole-tone, octatonic, hexatonic, acoustic, pentatonic) are special cases that composers have already explored in depth.",
+  "whenToUse": "To give a piece its own harmonic world, or when none of the standard scales gives the colour wanted.",
+  "howToApply": [
+    "Choose or invent a scale of five to nine notes with a recognisable pattern of steps (for example a mix of half steps and a minor third).",
+    "Decide how tonal it will be: a firm centre with repetition and a drone (quasi-tonal) or a floating, centreless use (non-tonal).",
+    "Write the melody inside the scale and build chords from its notes.",
+    "Use a traditional form (ternary is a good start) so the listener has a frame.",
+    "Contrast a lyrical treatment with a rhythmic one to show the scale's range."
+  ],
+  "impact": "A piece with its own harmonic identity.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "20th-century"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.whole-tone",
+    "melody.pentatonic"
+  ],
+  "related": [
+    "melody.whole-tone",
+    "melody.octatonic",
+    "melody.hexatonic-and-acoustic",
+    "melody.pentatonic",
+    "harmony.pandiatonicism"
+  ],
+  "tags": [
+    "synthetic",
+    "scale",
+    "invented",
+    "folk"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, J. H. (2024). Music Composition & Theory: A Step-by-Step Method for the Student Composer, University of Minnesota Duluth, chapter 11, Synthetic Scales. Describes inventing a scale per composition, used lyrically (non-tonal) or rhythmically (quasi-tonal), in ternary form.",
+      "url": "https://open.lib.umn.edu/musiccomposition/",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited with attribution; the wording here is ours."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

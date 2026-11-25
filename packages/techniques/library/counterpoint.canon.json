@@ -1,10 +1,10 @@
 {
   "id": "counterpoint.canon",
-  "version": 1,
+  "version": 2,
   "name": "Canon",
   "category": "counterpoint",
   "summary": "A melody followed exactly by one or more voices, entering after a fixed delay, and still working as harmony.",
-  "description": "In a canon every voice plays the same melody, each entering after a set number of beats, possibly at another pitch (the octave, fifth or fourth). Because the second voice copies the first exactly, the melody must be written so that it works against its own delayed copy. A round is a canon at the unison that can loop. A canon may have free parts under it. It is strict imitation, the opposite of a free texture.",
+  "description": "The canon (from the Greek for \"rule\") is the strictest imitative form, and its composition is straightforward. It starts with one short melody with a distinct profile. Rubin's models cover the simple two-part canon at the octave; two-part canons at other intervals; the two-part inversion canon (the follower plays the melody upside down) at the octave; the two-part augmentation canon (the follower at twice the note values); the simple three-part canon at the octave; and the three-part canon at other intervals. The melody must be written so it works against its own delayed copy, with occasional chromatic or other small alterations so the inverted or transposed line fits the tonal space. A canon can be an independent piece, a section of a larger work, or a starting point for freer development.",
   "whenToUse": "For a strict imitative passage, a round, or a build-up in which the same tune is layered.",
   "howToApply": [
     "Choose the delay (one or two bars) and the interval of the follower (unison, octave, fifth or fourth).",
@@ -63,9 +63,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, J. H. (2024). Music Composition & Theory: A Step-by-Step Method for the Student Composer, University of Minnesota Duluth, chapter 5, Composing Canons. Models canons at the octave and other intervals, by inversion and augmentation, in two and three parts.",
+      "url": "https://open.lib.umn.edu/musiccomposition/",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited with attribution; the wording here is ours."
     }
   ],
   "status": "draft",

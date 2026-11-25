@@ -1,17 +1,17 @@
 {
   "id": "harmony.quartal-chords",
-  "version": 1,
+  "version": 2,
   "name": "Quartal chords",
   "category": "harmony",
-  "summary": "Chords built by stacking fourths instead of thirds, for an open, modern, ambiguous sound.",
-  "description": "A quartal chord is built from fourths (for example C, F, B-flat, E-flat) instead of the thirds of a triad. It sounds open and without a clear root, so it suits modal or modern music. They are often used in parallel motion, a stack moving up or down a step at a time. In a choir, each voice sings a fourth above the one below. The sound is stable but not tonal, so it needs a clear context (a pedal, a mode) to feel intentional.",
-  "whenToUse": "For an open, modern or modal sound, or to avoid the pull of ordinary harmony.",
+  "summary": "Chords stacked in fourths, which in practice extend the thirds-based vocabulary instead of replacing it, and treat the second, fourth and minor seventh as consonances.",
+  "description": "Many young composers assume quartal harmony simply replaces thirds with fourths, but in practice (and in the music) it augments the tertian vocabulary. Early quartal composers such as Distler, Schoenberg and Hindemith seldom just stacked perfect fourths; they re-examined consonance and dissonance. A stack of fourths over a tonic (C, F, B-flat) also contains a minor seventh and a major second (C to B-flat), so the major second, perfect fourth and minor seventh can all be heard as consonances that need no resolution. The minor seventh over the tonic implies a flattened seventh degree, a modal influence on a tonal frame. Sonorities are shared between the tertian and quartal worlds, so tonal and modal structures are often left deliberately ambivalent. Composers usually take an inclusive approach and mix both kinds of chord.",
+  "whenToUse": "For an open, modern or modal sound, or to colour a tonal passage without the strong pull of thirds-based chords.",
   "howToApply": [
-    "Stack three or four notes a fourth apart.",
-    "Move the whole stack in parallel by step.",
-    "Keep a pedal note or a clear mode so the sound feels intended.",
-    "Use stepwise voice-leading; avoid leaps in the individual voices.",
-    "End on a more stable chord or a pedal for closure."
+    "Build a chord from two or three stacked fourths, or rotate one so the intervals of a second and a seventh are heard as consonant.",
+    "Keep a clear tonic or pedal so the sound reads as intended and not as a mistake.",
+    "Move the whole sonority in parallel by step for a quartal progression, or mix it with ordinary triads.",
+    "Treat the second, fourth and minor seventh as stable, and do not feel obliged to resolve them.",
+    "Use stepwise voice leading and end on a more stable chord or a pedal."
   ],
   "impact": "An open, ambiguous, modern colour.",
   "constraints": [
@@ -62,9 +62,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, J. H. (2024). Music Composition & Theory: A Step-by-Step Method for the Student Composer, University of Minnesota Duluth, chapter 10, Quartal Harmony. Explains quartal harmony as an augmentation of tertian harmony and the reinterpretation of consonance.",
+      "url": "https://open.lib.umn.edu/musiccomposition/",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited with attribution; the wording here is ours."
     }
   ],
   "status": "draft",

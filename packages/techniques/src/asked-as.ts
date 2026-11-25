@@ -60,6 +60,8 @@ export const ASKED_AS: Record<string, string> = {
   'harmony.common-tone-chords': 'decorate the tonic with a tense chord that does not leave it | a diminished chord that embellishes the home chord | neighbour notes layered into a chord',
   'harmony.chromatic-sequences': 'a sequence that leaves the key and keeps going | repeat a chord pattern by a fixed interval | travel to a distant key with momentum',
   'harmony.equal-divisions-of-the-octave': 'chords moving by major thirds | lose the sense of key | roots that divide the octave evenly',
+  'style.mass-sonority': 'every singer has their own line | a shifting wall of sound | music built from texture and density instead of a tune',
+  'melody.synthetic-scales': 'invent my own scale for the piece | a scale that is not major or minor | a folk inspired made up scale',
   'harmony.added-note-chords': 'add a shimmer to the chord | a chord with a ninth that stays | make the chord glow without being harsh',
   'harmony.altered-dominant': 'a dark urgent dominant chord | a dominant with a flat ninth | more tension on the last chord before the tonic',
   'harmony.augmented-sixth': 'a chord that pushes strongly to the dominant | italian french or german sixth | a dramatic pre-dominant chord',

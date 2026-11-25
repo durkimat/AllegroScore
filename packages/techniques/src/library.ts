@@ -136,6 +136,7 @@ import e_melodyPassingTones from '../library/melody.passing-tones.json';
 import e_melodyPentatonic from '../library/melody.pentatonic.json';
 import e_melodySequence from '../library/melody.sequence.json';
 import e_melodyStepwiseContour from '../library/melody.stepwise-contour.json';
+import e_melodySyntheticScales from '../library/melody.synthetic-scales.json';
 import e_melodyWholeTone from '../library/melody.whole-tone.json';
 import e_popFragileAndAbsentTonic from '../library/pop.fragile-and-absent-tonic.json';
 import e_popMelodyAndPhrasing from '../library/pop.melody-and-phrasing.json';
@@ -171,6 +172,7 @@ import e_styleDanceTypes from '../library/style.dance-types.json';
 import e_styleFolkConventions from '../library/style.folk-conventions.json';
 import e_styleLullaby from '../library/style.lullaby.json';
 import e_styleMarch from '../library/style.march.json';
+import e_styleMassSonority from '../library/style.mass-sonority.json';
 import e_styleMicrotonality from '../library/style.microtonality.json';
 import e_styleMinimalismProcessMusic from '../library/style.minimalism-process-music.json';
 import e_styleRenaissancePolyphony from '../library/style.renaissance-polyphony.json';
@@ -346,6 +348,7 @@ export const LIBRARY: Technique[] = [
   e_melodyPentatonic,
   e_melodySequence,
   e_melodyStepwiseContour,
+  e_melodySyntheticScales,
   e_melodyWholeTone,
   e_popFragileAndAbsentTonic,
   e_popMelodyAndPhrasing,
@@ -381,6 +384,7 @@ export const LIBRARY: Technique[] = [
   e_styleFolkConventions,
   e_styleLullaby,
   e_styleMarch,
+  e_styleMassSonority,
   e_styleMicrotonality,
   e_styleMinimalismProcessMusic,
   e_styleRenaissancePolyphony,

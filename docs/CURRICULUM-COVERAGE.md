@@ -33,7 +33,7 @@ Which topics from public curricula the technique library covers, and what is mis
 - **Prolonging tonic: V6, inverted V7s, leading-tone chord, plagal motion**: see entries (`harmony.tonic-prolongation`, `harmony.cadence.plagal`)
 - **Composing in binary forms**: see entries (`form.binary-and-ternary`)
 - **Composing in ternary forms**: see entries (`form.binary-and-ternary`)
-- **Aleatoric music**: Described, but chance procedures cannot be checked or fully notated by this app. (`style.aleatoric-music`)
+- **Aleatoric music**: Pre-compositional chance can be done here (the result is an ordinary score); live aleatoric sections can only be described. (`style.aleatoric-music`)
 - **Microtonality**: Described, but the score model has no microtones, so it cannot be written or played here. (`style.microtonality`)
 - **Dissonance as colour: treatment, added-note chords, clusters, unprepared clashes**: Missing: dissonance by style (how strict), roughness, unprepared sevenths, polytonality. (`harmony.dissonance-treatment`, `harmony.added-note-chords`, `harmony.clusters-and-seconds`, `harmony.quartal-chords`)
 
@@ -111,7 +111,7 @@ Which topics from public curricula the technique library covers, and what is mis
 | ARCT harmony | Chorale harmonisation in the style of Bach | covered | `harmony.harmonise-chorale-melody`, `choral.homophonic-chorale-texture` |  |
 | ARCT analysis | Fugue devices: inversion, augmentation, diminution | covered | `rhythm.augmentation-diminution`, `melody.motif-transformation` |  |
 | ARCT analysis | 19th-century art song structure: strophic, modified strophic, through-composed | covered | `form.song-forms` |  |
-| ARCT analysis | Post-1900 scales: whole-tone, octatonic, blues, modes | covered | `melody.whole-tone`, `melody.octatonic`, `melody.blues-scale`, `melody.hexatonic-and-acoustic`, `harmony.pandiatonicism` |  |
+| ARCT analysis | Post-1900 scales: whole-tone, octatonic, blues, modes | covered | `melody.synthetic-scales`, `melody.whole-tone`, `melody.octatonic`, `melody.blues-scale`, `melody.hexatonic-and-acoustic`, `harmony.pandiatonicism` |  |
 | ARCT analysis | Post-1900 chords: quartal, quintal, polychords, clusters, added-note chords | covered | `harmony.quartal-chords`, `harmony.clusters-and-seconds`, `harmony.added-note-chords`, `harmony.polytonality` |  |
 | ARCT analysis | Post-1900 procedures: ostinato, imitation, pedal | covered | `texture.ostinato`, `texture.imitation`, `harmony.pedal-point` |  |
 | ARCT analysis | Non-tonal organisation: transposition, inversion, retrograde, twelve-tone rows | covered | `style.twelve-tone`, `harmony.pitch-class-sets` |  |
@@ -154,7 +154,7 @@ Which topics from public curricula the technique library covers, and what is mis
 | VII pop | Popular music: rhythm and meter, forms, texture layers, harmonic schemas | covered | `pop.rhythm-backbeat-tresillo`, `pop.melody-and-phrasing`, `pop.texture-layers`, `pop.schemas-blues-based`, `pop.schemas-four-chord`, `pop.schemas-classical-and-modal`, `pop.fragile-and-absent-tonic`, `form.song-forms` |  |
 | VIII rhythm | Twentieth-century rhythm: asymmetrical meter, ametric, changing meter, polymeter, metric modulation | covered | `rhythm.asymmetric-meter`, `rhythm.changing-meter`, `rhythm.polymeter`, `rhythm.ametric-music`, `texture.ostinato` |  |
 | VIII sets | Pitch-class sets, normal order, prime form, interval-class vectors | covered | `style.twelve-tone`, `harmony.pitch-class-sets` |  |
-| VIII collections | Pandiatonicism and scale collections: whole-tone, octatonic, hexatonic, acoustic | covered | `melody.whole-tone`, `melody.octatonic`, `melody.blues-scale`, `melody.hexatonic-and-acoustic`, `harmony.pandiatonicism` |  |
+| VIII collections | Pandiatonicism and scale collections: whole-tone, octatonic, hexatonic, acoustic | covered | `melody.synthetic-scales`, `melody.whole-tone`, `melody.octatonic`, `melody.blues-scale`, `melody.hexatonic-and-acoustic`, `harmony.pandiatonicism` |  |
 | VIII modes | Diatonic modes in the 20th century and globally | covered | `harmony.modal-writing`, `harmony.mode-dorian`, `harmony.mode-phrygian`, `harmony.mode-lydian`, `harmony.mode-mixolydian` |  |
 | IX twelve-tone | Twelve-tone rows, operations, matrices, composing with a row | covered | `style.twelve-tone`, `harmony.pitch-class-sets` |  |
 | X orch | Orchestration: combinations, color changes, transcription from piano | parked | - | Beyond choir and piano. |
@@ -173,14 +173,14 @@ Which topics from public curricula the technique library covers, and what is mis
 | Part I ch.8 | Composing a theme and variations | covered | `form.variation` |  |
 | Part I ch.9 | Composing an aria (da capo and recitative) | covered | `form.aria` |  |
 | Part II ch.10 | Quartal harmony | covered | `harmony.quartal-chords` |  |
-| Part II ch.11 | Synthetic scales (whole-tone, octatonic, others) | covered | `melody.whole-tone`, `melody.octatonic`, `melody.blues-scale`, `melody.hexatonic-and-acoustic`, `harmony.pandiatonicism` |  |
+| Part II ch.11 | Synthetic scales (whole-tone, octatonic, others) | covered | `melody.synthetic-scales`, `melody.whole-tone`, `melody.octatonic`, `melody.blues-scale`, `melody.hexatonic-and-acoustic`, `harmony.pandiatonicism` |  |
 | Part II ch.12 | Polytonality | covered | `harmony.polytonality` |  |
 | Part II ch.13 | Nonfunctional tonality | covered | `harmony.nonfunctional-tonality` |  |
 | Part II ch.14 | Composing with sets | covered | `style.twelve-tone`, `harmony.pitch-class-sets` |  |
 | Part II ch.15 | Dodecaphony (12-tone technique) | covered | `style.twelve-tone`, `harmony.pitch-class-sets` |  |
 | Part II ch.16 | Process music (minimalism) | covered | `style.minimalism-process-music` |  |
-| Part II ch.17 | Aleatoric music | partial | `style.aleatoric-music` | Described, but chance procedures cannot be checked or fully notated by this app. |
-| Part II ch.18 | Mass sonority (clusters, textures as masses) | covered | `harmony.clusters-and-seconds` |  |
+| Part II ch.17 | Aleatoric music | partial | `style.aleatoric-music` | Pre-compositional chance can be done here (the result is an ordinary score); live aleatoric sections can only be described. |
+| Part II ch.18 | Mass sonority (clusters, textures as masses) | covered | `style.mass-sonority`, `harmony.clusters-and-seconds` |  |
 | Part II ch.19 | Microtonality | partial | `style.microtonality` | Described, but the score model has no microtones, so it cannot be written or played here. |
 | Part III ch.20 | Techniques of orchestration | parked | - | Beyond choir and piano. |
 

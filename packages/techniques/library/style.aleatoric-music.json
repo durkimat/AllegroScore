@@ -1,17 +1,17 @@
 {
   "id": "style.aleatoric-music",
-  "version": 1,
+  "version": 2,
   "name": "Aleatoric (chance) music",
   "category": "style",
-  "summary": "Leaving some elements to chance or to the performers: the order of sections, the choice of notes, or the timing.",
-  "description": "In aleatoric music the composer sets limits and leaves some choices open: the order of fragments, the pitches within a set, or when each performer enters. Chance may be introduced by a dice roll, a coin, or performer decision. The notation uses boxes, graphic symbols or text instructions. It is hard to represent in a conventional score and cannot be checked by rule engines, but the technique matters for the history and repertoire of modern choral writing.",
-  "whenToUse": "For open, improvised or performer-shaped sections, especially in modern choral pieces.",
+  "summary": "Chance and indeterminacy in composing, either live (each performance differs through controlled improvisation) or pre-compositional (the score is fixed but chance was used to make it).",
+  "description": "Aleatoric music (from the Latin alea, dice) has two main kinds. In live aleatoric music the composer sets up a way for every performance to be different, through a controlled improvisation. In pre-compositional indeterminacy the score is fixed in the usual way, but chance was involved in how the composer arrived at it. Instead of detailed material the composer controls broader parameters of sound in time. Morton Feldman, for example, defined only the number of notes to be played in a given time span, written as a grid of time units with a number in each square. The composer keeps real organisational control by defining the instrumentation, the time regions and the way they group (for instance solo, duo, trio and duo regions in cycles). Written instructions explain how to realise the intentions, as figured bass does for a Baroque keyboard player. Pre-compositional chance can be done in this app, since the result is an ordinary score; live aleatoric sections can only be described.",
+  "whenToUse": "For open or performer-shaped sections, or when chance can generate material that is then fixed in the score.",
   "howToApply": [
-    "Decide which elements will be fixed and which left open.",
-    "Notate the fixed elements normally.",
-    "Describe the open elements in words or with a box or graphic.",
-    "Give clear limits (a set of pitches, a time range).",
-    "Rehearse the result so the effect is controlled."
+    "Decide whether the chance is live (in performance) or pre-compositional (used to make a fixed score).",
+    "Define the structure: instrumentation, time regions and how the regions group.",
+    "For live sections, give the performers limits (a set of pitches, a number of notes per region) and written instructions.",
+    "For pre-compositional use, roll dice or use another chance method to choose pitches or rhythms, then fix the result in notation.",
+    "Check the result and keep the parts that work; the composer still decides."
   ],
   "impact": "Freshness: no two performances are alike.",
   "constraints": [
@@ -47,9 +47,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, J. H. (2024). Music Composition & Theory: A Step-by-Step Method for the Student Composer, University of Minnesota Duluth, chapter 17, Aleatoric Music. Distinguishes live aleatoric music from pre-compositional indeterminacy and describes Feldman-style grids.",
+      "url": "https://open.lib.umn.edu/musiccomposition/",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited with attribution; the wording here is ours."
     }
   ],
   "status": "draft",

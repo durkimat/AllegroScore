@@ -1,0 +1,78 @@
+{
+  "id": "style.mass-sonority",
+  "version": 1,
+  "name": "Mass sonority",
+  "category": "style",
+  "summary": "Building a piece from the changing texture, timbre and dynamics of a large body of performers, each with their own part, instead of from motifs, melody or chord progressions.",
+  "description": "In mass sonority, which post-war composers such as Xenakis, Ligeti and Penderecki developed independently, the players of a large ensemble stop acting as sections and become a collection of individuals, each with a related but separate part: sixteen first violins get sixteen parts, four clarinets four. The material for dramatic development arises directly from the changing textures, timbres and dynamics of the group, not from motivic manipulation, melodic contour or harmonic progression; other content can punctuate the texture, but the main concern is the accumulation of sounds. In a choir the same idea means giving each singer, or each small group, their own line and letting the overall sound thicken, thin, shift and swell. Clusters are one ingredient, but the idea is wider: the shape of the mass is the music.",
+  "whenToUse": "For a large choir or ensemble when texture and gradual change of sound should carry the music.",
+  "howToApply": [
+    "Divide the ensemble into many individual parts, each related to the others but not identical.",
+    "Plan the changes in density, register, dynamics and timbre over time as the form of the piece.",
+    "Build and release the mass gradually (entries one by one, voices dropping out), with clear points of arrival.",
+    "Punctuate the texture with a clear event (a solo, a chord, a silence) where it helps.",
+    "Keep each individual part singable even if the combined result is dense."
+  ],
+  "impact": "A shifting wall of sound whose shape, not its tune, holds the attention.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "20th-century"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.clusters-and-seconds",
+    "texture.cumulative-entry"
+  ],
+  "related": [
+    "harmony.clusters-and-seconds",
+    "texture.change-of-texture",
+    "texture.cumulative-entry",
+    "choral.eight-part-writing"
+  ],
+  "tags": [
+    "mass",
+    "sonority",
+    "texture",
+    "ligeti"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, J. H. (2024). Music Composition & Theory: A Step-by-Step Method for the Student Composer, University of Minnesota Duluth, chapter 18, Mass Sonority. Describes composing with the texture, timbre and dynamics of many individual parts.",
+      "url": "https://open.lib.umn.edu/musiccomposition/",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited with attribution; the wording here is ours."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

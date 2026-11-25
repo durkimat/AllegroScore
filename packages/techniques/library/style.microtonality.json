@@ -1,10 +1,10 @@
 {
   "id": "style.microtonality",
-  "version": 1,
+  "version": 2,
   "name": "Microtonality",
   "category": "style",
   "summary": "Using intervals smaller than a semitone (quarter tones and other divisions of the octave).",
-  "description": "Microtonal music uses pitches between the notes of the usual twelve-note scale: quarter tones, or scales dividing the octave into other numbers of steps. It appears in many world musics and in twentieth-century experiments. Voices and strings can sing and play microtones; pianos cannot. Notation uses accidentals with arrows or half sharps. The score model in this app does not yet represent microtones, so they cannot be written or played back here.",
+  "description": "Microtonality is not one genre or technique but a family of approaches. One group, including Partch, Johnston, La Monte Young and Gann, uses intonation systems based on the natural harmonic series (just intonation) instead of equal temperament. Another, including Carrillo and Hába, subdivides the equal-tempered scale into quarter tones, third tones or eighth tones (24 or 48 steps to the octave) and applies them to largely traditional forms, with the wider palette giving finer expressive shades. Voices and strings can sing and play microtones; pianos cannot. Notation uses accidentals with arrows or half sharps. The score model in this app does not yet represent microtones, so they cannot be written or played back here.",
   "whenToUse": "For music from traditions that use fine intervals, or for exploratory sounds with voices and strings.",
   "howToApply": [
     "Choose the division of the octave.",
@@ -47,9 +47,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, J. H. (2024). Music Composition & Theory: A Step-by-Step Method for the Student Composer, University of Minnesota Duluth, chapter 19, Microtonality. Distinguishes harmonic-series (just) intonation from subdivisions of equal temperament.",
+      "url": "https://open.lib.umn.edu/musiccomposition/",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited with attribution; the wording here is ours."
     }
   ],
   "status": "draft",

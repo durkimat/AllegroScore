@@ -1,10 +1,10 @@
 {
   "id": "texture.ground-bass",
-  "version": 1,
+  "version": 2,
   "name": "Ground bass (passacaglia)",
   "category": "texture",
   "summary": "A short bass line repeated over and over while the upper parts change above it.",
-  "description": "A ground bass is a bass pattern, typically four or eight bars long, repeated without change while the upper voices vary each time. The descending tetrachord (tonic to dominant by steps) is the best known. The repeat gives stability and the changing upper parts give variety, so it is a ready-made structure for a set of variations. The upper parts typically get busier over the passes, then calm for the end.",
+  "description": "Variations built on a repeating bass line are known as basso ostinato, chaconne, ground or passacaglia, and have attracted composers for four hundred years. The first step is to write a bass line that has a distinct melodic profile of its own and implies a logical harmonic progression, beginning with an unambiguous tonic. Some examples end each variation with an authentic cadence, others with a half cadence so that one variation dovetails into the next. The first variation is usually a simple, exposed texture without elaborate non-chord tones so the progression stays transparent; later ones thin the voices to one or two in a fluid, perpetual motion, or return to a denser texture with the activity shared among the voices. Variations often come in pairs, each repeated with some change, and a coda closes the piece. Drama typically proceeds from the unassuming to the complex in waves, climaxes being offset by sudden drops in activity before building to greater ones. In the Baroque, variety also comes from reharmonising the bass (often suggesting tonicisations of other keys) and from imitation between the upper parts.",
   "whenToUse": "To build a long section from a short idea, or for a solemn, building or lament character.",
   "howToApply": [
     "Write a short repeating bass line, usually descending by step.",
@@ -60,9 +60,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, J. H. (2024). Music Composition & Theory: A Step-by-Step Method for the Student Composer, University of Minnesota Duluth, chapter 1, Composing a Basso Ostinato. Gives a step-by-step model for variations on a repeating bass.",
+      "url": "https://open.lib.umn.edu/musiccomposition/",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited with attribution; the wording here is ours."
     }
   ],
   "status": "draft",

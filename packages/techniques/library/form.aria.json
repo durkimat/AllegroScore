@@ -1,17 +1,17 @@
 {
   "id": "form.aria",
-  "version": 1,
+  "version": 2,
   "name": "The aria (da capo and recitative)",
   "category": "form",
   "summary": "A solo vocal piece in A B A form (da capo), usually introduced by a recitative.",
-  "description": "The Baroque da capo aria has three parts: a first section (A) in the home key, a contrasting middle (B) in a related key, and a return of A (the da capo, usually decorated by the singer). It is preceded by a recitative, which sets the text speech-like over sparse accompaniment to move the story along. The aria expresses a single emotion and often opens with an instrumental ritornello.",
+  "description": "The Baroque da capo aria has three parts: a first section (A) in the home key, a contrasting middle (B) in a related key, and a return of A (the da capo, usually decorated by the singer), usually preceded by a recitative that sets the text speech-like over sparse accompaniment. Aria writing in the Baroque was also often built on the rhythms of instrumental dance movements; Purcell, among the first composers of English opera, did this. Rubin's model is a solo voice with accompaniment in the style of Purcell, based on a sarabande (a slow, often sombre dance in 3/4) and laid out as a rondo with a four-bar refrain, the ritornello, which anchors the piece: however far the music strays it must come back to it, so it needs a distinct and engaging character.",
   "whenToUse": "For a vocal solo or a concerted vocal section in a larger work.",
   "howToApply": [
-    "Write a recitative that follows the rhythm of the words, with simple chords.",
-    "Write an instrumental introduction that previews the main theme.",
-    "Write section A in the home key, ending with a full cadence.",
-    "Write a contrasting section B in a related key and a different mood.",
-    "Return to A, adding decoration to the repeat."
+    "Choose the form: da capo (A B A), or a dance-based rondo with a ritornello.",
+    "For a dance-based aria, use the dance's metre and rhythm (a sarabande: slow, 3/4) and a four-bar ritornello.",
+    "Write the ritornello with a distinct, engaging character and bring it back between the episodes.",
+    "Write a contrasting section (B or an episode) in a related key and a different mood.",
+    "For a da capo aria, return to A and let the singer decorate the repeat; precede it with a recitative if the story needs moving on."
   ],
   "impact": "A single emotion explored in depth, with a satisfying return.",
   "constraints": [
@@ -49,9 +49,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-25 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, J. H. (2024). Music Composition & Theory: A Step-by-Step Method for the Student Composer, University of Minnesota Duluth, chapter 9, Composing an Aria. Models an aria as a sarabande-based rondo with a ritornello, in the style of Purcell.",
+      "url": "https://open.lib.umn.edu/musiccomposition/",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited with attribution; the wording here is ours."
     }
   ],
   "status": "draft",
