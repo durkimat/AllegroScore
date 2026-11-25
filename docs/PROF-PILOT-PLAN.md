@@ -36,6 +36,7 @@ A condition counts as better only if it wins on average over at least three runs
 - A per-run cap on requests and tokens is set in the harness (`QUALITY_MAX_REQUESTS`, `QUALITY_MAX_TOTAL_TOKENS`) and the key is never printed.
 
 ## What is ready
+- The harness has the pilot conditions: `F5` (tune-aware brief; `QUALITY_STYLE=0|1|2` picks which suggested style) and `R` (draft then revise), plus a pilot task `L1` (Brahms Lullaby: write alto, tenor, bass and piano under the melody) and a gate that records whether the melody was left exactly as it was (`melodyIntact` in the manifest). Example, when credit is available: `QUALITY_BENCH=1 QUALITY_KEY_FILE=... QUALITY_ONLY=L1-P1 QUALITY_CONDITIONS=F0-neon:medium,F1-neon:medium,F5-neon:medium,R-neon:medium QUALITY_OUT=benchmarks/pilot-2026-11 npx vitest run packages/ai/src/quality-bench.test.ts`.
 - Sound: a General MIDI sound bank (MuseScore General through SpessaSynth) so listening is not held back by the old synthesiser. Not yet heard by the owner.
 - A library of 209 techniques covering every topic in four curricula, checked in part against Open Music Theory and Rubin's text (`docs/CURRICULUM-COVERAGE.md`).
 - Retrieval measured honestly (`docs/RETRIEVAL-QUALITY.md`): 46% right first and 67% in the top three on fresh wording, so condition 4 should not rely on word matching alone.
@@ -46,4 +47,4 @@ A condition counts as better only if it wins on average over at least three runs
 - The melodies, entered from checked sources.
 - Anchors and hidden repeats in the review screen (pairwise comparison is built: Listening test, "Which do you prefer? (pairs)"; methods stay hidden until the results table).
 - Model-assisted retrieval (the word ranker proposes candidates and the model picks), which should be measured on the fresh set first.
-- A tune-aware brief (condition 4) and a revise loop (condition 5) in the harness.
+

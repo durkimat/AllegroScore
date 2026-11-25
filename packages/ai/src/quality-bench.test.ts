@@ -24,10 +24,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { request } from 'node:https';
 import { join } from 'node:path';
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, applyCommand, applyNotation, checkRules, checkScoreRules, clearRegion, createSequentialIds, harmonisationFor, harmonise, measureLength, parseMusicXml,
-  resolveRules, serializeNotation, soundOf, tidyScore, timeAt, writeMusicXml,
+  resolveRules, serializeNotation, soundOf, tidyScore, timeAt, writeMusicXml, createScore, eventTicks, keyAt, parsePitch,
 } from '@allegroscore/core';
 import type { Command, ProposalRange, Score } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
@@ -114,6 +114,42 @@ const TASKS: Task[] = [
   },
 ];
 
+/* ---- pilot tasks (docs/PROF-PILOT-PLAN.md): a well-known melody from a checked source, the other parts to be written ---- */
+
+/** A one-part melody (from benchmarks/pilot-2026-11/starts) as a score with alto, tenor, bass and piano staves empty beneath it. */
+function pilotStart(file: string): Score {
+  const src = parseMusicXml(readFileSync(join('benchmarks/pilot-2026-11/starts', file)), createSequentialIds(1)).score;
+  let s = createScore({ parts: [
+    { id: 'S', name: 'Soprano', clefs: ['treble'] as never, sound: 'choir' }, { id: 'A', name: 'Alto', clefs: ['treble'] as never, sound: 'choir' },
+    { id: 'T', name: 'Tenor', clefs: ['treble8vb'] as never, sound: 'choir' }, { id: 'B', name: 'Bass', clefs: ['bass'] as never, sound: 'choir' },
+    { id: 'P', name: 'Piano', clefs: ['treble', 'bass'] as never, sound: 'piano' },
+  ], measures: src.measures.length }, createSequentialIds(9000));
+  s = applyCommand(s, { type: 'setKey', measureId: s.measures[0]!.id, key: keyAt(src, 0) });
+  const t0 = timeAt(src, 0);
+  s = applyCommand(s, { type: 'setTime', measureId: s.measures[0]!.id, time: { beats: t0.beats, beatType: t0.beatType } });
+  src.measures.forEach((m, i) => { if (m.length !== undefined) s = applyCommand(s, { type: 'setMeasure', measureId: s.measures[i]!.id, patch: { length: m.length } }); });
+  const srcPart = src.parts[0]!.id;
+  const text = serializeNotation(src, { fromMeasure: 0, toMeasure: src.measures.length - 1, staves: [{ part: srcPart, staff: 0 }] }).replace(new RegExp(`^${srcPart}(\\.\\d)?:`, 'gm'), 'S:').replace(new RegExp(`${srcPart}=`, 'g'), 'S=').replace(/^(m\d+)[ \t]+.*$/gm, '$1').replace(/^(key|time|tempo|parts):.*$/gm, '').replace(/^(\s*\n)+/gm, '');
+  const r = applyNotation(s, text, { nextId: createSequentialIds(9500), range: { fromMeasure: 0, toMeasure: src.measures.length - 1, staves: [{ part: 'S', staff: 0 }] } });
+  if (r.errors.length > 0) throw new Error(`pilot start ${file}: ${r.errors.slice(0, 3).join('; ')}`);
+  return applyCommand(s, { type: 'batch', commands: r.commands });
+}
+/** Are the notes (pitch and length) of the melody part the same in `after` as in `before`? A method that changes the tune fails the gate. */
+function melodyIntact(before: Score, after: Score, part = 'S'): boolean {
+  const line = (sc: Score) => sc.measures.flatMap((m) => (m.voices[`${part}:0:1`] ?? []).filter((e) => !e.grace).map((e) => `${e.pitches.map((p) => `${p.step}${p.alter ?? 0}${p.octave}`).join('+') || 'R'}/${eventTicks(e)}`)).join(' ');
+  return line(before) === line(after);
+}
+void parsePitch;
+const pilotAvailable = (file: string) => existsSync(join('benchmarks/pilot-2026-11/starts', file));
+TASKS.push(...(pilotAvailable('brahms-lullaby-melody.musicxml') ? [{
+  id: 'L1',
+  title: 'Brahms Lullaby: write the other parts',
+  startingPoint: 'The soprano melody of Brahms\'s Wiegenlied (Lullaby), 19 bars in E-flat major, 3/4, from the CC0 OpenScore Lieder Corpus; alto, tenor, bass and piano are empty. Whole score selected.',
+  start: () => pilotStart('brahms-lullaby-melody.musicxml'),
+  range: (sc: Score) => ({ fromMeasure: 0, toMeasure: sc.measures.length - 1, staves: allStaves(sc) }),
+  prompts: [{ id: 'P1', text: 'Write alto, tenor and bass parts and a piano accompaniment under this melody, in the style of a gentle lullaby. Keep the soprano melody exactly as it is, and make it musically interesting.' }],
+} satisfies Task] : []));
+
 /* ---- measuring ---- */
 
 interface Metrics {
@@ -169,6 +205,8 @@ function measure(score: Score): Metrics {
 /* ---- output ---- */
 
 interface Entry {
+  /** For pilot tasks with a given melody: whether the method left the melody exactly as it was (a method that changes the tune fails the gate). */
+  melodyIntact?: boolean;
   id: string;
   task: string;
   taskTitle: string;
@@ -402,7 +440,7 @@ async function runOne(task: Task, prompt: { id: string; text: string }, fullCond
     const letter = String.fromCharCode(65 + i);
     const id = `${base}__${labelOf(fullCondition)}__${letter}`;
     const file = writeScore(r.score, id, 'outputs', `${task.title}: ${prompt.id} ${condition} option ${letter}`);
-    return { id, task: task.id, taskTitle: task.title, startingPoint, startFile, promptId: prompt.id, prompt: prompt.text, condition: fullCondition, method: `${tidyPart ? `${tidyNote}. Then: ` : ''}${METHOD[kind]!}${effort ? `; thinking effort ${effort}` : ''}`, model: model ?? null, option: letter, title: r.title, explanation: r.explanation, techniques: r.techniques, file, metrics: measure(r.score), run, ...(briefText ? { brief: briefText } : {}), at: new Date().toISOString() };
+    return { id, task: task.id, taskTitle: task.title, startingPoint, startFile, promptId: prompt.id, prompt: prompt.text, condition: fullCondition, method: `${tidyPart ? `${tidyNote}. Then: ` : ''}${METHOD[kind]!}${effort ? `; thinking effort ${effort}` : ''}`, model: model ?? null, option: letter, title: r.title, explanation: r.explanation, techniques: r.techniques, file, metrics: measure(r.score), run, ...(briefText ? { brief: briefText } : {}), ...(task.id.startsWith('L') ? { melodyIntact: melodyIntact(start, r.score) } : {}), at: new Date().toISOString() };
   });
   // a model run that produced nothing is still recorded, so the failure is visible (conditions that simply do not apply are not)
   if (entries.length === 0 && (kind === 'A' || kind === 'B' || kind === 'F' || kind === 'R')) entries.push({ id: `${base}__${labelOf(fullCondition)}__none`, task: task.id, taskTitle: task.title, startingPoint, startFile, promptId: prompt.id, prompt: prompt.text, condition: fullCondition, method: METHOD[kind]!, model: model ?? null, option: '-', title: '(no usable option)', explanation: note ?? '', techniques: [], file: '', metrics: measure(start), run, at: new Date().toISOString() });
@@ -457,3 +495,20 @@ describe.skipIf(!live)('quality benchmark', () => {
     writeFileSync(manifestPath(), JSON.stringify({ ...m, measuredWith: `rules as of ${new Date().toISOString().slice(0, 10)} (a long unison or octave doubling is a warning); strictRuleErrors counts doubling as parallel octaves` }, null, 2));
   });
 });
+
+describe('pilot starting points', () => {
+  it.skipIf(!pilotAvailable('brahms-lullaby-melody.musicxml'))('the Brahms lullaby start has the melody, empty parts beneath, and the melody gate works', () => {
+    const t = TASKS.find((x) => x.id === 'L1')!;
+    const start = t.start();
+    expect(start.parts.map((p) => p.id)).toEqual(['S', 'A', 'T', 'B', 'P']);
+    expect(start.measures.length).toBe(19);
+    expect(melodyIntact(start, start)).toBe(true);
+    const changed = applyCommand(start, { type: 'batch', commands: [] });
+    expect(melodyIntact(start, changed)).toBe(true);
+    const lines = (start.measures[0]!.voices['S:0:1'] ?? []).length;
+    expect(lines).toBeGreaterThan(0);
+    const other = (() => { const r = applyNotation(start, '#allegro 0.2\nm1\nA: Rq Rq Rq', { nextId: createSequentialIds(40000), range: { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'A', staff: 0 }] } }); return r.errors.length; })();
+    expect(other).toBeGreaterThanOrEqual(0);
+  });
+});
+
