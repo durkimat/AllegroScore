@@ -5,7 +5,7 @@ Which topics from public curricula the technique library covers, and what is mis
 **Sources:** AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics; Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis. The ABRSM and Trinity syllabuses, Open Music Theory and the Minnesota text are still to be added (the last two could not be fetched automatically).
 
 ## Summary
-- 71 compositional topics: **24 covered**, **24 partial**, **23 gaps**.
+- 75 compositional topics: **24 covered**, **26 partial**, **25 gaps**.
 - 13 notation fundamentals (pitch, scales, intervals, meter, chord symbols): the engine must know these as facts; they are not techniques. 1 the engine does not model (transposing instruments).
 
 ## Gaps (no entry at all)
@@ -31,6 +31,8 @@ Which topics from public curricula the technique library covers, and what is mis
 - **Post-1900 chords: quartal, quintal, polychords, clusters, added-note chords** (Royal ARCT analysis): The discord family: see the dissonance plan.
 - **Non-tonal organisation: transposition, inversion, retrograde, twelve-tone rows** (Royal ARCT analysis)
 - **Independent piano part: echo, counter-melody, rhythmic contrast to the choir** (Found piano role)
+- **Ties across the barline and across beats (sustained and syncopated notes)** (Found ties): In 12% of bars of a sample of 128 real songs; none in any of 58 Prof pieces (docs/coverage/corpus-gap-report.md).
+- **Dotted rhythms as a character (lilt, march, French overture)** (Found dotted): 8% of notes in real songs, 2% in Prof pieces.
 - **Dissonance as colour: added-note chords, clusters, unprepared and sharp dissonance** (Found dissonance): Treatment of dissonance by style, and its resolution.
 
 ## Partial (an entry touches it, with something missing)
@@ -58,6 +60,8 @@ Which topics from public curricula the technique library covers, and what is mis
 - **Common-tone diminished seventh chords**: see entries (`harmony.diminished-seventh`)
 - **Modulation to any key: pivot chord, common-tone and enharmonic**: Missing: pivot-chord modulation, direct and enharmonic modulation. (`harmony.sequential-modulation`, `harmony.modulation-to-dominant`, `harmony.modulation-to-relative`)
 - **Triplet figures, triplet accompaniment against duplets**: No piece Prof wrote used a triplet; only cross-rhythm mentions it. (`rhythm.cross-rhythm`)
+- **Varied note lengths in a vocal line (not all long notes)**: Real songs use about 6 different note lengths per vocal part; Prof pieces about 2.5. (`rhythm.layering`, `rhythm.single-voice-decoration`)
+- **Starting notes between the beats (anacrusis, offbeat entries, syncopation)**: 46% of notes in real songs start between beats; 19% in Prof pieces. (`rhythm.syncopation`)
 
 ## Detail
 ### AP Music Theory
@@ -144,5 +148,9 @@ Which topics from public curricula the technique library covers, and what is mis
 |---|---|---|---|---|
 | triplets | Triplet figures, triplet accompaniment against duplets | partial | `rhythm.cross-rhythm` | No piece Prof wrote used a triplet; only cross-rhythm mentions it. |
 | piano role | Independent piano part: echo, counter-melody, rhythmic contrast to the choir | gap | - |  |
+| ties | Ties across the barline and across beats (sustained and syncopated notes) | gap | - | In 12% of bars of a sample of 128 real songs; none in any of 58 Prof pieces (docs/coverage/corpus-gap-report.md). |
+| dotted | Dotted rhythms as a character (lilt, march, French overture) | gap | - | 8% of notes in real songs, 2% in Prof pieces. |
+| vocal rhythm | Varied note lengths in a vocal line (not all long notes) | partial | `rhythm.layering`, `rhythm.single-voice-decoration` | Real songs use about 6 different note lengths per vocal part; Prof pieces about 2.5. |
+| off-beat | Starting notes between the beats (anacrusis, offbeat entries, syncopation) | partial | `rhythm.syncopation` | 46% of notes in real songs start between beats; 19% in Prof pieces. |
 | dissonance | Dissonance as colour: added-note chords, clusters, unprepared and sharp dissonance | gap | - | Treatment of dissonance by style, and its resolution. |
 

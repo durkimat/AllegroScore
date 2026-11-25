@@ -97,6 +97,10 @@ const items = [
   // ---- Found by listening ----
   T(OWN, 'triplets', 'Triplet figures, triplet accompaniment against duplets', 'technique', 'partial', ['rhythm.cross-rhythm'], 'No piece Prof wrote used a triplet; only cross-rhythm mentions it.'),
   T(OWN, 'piano role', 'Independent piano part: echo, counter-melody, rhythmic contrast to the choir', 'technique', 'gap'),
+  T(OWN, 'ties', 'Ties across the barline and across beats (sustained and syncopated notes)', 'technique', 'gap', [], 'In 12% of bars of a sample of 128 real songs; none in any of 58 Prof pieces (docs/coverage/corpus-gap-report.md).'),
+  T(OWN, 'dotted', 'Dotted rhythms as a character (lilt, march, French overture)', 'technique', 'gap', [], '8% of notes in real songs, 2% in Prof pieces.'),
+  T(OWN, 'vocal rhythm', 'Varied note lengths in a vocal line (not all long notes)', 'technique', 'partial', ['rhythm.layering', 'rhythm.single-voice-decoration'], 'Real songs use about 6 different note lengths per vocal part; Prof pieces about 2.5.'),
+  T(OWN, 'off-beat', 'Starting notes between the beats (anacrusis, offbeat entries, syncopation)', 'technique', 'partial', ['rhythm.syncopation'], '46% of notes in real songs start between beats; 19% in Prof pieces.'),
   T(OWN, 'dissonance', 'Dissonance as colour: added-note chords, clusters, unprepared and sharp dissonance', 'technique', 'gap', [], 'Treatment of dissonance by style, and its resolution.'),
 ];
 
