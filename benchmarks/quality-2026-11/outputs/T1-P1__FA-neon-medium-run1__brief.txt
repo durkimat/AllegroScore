@@ -1,0 +1,25 @@
+(1) INTENT
+Transform this static eight-part block-chord setting in D major into an expressive, singable choral piece. Keep the existing harmony and text underlay, but break the half-note monotony with varied texture, stepwise motion, cadential suspensions, and a phrase arc peaking in bars 6-7.
+
+(2) TECHNIQUES
+- choral.eight-part-writing: Thin to four voices in m1, expanding to full eight-part richness by mm. 5-8.
+- rhythm.complementary-rhythm: Alternate quarter-note movement between upper (S/A) and lower (T/B) voices in mm. 2-6 to break simultaneous attacks.
+- melody.passing-tones: Add weak-beat quarter-note passing tones in inner voices, slurred to existing syllables.
+- suspension.4-3: Place 4-3 suspensions over V at m2 beat 1 (A1), m4 beat 1 (S1), and m8 beat 1 (A1).
+- melody.stepwise-contour: Smooth the m4 tritone leap (S1/A2) and m1/m5 fifth leaps; free A2 from doubling S1.
+- harmony.first-inversion-chords: Use first inversions in B1/B2 (mm. 1, 3, 5-6) for a stepwise bass.
+
+(3) PLAN
+m1: S1, A1, T1, B1 lead; S2, A2, T2, B2 rest beats 1-2, entering softly on beat 3.
+m2: A1 sustains a 4-3 suspension (beat 1); T1/T2 decorate beat 2; all resolve beat 3.
+m3: S1 leads; A2/T1 decorate beats 2 and 4; B1/B2 step smoothly.
+m4: S1 sustains a 4-3 suspension (beat 1), smoothing the tritone; T2/B1 decorate beat 2; tutti swells on beat 3.
+m5: S1/S2 lead; A1/T1 decorate beat 2; B2 sustains beat 3 while B1 steps.
+m6: Build to climax; S1 rises; A1/T1 decorate beats 2 and 4; all parts active.
+m7: Peak on deceptive vi; S/A sustain beat 1 while T1/T2 move beat 2; tutti broadens on beat 3.
+m8: A1 sustains a 4-3 suspension over V (beat 1), resolving beat 2; full choir sustains the final tonic on beat 3.
+
+(4) CAUTIONS
+- Avoid parallel fifths and octaves; break the exact octave doubling between S1 and A2.
+- Slur added passing tones and suspensions to existing syllables so lyrics stay aligned and singable.
+- Never double the leading tone on dominant chords (mm. 2, 4, 6, 8); resolve it upward by step.

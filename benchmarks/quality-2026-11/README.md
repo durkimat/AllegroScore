@@ -79,6 +79,21 @@ Starting point: The demo "Gloria (draft)": 8 bars in D major, 8 vocal parts and 
 | `T1-P1__F3-neon-medium-run1__B.musicxml` | F3-neon:medium | gemini-4-neon | B Staggered Build, Passing Decoration, and Climax | 19 | 19 | 14 | 166 | 45% | 48 | 8% | 69/0 | 55,719 | 302 |
 | `T1-P1__F4-neon-medium-run1__A.musicxml` | F4-neon:medium | gemini-4-neon | A Rising Choral Arch | 15 | 15 | 25 | 156 | 27% | 51 | 16% | 46/0 | 45,931 | 336 |
 | `T1-P1__F4-neon-medium-run1__B.musicxml` | F4-neon:medium | gemini-4-neon | B Imitative Gloria | 15 | 15 | 22 | 144 | 25% | 71 | 68% | 46/0 | 45,931 | 336 |
+| `T1-P1__FA-neon-medium-run1__A.musicxml` | FA-neon:medium | gemini-4-neon | A Expressive Eight-Part Choral Arc | 27 | 30 | 39 | 147 | 0% | 38 | 0% | 40/0 | 82,873 | 537 |
+| `T1-P1__FA-neon-medium-run1__B.musicxml` | FA-neon:medium | gemini-4-neon | B Contrapuntal Choral Texture with Suspensions | 25 | 28 | 23 | 134 | 0% | 37 | 0% | 44/0 | 82,873 | 537 |
+| `T1-P1__F0-neon-medium-run2__A.musicxml` | F0-neon:medium | gemini-4-neon | A Luminous Chorale with Suspensions | 49 | 71 | 14 | 171 | 0% | 76 | 66% | 40/0 | 29,477 | 207 |
+| `T1-P1__F0-neon-medium-run2__B.musicxml` | F0-neon:medium | gemini-4-neon | B Antiphonal Call-and-Response | 26 | 32 | 10 | 126 | 0% | 41 | 0% | 28/0 | 29,477 | 207 |
+| `T1-P1__F0-neon-medium-run2__C.musicxml` | F0-neon:medium | gemini-4-neon | C Joyful Imitative Polyphony | 36 | 42 | 15 | 174 | 10% | 57 | 0% | 40/0 | 29,477 | 207 |
+| `T1-P1__F1-neon-medium-run2__A.musicxml` | F1-neon:medium | gemini-4-neon | A Cumulative Build to a Soaring Climax | 22 | 22 | 20 | 132 | 8% | 48 | 25% | 36/0 | 24,726 | 161 |
+| `T1-P1__F1-neon-medium-run2__B.musicxml` | F1-neon:medium | gemini-4-neon | B Antiphonal Contrast and Flowing Decoration | 19 | 25 | 27 | 119 | 8% | 44 | 0% | 32/0 | 24,726 | 161 |
+| `T1-P1__F2-neon-medium-run2__A.musicxml` | F2-neon:medium | gemini-4-neon | A Flowing Layered Gloria | 24 | 30 | 18 | 159 | 26% | 46 | 9% | 57/0 | 25,520 | 167 |
+| `T1-P1__F2-neon-medium-run2__B.musicxml` | F2-neon:medium | gemini-4-neon | B Imitative Dialogue and Textural Contrast | 19 | 19 | 18 | 136 | 33% | 63 | 60% | 53/0 | 25,520 | 167 |
+| `T1-P1__F3-neon-medium-run2__A.musicxml` | F3-neon:medium | gemini-4-neon | A Flowing Lyrical Build | 17 | 17 | 15 | 149 | 26% | 75 | 75% | 39/0 | 32,975 | 222 |
+| `T1-P1__F3-neon-medium-run2__B.musicxml` | F3-neon:medium | gemini-4-neon | B Imitative Polyphony with Crisp Pulse | 13 | 16 | 23 | 159 | 31% | 36 | 0% | 41/0 | 32,975 | 222 |
+| `T1-P1__F4-neon-medium-run2__A.musicxml` | F4-neon:medium | gemini-4-neon | A Staggered Growth & Passing Melismas | 16 | 16 | 19 | 153 | 27% | 71 | 70% | 30/0 | 36,516 | 234 |
+| `T1-P1__F4-neon-medium-run2__B.musicxml` | F4-neon:medium | gemini-4-neon | B Imitative Echoes & Steady Pulse | 27 | 30 | 12 | 151 | 26% | 47 | 4% | 29/0 | 36,516 | 234 |
+| `T1-P1__FA-neon-medium-run2__A.musicxml` | FA-neon:medium | gemini-4-neon | A Layered Choral Polyphony | 8 | 8 | 33 | 146 | 4% | 32 | 0% | 48/0 | 65,940 | 478 |
+| `T1-P1__FA-neon-medium-run2__B.musicxml` | FA-neon:medium | gemini-4-neon | B Antiphonal Choirs & Lyrical Arch | 11 | 11 | 40 | 144 | 3% | 32 | 0% | 48/0 | 65,940 | 478 |
 
 - A-hydrogen:low: Right now the choir moves in rigid half-note block chords with several large leaps and unresolved leading tones (such as C#5 jumping to F#5 in bar 2 and bar 8). Here are three ways to make the line more expressive and singable.
 - A-neon:medium: Right now all eight choir parts move together in half-note block chords, which creates continuous parallel octaves and fifths, tripled leading tones (C#) that leap instead of resolving, awkward tritone leaps in the sopranos and altos, and a very low Bass 2 line. Here are three ways to open up the te
@@ -93,6 +108,7 @@ Starting point: The demo "Gloria (draft)": 8 bars in D major, 8 vocal parts and 
 - F2-neon:medium: Right now all eight voices move together in identical half-note blocks from bar 1 to bar 8, which flattens the phrasing and hides the beauty of the choir. Both options below keep your D-major harmony and Latin text intact while building a clear arch: staggered entries from the basses up in bars 1–2,
 - F3-neon:medium: Right now all eight voices move together in uniform half-note chords, which flattens the phrasing and leaves no room for contrast or climax. Here are two contrasting ways to open up the texture: both build from the basses upward in bars 1–2, pass flowing decoration from pair to pair across bars 3–6 
 - F4-neon:medium: Right now all eight voices move together in uniform half-note block chords, which hides the text and keeps the texture flat. Both options below break up that blockiness by building the choir in from the basses, passing melodic motion between pairs of voices with rests for breathing room, acceleratin
+- FA-neon:medium: Right now all eight voices move in identical half-note block chords with heavy octave doublings (especially S1/A2), doubled leading tones on every dominant, and an awkward tritone leap into bar 4. Opening up the texture, smoothing the vocal lines with stepwise motion and first-inversion basses, and 
 
 ### T1-P2: Whole score
 
@@ -174,7 +190,7 @@ Starting point: Soprano 1 bars 1-4 of the demo "Gloria (draft)" only (melody wit
 
 ## Cost of the model runs
 
-Requests 70, sent 246,764 tokens, visible replies 169,900, hidden thinking 815,002, total 1,231,666. (An earlier attempt before the harness handled thinking and long waits used 2 more requests that returned nothing.) The API key cannot read spend: check the provider's usage page for money.
+Requests 81, sent 290,453 tokens, visible replies 206,411, hidden thinking 1,032,829, total 1,529,693. (An earlier attempt before the harness handled thinking and long waits used 2 more requests that returned nothing.) The API key cannot read spend: check the provider's usage page for money.
 
 ## Rating them
 

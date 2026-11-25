@@ -1,0 +1,25 @@
+(1) INTENT
+Transform this static, block-chord chorale into an expressive, singable choral work. Break the uniform half-note rhythm and constant eight-part density through varied textures, layered rhythms, smoother melodic contours, and expressive dissonances, while keeping all lyrics aligned under their original beats.
+
+(2) TECHNIQUES
+- texture.change-of-texture: Thin the choir in bars 1 and 5, expanding to full eight-part divisi for the climax in bars 6-7.
+- rhythm.layering: Separate rhythmic roles—sustained notes, lyrical melody, and moving inner lines—so parts stop moving in lockstep.
+- melody.passing-tones: Add stepwise quarter-note passing tones on weak beats in inner voices and basses to drive the harmony forward.
+- suspension.4-3: Place prepared suspensions on dominant beats in bars 2, 4, and 8 for warmth and tension.
+- choral.melisma: Slur all added passing tones and resolutions onto existing syllables to preserve text underlay.
+- melody.stepwise-contour: Replace the awkward tritone leap in bar 4 and wide fifth leaps in bars 1 and 5 with smoother motion.
+
+(3) PLAN
+Bar 1: Soprano 1, Alto 1, Tenor 1, Bass 1 open gently; divisi 2 parts rest. Soprano 1 leads; Tenor 1 adds a passing tone.
+Bar 2: Divisi 2 parts enter softly. Alto 1 holds a 4-3 suspension over V into I; Basses sustain.
+Bar 3: Tenors and Basses lead on vi-ii; Sopranos sustain while Altos decorate stepwise.
+Bar 4: Full choir builds to V7. Smooth the tritone leap; Soprano 2 carries a 4-3 suspension on beat 1.
+Bar 5: Thin to Sopranos and Altos on IV; Tenors and Basses re-enter on beat 3 (I) moving stepwise.
+Bar 6: Full choir swells through ii-V. Outer voices move in contrary motion; inner voices decorate in quarter notes.
+Bar 7: Climax on deceptive vi-IV. Soprano 1 sustains the peak; Altos and Tenors weave brief melismas.
+Bar 8: Decrescendo to V-I. Alto 1 resolves a final 4-3 suspension; all parts settle on tonic.
+
+(4) CAUTIONS
+- Avoid parallel octaves and fifths, and break the current octave doubling between Soprano 1 and Alto 2.
+- Never double the leading tone or leave it unresolved at cadences in bars 2, 4, and 8.
+- Do not split syllables across passing notes, and avoid high sustained notes on closed vowels.
