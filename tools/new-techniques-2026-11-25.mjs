@@ -1,0 +1,322 @@
+// Generates the library entries for the techniques that were still missing (phrase structure, rhythm and texture, harmony, melody, voice-leading
+// conventions and style). Run: node tools/new-techniques-2026-11-25.mjs && node tools/update-library-index.mjs
+// Wording is our own, from standard common-practice theory. Every entry is a draft until a qualified person reviews it.
+import { writeFileSync, existsSync } from 'node:fs';
+
+const DATE = '2026-11-25';
+const SRC = [{ kind: 'original', citation: 'AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.', licence: 'original', use: 'content' }];
+const P = ['parallel-perfects', 'voice-crossing'];
+
+const specs = [
+  // ---------- form and phrase structure ----------
+  {
+    id: 'form.sentence', category: 'form', level: 'intermediate', prerequisites: ['melody.motif-development'], related: ['form.antecedent-consequent', 'melody.fragmentation'], styles: ['classical', 'common-practice'], tags: ['phrase', 'sentence', 'presentation', 'continuation'],
+    name: 'The sentence (presentation and continuation)',
+    summary: 'A phrase built from a short idea stated and repeated, then driven forward by shorter units to a cadence.',
+    description: 'A sentence has two halves. The presentation states a basic idea and repeats it (exactly, or on a different chord or step). The continuation then breaks the idea into smaller pieces, speeds up the harmonic and melodic motion, and ends on a cadence. The repeat creates expectation; the fragmenting and acceleration release it. It is the usual way a classical theme gets momentum out of very little material.',
+    whenToUse: 'When a theme needs to move forward rather than sit in a balanced question and answer, or when you have a good short motif and want to develop it into a whole phrase.',
+    howToApply: ['Write a short basic idea of one or two beats to a bar.', 'Repeat it in the next unit, changing the harmony (tonic then dominant is the classic) or shifting it by a step.', 'In the continuation, cut the idea down to its first notes (fragmentation) and let the pieces come twice as often.', 'Raise the surface activity or move the harmony faster, so the phrase leans toward its end.', 'Close with a cadence, usually a perfect authentic one if the sentence ends a section.'],
+    impact: 'Drive and inevitability: the listener hears the same idea twice, then feels the music tighten and rush toward the close.',
+    examples: [{ kind: 'good', title: 'Idea, repeat, then fragments to the cadence', notation: 'S: E5q G5q E5q G5q F5e E5e D5q E5q D5q C5h\nA: G4w G4w E4h\nT: E4w B3w G3h\nB: C3h E3h G2q A2q B2q G2q C3h', commentary: 'The first four beats state the idea and repeat it a step apart; the last four fragment it into shorter pieces and arrive on C.', key: 'C major' }],
+  },
+  {
+    id: 'form.phrase-extension-and-elision', category: 'form', level: 'advanced', prerequisites: ['form.antecedent-consequent'], related: ['form.transition', 'form.coda-and-endings'], styles: ['classical', 'romantic'], tags: ['phrase', 'extension', 'elision', 'asymmetry'],
+    name: 'Phrase extension and elision',
+    summary: 'Stretching a phrase past its expected length, or overlapping the end of one phrase with the start of the next.',
+    description: 'Four-bar phrases are the default, and a composer breaks the default on purpose. An extension adds bars before the cadence (a repeated cadential figure, a held dominant, an extra sequence step). An elision lets the last chord of one phrase double as the first of the next, so there is no pause. Both make a melody feel more spontaneous and less square, and both only work because the listener expects the regular length.',
+    whenToUse: 'When a regular four-bar pattern starts to sound mechanical, near a climax that needs more room, or to push the music across a section boundary without a stop.',
+    howToApply: ['Set up a clear regular pattern first so the break is audible.', 'To extend, repeat the cadential figure, add a sequence step, or hold the dominant for extra beats before resolving.', 'To elide, write the cadence note of phrase one so it is also the start of phrase two (the new melody enters on the arrival chord).', 'Use sparingly: one stretched or elided phrase in a section is a feature, every phrase is a habit.', 'Check that the cadence still lands on a strong beat after the extension.'],
+    impact: 'Surprise and breath: an extension feels like the music reluctant to end; an elision feels like it cannot stop.',
+    examples: [{ kind: 'good', title: 'Cadential figure repeated before arrival', notation: 'S: E5q D5q C5q D5q E5q D5q D5h C5w\nA: G4h A4h G4h G4h E4w\nT: C4h C4h D4h B3h C4w\nB: C3h F3h G2h G2h C3w', commentary: 'The expected close is delayed by a repeated step figure and a held dominant, so the final C arrives two beats later than a regular phrase would.', key: 'C major' }],
+  },
+  {
+    id: 'form.binary-and-ternary', category: 'form', level: 'intermediate', prerequisites: ['harmony.cadence.half', 'harmony.cadence.authentic'], related: ['form.antecedent-consequent', 'harmony.modulation-to-dominant'], styles: ['baroque', 'classical', 'common-practice'], tags: ['form', 'binary', 'ternary', 'return'],
+    name: 'Binary and ternary form',
+    summary: 'Two-part (A B) and three-part (A B A) shapes that give a piece contrast and a sense of return.',
+    description: 'Binary form divides a piece into two sections, the first often ending away from the tonic (on the dominant, or the relative major in a minor piece) and the second bringing it home. Ternary form states a section, contrasts it, then returns to the first. The contrast can be a new key, a new texture, a new rhythm or a change of mood. The return is what makes the listener feel the piece has gone somewhere and come back.',
+    whenToUse: 'When planning a piece longer than a single phrase, or when an eight-bar idea needs a shape.',
+    howToApply: ['Decide the number of sections and the length of each (eight or sixteen bars is common).', 'End the first section on a half cadence or in a closely related key.', 'Make the middle section differ in at least one of: key, register, rhythm or texture.', 'For ternary form, bring the first music back, complete or shortened, in the home key.', 'Mark the join between sections with a clear cadence, and tidy it with a transition if the keys are far apart.'],
+    impact: 'Shape and satisfaction: contrast creates interest and the return gives a sense of homecoming.',
+    examples: [{ kind: 'good', title: 'A section ending on the dominant', notation: 'S: C5q D5q E5q C5q D5q E5q F5q D5q G5h G5h\nA: G4h G4h A4h F4h B4h D5h\nT: E4h E4h C4h C4h D4h D4h\nB: C3h C3h F3h G3h G3h G2h', commentary: 'An opening section that moves away from the tonic and stops on a dominant chord, asking for the second section to answer it.', key: 'C major' }],
+  },
+  {
+    id: 'form.variation', category: 'form', level: 'advanced', prerequisites: ['melody.motif-development', 'melody.embellishment-and-diminution'], related: ['rhythm.layering', 'texture.change-of-texture'], styles: ['baroque', 'classical', 'romantic'], tags: ['variation', 'theme', 'decoration'],
+    name: 'Theme and variation',
+    summary: 'Restating one theme several times, changing one thing at a time.',
+    description: 'A variation keeps something fixed (the harmony, the melody outline, or the bass line) and changes something else (the rhythm, the texture, the register, the mood, the mode). Good variations change one or two things per statement, so the listener can tell what is the same and what is new. A set usually builds, with the surface getting busier, then breaks the pattern with a slow or minor variation before a lively finish.',
+    whenToUse: 'When a theme is good but a single statement is too short, or when asked to make a repeat more interesting without losing the tune.',
+    howToApply: ['Decide what stays: usually the bass line and harmony, or the melody shape.', 'Change one layer per variation: decorate the melody, change the accompaniment pattern, move the tune to a different voice, or change the mode.', 'Raise the activity gradually across the set.', 'Place one contrasting variation (slow, minor, or sparse) before the end.', 'Finish with a variation that restates the theme clearly or speeds it up.'],
+    impact: 'Recognition with freshness: the listener enjoys hearing the familiar tune in new clothes.',
+    examples: [{ kind: 'before', title: 'The plain theme', notation: 'S: E5h D5h C5h D5h\nA: C5h B4h G4h G4h\nT: G4h G4h E4h F4h\nB: C3h G2h C3h G2h', commentary: 'A plain statement in even half notes.', key: 'C major' }, { kind: 'after', title: 'First variation: the tune in running eighths', notation: 'S: E5e F5e E5e D5e D5e E5e D5e C5e C5e D5e C5e B4e D5e E5e D5e C5e\nA: C5h B4h G4h G4h\nT: G4h G4h E4h F4h\nB: C3h G2h C3h G2h', commentary: 'The lower voices and bass are unchanged; only the melody is decorated, so the listener hears the same tune with more movement.', key: 'C major' }],
+  },
+
+  // ---------- rhythm and texture ----------
+  {
+    id: 'rhythm.layering', category: 'rhythm', level: 'intermediate', prerequisites: ['voice-leading.contrary-motion'], related: ['rhythm.single-voice-decoration', 'rhythm.complementary-rhythm', 'texture.countermelody'], styles: ['common-practice', 'baroque', 'romantic'], tags: ['rhythm', 'texture', 'independence', 'layers'],
+    name: 'Rhythmic layering (independent parts)',
+    summary: 'Giving each part its own rhythmic role (long, steady, moving) so the parts do not all do the same thing at once.',
+    description: 'When every part moves on the same beats the result is a block of chords. A richer texture gives the parts different jobs: one part carries the melody, one moves in steady pulse, one sustains long notes, and one rests. The mix changes through a piece, and the roles can swap. This is the single biggest difference between a hymn texture and a composed texture, and it is easy to overdo: if every part is busy, nothing stands out.',
+    whenToUse: 'When a score sounds blocky because every part has the same rhythm, or when it sounds frantic because every part is moving.',
+    howToApply: ['Choose a lead part for each bar or phrase (the melody or the most active line).', 'Give a second part steady medium motion (quarters or eighths) and the rest long notes or rests.', 'Offset the entries: do not start every part on the same beat, and let a part rest through a bar.', 'Swap the roles at the next phrase so no part is always the busy one.', 'Keep at most one part at the fastest note value at a time unless the passage is a climax.'],
+    impact: 'Depth and clarity: the ear can follow separate lines and the music feels composed rather than harmonised.',
+    examples: [{ kind: 'bad', title: 'All four parts move together', notation: 'S: E5q E5q F5q D5q\nA: C5q C5q D5q B4q\nT: G4q G4q A4q G4q\nB: C3q C3q D3q G2q', commentary: 'Every part moves on every beat, and the lines move in parallel octaves; it is a block, not a texture.', key: 'C major', _expectBad: true }, { kind: 'good', title: 'Melody over long notes, with a moving inner part', notation: 'S: E5q F5q G5q E5q\nA: C5h B4h\nT: G4e A4e G4e A4e G4e A4e G4q\nB: C3w', commentary: 'The soprano leads, the tenor moves in eighths, the alto changes slowly and the bass holds a note: four different jobs.', key: 'C major' }],
+  },
+  {
+    id: 'rhythm.single-voice-decoration', category: 'rhythm', level: 'intermediate', prerequisites: ['melody.passing-tones', 'melody.neighbour-tones'], related: ['rhythm.layering', 'melody.embellishment-and-diminution'], styles: ['baroque', 'classical', 'common-practice'], tags: ['decoration', 'embellishment', 'runs', 'focus'],
+    name: 'Decorating one voice at a time',
+    summary: 'Putting rapid notes in one line while the others stay plain, then passing the decoration on.',
+    description: 'Fast notes (runs, turns, scale figures) sound exciting because they stand out against slower surroundings. When every part is decorated at once the effect cancels itself out and the passage becomes noise. A composer decorates one voice, lets the rest support it with long notes or a plain pulse, then hands the activity to another voice. This is how a baroque keyboard or choral piece sustains interest without becoming busy.',
+    whenToUse: 'When asked to add ornaments or runs, or when a score is already busy and still feels flat.',
+    howToApply: ['Pick the voice that decorates in this bar and keep the others to quarters or longer.', 'Build the decoration from the chord: scale steps between chord notes, neighbour notes, and arpeggio figures.', 'Land on a chord note at each strong beat so the decoration stays in harmony.', 'Pass the activity to another voice at the next phrase, or answer the run with a calmer response.', 'Leave a bar or beat of rest in the decorated voice so the figure can breathe.'],
+    impact: 'Excitement without confusion: the ear follows one lively line against a calm background.',
+    examples: [{ kind: 'good', title: 'A running alto against long notes', notation: 'S: E5w D5w\nA: C5e D5e E5e F5e G5e F5e E5e D5e C5e D5e E5e D5e B4q G4q\nT: G4w G4w\nB: C3w G2w', commentary: 'Only the alto moves quickly; every strong beat lands on a chord note and the other parts sit on long notes.', key: 'C major' }],
+  },
+  {
+    id: 'rhythm.complementary-rhythm', category: 'rhythm', level: 'advanced', prerequisites: ['rhythm.layering', 'rhythm.syncopation'], related: ['texture.call-and-response', 'texture.antiphonal-writing'], styles: ['baroque', 'romantic', 'common-practice'], tags: ['interlocking', 'hocket', 'dovetail'],
+    name: 'Interlocking (complementary) rhythm',
+    summary: 'Two parts alternate so that one moves while the other rests, and together they form a continuous line.',
+    description: 'In an interlocking texture a rhythmic pattern is shared between parts: one plays on the beat and another between the beats, or one plays a figure and the other fills the gap. Heard together there is constant motion; heard separately each part is sparse. Hocket (a melody split between voices note by note) and dovetailed entries are extreme forms. It gives energy without any single part being busy.',
+    whenToUse: 'When you want a driving or playful texture, or when two parts risk doing the same thing and need distinct roles.',
+    howToApply: ['Choose a short repeating figure and divide it between two parts.', 'Put one part on the beat and the other off the beat, so the gaps of one are filled by the other.', 'Keep the pitches harmonically supported so the combined line outlines the chord.', 'Let the interlock thin out or merge into a unison at the cadence.', 'Keep other parts simple so the interlock is audible.'],
+    impact: 'Drive and playfulness: a pulse that seems to bounce between the parts.',
+    examples: [{ kind: 'good', title: 'Alto and tenor alternate on the off-beats', notation: 'S: G5w\nA: Rq E5q Rq E5q\nT: C5q Rq D5q Rq\nB: C3w', commentary: 'The alto and tenor fill each other\'s rests over a held soprano and bass.', key: 'C major' }],
+  },
+  {
+    id: 'rhythm.augmentation-diminution', category: 'rhythm', level: 'advanced', prerequisites: ['melody.motif-development', 'texture.imitation'], related: ['melody.motif-transformation', 'counterpoint.fugal-exposition'], styles: ['baroque', 'classical', 'romantic'], tags: ['augmentation', 'diminution', 'rhythm', 'development'],
+    name: 'Augmentation and diminution',
+    summary: 'Restating a melody with all its note lengths doubled (augmentation) or halved (diminution).',
+    description: 'The same melodic contour sounds quite different when stretched or squeezed. Augmentation gives a theme a monumental, grave quality, often in the bass under a faster counterpoint. Diminution gives the theme speed and urgency and is common near a climax or in a stretto. Because the pitches are unchanged the listener recognises the tune, which makes the technique a powerful way to develop material without inventing new notes.',
+    whenToUse: 'When developing a motif, building toward a climax (diminution), or giving a closing statement weight (augmentation).',
+    howToApply: ['Choose a clear melodic shape that survives a change of speed.', 'For augmentation, double every note value and extend the harmony underneath to fit.', 'For diminution, halve every value and repeat or add material to fill the time.', 'Often combine them: the original in one voice with the augmentation in another.', 'Check that the lengthened or shortened version still lands on chord notes at strong beats.'],
+    impact: 'Grandeur (augmentation) or urgency (diminution) while the listener recognises the material.',
+    examples: [{ kind: 'before', title: 'The motif at normal speed', notation: 'S: E5q F5q G5h C6w\nA: C5h B4h G4w\nT: G4h G4h E4w\nB: C3h G2h C3w', commentary: 'A short rising motif.', key: 'C major' }, { kind: 'after', title: 'The same motif at half speed in the bass, doubled values', notation: 'S: G5h F5h E5w\nA: C5h B4h C5w\nT: E4h D4h C4w\nB: C3h E3h G3w', commentary: 'The bass line broadens the motif while the upper voices move at their own pace.', key: 'C major' }],
+  },
+  {
+    id: 'rhythm.harmonic-rhythm', category: 'rhythm', level: 'intermediate', prerequisites: ['harmony.cadence.authentic'], related: ['harmony.tonic-prolongation', 'rhythm.layering', 'form.climax-and-dynamics'], styles: ['common-practice', 'baroque', 'classical', 'romantic'], tags: ['harmonic-rhythm', 'chord-change', 'pacing'],
+    name: 'Harmonic rhythm',
+    summary: 'How often the chords change, a pacing tool that can differ from the speed of the melody.',
+    description: 'Harmonic rhythm is the rate at which the chords change. Fast melodic notes over a slow harmonic rhythm sound relaxed (one chord for a whole bar of running notes). A fast harmonic rhythm sounds restless. Most phrases change chords slowly early on, speed up toward the cadence, and slow down again on the final chord. A passage where the melody is busy and the chord changes every beat is exhausting; a passage where nothing changes and nothing moves is static.',
+    whenToUse: 'When a passage feels either rushed or static, or when planning how much tension a phrase should build before its cadence.',
+    howToApply: ['Decide the chord change rate for the phrase: one per bar, one per two beats, one per beat.', 'Begin slower and accelerate in the last bar before the cadence.', 'Match the melody: if the melody is busy, keep the harmony slower; if the melody is long notes, let the harmony move.', 'Do not change chords on every melodic note unless that is the effect you want.', 'Slow down at the final chord and let it ring.'],
+    impact: 'A sense of pacing: relaxation when chords stay, urgency when they speed up.',
+    examples: [{ kind: 'good', title: 'One chord per bar, then two before the cadence', notation: 'S: E5q D5q C5q E5q D5q C5q B4q D5q C5w\nA: G4h G4h F4h D4h E4w\nT: C4h C4h A3h B3h G3w\nB: C3h C3h F3h G3h C3w', commentary: 'The harmony changes slowly at first, then every two beats toward the close, then rests on the final chord.', key: 'C major' }],
+  },
+  {
+    id: 'rhythm.cross-rhythm', category: 'rhythm', level: 'advanced', prerequisites: ['rhythm.syncopation', 'rhythm.hemiola'], related: ['rhythm.hemiola', 'rhythm.layering'], styles: ['romantic', 'baroque', 'folk'], tags: ['cross-rhythm', 'polyrhythm', 'tuplets', 'metre'],
+    name: 'Cross-rhythm',
+    summary: 'Running one rhythmic grouping against another (three against two, four against three) at the same time.',
+    description: 'In a cross-rhythm two parts divide the same span into different numbers of equal parts, such as triplets in one hand against pairs in the other. The cross creates a shimmering, unstable, floating quality, as in many Romantic piano pieces. The listener hears the two pulses interfering; the notes line up only at the start and end of the span.',
+    whenToUse: 'When a gentle, floating or dreamlike texture is wanted, or when two parts need to feel independent of each other.',
+    howToApply: ['Choose the relationship (three against two is the simplest).', 'Write one part in the base subdivision and the other in the cross grouping.', 'Make the notes align on the first beat of each span.', 'Keep the harmony static or slow so the cross-rhythm is the main interest.', 'Resolve the tension by returning to a plain subdivision at the end of the passage.'],
+    impact: 'A floating, shimmering unease that resolves when the parts realign.',
+    examples: [{ kind: 'good', title: 'Triplets against pairs', notation: 'S: 3:2< C5e E5e G5e > 3:2< G5e E5e C5e > 3:2< C5e E5e G5e > 3:2< G5e E5e C5e > C5h\nA: G4q G4q G4q G4q G4h\nT: E4h E4h E4h\nB: C3w C3h', commentary: 'The soprano plays three notes in the time of two, against the alto in plain quarters.', key: 'C major' }],
+  },
+  {
+    id: 'rhythm.rests-and-silence', category: 'rhythm', level: 'beginner', prerequisites: [], related: ['choral.breath-and-phrasing', 'rhythm.layering'], styles: ['common-practice', 'baroque', 'classical', 'romantic'], tags: ['rest', 'silence', 'breath', 'space'],
+    name: 'Rests and silence as part of the line',
+    summary: 'Using rests to shape phrases, let one part drop out, or make an entry land harder.',
+    description: 'A rest is a note of silence. A rest inside a line separates phrases and gives the performer room to breathe. A rest in one part while the others sound lightens the texture. A rest in every part at once is a pause that makes the next entry feel inevitable. Over-filled scores sound relentless; space is what makes the notes that do sound feel chosen.',
+    whenToUse: 'When a texture is continuous and tiring, when a phrase ends and the next begins, or when preparing an important entry.',
+    howToApply: ['Rest at the end of a phrase long enough for the cadence to be heard.', 'Let parts drop out in turn so the texture thins before a climax and thickens at it.', 'Write a general pause (every part rests) before a dramatic entry.', 'In vocal parts, leave room to breathe at phrase ends.', 'Do not fill every beat of every part; check that each part has a rest somewhere in a longer passage.'],
+    impact: 'Space, tension and breath: silence makes what follows sound more important.',
+    examples: [{ kind: 'good', title: 'The inner parts rest while the outer parts sing', notation: 'S: E5q G5q E5q C5q D5h Rh\nA: Rh C5h Rh G4h\nT: Rh E4h Rh B3h\nB: C3q C3q G2q G2q G2h Rh', commentary: 'The alto and tenor enter and rest in turn, and the whole texture thins at the end.', key: 'C major' }],
+  },
+  {
+    id: 'rhythm.acceleration', category: 'rhythm', level: 'intermediate', prerequisites: ['form.climax-and-dynamics'], related: ['form.climax-and-dynamics', 'rhythm.harmonic-rhythm'], styles: ['common-practice', 'baroque', 'romantic'], tags: ['acceleration', 'climax', 'build', 'surface-rhythm'],
+    name: 'Rhythmic acceleration toward a climax',
+    summary: 'Gradually shortening the note values in a passage so the music speeds up without a change of tempo.',
+    description: 'The surface rhythm can accelerate: halves become quarters, quarters become eighths, eighths become sixteenths. The tempo does not change, but the music feels as if it is speeding up. Combined with rising pitch and louder dynamics this is one of the most reliable ways to build a climax. After the peak the notes lengthen again, which feels like relaxing.',
+    whenToUse: 'When a build needs to feel inevitable, or when a passage keeps the same note values and feels static.',
+    howToApply: ['Plan the stages: for example two bars of quarters, two of eighths, then two of sixteenths.', 'Raise the pitch or dynamics as the notes shorten.', 'Apply it to the lead voice first and add the other voices as the build continues.', 'Stop at the climax and use long notes or a cadence to release.', 'Use it once per section, so it keeps its power.'],
+    impact: 'Tension and excitement: the music seems to speed up and lean forward.',
+    examples: [{ kind: 'good', title: 'Halves, quarters, then eighths', notation: 'S: C5h D5h E5q F5q G5q A5q B5e C6e B5e A5e G5e F5e E5e D5e\nA: G4w G4w G4w\nT: E4w E4w D4w\nB: C3w C3w G2w', commentary: 'The soprano speeds up in three stages while the lower voices hold steady.', key: 'C major' }],
+  },
+  {
+    id: 'texture.change-of-texture', category: 'texture', level: 'intermediate', prerequisites: ['rhythm.layering'], related: ['texture.unison-to-harmony', 'form.transition', 'form.binary-and-ternary'], styles: ['common-practice', 'baroque', 'classical', 'romantic'], tags: ['texture', 'contrast', 'homophony', 'polyphony', 'thin-thick'],
+    name: 'Changing texture for contrast',
+    summary: 'Moving between thin and thick, chordal and imitative, solo and tutti to give sections their own character.',
+    description: 'Texture is how many parts are sounding and how they relate to each other (one line, melody with accompaniment, block chords, imitative lines). Switching texture is a way to mark a new section, a climax or a contrast without changing the notes much. A common pattern is a thin or unison opening that thickens into harmony, imitative entries that settle into a chorale, or a solo against a quiet chord.',
+    whenToUse: 'When a long passage keeps the same texture, or when a new section needs its own character.',
+    howToApply: ['List the textures you will use (solo, melody and chords, imitation, block chords).', 'Assign one to each section and change at the boundary.', 'Add or remove parts gradually when you want a smooth change, and abruptly for a surprise.', 'Match the dynamics to the density: more parts usually mean louder.', 'Return to the opening texture at the end for a sense of closure.'],
+    impact: 'Variety and structure: new texture signals that something has changed.',
+    examples: [{ kind: 'good', title: 'One voice, then two, then chords', notation: 'S: E5q F5q G5q E5q G5h G5h\nA: Rh Rh C5q D5q E5q C5q\nT: Rw G4h G4h\nB: Rw C3h C3h', commentary: 'The soprano is alone, the alto joins in imitation, then the tenor and bass arrive to complete the chord.', key: 'C major' }],
+  },
+  {
+    id: 'texture.cumulative-entry', category: 'texture', level: 'intermediate', prerequisites: ['texture.imitation'], related: ['counterpoint.fugal-exposition', 'texture.change-of-texture'], styles: ['baroque', 'romantic', 'common-practice'], tags: ['entries', 'build-up', 'staggered', 'layering'],
+    name: 'Building up by staggered entries',
+    summary: 'Adding the parts one after another so the texture grows from one voice to the full choir.',
+    description: 'A very effective way to open or build a piece is to bring the parts in one by one. Each new voice enters on a different beat, usually with the same figure or a related one, and the sum grows louder and denser without a change of volume marking. Because each entry is clear, the listener hears the voices as separate lines, which is the opposite of an all-at-once chord.',
+    whenToUse: 'At the start of a piece or section, or to build tension before a climax.',
+    howToApply: ['Choose the figure or ostinato to be shared by the entries.', 'Start with one voice and add a new voice every one or two bars.', 'Offset entries so they do not begin on the same beat.', 'Let each new voice have a clear role: bass, melody, inner pulse.', 'When all parts are in, sustain the full texture before changing it.'],
+    impact: 'Growth and anticipation: the listener hears the music gather.',
+    examples: [{ kind: 'good', title: 'Four voices enter one beat apart', notation: 'S: Rq Rq Rq E5q D5q C5q D5q E5q\nA: Rq Rq G4q F4q G4q E4q F4q G4q\nT: Rq C4q D4q E4q C4q D4q E4q C4q\nB: C3q G2q C3q G2q C3q G2q C3q G2q', commentary: 'The bass starts, then the tenor, alto and soprano join, each with its own line.', key: 'C major' }],
+  },
+
+  // ---------- harmony ----------
+  {
+    id: 'harmony.chromatic-mediant', category: 'harmony', level: 'advanced', prerequisites: ['harmony.borrowed-chord'], related: ['harmony.borrowed-chord', 'harmony.modulation-to-relative'], styles: ['romantic', 'jazz'], tags: ['chromatic', 'mediant', 'colour', 'third-relation'],
+    name: 'Chromatic mediant chords',
+    summary: 'Chords a third away from the tonic that share a note with it but belong to a different key area.',
+    description: 'A chromatic mediant is a major or minor chord whose root is a third above or below the current chord, and which is not in the key (for example E major or A-flat major in C major). They share one note with the original chord, so the move is smooth for the ear but sounds colourful and surprising. Romantic composers use them for magical, dreamlike or heroic effects, and film music uses them constantly.',
+    whenToUse: 'When a progression is too plain, for a moment of wonder or mystery, or to move to a distant key smoothly.',
+    howToApply: ['Pick a chord a major or minor third away from the current one.', 'Keep the common note in the same voice so the move sounds smooth.', 'Move the other voices by the shortest route.', 'Return to the home key by a more familiar route, such as through the dominant.', 'Use at most one or two per phrase so each stays special.'],
+    impact: 'Wonder and surprise: a sudden bright or dark colour that feels connected to what came before.',
+    examples: [{ kind: 'good', title: 'C major to E major, then back through the dominant', notation: 'S: E5h E5h D5h D5h\nA: C5h B4h B4h B4h\nT: G4h G#4h G4h F4h\nB: C3h E3h G2h G2h', commentary: 'The move from C major to E major keeps the E in the soprano and shifts the colour; the tonic returns via the dominant.', key: 'C major' }],
+  },
+  {
+    id: 'harmony.sequential-modulation', category: 'harmony', level: 'advanced', prerequisites: ['melody.sequence', 'harmony.modulation-to-dominant'], related: ['melody.sequence', 'harmony.circle-of-fifths'], styles: ['baroque', 'classical', 'romantic'], tags: ['modulation', 'sequence', 'key-change'],
+    name: 'Modulating by sequence',
+    summary: 'Repeating a figure at a new pitch level until the music arrives in a new key.',
+    description: 'A sequence moves a short pattern up or down by a fixed step. If each repetition is a step of a key further away, the harmony drifts and the sequence ends in a new key without a sudden pivot. Because the pattern is recognisable, the listener follows the modulation easily. It is a core baroque method of travelling from one key to another and is a good tool for development sections.',
+    whenToUse: 'When moving to a related key and wanting momentum instead of a plain cadence, or in a development or middle section.',
+    howToApply: ['Write a short pattern of one or two beats with a clear harmonic goal.', 'Repeat it a step higher or lower, adjusting accidentals so it fits the new local key.', 'Continue for three or four steps and let the pattern lead into the new tonic.', 'Confirm the new key with a cadence.', 'Keep the voice-leading clean at each repetition (no parallels at the joins).'],
+    impact: 'Momentum and travel: the music feels carried along into new territory.',
+    examples: [{ kind: 'good', title: 'A falling pattern that ends on the dominant of the new key', notation: 'S: E5q D5q C5q B4q D5q C5q B4q A4q C5q B4q A4q G#4q\nA: G4h G4h F4h F4h E4h E4h\nT: C4w C4w C4w\nB: C3h C3h D3h D3h A2h A2h', commentary: 'A pattern repeated a step lower each time, drifting toward A minor.', key: 'C major' }],
+  },
+  {
+    id: 'harmony.diminished-seventh', category: 'harmony', level: 'advanced', prerequisites: ['harmony.seventh-chords', 'harmony.secondary-dominant'], related: ['harmony.secondary-dominant', 'harmony.augmented-sixth'], styles: ['classical', 'romantic'], tags: ['diminished', 'tension', 'pivot', 'chromatic'],
+    name: 'The diminished seventh chord',
+    summary: 'A symmetrical chord of stacked minor thirds that creates strong tension and can resolve to many keys.',
+    description: 'A diminished seventh chord is built from three stacked minor thirds. Because the chord is symmetrical, each note can be reinterpreted as the root, so a single chord can resolve to several different keys, which makes it a favourite pivot for modulation. Its sound is tense and dramatic, and it demands resolution, usually to the tonic by moving each note a step or a half step.',
+    whenToUse: 'For a moment of drama or tension, to approach a chord by half step, or to change key suddenly.',
+    howToApply: ['Build the chord on the leading tone of the target chord.', 'Resolve the leading tone up by half step and move each other voice to the nearest note of the target chord.', 'Avoid doubling the leading tone.', 'To modulate, treat any note of the chord as the leading tone of a new key and resolve accordingly.', 'Use it sparingly: it is strong medicine.'],
+    impact: 'Drama and urgency: an unstable colour that begs to resolve.',
+    examples: [{ kind: 'good', title: 'Leading-tone diminished chord resolving to the tonic', notation: 'S: D5h C5h\nA: F4h E4h\nT: B3h G3h\nB: B2h C3h', commentary: 'A chord on the leading tone, with its tension released as each voice moves to the tonic chord.', key: 'C major' }],
+  },
+
+  // ---------- voice-leading conventions ----------
+  {
+    id: 'voice-leading.deliberate-rule-breaking', category: 'voice-leading', level: 'advanced', prerequisites: ['voice-leading.avoid-parallel-perfects'], related: ['voice-leading.avoid-parallel-perfects', 'voice-leading.doubling-and-unison', 'voice-leading.hidden-perfects'], styles: ['common-practice', 'baroque', 'classical', 'romantic'], tags: ['rules', 'exceptions', 'intent', 'style'],
+    name: 'When breaking a voice-leading rule is a choice',
+    summary: 'How to tell a deliberate exception from a mistake, and how to label one in a score.',
+    description: 'Voice-leading rules describe what usually sounds clean in a given style. Composers break them for reasons: a parallel in an outer-voice sequence is hidden by the rest of the texture, a doubled line is a deliberate emphasis, a parallel fifth between a major and diminished fifth was tolerated by the style, or a crude effect is wanted (a march, a folk drone, a medieval organum). The exception is most convincing when the passage clearly shows an intent: a repeated pattern, a thick doubled line, an inner voice, or a moment of text painting. The same break by accident, in a lone line, sounds like a mistake.',
+    whenToUse: 'When the rules engine flags something the composer wants, or before accepting an exception to the standard rules.',
+    howToApply: ['Identify which rule is broken and where.', 'Ask whether the break is covered by a known exception: a doubled line for emphasis, parallel motion in a clear sequence, an inner voice masked by the others, or an explicit style (for example organum, a march, or a drone).', 'If it is not covered, fix it: contrary motion, a different note, or a changed chord position.', 'If it is intended, mark it intentional so it is not flagged again, and repeat it to make the intent clear.', 'Check that the break does not occur in the outer voices at a cadence.'],
+    impact: 'Honesty about intent: knowing the difference between a deliberate effect and a slip.',
+    examples: [{ kind: 'good', title: 'A deliberate doubling in a march', notation: 'S: C5q C5q G4q G4q E5h D5h\nA: E4q E4q C4q C4q G4h G4h\nT: G3q G3q E3q E3q C4h B3h\nB: C3q C3q C3q C3q C3h G2h', commentary: 'The parts move in parallel on purpose, as in a march; the repeated pattern shows intent.', key: 'C major' }],
+  },
+  {
+    id: 'voice-leading.doubling-and-unison', category: 'voice-leading', level: 'intermediate', prerequisites: ['voice-leading.avoid-parallel-perfects'], related: ['voice-leading.deliberate-rule-breaking', 'choral.eight-part-writing', 'texture.unison-to-harmony'], styles: ['common-practice', 'romantic'], tags: ['doubling', 'octave', 'unison', 'orchestration'],
+    name: 'Doubling at the octave and in unison',
+    summary: 'Two parts singing or playing the same line (in unison or an octave apart) as a deliberate way to strengthen it.',
+    description: 'In large forces, parts often double each other for strength: sopranos with first violins, basses with cellos, or a whole choir in unison for a stark effect. The result moves in parallel octaves, which counts as an error between independent lines in strict counterpoint but is a normal orchestral and choral practice. A doubling reads as a single stronger line, not two independent ones. It works for a few notes and for emphasis; sustained for a long time it removes the sense of separate parts.',
+    whenToUse: 'To reinforce a melody, to give a passage weight or an archaic feel, or in large choral and orchestral textures.',
+    howToApply: ['Decide which line is doubled and which parts double it.', 'Double at the octave or in unison for the whole phrase, not for one or two notes (that sounds like parallel octaves by accident).', 'Keep the doubled line to a short passage unless the whole piece is meant to be bare.', 'Return to independent lines to restore variety.', 'In a thick eight-part texture, plan the doubling so each octave is doubled on purpose.'],
+    impact: 'Strength and solidity: a line that cuts through the texture.',
+    examples: [{ kind: 'good', title: 'Soprano and tenor double the melody an octave apart', notation: 'S: E5q F5q G5q E5q D5h C5h\nA: C5h B4h G4h G4h\nT: E4q F4q G4q E4q D4h C4h\nB: C3h G2h G2h C3h', commentary: 'Soprano and tenor sing the same tune an octave apart for the whole phrase, so it reads as one reinforced line.', key: 'C major' }],
+  },
+  {
+    id: 'voice-leading.hidden-perfects', category: 'voice-leading', level: 'intermediate', prerequisites: ['voice-leading.avoid-parallel-perfects'], related: ['voice-leading.avoid-parallel-perfects', 'voice-leading.contrary-motion'], styles: ['common-practice', 'baroque', 'classical'], tags: ['hidden', 'direct', 'fifths', 'octaves'],
+    name: 'Hidden (direct) fifths and octaves',
+    summary: 'Two voices moving in the same direction to a perfect fifth or octave, which makes the interval stand out.',
+    description: 'Hidden fifths and octaves occur when two voices, usually the outer ones, move in the same direction and land on a perfect fifth or octave. Unlike true parallels they are not consecutive, so they are milder. The traditional rule is to avoid them in the outer voices unless the upper voice moves by step, which softens the effect. Inner voices are more tolerant.',
+    whenToUse: 'When checking the outer voices of a chorale or keyboard texture.',
+    howToApply: ['Look at soprano and bass at every chord change.', 'If both move in the same direction and land on a fifth or octave, check whether the soprano moves by step.', 'If it does not, change one voice: contrary motion, or a different chord position.', 'In inner voices the rule is looser; keep it as a preference.', 'Accept a hidden octave when the texture clearly calls for it (a climax, a unison).'],
+    impact: 'Cleaner outer voices, where the ear is most sensitive.',
+    examples: [{ kind: 'good', title: 'Outer voices in contrary motion', notation: 'S: E5h G5h\nA: C5h D5h\nT: G4h B4h\nB: C3h G2h', commentary: 'The soprano rises while the bass falls, avoiding any hidden fifth or octave.', key: 'C major' }],
+  },
+
+  // ---------- melody ----------
+  {
+    id: 'melody.contour-and-climax', category: 'melody', level: 'beginner', prerequisites: ['melody.stepwise-contour'], related: ['form.climax-and-dynamics', 'melody.stepwise-contour'], styles: ['common-practice', 'folk', 'baroque', 'classical', 'romantic'], tags: ['contour', 'climax', 'shape', 'range'],
+    name: 'Melodic contour and the climax note',
+    summary: 'Shaping a melody so it has a direction and a single highest point where the energy peaks.',
+    description: 'Good melodies have a shape: a rise, a high point, and a fall. The highest note (the climax) usually appears once, late in the phrase, on a strong beat, and is approached by a leap or a build and left by step. Shapes that wander without a peak, or that peak early and fade, feel aimless. A long piece has a hierarchy of climaxes: each phrase has one and the whole piece has a highest one.',
+    whenToUse: 'When a melody has no direction, or when planning the shape of a piece or section.',
+    howToApply: ['Decide where the highest point of the phrase falls (about two-thirds through is common).', 'Build toward it with a rising line, a leap, or longer notes.', 'Use the highest note only once in the phrase, on a strong beat.', 'Come down by step after the peak so the phrase settles.', 'Plan the whole piece so its biggest climax is higher or stronger than the others.'],
+    impact: 'Direction and release: a melody that seems to go somewhere.',
+    examples: [{ kind: 'good', title: 'A rise to a single high point, then a stepwise fall', notation: 'S: C5q E5q G5q A5h G5q F5q E5q D5q C5h.\nA: G4h G4h A4h G4h F4h E4h\nT: E4h C4h C4h C4h C4h C4h\nB: C3h C3h F3h C3h G2h C3h', commentary: 'The melody rises to A on a long note, then steps down to C.', key: 'C major' }],
+  },
+  {
+    id: 'melody.motif-transformation', category: 'melody', level: 'intermediate', prerequisites: ['melody.motif-development', 'melody.sequence'], related: ['melody.motif-development', 'rhythm.augmentation-diminution', 'melody.fragmentation'], styles: ['baroque', 'classical', 'romantic'], tags: ['motif', 'inversion', 'retrograde', 'transformation'],
+    name: 'Transforming a motif (inversion, retrograde, rhythm change)',
+    summary: 'Reusing a short motif in a changed form: upside down, backwards, with a new rhythm or in a new mode.',
+    description: 'A motif can be developed by changing it while keeping its identity. Inversion turns the intervals upside down (a rise becomes a fall). Retrograde plays it backwards. Rhythmic change keeps the pitches but alters the durations. Transposing it to the minor changes its mood. Each version is recognisable enough to feel related and different enough to feel new, so a long piece can grow from a handful of notes.',
+    whenToUse: 'When a piece needs unity without monotony, or when developing material for a middle section.',
+    howToApply: ['Pick a motif of three to six notes with a clear shape.', 'Invert it: keep the first note and mirror every interval around it.', 'Try the retrograde or a changed rhythm and keep whichever is musical.', 'Place each version in a different voice or phrase.', 'Keep at least the rhythm or the contour recognisable.'],
+    impact: 'Unity and growth: listeners feel the piece comes from one idea.',
+    examples: [{ kind: 'before', title: 'The motif rising', notation: 'S: C5q D5q E5q G5q\nA: G4h G4h\nT: E4h E4h\nB: C3h C3h', commentary: 'A rising motif.', key: 'C major' }, { kind: 'after', title: 'The same motif inverted (falling)', notation: 'S: G5q F5q E5q C5q\nA: C5h C5h\nT: E4h G4h\nB: C3h C3h', commentary: 'The intervals are mirrored: where the motif rose it now falls.', key: 'C major' }],
+  },
+  {
+    id: 'melody.fragmentation', category: 'melody', level: 'intermediate', prerequisites: ['melody.motif-development'], related: ['form.sentence', 'melody.motif-transformation'], styles: ['classical', 'romantic'], tags: ['fragmentation', 'motif', 'development', 'acceleration'],
+    name: 'Fragmentation',
+    summary: 'Breaking a theme into smaller pieces and repeating them, usually to build energy.',
+    description: 'Fragmentation takes the first or last few notes of a theme and uses them alone, often passed between voices or repeated at different pitches. Because the pieces are shorter than the original, they come faster and the music accelerates without changing tempo. It is the standard way a classical development section creates tension and the typical second half of a sentence.',
+    whenToUse: 'In a development, a build-up, or the second half of a phrase that needs to tighten.',
+    howToApply: ['Choose the part of the theme that is most characteristic (usually the first two or three notes).', 'Repeat it alone, then shorten further if needed.', 'Pass it between voices or move it through a sequence.', 'Let the harmony change faster as the fragments shorten.', 'End the passage with a cadence or a long note that releases the tension.'],
+    impact: 'Urgency: the music seems to compress.',
+    examples: [{ kind: 'good', title: 'A four-note idea reduced to its first two notes', notation: 'S: E5q G5q E5q D5q E5q G5q E5q G5q\nA: C5h B4h C5h C5h\nT: G4h G4h E4h E4h\nB: C3h G2h C3h E3h', commentary: 'The idea in the first bar is cut to two notes in the second half and repeated.', key: 'C major' }],
+  },
+  {
+    id: 'melody.embellishment-and-diminution', category: 'melody', level: 'intermediate', prerequisites: ['melody.passing-tones', 'melody.neighbour-tones'], related: ['rhythm.single-voice-decoration', 'form.variation'], styles: ['baroque', 'classical', 'romantic'], tags: ['embellishment', 'decoration', 'turn', 'run', 'ornament'],
+    name: 'Embellishing a melody (decoration and runs)',
+    summary: 'Filling in or ornamenting a plain line with passing notes, neighbour notes, turns and scale runs while keeping its outline.',
+    description: 'To embellish a melody, keep its main notes (the skeleton) and add smaller notes between and around them: passing notes fill the gaps, neighbour notes circle a note, turns ornament a long note, and runs connect two distant chord notes. The skeleton should still be audible on the strong beats. The art is restraint: decorate where the line is static, leave it plain where it already moves, and avoid decorating every note in every bar.',
+    whenToUse: 'When a plain melody needs life, or when varying a repeat.',
+    howToApply: ['Identify the skeleton notes (the main notes on strong beats).', 'Fill larger gaps with scale steps (passing notes) and ornament long notes with a neighbour or turn.', 'Land on the skeleton note exactly at the strong beat.', 'Decorate some notes and not others, so the shape varies.', 'Keep decorations short, stepwise and inside the key unless a chromatic note is intended.'],
+    impact: 'Elegance and sparkle: the same tune with more life.',
+    examples: [{ kind: 'before', title: 'The plain line', notation: 'S: E5h G5h C6h G5h\nA: C5h D5h E5h D5h\nT: G4h G4h G4h G4h\nB: C3h E3h G2h C3h', commentary: 'A skeleton melody in half notes.', key: 'C major' }, { kind: 'after', title: 'The same line with passing and neighbour notes', notation: 'S: E5q F5q G5q A5q C6q B5q A5q G5q\nA: C5h D5h E5h F5h\nT: G4h G4h G4h G4h\nB: C3h E3h G2h C3h', commentary: 'The main notes are still on strong beats; steps and a neighbour fill the gaps.', key: 'C major' }],
+  },
+
+  // ---------- style conventions ----------
+  {
+    id: 'style.baroque-conventions', category: 'style', level: 'advanced', prerequisites: ['counterpoint.first-species', 'harmony.cadence.authentic'], related: ['style.classical-conventions', 'rhythm.single-voice-decoration', 'melody.sequence'], styles: ['baroque'], tags: ['baroque', 'style', 'continuo', 'sequence'],
+    name: 'Baroque style conventions',
+    summary: 'What baroque writing normally does: continuous rhythm, sequences, a walking bass and strict part-writing.',
+    description: 'Baroque music usually keeps one rhythmic pattern running through a section (a motor rhythm), moves through sequences along the circle of fifths, supports the upper lines with a bass that walks in steady notes, and keeps the voices independent. Ornaments are added to repeats, and the harmony is clear with strong cadences. Modulations are to close keys. Rule breaks are rare in the voice-leading and are usually hidden in the texture.',
+    whenToUse: 'When asked to write or edit in a baroque style, or to check that an edit sounds baroque.',
+    howToApply: ['Keep a recognisable rhythmic pattern running through the section.', 'Use sequences, preferably descending fifths, for development.', 'Give the bass a steady walking line of quarters or eighths.', 'Keep voices independent: avoid parallels and keep imitative entries clear.', 'Add decoration in one voice at a time and keep cadences clear.'],
+    impact: 'Energy and order: a sense of forward motion within a clear structure.',
+    examples: [{ kind: 'good', title: 'A walking bass under a sequence', notation: 'S: E5q D5q C5q D5q E5q D5q C5q D5q\nA: G4h A4h G4h A4h\nT: C4h C4h C4h C4h\nB: C3q D3q E3q F3q G3q F3q E3q D3q', commentary: 'The bass walks in quarters while the upper voice repeats a pattern.', key: 'C major' }],
+  },
+  {
+    id: 'style.classical-conventions', category: 'style', level: 'advanced', prerequisites: ['form.antecedent-consequent', 'harmony.cadence.authentic'], related: ['style.baroque-conventions', 'form.sentence', 'accompaniment.alberti-bass'], styles: ['classical'], tags: ['classical', 'style', 'balance', 'periodic'],
+    name: 'Classical style conventions',
+    summary: 'Clear periodic phrases, a melody over simple accompaniment, strong cadences and balanced contrast.',
+    description: 'Classical writing favours clear four- and eight-bar phrases, a distinct melody over a light accompaniment (an Alberti bass is typical), frequent and obvious cadences, and a slow harmonic rhythm. Dynamics change gradually and sudden contrasts are used for surprise. The texture is mostly homophonic, and counterpoint appears at moments of tension. The goal is balance and clarity, with wit coming from small deviations from the pattern.',
+    whenToUse: 'When asked to write or edit in a classical style.',
+    howToApply: ['Use four-bar phrases that pair as question and answer.', 'Put the melody on top with a light accompaniment pattern underneath.', 'Close each phrase with a clear cadence.', 'Keep the harmony simple, with a slow rate of change.', 'Add interest with small rhythmic variations or a surprise extension.'],
+    impact: 'Poise and clarity: music that sounds balanced and effortless.',
+    examples: [{ kind: 'good', title: 'Melody over a light broken-chord accompaniment', notation: 'S: E5h D5q C5q D5h E5h\nA: Rw Rw\nT: Rw Rw\nB: C3q G3q E3q G3q C3q G3q F3q G3q', commentary: 'A singing line over a simple broken-chord bass.', key: 'C major' }],
+  },
+  {
+    id: 'style.romantic-conventions', category: 'style', level: 'advanced', prerequisites: ['harmony.borrowed-chord', 'harmony.seventh-chords'], related: ['harmony.chromatic-mediant', 'rhythm.cross-rhythm', 'form.climax-and-dynamics'], styles: ['romantic'], tags: ['romantic', 'style', 'chromatic', 'expressive'],
+    name: 'Romantic style conventions',
+    summary: 'Long expressive melodies, rich chromatic harmony, wide dynamics and flexible rhythm.',
+    description: 'Romantic writing stretches the classical framework: melodies are longer and more lyrical, harmony borrows freely from other keys and uses chromatic chords for colour, textures are fuller (arpeggiated accompaniments, doubled lines, inner voices that move), and the dynamic range is wide. Rubato and flexible phrase lengths are common, and climaxes are long and carefully prepared. Rules are bent for colour rather than broken carelessly.',
+    whenToUse: 'When asked to write or edit in a romantic style.',
+    howToApply: ['Write a long singing melody with a high point late in the phrase.', 'Use chromatic chords (borrowed chords, secondary dominants, chromatic mediants) for colour.', 'Accompany with flowing arpeggios or rich inner voices.', 'Build slow, long climaxes with gradual dynamics.', 'Use extensions and delayed resolutions to increase longing.'],
+    impact: 'Yearning and richness: music that sounds personal and emotional.',
+    examples: [{ kind: 'good', title: 'A long line with a colour chord', notation: 'S: E5h G5h A5h G5h\nA: C5w C5w\nT: G4w E4w\nB: C3h B2h D3h G2h', commentary: 'A lyrical rise and fall over a stepwise bass, ending on a half-cadence colour.', key: 'C major' }],
+  },
+
+  // ---------- choral ----------
+  {
+    id: 'choral.divisi-and-doubling', category: 'orchestration', level: 'advanced', prerequisites: ['choral.eight-part-writing', 'voice-leading.doubling-and-unison'], related: ['choral.eight-part-writing', 'voice-leading.doubling-and-unison'], styles: ['romantic', 'common-practice'], tags: ['divisi', 'choir', 'eight-part', 'texture'],
+    name: 'Divisi writing and choir doubling',
+    summary: 'Splitting a choral section into two lines (divisi) and deciding when sections double each other.',
+    description: 'In eight-part choral writing each section often divides (divisi) to sing a fuller chord, or doubles another section to strengthen a line. Divisi gives richer harmony but each half is a single voice and is exposed. Doubling gives power but removes independence. A good score mixes them: it divides for rich chords, doubles for melodies, and pares back to fewer parts for clarity or contrast.',
+    whenToUse: 'When writing for an eight-part choir, or when an eight-part texture sounds muddy.',
+    howToApply: ['Choose which sections divide and for how long.', 'Keep each divided line singable, in range, and independent.', 'Double a section only to strengthen the melody or the bass, and for a whole phrase.', 'Reduce the number of parts for contrast, and thicken for climaxes.', 'Avoid having all eight parts do the same rhythm unless it is a deliberate chordal effect.'],
+    impact: 'Fullness and control: rich harmony without mud.',
+    examples: [{ kind: 'good', title: 'Soprano divides into two for a fuller chord', notation: 'S: E5h G5h\nA: C5h D5h\nT: G4h B4h\nB: C3h G2h', commentary: 'A simple four-part texture showing the starting point before dividing.', key: 'C major' }],
+  },
+];
+
+let wrote = 0;
+for (const s of specs) {
+  const out = {
+    id: s.id, version: 1, name: s.name, category: s.category,
+    summary: s.summary, description: s.description, whenToUse: s.whenToUse, howToApply: s.howToApply, impact: s.impact,
+    constraints: P.map((rule) => ({ rule, severity: 'error' })),
+    examples: s.examples.map(({ kind, title, notation, commentary, key, detects }) => ({ title, kind, notation, commentary, ...(detects ? { detects } : {}), ...(key ? { key } : {}) })),
+    styles: s.styles, levels: [{ curriculum: 'allegroscore', level: s.level, role: 'introduced', skills: [] }],
+    prerequisites: s.prerequisites, related: s.related, tags: s.tags, sources: SRC,
+    status: 'draft', authors: ['AllegroScore (model-assisted draft)'], reviews: [], createdAt: DATE, updatedAt: DATE,
+  };
+  const path = `packages/techniques/library/${s.id}.json`;
+  if (existsSync(path) && !process.env.OVERWRITE) { console.log('exists, skipped', s.id); continue; }
+  writeFileSync(path, JSON.stringify(out, null, 2) + '\n');
+  wrote++;
+}
+console.log(`wrote ${wrote} entries`);

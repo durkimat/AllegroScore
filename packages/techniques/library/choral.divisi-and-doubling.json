@@ -1,0 +1,77 @@
+{
+  "id": "choral.divisi-and-doubling",
+  "version": 1,
+  "name": "Divisi writing and choir doubling",
+  "category": "orchestration",
+  "summary": "Splitting a choral section into two lines (divisi) and deciding when sections double each other.",
+  "description": "In eight-part choral writing each section often divides (divisi) to sing a fuller chord, or doubles another section to strengthen a line. Divisi gives richer harmony but each half is a single voice and is exposed. Doubling gives power but removes independence. A good score mixes them: it divides for rich chords, doubles for melodies, and pares back to fewer parts for clarity or contrast.",
+  "whenToUse": "When writing for an eight-part choir, or when an eight-part texture sounds muddy.",
+  "howToApply": [
+    "Choose which sections divide and for how long.",
+    "Keep each divided line singable, in range, and independent.",
+    "Double a section only to strengthen the melody or the bass, and for a whole phrase.",
+    "Reduce the number of parts for contrast, and thicken for climaxes.",
+    "Avoid having all eight parts do the same rhythm unless it is a deliberate chordal effect."
+  ],
+  "impact": "Fullness and control: rich harmony without mud.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Soprano divides into two for a fuller chord",
+      "kind": "good",
+      "notation": "S: E5h G5h\nA: C5h D5h\nT: G4h B4h\nB: C3h G2h",
+      "commentary": "A simple four-part texture showing the starting point before dividing.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "choral.eight-part-writing",
+    "voice-leading.doubling-and-unison"
+  ],
+  "related": [
+    "choral.eight-part-writing",
+    "voice-leading.doubling-and-unison"
+  ],
+  "tags": [
+    "divisi",
+    "choir",
+    "eight-part",
+    "texture"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

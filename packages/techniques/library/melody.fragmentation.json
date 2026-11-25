@@ -1,0 +1,76 @@
+{
+  "id": "melody.fragmentation",
+  "version": 1,
+  "name": "Fragmentation",
+  "category": "melody",
+  "summary": "Breaking a theme into smaller pieces and repeating them, usually to build energy.",
+  "description": "Fragmentation takes the first or last few notes of a theme and uses them alone, often passed between voices or repeated at different pitches. Because the pieces are shorter than the original, they come faster and the music accelerates without changing tempo. It is the standard way a classical development section creates tension and the typical second half of a sentence.",
+  "whenToUse": "In a development, a build-up, or the second half of a phrase that needs to tighten.",
+  "howToApply": [
+    "Choose the part of the theme that is most characteristic (usually the first two or three notes).",
+    "Repeat it alone, then shorten further if needed.",
+    "Pass it between voices or move it through a sequence.",
+    "Let the harmony change faster as the fragments shorten.",
+    "End the passage with a cadence or a long note that releases the tension."
+  ],
+  "impact": "Urgency: the music seems to compress.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A four-note idea reduced to its first two notes",
+      "kind": "good",
+      "notation": "S: E5q G5q E5q D5q E5q G5q E5q G5q\nA: C5h B4h C5h C5h\nT: G4h G4h E4h E4h\nB: C3h G2h C3h E3h",
+      "commentary": "The idea in the first bar is cut to two notes in the second half and repeated.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.motif-development"
+  ],
+  "related": [
+    "form.sentence",
+    "melody.motif-transformation"
+  ],
+  "tags": [
+    "fragmentation",
+    "motif",
+    "development",
+    "acceleration"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,76 @@
+{
+  "id": "form.phrase-extension-and-elision",
+  "version": 1,
+  "name": "Phrase extension and elision",
+  "category": "form",
+  "summary": "Stretching a phrase past its expected length, or overlapping the end of one phrase with the start of the next.",
+  "description": "Four-bar phrases are the default, and a composer breaks the default on purpose. An extension adds bars before the cadence (a repeated cadential figure, a held dominant, an extra sequence step). An elision lets the last chord of one phrase double as the first of the next, so there is no pause. Both make a melody feel more spontaneous and less square, and both only work because the listener expects the regular length.",
+  "whenToUse": "When a regular four-bar pattern starts to sound mechanical, near a climax that needs more room, or to push the music across a section boundary without a stop.",
+  "howToApply": [
+    "Set up a clear regular pattern first so the break is audible.",
+    "To extend, repeat the cadential figure, add a sequence step, or hold the dominant for extra beats before resolving.",
+    "To elide, write the cadence note of phrase one so it is also the start of phrase two (the new melody enters on the arrival chord).",
+    "Use sparingly: one stretched or elided phrase in a section is a feature, every phrase is a habit.",
+    "Check that the cadence still lands on a strong beat after the extension."
+  ],
+  "impact": "Surprise and breath: an extension feels like the music reluctant to end; an elision feels like it cannot stop.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Cadential figure repeated before arrival",
+      "kind": "good",
+      "notation": "S: E5q D5q C5q D5q E5q D5q D5h C5w\nA: G4h A4h G4h G4h E4w\nT: C4h C4h D4h B3h C4w\nB: C3h F3h G2h G2h C3w",
+      "commentary": "The expected close is delayed by a repeated step figure and a held dominant, so the final C arrives two beats later than a regular phrase would.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "form.antecedent-consequent"
+  ],
+  "related": [
+    "form.transition",
+    "form.coda-and-endings"
+  ],
+  "tags": [
+    "phrase",
+    "extension",
+    "elision",
+    "asymmetry"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,76 @@
+{
+  "id": "harmony.chromatic-mediant",
+  "version": 1,
+  "name": "Chromatic mediant chords",
+  "category": "harmony",
+  "summary": "Chords a third away from the tonic that share a note with it but belong to a different key area.",
+  "description": "A chromatic mediant is a major or minor chord whose root is a third above or below the current chord, and which is not in the key (for example E major or A-flat major in C major). They share one note with the original chord, so the move is smooth for the ear but sounds colourful and surprising. Romantic composers use them for magical, dreamlike or heroic effects, and film music uses them constantly.",
+  "whenToUse": "When a progression is too plain, for a moment of wonder or mystery, or to move to a distant key smoothly.",
+  "howToApply": [
+    "Pick a chord a major or minor third away from the current one.",
+    "Keep the common note in the same voice so the move sounds smooth.",
+    "Move the other voices by the shortest route.",
+    "Return to the home key by a more familiar route, such as through the dominant.",
+    "Use at most one or two per phrase so each stays special."
+  ],
+  "impact": "Wonder and surprise: a sudden bright or dark colour that feels connected to what came before.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "C major to E major, then back through the dominant",
+      "kind": "good",
+      "notation": "S: E5h E5h D5h D5h\nA: C5h B4h B4h B4h\nT: G4h G#4h G4h F4h\nB: C3h E3h G2h G2h",
+      "commentary": "The move from C major to E major keeps the E in the soprano and shifts the colour; the tonic returns via the dominant.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "romantic",
+    "jazz"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.borrowed-chord"
+  ],
+  "related": [
+    "harmony.borrowed-chord",
+    "harmony.modulation-to-relative"
+  ],
+  "tags": [
+    "chromatic",
+    "mediant",
+    "colour",
+    "third-relation"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

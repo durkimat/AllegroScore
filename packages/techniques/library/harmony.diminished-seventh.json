@@ -1,0 +1,77 @@
+{
+  "id": "harmony.diminished-seventh",
+  "version": 1,
+  "name": "The diminished seventh chord",
+  "category": "harmony",
+  "summary": "A symmetrical chord of stacked minor thirds that creates strong tension and can resolve to many keys.",
+  "description": "A diminished seventh chord is built from three stacked minor thirds. Because the chord is symmetrical, each note can be reinterpreted as the root, so a single chord can resolve to several different keys, which makes it a favourite pivot for modulation. Its sound is tense and dramatic, and it demands resolution, usually to the tonic by moving each note a step or a half step.",
+  "whenToUse": "For a moment of drama or tension, to approach a chord by half step, or to change key suddenly.",
+  "howToApply": [
+    "Build the chord on the leading tone of the target chord.",
+    "Resolve the leading tone up by half step and move each other voice to the nearest note of the target chord.",
+    "Avoid doubling the leading tone.",
+    "To modulate, treat any note of the chord as the leading tone of a new key and resolve accordingly.",
+    "Use it sparingly: it is strong medicine."
+  ],
+  "impact": "Drama and urgency: an unstable colour that begs to resolve.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Leading-tone diminished chord resolving to the tonic",
+      "kind": "good",
+      "notation": "S: D5h C5h\nA: F4h E4h\nT: B3h G3h\nB: B2h C3h",
+      "commentary": "A chord on the leading tone, with its tension released as each voice moves to the tonic chord.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.seventh-chords",
+    "harmony.secondary-dominant"
+  ],
+  "related": [
+    "harmony.secondary-dominant",
+    "harmony.augmented-sixth"
+  ],
+  "tags": [
+    "diminished",
+    "tension",
+    "pivot",
+    "chromatic"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

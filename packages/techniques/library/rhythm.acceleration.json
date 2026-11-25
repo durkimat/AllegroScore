@@ -1,0 +1,77 @@
+{
+  "id": "rhythm.acceleration",
+  "version": 1,
+  "name": "Rhythmic acceleration toward a climax",
+  "category": "rhythm",
+  "summary": "Gradually shortening the note values in a passage so the music speeds up without a change of tempo.",
+  "description": "The surface rhythm can accelerate: halves become quarters, quarters become eighths, eighths become sixteenths. The tempo does not change, but the music feels as if it is speeding up. Combined with rising pitch and louder dynamics this is one of the most reliable ways to build a climax. After the peak the notes lengthen again, which feels like relaxing.",
+  "whenToUse": "When a build needs to feel inevitable, or when a passage keeps the same note values and feels static.",
+  "howToApply": [
+    "Plan the stages: for example two bars of quarters, two of eighths, then two of sixteenths.",
+    "Raise the pitch or dynamics as the notes shorten.",
+    "Apply it to the lead voice first and add the other voices as the build continues.",
+    "Stop at the climax and use long notes or a cadence to release.",
+    "Use it once per section, so it keeps its power."
+  ],
+  "impact": "Tension and excitement: the music seems to speed up and lean forward.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Halves, quarters, then eighths",
+      "kind": "good",
+      "notation": "S: C5h D5h E5q F5q G5q A5q B5e C6e B5e A5e G5e F5e E5e D5e\nA: G4w G4w G4w\nT: E4w E4w D4w\nB: C3w C3w G2w",
+      "commentary": "The soprano speeds up in three stages while the lower voices hold steady.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "baroque",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "form.climax-and-dynamics"
+  ],
+  "related": [
+    "form.climax-and-dynamics",
+    "rhythm.harmonic-rhythm"
+  ],
+  "tags": [
+    "acceleration",
+    "climax",
+    "build",
+    "surface-rhythm"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

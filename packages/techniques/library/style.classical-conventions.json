@@ -1,0 +1,77 @@
+{
+  "id": "style.classical-conventions",
+  "version": 1,
+  "name": "Classical style conventions",
+  "category": "style",
+  "summary": "Clear periodic phrases, a melody over simple accompaniment, strong cadences and balanced contrast.",
+  "description": "Classical writing favours clear four- and eight-bar phrases, a distinct melody over a light accompaniment (an Alberti bass is typical), frequent and obvious cadences, and a slow harmonic rhythm. Dynamics change gradually and sudden contrasts are used for surprise. The texture is mostly homophonic, and counterpoint appears at moments of tension. The goal is balance and clarity, with wit coming from small deviations from the pattern.",
+  "whenToUse": "When asked to write or edit in a classical style.",
+  "howToApply": [
+    "Use four-bar phrases that pair as question and answer.",
+    "Put the melody on top with a light accompaniment pattern underneath.",
+    "Close each phrase with a clear cadence.",
+    "Keep the harmony simple, with a slow rate of change.",
+    "Add interest with small rhythmic variations or a surprise extension."
+  ],
+  "impact": "Poise and clarity: music that sounds balanced and effortless.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Melody over a light broken-chord accompaniment",
+      "kind": "good",
+      "notation": "S: E5h D5q C5q D5h E5h\nA: Rw Rw\nT: Rw Rw\nB: C3q G3q E3q G3q C3q G3q F3q G3q",
+      "commentary": "A singing line over a simple broken-chord bass.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "form.antecedent-consequent",
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "style.baroque-conventions",
+    "form.sentence",
+    "accompaniment.alberti-bass"
+  ],
+  "tags": [
+    "classical",
+    "style",
+    "balance",
+    "periodic"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

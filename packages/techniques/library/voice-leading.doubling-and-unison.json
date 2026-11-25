@@ -1,0 +1,77 @@
+{
+  "id": "voice-leading.doubling-and-unison",
+  "version": 1,
+  "name": "Doubling at the octave and in unison",
+  "category": "voice-leading",
+  "summary": "Two parts singing or playing the same line (in unison or an octave apart) as a deliberate way to strengthen it.",
+  "description": "In large forces, parts often double each other for strength: sopranos with first violins, basses with cellos, or a whole choir in unison for a stark effect. The result moves in parallel octaves, which counts as an error between independent lines in strict counterpoint but is a normal orchestral and choral practice. A doubling reads as a single stronger line, not two independent ones. It works for a few notes and for emphasis; sustained for a long time it removes the sense of separate parts.",
+  "whenToUse": "To reinforce a melody, to give a passage weight or an archaic feel, or in large choral and orchestral textures.",
+  "howToApply": [
+    "Decide which line is doubled and which parts double it.",
+    "Double at the octave or in unison for the whole phrase, not for one or two notes (that sounds like parallel octaves by accident).",
+    "Keep the doubled line to a short passage unless the whole piece is meant to be bare.",
+    "Return to independent lines to restore variety.",
+    "In a thick eight-part texture, plan the doubling so each octave is doubled on purpose."
+  ],
+  "impact": "Strength and solidity: a line that cuts through the texture.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Soprano and tenor double the melody an octave apart",
+      "kind": "good",
+      "notation": "S: E5q F5q G5q E5q D5h C5h\nA: C5h B4h G4h G4h\nT: E4q F4q G4q E4q D4h C4h\nB: C3h G2h G2h C3h",
+      "commentary": "Soprano and tenor sing the same tune an octave apart for the whole phrase, so it reads as one reinforced line.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "voice-leading.avoid-parallel-perfects"
+  ],
+  "related": [
+    "voice-leading.deliberate-rule-breaking",
+    "choral.eight-part-writing",
+    "texture.unison-to-harmony"
+  ],
+  "tags": [
+    "doubling",
+    "octave",
+    "unison",
+    "orchestration"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "style.baroque-conventions",
+  "version": 1,
+  "name": "Baroque style conventions",
+  "category": "style",
+  "summary": "What baroque writing normally does: continuous rhythm, sequences, a walking bass and strict part-writing.",
+  "description": "Baroque music usually keeps one rhythmic pattern running through a section (a motor rhythm), moves through sequences along the circle of fifths, supports the upper lines with a bass that walks in steady notes, and keeps the voices independent. Ornaments are added to repeats, and the harmony is clear with strong cadences. Modulations are to close keys. Rule breaks are rare in the voice-leading and are usually hidden in the texture.",
+  "whenToUse": "When asked to write or edit in a baroque style, or to check that an edit sounds baroque.",
+  "howToApply": [
+    "Keep a recognisable rhythmic pattern running through the section.",
+    "Use sequences, preferably descending fifths, for development.",
+    "Give the bass a steady walking line of quarters or eighths.",
+    "Keep voices independent: avoid parallels and keep imitative entries clear.",
+    "Add decoration in one voice at a time and keep cadences clear."
+  ],
+  "impact": "Energy and order: a sense of forward motion within a clear structure.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A walking bass under a sequence",
+      "kind": "good",
+      "notation": "S: E5q D5q C5q D5q E5q D5q C5q D5q\nA: G4h A4h G4h A4h\nT: C4h C4h C4h C4h\nB: C3q D3q E3q F3q G3q F3q E3q D3q",
+      "commentary": "The bass walks in quarters while the upper voice repeats a pattern.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "counterpoint.first-species",
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "style.classical-conventions",
+    "rhythm.single-voice-decoration",
+    "melody.sequence"
+  ],
+  "tags": [
+    "baroque",
+    "style",
+    "continuo",
+    "sequence"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

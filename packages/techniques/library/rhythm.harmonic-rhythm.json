@@ -1,0 +1,78 @@
+{
+  "id": "rhythm.harmonic-rhythm",
+  "version": 1,
+  "name": "Harmonic rhythm",
+  "category": "rhythm",
+  "summary": "How often the chords change, a pacing tool that can differ from the speed of the melody.",
+  "description": "Harmonic rhythm is the rate at which the chords change. Fast melodic notes over a slow harmonic rhythm sound relaxed (one chord for a whole bar of running notes). A fast harmonic rhythm sounds restless. Most phrases change chords slowly early on, speed up toward the cadence, and slow down again on the final chord. A passage where the melody is busy and the chord changes every beat is exhausting; a passage where nothing changes and nothing moves is static.",
+  "whenToUse": "When a passage feels either rushed or static, or when planning how much tension a phrase should build before its cadence.",
+  "howToApply": [
+    "Decide the chord change rate for the phrase: one per bar, one per two beats, one per beat.",
+    "Begin slower and accelerate in the last bar before the cadence.",
+    "Match the melody: if the melody is busy, keep the harmony slower; if the melody is long notes, let the harmony move.",
+    "Do not change chords on every melodic note unless that is the effect you want.",
+    "Slow down at the final chord and let it ring."
+  ],
+  "impact": "A sense of pacing: relaxation when chords stay, urgency when they speed up.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "One chord per bar, then two before the cadence",
+      "kind": "good",
+      "notation": "S: E5q D5q C5q E5q D5q C5q B4q D5q C5w\nA: G4h G4h F4h D4h E4w\nT: C4h C4h A3h B3h G3w\nB: C3h C3h F3h G3h C3w",
+      "commentary": "The harmony changes slowly at first, then every two beats toward the close, then rests on the final chord.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "harmony.tonic-prolongation",
+    "rhythm.layering",
+    "form.climax-and-dynamics"
+  ],
+  "tags": [
+    "harmonic-rhythm",
+    "chord-change",
+    "pacing"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

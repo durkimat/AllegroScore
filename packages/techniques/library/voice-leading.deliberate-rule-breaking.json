@@ -1,0 +1,79 @@
+{
+  "id": "voice-leading.deliberate-rule-breaking",
+  "version": 1,
+  "name": "When breaking a voice-leading rule is a choice",
+  "category": "voice-leading",
+  "summary": "How to tell a deliberate exception from a mistake, and how to label one in a score.",
+  "description": "Voice-leading rules describe what usually sounds clean in a given style. Composers break them for reasons: a parallel in an outer-voice sequence is hidden by the rest of the texture, a doubled line is a deliberate emphasis, a parallel fifth between a major and diminished fifth was tolerated by the style, or a crude effect is wanted (a march, a folk drone, a medieval organum). The exception is most convincing when the passage clearly shows an intent: a repeated pattern, a thick doubled line, an inner voice, or a moment of text painting. The same break by accident, in a lone line, sounds like a mistake.",
+  "whenToUse": "When the rules engine flags something the composer wants, or before accepting an exception to the standard rules.",
+  "howToApply": [
+    "Identify which rule is broken and where.",
+    "Ask whether the break is covered by a known exception: a doubled line for emphasis, parallel motion in a clear sequence, an inner voice masked by the others, or an explicit style (for example organum, a march, or a drone).",
+    "If it is not covered, fix it: contrary motion, a different note, or a changed chord position.",
+    "If it is intended, mark it intentional so it is not flagged again, and repeat it to make the intent clear.",
+    "Check that the break does not occur in the outer voices at a cadence."
+  ],
+  "impact": "Honesty about intent: knowing the difference between a deliberate effect and a slip.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A deliberate doubling in a march",
+      "kind": "good",
+      "notation": "S: C5q C5q G4q G4q E5h D5h\nA: E4q E4q C4q C4q G4h G4h\nT: G3q G3q E3q E3q C4h B3h\nB: C3q C3q C3q C3q C3h G2h",
+      "commentary": "The parts move in parallel on purpose, as in a march; the repeated pattern shows intent.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "voice-leading.avoid-parallel-perfects"
+  ],
+  "related": [
+    "voice-leading.avoid-parallel-perfects",
+    "voice-leading.doubling-and-unison",
+    "voice-leading.hidden-perfects"
+  ],
+  "tags": [
+    "rules",
+    "exceptions",
+    "intent",
+    "style"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

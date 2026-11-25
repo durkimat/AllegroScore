@@ -1,0 +1,76 @@
+{
+  "id": "rhythm.rests-and-silence",
+  "version": 1,
+  "name": "Rests and silence as part of the line",
+  "category": "rhythm",
+  "summary": "Using rests to shape phrases, let one part drop out, or make an entry land harder.",
+  "description": "A rest is a note of silence. A rest inside a line separates phrases and gives the performer room to breathe. A rest in one part while the others sound lightens the texture. A rest in every part at once is a pause that makes the next entry feel inevitable. Over-filled scores sound relentless; space is what makes the notes that do sound feel chosen.",
+  "whenToUse": "When a texture is continuous and tiring, when a phrase ends and the next begins, or when preparing an important entry.",
+  "howToApply": [
+    "Rest at the end of a phrase long enough for the cadence to be heard.",
+    "Let parts drop out in turn so the texture thins before a climax and thickens at it.",
+    "Write a general pause (every part rests) before a dramatic entry.",
+    "In vocal parts, leave room to breathe at phrase ends.",
+    "Do not fill every beat of every part; check that each part has a rest somewhere in a longer passage."
+  ],
+  "impact": "Space, tension and breath: silence makes what follows sound more important.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "The inner parts rest while the outer parts sing",
+      "kind": "good",
+      "notation": "S: E5q G5q E5q C5q D5h Rh\nA: Rh C5h Rh G4h\nT: Rh E4h Rh B3h\nB: C3q C3q G2q G2q G2h Rh",
+      "commentary": "The alto and tenor enter and rest in turn, and the whole texture thins at the end.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.breath-and-phrasing",
+    "rhythm.layering"
+  ],
+  "tags": [
+    "rest",
+    "silence",
+    "breath",
+    "space"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

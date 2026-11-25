@@ -1,0 +1,79 @@
+{
+  "id": "melody.contour-and-climax",
+  "version": 1,
+  "name": "Melodic contour and the climax note",
+  "category": "melody",
+  "summary": "Shaping a melody so it has a direction and a single highest point where the energy peaks.",
+  "description": "Good melodies have a shape: a rise, a high point, and a fall. The highest note (the climax) usually appears once, late in the phrase, on a strong beat, and is approached by a leap or a build and left by step. Shapes that wander without a peak, or that peak early and fade, feel aimless. A long piece has a hierarchy of climaxes: each phrase has one and the whole piece has a highest one.",
+  "whenToUse": "When a melody has no direction, or when planning the shape of a piece or section.",
+  "howToApply": [
+    "Decide where the highest point of the phrase falls (about two-thirds through is common).",
+    "Build toward it with a rising line, a leap, or longer notes.",
+    "Use the highest note only once in the phrase, on a strong beat.",
+    "Come down by step after the peak so the phrase settles.",
+    "Plan the whole piece so its biggest climax is higher or stronger than the others."
+  ],
+  "impact": "Direction and release: a melody that seems to go somewhere.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A rise to a single high point, then a stepwise fall",
+      "kind": "good",
+      "notation": "S: C5q E5q G5q A5h G5q F5q E5q D5q C5h.\nA: G4h G4h A4h G4h F4h E4h\nT: E4h C4h C4h C4h C4h C4h\nB: C3h C3h F3h C3h G2h C3h",
+      "commentary": "The melody rises to A on a long note, then steps down to C.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "folk",
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.stepwise-contour"
+  ],
+  "related": [
+    "form.climax-and-dynamics",
+    "melody.stepwise-contour"
+  ],
+  "tags": [
+    "contour",
+    "climax",
+    "shape",
+    "range"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

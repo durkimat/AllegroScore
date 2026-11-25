@@ -1,0 +1,86 @@
+{
+  "id": "melody.motif-transformation",
+  "version": 1,
+  "name": "Transforming a motif (inversion, retrograde, rhythm change)",
+  "category": "melody",
+  "summary": "Reusing a short motif in a changed form: upside down, backwards, with a new rhythm or in a new mode.",
+  "description": "A motif can be developed by changing it while keeping its identity. Inversion turns the intervals upside down (a rise becomes a fall). Retrograde plays it backwards. Rhythmic change keeps the pitches but alters the durations. Transposing it to the minor changes its mood. Each version is recognisable enough to feel related and different enough to feel new, so a long piece can grow from a handful of notes.",
+  "whenToUse": "When a piece needs unity without monotony, or when developing material for a middle section.",
+  "howToApply": [
+    "Pick a motif of three to six notes with a clear shape.",
+    "Invert it: keep the first note and mirror every interval around it.",
+    "Try the retrograde or a changed rhythm and keep whichever is musical.",
+    "Place each version in a different voice or phrase.",
+    "Keep at least the rhythm or the contour recognisable."
+  ],
+  "impact": "Unity and growth: listeners feel the piece comes from one idea.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "The motif rising",
+      "kind": "before",
+      "notation": "S: C5q D5q E5q G5q\nA: G4h G4h\nT: E4h E4h\nB: C3h C3h",
+      "commentary": "A rising motif.",
+      "key": "C major"
+    },
+    {
+      "title": "The same motif inverted (falling)",
+      "kind": "after",
+      "notation": "S: G5q F5q E5q C5q\nA: C5h C5h\nT: E4h G4h\nB: C3h C3h",
+      "commentary": "The intervals are mirrored: where the motif rose it now falls.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.motif-development",
+    "melody.sequence"
+  ],
+  "related": [
+    "melody.motif-development",
+    "rhythm.augmentation-diminution",
+    "melody.fragmentation"
+  ],
+  "tags": [
+    "motif",
+    "inversion",
+    "retrograde",
+    "transformation"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

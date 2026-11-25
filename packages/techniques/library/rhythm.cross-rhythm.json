@@ -1,0 +1,78 @@
+{
+  "id": "rhythm.cross-rhythm",
+  "version": 1,
+  "name": "Cross-rhythm",
+  "category": "rhythm",
+  "summary": "Running one rhythmic grouping against another (three against two, four against three) at the same time.",
+  "description": "In a cross-rhythm two parts divide the same span into different numbers of equal parts, such as triplets in one hand against pairs in the other. The cross creates a shimmering, unstable, floating quality, as in many Romantic piano pieces. The listener hears the two pulses interfering; the notes line up only at the start and end of the span.",
+  "whenToUse": "When a gentle, floating or dreamlike texture is wanted, or when two parts need to feel independent of each other.",
+  "howToApply": [
+    "Choose the relationship (three against two is the simplest).",
+    "Write one part in the base subdivision and the other in the cross grouping.",
+    "Make the notes align on the first beat of each span.",
+    "Keep the harmony static or slow so the cross-rhythm is the main interest.",
+    "Resolve the tension by returning to a plain subdivision at the end of the passage."
+  ],
+  "impact": "A floating, shimmering unease that resolves when the parts realign.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Triplets against pairs",
+      "kind": "good",
+      "notation": "S: 3:2< C5e E5e G5e > 3:2< G5e E5e C5e > 3:2< C5e E5e G5e > 3:2< G5e E5e C5e > C5h\nA: G4q G4q G4q G4q G4h\nT: E4h E4h E4h\nB: C3w C3h",
+      "commentary": "The soprano plays three notes in the time of two, against the alto in plain quarters.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "romantic",
+    "baroque",
+    "folk"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "rhythm.syncopation",
+    "rhythm.hemiola"
+  ],
+  "related": [
+    "rhythm.hemiola",
+    "rhythm.layering"
+  ],
+  "tags": [
+    "cross-rhythm",
+    "polyrhythm",
+    "tuplets",
+    "metre"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

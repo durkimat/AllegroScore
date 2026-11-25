@@ -1,0 +1,77 @@
+{
+  "id": "harmony.sequential-modulation",
+  "version": 1,
+  "name": "Modulating by sequence",
+  "category": "harmony",
+  "summary": "Repeating a figure at a new pitch level until the music arrives in a new key.",
+  "description": "A sequence moves a short pattern up or down by a fixed step. If each repetition is a step of a key further away, the harmony drifts and the sequence ends in a new key without a sudden pivot. Because the pattern is recognisable, the listener follows the modulation easily. It is a core baroque method of travelling from one key to another and is a good tool for development sections.",
+  "whenToUse": "When moving to a related key and wanting momentum instead of a plain cadence, or in a development or middle section.",
+  "howToApply": [
+    "Write a short pattern of one or two beats with a clear harmonic goal.",
+    "Repeat it a step higher or lower, adjusting accidentals so it fits the new local key.",
+    "Continue for three or four steps and let the pattern lead into the new tonic.",
+    "Confirm the new key with a cadence.",
+    "Keep the voice-leading clean at each repetition (no parallels at the joins)."
+  ],
+  "impact": "Momentum and travel: the music feels carried along into new territory.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A falling pattern that ends on the dominant of the new key",
+      "kind": "good",
+      "notation": "S: E5q D5q C5q B4q D5q C5q B4q A4q C5q B4q A4q G#4q\nA: G4h G4h F4h F4h E4h E4h\nT: C4w C4w C4w\nB: C3h C3h D3h D3h A2h A2h",
+      "commentary": "A pattern repeated a step lower each time, drifting toward A minor.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.sequence",
+    "harmony.modulation-to-dominant"
+  ],
+  "related": [
+    "melody.sequence",
+    "harmony.circle-of-fifths"
+  ],
+  "tags": [
+    "modulation",
+    "sequence",
+    "key-change"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

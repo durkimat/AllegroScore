@@ -1,0 +1,77 @@
+{
+  "id": "texture.cumulative-entry",
+  "version": 1,
+  "name": "Building up by staggered entries",
+  "category": "texture",
+  "summary": "Adding the parts one after another so the texture grows from one voice to the full choir.",
+  "description": "A very effective way to open or build a piece is to bring the parts in one by one. Each new voice enters on a different beat, usually with the same figure or a related one, and the sum grows louder and denser without a change of volume marking. Because each entry is clear, the listener hears the voices as separate lines, which is the opposite of an all-at-once chord.",
+  "whenToUse": "At the start of a piece or section, or to build tension before a climax.",
+  "howToApply": [
+    "Choose the figure or ostinato to be shared by the entries.",
+    "Start with one voice and add a new voice every one or two bars.",
+    "Offset entries so they do not begin on the same beat.",
+    "Let each new voice have a clear role: bass, melody, inner pulse.",
+    "When all parts are in, sustain the full texture before changing it."
+  ],
+  "impact": "Growth and anticipation: the listener hears the music gather.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Four voices enter one beat apart",
+      "kind": "good",
+      "notation": "S: Rq Rq Rq E5q D5q C5q D5q E5q\nA: Rq Rq G4q F4q G4q E4q F4q G4q\nT: Rq C4q D4q E4q C4q D4q E4q C4q\nB: C3q G2q C3q G2q C3q G2q C3q G2q",
+      "commentary": "The bass starts, then the tenor, alto and soprano join, each with its own line.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "texture.imitation"
+  ],
+  "related": [
+    "counterpoint.fugal-exposition",
+    "texture.change-of-texture"
+  ],
+  "tags": [
+    "entries",
+    "build-up",
+    "staggered",
+    "layering"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

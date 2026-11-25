@@ -1,0 +1,85 @@
+{
+  "id": "rhythm.augmentation-diminution",
+  "version": 1,
+  "name": "Augmentation and diminution",
+  "category": "rhythm",
+  "summary": "Restating a melody with all its note lengths doubled (augmentation) or halved (diminution).",
+  "description": "The same melodic contour sounds quite different when stretched or squeezed. Augmentation gives a theme a monumental, grave quality, often in the bass under a faster counterpoint. Diminution gives the theme speed and urgency and is common near a climax or in a stretto. Because the pitches are unchanged the listener recognises the tune, which makes the technique a powerful way to develop material without inventing new notes.",
+  "whenToUse": "When developing a motif, building toward a climax (diminution), or giving a closing statement weight (augmentation).",
+  "howToApply": [
+    "Choose a clear melodic shape that survives a change of speed.",
+    "For augmentation, double every note value and extend the harmony underneath to fit.",
+    "For diminution, halve every value and repeat or add material to fill the time.",
+    "Often combine them: the original in one voice with the augmentation in another.",
+    "Check that the lengthened or shortened version still lands on chord notes at strong beats."
+  ],
+  "impact": "Grandeur (augmentation) or urgency (diminution) while the listener recognises the material.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "The motif at normal speed",
+      "kind": "before",
+      "notation": "S: E5q F5q G5h C6w\nA: C5h B4h G4w\nT: G4h G4h E4w\nB: C3h G2h C3w",
+      "commentary": "A short rising motif.",
+      "key": "C major"
+    },
+    {
+      "title": "The same motif at half speed in the bass, doubled values",
+      "kind": "after",
+      "notation": "S: G5h F5h E5w\nA: C5h B4h C5w\nT: E4h D4h C4w\nB: C3h E3h G3w",
+      "commentary": "The bass line broadens the motif while the upper voices move at their own pace.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.motif-development",
+    "texture.imitation"
+  ],
+  "related": [
+    "melody.motif-transformation",
+    "counterpoint.fugal-exposition"
+  ],
+  "tags": [
+    "augmentation",
+    "diminution",
+    "rhythm",
+    "development"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

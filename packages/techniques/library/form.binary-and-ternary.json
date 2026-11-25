@@ -1,0 +1,78 @@
+{
+  "id": "form.binary-and-ternary",
+  "version": 1,
+  "name": "Binary and ternary form",
+  "category": "form",
+  "summary": "Two-part (A B) and three-part (A B A) shapes that give a piece contrast and a sense of return.",
+  "description": "Binary form divides a piece into two sections, the first often ending away from the tonic (on the dominant, or the relative major in a minor piece) and the second bringing it home. Ternary form states a section, contrasts it, then returns to the first. The contrast can be a new key, a new texture, a new rhythm or a change of mood. The return is what makes the listener feel the piece has gone somewhere and come back.",
+  "whenToUse": "When planning a piece longer than a single phrase, or when an eight-bar idea needs a shape.",
+  "howToApply": [
+    "Decide the number of sections and the length of each (eight or sixteen bars is common).",
+    "End the first section on a half cadence or in a closely related key.",
+    "Make the middle section differ in at least one of: key, register, rhythm or texture.",
+    "For ternary form, bring the first music back, complete or shortened, in the home key.",
+    "Mark the join between sections with a clear cadence, and tidy it with a transition if the keys are far apart."
+  ],
+  "impact": "Shape and satisfaction: contrast creates interest and the return gives a sense of homecoming.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A section ending on the dominant",
+      "kind": "good",
+      "notation": "S: C5q D5q E5q C5q D5q E5q F5q D5q G5h G5h\nA: G4h G4h A4h F4h B4h D5h\nT: E4h E4h C4h C4h D4h D4h\nB: C3h C3h F3h G3h G3h G2h",
+      "commentary": "An opening section that moves away from the tonic and stops on a dominant chord, asking for the second section to answer it.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "classical",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.cadence.half",
+    "harmony.cadence.authentic"
+  ],
+  "related": [
+    "form.antecedent-consequent",
+    "harmony.modulation-to-dominant"
+  ],
+  "tags": [
+    "form",
+    "binary",
+    "ternary",
+    "return"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

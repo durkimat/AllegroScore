@@ -1,0 +1,77 @@
+{
+  "id": "voice-leading.hidden-perfects",
+  "version": 1,
+  "name": "Hidden (direct) fifths and octaves",
+  "category": "voice-leading",
+  "summary": "Two voices moving in the same direction to a perfect fifth or octave, which makes the interval stand out.",
+  "description": "Hidden fifths and octaves occur when two voices, usually the outer ones, move in the same direction and land on a perfect fifth or octave. Unlike true parallels they are not consecutive, so they are milder. The traditional rule is to avoid them in the outer voices unless the upper voice moves by step, which softens the effect. Inner voices are more tolerant.",
+  "whenToUse": "When checking the outer voices of a chorale or keyboard texture.",
+  "howToApply": [
+    "Look at soprano and bass at every chord change.",
+    "If both move in the same direction and land on a fifth or octave, check whether the soprano moves by step.",
+    "If it does not, change one voice: contrary motion, or a different chord position.",
+    "In inner voices the rule is looser; keep it as a preference.",
+    "Accept a hidden octave when the texture clearly calls for it (a climax, a unison)."
+  ],
+  "impact": "Cleaner outer voices, where the ear is most sensitive.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Outer voices in contrary motion",
+      "kind": "good",
+      "notation": "S: E5h G5h\nA: C5h D5h\nT: G4h B4h\nB: C3h G2h",
+      "commentary": "The soprano rises while the bass falls, avoiding any hidden fifth or octave.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "baroque",
+    "classical"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "voice-leading.avoid-parallel-perfects"
+  ],
+  "related": [
+    "voice-leading.avoid-parallel-perfects",
+    "voice-leading.contrary-motion"
+  ],
+  "tags": [
+    "hidden",
+    "direct",
+    "fifths",
+    "octaves"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

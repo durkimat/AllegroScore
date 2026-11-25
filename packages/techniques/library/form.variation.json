@@ -1,0 +1,84 @@
+{
+  "id": "form.variation",
+  "version": 1,
+  "name": "Theme and variation",
+  "category": "form",
+  "summary": "Restating one theme several times, changing one thing at a time.",
+  "description": "A variation keeps something fixed (the harmony, the melody outline, or the bass line) and changes something else (the rhythm, the texture, the register, the mood, the mode). Good variations change one or two things per statement, so the listener can tell what is the same and what is new. A set usually builds, with the surface getting busier, then breaks the pattern with a slow or minor variation before a lively finish.",
+  "whenToUse": "When a theme is good but a single statement is too short, or when asked to make a repeat more interesting without losing the tune.",
+  "howToApply": [
+    "Decide what stays: usually the bass line and harmony, or the melody shape.",
+    "Change one layer per variation: decorate the melody, change the accompaniment pattern, move the tune to a different voice, or change the mode.",
+    "Raise the activity gradually across the set.",
+    "Place one contrasting variation (slow, minor, or sparse) before the end.",
+    "Finish with a variation that restates the theme clearly or speeds it up."
+  ],
+  "impact": "Recognition with freshness: the listener enjoys hearing the familiar tune in new clothes.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "The plain theme",
+      "kind": "before",
+      "notation": "S: E5h D5h C5h D5h\nA: C5h B4h G4h G4h\nT: G4h G4h E4h F4h\nB: C3h G2h C3h G2h",
+      "commentary": "A plain statement in even half notes.",
+      "key": "C major"
+    },
+    {
+      "title": "First variation: the tune in running eighths",
+      "kind": "after",
+      "notation": "S: E5e F5e E5e D5e D5e E5e D5e C5e C5e D5e C5e B4e D5e E5e D5e C5e\nA: C5h B4h G4h G4h\nT: G4h G4h E4h F4h\nB: C3h G2h C3h G2h",
+      "commentary": "The lower voices and bass are unchanged; only the melody is decorated, so the listener hears the same tune with more movement.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "melody.motif-development",
+    "melody.embellishment-and-diminution"
+  ],
+  "related": [
+    "rhythm.layering",
+    "texture.change-of-texture"
+  ],
+  "tags": [
+    "variation",
+    "theme",
+    "decoration"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

@@ -1,0 +1,60 @@
+file,request,task,method,model,option,title,interest_1to5,musicality_1to5,keep,notes,rule_errors,rule_warnings,sung_notes,sung_short_share,piano_notes,piano_short_share
+outputs/T3-P1__A-hydrogen-low__A.musicxml,T3-P1,Continue a phrase,A-hydrogen:low,gemini-4-hydrogen,A,Stepwise arch to a half cadence,2,3,unsure,,0,2,18,0,0,0
+outputs/T3-P1__A-hydrogen-low__B.musicxml,T3-P1,Continue a phrase,A-hydrogen:low,gemini-4-hydrogen,B,Dotted rhythm to an authentic cadence,2,2,unsure,,0,2,18,0.11,0,0
+outputs/T3-P1__A-hydrogen-low__C.musicxml,T3-P1,Continue a phrase,A-hydrogen:low,gemini-4-hydrogen,C,"Lyrical ""laudamus te"" to tonic",2,2,no,,0,2,19,0,0,0
+outputs/T3-P1__A-neon-medium__A.musicxml,T3-P1,Continue a phrase,A-neon:medium,gemini-4-neon,A,Calm stepwise arch to a tonic cadence,2,2,unsure,,0,2,17,0,0,0
+outputs/T3-P1__A-neon-medium__B.musicxml,T3-P1,Continue a phrase,A-neon:medium,gemini-4-neon,B,Expressive leap to a half cadence,2,2,no,,0,2,17,0.06,0,0
+outputs/T3-P1__A-neon-medium__C.musicxml,T3-P1,Continue a phrase,A-neon:medium,gemini-4-neon,C,Flowing eighth-note melismas,3,3,yes,,0,2,22,0.27,0,0
+outputs/T3-P1__B-neon-medium__A.musicxml,T3-P1,Continue a phrase,B-neon:medium,gemini-4-neon,A,Stepwise arch to tonic,2,2,unsure,,0,2,18,0.11,0,0
+outputs/T3-P1__B-neon-medium__B.musicxml,T3-P1,Continue a phrase,B-neon:medium,gemini-4-neon,B,Expressive leap and leading-tone cadence,3,3,yes,,0,2,19,0,0,0
+outputs/T3-P1__B-neon-medium__C.musicxml,T3-P1,Continue a phrase,B-neon:medium,gemini-4-neon,C,Subdued half cadence,4,3,yes,,0,2,18,0,0,0
+outputs/T3-P1__B-carbon-medium__A.musicxml,T3-P1,Continue a phrase,B-carbon:medium,gemini-4-carbon,A,Bright Arch to High D5,2,3,unsure,,0,2,18,0,0,0
+outputs/T3-P1__B-carbon-medium__B.musicxml,T3-P1,Continue a phrase,B-carbon:medium,gemini-4-carbon,B,Cadence in the Dominant (A Major),3,3,unsure,,0,2,18,0.11,0,0
+outputs/T3-P1__B-carbon-medium__C.musicxml,T3-P1,Continue a phrase,B-carbon:medium,gemini-4-carbon,C,Peaceful Descent to Low D4,3,2,unsure,,0,2,19,0.16,0,0
+outputs/T1-P1__A-hydrogen-low__A.musicxml,T1-P1,Whole score,A-hydrogen:low,gemini-4-hydrogen,A,Smooth Voice Leading & Cadences,1,2,unsure,,29,36,129,0,32,0
+outputs/T1-P1__A-hydrogen-low__B.musicxml,T1-P1,Whole score,A-hydrogen:low,gemini-4-hydrogen,B,Flowing Rhythm & Dynamic Shaping,1,2,unsure,,33,39,135,0,32,0
+outputs/T1-P1__A-hydrogen-low__C.musicxml,T1-P1,Whole score,A-hydrogen:low,gemini-4-hydrogen,C,Antiphonal Choir Texture,1,2,no,,17,27,97,0,32,0
+outputs/T1-P1__A-neon-medium__A.musicxml,T1-P1,Whole score,A-neon:medium,gemini-4-neon,A,Clean Antiphonal Voice Leading,3,4,unsure,,0,0,64,0,45,0
+outputs/T1-P1__A-neon-medium__B.musicxml,T1-P1,Whole score,A-neon:medium,gemini-4-neon,B,Antiphonal choirs with dotted lilt,3,3,unsure,,0,20,77,0.13,47,0
+outputs/T1-P1__A-neon-medium__C.musicxml,T1-P1,Whole score,A-neon:medium,gemini-4-neon,C,Lyrical Contrapuntal Setting with Suspensions,2,2,unsure,,0,0,69,0,77,0.78
+outputs/T1-P1__B-neon-medium__A.musicxml,T1-P1,Whole score,B-neon:medium,gemini-4-neon,A,Lyrical Voice-Leading & Flowing Piano,3,2,unsure,,32,11,144,0.03,75,0.75
+outputs/T1-P1__B-neon-medium__B.musicxml,T1-P1,Whole score,B-neon:medium,gemini-4-neon,B,Antiphonal Upper & Lower Choirs,1,2,no,,7,4,97,0.02,34,0
+outputs/T1-P1__B-neon-medium__C.musicxml,T1-P1,Whole score,B-neon:medium,gemini-4-neon,C,Antiphonal Festive Gloria,3,3,unsure,,20,5,135,0.19,58,0.14
+outputs/T1-P1__B-carbon-medium__A.musicxml,T1-P1,Whole score,B-carbon:medium,gemini-4-carbon,A,Natural Word-Stress Rhythm and Independent Voice-Leading,1,2,no,,16,34,129,0,32,0
+outputs/T1-P1__B-carbon-medium__B.musicxml,T1-P1,Whole score,B-carbon:medium,gemini-4-carbon,B,Antiphonal Choir Dialogue with Flowing Piano,1,2,unsure,,5,13,101,0,43,0
+outputs/T1-P2__A-hydrogen-low__A.musicxml,T1-P2,Whole score,A-hydrogen:low,gemini-4-hydrogen,A,Baroque Concertato Duet & Motoric Continuo,4,3,unsure,,8,79,220,0.42,182,0.99
+outputs/T1-P2__A-neon-medium__A.musicxml,T1-P2,Whole score,A-neon:medium,gemini-4-neon,A,Baroque Concertato Duet with Sixteenth-Note Figuration,4,4,unsure,,0,10,185,0.7,182,0.99
+outputs/T1-P2__A-neon-medium__B.musicxml,T1-P2,Whole score,A-neon:medium,gemini-4-neon,B,Baroque Concertato & Antiphonal Runs,4,4,yes,,0,22,199,0.74,186,0.99
+outputs/T1-P2__B-neon-medium__A.musicxml,T1-P2,Whole score,B-neon:medium,gemini-4-neon,A,Vivaldi Concertato: Parallel-Thirds Coloratura & Driving Continuo,4,4,yes,sounds quite good,67,192,512,0.87,187,0.98
+outputs/T1-P2__B-neon-medium__B.musicxml,T1-P2,Whole score,B-neon:medium,gemini-4-neon,B,Handelian Polychoral Antiphony & French-Overture Keyboard,5,4,yes,"lacks some emotion and progression, perhaps a bit busy, but definitely more interesting and musical",42,112,393,0.81,183,0.96
+outputs/T1-P2__B-carbon-medium__A.musicxml,T1-P2,Whole score,B-carbon:medium,gemini-4-carbon,A,Vivaldian Concerto Flourishes & Cascading Thirds,4,3,unsure,,59,148,464,0.81,190,0.99
+outputs/T1-P2__B-carbon-medium__B.musicxml,T1-P2,Whole score,B-carbon:medium,gemini-4-carbon,B,"Handelian Coronation Style: Dotted Figures, Tiratas & Double Trills",5,4,yes,sounds like several musical techniques applied together - starting to sound more cohesive. It's probably a bit too dense - i.e. not enough variability for interest - but it sounds ok / good,77,170,486,0.8,221,0.99
+outputs/T2-P1__A-hydrogen-low__A.musicxml,T2-P1,Build up from one melodic line,A-hydrogen:low,gemini-4-hydrogen,A,Classical Chorale & Flowing Piano,2,2,no,"something not sounding entirely ok, not bad, but I wouldn't listen to it",0,5,64,0,77,0.78
+outputs/T2-P1__A-hydrogen-low__B.musicxml,T2-P1,Build up from one melodic line,A-hydrogen:low,gemini-4-hydrogen,B,Passing-Tone Choir & Syncopated Piano,3,4,unsure,"simpler, but some different rythms in the accompaniemnt. Not bad for a simper style",0,8,74,0,47,0.64
+outputs/T2-P1__A-neon-medium__A.musicxml,T2-P1,Build up from one melodic line,A-neon:medium,gemini-4-neon,A,Homophonic SATB with flowing piano arpeggios,3,3,unsure,"ok, sounds musicall ok, but a bit uninteresting",0,4,64,0,74,0.76
+outputs/T2-P1__A-neon-medium__B.musicxml,T2-P1,Build up from one melodic line,A-neon:medium,gemini-4-neon,B,Chromatic harmony with contrapuntal inner voices,3,2,unsure,"something quite interesting harmonically in the middle, some nice progression, but generally rhythm uninteresting",0,6,70,0,45,0
+outputs/T2-P1__A-neon-medium__C.musicxml,T2-P1,Build up from one melodic line,A-neon:medium,gemini-4-neon,C,Festive off-beat piano with staggered 'Gloria' entries,2,3,no,,0,4,64,0,32,0
+outputs/T2-P1__B-neon-medium__A.musicxml,T2-P1,Build up from one melodic line,B-neon:medium,gemini-4-neon,A,Luminous Full Choir & Flowing Piano (D major),2,2,no,,1,31,129,0,77,0.78
+outputs/T2-P1__B-neon-medium__B.musicxml,T2-P1,Build up from one melodic line,B-neon:medium,gemini-4-neon,B,Antiphonal Double Choir & Stately Piano (B minor),5,5,yes,without doubt the best I've heard yet. Far more interesting variation in rhythm and some really juicy harmony progressions for interest. It would still need work as parts do still move together too much.,0,29,112,0,39,0.18
+outputs/T2-P1__B-carbon-medium__A.musicxml,T2-P1,Build up from one melodic line,B-carbon:medium,gemini-4-carbon,A,Luminous Chorale with Flowing Piano,2,2,unsure,,14,27,128,0,77,0.78
+outputs/T2-P1__B-carbon-medium__B.musicxml,T2-P1,Build up from one melodic line,B-carbon:medium,gemini-4-carbon,B,Antiphonal Double Choir with Pulsing Piano,3,3,yes,so although still simple there is more variation which adds interest,7,19,108,0,45,0
+outputs/T1-P1__D-claude__A.musicxml,T1-P1,Whole score,D-claude,Claude,A,"Claude by hand: clearer lines, a half cadence and a 4-3 suspension",2,2,unsure,,0,1,94,0.09,77,0.78
+outputs/T1-P2__D-claude__A.musicxml,T1-P2,Whole score,D-claude,Claude,A,"Claude by hand: baroque runs in thirds, trills, busy piano",3,3,unsure,,0,2,139,0.43,167,0.9
+outputs/T2-P1__D-claude__A.musicxml,T2-P1,Build up from one melodic line,D-claude,Claude,A,Claude: other parts and piano under the original melody,2,2,no,,0,5,64,0,77,0.78
+outputs/T3-P1__D-claude__A.musicxml,T3-P1,Continue a phrase,D-claude,Claude,A,"Claude by hand: a rising answer, a climax in bar 6 and a suspension at the end",3,3,yes,,0,2,23,0.17,0,0
+outputs/T1-P0__TIDY-app__A.musicxml,T1-P0,Whole score,TIDY-app,Claude,A,"Tidy voice leading, engine only",1,2,no,,0,34,128,0,32,0
+outputs/T1-P0__TIDY-strict__A.musicxml,T1-P0,Whole score,TIDY-strict,Claude,A,"Tidy voice leading, engine only",1,2,no,,0,25,128,0,32,0
+outputs/T1-P1__TIDY-app-then-A-hydrogen-low__A.musicxml,T1-P1,Whole score,TIDY-app+A-hydrogen:low,gemini-4-hydrogen,A,Flowing melody and arpeggiated piano,2,2,unsure,,0,29,136,0.02,77,0.78
+outputs/T1-P1__TIDY-app-then-A-neon-medium__A.musicxml,T1-P1,Whole score,TIDY-app+A-neon:medium,gemini-4-neon,A,Clean Antiphonal Refinement,1,3,unsure,,0,0,64,0,32,0
+outputs/T1-P1__TIDY-app-then-A-neon-medium__B.musicxml,T1-P1,Whole score,TIDY-app+A-neon:medium,gemini-4-neon,B,Flowing Rhythm & Building Texture,2,3,unsure,,0,13,68,0,45,0
+outputs/T1-P1__TIDY-app-then-A-neon-medium__C.musicxml,T1-P1,Whole score,TIDY-app+A-neon:medium,gemini-4-neon,C,Stepwise Bass & Expressive Reharmonization,3,3,unsure,,0,0,66,0,34,0
+outputs/T1-P1__TIDY-strict-then-A-neon-medium__A.musicxml,T1-P1,Whole score,TIDY-strict+A-neon:medium,gemini-4-neon,A,Refined Homophony & Gradual Swell,3,3,unsure,,0,2,92,0,32,0
+outputs/T1-P1__TIDY-strict-then-A-neon-medium__B.musicxml,T1-P1,Whole score,TIDY-strict+A-neon:medium,gemini-4-neon,B,Antiphonal Double Choir,3,3,unsure,,0,9,83,0.04,62,0
+outputs/T1-P1__TIDY-strict-then-A-neon-medium__C.musicxml,T1-P1,Whole score,TIDY-strict+A-neon:medium,gemini-4-neon,C,Lyrical Suspensions & Flowing Arpeggios,2,3,unsure,,0,1,94,0,77,0.78
+outputs/T1-P2__TIDY-app-then-A-hydrogen-low__A.musicxml,T1-P2,Whole score,TIDY-app+A-hydrogen:low,gemini-4-hydrogen,A,Baroque Flourishes & Runs in Thirds,4,3,unsure,,0,76,192,0.38,122,0.98
+outputs/T1-P2__TIDY-app-then-A-hydrogen-low__B.musicxml,T1-P2,Whole score,TIDY-app+A-hydrogen:low,gemini-4-hydrogen,B,Baroque Flourishes & Arpeggiated Piano,5,4,yes,finally something with some genuine interest in certain parts. Still needs parts to flow more independently but it's better,0,42,218,0.42,182,0.99
+outputs/T1-P2__TIDY-strict-then-A-hydrogen-low__A.musicxml,T1-P2,Whole score,TIDY-strict+A-hydrogen:low,gemini-4-hydrogen,A,Flowing Baroque thirds and eighth-note continuo,4,4,yes,"this has some interesting sounds in it, so although rhythmically it's a bit ploddy it sounds quite nice",0,54,176,0.27,92,0.65
+outputs/T1-P2__TIDY-strict-then-A-hydrogen-low__B.musicxml,T1-P2,Whole score,TIDY-strict+A-hydrogen:low,gemini-4-hydrogen,B,Baroque Flourishes and Alberti Bass,3,2,unsure,piano is fast but not particularly interesting,0,74,204,0.37,182,0.99
+outputs/T1-P2__TIDY-app-then-A-neon-medium__A.musicxml,T1-P2,Whole score,TIDY-app+A-neon:medium,gemini-4-neon,A,Baroque Concertato Duet & Figured Piano,4,3,yes,,0,14,234,0.56,182,0.99
+outputs/T1-P2__TIDY-app-then-A-neon-medium__B.musicxml,T1-P2,Whole score,TIDY-app+A-neon:medium,gemini-4-neon,B,Baroque Concertato with Runs in Thirds,5,4,yes,sounds a bit more musical and a bit more interesting generally,0,10,175,0.77,182,0.99
+outputs/T1-P2__TIDY-strict-then-A-neon-medium__A.musicxml,T1-P2,Whole score,TIDY-strict+A-neon:medium,gemini-4-neon,A,Baroque Concertato — Antiphonal Runs in Thirds,4,4,yes,,0,31,214,0.64,172,0.98

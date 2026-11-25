@@ -1,0 +1,80 @@
+{
+  "id": "texture.change-of-texture",
+  "version": 1,
+  "name": "Changing texture for contrast",
+  "category": "texture",
+  "summary": "Moving between thin and thick, chordal and imitative, solo and tutti to give sections their own character.",
+  "description": "Texture is how many parts are sounding and how they relate to each other (one line, melody with accompaniment, block chords, imitative lines). Switching texture is a way to mark a new section, a climax or a contrast without changing the notes much. A common pattern is a thin or unison opening that thickens into harmony, imitative entries that settle into a chorale, or a solo against a quiet chord.",
+  "whenToUse": "When a long passage keeps the same texture, or when a new section needs its own character.",
+  "howToApply": [
+    "List the textures you will use (solo, melody and chords, imitation, block chords).",
+    "Assign one to each section and change at the boundary.",
+    "Add or remove parts gradually when you want a smooth change, and abruptly for a surprise.",
+    "Match the dynamics to the density: more parts usually mean louder.",
+    "Return to the opening texture at the end for a sense of closure."
+  ],
+  "impact": "Variety and structure: new texture signals that something has changed.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "One voice, then two, then chords",
+      "kind": "good",
+      "notation": "S: E5q F5q G5q E5q G5h G5h\nA: Rh Rh C5q D5q E5q C5q\nT: Rw G4h G4h\nB: Rw C3h C3h",
+      "commentary": "The soprano is alone, the alto joins in imitation, then the tenor and bass arrive to complete the chord.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "common-practice",
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "rhythm.layering"
+  ],
+  "related": [
+    "texture.unison-to-harmony",
+    "form.transition",
+    "form.binary-and-ternary"
+  ],
+  "tags": [
+    "texture",
+    "contrast",
+    "homophony",
+    "polyphony",
+    "thin-thick"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

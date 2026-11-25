@@ -1,0 +1,77 @@
+{
+  "id": "rhythm.complementary-rhythm",
+  "version": 1,
+  "name": "Interlocking (complementary) rhythm",
+  "category": "rhythm",
+  "summary": "Two parts alternate so that one moves while the other rests, and together they form a continuous line.",
+  "description": "In an interlocking texture a rhythmic pattern is shared between parts: one plays on the beat and another between the beats, or one plays a figure and the other fills the gap. Heard together there is constant motion; heard separately each part is sparse. Hocket (a melody split between voices note by note) and dovetailed entries are extreme forms. It gives energy without any single part being busy.",
+  "whenToUse": "When you want a driving or playful texture, or when two parts risk doing the same thing and need distinct roles.",
+  "howToApply": [
+    "Choose a short repeating figure and divide it between two parts.",
+    "Put one part on the beat and the other off the beat, so the gaps of one are filled by the other.",
+    "Keep the pitches harmonically supported so the combined line outlines the chord.",
+    "Let the interlock thin out or merge into a unison at the cadence.",
+    "Keep other parts simple so the interlock is audible."
+  ],
+  "impact": "Drive and playfulness: a pulse that seems to bounce between the parts.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Alto and tenor alternate on the off-beats",
+      "kind": "good",
+      "notation": "S: G5w\nA: Rq E5q Rq E5q\nT: C5q Rq D5q Rq\nB: C3w",
+      "commentary": "The alto and tenor fill each other's rests over a held soprano and bass.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "rhythm.layering",
+    "rhythm.syncopation"
+  ],
+  "related": [
+    "texture.call-and-response",
+    "texture.antiphonal-writing"
+  ],
+  "tags": [
+    "interlocking",
+    "hocket",
+    "dovetail"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

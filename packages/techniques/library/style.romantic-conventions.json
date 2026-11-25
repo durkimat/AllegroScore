@@ -1,0 +1,77 @@
+{
+  "id": "style.romantic-conventions",
+  "version": 1,
+  "name": "Romantic style conventions",
+  "category": "style",
+  "summary": "Long expressive melodies, rich chromatic harmony, wide dynamics and flexible rhythm.",
+  "description": "Romantic writing stretches the classical framework: melodies are longer and more lyrical, harmony borrows freely from other keys and uses chromatic chords for colour, textures are fuller (arpeggiated accompaniments, doubled lines, inner voices that move), and the dynamic range is wide. Rubato and flexible phrase lengths are common, and climaxes are long and carefully prepared. Rules are bent for colour rather than broken carelessly.",
+  "whenToUse": "When asked to write or edit in a romantic style.",
+  "howToApply": [
+    "Write a long singing melody with a high point late in the phrase.",
+    "Use chromatic chords (borrowed chords, secondary dominants, chromatic mediants) for colour.",
+    "Accompany with flowing arpeggios or rich inner voices.",
+    "Build slow, long climaxes with gradual dynamics.",
+    "Use extensions and delayed resolutions to increase longing."
+  ],
+  "impact": "Yearning and richness: music that sounds personal and emotional.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "A long line with a colour chord",
+      "kind": "good",
+      "notation": "S: E5h G5h A5h G5h\nA: C5w C5w\nT: G4w E4w\nB: C3h B2h D3h G2h",
+      "commentary": "A lyrical rise and fall over a stepwise bass, ending on a half-cadence colour.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.borrowed-chord",
+    "harmony.seventh-chords"
+  ],
+  "related": [
+    "harmony.chromatic-mediant",
+    "rhythm.cross-rhythm",
+    "form.climax-and-dynamics"
+  ],
+  "tags": [
+    "romantic",
+    "style",
+    "chromatic",
+    "expressive"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}
