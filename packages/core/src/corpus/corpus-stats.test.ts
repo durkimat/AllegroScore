@@ -3,7 +3,7 @@
  *   CORPUS_DIR=/tmp/lieder/mscx npx vitest run packages/core/src/corpus/corpus-stats.test.ts
  * Writes docs/coverage/corpus-gap-report.md and .json. The songs are read for statistics only; nothing from them is kept.
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, it } from 'vitest';
 import { createSequentialIds, parseMusicXml } from '../index';
 import { averageFeatures, eventsFromScore, pieceFeatures, readMscx } from './index';

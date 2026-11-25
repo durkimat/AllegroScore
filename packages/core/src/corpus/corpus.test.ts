@@ -3,7 +3,7 @@ import { applyCommand, applyNotation, createScore, createSequentialIds } from '.
 import { eventsFromScore, pieceFeatures, readMscx } from './index';
 
 function score(notation: string) {
-  let s = createScore({ parts: [{ id: 'S', name: 'S', clefs: ['treble'] as never, sound: 'voice' }, { id: 'P', name: 'Piano', clefs: ['treble', 'bass'] as never, sound: 'piano' }], measures: 1 }, createSequentialIds());
+  const s = createScore({ parts: [{ id: 'S', name: 'S', clefs: ['treble'] as never, sound: 'voice' }, { id: 'P', name: 'Piano', clefs: ['treble', 'bass'] as never, sound: 'piano' }], measures: 1 }, createSequentialIds());
   const r = applyNotation(s, `#allegro 0.2\nm1\n${notation}`, { nextId: createSequentialIds(100), range: { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'S', staff: 0 }, { part: 'P', staff: 0 }, { part: 'P', staff: 1 }] } });
   expect(r.errors).toEqual([]);
   return applyCommand(s, { type: 'batch', commands: r.commands });
