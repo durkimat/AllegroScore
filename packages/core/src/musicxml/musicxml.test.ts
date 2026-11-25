@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   MusicXmlImportError, applyCommand, createScore, createSequentialIds, dur, makeEvent, parseMusicXml, parsePitch, validateScore,
-  voiceKey, writeMusicXml, locateEvent,
+  voiceKey, writeMusicXml, locateEvent, eventTicks,
 } from '../index';
 import type { Score } from '../index';
 
@@ -142,5 +142,17 @@ describe('MusicXML import of external files', () => {
     const { score } = parseMusicXml(xml, createSequentialIds());
     const ids = Object.values(score.measures[0]!.voices)[0]!.map((e) => e.id);
     expect(new Set(ids).size).toBe(2);
+  });
+});
+
+describe('rests that are not one note value', () => {
+  it('imports a whole-bar rest in 5/4 as rests that add up to the bar, with a warning', () => {
+    const xml = `<?xml version="1.0"?><score-partwise version="3.1"><part-list><score-part id="P1"><part-name>Voice</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>6</divisions><key><fifths>0</fifths></key><time><beats>5</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes><note><rest measure="yes"/><duration>30</duration></note></measure></part></score-partwise>`;
+    const r = parseMusicXml(xml, createSequentialIds(1));
+    const events = Object.values(r.score.measures[0]!.voices)[0]!;
+    expect(events.length).toBeGreaterThan(1);
+    expect(events.every((e) => e.pitches.length === 0)).toBe(true);
+    expect(events.reduce((a, e) => a + eventTicks(e), 0)).toBe(5 * 960);
+    expect(r.warnings.some((w) => w.code === 'split-rest')).toBe(true);
   });
 });

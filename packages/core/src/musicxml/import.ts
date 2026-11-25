@@ -320,6 +320,25 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
         }
         const writtenTicks = tuplet ? (ticks * tuplet.actual) / tuplet.normal : ticks;
         const duration = graceEl ? { base: graceBase!, dots: Math.min(2, childrenNamed(el, 'dot').length) as Dots } : TICKS_TO_DURATION.get(writtenTicks);
+        if (!duration && !pitch && !tuplet && !graceEl && Number.isFinite(ticks) && ticks > 0) {
+          // A rest that is not one note value (a whole-bar rest in 5/4, say) becomes the fewest plain rests that add up to it.
+          const sizes = [...TICKS_TO_DURATION.keys()].sort((x, y) => y - x);
+          let left = ticks;
+          const pieces: Duration[] = [];
+          while (left > 0) {
+            const size = sizes.find((x) => x <= left);
+            if (size === undefined) throw new MusicXmlImportError(`Unsupported duration ${rawDuration}/${divisions} quarter notes (part ${partId}, measure ${measureNo})`);
+            pieces.push(TICKS_TO_DURATION.get(size)!);
+            left -= size;
+          }
+          for (const piece of pieces) {
+            const rest: ScoreEvent = { id: takeId(undefined, 'rest'), duration: piece, pitches: [], tieToNext: false, lyrics: {} };
+            (target.voices[key] ??= []).push(rest);
+            lastByVoice.set(key, rest);
+          }
+          warnOnce('split-rest', 'A rest that is not one plain note value was split into several rests', partId, measureNo);
+          continue;
+        }
         if (!Number.isFinite(ticks) || !duration) {
           throw new MusicXmlImportError(`Unsupported duration ${rawDuration}/${divisions} quarter notes (part ${partId}, measure ${measureNo})`);
         }
