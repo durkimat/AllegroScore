@@ -22,10 +22,15 @@ export interface NoteEvent {
   /** The second or later note of a tie: not a new attack. */
   tiedFromPrev: boolean;
   grace: boolean;
+  /** Spelled pitch names (such as `Eb4`) when the source gives the spelling, in the same order as `pitches`. */
+  names?: string[];
 }
 
 export interface EventPiece {
   events: NoteEvent[];
+  /** Key (sharps positive, flats negative) and time signature at the start, when the source gives them. */
+  keyFifths?: number;
+  time?: { beats: number; beatType: number };
   /** Length of each bar in ticks. */
   barLengths: number[];
   /** Ticks at which each bar starts. */
