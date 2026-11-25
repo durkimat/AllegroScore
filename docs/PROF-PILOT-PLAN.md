@@ -1,0 +1,49 @@
+# Pilot plan v2: does a structured brief make Prof's music better? (2026-11-25, agreed in outline with the project owner)
+
+## Why a new plan
+The first two rounds (59 pieces, then 26 more) showed three things: the starting piece was heard so often that familiarity may have lifted the ratings; the same method (a bare model, no brief) scored 1.8 in round one and 3.8 in round two, so rater drift and run-to-run variation are as big as any effect we are testing; and rule errors did not predict the ratings. The new plan fixes the measuring before it changes the method. Nothing here has been run yet.
+
+## Starting points
+- **Greensleeves** (modal, minor, 6/8), **Ode to Joy** (classical, stepwise major), **Habanera** (chromatic descending minor, dance rhythm), **Dies irae** (unmetered plainchant, modal, no harmony given), **Brahms's Lullaby** (lyrical, triple time). All public domain. Words: the traditional text, or "ah" (Latin for the chant).
+- **Needed before the pilot:** each melody entered from a source that has been checked (the melodies were not typed from memory, to avoid a wrong note in a tune the listener knows well). Public-domain scores (IMSLP, or the music21 corpus) are the likely sources; the owner knows Greensleeves best and can check it.
+- The old demo (plain block chords) stays as one start among several, and a short chord progression with no tune as another.
+- **Gate before any rating:** the original melody must come back unchanged. A method that alters it fails automatically.
+
+## Conditions (each aimed at one question)
+1. **Bare:** the model asked directly with the request.
+2. **Prof as shipped:** library, rule checks, one retry.
+3. **Short brief:** three or four named techniques and the rhythm plan (the shortest brief that beat the control last time).
+4. **Tune-aware brief:** the engine reads the melody (`melodyProfile`, `suggestStyles`), proposes a style and the techniques that suit it, and builds the brief from them.
+5. **Draft then revise:** the model writes a first version; the engine reports texture notes (`textureNotes`) and rule errors; the model revises. Tests Prof as a second pass.
+Dropped: the longer briefs (rules, engine facts) and the model-written brief, which scored below the control.
+
+## Style
+For each tune the pilot compares no style given, Prof's top suggested style, and the other two suggestions (`docs/STYLE-SELECTION.md`), so we learn whether a melody-aware style helps and which style listeners prefer.
+
+## Measuring
+- **Ratings** 1 to 5 for interest and musicality, plus keep or not, **and pairwise choices** ("which would you rather hear again?"), which drift far less.
+- **Anchors in every session:** a floor (the plain starting piece) and a gold standard (a Bach chorale harmonisation of a tune, from the CC0 corpus, or another well-regarded arrangement), so the scale can be calibrated each time.
+- **Hidden repeats:** two or three pieces played twice without saying so, to measure how much a listener disagrees with themselves.
+- **Blind and shuffled:** method, model and brief hidden until after rating; order randomised; about 20 pieces per sitting; a second listener if possible.
+- **Engine measures**, fixed in advance: tuplet use, ties, piano independence from the voices (`rhythmFacts`, `pieceFeatures`), rhythm spread, harmonic variety, with rule errors as a secondary figure only. The comparison with real music is `docs/coverage/corpus-gap-report.md`.
+
+## Decision rule (set now)
+A condition counts as better only if it wins on average over at least three runs per tune by more than the anchor and repeat noise.
+
+## Size and cost
+- **Pilot:** two tunes, four conditions, two runs each: 16 runs, about 40 requests, roughly 1.2 million tokens (about 30,000 per request for neon at medium thinking).
+- **Full version:** four tunes, three runs: about three times that. Only if the pilot shows a signal.
+- A per-run cap on requests and tokens is set in the harness (`QUALITY_MAX_REQUESTS`, `QUALITY_MAX_TOTAL_TOKENS`) and the key is never printed.
+
+## What is ready
+- Sound: a General MIDI sound bank (MuseScore General through SpessaSynth) so listening is not held back by the old synthesiser. Not yet heard by the owner.
+- A library of 209 techniques covering every topic in four curricula, checked in part against Open Music Theory and Rubin's text (`docs/CURRICULUM-COVERAGE.md`).
+- Retrieval measured honestly (`docs/RETRIEVAL-QUALITY.md`): 46% right first and 67% in the top three on fresh wording, so condition 4 should not rely on word matching alone.
+- Engine facts: rhythm, texture notes, the melody profile, and a check of the chord detector against human analyses (65% root agreement, a baseline to improve).
+- Brief builder, benchmark harness with blind review and repeat runs.
+
+## What is not ready
+- The melodies, entered from checked sources.
+- Pairwise comparison, anchors and hidden repeats in the review screen.
+- Model-assisted retrieval (the word ranker proposes candidates and the model picks), which should be measured on the fresh set first.
+- A tune-aware brief (condition 4) and a revise loop (condition 5) in the harness.
