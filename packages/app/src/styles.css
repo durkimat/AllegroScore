@@ -309,3 +309,4 @@ header.compact .title { display: none; }
 .bm-dot.rated { background: #d9f2dd; border-color: #8fd19e; }
 .bm-dot.current { outline: 3px solid var(--accent); outline-offset: 1px; font-weight: 700; }
 .bm-options { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.bm-brief { white-space: pre-wrap; font-size: 0.8rem; max-height: 14rem; overflow: auto; background: rgba(127,127,127,0.12); padding: 0.5rem; border-radius: 4px; }

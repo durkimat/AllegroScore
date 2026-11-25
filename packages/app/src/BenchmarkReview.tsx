@@ -215,6 +215,7 @@ export function BenchmarkReview({ model, onClose, onBack }: { model: AppModel; o
             <div className="muted">{cur.condition} · {cur.model ?? 'Claude, by hand'}</div>
             <div className="muted">{cur.method}</div>
             {cur.explanation && <div>{cur.explanation}</div>}
+            {cur.brief && <details data-testid="bm-brief"><summary>The brief the model was given</summary><pre className="bm-brief">{cur.brief}</pre></details>}
             <div className="muted">Rule errors {cur.metrics.ruleErrors}, warnings {cur.metrics.ruleWarnings} · sung notes {cur.metrics.sungNotes} ({pct(cur.metrics.sungShortShare)} short) · piano notes {cur.metrics.pianoNotes} ({pct(cur.metrics.pianoShortShare)} short)</div>
           </>
         ) : <div className="muted">Method and model hidden until you save a rating.</div>}

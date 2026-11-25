@@ -50,4 +50,8 @@ describe('progress', () => {
     expect(percent(59, 59)).toBe(100);
     expect(percent(0, 0)).toBe(0);
   });
+  it('puts pieces made with a brief in their own group', () => {
+    expect(groupOf({ task: 'T1', promptId: 'P1', condition: 'F2-neon:medium' })).toBe('T1-P1 briefs');
+    expect(groupOf({ task: 'T1', promptId: 'P1', condition: 'B-neon:medium' })).toBe('T1-P1');
+  });
 });

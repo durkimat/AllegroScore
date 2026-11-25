@@ -15,6 +15,7 @@ const byTask = [...new Set(runs.map((e) => `${e.task}-${e.promptId}`))].sort();
 const METHODS = {
   A: 'Prof as shipped: the theory library, the rule checks, one retry, and options that still break a rule are dropped.',
   B: 'The same model asked bare: no library, no analysis, no checks. Only the notation has to parse and each bar has to add up; rule problems are counted, nothing is dropped.',
+  F: 'The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request. F0 no brief, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found in the score, FA a brief the model wrote itself. The exact brief is stored with each piece and shown in the app after rating.',
   T: 'The rules engine alone tidied the starting score (no AI): it moved the notes involved in rule errors a step or two where that left fewer errors. "TIDY-app" uses the app\'s rules (a long unison or octave doubling is a warning); "TIDY-strict" counts doubling as parallel octaves, the harshest reading, which breaks up doubled lines to clear them.',
   D: 'Hand-written by Claude (no model service used). Claude chose the soprano melody, chords, texture, dynamics and piano; the library harmoniser wrote alto, tenor and bass under those chords; Claude wrote bar 8. See reference/ for the notation.',
 };

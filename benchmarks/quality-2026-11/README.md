@@ -1,6 +1,6 @@
 # Quality benchmark: is Prof's music actually better?
 
-Generated from `manifest.json` on 2026-11-24. Everything here can be opened in AllegroScore (Open) to look at and listen to. File names say what each one is: `<task>-<prompt>__<method>-<model>[-<effort>]__<option>.musicxml`.
+Generated from `manifest.json` on 2026-11-25. Everything here can be opened in AllegroScore (Open) to look at and listen to. File names say what each one is: `<task>-<prompt>__<method>-<model>[-<effort>]__<option>.musicxml`.
 
 ## Starting points
 
@@ -22,6 +22,7 @@ Generated from `manifest.json` on 2026-11-24. Everything here can be opened in A
 
 - **A**: Prof as shipped: the theory library, the rule checks, one retry, and options that still break a rule are dropped.
 - **B**: The same model asked bare: no library, no analysis, no checks. Only the notation has to parse and each bar has to add up; rule problems are counted, nothing is dropped.
+- **F**: The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request. F0 no brief, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found in the score, FA a brief the model wrote itself. The exact brief is stored with each piece and shown in the app after rating.
 - **T**: The rules engine alone tidied the starting score (no AI): it moved the notes involved in rule errors a step or two where that left fewer errors. "TIDY-app" uses the app's rules (a long unison or octave doubling is a warning); "TIDY-strict" counts doubling as parallel octaves, the harshest reading, which breaks up doubled lines to clear them.
 - **D**: Hand-written by Claude (no model service used). Claude chose the soprano melody, chords, texture, dynamics and piano; the library harmoniser wrote alto, tenor and bass under those chords; Claude wrote bar 8. See reference/ for the notation.
 - **TIDY-...+A-...**: the starting score is tidied by the engine first (see T), then Prof as shipped (A) is asked the same request about the tidied score. This tests whether fixing the rule errors first makes Prof's results better.
@@ -67,6 +68,17 @@ Starting point: The demo "Gloria (draft)": 8 bars in D major, 8 vocal parts and 
 | `T1-P1__TIDY-strict-then-A-neon-medium__A.musicxml` | TIDY-strict+A-neon:medium | gemini-4-neon | A Refined Homophony & Gradual Swell | 0 | 0 | 2 | 92 | 0% | 32 | 0% | 23/0 | 50,279 | 348 |
 | `T1-P1__TIDY-strict-then-A-neon-medium__B.musicxml` | TIDY-strict+A-neon:medium | gemini-4-neon | B Antiphonal Double Choir | 0 | 0 | 9 | 83 | 4% | 62 | 0% | 27/0 | 50,279 | 348 |
 | `T1-P1__TIDY-strict-then-A-neon-medium__C.musicxml` | TIDY-strict+A-neon:medium | gemini-4-neon | C Lyrical Suspensions & Flowing Arpeggios | 0 | 0 | 1 | 94 | 0% | 77 | 78% | 23/0 | 50,279 | 348 |
+| `T1-P1__F0-neon-medium-run1__A.musicxml` | F0-neon:medium | gemini-4-neon | A Lyrical Homophony & Flowing Piano | 26 | 49 | 12 | 146 | 11% | 74 | 76% | 45/0 | 22,980 | 137 |
+| `T1-P1__F0-neon-medium-run1__B.musicxml` | F0-neon:medium | gemini-4-neon | B Antiphonal Upper vs. Lower Voices | 15 | 32 | 8 | 132 | 9% | 32 | 0% | 32/0 | 22,980 | 137 |
+| `T1-P1__F0-neon-medium-run1__C.musicxml` | F0-neon:medium | gemini-4-neon | C Imitative Entries & Joyful Rhythm | 41 | 41 | 9 | 184 | 17% | 60 | 0% | 27/0 | 22,980 | 137 |
+| `T1-P1__F1-neon-medium-run1__A.musicxml` | F1-neon:medium | gemini-4-neon | A Staggered Build to Bar 6 Climax | 28 | 35 | 40 | 151 | 9% | 68 | 47% | 36/0 | 43,611 | 223 |
+| `T1-P1__F1-neon-medium-run1__B.musicxml` | F1-neon:medium | gemini-4-neon | B Staggered Imitative Build to a Climax | 25 | 25 | 26 | 152 | 9% | 56 | 29% | 32/0 | 43,611 | 223 |
+| `T1-P1__F2-neon-medium-run1__A.musicxml` | F2-neon:medium | gemini-4-neon | A Staggered Chorale with Passing Melismas | 20 | 23 | 29 | 166 | 36% | 60 | 40% | 28/0 | 26,637 | 170 |
+| `T1-P1__F2-neon-medium-run1__B.musicxml` | F2-neon:medium | gemini-4-neon | B Imitative Entries and Antiphonal Dialogue | 23 | 27 | 37 | 168 | 46% | 57 | 18% | 36/0 | 26,637 | 170 |
+| `T1-P1__F3-neon-medium-run1__A.musicxml` | F3-neon:medium | gemini-4-neon | A Staggered entry, passing decoration, and climax | 15 | 18 | 20 | 169 | 43% | 58 | 34% | 45/0 | 55,719 | 302 |
+| `T1-P1__F3-neon-medium-run1__B.musicxml` | F3-neon:medium | gemini-4-neon | B Staggered Build, Passing Decoration, and Climax | 19 | 19 | 14 | 166 | 45% | 48 | 8% | 69/0 | 55,719 | 302 |
+| `T1-P1__F4-neon-medium-run1__A.musicxml` | F4-neon:medium | gemini-4-neon | A Rising Choral Arch | 15 | 15 | 25 | 156 | 27% | 51 | 16% | 46/0 | 45,931 | 336 |
+| `T1-P1__F4-neon-medium-run1__B.musicxml` | F4-neon:medium | gemini-4-neon | B Imitative Gloria | 15 | 15 | 22 | 144 | 25% | 71 | 68% | 46/0 | 45,931 | 336 |
 
 - A-hydrogen:low: Right now the choir moves in rigid half-note block chords with several large leaps and unresolved leading tones (such as C#5 jumping to F#5 in bar 2 and bar 8). Here are three ways to make the line more expressive and singable.
 - A-neon:medium: Right now all eight choir parts move together in half-note block chords, which creates continuous parallel octaves and fifths, tripled leading tones (C#) that leap instead of resolving, awkward tritone leaps in the sopranos and altos, and a very low Bass 2 line. Here are three ways to open up the te
@@ -76,6 +88,11 @@ Starting point: The demo "Gloria (draft)": 8 bars in D major, 8 vocal parts and 
 - TIDY-strict+A-hydrogen:low: 2 option(s) dropped: Smooth Voice Leading & Dynamic Arch: 11 problems (other); Flowing Arpeggios & Expressive Rhythm: 10 problems (parallel fifths, parallel octaves) | The current setting uses half notes throughout every voice and the piano, which makes the phrasing feel static, and there are a few awkward leaps (such as Soprano 1's tritone leap in bar 4 and Alto 2's 9-semitone leap in bar 1) as well as unresolved leading tones. Here are two options: one that smoo
 - TIDY-app+A-neon:medium: The original eight-part block chords lock the voices into constant parallel fifths and octaves, double the leading tone (C#) across multiple parts, and include awkward tritone leaps (G5 to C#5) and very low bass notes (D2–E2). Below are three options that clear up the voice leading, give the choir s
 - TIDY-strict+A-neon:medium: Right now the passage moves in unrelenting half-note block chords with several awkward leaps (such as the soprano's G5–C#5 tritones), doubled and unresolved leading tones, and harmonic clashes between the choir and piano. Below are three ways to make it more singable and expressive: a refined homoph
+- F0-neon:medium: Right now all eight voices and the piano move together in uniform half-note block chords with parallel leaps, no dynamic shaping, and a very low D2 in Bass 2. Adding smoother voice leading, rhythmic variety, a clearer 4+4 phrase shape, and contrasting choral textures will make the setting far more e
+- F1-neon:medium: Right now all eight vocal parts and the piano move together in identical half-note block chords, which flattens the phrasing and leaves the upper lines leaping awkwardly. Below are two contrasting ways to open up the texture, give the voices independent roles, and shape a clear rise to a single clim
+- F2-neon:medium: Right now all eight voices move together in identical half-note blocks from bar 1 to bar 8, which flattens the phrasing and hides the beauty of the choir. Both options below keep your D-major harmony and Latin text intact while building a clear arch: staggered entries from the basses up in bars 1–2,
+- F3-neon:medium: Right now all eight voices move together in uniform half-note chords, which flattens the phrasing and leaves no room for contrast or climax. Here are two contrasting ways to open up the texture: both build from the basses upward in bars 1–2, pass flowing decoration from pair to pair across bars 3–6 
+- F4-neon:medium: Right now all eight voices move together in uniform half-note block chords, which hides the text and keeps the texture flat. Both options below break up that blockiness by building the choir in from the basses, passing melodic motion between pairs of voices with rests for breathing room, acceleratin
 
 ### T1-P2: Whole score
 
@@ -157,7 +174,7 @@ Starting point: Soprano 1 bars 1-4 of the demo "Gloria (draft)" only (melody wit
 
 ## Cost of the model runs
 
-Requests 39, sent 173,476 tokens, visible replies 106,544, hidden thinking 569,555, total 849,575. (An earlier attempt before the harness handled thinking and long waits used 2 more requests that returned nothing.) The API key cannot read spend: check the provider's usage page for money.
+Requests 70, sent 246,764 tokens, visible replies 169,900, hidden thinking 815,002, total 1,231,666. (An earlier attempt before the harness handled thinking and long waits used 2 more requests that returned nothing.) The API key cannot read spend: check the provider's usage page for money.
 
 ## Rating them
 

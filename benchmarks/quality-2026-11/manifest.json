@@ -44,7 +44,7 @@
         "optionsOffered": 3,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Bar 4 ends on the leading tone C#5 (\"De-\"), so bar 5 should resolve up by step to D5 (\"-o\") before continuing the phrase. Here are three ways to complete bars 5–8 with a clear cadence."
+        "note": "Bar 4 ends on the leading tone C#5 (\"De-\"), so bar 5 should resolve up by step to D5 (\"-o\") before continuing the phrase. Here are three ways to complete bars 5\u20138 with a clear cadence."
       },
       "at": "2026-11-24T18:01:37.202Z"
     },
@@ -91,7 +91,7 @@
         "optionsOffered": 3,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Bar 4 ends on the leading tone C#5 (\"De-\"), so bar 5 should resolve up by step to D5 (\"-o\") before continuing the phrase. Here are three ways to complete bars 5–8 with a clear cadence."
+        "note": "Bar 4 ends on the leading tone C#5 (\"De-\"), so bar 5 should resolve up by step to D5 (\"-o\") before continuing the phrase. Here are three ways to complete bars 5\u20138 with a clear cadence."
       },
       "at": "2026-11-24T18:01:37.202Z"
     },
@@ -136,7 +136,7 @@
         "optionsOffered": 3,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Bar 4 ends on the leading tone C#5 (\"De-\"), so bar 5 should resolve up by step to D5 (\"-o\") before continuing the phrase. Here are three ways to complete bars 5–8 with a clear cadence."
+        "note": "Bar 4 ends on the leading tone C#5 (\"De-\"), so bar 5 should resolve up by step to D5 (\"-o\") before continuing the phrase. Here are three ways to complete bars 5\u20138 with a clear cadence."
       },
       "at": "2026-11-24T18:01:37.203Z"
     },
@@ -153,7 +153,7 @@
       "model": "gemini-4-neon",
       "option": "A",
       "title": "Calm stepwise arch to a tonic cadence",
-      "explanation": "After resolving C#5 to D5 on '-o', the line rises purely by step to a single high point on A5 ('-sis') and descends smoothly back to D5 for a clear authentic cadence. Keeping mostly half and quarter notes preserves the dignified choral pulse of bars 3–4.",
+      "explanation": "After resolving C#5 to D5 on '-o', the line rises purely by step to a single high point on A5 ('-sis') and descends smoothly back to D5 for a clear authentic cadence. Keeping mostly half and quarter notes preserves the dignified choral pulse of bars 3\u20134.",
       "techniques": [
         "melody.stepwise-contour"
       ],
@@ -183,7 +183,7 @@
         "optionsOffered": 3,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Bar 4 ends on the leading tone C#5 ('De-') after a downward tritone leap from G5, so bar 5 needs to resolve up to D5 ('-o') to complete both the word and the leading-tone pull. From there, here are three ways to shape bars 5–8: a calm stepwise arch closing on the tonic, a more dramatic line ending on a half cadence, and a livelier melismatic continuation."
+        "note": "Bar 4 ends on the leading tone C#5 ('De-') after a downward tritone leap from G5, so bar 5 needs to resolve up to D5 ('-o') to complete both the word and the leading-tone pull. From there, here are three ways to shape bars 5\u20138: a calm stepwise arch closing on the tonic, a more dramatic line ending on a half cadence, and a livelier melismatic continuation."
       },
       "at": "2026-11-24T18:02:45.039Z"
     },
@@ -231,7 +231,7 @@
         "optionsOffered": 3,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Bar 4 ends on the leading tone C#5 ('De-') after a downward tritone leap from G5, so bar 5 needs to resolve up to D5 ('-o') to complete both the word and the leading-tone pull. From there, here are three ways to shape bars 5–8: a calm stepwise arch closing on the tonic, a more dramatic line ending on a half cadence, and a livelier melismatic continuation."
+        "note": "Bar 4 ends on the leading tone C#5 ('De-') after a downward tritone leap from G5, so bar 5 needs to resolve up to D5 ('-o') to complete both the word and the leading-tone pull. From there, here are three ways to shape bars 5\u20138: a calm stepwise arch closing on the tonic, a more dramatic line ending on a half cadence, and a livelier melismatic continuation."
       },
       "at": "2026-11-24T18:02:45.040Z"
     },
@@ -278,7 +278,7 @@
         "optionsOffered": 3,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Bar 4 ends on the leading tone C#5 ('De-') after a downward tritone leap from G5, so bar 5 needs to resolve up to D5 ('-o') to complete both the word and the leading-tone pull. From there, here are three ways to shape bars 5–8: a calm stepwise arch closing on the tonic, a more dramatic line ending on a half cadence, and a livelier melismatic continuation."
+        "note": "Bar 4 ends on the leading tone C#5 ('De-') after a downward tritone leap from G5, so bar 5 needs to resolve up to D5 ('-o') to complete both the word and the leading-tone pull. From there, here are three ways to shape bars 5\u20138: a calm stepwise arch closing on the tonic, a more dramatic line ending on a half cadence, and a livelier melismatic continuation."
       },
       "at": "2026-11-24T18:02:45.040Z"
     },
@@ -1179,7 +1179,7 @@
         "optionsOffered": 2,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Your original Gloria has a sturdy D-major progression, but the block half-notes and unison/octave doublings across all eight voices hold back the Baroque sparkle and create parallel octaves and unresolved leading tones (C# jumping away from D). Here are two Baroque makeovers packed with written-out ornaments, florid vocal runs in parallel thirds, and an active harpsichord-style piano accompaniment—all with clean voice-leading."
+        "note": "Your original Gloria has a sturdy D-major progression, but the block half-notes and unison/octave doublings across all eight voices hold back the Baroque sparkle and create parallel octaves and unresolved leading tones (C# jumping away from D). Here are two Baroque makeovers packed with written-out ornaments, florid vocal runs in parallel thirds, and an active harpsichord-style piano accompaniment\u2014all with clean voice-leading."
       },
       "at": "2026-11-24T18:34:49.953Z"
     },
@@ -1228,7 +1228,7 @@
         "optionsOffered": 2,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Your original Gloria has a sturdy D-major progression, but the block half-notes and unison/octave doublings across all eight voices hold back the Baroque sparkle and create parallel octaves and unresolved leading tones (C# jumping away from D). Here are two Baroque makeovers packed with written-out ornaments, florid vocal runs in parallel thirds, and an active harpsichord-style piano accompaniment—all with clean voice-leading."
+        "note": "Your original Gloria has a sturdy D-major progression, but the block half-notes and unison/octave doublings across all eight voices hold back the Baroque sparkle and create parallel octaves and unresolved leading tones (C# jumping away from D). Here are two Baroque makeovers packed with written-out ornaments, florid vocal runs in parallel thirds, and an active harpsichord-style piano accompaniment\u2014all with clean voice-leading."
       },
       "at": "2026-11-24T18:34:49.954Z"
     },
@@ -1245,7 +1245,7 @@
       "model": "gemini-4-neon",
       "option": "A",
       "title": "Vivaldi Concertato: Parallel-Thirds Coloratura & Driving Continuo",
-      "explanation": "My own idea: S1 and S2 carry joyous Baroque 16th-note melismas and written-out cadential trills in parallel thirds (bars 1–8), while A1/A2 (bars 2 and 5) and T1/T2 (bar 3) answer with their own runs in thirds. The piano is transformed into a sparkling 16th-note concertato figuration in the right hand over an octave-leaping walking basso continuo in the left.",
+      "explanation": "My own idea: S1 and S2 carry joyous Baroque 16th-note melismas and written-out cadential trills in parallel thirds (bars 1\u20138), while A1/A2 (bars 2 and 5) and T1/T2 (bar 3) answer with their own runs in thirds. The piano is transformed into a sparkling 16th-note concertato figuration in the right hand over an octave-leaping walking basso continuo in the left.",
       "techniques": [],
       "file": "outputs/T1-P2__B-neon-medium__A.musicxml",
       "metrics": {
@@ -1278,7 +1278,7 @@
         "optionsOffered": 2,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Your original eight bars have a strong Baroque harmonic skeleton (I–IV–V–I–vi–ii–V7), which is ideal for festive coloratura and keyboard figuration. I've written two contrasting Baroque transformations: one in the driving, concertato style of Vivaldi's Gloria with soaring parallel-thirds runs and a 16th-note harpsichord-style piano part, and a second in a Handelian polychoral style that tosses parallel-thirds flourishes antiphonally between Choir 1 and Choir 2 over a dotted-rhythm contrapuntal keyboard."
+        "note": "Your original eight bars have a strong Baroque harmonic skeleton (I\u2013IV\u2013V\u2013I\u2013vi\u2013ii\u2013V7), which is ideal for festive coloratura and keyboard figuration. I've written two contrasting Baroque transformations: one in the driving, concertato style of Vivaldi's Gloria with soaring parallel-thirds runs and a 16th-note harpsichord-style piano part, and a second in a Handelian polychoral style that tosses parallel-thirds flourishes antiphonally between Choir 1 and Choir 2 over a dotted-rhythm contrapuntal keyboard."
       },
       "at": "2026-11-24T18:38:05.470Z"
     },
@@ -1295,7 +1295,7 @@
       "model": "gemini-4-neon",
       "option": "B",
       "title": "Handelian Polychoral Antiphony & French-Overture Keyboard",
-      "explanation": "My own idea: This uses your eight parts as a true Baroque double choir, tossing 16th-note runs in parallel thirds back and forth between Choir 1 (S1/A1) and Choir 2 (S2/A2) in bars 1–2 and 5–6, then uniting all eight voices for dramatic climaxes and written-out double trills in bars 3–4 and 7–8. The piano pairs French-overture dotted rhythms with cascading 16th-note scales in contrapuntal dialogue.",
+      "explanation": "My own idea: This uses your eight parts as a true Baroque double choir, tossing 16th-note runs in parallel thirds back and forth between Choir 1 (S1/A1) and Choir 2 (S2/A2) in bars 1\u20132 and 5\u20136, then uniting all eight voices for dramatic climaxes and written-out double trills in bars 3\u20134 and 7\u20138. The piano pairs French-overture dotted rhythms with cascading 16th-note scales in contrapuntal dialogue.",
       "techniques": [],
       "file": "outputs/T1-P2__B-neon-medium__B.musicxml",
       "metrics": {
@@ -1328,7 +1328,7 @@
         "optionsOffered": 2,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Your original eight bars have a strong Baroque harmonic skeleton (I–IV–V–I–vi–ii–V7), which is ideal for festive coloratura and keyboard figuration. I've written two contrasting Baroque transformations: one in the driving, concertato style of Vivaldi's Gloria with soaring parallel-thirds runs and a 16th-note harpsichord-style piano part, and a second in a Handelian polychoral style that tosses parallel-thirds flourishes antiphonally between Choir 1 and Choir 2 over a dotted-rhythm contrapuntal keyboard."
+        "note": "Your original eight bars have a strong Baroque harmonic skeleton (I\u2013IV\u2013V\u2013I\u2013vi\u2013ii\u2013V7), which is ideal for festive coloratura and keyboard figuration. I've written two contrasting Baroque transformations: one in the driving, concertato style of Vivaldi's Gloria with soaring parallel-thirds runs and a 16th-note harpsichord-style piano part, and a second in a Handelian polychoral style that tosses parallel-thirds flourishes antiphonally between Choir 1 and Choir 2 over a dotted-rhythm contrapuntal keyboard."
       },
       "at": "2026-11-24T18:38:05.474Z"
     },
@@ -1379,7 +1379,7 @@
         "optionsOffered": 2,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Your eight-part harmonic framework in D major follows a classic Baroque sequential progression, and the paired upper voices are already spaced in thirds, making them ideal for virtuosic division writing. Here are two distinct Baroque transformations—one built on Vivaldian concerto-grosso 16th-note runs and driving continuo, and the other on Handelian coronation rhythms, scalar tiratas, and written-out cadential trills in parallel thirds."
+        "note": "Your eight-part harmonic framework in D major follows a classic Baroque sequential progression, and the paired upper voices are already spaced in thirds, making them ideal for virtuosic division writing. Here are two distinct Baroque transformations\u2014one built on Vivaldian concerto-grosso 16th-note runs and driving continuo, and the other on Handelian coronation rhythms, scalar tiratas, and written-out cadential trills in parallel thirds."
       },
       "at": "2026-11-24T18:43:10.984Z"
     },
@@ -1431,7 +1431,7 @@
         "optionsOffered": 2,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Your eight-part harmonic framework in D major follows a classic Baroque sequential progression, and the paired upper voices are already spaced in thirds, making them ideal for virtuosic division writing. Here are two distinct Baroque transformations—one built on Vivaldian concerto-grosso 16th-note runs and driving continuo, and the other on Handelian coronation rhythms, scalar tiratas, and written-out cadential trills in parallel thirds."
+        "note": "Your eight-part harmonic framework in D major follows a classic Baroque sequential progression, and the paired upper voices are already spaced in thirds, making them ideal for virtuosic division writing. Here are two distinct Baroque transformations\u2014one built on Vivaldian concerto-grosso 16th-note runs and driving continuo, and the other on Handelian coronation rhythms, scalar tiratas, and written-out cadential trills in parallel thirds."
       },
       "at": "2026-11-24T18:43:10.988Z"
     },
@@ -1820,7 +1820,7 @@
         "optionsOffered": 2,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Your soprano line outlines bright D-major and B-minor colors with a dramatic leap down to C#5 in bar 4. Here are two contrasting full-ensemble settings—one homophonic with flowing piano arpeggios, and one antiphonal between the two choirs."
+        "note": "Your soprano line outlines bright D-major and B-minor colors with a dramatic leap down to C#5 in bar 4. Here are two contrasting full-ensemble settings\u2014one homophonic with flowing piano arpeggios, and one antiphonal between the two choirs."
       },
       "at": "2026-11-24T19:02:49.587Z"
     },
@@ -1869,7 +1869,7 @@
         "optionsOffered": 2,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Your soprano line outlines bright D-major and B-minor colors with a dramatic leap down to C#5 in bar 4. Here are two contrasting full-ensemble settings—one homophonic with flowing piano arpeggios, and one antiphonal between the two choirs."
+        "note": "Your soprano line outlines bright D-major and B-minor colors with a dramatic leap down to C#5 in bar 4. Here are two contrasting full-ensemble settings\u2014one homophonic with flowing piano arpeggios, and one antiphonal between the two choirs."
       },
       "at": "2026-11-24T19:02:49.588Z"
     },
@@ -2143,141 +2143,6 @@
       "at": "2026-11-24T23:10:54.669Z"
     },
     {
-      "id": "T1__start",
-      "task": "T1",
-      "taskTitle": "Whole score",
-      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
-      "startFile": "starts/T1__start.musicxml",
-      "promptId": "-",
-      "prompt": "",
-      "condition": "start",
-      "method": "The starting point itself",
-      "model": null,
-      "option": "-",
-      "title": "Starting point",
-      "explanation": "",
-      "techniques": [],
-      "file": "starts/T1__start.musicxml",
-      "metrics": {
-        "ruleErrors": 29,
-        "strictRuleErrors": 106,
-        "ruleWarnings": 38,
-        "byRule": {
-          "error:parallel-perfects": 29,
-          "warning:leading-tone": 6,
-          "warning:doubled-leading-tone": 15,
-          "warning:parallel-perfects": 11,
-          "warning:melodic-leap": 6
-        },
-        "sungNotes": 128,
-        "sungShortShare": 0,
-        "pianoNotes": 32,
-        "pianoShortShare": 0,
-        "distinctSungDurations": 1,
-        "dynamicsMarks": 0,
-        "ornamentMarks": 0
-      },
-      "run": {
-        "requests": 0,
-        "promptTokens": 0,
-        "completionTokens": 0,
-        "thinkingTokens": 0,
-        "seconds": 0,
-        "optionsOffered": 0,
-        "optionsDropped": 0,
-        "droppedWhy": []
-      },
-      "at": "2026-11-24T23:11:09.323Z"
-    },
-    {
-      "id": "T2__start",
-      "task": "T2",
-      "taskTitle": "Build up from one melodic line",
-      "startingPoint": "Only Soprano 1 of the demo \"Gloria (draft)\" (the 8-bar melody with its words); every other part, including the piano, is empty. Whole score selected.",
-      "startFile": "starts/T2__start.musicxml",
-      "promptId": "-",
-      "prompt": "",
-      "condition": "start",
-      "method": "The starting point itself",
-      "model": null,
-      "option": "-",
-      "title": "Starting point",
-      "explanation": "",
-      "techniques": [],
-      "file": "starts/T2__start.musicxml",
-      "metrics": {
-        "ruleErrors": 0,
-        "strictRuleErrors": 0,
-        "ruleWarnings": 4,
-        "byRule": {
-          "warning:leading-tone": 2,
-          "warning:melodic-leap": 2
-        },
-        "sungNotes": 16,
-        "sungShortShare": 0,
-        "pianoNotes": 0,
-        "pianoShortShare": 0,
-        "distinctSungDurations": 1,
-        "dynamicsMarks": 0,
-        "ornamentMarks": 0
-      },
-      "run": {
-        "requests": 0,
-        "promptTokens": 0,
-        "completionTokens": 0,
-        "thinkingTokens": 0,
-        "seconds": 0,
-        "optionsOffered": 0,
-        "optionsDropped": 0,
-        "droppedWhy": []
-      },
-      "at": "2026-11-24T23:11:09.333Z"
-    },
-    {
-      "id": "T3__start",
-      "task": "T3",
-      "taskTitle": "Continue a phrase",
-      "startingPoint": "Soprano 1 bars 1-4 of the demo \"Gloria (draft)\" only (melody with its words); bars 5-8 and every other part are empty. Soprano 1 bars 5-8 selected.",
-      "startFile": "starts/T3__start.musicxml",
-      "promptId": "-",
-      "prompt": "",
-      "condition": "start",
-      "method": "The starting point itself",
-      "model": null,
-      "option": "-",
-      "title": "Starting point",
-      "explanation": "",
-      "techniques": [],
-      "file": "starts/T3__start.musicxml",
-      "metrics": {
-        "ruleErrors": 0,
-        "strictRuleErrors": 0,
-        "ruleWarnings": 2,
-        "byRule": {
-          "warning:leading-tone": 1,
-          "warning:melodic-leap": 1
-        },
-        "sungNotes": 8,
-        "sungShortShare": 0,
-        "pianoNotes": 0,
-        "pianoShortShare": 0,
-        "distinctSungDurations": 1,
-        "dynamicsMarks": 0,
-        "ornamentMarks": 0
-      },
-      "run": {
-        "requests": 0,
-        "promptTokens": 0,
-        "completionTokens": 0,
-        "thinkingTokens": 0,
-        "seconds": 0,
-        "optionsOffered": 0,
-        "optionsDropped": 0,
-        "droppedWhy": []
-      },
-      "at": "2026-11-24T23:11:09.344Z"
-    },
-    {
       "id": "T1-P1__TIDY-app-then-A-hydrogen-low__A",
       "task": "T1",
       "taskTitle": "Whole score",
@@ -2395,7 +2260,7 @@
       "model": "gemini-4-neon",
       "option": "A",
       "title": "Clean Antiphonal Refinement",
-      "explanation": "Splits the dense eight-part doubling into a transparent double-choir dialogue—Choir I (S1, A1, T1, B1) sings 'Gloria in excelsis Deo' and Choir II (S2, A2, T2, B2) answers with 'Gloria in excelsis'—while preserving your harmonic framework. Each line moves mostly by step with recovered leaps, all parallel perfects are eliminated, and every leading tone (C#) resolves cleanly up to D.",
+      "explanation": "Splits the dense eight-part doubling into a transparent double-choir dialogue\u2014Choir I (S1, A1, T1, B1) sings 'Gloria in excelsis Deo' and Choir II (S2, A2, T2, B2) answers with 'Gloria in excelsis'\u2014while preserving your harmonic framework. Each line moves mostly by step with recovered leaps, all parallel perfects are eliminated, and every leading tone (C#) resolves cleanly up to D.",
       "techniques": [
         "voice-leading.avoid-parallel-perfects",
         "melody.stepwise-contour",
@@ -2424,7 +2289,7 @@
         "optionsOffered": 3,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "The original eight-part block chords lock the voices into constant parallel fifths and octaves, double the leading tone (C#) across multiple parts, and include awkward tritone leaps (G5 to C#5) and very low bass notes (D2–E2). Below are three options that clear up the voice leading, give the choir singable stepwise lines with proper leading-tone resolutions, and bring out the two-phrase structure of the text through antiphonal dialogue, rhythmic flow, and richer harmony."
+        "note": "The original eight-part block chords lock the voices into constant parallel fifths and octaves, double the leading tone (C#) across multiple parts, and include awkward tritone leaps (G5 to C#5) and very low bass notes (D2\u2013E2). Below are three options that clear up the voice leading, give the choir singable stepwise lines with proper leading-tone resolutions, and bring out the two-phrase structure of the text through antiphonal dialogue, rhythmic flow, and richer harmony."
       },
       "at": "2026-11-24T23:18:09.975Z"
     },
@@ -2473,7 +2338,7 @@
         "optionsOffered": 3,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "The original eight-part block chords lock the voices into constant parallel fifths and octaves, double the leading tone (C#) across multiple parts, and include awkward tritone leaps (G5 to C#5) and very low bass notes (D2–E2). Below are three options that clear up the voice leading, give the choir singable stepwise lines with proper leading-tone resolutions, and bring out the two-phrase structure of the text through antiphonal dialogue, rhythmic flow, and richer harmony."
+        "note": "The original eight-part block chords lock the voices into constant parallel fifths and octaves, double the leading tone (C#) across multiple parts, and include awkward tritone leaps (G5 to C#5) and very low bass notes (D2\u2013E2). Below are three options that clear up the voice leading, give the choir singable stepwise lines with proper leading-tone resolutions, and bring out the two-phrase structure of the text through antiphonal dialogue, rhythmic flow, and richer harmony."
       },
       "at": "2026-11-24T23:18:09.976Z"
     },
@@ -2490,7 +2355,7 @@
       "model": "gemini-4-neon",
       "option": "C",
       "title": "Stepwise Bass & Expressive Reharmonization",
-      "explanation": "Reharmonizes the first phrase over an ascending stepwise bass line (D–E–F#–G–A–B) using passing and first-inversion chords, and introduces a tender mediant (F#m) color in bar 6 for Choir II. Both cadences (bars 4 and 8) feature an expressive 4–3 resolution (D5 to C#5) over the dominant seventh before resolving cleanly to D.",
+      "explanation": "Reharmonizes the first phrase over an ascending stepwise bass line (D\u2013E\u2013F#\u2013G\u2013A\u2013B) using passing and first-inversion chords, and introduces a tender mediant (F#m) color in bar 6 for Choir II. Both cadences (bars 4 and 8) feature an expressive 4\u20133 resolution (D5 to C#5) over the dominant seventh before resolving cleanly to D.",
       "techniques": [
         "voice-leading.avoid-parallel-perfects",
         "melody.leading-tone-resolution",
@@ -2519,7 +2384,7 @@
         "optionsOffered": 3,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "The original eight-part block chords lock the voices into constant parallel fifths and octaves, double the leading tone (C#) across multiple parts, and include awkward tritone leaps (G5 to C#5) and very low bass notes (D2–E2). Below are three options that clear up the voice leading, give the choir singable stepwise lines with proper leading-tone resolutions, and bring out the two-phrase structure of the text through antiphonal dialogue, rhythmic flow, and richer harmony."
+        "note": "The original eight-part block chords lock the voices into constant parallel fifths and octaves, double the leading tone (C#) across multiple parts, and include awkward tritone leaps (G5 to C#5) and very low bass notes (D2\u2013E2). Below are three options that clear up the voice leading, give the choir singable stepwise lines with proper leading-tone resolutions, and bring out the two-phrase structure of the text through antiphonal dialogue, rhythmic flow, and richer harmony."
       },
       "at": "2026-11-24T23:18:09.977Z"
     },
@@ -2568,7 +2433,7 @@
         "optionsOffered": 3,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Right now the passage moves in unrelenting half-note block chords with several awkward leaps (such as the soprano's G5–C#5 tritones), doubled and unresolved leading tones, and harmonic clashes between the choir and piano. Below are three ways to make it more singable and expressive: a refined homophonic build, a buoyant antiphonal double-choir setting, and a lyrical version with suspensions and flowing piano arpeggios."
+        "note": "Right now the passage moves in unrelenting half-note block chords with several awkward leaps (such as the soprano's G5\u2013C#5 tritones), doubled and unresolved leading tones, and harmonic clashes between the choir and piano. Below are three ways to make it more singable and expressive: a refined homophonic build, a buoyant antiphonal double-choir setting, and a lyrical version with suspensions and flowing piano arpeggios."
       },
       "at": "2026-11-24T23:24:00.153Z"
     },
@@ -2616,7 +2481,7 @@
         "optionsOffered": 3,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Right now the passage moves in unrelenting half-note block chords with several awkward leaps (such as the soprano's G5–C#5 tritones), doubled and unresolved leading tones, and harmonic clashes between the choir and piano. Below are three ways to make it more singable and expressive: a refined homophonic build, a buoyant antiphonal double-choir setting, and a lyrical version with suspensions and flowing piano arpeggios."
+        "note": "Right now the passage moves in unrelenting half-note block chords with several awkward leaps (such as the soprano's G5\u2013C#5 tritones), doubled and unresolved leading tones, and harmonic clashes between the choir and piano. Below are three ways to make it more singable and expressive: a refined homophonic build, a buoyant antiphonal double-choir setting, and a lyrical version with suspensions and flowing piano arpeggios."
       },
       "at": "2026-11-24T23:24:00.155Z"
     },
@@ -2664,7 +2529,7 @@
         "optionsOffered": 3,
         "optionsDropped": 0,
         "droppedWhy": [],
-        "note": "Right now the passage moves in unrelenting half-note block chords with several awkward leaps (such as the soprano's G5–C#5 tritones), doubled and unresolved leading tones, and harmonic clashes between the choir and piano. Below are three ways to make it more singable and expressive: a refined homophonic build, a buoyant antiphonal double-choir setting, and a lyrical version with suspensions and flowing piano arpeggios."
+        "note": "Right now the passage moves in unrelenting half-note block chords with several awkward leaps (such as the soprano's G5\u2013C#5 tritones), doubled and unresolved leading tones, and harmonic clashes between the choir and piano. Below are three ways to make it more singable and expressive: a refined homophonic build, a buoyant antiphonal double-choir setting, and a lyrical version with suspensions and flowing piano arpeggios."
       },
       "at": "2026-11-24T23:24:00.156Z"
     },
@@ -2974,8 +2839,8 @@
       "method": "Tidied first with the rules engine (doubling counted as parallel octaves): 36 notes moved, 106 errors before, 0 after. Then: Prof as shipped: library, theory checks, one retry, options that still break a rule are dropped; thinking effort medium",
       "model": "gemini-4-neon",
       "option": "A",
-      "title": "Baroque Concertato — Antiphonal Runs in Thirds",
-      "explanation": "Recasts the passage in a Handel/Vivaldi concertato texture where voice pairs trade cascading sixteenth-note runs in thirds—S1/S2 in bars 1-2, A1/A2 in bar 3, and a rapid S1/S2 -> A1/A2 -> T1/T2 relay across bars 5-6—before uniting in a full eight-part dotted-rhythm half cadence (bar 4) and a triumphant final climax with a full sixteenth-note cadential trill (bar 8). During the solo-pair passages, the piano stays largely below the vocal lines in a crisp toccata-style continuo figuration so the runs cut through clearly.",
+      "title": "Baroque Concertato \u2014 Antiphonal Runs in Thirds",
+      "explanation": "Recasts the passage in a Handel/Vivaldi concertato texture where voice pairs trade cascading sixteenth-note runs in thirds\u2014S1/S2 in bars 1-2, A1/A2 in bar 3, and a rapid S1/S2 -> A1/A2 -> T1/T2 relay across bars 5-6\u2014before uniting in a full eight-part dotted-rhythm half cadence (bar 4) and a triumphant final climax with a full sixteenth-note cadential trill (bar 8). During the solo-pair passages, the piano stays largely below the vocal lines in a crisp toccata-style continuo figuration so the runs cut through clearly.",
       "techniques": [
         "texture.voice-and-piano",
         "choral.eight-part-writing",
@@ -3011,14 +2876,738 @@
         "note": "Right now the choir moves in solid half-note blocks with several doubled leading tones (C#) and an unresolved C#5 at the final cadence, while the piano simply doubles the chords. To bring this alive in the Baroque style, we can add sparkling sixteenth-note melismas, parallel runs in thirds, a written-out cadential trill, and a driving harpsichord-style accompaniment."
       },
       "at": "2026-11-24T23:41:43.212Z"
+    },
+    {
+      "id": "T1-P1__F0-neon-medium-run1__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
+      "startFile": "starts/T1__start.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "F0-neon:medium",
+      "method": "The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request; the brief layers are named in the condition: F0 none, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found, FA a brief the model wrote itself from the request, the engine facts and the technique catalogue; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "A",
+      "title": "Lyrical Homophony & Flowing Piano",
+      "explanation": "My own idea: Keep the warm homophonic texture and harmonic progression, but smooth out the 8-part voice leading (raising the bass line into a singable range), add dotted rhythms, a 4-3 suspension at the bar 4 cadence, and a soaring melisma on '-cel-'. Replacing the block-chord piano part with flowing eighth-note arpeggios and adding a clear dynamic arc gives the phrase momentum and breath.",
+      "techniques": [],
+      "file": "outputs/T1-P1__F0-neon-medium-run1__A.musicxml",
+      "metrics": {
+        "ruleErrors": 26,
+        "strictRuleErrors": 49,
+        "ruleWarnings": 12,
+        "byRule": {
+          "error:parallel-perfects": 26,
+          "warning:parallel-perfects": 6,
+          "warning:doubled-leading-tone": 5,
+          "info:hidden-perfects": 1
+        },
+        "sungNotes": 146,
+        "sungShortShare": 0.11,
+        "pianoNotes": 74,
+        "pianoShortShare": 0.76,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 45,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 1,
+        "promptTokens": 2726,
+        "completionTokens": 5771,
+        "thinkingTokens": 14483,
+        "seconds": 137,
+        "optionsOffered": 3,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now all eight voices and the piano move together in uniform half-note block chords with parallel leaps, no dynamic shaping, and a very low D2 in Bass 2. Adding smoother voice leading, rhythmic variety, a clearer 4+4 phrase shape, and contrasting choral textures will make the setting far more expressive and comfortable to sing."
+      },
+      "at": "2026-11-25T10:35:56.845Z"
+    },
+    {
+      "id": "T1-P1__F0-neon-medium-run1__B",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
+      "startFile": "starts/T1__start.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "F0-neon:medium",
+      "method": "The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request; the brief layers are named in the condition: F0 none, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found, FA a brief the model wrote itself from the request, the engine facts and the technique catalogue; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "B",
+      "title": "Antiphonal Upper vs. Lower Voices",
+      "explanation": "My own idea: Use the 8-part choir for textural contrast by letting the upper voices open softly in bars 1-2, answered warmly by the lower voices in bar 3 before everyone joins on 'De-o' in bar 4. Saving the full tutti choir for bar 5 makes the second 'Gloria' feel like a true climax.",
+      "techniques": [],
+      "file": "outputs/T1-P1__F0-neon-medium-run1__B.musicxml",
+      "metrics": {
+        "ruleErrors": 15,
+        "strictRuleErrors": 32,
+        "ruleWarnings": 8,
+        "byRule": {
+          "error:parallel-perfects": 15,
+          "warning:doubled-leading-tone": 4,
+          "warning:parallel-perfects": 4
+        },
+        "sungNotes": 132,
+        "sungShortShare": 0.09,
+        "pianoNotes": 32,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 32,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 1,
+        "promptTokens": 2726,
+        "completionTokens": 5771,
+        "thinkingTokens": 14483,
+        "seconds": 137,
+        "optionsOffered": 3,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now all eight voices and the piano move together in uniform half-note block chords with parallel leaps, no dynamic shaping, and a very low D2 in Bass 2. Adding smoother voice leading, rhythmic variety, a clearer 4+4 phrase shape, and contrasting choral textures will make the setting far more expressive and comfortable to sing."
+      },
+      "at": "2026-11-25T10:35:56.847Z"
+    },
+    {
+      "id": "T1-P1__F0-neon-medium-run1__C",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
+      "startFile": "starts/T1__start.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "F0-neon:medium",
+      "method": "The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request; the brief layers are named in the condition: F0 none, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found, FA a brief the model wrote itself from the request, the engine facts and the technique catalogue; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "C",
+      "title": "Imitative Entries & Joyful Rhythm",
+      "explanation": "My own idea: Energize the text with a buoyant quarter-and-two-eighths 'Glo-ri-a' motif passed upward in staggered entries from Tenors/Basses (bar 1) to Altos (bar 2) to Sopranos (bar 3), then echoed between upper and lower voices in bar 5. A crisp quarter-note piano accompaniment drives the rhythm into a unified, triumphant cadence.",
+      "techniques": [],
+      "file": "outputs/T1-P1__F0-neon-medium-run1__C.musicxml",
+      "metrics": {
+        "ruleErrors": 41,
+        "strictRuleErrors": 41,
+        "ruleWarnings": 9,
+        "byRule": {
+          "error:parallel-perfects": 41,
+          "warning:doubled-leading-tone": 8,
+          "info:hidden-perfects": 1
+        },
+        "sungNotes": 184,
+        "sungShortShare": 0.17,
+        "pianoNotes": 60,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 3,
+        "dynamicsMarks": 27,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 1,
+        "promptTokens": 2726,
+        "completionTokens": 5771,
+        "thinkingTokens": 14483,
+        "seconds": 137,
+        "optionsOffered": 3,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now all eight voices and the piano move together in uniform half-note block chords with parallel leaps, no dynamic shaping, and a very low D2 in Bass 2. Adding smoother voice leading, rhythmic variety, a clearer 4+4 phrase shape, and contrasting choral textures will make the setting far more expressive and comfortable to sing."
+      },
+      "at": "2026-11-25T10:35:56.850Z"
+    },
+    {
+      "id": "T1-P1__F1-neon-medium-run1__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
+      "startFile": "starts/T1__start.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "F1-neon:medium",
+      "method": "The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request; the brief layers are named in the condition: F0 none, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found, FA a brief the model wrote itself from the request, the engine facts and the technique catalogue; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "A",
+      "title": "Staggered Build to Bar 6 Climax",
+      "explanation": "The choir enters in pairs from sopranos down to basses over a flowing piano accompaniment (cumulative entry and rhythmic layering), shifting to fuller chords in bar 5 (change of texture). Soprano 1 rises to a single accented A5 peak on beat 3 of bar 6 (melodic contour and climax), while passing eighth-note decorations move one voice at a time from S1 (bar 5) to T1 (bar 6) and A1 (bar 7) before settling into a warm cadence.",
+      "techniques": [
+        "texture.cumulative-entry",
+        "rhythm.layering",
+        "texture.change-of-texture",
+        "melody.contour-and-climax",
+        "rhythm.single-voice-decoration"
+      ],
+      "file": "outputs/T1-P1__F1-neon-medium-run1__A.musicxml",
+      "metrics": {
+        "ruleErrors": 28,
+        "strictRuleErrors": 35,
+        "ruleWarnings": 40,
+        "byRule": {
+          "warning:leading-tone": 7,
+          "error:parallel-perfects": 28,
+          "info:voice-spacing": 21,
+          "warning:doubled-leading-tone": 9,
+          "warning:parallel-perfects": 2,
+          "warning:voice-crossing": 1
+        },
+        "sungNotes": 151,
+        "sungShortShare": 0.09,
+        "pianoNotes": 68,
+        "pianoShortShare": 0.47,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 36,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 3,
+        "promptTokens": 13920,
+        "completionTokens": 8442,
+        "thinkingTokens": 21249,
+        "seconds": 223,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now all eight vocal parts and the piano move together in identical half-note block chords, which flattens the phrasing and leaves the upper lines leaping awkwardly. Below are two contrasting ways to open up the texture, give the voices independent roles, and shape a clear rise to a single climax in bar 6."
+      },
+      "brief": "WHAT THE COMPOSER WANTS: Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.\nIn musical terms: contrast and independence between the parts, a shape that builds to a high point, decoration placed with intent (not on every note), variety of rhythm and texture from bar to bar, and warm, singable lines.\n\nTechniques to use (pick several and apply each with intent; name them in your explanation):\n- Rhythmic layering (independent parts) (rhythm.layering): Giving each part its own rhythmic role (long, steady, moving) so the parts do not all do the same thing at once. How: Choose a lead part for each bar or phrase (the melody or the most active line). Give a second part steady medium motion (quarters or eighths) and the rest long notes or rests. Offset the entries: do not start every part on the same beat, and let a part rest through a bar.\n- Decorating one voice at a time (rhythm.single-voice-decoration): Putting rapid notes in one line while the others stay plain, then passing the decoration on. How: Pick the voice that decorates in this bar and keep the others to quarters or longer. Build the decoration from the chord: scale steps between chord notes, neighbour notes, and arpeggio figures. Land on a chord note at each strong beat so the decoration stays in harmony.\n- Building up by staggered entries (texture.cumulative-entry): Adding the parts one after another so the texture grows from one voice to the full choir. How: Choose the figure or ostinato to be shared by the entries. Start with one voice and add a new voice every one or two bars. Offset entries so they do not begin on the same beat.\n- Imitation and canon (texture.imitation): A polyphonic technique where a leading voice states a primary melody and a secondary voice repeats it after a short delay at a specified interval. How: Draft a distinct, rhythmed melodic motif in the primary voice (dux). Select a fixed time offset (e.g., two beats later) and transposition interval (e.g., octave higher) for the e\u2026 Write the continuation of the dux so that it forms consonant counterpoint against the entry of the comes.\n- Rhythmic acceleration toward a climax (rhythm.acceleration): Gradually shortening the note values in a passage so the music speeds up without a change of tempo. How: Plan the stages: for example two bars of quarters, two of eighths, then two of sixteenths. Raise the pitch or dynamics as the notes shorten. Apply it to the lead voice first and add the other voices as the build continues.\n- Melodic contour and the climax note (melody.contour-and-climax): Shaping a melody so it has a direction and a single highest point where the energy peaks. How: Decide where the highest point of the phrase falls (about two-thirds through is common). Build toward it with a rising line, a leap, or longer notes. Use the highest note only once in the phrase, on a strong beat.\n- Changing texture for contrast (texture.change-of-texture): Moving between thin and thick, chordal and imitative, solo and tutti to give sections their own character. How: List the textures you will use (solo, melody and chords, imitation, block chords). Assign one to each section and change at the boundary. Add or remove parts gradually when you want a smooth change, and abruptly for a surprise.",
+      "at": "2026-11-25T10:39:42.089Z"
+    },
+    {
+      "id": "T1-P1__F1-neon-medium-run1__B",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
+      "startFile": "starts/T1__start.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "F1-neon:medium",
+      "method": "The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request; the brief layers are named in the condition: F0 none, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found, FA a brief the model wrote itself from the request, the engine facts and the technique catalogue; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "B",
+      "title": "Staggered Imitative Build to a Climax",
+      "explanation": "Starts softly with cumulative imitative entries (A1, S1, T1, B1) over a sparse piano texture before adding the second choir parts in bar 4 for a change of texture. Rhythmic layering and acceleration drive the music to a single climax note (A5 in S1 on bar 6, beat 3) before relaxing into a warm D-major cadence.",
+      "techniques": [
+        "texture.cumulative-entry",
+        "texture.imitation",
+        "rhythm.layering",
+        "rhythm.acceleration",
+        "melody.contour-and-climax",
+        "texture.change-of-texture"
+      ],
+      "file": "outputs/T1-P1__F1-neon-medium-run1__B.musicxml",
+      "metrics": {
+        "ruleErrors": 25,
+        "strictRuleErrors": 25,
+        "ruleWarnings": 26,
+        "byRule": {
+          "warning:voice-crossing": 1,
+          "warning:leading-tone": 4,
+          "info:voice-spacing": 14,
+          "warning:doubled-leading-tone": 6,
+          "error:parallel-perfects": 25,
+          "info:hidden-perfects": 1
+        },
+        "sungNotes": 152,
+        "sungShortShare": 0.09,
+        "pianoNotes": 56,
+        "pianoShortShare": 0.29,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 32,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 3,
+        "promptTokens": 13920,
+        "completionTokens": 8442,
+        "thinkingTokens": 21249,
+        "seconds": 223,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now all eight vocal parts and the piano move together in identical half-note block chords, which flattens the phrasing and leaves the upper lines leaping awkwardly. Below are two contrasting ways to open up the texture, give the voices independent roles, and shape a clear rise to a single climax in bar 6."
+      },
+      "brief": "WHAT THE COMPOSER WANTS: Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.\nIn musical terms: contrast and independence between the parts, a shape that builds to a high point, decoration placed with intent (not on every note), variety of rhythm and texture from bar to bar, and warm, singable lines.\n\nTechniques to use (pick several and apply each with intent; name them in your explanation):\n- Rhythmic layering (independent parts) (rhythm.layering): Giving each part its own rhythmic role (long, steady, moving) so the parts do not all do the same thing at once. How: Choose a lead part for each bar or phrase (the melody or the most active line). Give a second part steady medium motion (quarters or eighths) and the rest long notes or rests. Offset the entries: do not start every part on the same beat, and let a part rest through a bar.\n- Decorating one voice at a time (rhythm.single-voice-decoration): Putting rapid notes in one line while the others stay plain, then passing the decoration on. How: Pick the voice that decorates in this bar and keep the others to quarters or longer. Build the decoration from the chord: scale steps between chord notes, neighbour notes, and arpeggio figures. Land on a chord note at each strong beat so the decoration stays in harmony.\n- Building up by staggered entries (texture.cumulative-entry): Adding the parts one after another so the texture grows from one voice to the full choir. How: Choose the figure or ostinato to be shared by the entries. Start with one voice and add a new voice every one or two bars. Offset entries so they do not begin on the same beat.\n- Imitation and canon (texture.imitation): A polyphonic technique where a leading voice states a primary melody and a secondary voice repeats it after a short delay at a specified interval. How: Draft a distinct, rhythmed melodic motif in the primary voice (dux). Select a fixed time offset (e.g., two beats later) and transposition interval (e.g., octave higher) for the e\u2026 Write the continuation of the dux so that it forms consonant counterpoint against the entry of the comes.\n- Rhythmic acceleration toward a climax (rhythm.acceleration): Gradually shortening the note values in a passage so the music speeds up without a change of tempo. How: Plan the stages: for example two bars of quarters, two of eighths, then two of sixteenths. Raise the pitch or dynamics as the notes shorten. Apply it to the lead voice first and add the other voices as the build continues.\n- Melodic contour and the climax note (melody.contour-and-climax): Shaping a melody so it has a direction and a single highest point where the energy peaks. How: Decide where the highest point of the phrase falls (about two-thirds through is common). Build toward it with a rising line, a leap, or longer notes. Use the highest note only once in the phrase, on a strong beat.\n- Changing texture for contrast (texture.change-of-texture): Moving between thin and thick, chordal and imitative, solo and tutti to give sections their own character. How: List the textures you will use (solo, melody and chords, imitation, block chords). Assign one to each section and change at the boundary. Add or remove parts gradually when you want a smooth change, and abruptly for a surprise.",
+      "at": "2026-11-25T10:39:42.092Z"
+    },
+    {
+      "id": "T1-P1__F2-neon-medium-run1__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
+      "startFile": "starts/T1__start.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "F2-neon:medium",
+      "method": "The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request; the brief layers are named in the condition: F0 none, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found, FA a brief the model wrote itself from the request, the engine facts and the technique catalogue; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "A",
+      "title": "Staggered Chorale with Passing Melismas",
+      "explanation": "Bars 1\u20132 build the choir one voice per beat from Bass 2 upward over a flowing piano arpeggio (cumulative entry). In bars 3\u20134, Soprano 1 and 2 carry lyrical eighth-note melismas while the lower voices rest or sustain long notes (single-voice decoration and rhythmic layering), then pass that decoration to Alto 1 and Tenor 1 in bars 5\u20136 while the sopranos rest. Bar 7 accelerates from quarters to eighths as all eight parts join and swell to Soprano 1's single climax note G5 on beat 3, settling into a rich half-note cadence in bar 8.",
+      "techniques": [
+        "texture.cumulative-entry",
+        "rhythm.single-voice-decoration",
+        "rhythm.layering",
+        "rhythm.acceleration",
+        "melody.contour-and-climax",
+        "texture.change-of-texture"
+      ],
+      "file": "outputs/T1-P1__F2-neon-medium-run1__A.musicxml",
+      "metrics": {
+        "ruleErrors": 20,
+        "strictRuleErrors": 23,
+        "ruleWarnings": 29,
+        "byRule": {
+          "info:voice-spacing": 11,
+          "error:parallel-perfects": 20,
+          "warning:doubled-leading-tone": 11,
+          "warning:leading-tone": 5,
+          "warning:voice-crossing": 1,
+          "warning:parallel-perfects": 1
+        },
+        "sungNotes": 166,
+        "sungShortShare": 0.36,
+        "pianoNotes": 60,
+        "pianoShortShare": 0.4,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 28,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 1,
+        "promptTokens": 3686,
+        "completionTokens": 4658,
+        "thinkingTokens": 18293,
+        "seconds": 170,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now all eight voices move together in identical half-note blocks from bar 1 to bar 8, which flattens the phrasing and hides the beauty of the choir. Both options below keep your D-major harmony and Latin text intact while building a clear arch: staggered entries from the basses up in bars 1\u20132, contrasting rhythmic roles and resting parts in bars 3\u20136, an accelerating tutti climb to a single climax note in bar 7, and a broad, warm cadence in bar 8."
+      },
+      "brief": "WHAT THE COMPOSER WANTS: Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.\nIn musical terms: contrast and independence between the parts, a shape that builds to a high point, decoration placed with intent (not on every note), variety of rhythm and texture from bar to bar, and warm, singable lines.\n\nTechniques to use (pick several and apply each with intent; name them in your explanation):\n- Rhythmic layering (independent parts) (rhythm.layering): Giving each part its own rhythmic role (long, steady, moving) so the parts do not all do the same thing at once. How: Choose a lead part for each bar or phrase (the melody or the most active line). Give a second part steady medium motion (quarters or eighths) and the rest long notes or rests. Offset the entries: do not start every part on the same beat, and let a part rest through a bar.\n- Decorating one voice at a time (rhythm.single-voice-decoration): Putting rapid notes in one line while the others stay plain, then passing the decoration on. How: Pick the voice that decorates in this bar and keep the others to quarters or longer. Build the decoration from the chord: scale steps between chord notes, neighbour notes, and arpeggio figures. Land on a chord note at each strong beat so the decoration stays in harmony.\n- Building up by staggered entries (texture.cumulative-entry): Adding the parts one after another so the texture grows from one voice to the full choir. How: Choose the figure or ostinato to be shared by the entries. Start with one voice and add a new voice every one or two bars. Offset entries so they do not begin on the same beat.\n- Imitation and canon (texture.imitation): A polyphonic technique where a leading voice states a primary melody and a secondary voice repeats it after a short delay at a specified interval. How: Draft a distinct, rhythmed melodic motif in the primary voice (dux). Select a fixed time offset (e.g., two beats later) and transposition interval (e.g., octave higher) for the e\u2026 Write the continuation of the dux so that it forms consonant counterpoint against the entry of the comes.\n- Rhythmic acceleration toward a climax (rhythm.acceleration): Gradually shortening the note values in a passage so the music speeds up without a change of tempo. How: Plan the stages: for example two bars of quarters, two of eighths, then two of sixteenths. Raise the pitch or dynamics as the notes shorten. Apply it to the lead voice first and add the other voices as the build continues.\n- Melodic contour and the climax note (melody.contour-and-climax): Shaping a melody so it has a direction and a single highest point where the energy peaks. How: Decide where the highest point of the phrase falls (about two-thirds through is common). Build toward it with a rising line, a leap, or longer notes. Use the highest note only once in the phrase, on a strong beat.\n- Changing texture for contrast (texture.change-of-texture): Moving between thin and thick, chordal and imitative, solo and tutti to give sections their own character. How: List the textures you will use (solo, melody and chords, imitation, block chords). Assign one to each section and change at the boundary. Add or remove parts gradually when you want a smooth change, and abruptly for a surprise.\n\nRhythm and texture plan (so the parts do different things instead of all moving together):\n- Bars 1-2: bring the voices in one after another, Bass 2 and Bass 1 first, then the rest, each entering on a different beat. The piano supports with a steady figure.\n- Bars 3-6: one or two parts at a time carry the quick notes (Soprano 1, Soprano 2 first, then another pair), the others sustain or move at half the speed, and at least one part rests in each bar. Pass the activity on at each phrase.\n- Bar 7: let the note values shorten toward the high point (a rising line, more parts joining, louder), the lead part reaching the highest note near the end of this stretch.\n- Bar 8: settle into a clear cadence with long notes in every part.\n- Roles: no more than 4 of the 8 voices at the fastest note value at once; keep at least two voices on long notes in every bar except the climax.",
+      "at": "2026-11-25T10:42:33.614Z"
+    },
+    {
+      "id": "T1-P1__F2-neon-medium-run1__B",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
+      "startFile": "starts/T1__start.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "F2-neon:medium",
+      "method": "The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request; the brief layers are named in the condition: F0 none, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found, FA a brief the model wrote itself from the request, the engine facts and the technique catalogue; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "B",
+      "title": "Imitative Entries and Antiphonal Dialogue",
+      "explanation": "Bars 1\u20132 stagger the choir one beat at a time using a rising quarter\u2013eighth\u2013eighth motif passed imitatively from Bass 2 through Tenor 2, Tenor 1, Alto 2, and Soprano 2 over steady pulsing piano chords. Bars 3\u20136 create antiphonal contrast by rotating the quick eighth-note lines every bar\u2014upper voices alone in bar 3, tenors answering in bar 4, altos in bar 5, and Soprano 1 with Tenor 1 in contrary motion in bar 6\u2014while resting parts keep the texture transparent. Bar 7 accelerates into a full-choir swell where Soprano 1 leaps to an expressive A5 climax on beat 3 (resolving to G5 on beat 4) before the broad cadence in bar 8.",
+      "techniques": [
+        "texture.cumulative-entry",
+        "texture.imitation",
+        "texture.change-of-texture",
+        "rhythm.single-voice-decoration",
+        "rhythm.layering",
+        "rhythm.acceleration",
+        "melody.contour-and-climax"
+      ],
+      "file": "outputs/T1-P1__F2-neon-medium-run1__B.musicxml",
+      "metrics": {
+        "ruleErrors": 23,
+        "strictRuleErrors": 27,
+        "ruleWarnings": 37,
+        "byRule": {
+          "warning:voice-crossing": 2,
+          "error:parallel-perfects": 23,
+          "info:voice-spacing": 20,
+          "warning:leading-tone": 3,
+          "warning:doubled-leading-tone": 11,
+          "warning:parallel-perfects": 1
+        },
+        "sungNotes": 168,
+        "sungShortShare": 0.46,
+        "pianoNotes": 57,
+        "pianoShortShare": 0.18,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 36,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 1,
+        "promptTokens": 3686,
+        "completionTokens": 4658,
+        "thinkingTokens": 18293,
+        "seconds": 170,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now all eight voices move together in identical half-note blocks from bar 1 to bar 8, which flattens the phrasing and hides the beauty of the choir. Both options below keep your D-major harmony and Latin text intact while building a clear arch: staggered entries from the basses up in bars 1\u20132, contrasting rhythmic roles and resting parts in bars 3\u20136, an accelerating tutti climb to a single climax note in bar 7, and a broad, warm cadence in bar 8."
+      },
+      "brief": "WHAT THE COMPOSER WANTS: Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.\nIn musical terms: contrast and independence between the parts, a shape that builds to a high point, decoration placed with intent (not on every note), variety of rhythm and texture from bar to bar, and warm, singable lines.\n\nTechniques to use (pick several and apply each with intent; name them in your explanation):\n- Rhythmic layering (independent parts) (rhythm.layering): Giving each part its own rhythmic role (long, steady, moving) so the parts do not all do the same thing at once. How: Choose a lead part for each bar or phrase (the melody or the most active line). Give a second part steady medium motion (quarters or eighths) and the rest long notes or rests. Offset the entries: do not start every part on the same beat, and let a part rest through a bar.\n- Decorating one voice at a time (rhythm.single-voice-decoration): Putting rapid notes in one line while the others stay plain, then passing the decoration on. How: Pick the voice that decorates in this bar and keep the others to quarters or longer. Build the decoration from the chord: scale steps between chord notes, neighbour notes, and arpeggio figures. Land on a chord note at each strong beat so the decoration stays in harmony.\n- Building up by staggered entries (texture.cumulative-entry): Adding the parts one after another so the texture grows from one voice to the full choir. How: Choose the figure or ostinato to be shared by the entries. Start with one voice and add a new voice every one or two bars. Offset entries so they do not begin on the same beat.\n- Imitation and canon (texture.imitation): A polyphonic technique where a leading voice states a primary melody and a secondary voice repeats it after a short delay at a specified interval. How: Draft a distinct, rhythmed melodic motif in the primary voice (dux). Select a fixed time offset (e.g., two beats later) and transposition interval (e.g., octave higher) for the e\u2026 Write the continuation of the dux so that it forms consonant counterpoint against the entry of the comes.\n- Rhythmic acceleration toward a climax (rhythm.acceleration): Gradually shortening the note values in a passage so the music speeds up without a change of tempo. How: Plan the stages: for example two bars of quarters, two of eighths, then two of sixteenths. Raise the pitch or dynamics as the notes shorten. Apply it to the lead voice first and add the other voices as the build continues.\n- Melodic contour and the climax note (melody.contour-and-climax): Shaping a melody so it has a direction and a single highest point where the energy peaks. How: Decide where the highest point of the phrase falls (about two-thirds through is common). Build toward it with a rising line, a leap, or longer notes. Use the highest note only once in the phrase, on a strong beat.\n- Changing texture for contrast (texture.change-of-texture): Moving between thin and thick, chordal and imitative, solo and tutti to give sections their own character. How: List the textures you will use (solo, melody and chords, imitation, block chords). Assign one to each section and change at the boundary. Add or remove parts gradually when you want a smooth change, and abruptly for a surprise.\n\nRhythm and texture plan (so the parts do different things instead of all moving together):\n- Bars 1-2: bring the voices in one after another, Bass 2 and Bass 1 first, then the rest, each entering on a different beat. The piano supports with a steady figure.\n- Bars 3-6: one or two parts at a time carry the quick notes (Soprano 1, Soprano 2 first, then another pair), the others sustain or move at half the speed, and at least one part rests in each bar. Pass the activity on at each phrase.\n- Bar 7: let the note values shorten toward the high point (a rising line, more parts joining, louder), the lead part reaching the highest note near the end of this stretch.\n- Bar 8: settle into a clear cadence with long notes in every part.\n- Roles: no more than 4 of the 8 voices at the fastest note value at once; keep at least two voices on long notes in every bar except the climax.",
+      "at": "2026-11-25T10:42:33.616Z"
+    },
+    {
+      "id": "T1-P1__F3-neon-medium-run1__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
+      "startFile": "starts/T1__start.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "F3-neon:medium",
+      "method": "The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request; the brief layers are named in the condition: F0 none, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found, FA a brief the model wrote itself from the request, the engine facts and the technique catalogue; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "A",
+      "title": "Staggered entry, passing decoration, and climax",
+      "explanation": "Bars 1\u20132 build the choir from Bass 2 upward on staggered beats over a flowing piano accompaniment (texture.cumulative-entry). Bars 3\u20136 pass eighth-note decoration from the sopranos to the altos, tenors, and S1/A1 while the other parts sustain half notes or rest (rhythm.single-voice-decoration, rhythm.layering). Bar 7 accelerates into a rising forte climax on Soprano 1's G5 before settling into a broad half-note cadence in bar 8 (rhythm.acceleration, melody.contour-and-climax, texture.change-of-texture).",
+      "techniques": [
+        "texture.cumulative-entry",
+        "rhythm.single-voice-decoration",
+        "rhythm.layering",
+        "rhythm.acceleration",
+        "melody.contour-and-climax",
+        "texture.change-of-texture"
+      ],
+      "file": "outputs/T1-P1__F3-neon-medium-run1__A.musicxml",
+      "metrics": {
+        "ruleErrors": 15,
+        "strictRuleErrors": 18,
+        "ruleWarnings": 20,
+        "byRule": {
+          "info:voice-spacing": 12,
+          "error:parallel-perfects": 15,
+          "warning:leading-tone": 3,
+          "warning:doubled-leading-tone": 4,
+          "warning:parallel-perfects": 1
+        },
+        "sungNotes": 169,
+        "sungShortShare": 0.43,
+        "pianoNotes": 58,
+        "pianoShortShare": 0.34,
+        "distinctSungDurations": 3,
+        "dynamicsMarks": 45,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 3,
+        "promptTokens": 15391,
+        "completionTokens": 8880,
+        "thinkingTokens": 31448,
+        "seconds": 302,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now all eight voices move together in uniform half-note chords, which flattens the phrasing and leaves no room for contrast or climax. Here are two contrasting ways to open up the texture: both build from the basses upward in bars 1\u20132, pass flowing decoration from pair to pair across bars 3\u20136 with voices resting for air, accelerate into a single high G5 climax in bar 7, and settle into a warm, balanced cadence in bar 8."
+      },
+      "brief": "WHAT THE COMPOSER WANTS: Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.\nIn musical terms: contrast and independence between the parts, a shape that builds to a high point, decoration placed with intent (not on every note), variety of rhythm and texture from bar to bar, and warm, singable lines.\n\nTechniques to use (pick several and apply each with intent; name them in your explanation):\n- Rhythmic layering (independent parts) (rhythm.layering): Giving each part its own rhythmic role (long, steady, moving) so the parts do not all do the same thing at once. How: Choose a lead part for each bar or phrase (the melody or the most active line). Give a second part steady medium motion (quarters or eighths) and the rest long notes or rests. Offset the entries: do not start every part on the same beat, and let a part rest through a bar.\n- Decorating one voice at a time (rhythm.single-voice-decoration): Putting rapid notes in one line while the others stay plain, then passing the decoration on. How: Pick the voice that decorates in this bar and keep the others to quarters or longer. Build the decoration from the chord: scale steps between chord notes, neighbour notes, and arpeggio figures. Land on a chord note at each strong beat so the decoration stays in harmony.\n- Building up by staggered entries (texture.cumulative-entry): Adding the parts one after another so the texture grows from one voice to the full choir. How: Choose the figure or ostinato to be shared by the entries. Start with one voice and add a new voice every one or two bars. Offset entries so they do not begin on the same beat.\n- Imitation and canon (texture.imitation): A polyphonic technique where a leading voice states a primary melody and a secondary voice repeats it after a short delay at a specified interval. How: Draft a distinct, rhythmed melodic motif in the primary voice (dux). Select a fixed time offset (e.g., two beats later) and transposition interval (e.g., octave higher) for the e\u2026 Write the continuation of the dux so that it forms consonant counterpoint against the entry of the comes.\n- Rhythmic acceleration toward a climax (rhythm.acceleration): Gradually shortening the note values in a passage so the music speeds up without a change of tempo. How: Plan the stages: for example two bars of quarters, two of eighths, then two of sixteenths. Raise the pitch or dynamics as the notes shorten. Apply it to the lead voice first and add the other voices as the build continues.\n- Melodic contour and the climax note (melody.contour-and-climax): Shaping a melody so it has a direction and a single highest point where the energy peaks. How: Decide where the highest point of the phrase falls (about two-thirds through is common). Build toward it with a rising line, a leap, or longer notes. Use the highest note only once in the phrase, on a strong beat.\n- Changing texture for contrast (texture.change-of-texture): Moving between thin and thick, chordal and imitative, solo and tutti to give sections their own character. How: List the textures you will use (solo, melody and chords, imitation, block chords). Assign one to each section and change at the boundary. Add or remove parts gradually when you want a smooth change, and abruptly for a surprise.\n\nRhythm and texture plan (so the parts do different things instead of all moving together):\n- Bars 1-2: bring the voices in one after another, Bass 2 and Bass 1 first, then the rest, each entering on a different beat. The piano supports with a steady figure.\n- Bars 3-6: one or two parts at a time carry the quick notes (Soprano 1, Soprano 2 first, then another pair), the others sustain or move at half the speed, and at least one part rests in each bar. Pass the activity on at each phrase.\n- Bar 7: let the note values shorten toward the high point (a rising line, more parts joining, louder), the lead part reaching the highest note near the end of this stretch.\n- Bar 8: settle into a clear cadence with long notes in every part.\n- Roles: no more than 4 of the 8 voices at the fastest note value at once; keep at least two voices on long notes in every bar except the climax.\n\nVoice-leading guidance (the engine will check it afterwards, so write freely, but prefer these):\n- Avoid parallel fifths and octaves between independent lines. A deliberate unison or octave doubling kept for a whole phrase is fine and is only a warning.\n- Keep each part in a singable range and avoid leaps larger than a sixth except the octave; keep the parts in order (no crossing) and the upper three voices within an octave of each other where you can.\n- Resolve a leading tone upward and a suspension downward by step. Treat non-chord notes as passing, neighbour or suspended notes.\n- Every bar of every part must add up exactly to the time signature.",
+      "at": "2026-11-25T10:47:38.000Z"
+    },
+    {
+      "id": "T1-P1__F3-neon-medium-run1__B",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
+      "startFile": "starts/T1__start.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "F3-neon:medium",
+      "method": "The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request; the brief layers are named in the condition: F0 none, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found, FA a brief the model wrote itself from the request, the engine facts and the technique catalogue; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "B",
+      "title": "Staggered Build, Passing Decoration, and Climax",
+      "explanation": "Bars 1-2 use staggered entries from the basses upward over a steady piano accompaniment (Building up by staggered entries). Bars 3-6 apply rhythmic layering and single-voice decoration by passing flowing eighth-note lines from sopranos to tenor/bass, then altos, then S2/T1 while other parts sustain or rest. Bar 7 accelerates rhythmically into the single highest note G5 in Soprano 1 (Rhythmic acceleration toward a climax and Melodic contour and the climax note) before settling into a full-choir cadence in bar 8.",
+      "techniques": [
+        "texture.cumulative-entry",
+        "rhythm.layering",
+        "rhythm.single-voice-decoration",
+        "rhythm.acceleration",
+        "melody.contour-and-climax",
+        "texture.change-of-texture"
+      ],
+      "file": "outputs/T1-P1__F3-neon-medium-run1__B.musicxml",
+      "metrics": {
+        "ruleErrors": 19,
+        "strictRuleErrors": 19,
+        "ruleWarnings": 14,
+        "byRule": {
+          "info:voice-spacing": 6,
+          "error:parallel-perfects": 19,
+          "warning:doubled-leading-tone": 4,
+          "warning:voice-crossing": 1,
+          "warning:leading-tone": 3
+        },
+        "sungNotes": 166,
+        "sungShortShare": 0.45,
+        "pianoNotes": 48,
+        "pianoShortShare": 0.08,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 69,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 3,
+        "promptTokens": 15391,
+        "completionTokens": 8880,
+        "thinkingTokens": 31448,
+        "seconds": 302,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now all eight voices move together in uniform half-note chords, which flattens the phrasing and leaves no room for contrast or climax. Here are two contrasting ways to open up the texture: both build from the basses upward in bars 1\u20132, pass flowing decoration from pair to pair across bars 3\u20136 with voices resting for air, accelerate into a single high G5 climax in bar 7, and settle into a warm, balanced cadence in bar 8."
+      },
+      "brief": "WHAT THE COMPOSER WANTS: Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.\nIn musical terms: contrast and independence between the parts, a shape that builds to a high point, decoration placed with intent (not on every note), variety of rhythm and texture from bar to bar, and warm, singable lines.\n\nTechniques to use (pick several and apply each with intent; name them in your explanation):\n- Rhythmic layering (independent parts) (rhythm.layering): Giving each part its own rhythmic role (long, steady, moving) so the parts do not all do the same thing at once. How: Choose a lead part for each bar or phrase (the melody or the most active line). Give a second part steady medium motion (quarters or eighths) and the rest long notes or rests. Offset the entries: do not start every part on the same beat, and let a part rest through a bar.\n- Decorating one voice at a time (rhythm.single-voice-decoration): Putting rapid notes in one line while the others stay plain, then passing the decoration on. How: Pick the voice that decorates in this bar and keep the others to quarters or longer. Build the decoration from the chord: scale steps between chord notes, neighbour notes, and arpeggio figures. Land on a chord note at each strong beat so the decoration stays in harmony.\n- Building up by staggered entries (texture.cumulative-entry): Adding the parts one after another so the texture grows from one voice to the full choir. How: Choose the figure or ostinato to be shared by the entries. Start with one voice and add a new voice every one or two bars. Offset entries so they do not begin on the same beat.\n- Imitation and canon (texture.imitation): A polyphonic technique where a leading voice states a primary melody and a secondary voice repeats it after a short delay at a specified interval. How: Draft a distinct, rhythmed melodic motif in the primary voice (dux). Select a fixed time offset (e.g., two beats later) and transposition interval (e.g., octave higher) for the e\u2026 Write the continuation of the dux so that it forms consonant counterpoint against the entry of the comes.\n- Rhythmic acceleration toward a climax (rhythm.acceleration): Gradually shortening the note values in a passage so the music speeds up without a change of tempo. How: Plan the stages: for example two bars of quarters, two of eighths, then two of sixteenths. Raise the pitch or dynamics as the notes shorten. Apply it to the lead voice first and add the other voices as the build continues.\n- Melodic contour and the climax note (melody.contour-and-climax): Shaping a melody so it has a direction and a single highest point where the energy peaks. How: Decide where the highest point of the phrase falls (about two-thirds through is common). Build toward it with a rising line, a leap, or longer notes. Use the highest note only once in the phrase, on a strong beat.\n- Changing texture for contrast (texture.change-of-texture): Moving between thin and thick, chordal and imitative, solo and tutti to give sections their own character. How: List the textures you will use (solo, melody and chords, imitation, block chords). Assign one to each section and change at the boundary. Add or remove parts gradually when you want a smooth change, and abruptly for a surprise.\n\nRhythm and texture plan (so the parts do different things instead of all moving together):\n- Bars 1-2: bring the voices in one after another, Bass 2 and Bass 1 first, then the rest, each entering on a different beat. The piano supports with a steady figure.\n- Bars 3-6: one or two parts at a time carry the quick notes (Soprano 1, Soprano 2 first, then another pair), the others sustain or move at half the speed, and at least one part rests in each bar. Pass the activity on at each phrase.\n- Bar 7: let the note values shorten toward the high point (a rising line, more parts joining, louder), the lead part reaching the highest note near the end of this stretch.\n- Bar 8: settle into a clear cadence with long notes in every part.\n- Roles: no more than 4 of the 8 voices at the fastest note value at once; keep at least two voices on long notes in every bar except the climax.\n\nVoice-leading guidance (the engine will check it afterwards, so write freely, but prefer these):\n- Avoid parallel fifths and octaves between independent lines. A deliberate unison or octave doubling kept for a whole phrase is fine and is only a warning.\n- Keep each part in a singable range and avoid leaps larger than a sixth except the octave; keep the parts in order (no crossing) and the upper three voices within an octave of each other where you can.\n- Resolve a leading tone upward and a suspension downward by step. Treat non-chord notes as passing, neighbour or suspended notes.\n- Every bar of every part must add up exactly to the time signature.",
+      "at": "2026-11-25T10:47:38.001Z"
+    },
+    {
+      "id": "T1-P1__F4-neon-medium-run1__A",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
+      "startFile": "starts/T1__start.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "F4-neon:medium",
+      "method": "The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request; the brief layers are named in the condition: F0 none, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found, FA a brief the model wrote itself from the request, the engine facts and the technique catalogue; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "A",
+      "title": "Rising Choral Arch",
+      "explanation": "Bars 1-2 layer the choir from Bass 2 up to Soprano 1 one beat at a time (cumulative entry) over a steady quarter-note piano pulse. Bars 3-6 pass flowing eighth-note duets from the sopranos to the altos and then the tenors while other parts sustain or rest (single-voice decoration and rhythmic layering), before bar 7 accelerates into Soprano 1's unique climax note G5 and bar 8 settles into a calm tonic cadence (change of texture).",
+      "techniques": [
+        "texture.cumulative-entry",
+        "rhythm.single-voice-decoration",
+        "rhythm.layering",
+        "rhythm.acceleration",
+        "melody.contour-and-climax",
+        "texture.change-of-texture"
+      ],
+      "file": "outputs/T1-P1__F4-neon-medium-run1__A.musicxml",
+      "metrics": {
+        "ruleErrors": 15,
+        "strictRuleErrors": 15,
+        "ruleWarnings": 25,
+        "byRule": {
+          "error:parallel-perfects": 15,
+          "warning:doubled-leading-tone": 8,
+          "info:voice-spacing": 16,
+          "warning:leading-tone": 1
+        },
+        "sungNotes": 156,
+        "sungShortShare": 0.27,
+        "pianoNotes": 51,
+        "pianoShortShare": 0.16,
+        "distinctSungDurations": 3,
+        "dynamicsMarks": 46,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 1,
+        "promptTokens": 4549,
+        "completionTokens": 4266,
+        "thinkingTokens": 37116,
+        "seconds": 336,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now all eight voices move together in uniform half-note block chords, which hides the text and keeps the texture flat. Both options below break up that blockiness by building the choir in from the basses, passing melodic motion between pairs of voices with rests for breathing room, accelerating into a single high point in bar 7, and settling into a warm cadence in bar 8."
+      },
+      "brief": "WHAT THE COMPOSER WANTS: Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.\nIn musical terms: contrast and independence between the parts, a shape that builds to a high point, decoration placed with intent (not on every note), variety of rhythm and texture from bar to bar, and warm, singable lines.\n\nTechniques to use (pick several and apply each with intent; name them in your explanation):\n- Rhythmic layering (independent parts) (rhythm.layering): Giving each part its own rhythmic role (long, steady, moving) so the parts do not all do the same thing at once. How: Choose a lead part for each bar or phrase (the melody or the most active line). Give a second part steady medium motion (quarters or eighths) and the rest long notes or rests. Offset the entries: do not start every part on the same beat, and let a part rest through a bar.\n- Decorating one voice at a time (rhythm.single-voice-decoration): Putting rapid notes in one line while the others stay plain, then passing the decoration on. How: Pick the voice that decorates in this bar and keep the others to quarters or longer. Build the decoration from the chord: scale steps between chord notes, neighbour notes, and arpeggio figures. Land on a chord note at each strong beat so the decoration stays in harmony.\n- Building up by staggered entries (texture.cumulative-entry): Adding the parts one after another so the texture grows from one voice to the full choir. How: Choose the figure or ostinato to be shared by the entries. Start with one voice and add a new voice every one or two bars. Offset entries so they do not begin on the same beat.\n- Imitation and canon (texture.imitation): A polyphonic technique where a leading voice states a primary melody and a secondary voice repeats it after a short delay at a specified interval. How: Draft a distinct, rhythmed melodic motif in the primary voice (dux). Select a fixed time offset (e.g., two beats later) and transposition interval (e.g., octave higher) for the e\u2026 Write the continuation of the dux so that it forms consonant counterpoint against the entry of the comes.\n- Rhythmic acceleration toward a climax (rhythm.acceleration): Gradually shortening the note values in a passage so the music speeds up without a change of tempo. How: Plan the stages: for example two bars of quarters, two of eighths, then two of sixteenths. Raise the pitch or dynamics as the notes shorten. Apply it to the lead voice first and add the other voices as the build continues.\n- Melodic contour and the climax note (melody.contour-and-climax): Shaping a melody so it has a direction and a single highest point where the energy peaks. How: Decide where the highest point of the phrase falls (about two-thirds through is common). Build toward it with a rising line, a leap, or longer notes. Use the highest note only once in the phrase, on a strong beat.\n- Changing texture for contrast (texture.change-of-texture): Moving between thin and thick, chordal and imitative, solo and tutti to give sections their own character. How: List the textures you will use (solo, melody and chords, imitation, block chords). Assign one to each section and change at the boundary. Add or remove parts gradually when you want a smooth change, and abruptly for a surprise.\n\nRhythm and texture plan (so the parts do different things instead of all moving together):\n- Bars 1-2: bring the voices in one after another, Bass 2 and Bass 1 first, then the rest, each entering on a different beat. The piano supports with a steady figure.\n- Bars 3-6: one or two parts at a time carry the quick notes (Soprano 1, Soprano 2 first, then another pair), the others sustain or move at half the speed, and at least one part rests in each bar. Pass the activity on at each phrase.\n- Bar 7: let the note values shorten toward the high point (a rising line, more parts joining, louder), the lead part reaching the highest note near the end of this stretch.\n- Bar 8: settle into a clear cadence with long notes in every part.\n- Roles: no more than 4 of the 8 voices at the fastest note value at once; keep at least two voices on long notes in every bar except the climax.\n\nVoice-leading guidance (the engine will check it afterwards, so write freely, but prefer these):\n- Avoid parallel fifths and octaves between independent lines. A deliberate unison or octave doubling kept for a whole phrase is fine and is only a warning.\n- Keep each part in a singable range and avoid leaps larger than a sixth except the octave; keep the parts in order (no crossing) and the upper three voices within an octave of each other where you can.\n- Resolve a leading tone upward and a suspension downward by step. Treat non-chord notes as passing, neighbour or suspended notes.\n- Every bar of every part must add up exactly to the time signature.\n\nAnalysis of bars 1-8, worked out by the music engine from the notes (treat it as fact):\nKey: D major.\nHarmony: m1 beat 1 D (I); m1 beat 3 G (IV); m2 beat 1 A (V); m2 beat 3 D (I); m3 beat 1 Bm (vi); m3 beat 3 Em (ii); m4 beat 1 A (V); m4 beat 3 A7 (V7); m5 beat 1 G (IV); m5 beat 3 D (I); m6 beat 1 Em (ii); m6 beat 3 A (V); m7 beat 1 Bm (vi); m7 beat 3 G (IV); m8 beat 1 A (V); m8 beat 3 D (I).\nCadences: authentic (imperfect) at m2 beat 3 (V - I); plagal at m5 beat 3 (IV - I); deceptive at m7 beat 1 (V - vi); authentic (imperfect) at m8 beat 3 (V - I).\nSoprano 1: range B4-G5; scale degrees 3 6 7 3 1 4 7 7 6 3 4 7; leaps: F#5 to B4 (7 semitones, m1), G5 to C#5 (6 semitones, m4), B4 to F#5 (7 semitones, m5).\nSoprano 2: range G4-E5; scale degrees 1 4 5 1 6 2 5 5 4 1 2 5; leaps: D5 to G4 (7 semitones, m1), E5 to A4 (7 semitones, m4), G4 to D5 (7 semitones, m5).\nAlto 1: range D4-B4; scale degrees 5 1 2 5 3 6 2 4 1 5 6 2; leaps: A4 to D4 (7 semitones, m1), B4 to E4 (7 semitones, m4), D4 to A4 (7 semitones, m5).\nAlto 2: range B3-G4; scale degrees 3 6 7 3 1 4 7 7 6 3 4 7; leaps: F#4 to B3 (7 semitones, m1), G4 to C#4 (6 semitones, m4), B3 to F#4 (7 semitones, m5).\nRhythm, as measured by the engine: in 100% of the moments where three or more parts sound they all start a note together (100% would be block chords); 100% of the notes are half notes or longer; the parts' activity differs by 0.00 (0 means every part is equally busy). Per part, number of notes: Soprano 1 16, Soprano 2 16, Alto 1 16, Alto 2 16, Tenor 1 16, Tenor 2 16, Bass 1 16, Bass 2 16.",
+      "at": "2026-11-25T10:53:16.498Z"
+    },
+    {
+      "id": "T1-P1__F4-neon-medium-run1__B",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
+      "startFile": "starts/T1__start.musicxml",
+      "promptId": "P1",
+      "prompt": "Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.",
+      "condition": "F4-neon:medium",
+      "method": "The same model asked directly (no checks, nothing dropped) with a structured brief in front of the request; the brief layers are named in the condition: F0 none, F1 intent and techniques, F2 plus a rhythm and texture plan, F3 plus the rules as guidance, F4 plus what the engine found, FA a brief the model wrote itself from the request, the engine facts and the technique catalogue; thinking effort medium",
+      "model": "gemini-4-neon",
+      "option": "B",
+      "title": "Imitative Gloria",
+      "explanation": "This version uses a dotted-rhythm cumulative entry in bars 1-2 over flowing eighth-note piano arpeggios, then passes short imitative points two beats apart between voice pairs in bars 3-6 (imitation and rhythmic layering) while one part rests in each bar. In bar 7, Soprano 1 sweeps up a rising eighth-note line to its peak G5 (acceleration and climax contour), resolving into a bright, open cadence on F#5 in bar 8 (change of texture).",
+      "techniques": [
+        "texture.cumulative-entry",
+        "texture.imitation",
+        "rhythm.layering",
+        "rhythm.acceleration",
+        "melody.contour-and-climax",
+        "texture.change-of-texture"
+      ],
+      "file": "outputs/T1-P1__F4-neon-medium-run1__B.musicxml",
+      "metrics": {
+        "ruleErrors": 15,
+        "strictRuleErrors": 15,
+        "ruleWarnings": 22,
+        "byRule": {
+          "error:parallel-perfects": 15,
+          "warning:doubled-leading-tone": 6,
+          "warning:leading-tone": 2,
+          "info:voice-spacing": 14
+        },
+        "sungNotes": 144,
+        "sungShortShare": 0.25,
+        "pianoNotes": 71,
+        "pianoShortShare": 0.68,
+        "distinctSungDurations": 4,
+        "dynamicsMarks": 46,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 1,
+        "promptTokens": 4549,
+        "completionTokens": 4266,
+        "thinkingTokens": 37116,
+        "seconds": 336,
+        "optionsOffered": 2,
+        "optionsDropped": 0,
+        "droppedWhy": [],
+        "note": "Right now all eight voices move together in uniform half-note block chords, which hides the text and keeps the texture flat. Both options below break up that blockiness by building the choir in from the basses, passing melodic motion between pairs of voices with rests for breathing room, accelerating into a single high point in bar 7, and settling into a warm cadence in bar 8."
+      },
+      "brief": "WHAT THE COMPOSER WANTS: Make this more musically interesting and expressive while keeping it singable and keeping the words under the notes.\nIn musical terms: contrast and independence between the parts, a shape that builds to a high point, decoration placed with intent (not on every note), variety of rhythm and texture from bar to bar, and warm, singable lines.\n\nTechniques to use (pick several and apply each with intent; name them in your explanation):\n- Rhythmic layering (independent parts) (rhythm.layering): Giving each part its own rhythmic role (long, steady, moving) so the parts do not all do the same thing at once. How: Choose a lead part for each bar or phrase (the melody or the most active line). Give a second part steady medium motion (quarters or eighths) and the rest long notes or rests. Offset the entries: do not start every part on the same beat, and let a part rest through a bar.\n- Decorating one voice at a time (rhythm.single-voice-decoration): Putting rapid notes in one line while the others stay plain, then passing the decoration on. How: Pick the voice that decorates in this bar and keep the others to quarters or longer. Build the decoration from the chord: scale steps between chord notes, neighbour notes, and arpeggio figures. Land on a chord note at each strong beat so the decoration stays in harmony.\n- Building up by staggered entries (texture.cumulative-entry): Adding the parts one after another so the texture grows from one voice to the full choir. How: Choose the figure or ostinato to be shared by the entries. Start with one voice and add a new voice every one or two bars. Offset entries so they do not begin on the same beat.\n- Imitation and canon (texture.imitation): A polyphonic technique where a leading voice states a primary melody and a secondary voice repeats it after a short delay at a specified interval. How: Draft a distinct, rhythmed melodic motif in the primary voice (dux). Select a fixed time offset (e.g., two beats later) and transposition interval (e.g., octave higher) for the e\u2026 Write the continuation of the dux so that it forms consonant counterpoint against the entry of the comes.\n- Rhythmic acceleration toward a climax (rhythm.acceleration): Gradually shortening the note values in a passage so the music speeds up without a change of tempo. How: Plan the stages: for example two bars of quarters, two of eighths, then two of sixteenths. Raise the pitch or dynamics as the notes shorten. Apply it to the lead voice first and add the other voices as the build continues.\n- Melodic contour and the climax note (melody.contour-and-climax): Shaping a melody so it has a direction and a single highest point where the energy peaks. How: Decide where the highest point of the phrase falls (about two-thirds through is common). Build toward it with a rising line, a leap, or longer notes. Use the highest note only once in the phrase, on a strong beat.\n- Changing texture for contrast (texture.change-of-texture): Moving between thin and thick, chordal and imitative, solo and tutti to give sections their own character. How: List the textures you will use (solo, melody and chords, imitation, block chords). Assign one to each section and change at the boundary. Add or remove parts gradually when you want a smooth change, and abruptly for a surprise.\n\nRhythm and texture plan (so the parts do different things instead of all moving together):\n- Bars 1-2: bring the voices in one after another, Bass 2 and Bass 1 first, then the rest, each entering on a different beat. The piano supports with a steady figure.\n- Bars 3-6: one or two parts at a time carry the quick notes (Soprano 1, Soprano 2 first, then another pair), the others sustain or move at half the speed, and at least one part rests in each bar. Pass the activity on at each phrase.\n- Bar 7: let the note values shorten toward the high point (a rising line, more parts joining, louder), the lead part reaching the highest note near the end of this stretch.\n- Bar 8: settle into a clear cadence with long notes in every part.\n- Roles: no more than 4 of the 8 voices at the fastest note value at once; keep at least two voices on long notes in every bar except the climax.\n\nVoice-leading guidance (the engine will check it afterwards, so write freely, but prefer these):\n- Avoid parallel fifths and octaves between independent lines. A deliberate unison or octave doubling kept for a whole phrase is fine and is only a warning.\n- Keep each part in a singable range and avoid leaps larger than a sixth except the octave; keep the parts in order (no crossing) and the upper three voices within an octave of each other where you can.\n- Resolve a leading tone upward and a suspension downward by step. Treat non-chord notes as passing, neighbour or suspended notes.\n- Every bar of every part must add up exactly to the time signature.\n\nAnalysis of bars 1-8, worked out by the music engine from the notes (treat it as fact):\nKey: D major.\nHarmony: m1 beat 1 D (I); m1 beat 3 G (IV); m2 beat 1 A (V); m2 beat 3 D (I); m3 beat 1 Bm (vi); m3 beat 3 Em (ii); m4 beat 1 A (V); m4 beat 3 A7 (V7); m5 beat 1 G (IV); m5 beat 3 D (I); m6 beat 1 Em (ii); m6 beat 3 A (V); m7 beat 1 Bm (vi); m7 beat 3 G (IV); m8 beat 1 A (V); m8 beat 3 D (I).\nCadences: authentic (imperfect) at m2 beat 3 (V - I); plagal at m5 beat 3 (IV - I); deceptive at m7 beat 1 (V - vi); authentic (imperfect) at m8 beat 3 (V - I).\nSoprano 1: range B4-G5; scale degrees 3 6 7 3 1 4 7 7 6 3 4 7; leaps: F#5 to B4 (7 semitones, m1), G5 to C#5 (6 semitones, m4), B4 to F#5 (7 semitones, m5).\nSoprano 2: range G4-E5; scale degrees 1 4 5 1 6 2 5 5 4 1 2 5; leaps: D5 to G4 (7 semitones, m1), E5 to A4 (7 semitones, m4), G4 to D5 (7 semitones, m5).\nAlto 1: range D4-B4; scale degrees 5 1 2 5 3 6 2 4 1 5 6 2; leaps: A4 to D4 (7 semitones, m1), B4 to E4 (7 semitones, m4), D4 to A4 (7 semitones, m5).\nAlto 2: range B3-G4; scale degrees 3 6 7 3 1 4 7 7 6 3 4 7; leaps: F#4 to B3 (7 semitones, m1), G4 to C#4 (6 semitones, m4), B3 to F#4 (7 semitones, m5).\nRhythm, as measured by the engine: in 100% of the moments where three or more parts sound they all start a note together (100% would be block chords); 100% of the notes are half notes or longer; the parts' activity differs by 0.00 (0 means every part is equally busy). Per part, number of notes: Soprano 1 16, Soprano 2 16, Alto 1 16, Alto 2 16, Tenor 1 16, Tenor 2 16, Bass 1 16, Bass 2 16.",
+      "at": "2026-11-25T10:53:16.500Z"
+    },
+    {
+      "id": "T1__start",
+      "task": "T1",
+      "taskTitle": "Whole score",
+      "startingPoint": "The demo \"Gloria (draft)\": 8 bars in D major, 8 vocal parts and piano, all voices moving in parallel half-note block chords (plain by design). Whole score selected.",
+      "startFile": "starts/T1__start.musicxml",
+      "promptId": "-",
+      "prompt": "",
+      "condition": "start",
+      "method": "The starting point itself",
+      "model": null,
+      "option": "-",
+      "title": "Starting point",
+      "explanation": "",
+      "techniques": [],
+      "file": "starts/T1__start.musicxml",
+      "metrics": {
+        "ruleErrors": 29,
+        "strictRuleErrors": 106,
+        "ruleWarnings": 38,
+        "byRule": {
+          "error:parallel-perfects": 29,
+          "warning:leading-tone": 6,
+          "warning:doubled-leading-tone": 15,
+          "warning:parallel-perfects": 11,
+          "warning:melodic-leap": 6
+        },
+        "sungNotes": 128,
+        "sungShortShare": 0,
+        "pianoNotes": 32,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 1,
+        "dynamicsMarks": 0,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "thinkingTokens": 0,
+        "seconds": 0,
+        "optionsOffered": 0,
+        "optionsDropped": 0,
+        "droppedWhy": []
+      },
+      "at": "2026-11-25T10:53:21.221Z"
+    },
+    {
+      "id": "T2__start",
+      "task": "T2",
+      "taskTitle": "Build up from one melodic line",
+      "startingPoint": "Only Soprano 1 of the demo \"Gloria (draft)\" (the 8-bar melody with its words); every other part, including the piano, is empty. Whole score selected.",
+      "startFile": "starts/T2__start.musicxml",
+      "promptId": "-",
+      "prompt": "",
+      "condition": "start",
+      "method": "The starting point itself",
+      "model": null,
+      "option": "-",
+      "title": "Starting point",
+      "explanation": "",
+      "techniques": [],
+      "file": "starts/T2__start.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 4,
+        "byRule": {
+          "warning:leading-tone": 2,
+          "warning:melodic-leap": 2
+        },
+        "sungNotes": 16,
+        "sungShortShare": 0,
+        "pianoNotes": 0,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 1,
+        "dynamicsMarks": 0,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "thinkingTokens": 0,
+        "seconds": 0,
+        "optionsOffered": 0,
+        "optionsDropped": 0,
+        "droppedWhy": []
+      },
+      "at": "2026-11-25T10:53:21.234Z"
+    },
+    {
+      "id": "T3__start",
+      "task": "T3",
+      "taskTitle": "Continue a phrase",
+      "startingPoint": "Soprano 1 bars 1-4 of the demo \"Gloria (draft)\" only (melody with its words); bars 5-8 and every other part are empty. Soprano 1 bars 5-8 selected.",
+      "startFile": "starts/T3__start.musicxml",
+      "promptId": "-",
+      "prompt": "",
+      "condition": "start",
+      "method": "The starting point itself",
+      "model": null,
+      "option": "-",
+      "title": "Starting point",
+      "explanation": "",
+      "techniques": [],
+      "file": "starts/T3__start.musicxml",
+      "metrics": {
+        "ruleErrors": 0,
+        "strictRuleErrors": 0,
+        "ruleWarnings": 2,
+        "byRule": {
+          "warning:leading-tone": 1,
+          "warning:melodic-leap": 1
+        },
+        "sungNotes": 8,
+        "sungShortShare": 0,
+        "pianoNotes": 0,
+        "pianoShortShare": 0,
+        "distinctSungDurations": 1,
+        "dynamicsMarks": 0,
+        "ornamentMarks": 0
+      },
+      "run": {
+        "requests": 0,
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "thinkingTokens": 0,
+        "seconds": 0,
+        "optionsOffered": 0,
+        "optionsDropped": 0,
+        "droppedWhy": []
+      },
+      "at": "2026-11-25T10:53:21.243Z"
     }
   ],
   "tally": {
-    "requests": 39,
-    "promptTokens": 173476,
-    "completionTokens": 106544,
-    "thinkingTokens": 569555,
-    "totalTokens": 849575,
+    "requests": 70,
+    "promptTokens": 246764,
+    "completionTokens": 169900,
+    "thinkingTokens": 815002,
+    "totalTokens": 1231666,
     "byModel": {
       "gemini-4-hydrogen": {
         "requests": 15,
@@ -3027,10 +3616,10 @@
         "thinkingTokens": 57444
       },
       "gemini-4-neon": {
-        "requests": 18,
-        "promptTokens": 80011,
-        "completionTokens": 61949,
-        "thinkingTokens": 391123
+        "requests": 49,
+        "promptTokens": 153299,
+        "completionTokens": 125305,
+        "thinkingTokens": 636570
       },
       "gemini-4-carbon": {
         "requests": 6,

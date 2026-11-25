@@ -7,3 +7,5 @@ export type { HttpProviderOptions } from './http';
 export { RoutedProvider, chooseTier, STRONG_CELLS } from './router';
 export type { Quality, TaskInfo, Tier, TierChoice } from './router';
 export { groundingTags } from './grounding';
+export { composeBrief, briefRequestMessage, texturePlan, scoreFacts, DEFAULT_BRIEF_TECHNIQUES } from './brief';
+export type { BriefInput, BriefLevel } from './brief';

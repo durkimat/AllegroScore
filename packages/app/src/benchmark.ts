@@ -26,6 +26,8 @@ export interface BenchEntry {
   option: string;
   title: string;
   explanation: string;
+  /** For brief conditions: the exact brief the model was given before the request (shown once the piece is rated). */
+  brief?: string;
   file: string;
   metrics: BenchMetrics;
   run: { requests: number; promptTokens: number; completionTokens: number; thinkingTokens?: number; seconds: number };
@@ -51,7 +53,8 @@ function rng(seed: number): () => number {
 }
 
 /** The key that says which pieces answer the same request (same starting point and prompt) and so belong side by side. */
-export const groupOf = (e: Pick<BenchEntry, 'task' | 'promptId'>): string => `${e.task}-${e.promptId}`;
+/** Pieces made with a structured brief (conditions F0-FA) are their own group, so they are heard side by side and compared with each other. */
+export const groupOf = (e: Pick<BenchEntry, 'task' | 'promptId'> & { condition?: string }): string => `${e.task}-${e.promptId}${e.condition?.startsWith('F') ? ' briefs' : ''}`;
 
 /** Groups stay together (so pieces answering the same request are heard one after another); inside a group the order is shuffled, so no method is always first. */
 export function orderPieces(entries: BenchEntry[], seed: number): BenchEntry[] {
