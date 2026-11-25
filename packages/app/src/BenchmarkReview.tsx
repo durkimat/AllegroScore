@@ -114,6 +114,7 @@ export function BenchmarkReview({ model, onClose, onBack }: { model: AppModel; o
     try {
       const pb = buildPlayback(await scoreOf(which === 'piece' ? cur.file : cur.startFile));
       p.library = model.useSamples ? model.samples : undefined;
+      p.soundfont = model.useSamples && model.soundfontAvailable ? model.soundfont : undefined;
       if (model.useSamples) void model.samples.load([...new Set(pb.notes.map((n) => n.sound))]);
       p.load(pb);
       setPlaying(which);

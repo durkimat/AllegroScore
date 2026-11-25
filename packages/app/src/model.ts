@@ -1,6 +1,7 @@
 import { DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
 import type { Ambition, HistoryTurn, Quality } from '@allegroscore/ai';
-import { Player, SampleLibrary, buildPlayback, exportMidi } from '@allegroscore/audio';
+import { Player, SampleLibrary, SoundfontEngine, buildPlayback, exportMidi } from '@allegroscore/audio';
+import soundfontProcessorUrl from 'spessasynth_lib/dist/spessasynth_processor.min.js?url';
 import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
@@ -98,6 +99,10 @@ export class AppModel {
   ruleSettings: RuleSettings = DEFAULT_RULE_SETTINGS;
   /** Sampled instruments (downloaded the first time a sound that has a pack is played); the built-in synthesiser plays until then. */
   readonly samples = new SampleLibrary();
+  /** A General MIDI sound bank (MuseScore General, fetched when the app is built) for the choir, strings, winds and other sounds that have no pack of their own. Used with the same switch as the samples. */
+  readonly soundfont = new SoundfontEngine({ url: `${import.meta.env.BASE_URL}packs/musescore-general/MuseScore_General.sf3`, processorUrl: soundfontProcessorUrl });
+  /** False when this build has no sound bank (it was not fetched), so the Setup dialog does not offer what is not there. */
+  soundfontAvailable = false;
   /** Use sampled sounds where a pack exists. Kept in this browser; off by default on small screens to save mobile data. */
   useSamples: boolean = (() => {
     try {
@@ -250,7 +255,10 @@ export class AppModel {
       this.#bump();
     });
     this.player.library = this.useSamples ? this.samples : undefined;
+    this.player.soundfont = this.useSamples ? this.soundfont : undefined;
     this.samples.subscribe(() => this.#bump());
+    this.soundfont.subscribe(() => this.#bump());
+    if (typeof window !== 'undefined' && this.#autosave) void this.soundfont.available().then((ok) => { this.soundfontAvailable = ok; if (!ok) this.player.soundfont = undefined; this.#bump(); });
     if (typeof window !== 'undefined' && this.#autosave) void this.samples.registerFromUrl(`${import.meta.env.BASE_URL}packs/salamander-piano/pack.json`).catch(() => undefined);
     this.ruleSettings = this.#loadRuleSettings();
     this.#attach(score);
@@ -915,6 +923,7 @@ export class AppModel {
   setUseSamples(on: boolean): void {
     this.useSamples = on;
     this.player.library = on ? this.samples : undefined;
+    this.player.soundfont = on && this.soundfontAvailable ? this.soundfont : undefined;
     try { localStorage.setItem('allegroscore:samples', on ? 'on' : 'off'); } catch { /* ignore */ }
     this.#bump();
   }

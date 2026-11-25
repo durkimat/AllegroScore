@@ -204,6 +204,12 @@ function SetupDialog({ model }: { model: AppModel }) {
       </div>
       <label><input type="checkbox" data-testid="setup-samples" checked={model.useSamples} onChange={(e) => model.setUseSamples(e.target.checked)} /> Use sampled instruments where available (a real piano recording, about 8 MB, downloaded the first time you play)</label>
       {model.useSamples && model.sampleStatus.length > 0 && <div className="muted" data-testid="sample-credit">{model.samples.packFor('piano')?.licence.credit} Licence: {model.samples.packFor('piano')?.licence.name}.</div>}
+      {model.useSamples && model.soundfontAvailable && (
+        <div className="muted" data-testid="soundfont-status">
+          Choir, strings, winds and the rest: {model.soundfont.status === 'ready' ? 'sampled (MuseScore General)' : model.soundfont.status === 'loading' ? `loading ${Math.round(model.soundfont.progress * 100)}% of about 38 MB` : model.soundfont.status === 'failed' ? 'could not load, using the built-in sound' : 'downloads the first time you press play'}.
+          {' '}MuseScore General, MIT licence, © S. Christian Collins, Frank Wen and contributors (see the credits file); played with SpessaSynth, Apache-2.0.
+        </div>
+      )}
       {model.useSamples && model.sampleStatus.map((s) => <div key={s.sound} className="muted" data-testid={`sample-status-${s.sound}`}>{s.sound}: {s.status === 'ready' ? 'sampled' : s.status === 'loading' ? `loading ${Math.round(s.progress * 100)}%` : s.status === 'failed' ? 'could not load, using the built-in sound' : 'not loaded yet'}</div>)}
       <div className="row">
         <select data-testid="setup-add-select" value={add} onChange={(e) => setAdd(e.target.value)}>{PART_PRESETS.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}</select>

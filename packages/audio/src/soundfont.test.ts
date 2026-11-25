@@ -1,0 +1,71 @@
+import { describe, expect, it } from 'vitest';
+import { SOUNDS } from '@allegroscore/core';
+import { MELODIC_CHANNELS, SoundfontEngine, soundSlot } from './soundfont';
+import type { SynthLike } from './soundfont';
+
+function fakeSynth() {
+  const calls: string[] = [];
+  const synth: SynthLike = {
+    isReady: Promise.resolve(),
+    soundBankManager: { addSoundBank: async (_b, id) => { calls.push(`bank:${id}`); } },
+    connect: () => { calls.push('connect'); },
+    disconnect: () => { calls.push('disconnect'); },
+    programChange: (c, p) => { calls.push(`program:${c}:${p}`); },
+    controllerChange: () => undefined,
+    noteOn: (c, m, v, o) => { calls.push(`on:${c}:${m}:${v}:${o?.time}`); },
+    noteOff: (c, m, o) => { calls.push(`off:${c}:${m}:${o?.time}`); },
+    stopAll: () => { calls.push('stopAll'); },
+  };
+  return { synth, calls };
+}
+const okFetch = (bytes = 8) => (async () => new Response(new Uint8Array(bytes), { status: 200, headers: { 'content-length': String(bytes) } })) as unknown as typeof fetch;
+const ctx = {} as AudioContext;
+const node = {} as AudioNode;
+
+describe('sound slots', () => {
+  it('give every sound its own melodic channel and its General MIDI program', () => {
+    const slots = SOUNDS.map((s) => soundSlot(s.key)!);
+    expect(new Set(slots.map((s) => s.channel)).size).toBe(slots.length);
+    expect(slots.every((s) => s.channel !== 9)).toBe(true);
+    expect(soundSlot('choir')).toEqual({ channel: MELODIC_CHANNELS[2], program: 52 });
+    expect(soundSlot('nonsense')).toBeUndefined();
+  });
+});
+
+describe('SoundfontEngine', () => {
+  it('stays quiet until ready, then schedules each note with its start and end time', async () => {
+    const { synth, calls } = fakeSynth();
+    const e = new SoundfontEngine({ url: '/bank.sf3', processorUrl: '/p.js', fetch: okFetch(), createSynth: async () => synth });
+    expect(e.instrument('choir')).toBeUndefined();
+    await e.attach(ctx, node);
+    expect(e.status).toBe('ready');
+    expect(calls).toContain('bank:main');
+    expect(calls).toContain('program:2:52');
+    e.instrument('choir')!.play(ctx, node, { midi: 64, velocity: 80, start: 1.5, end: 2.25 });
+    expect(calls).toContain('on:2:64:80:1.5');
+    expect(calls).toContain('off:2:64:2.25');
+    e.stopAll();
+    expect(calls.at(-1)).toBe('stopAll');
+  });
+  it('reconnects to the new output bus on each start', async () => {
+    const { synth, calls } = fakeSynth();
+    const e = new SoundfontEngine({ url: '/bank.sf3', processorUrl: '/p.js', fetch: okFetch(), createSynth: async () => synth });
+    await e.attach(ctx, node);
+    const before = calls.filter((c) => c === 'connect').length;
+    await e.attach(ctx, {} as AudioNode);
+    expect(calls.filter((c) => c === 'disconnect')).toHaveLength(1);
+    expect(calls.filter((c) => c === 'connect').length).toBe(before + 1);
+  });
+  it('falls back (no instrument, status failed) when the download or the start fails', async () => {
+    const bad = new SoundfontEngine({ url: '/x', processorUrl: '/p.js', fetch: (async () => new Response('no', { status: 404 })) as unknown as typeof fetch, createSynth: async () => fakeSynth().synth });
+    await bad.attach(ctx, node);
+    expect(bad.status).toBe('failed');
+    expect(bad.error).toMatch(/404/);
+    expect(bad.instrument('piano')).toBeUndefined();
+  });
+  it('says whether the bank is there, and treats a home-page answer as missing', async () => {
+    const html = (async () => new Response('<html>', { status: 200, headers: { 'content-type': 'text/html' } })) as unknown as typeof fetch;
+    expect(await new SoundfontEngine({ url: '/b', processorUrl: '/p', fetch: html }).available()).toBe(false);
+    expect(await new SoundfontEngine({ url: '/b', processorUrl: '/p', fetch: okFetch() }).available()).toBe(true);
+  });
+});

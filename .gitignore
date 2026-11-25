@@ -24,3 +24,7 @@ logs/
 
 # Personal Claude Code settings (permissions), not shared
 .claude/settings.local.json
+
+# Sound bank fetched at build time (see packages/app/public/packs/musescore-general/CREDITS.md)
+packages/app/public/packs/musescore-general/*.sf3
+packages/app/public/packs/musescore-general/*.part

@@ -5,6 +5,11 @@
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
-  "scripts": { "build": "tsc -b" },
-  "dependencies": { "@allegroscore/core": "*" }
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@allegroscore/core": "*",
+    "spessasynth_lib": "^4.4.10"
+  }
 }

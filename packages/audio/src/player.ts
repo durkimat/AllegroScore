@@ -2,6 +2,7 @@ import { createInstrument, createMaster } from './synth';
 import type { Instrument } from './synth';
 import type { Playback, PlaybackNote } from './playback';
 import type { SampleLibrary } from './sampler';
+import type { SoundfontEngine } from './soundfont';
 
 export type PlayerState = 'stopped' | 'playing' | 'paused';
 
@@ -12,6 +13,8 @@ export interface PlayerOptions {
   lookahead?: number;
   /** Sampled instruments, used for any sound whose pack has finished loading (otherwise the built-in synthesiser plays). */
   library?: SampleLibrary;
+  /** A General MIDI sound bank for the sounds that have no sample pack (choir, strings, winds and so on). */
+  soundfont?: SoundfontEngine;
 }
 
 /**
@@ -40,9 +43,11 @@ export class Player {
   #lookahead: number;
   readonly #factory: () => AudioContext;
   #library: SampleLibrary | undefined;
+  #soundfont: SoundfontEngine | undefined;
 
   constructor(options: PlayerOptions = {}) {
     this.#library = options.library;
+    this.#soundfont = options.soundfont;
     this.#lookahead = options.lookahead ?? 0.6;
     this.#factory = options.contextFactory ?? (() => new AudioContext());
   }
@@ -114,6 +119,7 @@ export class Player {
     this.#teardownVoices();
     this.#master = createMaster(ctx);
     this.#master.output.connect(ctx.destination);
+    if (this.#soundfont) void this.#soundfont.attach(ctx, this.#master.input);
     this.#anchorPos = pos;
     this.#anchorCtx = ctx.currentTime + 0.06;
     this.#wraps = 0;
@@ -131,9 +137,16 @@ export class Player {
     this.#library = lib;
   }
 
+  /** The sound bank to use for sounds without a sample pack (or none). */
+  set soundfont(engine: SoundfontEngine | undefined) {
+    this.#soundfont = engine;
+  }
+
   #instrument(sound: string): Instrument {
     const sampled = this.#library?.instrument(sound);
     if (sampled) return sampled;
+    const banked = this.#soundfont?.instrument(sound);
+    if (banked) return banked;
     let i = this.#instruments.get(sound);
     if (!i) this.#instruments.set(sound, (i = createInstrument(sound)));
     return i;
@@ -214,6 +227,7 @@ export class Player {
     const out = m.output as GainNode;
     out.gain.cancelScheduledValues(t);
     out.gain.setTargetAtTime(0, t, 0.015);
+    this.#soundfont?.stopAll();
     setTimeout(() => m.dispose(), 120);
     this.#master = undefined;
   }
