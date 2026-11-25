@@ -35,17 +35,21 @@ export interface ChordMatch {
 const NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
 export const pcName = (pc: number): string => NAMES[((pc % 12) + 12) % 12]!;
 
+/** One reading of some sounding notes as a chord, with how well it fits (higher is better; roughly -1 to 1, relative to the weight of the notes). */
+export interface ChordCandidate extends ChordMatch {
+  score: number;
+}
+
 /**
- * The best chord for some sounding pitch classes. `weights` maps pitch class to how much it sounds (duration); `bass` is the lowest note's
- * pitch class. Notes outside the chord count against it (they may be non-chord tones), and missing the root or third counts more than missing
- * the fifth, as in everyday harmonic analysis.
+ * The best readings of some sounding pitch classes, best first. `weights` maps pitch class to how much it sounds (duration); `bass` is the lowest note's pitch class. Notes outside the
+ * chord count against it (they may be non-chord tones), and missing the root or third counts more than missing the fifth, as in everyday harmonic analysis.
  */
-export function identifyChord(weights: Map<number, number>, bass: number | undefined): ChordMatch | undefined {
+export function chordCandidates(weights: Map<number, number>, bass: number | undefined, limit = 6): ChordCandidate[] {
   const total = [...weights.values()].reduce((a, b) => a + b, 0);
-  if (total <= 0) return undefined;
+  if (total <= 0) return [];
   const present = [...weights.keys()];
-  if (present.length < 2 && bass === undefined) return undefined;
-  let best: { score: number; root: number; t: Template } | undefined;
+  if (present.length < 2 && bass === undefined) return [];
+  const all: { score: number; root: number; t: Template }[] = [];
   for (let root = 0; root < 12; root++) {
     for (const t of TEMPLATES) {
       const set = new Set(t.tones.map((x) => (root + x) % 12));
@@ -64,13 +68,25 @@ export function identifyChord(weights: Map<number, number>, bass: number | undef
       if (bass !== undefined && root === bass) score += 0.12 * total;
       if (t.tones.length === 4) score -= 0.03 * total; // prefer the simpler reading when equal
       if (t.quality === 'augmented' || t.quality === 'diminished7') score -= 0.04 * total;
-      if (!best || score > best.score) best = { score, root, t };
+      all.push({ score, root, t });
     }
   }
-  if (!best || best.score <= 0) return undefined;
-  const tones = best.t.tones.map((x) => (best!.root + x) % 12);
-  const inversion = bass === undefined ? 0 : tones.indexOf(bass);
-  return { root: best.root, quality: best.t.quality, tones, inversion, confidence: Math.max(0, Math.min(1, best.score / total)) };
+  return all
+    .sort((x, y) => y.score - x.score)
+    .slice(0, limit)
+    .filter((c) => c.score > 0)
+    .map((c) => {
+      const tones = c.t.tones.map((x) => (c.root + x) % 12);
+      const inversion = bass === undefined ? 0 : tones.indexOf(bass);
+      return { root: c.root, quality: c.t.quality, tones, inversion, confidence: Math.max(0, Math.min(1, c.score / total)), score: c.score / total };
+    });
+}
+
+/** The single best chord for some sounding pitch classes (see `chordCandidates`). */
+export function identifyChord(weights: Map<number, number>, bass: number | undefined): ChordMatch | undefined {
+  const best = chordCandidates(weights, bass, 1)[0];
+  if (!best) return undefined;
+  return { root: best.root, quality: best.quality, tones: best.tones, inversion: best.inversion, confidence: best.confidence };
 }
 
 const MAJOR_DEGREES: Record<number, string> = { 0: 'I', 2: 'II', 4: 'III', 5: 'IV', 7: 'V', 9: 'VI', 11: 'VII' };
