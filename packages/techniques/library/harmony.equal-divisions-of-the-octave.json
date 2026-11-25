@@ -1,0 +1,75 @@
+{
+  "id": "harmony.equal-divisions-of-the-octave",
+  "version": 1,
+  "name": "Equal divisions of the octave",
+  "category": "harmony",
+  "summary": "Root progressions that divide the octave into equal steps (by minor seconds, major seconds, minor thirds, major thirds or tritones) and so avoid any tonal centre.",
+  "description": "Composers of the nineteenth century created ambiguity by using chord roots that divide the octave equally. In a purely diatonic system the octave is divided unequally (the tritone in the descending-fifths sequence, the half steps in an ascending-step sequence), and the asymmetry of major and minor scales pulls toward a tonic. A progression of roots by major thirds (C, E, G-sharp or A-flat, C) leaves the key quickly and contains no dominant-to-tonic motion at all. There are only five equal divisions of the octave: by minor seconds (the chromatic scale), major seconds (the whole-tone scale), minor thirds, major thirds and tritones. The earliest examples are short passages in works that otherwise follow common-practice tonality; they foreshadow the break-up of the tonal system in the twentieth century.",
+  "whenToUse": "For a passage that should lose its sense of key, or to reach a distant key by a symmetrical route.",
+  "howToApply": [
+    "Choose the interval of division (minor third and major third are the commonest).",
+    "Move the chord roots by that interval until you return to the starting note.",
+    "Keep the chords of one quality (all major, or all minor) so the pattern is symmetrical.",
+    "Use the passage as an excursion, and re-establish a key afterwards with a cadence.",
+    "Combine with a common tone between chords for smooth voice leading."
+  ],
+  "impact": "Ambiguity: the ear cannot tell where home is.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.chromatic-mediant",
+    "harmony.chromatic-sequences"
+  ],
+  "related": [
+    "harmony.chromatic-sequences",
+    "harmony.chromatic-mediant",
+    "melody.whole-tone",
+    "harmony.nonfunctional-tonality"
+  ],
+  "tags": [
+    "equal-divisions-of-the-octave"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, then corrected against the reference below and machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Equal Divisions of the Octave\", viva.pressbooks.pub/openmusictheory/chapter/equal-divisions-of-the-octave/ (read via the Internet Archive, 2026-11-25). Explains why root progressions that divide the octave equally avoid a tonal centre, and lists the five ways to divide it.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/equal-divisions-of-the-octave/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

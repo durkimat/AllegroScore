@@ -1,17 +1,17 @@
 {
   "id": "harmony.dominant-ninth-thirteenth",
-  "version": 1,
+  "version": 2,
   "name": "Dominant ninth and thirteenth chords",
   "category": "harmony",
-  "summary": "A dominant seventh with a ninth (and sometimes a thirteenth) added for a richer lead into the tonic.",
-  "description": "The dominant ninth chord adds a note a ninth above the root to a dominant seventh; the thirteenth adds the sixth above the octave. In SATB writing the fifth is usually left out so there is room. The ninth and thirteenth are dissonances that typically resolve down by step with the seventh as the chord moves to the tonic. They are a staple of the Romantic and later cadence and of jazz harmony.",
+  "summary": "A dominant seventh with a ninth, eleventh or thirteenth added, in root position almost always, each extension resolving in its usual way.",
+  "description": "Extended dominant chords add upper notes to the dominant seventh. In four-part writing the ninth replaces a doubled root and resolves down by step; the eleventh replaces the third and resolves by common tone; the thirteenth replaces the fifth and resolves down by a third. Extended chords are almost always in root position. The ninth is the most common and gives a richer lead into the tonic; the thirteenth and the eleventh are rarer and more colourful. They are a staple of the Romantic cadence and of jazz harmony.",
   "whenToUse": "For a richer approach to a cadence, or to intensify the dominant before the tonic.",
   "howToApply": [
-    "Build a dominant seventh chord and add the ninth above the root.",
-    "In four voices, leave out the fifth.",
-    "Put the ninth in the top voice for the strongest effect.",
-    "Resolve the ninth down by step to the fifth of the tonic chord, and the seventh down to the third.",
-    "Use it on the strong beat before the tonic."
+    "Build a root-position dominant seventh chord.",
+    "Add the ninth in place of a doubled root, preferably in the top voice for the strongest effect.",
+    "Resolve the ninth down by step, the seventh down by step and the third (leading note) up to the tonic.",
+    "For a thirteenth, replace the fifth and resolve it down by a third; for an eleventh, replace the third and hold it as a common tone.",
+    "Keep the chord in root position."
   ],
   "impact": "Richness and anticipation: the dominant feels bigger.",
   "constraints": [
@@ -63,9 +63,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft: written by Claude in our own words, then corrected against the reference below and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Altered and Extended Chords\", viva.pressbooks.pub/openmusictheory/chapter/altered-and-extended-dominant-chords/ (read via the Internet Archive, 2026-11-25). Describes how the 9th, 11th and 13th replace chord members and how each resolves.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/altered-and-extended-dominant-chords/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

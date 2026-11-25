@@ -1,19 +1,19 @@
 {
   "id": "harmony.harmonic-elision",
-  "version": 1,
+  "version": 2,
   "name": "Harmonic elision",
   "category": "harmony",
-  "summary": "Skipping or overlapping part of an expected progression so a chord seems to be missing or doubles as two things.",
-  "description": "In harmonic elision a chord that normally comes between two others is left out or merged into the next. A raised-root elision, for example, can jump from a chord to the next in a sequence so that a step appears missing. It is a way to keep a sequence moving faster or to create a surprising turn. It is commonly found in late-Romantic music.",
-  "whenToUse": "To give a familiar progression a surprising turn.",
+  "summary": "Suppressing an expected chord in favour of a similar chord with a different function: by lowering the leading note, or by raising the root of the expected chord.",
+  "description": "Harmonic elision is the suppression of an expected chord, replaced by a chord that is similar but functionally distinct. It often sounds like two harmonic events at once, which is what separates it from a plain substitution. There are two kinds. In a leading-tone elision the expected triad is replaced by the dominant seventh on the same root, or by a functionally equivalent fully diminished seventh; the leading note (or applied leading note) is lowered instead of rising by a semitone, and the bass stays put unless it held the leading note. In a raised-root elision the root of the expected chord is raised to become a leading note (or applied leading note), and the new chord is V, V7 or vii-dim-7, with the bass as close as possible to the expected bass note.",
+  "whenToUse": "To give an expected arrival a surprising, harmonically richer turn without losing the underlying progression.",
   "howToApply": [
-    "Choose a standard progression.",
-    "Omit one chord or merge two.",
-    "Make sure the bass still moves logically.",
-    "Check that the listener can still hear the intended direction.",
-    "Use it once, not repeatedly."
+    "Identify the chord the listener expects next.",
+    "For a leading-tone elision, replace it with the dominant seventh on the same root (or the equivalent diminished seventh) and lower the leading note.",
+    "For a raised-root elision, raise the root so it becomes a leading note and use V, V7 or a diminished seventh.",
+    "Keep the bass the same, or as close as possible to the expected bass.",
+    "Use it once or twice: the effect depends on the expectation being clear."
   ],
-  "impact": "Surprise within a familiar frame.",
+  "impact": "Surprise within a familiar frame: the music seems to do two things at once.",
   "constraints": [
     {
       "rule": "parallel-perfects",
@@ -48,9 +48,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft: written by Claude in our own words, then corrected against the reference below and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Harmonic Elision\", viva.pressbooks.pub/openmusictheory/chapter/harmonic-elision/ (read via the Internet Archive, 2026-11-25). Defines harmonic elision and its two types, leading-tone elision and raised-root elision.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/harmonic-elision/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

@@ -42,3 +42,15 @@ Written to close every gap in `docs/CURRICULUM-COVERAGE.md`: sequences and galan
 What "covered" means here: there is a draft entry in our own words with how-to steps, and where a short notated example could show it, an example that the engine checks. It does not mean a theorist has reviewed it, or that it is deep. Forms (sonata, rondo, aria) and structures (twelve-tone, fugue after the exposition) have no notated example because one bar cannot show them. `rhythm.layering` was revised (version 2) after real choral music showed equal activity with offset rhythm, not a busy part over static ones.
 
 Still thin: the "why" (effect) records and examples. The galant schemas were completed on 2026-11-25 from Open Music Theory's summary tables (batch H), which also corrected the Romanesca. Aleatoric music and microtonality are described, but this app cannot check or represent them. Orchestration beyond choir and piano remains parked.
+
+## Source check, 2026-11-25 (batches H and I)
+Following the suggestion to look up specifics for techniques whose source was thin, entries written from memory were compared with Open Music Theory (CC BY-SA 4.0, read via the Internet Archive and cited as a reference with the wording kept our own). This found real errors, now corrected (each entry is version 2 and lists the source):
+
+- `galant.romanesca` had the older Renaissance bass; the galant schema is melody 1-5-1-1 over bass 1-7-6-3 (I, V6, vi, I6). Twelve galant schemas were added or checked against the summary tables.
+- `harmony.mediant-iii-chord`: iii is a weak predominant used sparingly (not a gentle linking chord and not a substitute for I6).
+- `harmony.harmonic-elision`: it is suppression of an expected chord in favour of a similar chord of different function (leading-tone elision and raised-root elision), not skipping a chord.
+- `harmony.altered-dominant` and `harmony.dominant-ninth-thirteenth`: altered dominants alter the fifth (each resolves by step); the ninth replaces a doubled root, the eleventh the third, the thirteenth the fifth.
+- `harmony.omnibus`, `harmony.chromatic-modulation`, `harmony.chromatic-mediant` (three grades of mediant), `harmony.neo-riemannian` (six transformations), `harmony.six-in-the-bass`, `harmony.rule-of-the-octave` and `harmony.sequence-5-6` were made precise.
+- Three topics those chapters cover were added: common-tone chords, chromatic sequences, and equal divisions of the octave.
+
+Entries still written from general knowledge and not yet checked against a source: the rest of the 2026-11-25 batches. The same method applies to each: find the matching chapter (Open Music Theory, or Rubin's text from the PDF), compare, correct, cite. The chapter text is read through `web.archive.org/web/2024/<original address>`.

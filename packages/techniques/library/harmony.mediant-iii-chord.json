@@ -1,19 +1,19 @@
 {
   "id": "harmony.mediant-iii-chord",
-  "version": 1,
+  "version": 2,
   "name": "The iii chord",
   "category": "harmony",
-  "summary": "The chord on the third scale degree: a quiet, in-between chord that links the tonic and what follows.",
-  "description": "The iii chord (E minor in C major) shares two notes with both the tonic and the dominant, so it can substitute for either in some places. It is used as a link between I and IV, in a descending sequence (iii, vi, ii, V), or in a first-inversion form in the bass (the third scale degree in the bass). It is gentle and sometimes ambiguous. In modal and folk-influenced music it can be a main chord.",
-  "whenToUse": "To soften a progression, to link the tonic to the subdominant, or in a descending-thirds or fifths sequence.",
+  "summary": "The chord on the third scale degree: a weak predominant, used sparingly, usually after the tonic when the leading note falls in an upper voice.",
+  "description": "The iii chord (III in minor) is a weak predominant: it behaves like vi and normally travels through a strong predominant (ii or IV) on its way to V. Its most typical use is after the tonic, harmonising a falling leading note in an upper voice (in minor it is the lowered seventh that falls). It usually appears in root position and is not a substitute for I6: the bass line 1-2-3 is normally harmonised with I6 and not iii. It can also go straight to V when the bass arpeggiates 1-3-5 (I-iii-V), though that does not work well in minor, because the lowered seventh in III would sit right next to the raised seventh in V. It is not common, so it is a spice to use sparingly.",
+  "whenToUse": "To soften the move from the tonic toward a predominant, when a leading note falls in an upper voice, or in a bass arpeggio from the tonic upward.",
   "howToApply": [
-    "Place iii between I and IV, or between I and vi.",
-    "Follow it with vi, IV or a predominant chord, not V directly.",
-    "Use it in a descending sequence (I, iii, vi, ii, V).",
-    "Keep it on a weak beat or short unless it is a deliberate colour.",
-    "In minor, the equivalent is III."
+    "Use iii after the tonic, under a falling leading note (7 to 6), not as a stand-in for I6.",
+    "Keep it in root position.",
+    "Move it to a strong predominant (ii or IV) and then to V.",
+    "In a bass arpeggio 1-3-5, I-iii-V works in major only.",
+    "In minor, use the major III built on the lowered seventh and avoid putting it next to the raised seventh."
   ],
-  "impact": "A gentle, in-between colour.",
+  "impact": "A gentle, slightly veiled colour that postpones the drive toward the cadence.",
   "constraints": [
     {
       "rule": "parallel-perfects",
@@ -49,9 +49,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft: written by Claude in our own words, then corrected against the reference below and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"The Mediant Harmonizing Mi (3) in the Bass\", viva.pressbooks.pub/openmusictheory/chapter/the-mediant/ (read via the Internet Archive, 2026-11-25). Describes iii as a weak predominant that normally moves through a strong predominant; usually root position and not a substitute for I6.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/the-mediant/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

@@ -182,7 +182,7 @@ const GROW = [
   [/^Descending and ascending 5-6/, 'covered', ['harmony.sequence-5-6']],
   [/^Ascending fifths sequence/, 'covered', ['harmony.sequence-ascending-fifths']],
   [/^Harmonic sequence$/, 'covered', ['harmony.circle-of-fifths', 'harmony.sequence-5-6', 'harmony.sequence-ascending-fifths', 'harmony.sequence-parallel-63', 'harmony.sequential-modulation']],
-  [/^Chromatic sequences/, 'covered', ['harmony.circle-of-fifths', 'harmony.sequence-5-6', 'harmony.sequence-parallel-63', 'harmony.sequence-ascending-fifths']],
+  [/^Chromatic sequences/, 'covered', ['harmony.chromatic-sequences', 'harmony.circle-of-fifths', 'harmony.sequence-5-6', 'harmony.sequence-parallel-63', 'harmony.sequence-ascending-fifths']],
   [/^Sonata form|^Composing a sonata/, 'covered', ['form.sonata']],
   [/^Compound ternary/, 'covered', ['form.compound-ternary']],
   [/^Five-part rondo|^Rondo:/, 'covered', ['form.rondo']],
@@ -202,13 +202,13 @@ const GROW = [
   [/^Expansion and contraction/, 'covered', ['form.phrase-extension-and-elision', 'form.phrase-contraction']],
   [/^Formal sections|^Common formal sections/, 'covered', ['form.transition', 'form.coda-and-endings', 'form.introduction-retransition', 'form.song-forms', 'form.variation']],
   [/^Scale degree 6 in the bass/, 'covered', ['harmony.six-in-the-bass', 'harmony.mediant-iii-chord']],
-  [/^Chromatic modulation/, 'covered', ['harmony.chromatic-modulation', 'harmony.pivot-chord-modulation']],
+  [/^Chromatic modulation/, 'covered', ['harmony.chromatic-modulation', 'harmony.pivot-chord-modulation', 'harmony.equal-divisions-of-the-octave']],
   [/^Tonicisation and extended/, 'covered', ['harmony.secondary-dominant', 'harmony.pivot-chord-modulation', 'harmony.modulation-to-dominant', 'harmony.modulation-to-relative']],
   [/^Modulation to any key/, 'covered', ['harmony.pivot-chord-modulation', 'harmony.chromatic-modulation', 'harmony.sequential-modulation']],
   [/^The omnibus/, 'covered', ['harmony.omnibus']],
   [/^Neo-Riemannian/, 'covered', ['harmony.neo-riemannian']],
   [/^Diatonic and chromatic mediants/, 'covered', ['harmony.chromatic-mediant', 'harmony.diatonic-mediants']],
-  [/^Common-tone/, 'covered', ['harmony.diminished-seventh', 'harmony.harmonic-elision']],
+  [/^Common-tone/, 'covered', ['harmony.common-tone-chords', 'harmony.diminished-seventh', 'harmony.harmonic-elision']],
   [/^Twentieth-century rhythm/, 'covered', ['rhythm.asymmetric-meter', 'rhythm.changing-meter', 'rhythm.polymeter', 'rhythm.ametric-music', 'texture.ostinato']],
   [/^Diatonic modes in the 20th|^Modes$/, 'covered', ['harmony.modal-writing', 'harmony.mode-dorian', 'harmony.mode-phrygian', 'harmony.mode-lydian', 'harmony.mode-mixolydian']],
   [/^Jazz:/, 'covered', ['jazz.swing-rhythm', 'jazz.chord-symbols-and-extensions', 'jazz.voicings', 'jazz.ii-v-i', 'jazz.turnarounds', 'jazz.substitutions', 'jazz.chord-scale-theory', 'jazz.blues-12-bar', 'melody.blues-scale']],
@@ -221,7 +221,7 @@ const GROW = [
   [/^Nonfunctional tonality/, 'covered', ['harmony.nonfunctional-tonality']],
   [/^Composing an aria/, 'covered', ['form.aria']],
   [/^Post-1900 chords/, 'covered', ['harmony.quartal-chords', 'harmony.clusters-and-seconds', 'harmony.added-note-chords', 'harmony.polytonality']],
-  [/^Common-tone diminished seventh/, 'covered', ['harmony.diminished-seventh', 'harmony.harmonic-elision']],
+  [/^Common-tone diminished seventh/, 'covered', ['harmony.common-tone-chords', 'harmony.diminished-seventh']],
 ];
 for (const [re, status, ids, note] of GROW) {
   const hits = items.filter((i) => re.test(i.label));

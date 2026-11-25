@@ -1,19 +1,19 @@
 {
   "id": "harmony.omnibus",
-  "version": 1,
+  "version": 2,
   "name": "The omnibus progression",
   "category": "harmony",
-  "summary": "A chromatic chain in which two voices move in contrary motion by semitones through a series of dominant-type chords.",
-  "description": "The omnibus progression is a chromatic voice-leading pattern in which a dominant seventh chord moves to another chord of the same kind by two voices moving outward (or inward) in semitones, while the others hold still. It converges or diverges and can lead through a series of chords to the dominant. It is a rare, striking device from the Romantic period.",
-  "whenToUse": "For a long chromatic build or a surprising route to the dominant.",
+  "summary": "A chromatic voice exchange over a dominant seventh: the bass rises by semitone while the leading note falls (converging), or the reverse (diverging), the other voices staying still.",
+  "description": "The omnibus progression prolongs dominant harmony through a chromatic voice exchange in contrary motion: two voices swap while the others hold as common tones. In the converging form it begins on a root-position dominant seventh; the bass rises by semitone and the voice with the leading note falls by semitone. After three semitones the chord can be heard as another root-position dominant seventh or as a German augmented sixth (they are enharmonically equivalent); after four semitones it is the starting chord again, now in first inversion. The pattern gives five chords. In the diverging form the seventh rises while the bass, starting on the root, falls. Either form can \"reset\" on reaching a new root-position dominant seventh and so travel to distant keys. A variant replaces the second chord with a diminished seventh. Brahms uses it in the Scherzo Op. 4.",
+  "whenToUse": "To prolong a dominant chord with a smooth chromatic glide, or to travel to a distant key.",
   "howToApply": [
-    "Start with a dominant seventh chord.",
-    "Move two voices by semitone in contrary motion.",
-    "Hold the other voices still.",
-    "Repeat through the chain.",
-    "End on the dominant or tonic."
+    "Start on a root-position dominant seventh.",
+    "Move the bass up a semitone and the leading note down a semitone (converging), or the seventh up and the bass down (diverging).",
+    "Keep every other voice as a common tone.",
+    "After three or four semitones, either stop on the dominant or reinterpret the chord as a new dominant and repeat.",
+    "Resolve to the tonic of the key you have reached."
   ],
-  "impact": "A chromatic glide through shifting dominant colours.",
+  "impact": "A chromatic glide that stretches the dominant before the tonic arrives.",
   "constraints": [
     {
       "rule": "parallel-perfects",
@@ -50,9 +50,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft: written by Claude in our own words, then corrected against the reference below and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"The Omnibus Progression\", viva.pressbooks.pub/openmusictheory/chapter/the-omnibus-progression/ (read via the Internet Archive, 2026-11-25). Defines the converging and diverging omnibus and how it can reset to modulate.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/the-omnibus-progression/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

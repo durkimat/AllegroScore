@@ -1,19 +1,19 @@
 {
   "id": "harmony.altered-dominant",
-  "version": 1,
+  "version": 2,
   "name": "Altered dominants (flat 9, sharp 9, flat 5, sharp 5)",
   "category": "harmony",
-  "summary": "A dominant chord with one or more notes raised or lowered by a semitone for extra tension.",
-  "description": "An altered dominant keeps the dominant function but changes one or more of its notes: the fifth lowered or raised, the ninth lowered or raised. Each alteration adds tension that resolves into the tonic. The flat-ninth dominant is the commonest and gives a dark, urgent colour, frequently used in minor keys and in jazz. In four voices, the altered note is usually placed in an upper voice and resolves by step.",
-  "whenToUse": "To increase tension before an important cadence.",
+  "summary": "A dominant chord with its fifth raised or lowered (augmented or diminished fifth), the altered note resolving by step to the next chord.",
+  "description": "An altered dominant keeps a major third and changes the fifth: an augmented fifth (marked with a plus) or a diminished fifth (marked with a small circle). The augmented fifth typically resolves up by step to the third of the next chord, most often a major triad, and the diminished fifth resolves down by semitone to the root of the next chord. Franck uses a dominant seventh with an augmented fifth to modulate abruptly from F-sharp minor to D major. In jazz and late-Romantic writing the ninth is also altered (flat or sharp), which gives a darker, more urgent colour; this is a related practice and is covered in the extended-chord and jazz entries.",
+  "whenToUse": "To add a sharp tension to the dominant just before the tonic, or to modulate abruptly.",
   "howToApply": [
-    "Start with a dominant seventh chord.",
-    "Alter the fifth or the ninth by a semitone.",
-    "Place the altered note in the top or an inner voice and resolve it by step.",
+    "Start from a dominant seventh chord with a major third.",
+    "Raise the fifth (augmented) and let it rise to the third of the target chord, or lower it (diminished) and let it fall by a semitone to the target root.",
+    "Place the altered note where it can be heard and resolve it by step.",
     "Resolve the chord to the tonic.",
     "Use it sparingly: it is a strong colour."
   ],
-  "impact": "Dark, urgent tension.",
+  "impact": "Sharp, urgent tension that resolves by a small step.",
   "constraints": [
     {
       "rule": "parallel-perfects",
@@ -50,9 +50,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft: written by Claude in our own words, then corrected against the reference below and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Altered and Extended Chords\", viva.pressbooks.pub/openmusictheory/chapter/altered-and-extended-dominant-chords/ (read via the Internet Archive, 2026-11-25). Describes altered dominants (augmented and diminished fifths and how each resolves) and extended chords (9th, 11th, 13th).",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/altered-and-extended-dominant-chords/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

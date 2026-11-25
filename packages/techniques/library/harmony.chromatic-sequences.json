@@ -1,0 +1,75 @@
+{
+  "id": "harmony.chromatic-sequences",
+  "version": 1,
+  "name": "Chromatic sequences",
+  "category": "harmony",
+  "summary": "A sequence in which both the size and the quality of the transposition stay the same throughout, so it leaves the key and divides the octave evenly.",
+  "description": "A diatonic sequence keeps the interval size but not the quality, so it stays inside one key (the descending-fifths sequence cheats a little: the root move between IV and vii-dim is a tritone). A chromaticised diatonic sequence adds chromatic chords such as secondary dominants but still traverses the scale steps of one key. A truly chromatic sequence keeps both the size and the quality of the transposition identical in every copy, so the chords contain altered scale degrees, every copy has the same chord qualities, and the sequence divides the octave equally. Making the second chord of the model a dominant seventh applied to the first chord of the next copy is an easy way to create one. Such sequences are powerful for modulating to distant keys. Voice leading and voicing must match in every copy.",
+  "whenToUse": "To modulate to a distant key with momentum, or to create an ambiguous, travelling passage.",
+  "howToApply": [
+    "Write a short model of two or three chords.",
+    "Transpose it by the same interval, keeping the quality of every chord the same.",
+    "To make a descending-fifths sequence chromatic, make the second chord of the model a dominant seventh of the first chord of the next copy.",
+    "Keep the voicings and voice leading identical in every copy.",
+    "End by treating the last chord as a dominant, and cadence in the new key."
+  ],
+  "impact": "Relentless travel: the music leaves the key and keeps going.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.circle-of-fifths",
+    "harmony.sequence-5-6"
+  ],
+  "related": [
+    "harmony.sequence-5-6",
+    "harmony.circle-of-fifths",
+    "harmony.equal-divisions-of-the-octave",
+    "harmony.sequential-modulation"
+  ],
+  "tags": [
+    "chromatic-sequences"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, then corrected against the reference below and machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Chromatic Sequences\", viva.pressbooks.pub/openmusictheory/chapter/chromatic-sequences/ (read via the Internet Archive, 2026-11-25). Distinguishes diatonic, chromaticised and truly chromatic sequences.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chromatic-sequences/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

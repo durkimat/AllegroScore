@@ -64,12 +64,15 @@ import e_harmonyCadencePlagal from '../library/harmony.cadence.plagal.json';
 import e_harmonyCadentialSixFour from '../library/harmony.cadential-six-four.json';
 import e_harmonyChromaticMediant from '../library/harmony.chromatic-mediant.json';
 import e_harmonyChromaticModulation from '../library/harmony.chromatic-modulation.json';
+import e_harmonyChromaticSequences from '../library/harmony.chromatic-sequences.json';
 import e_harmonyCircleOfFifths from '../library/harmony.circle-of-fifths.json';
 import e_harmonyClustersAndSeconds from '../library/harmony.clusters-and-seconds.json';
+import e_harmonyCommonToneChords from '../library/harmony.common-tone-chords.json';
 import e_harmonyDiatonicMediants from '../library/harmony.diatonic-mediants.json';
 import e_harmonyDiminishedSeventh from '../library/harmony.diminished-seventh.json';
 import e_harmonyDissonanceTreatment from '../library/harmony.dissonance-treatment.json';
 import e_harmonyDominantNinthThirteenth from '../library/harmony.dominant-ninth-thirteenth.json';
+import e_harmonyEqualDivisionsOfTheOctave from '../library/harmony.equal-divisions-of-the-octave.json';
 import e_harmonyFiguredBass from '../library/harmony.figured-bass.json';
 import e_harmonyFirstInversionChords from '../library/harmony.first-inversion-chords.json';
 import e_harmonyHarmonicElision from '../library/harmony.harmonic-elision.json';
@@ -271,12 +274,15 @@ export const LIBRARY: Technique[] = [
   e_harmonyCadentialSixFour,
   e_harmonyChromaticMediant,
   e_harmonyChromaticModulation,
+  e_harmonyChromaticSequences,
   e_harmonyCircleOfFifths,
   e_harmonyClustersAndSeconds,
+  e_harmonyCommonToneChords,
   e_harmonyDiatonicMediants,
   e_harmonyDiminishedSeventh,
   e_harmonyDissonanceTreatment,
   e_harmonyDominantNinthThirteenth,
+  e_harmonyEqualDivisionsOfTheOctave,
   e_harmonyFiguredBass,
   e_harmonyFirstInversionChords,
   e_harmonyHarmonicElision,

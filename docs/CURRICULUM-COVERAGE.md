@@ -103,7 +103,7 @@ Which topics from public curricula the technique library covers, and what is mis
 | ARCT fugue | Redundant entry, link or codetta, episode, counter-exposition | covered | `counterpoint.fugue-beyond-exposition` |  |
 | ARCT harmony | Neapolitan chord | covered | `harmony.neapolitan-sixth` |  |
 | ARCT harmony | Augmented sixth chords (Italian, French, German) | covered | `harmony.augmented-sixth` |  |
-| ARCT harmony | Common-tone diminished seventh chords | covered | `harmony.diminished-seventh`, `harmony.harmonic-elision` |  |
+| ARCT harmony | Common-tone diminished seventh chords | covered | `harmony.common-tone-chords`, `harmony.diminished-seventh` |  |
 | ARCT harmony | Altered dominants (flat 9, flat 13) | covered | `harmony.altered-dominant`, `harmony.dominant-ninth-thirteenth`, `harmony.jazz-extensions` |  |
 | ARCT harmony | Chords from modal mixture | covered | `harmony.borrowed-chord` |  |
 | ARCT harmony | Modulation to any key: pivot chord, common-tone and enharmonic | covered | `harmony.pivot-chord-modulation`, `harmony.chromatic-modulation`, `harmony.sequential-modulation` |  |
@@ -143,9 +143,9 @@ Which topics from public curricula the technique library covers, and what is mis
 | IV tonic. | Tonicisation and extended tonicisation; modulation to closely related keys with pivot chords | covered | `harmony.secondary-dominant`, `harmony.pivot-chord-modulation`, `harmony.modulation-to-dominant`, `harmony.modulation-to-relative` |  |
 | V mixture | Modal mixture and the Picardy third | covered | `harmony.borrowed-chord`, `harmony.picardy-third` |  |
 | V chords | Neapolitan sixth; augmented sixth chords | covered | `harmony.neapolitan-sixth`, `harmony.augmented-sixth` |  |
-| V ct | Common-tone chords (CTo7, CT+6) and harmonic elision | covered | `harmony.diminished-seventh`, `harmony.harmonic-elision` |  |
-| V modulation | Chromatic modulation: enharmonic reinterpretation, equal divisions of the octave | covered | `harmony.chromatic-modulation`, `harmony.pivot-chord-modulation` |  |
-| V sequences | Chromatic sequences: descending fifths, 5-6 (ascending and descending), parallel 6/3 | covered | `harmony.circle-of-fifths`, `harmony.sequence-5-6`, `harmony.sequence-parallel-63`, `harmony.sequence-ascending-fifths` |  |
+| V ct | Common-tone chords (CTo7, CT+6) and harmonic elision | covered | `harmony.common-tone-chords`, `harmony.diminished-seventh`, `harmony.harmonic-elision` |  |
+| V modulation | Chromatic modulation: enharmonic reinterpretation, equal divisions of the octave | covered | `harmony.chromatic-modulation`, `harmony.pivot-chord-modulation`, `harmony.equal-divisions-of-the-octave` |  |
+| V sequences | Chromatic sequences: descending fifths, 5-6 (ascending and descending), parallel 6/3 | covered | `harmony.chromatic-sequences`, `harmony.circle-of-fifths`, `harmony.sequence-5-6`, `harmony.sequence-parallel-63`, `harmony.sequence-ascending-fifths` |  |
 | V omnibus | The omnibus progression | covered | `harmony.omnibus` |  |
 | V altered | Altered and extended chords | covered | `harmony.altered-dominant`, `harmony.dominant-ninth-thirteenth`, `harmony.jazz-extensions` |  |
 | V neoR | Neo-Riemannian transformations (P, L, R) and the Tonnetz | covered | `harmony.neo-riemannian` |  |

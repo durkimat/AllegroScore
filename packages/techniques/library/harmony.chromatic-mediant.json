@@ -1,10 +1,10 @@
 {
   "id": "harmony.chromatic-mediant",
-  "version": 1,
+  "version": 2,
   "name": "Chromatic mediant chords",
   "category": "harmony",
   "summary": "Chords a third away from the tonic that share a note with it but belong to a different key area.",
-  "description": "A chromatic mediant is a major or minor chord whose root is a third above or below the current chord, and which is not in the key (for example E major or A-flat major in C major). They share one note with the original chord, so the move is smooth for the ear but sounds colourful and surprising. Romantic composers use them for magical, dreamlike or heroic effects, and film music uses them constantly.",
+  "description": "A mediant is any chord whose root lies a third from another, and Open Music Theory sorts mediants into three grades. Diatonic mediants (grade 1) share two notes, change between major and minor and stay in the key (C and A minor, C and E minor); they are covered separately. A chromatic mediant (grade 2) shares one note, keeps the same quality (both major or both minor) and does not belong to the key: from C major, the major triads on E, E-flat, A and A-flat (called upper or lower, flat or sharp). Doubly-chromatic mediants (grade 3) share no notes and change quality (from C major, E-flat minor and A-flat minor) and sound especially remote. Chromatic mediants are smooth for the ear because of the shared note, yet bright and surprising, and are used for magical, dreamlike or heroic effects in Romantic and film music.",
   "whenToUse": "When a progression is too plain, for a moment of wonder or mystery, or to move to a distant key smoothly.",
   "howToApply": [
     "Pick a chord a major or minor third away from the current one.",
@@ -61,9 +61,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft: written by Claude in our own words, then corrected against the reference below and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Mediants\", viva.pressbooks.pub/openmusictheory/chapter/mediants/ (read via the Internet Archive, 2026-11-25). Defines diatonic (grade 1), chromatic (grade 2) and doubly-chromatic (grade 3) mediants.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/mediants/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

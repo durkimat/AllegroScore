@@ -1,0 +1,74 @@
+{
+  "id": "harmony.common-tone-chords",
+  "version": 1,
+  "name": "Common-tone chords (CT diminished seventh and CT augmented sixth)",
+  "category": "harmony",
+  "summary": "A diminished seventh or augmented sixth chord used to embellish a major triad or dominant seventh, sharing its root.",
+  "description": "A common-tone diminished seventh (CT-o7) and a common-tone augmented sixth (CT+6) have the same notes as the leading-tone diminished seventh and the German sixth, but a different job: they embellish the chord that follows (a major triad or a dominant seventh, normally I or V) rather than driving toward a new one. They are called common-tone chords because they contain the root of the chord they embellish. The CT-o7 can be derived by layering three simultaneous neighbour notes over a tonic chord. In four voices the fifth of the embellished chord is often doubled. Minor triads can be embellished the same way but rarely are.",
+  "whenToUse": "To decorate a tonic or dominant chord with a colourful, tense chord that still leaves it in place.",
+  "howToApply": [
+    "Choose the major triad or dominant seventh to embellish (usually I or V).",
+    "Build the CT-o7 or CT+6 on the root of that chord so it keeps one common tone.",
+    "Move the other voices by neighbour-note steps into the embellished chord.",
+    "In four voices, double the fifth of the embellished chord.",
+    "Resolve it by step into the chord it decorates."
+  ],
+  "impact": "Colour and tension that leave the harmony where it was.",
+  "constraints": [
+    {
+      "rule": "parallel-perfects",
+      "severity": "error"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "romantic"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "harmony.diminished-seventh",
+    "harmony.augmented-sixth"
+  ],
+  "related": [
+    "harmony.diminished-seventh",
+    "harmony.augmented-sixth",
+    "melody.neighbour-tones"
+  ],
+  "tags": [
+    "common-tone-chords"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by Claude in our own words, then corrected against the reference below and machine-checked. Not reviewed by a music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Common-Tone Chords (CT-o7 and CT+6)\", viva.pressbooks.pub/openmusictheory/chapter/common-tone-chords/ (read via the Internet Archive, 2026-11-25). Defines common-tone chords, their derivation from neighbour notes and their resolution to I or V.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/common-tone-chords/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-11-25",
+  "updatedAt": "2026-11-25"
+}

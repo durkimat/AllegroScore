@@ -1,17 +1,17 @@
 {
   "id": "harmony.six-in-the-bass",
-  "version": 1,
+  "version": 2,
   "name": "Scale degree 6 in the bass",
   "category": "harmony",
-  "summary": "Using the sixth degree as a bass note at the beginning, middle or end of a phrase.",
-  "description": "The sixth scale degree in the bass can be a harmony in its own right (vi), part of a deceptive cadence, the root of the subdominant in first inversion (IV6), or part of a descending bass (6-5, with a lament shape). At the start of a phrase it gives a gentler opening than the tonic; in the middle it keeps the music moving; at the end it delays the close. In minor keys, it leads to the descending lament line.",
-  "whenToUse": "To open, extend or delay a phrase with a bass that is not the tonic or the dominant.",
+  "summary": "Scale degree 6 in the bass, harmonised by vi or IV6: it prolongs the tonic at a phrase start, delays or deceives the cadence in the middle, and can form a Phrygian half cadence at the end.",
+  "description": "The sixth degree in the bass is harmonised by vi or by IV6. At a phrase beginning it prolongs the tonic, either through IV6 as a predominant or through a plagal motion with IV6 (the bass arpeggiating down, with a soprano mi-fa-sol being common). In the middle of a phrase it appears in deceptive motion (V or V7 to vi, bass sol to la), or it connects the tonic area to the strong predominant area by arpeggiating do-la-fa with vi or IV6. At a phrase ending it forms the Phrygian half cadence (iv6 to V in minor) or stands in for the expected predominant fa. Writing IV6 going to V can bring parallels and a doubled leading note, so the voice leading needs checking.",
+  "whenToUse": "To open a phrase on the tonic with a softer bass, to deceive or delay a cadence, or to end a phrase in minor with a Phrygian half cadence.",
   "howToApply": [
-    "Choose the job: open, link or delay the cadence.",
-    "Put the sixth degree in the bass with vi or IV6 above it.",
-    "Follow it by stepping down to the fifth or up to the seventh.",
-    "Resolve to V and I as the phrase closes.",
-    "In minor, use it in a descending lament line."
+    "At a phrase start, put IV6 or plagal IV6 under the tonic prolongation, with the bass arpeggiating down.",
+    "In the middle, use V-vi for a deceptive motion or do-la-fa to connect the tonic and the predominant area.",
+    "At a phrase end in minor, use iv6 to V for the Phrygian half cadence.",
+    "Check for parallel fifths and a doubled leading note when IV6 moves to V.",
+    "Keep the other voices moving by step or common tone."
   ],
   "impact": "Softness and delay: the phrase leans before it lands.",
   "constraints": [
@@ -49,9 +49,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft: written by Claude in our own words, then corrected against the reference below and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"La (6) in the Bass at Beginnings, Middles, and Endings\", viva.pressbooks.pub/openmusictheory/chapter/la-in-the-bass/ (read via the Internet Archive, 2026-11-25). Describes la in the bass as harmonised by vi or IV6, with its uses at phrase beginnings, middles and endings.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/la-in-the-bass/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",

@@ -1,16 +1,16 @@
 {
   "id": "harmony.chromatic-modulation",
-  "version": 1,
+  "version": 2,
   "name": "Chromatic and enharmonic modulation",
   "category": "harmony",
-  "summary": "Changing key by a chromatic shift or by re-spelling a chord (for example a diminished seventh) so it points somewhere new.",
-  "description": "In chromatic modulation a note of the old key is altered by a semitone to point at the new key. In enharmonic modulation a chord is re-spelled so the same sounds mean something different: a diminished seventh chord, symmetrical, can resolve to four different keys, and a German sixth can be re-spelled as a dominant seventh. These routes can reach distant keys quickly and are common in the Romantic period. A sudden change by equal divisions of the octave (up a major third, a minor third, a tritone) is a related device.",
+  "summary": "Reaching a distant key by pivoting through mode-mixture chords, a shared pitch, or an enharmonically reinterpreted chord (dominant seventh, German sixth, diminished seventh).",
+  "description": "When two keys are more than one accidental apart there is rarely a common diatonic chord, so composers use chromatic means. Mode mixture adds more possible pivot chords: C major borrowing from C minor can pivot into E-flat major (seven shared chords), A-flat major (four) or B-flat major (three) and their relatives. A pivot pitch can serve in place of a pivot chord. A dominant seventh and a German (or Italian) augmented sixth are enharmonically equivalent, so one can pivot into keys a semitone above or below. A secondary dominant can be reinterpreted the same way, and a diminished seventh, symmetrical, can resolve four different ways into four different keys, so the options become almost limitless.",
   "whenToUse": "To reach a distant key quickly, or to create surprise.",
   "howToApply": [
-    "Choose the new key and the chord that will serve as a hinge.",
-    "Re-spell the chord (diminished seventh or German sixth) or alter a note chromatically to point at the new key.",
-    "Resolve it as a member of the new key.",
-    "Confirm with a cadence.",
+    "Choose the new key and look for a pivot among the mode-mixture chords, or a single pivot pitch.",
+    "Alternatively, respell a dominant seventh as a German sixth (or the reverse), or reinterpret a diminished seventh, to point to the new key.",
+    "Resolve the pivot as a member of the new key.",
+    "Confirm the new key with a cadence.",
     "Use it once or twice in a piece; it is a strong effect."
   ],
   "impact": "Surprise and range: a distant key reached in a single step.",
@@ -52,9 +52,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft: written by Claude in our own words, then corrected against the reference below and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Chromatic Modulation\", viva.pressbooks.pub/openmusictheory/chapter/reinterpreting-augmented-sixth-chords/ (read via the Internet Archive, 2026-11-25). Describes pivots through mode mixture, pivot pitches and enharmonic reinterpretation of dominant sevenths, augmented sixths and diminished sevenths.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/reinterpreting-augmented-sixth-chords/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
