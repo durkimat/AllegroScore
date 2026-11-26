@@ -129,9 +129,15 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
                 {log.tier === 'fast' && <> <button className="btn-link" data-testid="think-harder" onClick={() => void model.askHarder()}>Think harder</button></>}
               </div>
             )}
-            {log.rejected.map((r) => (
-              <div key={r.title} className="bubble error">
+            {log.rejected.map((r, i) => (
+              <div key={`${r.title}|${i}`} className="bubble error">
                 I could not make <b>{r.title}</b> work: <ErrorSummary errors={r.errors} />
+                {r.playable && (
+                  <div className="anyway">
+                    <button className="btn small" data-testid="show-anyway" onClick={() => model.showAnyway(i)}>Hear it anyway</button>{' '}
+                    <span>It becomes an option you can hear, accept or reject, with the problems listed.</span>
+                  </div>
+                )}
               </div>
             ))}
           </>

@@ -326,3 +326,4 @@ header.compact .title { display: none; }
 .bc-table { border-collapse: collapse; margin-top: 8px; }
 .bc-table th, .bc-table td { border: 1px solid var(--line, #8884); padding: 4px 10px; text-align: left; }
 .bm-sounds { margin: 4px 0; font-size: 12.5px; } .bm-sounds.warn { color: #b54708; font-weight: 600; }
+.bubble .anyway { margin-top: 6px; font-size: 12px; }

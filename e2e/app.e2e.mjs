@@ -1168,6 +1168,26 @@ await lay.evaluate(() => { for (const id of __model.proposals.proposals.map((p) 
 // a long list of rule problems is summarised
 await lay.evaluate(() => { __model.log = { task: 'x', message: 'm', rejected: [{ title: 'Big', errors: Array.from({ length: 50 }, (_, i) => `m${i + 1} B2/PNO: parallel octaves (D3-D3 to G2-G2)`).concat(['m9 A1/B1: parallel fifths (E4-A2 to D4-G2)']) }] }; __model.setLevel('learn'); });
 check('a long list of problems is summarised by kind, with the full list on request', (await lay.getByTestId('prof').textContent()).includes('51 problems (50 parallel octaves, 1 parallel fifths)') && (await lay.getByTestId('error-details').count()) === 1);
+// ---- an option that fails the checks can still be heard, if the composer asks ----
+const anyway = await open({ viewport: { width: 1400, height: 900 } });
+await anyway.waitForSelector('.sheet svg', { timeout: 30000 });
+await anyway.evaluate(() => {
+  __model.select({ staves: [{ part: 'S1', staff: 0 }, { part: 'A1', staff: 0 }], fromMeasure: 4, toMeasure: 7 });
+  // parallel fifths on every beat for four bars: more than the engine's own repair can undo
+  const notation = '#allegro 0.2\n' + [5, 6, 7, 8].map((n) => `m${n}\nS1: D5q E5q F#5q E5q\nA1: G4q A4q B4q A4q`).join('\n');
+  __model.provider = { ask: async () => ({ message: 'one idea', options: [{ title: 'Parallel idea', explanation: 'x', techniques: [], notation }] }) };
+});
+await anyway.getByRole('button', { name: 'Rework this' }).click();
+await anyway.getByTestId('show-anyway').waitFor({ timeout: 20000 });
+check('a failed option is not shown as an option by default', (await anyway.locator('[data-testid^="card-"]').count()) === 0);
+const barBefore = await anyway.evaluate(() => JSON.stringify(__model.doc.score.measures[4].voices));
+await anyway.getByTestId('show-anyway').click();
+await anyway.waitForSelector('[data-testid="card-A"]', { timeout: 10000 });
+check('"Hear it anyway" makes it an option that says it did not pass, with the problems listed, and changes nothing yet', (await anyway.getByTestId('card-A').textContent()).includes('did not pass the checks') && /parallel/i.test(await anyway.getByTestId('checks-A').textContent()) && (await anyway.getByTestId('show-anyway').count()) === 0 && (await anyway.evaluate(() => JSON.stringify(__model.doc.score.measures[4].voices))) === barBefore);
+check('it can be heard', await anyway.getByTestId('hear-A').isEnabled());
+await anyway.getByTestId('card-A').getByRole('button', { name: 'Accept' }).click();
+check('and accepted like any other', (await anyway.evaluate(() => JSON.stringify(__model.doc.score.measures[4].voices))) !== barBefore);
+
 // ---- conversation with Prof, ambition ----
 await lay.evaluate(() => {
   __model.setModelSettings({ kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '', maxTokens: 8000 });

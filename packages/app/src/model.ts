@@ -1717,6 +1717,29 @@ export class AppModel {
     this.#edit(() => this.doc.execute({ type: 'setStyle', style }, 'Change style'));
   }
 
+  /**
+   * Shows an option that failed the checks, because the composer asked: it becomes an ordinary option (hear, accept or reject) with the failed checks listed on it.
+   * Rules are advice about writing; whether the music is worth having is the composer's call.
+   */
+  showAnyway(index: number): void {
+    const rejected = this.log?.rejected[index];
+    if (!this.log || !rejected?.playable) return;
+    const turn = this.conversation.turns.at(-1);
+    const used = new Set([...(turn?.options.map((o) => o.id) ?? []), ...this.proposals.proposals.map((p) => p.id)]);
+    const id = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').find((l) => !used.has(l));
+    if (!id) return;
+    try {
+      const added = this.proposals.add({ ...rejected.playable, id, title: `${rejected.title} (did not pass the checks)` });
+      turn?.options.push({ id, title: added.title, explanation: added.explanation, notation: serializeNotation(added.preview, added.range) });
+      this.log = { ...this.log, rejected: this.log.rejected.filter((_, i) => i !== index) };
+      this.proposals.showOnly(id);
+      this.error = null;
+    } catch (e) {
+      this.error = `This option no longer fits the score: ${(e as Error).message}`;
+    }
+    this.#bump();
+  }
+
   accept(id: string): void {
     const p = this.proposals.proposals.find((x) => x.id === id);
     const before = p ? serializeNotation(this.doc.score, p.range) : '';

@@ -45,7 +45,8 @@ describe('Prof checks every option with the rules', () => {
     const provider = new ScriptedProvider(() => reply('Stubborn', 'm2\nA: A4w\nB: D3w'));
     const r = await askProf({ provider, score, task: 'x', range: { fromMeasure: 1, toMeasure: 1, staves: AB }, nextId, rules: RULE_SETS['chorale-strict']!, library: LIBRARY, repair: false });
     expect(r.proposals).toEqual([]);
-    expect(r.rejected).toEqual([{ title: 'Stubborn', errors: ['m2 A/B: parallel fifths (G4-C3 to A4-D3)'] }]);
+    expect(r.rejected).toMatchObject([{ title: 'Stubborn', errors: ['m2 A/B: parallel fifths (G4-C3 to A4-D3)'] }]);
+    expect(r.rejected[0]!.playable?.commands.length).toBeGreaterThan(0);
   });
 
   it('does not blame an option for problems that were already there, and shows the warnings it adds', async () => {

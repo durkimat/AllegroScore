@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ProposalStore, ScoreDocument, createSequentialIds, parseMusicXml, voiceKey } from '@allegroscore/core';
+import { LIBRARY } from '@allegroscore/techniques';
 import { ScriptedProvider, addProposals, askProf, gloriaDemoProvider } from './index';
 
 const choir = () => parseMusicXml(readFileSync(new URL('../../core/fixtures/choir-gloria.musicxml', import.meta.url), 'utf8'), createSequentialIds(5000)).score;
@@ -151,5 +152,47 @@ describe('progress and cancelling', () => {
     const provider = new ScriptedProvider(() => { ctrl.abort(); return { message: 'ok', options: [{ title: 'Bad', explanation: '', techniques: [], notation: bad }] }; });
     await expect(askProf({ provider, score: choir(), task: 'x', range, nextId: createSequentialIds(9000), signal: ctrl.signal })).rejects.toThrow('Cancelled');
     expect(provider.requests).toHaveLength(1);
+  });
+});
+
+describe('options that fail the checks', () => {
+  const two = { fromMeasure: 4, toMeasure: 5, staves: [{ part: 'S1', staff: 0 }, { part: 'A1', staff: 0 }] };
+  // soprano and alto move in parallel fifths from bar 5 to bar 6
+  const fifths = '#allegro 0.2\nm5\nS1: D5w\nA1: G4w\nm6\nS1: E5w\nA1: A4w';
+  // the same twice over: more parallels, so a worse retry
+  const worse = '#allegro 0.2\nm5\nS1: D5h E5h\nA1: G4h A4h\nm6\nS1: F#5h G5h\nA1: B4h C#5h';
+  const rules = { id: 't', name: 't', rules: [{ rule: 'parallel-perfects' as const, severity: 'error' as const }] };
+  const option = (notation: string, techniques: { id: string; applied: string }[] = []) => ({ message: 'm', options: [{ title: 'Fifths', explanation: 'x', techniques, notation }] });
+
+  it('can still be heard, and the version with fewer errors is the one kept, whichever attempt it was', async () => {
+    const run = async (first: string, retry: string) => (await askProf({ provider: new ScriptedProvider((req) => option(req.errors ? retry : first)), score: choir(), task: 'x', range: two, nextId: createSequentialIds(9000), rules, repair: false })).rejected;
+    // each attempt measured on its own (given as both the first answer and the retry)
+    const [aloneA, aloneB] = [(await run(fifths, fifths))[0]!, (await run(worse, worse))[0]!];
+    expect(aloneA.errors.length).not.toBe(aloneB.errors.length);
+    const fewer = aloneA.errors.length < aloneB.errors.length ? aloneA : aloneB;
+    for (const rejected of [await run(fifths, worse), await run(worse, fifths)]) {
+      expect(rejected).toHaveLength(1);
+      expect(rejected[0]!.errors).toEqual(fewer.errors);
+      expect(rejected[0]!.playable?.checks.find((c) => c.rule === 'parallel-perfects')).toMatchObject({ status: 'error', messages: fewer.errors });
+    }
+    const store = new ProposalStore(new ScoreDocument(choir()));
+    expect(store.add({ ...fewer.playable!, id: 'A' }).preview.measures[4]!.voices[S1]!.length).toBeGreaterThan(0);
+  });
+
+  it('has nothing to play when the notes could never be read', async () => {
+    const provider = new ScriptedProvider(() => option('#allegro 0.2\nm5\nS1: D5w D5w'));
+    const r = await askProf({ provider, score: choir(), task: 'x', range: two, nextId: createSequentialIds(9000), rules });
+    expect(r.rejected[0]?.playable).toBeUndefined();
+  });
+
+  it('does not let a cited technique overrule the composer\'s own setting for a rule', async () => {
+    const technique = LIBRARY.find((t) => t.constraints.some((c) => c.rule === 'parallel-perfects' && c.severity === 'error'))!;
+    const cite = [{ id: technique.id, applied: '' }];
+    const ask = (override: 'default' | 'warning' | 'off') => askProf({ provider: new ScriptedProvider(() => option(fifths, cite)), score: choir(), task: 'x', range: two, nextId: createSequentialIds(9000), library: LIBRARY, repair: false, settings: { minLevel: 1, overrides: override === 'default' ? {} : { 'parallel-perfects': override } } });
+    expect((await ask('default')).proposals).toEqual([]);
+    for (const mine of ['warning', 'off'] as const) {
+      const r = await ask(mine);
+      expect(r.rejected.flatMap((x) => x.errors.filter((e) => /parallel/.test(e))), mine).toEqual([]);
+    }
   });
 });

@@ -63,6 +63,11 @@ export interface AskProfOptions {
 export interface RejectedOption {
   title: string;
   errors: string[];
+  /**
+   * The option itself, when its notes could be read and only the checks failed: the composer may choose to hear it. Of the first attempt and the retry, the one
+   * with fewer errors (a retry can come back worse).
+   */
+  playable?: Omit<NewProposal, 'id'>;
 }
 
 export interface AskProfResult {
@@ -243,6 +248,7 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
     const isEngine = option === engineOption;
     let attempt: ProfOption = option;
     let errors: string[] = [];
+    let best: { errors: string[]; playable: Omit<NewProposal, 'id'> } | undefined;
     for (let tries = 0; tries < (isEngine ? 1 : 2); tries++) {
       const r = applyNotation(score, attempt.notation, { nextId: opts.nextId, range, ...(multi ? { regions: opts.regions! } : {}), ...(opts.validation ? { validation: opts.validation } : {}) });
       errors = r.errors;
@@ -259,7 +265,8 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
       }
       let commands = r.commands;
       let report: ReturnType<typeof reportRules> = [];
-      if (errors.length === 0) {
+      const readable = errors.length === 0;
+      if (readable) {
         let judged = judge(commands);
         // The rules engine tries its own fix before the model is asked again.
         if (judged.errors.length > 0 && !isEngine && commands.length > 0 && opts.repair !== false) {
@@ -276,7 +283,12 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
       // A technique the option cites brings its own checks: the rules its entry names must hold, whatever the style settings say.
       if (errors.length === 0 && attempt.techniques.length > 0 && (opts.library ?? []).length > 0) {
         const citedTechniques = attempt.techniques.flatMap((c) => (opts.library ?? []).filter((t) => t.id === c.id));
-        const constraints = constraintsOf(citedTechniques);
+        // what the composer has set for a rule (off, or how serious) holds here too: a cited technique does not overrule them
+        const constraints = constraintsOf(citedTechniques).flatMap((c): ReturnType<typeof constraintsOf> => {
+          const mine = settings?.overrides[c.rule] ?? 'default';
+          // (a technique knows only errors and warnings: anything milder than an error does not reject)
+          return mine === 'default' ? [c] : mine === 'off' ? [] : [{ ...c, severity: mine === 'error' ? 'error' : 'warning' }];
+        });
         if (constraints.length > 0) {
           const techRules: RuleSet = {
             id: 'technique', name: 'Technique checks',
@@ -286,8 +298,8 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
           const had = new Set(checkRules(score, techRules, rangeForRules).map(key));
           const added = checkRules(preview, techRules, rangeForRules).filter((p) => !had.has(key(p)));
           const techErrors = added.filter((p) => p.severity === 'error').map((p) => `${p.message} (required by the technique you cited)`);
-          if (techErrors.length > 0) errors = techErrors;
-          else {
+          errors = techErrors;
+          {
             for (const x of reportRules(techRules, added)) {
               const entry = { ...x, label: `Technique: ${x.label}` };
               const i = report.findIndex((y) => y.rule === x.rule);
@@ -303,6 +315,11 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
         proposals.push({ title: attempt.title, explanation: attempt.explanation + padNote, techniques: cited, source: isEngine ? 'library' : 'prof', range, commands, checks: report });
         break;
       }
+      // keep the best readable version, in case none passes
+      if (!isEngine && readable && commands.length > 0 && (!best || errors.length < best.errors.length)) {
+        const cited = attempt.techniques.filter((t) => known.size === 0 || known.has(t.id));
+        best = { errors, playable: { title: attempt.title, explanation: attempt.explanation + padNote, techniques: cited, source: 'prof', range, commands, checks: report } };
+      }
       if (isEngine) break;
       if (tries === 0) {
         opts.onProgress?.(`"${option.title}" broke ${errors.length} check${errors.length === 1 ? '' : 's'}: asking again to fix ${errors.length === 1 ? 'it' : 'them'}…`);
@@ -312,7 +329,7 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
         attempt = fixed;
       }
     }
-    if (errors.length > 0 && !isEngine) rejected.push({ title: option.title, errors });
+    if (errors.length > 0 && !isEngine) rejected.push(best ? { title: best.playable.title, errors: best.errors, playable: best.playable } : { title: option.title, errors });
   }
   return { message: reply.message, proposals, rejected, unknownCitations, offeredTechniques: offered.map((t) => t.id), tier, tierReason, escalated: false };
 }
