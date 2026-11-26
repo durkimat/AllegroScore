@@ -1,4 +1,6 @@
-# Learning from music (proposal, 2026-11-26; not built yet)
+# Learning from music (2026-11-26)
+
+**Step 1 is built** (`packages/core/src/corpus/passages.ts`; five CC0 songs in `benchmarks/learning/`). It picks: a two-bar tune that comes back moved, or with at least a quarter of the notes under it changed; places where the accompaniment gets much busier, thinner, higher or lower; the stretch where the engine is least sure of the harmony; the highest sung note; and the ending. It assumes the first part is the voice, and compares only exact returns of a tune (a varied return is missed). Whether the picks are interesting is for a listener to say. Steps 2 to 4 are not built.
 
 The owner's idea: read a score, name the techniques we know, make our best guess at what we cannot name, and put those in a list that an ordinary listener can comment on and that waits for later matching or a professional.
 

@@ -16,6 +16,9 @@ How to get the latest build: restart the docker stack (it rebuilds from the proj
 ### Chord reading
 - [ ] **Does Prof name chords as you would?** The engine now looks at half-beats and uses the key to pick between readings (agreement with human analysts on chord roots: 68% to 74%). Open a score you know well (a hymn, a Bach chorale, a simple song), ask Prof for the harmony or open the chord labels, and check ten bars. Note where the label is wrong (a passing note read as a chord, an inversion with the wrong root, a secondary dominant missed). Those examples are what the next improvement needs. Also check that labels do not flicker: one chord per bar of a slow hymn should not turn into several.
 
+### What is going on here? (learning from music)
+- [ ] **Try a few cards** in `benchmarks/learning/cards.md` (25 passages from five songs; files in `benchmarks/learning/scores/`). Do one song first (the Robert Schumann is the shortest). The main question is about the picking, not your theory: **are these passages worth asking about?** Mark each "interesting" or "nothing there", note anything striking the report missed, and say whether the questions are easy to answer. Reply in your own words and I will add your comments to the backlog. Known flaw: an invisible gap in the piano part is skipped on import, so some notes in bar 2 of the Robert Schumann (and bar 1 of the Chaminade) may play at the wrong time.
+
 ### Pairwise comparison
 - [ ] **"Which do you prefer? (pairs)"** (Listening test). Try ten pairs. Is it easier and more natural than 1-5 ratings? Are the pairs sensible (same request, different methods)? Is anything missing (a replay button, a way to hear both in a row)? Press "Results so far" and check the table makes sense. A few pairs come back later with the order swapped and no label (hidden repeats): after you have done about 15 pairs, the results show how many of those you answered the same way, which tells us how much your own judgement wobbles. Please do not look for the repeats; just answer.
 
@@ -25,6 +28,7 @@ How to get the latest build: restart the docker stack (it rebuilds from the proj
 - [ ] **Hear four rewritten examples** (open them from the library and press Play): `suspension.chain` (should sound like three linked 7-6 suspensions), `voice-leading.deliberate-rule-breaking` (now parallel chords on purpose, a bare marching sound), `style.romantic-conventions` (the minor iv "colour chord"), `counterpoint.first-species`. Do they sound like what the text describes?
 
 ## Needed from you (so I can carry on)
+- [ ] **Where is the Gemini key file?** The path only, not the key. Needed for the search test and the accuracy test.
 - [ ] **Check the four pilot tunes by ear.** I found them (sources in `benchmarks/pilot-2026-11/README.md`). Open each file in `benchmarks/pilot-2026-11/starts/` in the app and press Play: `greensleeves`, `ode-to-joy`, `habanera`, `dies-irae`. Is each the tune as you know it? Greensleeves and Ode to Joy are hymn versions, so a few notes or rhythms may differ from the version in your head. The Habanera is only the sung opening (5 bars): say if that is too short. The Dies irae rhythm is my own choice, because chant has none.
 
 ## Done

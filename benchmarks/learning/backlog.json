@@ -1,0 +1,444 @@
+[
+  {
+    "id": "schumann-r-im-wunderschoenen-monat-mai.mxl:texture-change:2-4",
+    "piece": "Robert Schumann: Im wunderschönen Monat Mai (Dichterliebe, Op. 48 No. 1)",
+    "file": "schumann-r-im-wunderschoenen-monat-mai.mxl",
+    "reason": "texture-change",
+    "fromBar": 2,
+    "toBar": 4,
+    "why": "From bar 3 the accompaniment is much busier (10 notes in the two bars before, 24 here).",
+    "facts": [
+      "Notes outside the chords: 5 appoggiatura.",
+      "Chords as the engine reads them (? = doubtful): Dmaj7? Bm/D D? C#7 C# C#m Dmaj7? D."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "schumann-r-im-wunderschoenen-monat-mai.mxl:unclear-harmony:10-11",
+    "piece": "Robert Schumann: Im wunderschönen Monat Mai (Dichterliebe, Op. 48 No. 1)",
+    "file": "schumann-r-im-wunderschoenen-monat-mai.mxl",
+    "reason": "unclear-harmony",
+    "fromBar": 10,
+    "toBar": 11,
+    "why": "The engine is unsure of most of the chords here. That can mean something interesting, or only that it reads this badly.",
+    "facts": [
+      "6 of 8 chord readings are doubtful; 2 notes outside its chords have no name.",
+      "Notes outside the chords: 1 suspension, 2 appoggiatura.",
+      "Chords as the engine reads them (? = doubtful): G Em/G? F# F#m? C#m7/B? Bm? Bmaj7? D?."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "schumann-r-im-wunderschoenen-monat-mai.mxl:high-point:23-25",
+    "piece": "Robert Schumann: Im wunderschönen Monat Mai (Dichterliebe, Op. 48 No. 1)",
+    "file": "schumann-r-im-wunderschoenen-monat-mai.mxl",
+    "reason": "high-point",
+    "fromBar": 23,
+    "toBar": 25,
+    "why": "The singer's highest note is here (it is reached 2 times in the song; this is the last).",
+    "facts": [
+      "85% of the way through.",
+      "Notes outside the chords: 1 suspension, 1 appoggiatura.",
+      "Chords as the engine reads them (? = doubtful): Bb Gm/Bb? A Em7/D? D D/A? Abø7/B? C#7 C# C#m7? C#m."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "schumann-r-im-wunderschoenen-monat-mai.mxl:ending:23-27",
+    "piece": "Robert Schumann: Im wunderschönen Monat Mai (Dichterliebe, Op. 48 No. 1)",
+    "file": "schumann-r-im-wunderschoenen-monat-mai.mxl",
+    "reason": "ending",
+    "fromBar": 23,
+    "toBar": 27,
+    "why": "The singer stops at bar 24 and the instrument carries on for 3 bars.",
+    "facts": [
+      "Notes outside the chords: 2 suspension, 2 appoggiatura.",
+      "Chords as the engine reads them (? = doubtful): Bb Gm/Bb? A Em7/D? D D/A? Abø7/B? C#7 C# C#m7? C#m Bm/D Dmaj7? Abø7/B? C# C#7."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "schumann-c-liebeszauber.mxl:texture-change:2-4",
+    "piece": "Clara Schumann: Liebeszauber (Op. 13 No. 3)",
+    "file": "schumann-c-liebeszauber.mxl",
+    "reason": "texture-change",
+    "fromBar": 2,
+    "toBar": 4,
+    "why": "From bar 3 the accompaniment is much busier (41 notes in the two bars before, 74 here).",
+    "facts": [
+      "Cadences: plagal cadence at bar 3.",
+      "Notes outside the chords: 1 suspension, 1 appoggiatura, 1 passing.",
+      "Chords as the engine reads them (? = doubtful): Eb Fm7/Eb? Eb Ab/Eb Ebmaj7? Cm/Eb Ab/Eb Eb Ebmaj7/D? Cm Ebmaj7/Bb? Ab."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "schumann-c-liebeszauber.mxl:unclear-harmony:28-29",
+    "piece": "Clara Schumann: Liebeszauber (Op. 13 No. 3)",
+    "file": "schumann-c-liebeszauber.mxl",
+    "reason": "unclear-harmony",
+    "fromBar": 28,
+    "toBar": 29,
+    "why": "The engine is unsure of most of the chords here. That can mean something interesting, or only that it reads this badly.",
+    "facts": [
+      "4 of 6 chord readings are doubtful; 5 notes outside its chords have no name.",
+      "Cadences: authentic (imperfect) cadence at bar 28.",
+      "Notes outside the chords: 2 appoggiatura.",
+      "Chords as the engine reads them (? = doubtful): Eb Eb7? Bb7/Eb? Eb°7? Eb7 Eb+?."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "schumann-c-liebeszauber.mxl:high-point:30-32",
+    "piece": "Clara Schumann: Liebeszauber (Op. 13 No. 3)",
+    "file": "schumann-c-liebeszauber.mxl",
+    "reason": "high-point",
+    "fromBar": 30,
+    "toBar": 32,
+    "why": "The singer's highest note is here and nowhere else.",
+    "facts": [
+      "55% of the way through.",
+      "Notes outside the chords: 4 appoggiatura.",
+      "Chords as the engine reads them (? = doubtful): Ab Dø7/Ab? G7 Am7/G? G7 Cm Bb7/Ab? Ab."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "schumann-c-liebeszauber.mxl:ending:51-55",
+    "piece": "Clara Schumann: Liebeszauber (Op. 13 No. 3)",
+    "file": "schumann-c-liebeszauber.mxl",
+    "reason": "ending",
+    "fromBar": 51,
+    "toBar": 55,
+    "why": "The singer stops at bar 52 and the instrument carries on for 3 bars.",
+    "facts": [
+      "Cadences: authentic (perfect) cadence at bar 52, authentic (imperfect) cadence at bar 53, authentic (perfect) cadence at bar 54.",
+      "Notes outside the chords: 1 appoggiatura, 6 suspension.",
+      "Chords as the engine reads them (? = doubtful): Bbm7/Ab? Eb7/Ab? Ab Cm7/Ab? Aø7/C? Bb7 Eb Abm/Eb? Bb7/Eb? Eb Bb7/Eb? Eb Eb."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "schumann-c-liebeszauber.mxl:texture-change:53-55",
+    "piece": "Clara Schumann: Liebeszauber (Op. 13 No. 3)",
+    "file": "schumann-c-liebeszauber.mxl",
+    "reason": "texture-change",
+    "fromBar": 53,
+    "toBar": 55,
+    "why": "From bar 54 the accompaniment is much thinner (35 notes in the two bars before, 12 here).",
+    "facts": [
+      "Cadences: authentic (imperfect) cadence at bar 53, authentic (perfect) cadence at bar 54.",
+      "Notes outside the chords: 1 suspension.",
+      "Chords as the engine reads them (? = doubtful): Eb Bb7/Eb? Eb Eb."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "hensel-die-nonne.mxl:texture-change:15-17",
+    "piece": "Fanny Hensel: Die Nonne",
+    "file": "hensel-die-nonne.mxl",
+    "reason": "texture-change",
+    "fromBar": 15,
+    "toBar": 17,
+    "why": "From bar 16 the accompaniment is lower by about 11 semitones on average.",
+    "facts": [
+      "Chords as the engine reads them (? = doubtful): Em/B G/B? B°? Em/B? B°? G/B? B°? Am/B? Cmaj7/B? Am/B? Cmaj7/B?."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "hensel-die-nonne.mxl:unclear-harmony:16-17",
+    "piece": "Fanny Hensel: Die Nonne",
+    "file": "hensel-die-nonne.mxl",
+    "reason": "unclear-harmony",
+    "fromBar": 16,
+    "toBar": 17,
+    "why": "The engine is unsure of most of the chords here. That can mean something interesting, or only that it reads this badly.",
+    "facts": [
+      "10 of 10 chord readings are doubtful; 1 notes outside its chords have no name.",
+      "Chords as the engine reads them (? = doubtful): G/B? B°? Em/B? B°? G/B? B°? Am/B? Cmaj7/B? Am/B? Cmaj7/B?."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "hensel-die-nonne.mxl:high-point:21-23",
+    "piece": "Fanny Hensel: Die Nonne",
+    "file": "hensel-die-nonne.mxl",
+    "reason": "high-point",
+    "fromBar": 21,
+    "toBar": 23,
+    "why": "The singer's highest note is here (it is reached 7 times in the song; this is the last).",
+    "facts": [
+      "70% of the way through.",
+      "Notes outside the chords: 1 suspension.",
+      "Chords as the engine reads them (? = doubtful): F B°/F? Dm/F C/E? Em? Am/E? Em? E Em? Am Abm/A? Am."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "hensel-die-nonne.mxl:ending:22-30",
+    "piece": "Fanny Hensel: Die Nonne",
+    "file": "hensel-die-nonne.mxl",
+    "reason": "ending",
+    "fromBar": 22,
+    "toBar": 30,
+    "why": "The singer stops at bar 23 and the instrument carries on for 7 bars.",
+    "facts": [
+      "Notes outside the chords: 3 suspension.",
+      "Chords as the engine reads them (? = doubtful): C/E? Em? Am/E? Em? E Em? Am Abm/A? Am Am E/A? Am? Am Dm/A? Am Dm/A? Am Bø7/A? Amaj7? Am Dm/A? Am Em7? Am/E E7/D? E7/A? Am."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "hensel-die-nonne.mxl:texture-change:28-30",
+    "piece": "Fanny Hensel: Die Nonne",
+    "file": "hensel-die-nonne.mxl",
+    "reason": "texture-change",
+    "fromBar": 28,
+    "toBar": 30,
+    "why": "From bar 29 the accompaniment is much thinner (18 notes in the two bars before, 10 here).",
+    "facts": [
+      "Chords as the engine reads them (? = doubtful): Em7? Am/E E7/D? E7/A? Am."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "schubert-wohin.mxl:unclear-harmony:11-12",
+    "piece": "Franz Schubert: Wohin? (Die schöne Müllerin, D. 795 No. 2)",
+    "file": "schubert-wohin.mxl",
+    "reason": "unclear-harmony",
+    "fromBar": 11,
+    "toBar": 12,
+    "why": "The engine is unsure of most of the chords here. That can mean something interesting, or only that it reads this badly.",
+    "facts": [
+      "5 of 6 chord readings are doubtful; 0 notes outside its chords have no name.",
+      "Chords as the engine reads them (? = doubtful): B/Eb B7/Eb? B°7/D? D°? D°7? D°?."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "schubert-wohin.mxl:tune-returns:30-31",
+    "piece": "Franz Schubert: Wohin? (Die schöne Müllerin, D. 795 No. 2)",
+    "file": "schubert-wohin.mxl",
+    "reason": "tune-returns",
+    "fromBar": 30,
+    "toBar": 31,
+    "why": "The tune of bars 26-27 comes back here at the same pitch, with different music under it. Compare the two places.",
+    "facts": [
+      "Same note lengths and steps as bars 26-27.",
+      "Under the tune: 30 notes the first time, 32 this time; about 62% differ in pitch or timing.",
+      "Chords as the engine reads them (? = doubtful): D D/A? D D/A? D/F#."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "schubert-wohin.mxl:high-point:70-72",
+    "piece": "Franz Schubert: Wohin? (Die schöne Müllerin, D. 795 No. 2)",
+    "file": "schubert-wohin.mxl",
+    "reason": "high-point",
+    "fromBar": 70,
+    "toBar": 72,
+    "why": "The singer's highest note is here and nowhere else.",
+    "facts": [
+      "86% of the way through.",
+      "Notes outside the chords: 2 passing.",
+      "Chords as the engine reads them (? = doubtful): G/B Cmaj7? Am7/C? C Bm/D G/D? D7 Bm7/D?."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "schubert-wohin.mxl:ending:78-81",
+    "piece": "Franz Schubert: Wohin? (Die schöne Müllerin, D. 795 No. 2)",
+    "file": "schubert-wohin.mxl",
+    "reason": "ending",
+    "fromBar": 78,
+    "toBar": 81,
+    "why": "The singer stops at bar 79 and the instrument carries on for 2 bars.",
+    "facts": [
+      "Cadences: authentic (perfect) cadence at bar 78.",
+      "Notes outside the chords: 2 neighbour.",
+      "Chords as the engine reads them (? = doubtful): G G G G."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "chaminade-amoroso.mxl:texture-change:14-16",
+    "piece": "Cécile Chaminade: Amoroso",
+    "file": "chaminade-amoroso.mxl",
+    "reason": "texture-change",
+    "fromBar": 14,
+    "toBar": 16,
+    "why": "From bar 15 the accompaniment is much thinner (54 notes in the two bars before, 26 here) and higher by about 15 semitones on average.",
+    "facts": [
+      "Notes outside the chords: 2 passing.",
+      "Chords as the engine reads them (? = doubtful): Eb/Bb B+? Bb7 Bb7/Ab? Gm7? Eb/G Eb? E°7?."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "chaminade-amoroso.mxl:unclear-harmony:15-16",
+    "piece": "Cécile Chaminade: Amoroso",
+    "file": "chaminade-amoroso.mxl",
+    "reason": "unclear-harmony",
+    "fromBar": 15,
+    "toBar": 16,
+    "why": "The engine is unsure of most of the chords here. That can mean something interesting, or only that it reads this badly.",
+    "facts": [
+      "4 of 6 chord readings are doubtful; 1 notes outside its chords have no name.",
+      "Notes outside the chords: 2 passing.",
+      "Chords as the engine reads them (? = doubtful): Bb7 Bb7/Ab? Gm7? Eb/G Eb? E°7?."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "chaminade-amoroso.mxl:tune-returns:20-21",
+    "piece": "Cécile Chaminade: Amoroso",
+    "file": "chaminade-amoroso.mxl",
+    "reason": "tune-returns",
+    "fromBar": 20,
+    "toBar": 21,
+    "why": "The tune of bars 4-5 comes back here at the same pitch, with different music under it. Compare the two places.",
+    "facts": [
+      "Same note lengths and steps as bars 4-5.",
+      "Under the tune: 52 notes the first time, 53 this time; about 41% differ in pitch or timing.",
+      "Cadences: authentic (imperfect) cadence at bar 21.",
+      "Notes outside the chords: 2 appoggiatura.",
+      "Chords as the engine reads them (? = doubtful): Ebmaj7/G? Cm7/G? Bb7 Eb/G? B7/F# F7 F+?."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "chaminade-amoroso.mxl:texture-change:30-32",
+    "piece": "Cécile Chaminade: Amoroso",
+    "file": "chaminade-amoroso.mxl",
+    "reason": "texture-change",
+    "fromBar": 30,
+    "toBar": 32,
+    "why": "From bar 31 the accompaniment is much thinner (54 notes in the two bars before, 26 here) and higher by about 15 semitones on average.",
+    "facts": [
+      "Notes outside the chords: 2 passing.",
+      "Chords as the engine reads them (? = doubtful): Eb/Bb B+? Bb7 Bb7/Ab? Gm7? Eb/G Eb? E°7?."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "chaminade-amoroso.mxl:high-point:46-48",
+    "piece": "Cécile Chaminade: Amoroso",
+    "file": "chaminade-amoroso.mxl",
+    "reason": "high-point",
+    "fromBar": 46,
+    "toBar": 48,
+    "why": "The singer's highest note is here (it is reached 3 times in the song; this is the last).",
+    "facts": [
+      "92% of the way through.",
+      "Notes outside the chords: 2 passing.",
+      "Chords as the engine reads them (? = doubtful): Eb/Bb B+? Bb7 Bb7/Ab? Gm7? Eb/G Eb? E°7?."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "chaminade-amoroso.mxl:tune-returns:49-50",
+    "piece": "Cécile Chaminade: Amoroso",
+    "file": "chaminade-amoroso.mxl",
+    "reason": "tune-returns",
+    "fromBar": 49,
+    "toBar": 50,
+    "why": "The tune of bars 17-18 comes back here at the same pitch, with different music under it. Compare the two places.",
+    "facts": [
+      "Same note lengths and steps as bars 17-18.",
+      "Under the tune: 38 notes the first time, 29 this time; about 48% differ in pitch or timing.",
+      "Cadences: authentic (imperfect) cadence at bar 50.",
+      "Chords as the engine reads them (? = doubtful): Fm E°7? Fm Cm? Bb7 Eb."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  },
+  {
+    "id": "chaminade-amoroso.mxl:ending:49-50",
+    "piece": "Cécile Chaminade: Amoroso",
+    "file": "chaminade-amoroso.mxl",
+    "reason": "ending",
+    "fromBar": 49,
+    "toBar": 50,
+    "why": "The close of the song.",
+    "facts": [
+      "Cadences: authentic (imperfect) cadence at bar 50.",
+      "Chords as the engine reads them (? = doubtful): Fm E°7? Fm Cm? Bb7 Eb."
+    ],
+    "status": "new",
+    "modelGuess": null,
+    "comments": [],
+    "matches": []
+  }
+]

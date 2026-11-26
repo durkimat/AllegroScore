@@ -6,3 +6,4 @@ export type { PieceFeatures } from './features';
 export * from './romantext';
 export { lineScoreFromMscx, durationToken } from './fromMscx';
 export { spellMscx } from './mscx';
+export * from './passages';
