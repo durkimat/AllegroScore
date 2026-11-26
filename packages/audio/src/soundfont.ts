@@ -57,6 +57,12 @@ class SoundfontInstrument implements Instrument {
   }
 }
 
+/**
+ * How much the bank's output is turned up. As loaded, its notes came out about five times quieter than the recorded piano and the built-in synthesiser playing the
+ * same tune (measured in Chromium, 2026-11-26: a choir tune typically 0.008 against 0.042 to 0.047).
+ */
+export const BANK_GAIN = 4;
+
 export class SoundfontEngine {
   status: SoundfontStatus = 'none';
   /** Download progress, 0 to 1. */
@@ -66,6 +72,8 @@ export class SoundfontEngine {
   #synth: SynthLike | undefined;
   #promise: Promise<void> | undefined;
   #out: AudioNode | undefined;
+  /** The synthesiser's own permanent output; only its last link, to the player's current bus, changes. */
+  #bus: GainNode | undefined;
   #instruments = new Map<string, SoundfontInstrument>();
   readonly #opts: SoundfontOptions;
 
@@ -99,12 +107,28 @@ export class SoundfontEngine {
   attach(ctx: AudioContext, out: AudioNode): Promise<void> {
     const previous = this.#out;
     this.#out = out;
-    if (this.#synth && previous !== out) {
-      try { if (previous) this.#synth.disconnect(previous); } catch { /* the old bus is already gone */ }
-      this.#synth.connect(out);
+    if (this.#bus && previous !== out) {
+      try { if (previous) this.#bus.disconnect(previous); } catch { /* the old bus is already gone */ }
+      this.#bus.connect(out);
     }
     this.#promise ??= this.#start(ctx);
     return this.#promise;
+  }
+
+  /**
+   * Connects the synthesiser once, for good. It also keeps a silent link to the speakers: without a permanent path the browser stops running the synthesiser
+   * between plays (when the last player's output is taken down), and the choir and strings then came back silent.
+   */
+  #wire(ctx: AudioContext, synth: SynthLike): void {
+    const bus = ctx.createGain();
+    bus.gain.value = BANK_GAIN;
+    const keepRunning = ctx.createGain();
+    keepRunning.gain.value = 0;
+    bus.connect(keepRunning);
+    keepRunning.connect(ctx.destination);
+    synth.connect(bus);
+    if (this.#out) bus.connect(this.#out);
+    this.#bus = bus;
   }
 
   async #start(ctx: AudioContext): Promise<void> {
@@ -117,7 +141,6 @@ export class SoundfontEngine {
       const bank = await this.#download();
       const synth = await (this.#opts.createSynth ?? ((c) => this.#defaultSynth(c)))(ctx);
       await synth.isReady;
-      if (this.#out) synth.connect(this.#out);
       await synth.soundBankManager.addSoundBank(bank, 'main');
       const needed = Math.max(...SOUNDS.map((s) => soundSlot(s.key)?.channel ?? 0)) + 1;
       for (let c = 16; c < needed; c += 16) for (let k = 0; k < 16; k++) synth.addNewChannel?.();
@@ -126,8 +149,12 @@ export class SoundfontEngine {
         if (!slot) continue;
         synth.programChange(slot.channel, slot.program);
         synth.controllerChange(slot.channel, 7, 100); // volume
+        // the player adds its own room sound: the bank's reverb and chorus on top of it made voices sound far away
+        synth.controllerChange(slot.channel, 91, 0);
+        synth.controllerChange(slot.channel, 93, 0);
         this.#instruments.set(s.key, new SoundfontInstrument(synth, slot.channel));
       }
+      this.#wire(ctx, synth);
       this.#synth = synth;
       this.status = 'ready';
       this.progress = 1;

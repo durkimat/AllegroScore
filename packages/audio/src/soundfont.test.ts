@@ -19,8 +19,19 @@ function fakeSynth() {
   return { synth, calls };
 }
 const okFetch = (bytes = 8) => (async () => new Response(new Uint8Array(bytes), { status: 200, headers: { 'content-length': String(bytes) } })) as unknown as typeof fetch;
-const ctx = {} as AudioContext;
-const node = {} as AudioNode;
+/** A context that records how nodes are linked, by name. */
+function fakeContext() {
+  const links: string[] = [];
+  const destination = { name: 'speakers' };
+  let made = 0;
+  const createGain = () => {
+    const name = `gain${++made}`;
+    return { name, gain: { value: 1 }, connect: (to: { name?: string }) => { links.push(`${name}>${to.name}`); }, disconnect: (from: { name?: string }) => { links.push(`${name}x${from.name}`); } };
+  };
+  return { ctx: { destination, createGain } as unknown as AudioContext, links };
+}
+const ctx = fakeContext().ctx;
+const node = { name: 'out1' } as unknown as AudioNode;
 
 describe('sound slots', () => {
   it('give every sound its own melodic channel and its General MIDI program', () => {
@@ -47,14 +58,17 @@ describe('SoundfontEngine', () => {
     e.stopAll();
     expect(calls.at(-1)).toBe('stopAll');
   });
-  it('reconnects to the new output bus on each start', async () => {
+  it('connects the synthesiser once, keeps it linked to the speakers, and moves only the last link to each new output', async () => {
     const { synth, calls } = fakeSynth();
+    const { ctx: audio, links } = fakeContext();
     const e = new SoundfontEngine({ url: '/bank.sf3', processorUrl: '/p.js', fetch: okFetch(), createSynth: async () => synth });
-    await e.attach(ctx, node);
-    const before = calls.filter((c) => c === 'connect').length;
-    await e.attach(ctx, {} as AudioNode);
-    expect(calls.filter((c) => c === 'disconnect')).toHaveLength(1);
-    expect(calls.filter((c) => c === 'connect').length).toBe(before + 1);
+    await e.attach(audio, node);
+    // gain1 is the synthesiser's bus (turned up), gain2 the silent link that keeps the browser running it
+    expect(links).toEqual(['gain1>gain2', 'gain2>speakers', 'gain1>out1']);
+    await e.attach(audio, { name: 'out2' } as unknown as AudioNode);
+    expect(links.slice(3)).toEqual(['gain1xout1', 'gain1>out2']);
+    expect(calls.filter((c) => c === 'connect')).toHaveLength(1);
+    expect(calls.filter((c) => c === 'disconnect')).toHaveLength(0);
   });
   it('falls back (no instrument, status failed) when the download or the start fails', async () => {
     const bad = new SoundfontEngine({ url: '/x', processorUrl: '/p.js', fetch: (async () => new Response('no', { status: 404 })) as unknown as typeof fetch, createSynth: async () => fakeSynth().synth });

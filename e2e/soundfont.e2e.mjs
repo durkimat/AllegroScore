@@ -40,7 +40,7 @@ await p.waitForTimeout(500);
 await p.getByTestId('play').click();
 await p.waitForTimeout(4000);
 const peak = await p.evaluate(() => window.__peak);
-check('playing the demo through the sound bank is audible', peak > 0.02, `peak ${peak.toFixed(3)}`);
+check('playing the demo through the sound bank is audible and does not clip', peak > 0.1 && peak < 0.98, `peak ${peak.toFixed(3)}`);
 check('the notes were played by the sound bank, not the built-in synthesiser', (await p.evaluate(() => window.__bankNotes)) > 20, `notes ${await p.evaluate(() => window.__bankNotes)}`);
 // the listening screens have their own players: after the editor has played, a choir-only piece there must still be heard
 await p.evaluate(() => { __model.player.stop(); });
@@ -53,6 +53,14 @@ await p.evaluate(() => { window.__peak = 0; });
 await p.getByTestId('bm-play-start').click(); // the starting point of a pilot piece: the tune alone, sung by the choir
 await p.waitForTimeout(12000);
 const pilotPeak = await p.evaluate(() => window.__peak);
-check('a choir-only piece is audible on the listening screen after the editor has played', pilotPeak > 0.01, `peak ${pilotPeak.toFixed(3)}`);
+check('a choir-only piece is heard at a useful level on the listening screen after the editor has played', pilotPeak > 0.08, `peak ${pilotPeak.toFixed(3)}`);
+// the fault this guards against: after a pause with nothing connected, the choir came back silent
+await p.getByTestId('bm-play-start').click();
+await p.waitForTimeout(6000);
+await p.evaluate(() => { window.__peak = 0; });
+await p.getByTestId('bm-play-start').click();
+await p.waitForTimeout(12000);
+const again = await p.evaluate(() => window.__peak);
+check('and again after Stop and a pause', again > 0.08, `peak ${again.toFixed(3)}`);
 check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
 await b.close();
