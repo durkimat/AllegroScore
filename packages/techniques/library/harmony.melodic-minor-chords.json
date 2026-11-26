@@ -4,12 +4,12 @@
   "name": "Chords from the melodic minor scale",
   "category": "harmony",
   "summary": "Chords built on the raised sixth and seventh of the minor scale, such as the major IV and the half-diminished vi.",
-  "description": "In a minor key, the melodic minor scale raises the sixth and seventh degrees when ascending. Chords built with those raised notes include a major IV (the sixth raised), a diminished vii, and a half-diminished vi. Composers use them to colour a minor passage or to lead upward with a smooth line. The major IV in minor is a Dorian colour.",
+  "description": "The melodic minor scale raises the sixth and seventh degrees. In the textbook scale pattern this is the ascending form, and the descending form matches natural minor; real music does not follow that rule rigidly, and raised notes also appear in descending lines. Chords using the raised notes include a major IV (raised sixth), a diminished vii (raised seventh) and a half-diminished seventh chord on the raised sixth degree. Composers use them to colour a minor passage or to lead upward with a smooth line. The major IV in minor is a Dorian colour.",
   "whenToUse": "To colour a minor-key passage or to move upward smoothly in a minor key.",
   "howToApply": [
     "Choose the chord (for example the major IV in minor).",
     "Use the raised sixth and seventh degrees in the ascending line.",
-    "Revert to natural minor when descending.",
+    "Let the direction and harmony of each line decide the sixth and seventh degrees: raised notes usually lead upward and lowered ones downward, but this is a tendency, not a fixed rule.",
     "Follow with the dominant.",
     "Keep the voice leading stepwise."
   ],
@@ -60,5 +60,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

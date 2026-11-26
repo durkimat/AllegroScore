@@ -4,13 +4,13 @@
   "name": "The diminished seventh chord",
   "category": "harmony",
   "summary": "A symmetrical chord of stacked minor thirds that creates strong tension and can resolve to many keys.",
-  "description": "A diminished seventh chord is built from three stacked minor thirds. Because the chord is symmetrical, each note can be reinterpreted as the root, so a single chord can resolve to several different keys, which makes it a favourite pivot for modulation. Its sound is tense and dramatic, and it demands resolution, usually to the tonic by moving each note a step or a half step.",
+  "description": "A fully diminished seventh chord is a diminished triad with a diminished seventh above the root: three stacked minor thirds. As vii°7 it does the work of a dominant. It is diatonic in minor (with the raised leading tone); in major its seventh is the borrowed lowered sixth degree, and composers favour it over the diatonic half-diminished form. It normally resolves with the leading tone rising, the chordal seventh falling to the fifth degree, the fourth degree falling to the third, and the second degree moving to the tonic or third. Because the chord divides the octave equally, any of its notes can be respelled as the leading tone of a different key, which makes it a flexible pivot for modulation. (A common-tone diminished seventh, which merely decorates a chord sharing one of its notes, behaves differently.)",
   "whenToUse": "For a moment of drama or tension, to approach a chord by half step, or to change key suddenly.",
   "howToApply": [
     "Build the chord on the leading tone of the target chord.",
-    "Resolve the leading tone up by half step and move each other voice to the nearest note of the target chord.",
+    "Resolve the leading tone up and the chordal seventh down, and move the other voices by step into the target chord, checking for parallel fifths.",
     "Avoid doubling the leading tone.",
-    "To modulate, treat any note of the chord as the leading tone of a new key and resolve accordingly.",
+    "To modulate, reinterpret (and normally respell) any note of the chord as the leading tone of a new key and resolve accordingly.",
     "Use it sparingly: it is strong medicine."
   ],
   "impact": "Drama and urgency: an unstable colour that begs to resolve.",
@@ -28,8 +28,8 @@
     {
       "title": "Leading-tone diminished chord resolving to the tonic",
       "kind": "good",
-      "notation": "S: D5h C5h\nA: F4h E4h\nT: B3h G3h\nB: B2h C3h",
-      "commentary": "A chord on the leading tone, with its tension released as each voice moves to the tonic chord.",
+      "notation": "S: D5h C5h\nA: Ab4h G4h\nT: F4h E4h\nB: B2h C3h",
+      "commentary": "The diminished seventh B-D-F-Ab resolves to C: B rises to C, Ab falls to G, F falls to E and D falls to C.",
       "key": "C major"
     }
   ],
@@ -62,9 +62,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Prolongation at Phrase Beginnings using the Leading-Tone Chord\", viva.pressbooks.pub/openmusictheory/chapter/leading-tone-chord/ (read via the Internet Archive, 2026-11-26). The chapter explains that vii°7 can stand in for dominant chords, that composers in major keys usually lower the seventh to make it fully diminished, and how each active note resolves.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/leading-tone-chord/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -73,5 +81,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

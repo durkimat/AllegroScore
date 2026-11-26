@@ -4,14 +4,14 @@
   "name": "Modulating to the relative major or minor",
   "category": "harmony",
   "summary": "Modulating to the relative key shifts the tonal center between a major key and its relative minor (or vice versa) using pivot chords common to both keys.",
-  "description": "Relative keys share the exact same pitch collection and key signature, making transitions between them exceptionally smooth and organic. The modulation typically utilizes a shared pivot chord (such as IV in major serving as VI in the relative minor), followed by an applied dominant containing the new key's characteristic leading tone. This dominant chord definitively establishes the new key center, which is confirmed with a clear authentic cadence. This technique allows composers to introduce thematic and emotional contrast while preserving structural unity.",
+  "description": "A major key and its relative minor share a key signature, so they have many chords in common and are closely related. A smooth route uses a pivot chord that belongs to both keys, such as IV in major heard as VI in the relative minor, or ii heard as iv; pivots that are predominants in both keys work especially well. The new key is then established by its dominant and confirmed with a cadence. Going from minor to the relative major, the raised leading tone of the minor key gives way to the unraised seventh degree, and the new key is confirmed by its own cadence. Without a pivot, a composer can also change key directly, often at a phrase boundary. A brief applied dominant with no confirming cadence is usually heard as tonicisation.",
   "whenToUse": "Use relative modulation in middle or contrast sections, such as the B section of a ternary form or the development in sonata form, to introduce a shift in mood while keeping the harmonic palette closely related.",
   "howToApply": [
     "Establish the original key firmly with initial tonic harmony.",
-    "Pivot using a chord common to both keys, such as moving from I to IV in major (which acts as VI in the relative minor).",
-    "Introduce the dominant seventh chord of the target relative key, raising the necessary leading tone (e.g., G# when modulating to A minor).",
+    "Pivot on a chord common to both keys, preferably a predominant in both, for example IV (VI in the relative minor) or ii (iv).",
+    "Moving to the relative minor, introduce its dominant (or dominant seventh) with the raised leading tone (G# for A minor); moving to the relative major, use the dominant of the major key, which cancels that raised note.",
     "Resolve the leading tone strictly upwards by half step to the new tonic pitch.",
-    "Confirm the new key center with an authentic cadence."
+    "Confirm the new key with an authentic cadence; do not rush it (a deceptive motion first can help the ear settle)."
   ],
   "impact": "The listener experiences a seamless change in emotional color—shifting from bright to somber or vice versa—without feeling pulled into an unrelated tonal universe.",
   "constraints": [
@@ -82,9 +82,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Extended Tonicization and Modulation to Closely Related Keys\", viva.pressbooks.pub/openmusictheory/chapter/extended-tonicization-and-modulation-to-closely-related-keys/ (read via the Internet Archive, 2026-11-26). The chapter explains closely related keys, how to find and choose pivot chords (predominants in both keys being best), the role of cadences, and direct modulation.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/extended-tonicization-and-modulation-to-closely-related-keys/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -93,7 +101,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Transitioning to a relative key alters the emotional brightness of the harmony while preserving pitch continuity, anchored by a clear cadential resolution.",
     "emotions": [

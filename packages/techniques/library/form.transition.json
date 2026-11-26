@@ -3,15 +3,15 @@
   "version": 1,
   "name": "Transitions between sections",
   "category": "form",
-  "summary": "Connect musical sections smoothly by ending the first section on a half cadence or pivot chord and using a brief melodic or harmonic link to bridge into the next key or character.",
-  "description": "Sectional transitions prevent abrupt structural breaks by creating expectation at the boundary of a phrase or section. Halting on a half cadence (dominant chord) creates harmonic open-endedness, signaling to the listener that more music is to follow. Inserting a short melodic link or prolonging the dominant harmony provides a bridge that prepares the tempo, key, or thematic character of the upcoming section. This technique maintains momentum across major formal divisions in classical and common-practice styles.",
-  "whenToUse": "Use when moving between formal sections, such as from Section A to Section B in ternary form, or during the transition phrase in sonata form. It is ideal whenever a piece needs to shift keys or emotional tone without breaking continuity.",
+  "summary": "A transition connects one core section to a contrasting one, often adding energy, changing key and heading for the dominant of the key that is coming.",
+  "description": "A transition is a connecting section that usually leads away from the main section toward a contrasting one, as from A to B, or from the first theme to the second in sonata form. A passage leading back to a returning main section is a retransition. A transition usually makes the music less stable and gains energy, so that the stable section after it sounds like an arrival. It often modulates, though it need not, and near its end often drives to the dominant of the coming key, sometimes staying there ('standing on the dominant'). It may be a small link or a large section with at least one full phrase, and may reuse the main theme's material or bring new material. It can end with a clear stop, a single line that fills the gap, or an overlap with the start of the next section. In sonata form the break before the second theme is usually prepared by a half cadence, in either the home key or the new one.",
+  "whenToUse": "Use when moving from a main section to a contrasting one, such as from A to B in ternary or rondo form, or between the first and second themes in sonata form.",
   "howToApply": [
-    "Approach the section boundary using a standard pre-dominant harmony such as ii6 or IV.",
-    "Arrive on the dominant triad (V) to form a clear half cadence, leaving the phrase harmonically open.",
-    "Extend the dominant into a dominant seventh (V7) or add a brief melodic linking motif in an upper voice.",
-    "Ensure smooth voice leading into the dominant without parallel fifths or octaves.",
-    "Resolve the dominant into the tonic of the new section key or character on the downbeat of the next phrase."
+    "Decide where you are going: the key and character of the next section.",
+    "Start from the current material or a new idea, and add momentum, for example with sequences or faster rhythm. Modulate if the next section needs it.",
+    "Head for the dominant of the coming key, often through a predominant such as ii6 or IV.",
+    "Optionally hold or prolong that dominant, or add a short single-line link.",
+    "Resolve into the tonic of the new section, either after a break or by overlapping its start, and check for parallel fifths and octaves."
   ],
   "impact": "Creates a sense of anticipation and natural continuity for the listener, transforming a structural division into an engaging musical bridge rather than a jarring stop.",
   "constraints": [
@@ -76,9 +76,25 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Formal Sections in General\", viva.pressbooks.pub/openmusictheory/chapter/formal-sections-in-general/ (read via the Internet Archive, 2026-11-26). The chapter describes transitions as unstable connecting sections that often modulate and drive to the coming key's dominant, and sets them apart from retransitions.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/formal-sections-in-general/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Sonata Form\", viva.pressbooks.pub/openmusictheory/chapter/sonata-form/ (read via the Internet Archive, 2026-11-26). The chapter explains the sonata transition, whether or not it reuses the first theme, and the medial caesura that ends it.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/sonata-form/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -87,7 +103,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Ending a section on an unresolved dominant creates harmonic tension and expectation, which the listener anticipates resolving in the next section.",
     "emotions": [

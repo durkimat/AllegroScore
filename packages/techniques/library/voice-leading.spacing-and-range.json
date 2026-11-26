@@ -6,9 +6,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Chords in SATB style\", viva.pressbooks.pub/openmusictheory/chapter/chords-in-satb-style/ (read via the Internet Archive, 2026-11-26). The chapter gives the four voice ranges, limits upper-voice spacing to an octave and tenor-bass to a twelfth, and forbids voice crossing.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chords-in-satb-style/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -17,7 +25,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "related": [],
   "prerequisites": [
     "voice-leading.avoid-parallel-perfects"
@@ -66,12 +74,12 @@
   "name": "Spacing, range and crossing",
   "category": "voice-leading",
   "summary": "Keep voices in comfortable ranges, close together at the top, and in order.",
-  "description": "In four-part choral writing each voice has a comfortable range, and adjacent upper voices (soprano and alto, alto and tenor) are normally kept within an octave of each other. The tenor and bass may be further apart. Voices should not cross, so the soprano stays above the alto, the alto above the tenor, and the tenor above the bass. Writing within these limits produces a balanced, singable sound.",
+  "description": "In strict four-part (SATB) writing, commonly cited ranges are soprano C4 to G5, alto G3 to D5, tenor C3 to G4 and bass F2 to D4. Soprano and alto, and alto and tenor, are kept no more than an octave apart; tenor and bass may be wider, up to a twelfth. Voices should not cross: soprano above alto, alto above tenor, tenor above bass. Counterpoint also warns against voice overlap, where one voice moves past the note another voice has just left. These are style-exercise limits that help balance and singability; other repertoire and particular singers may differ.",
   "whenToUse": "Checking or writing choral textures in four parts.",
   "howToApply": [
     "Check each voice stays within its usual range.",
-    "Check soprano-alto and alto-tenor are no more than an octave apart.",
-    "Check no lower voice sounds above the voice that should be higher.",
+    "Check soprano-alto and alto-tenor are no more than an octave apart, and tenor-bass no more than a twelfth.",
+    "Check no lower voice sounds above the voice that should be higher, and watch for overlap between successive chords.",
     "If a chord is too spread out, move the voices closer or choose a different inversion."
   ],
   "impact": "Gives a blended, balanced sound and keeps every line within what singers can produce comfortably.",

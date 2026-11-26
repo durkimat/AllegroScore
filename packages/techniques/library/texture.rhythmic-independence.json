@@ -28,8 +28,8 @@
     {
       "title": "Four voices with four different rhythms",
       "kind": "good",
-      "notation": "S: E5h D5q E5q\nA: Rq C5q D5h\nT: G4q G4h F4q\nB: C3h G2q C3q",
-      "commentary": "No two voices have the same rhythm, but each moves and holds in turn and the strong beats still form chords.",
+      "notation": "S: E5e F5e E5q D5q E5q\nA: Rq C5q B4q C5q\nT: G4q G4h G4q\nB: C3h G2q C3q",
+      "commentary": "No two voices have the same rhythm, but each moves and holds at its own moments, the main beats still form chords, and all four meet on a C major chord at the end.",
       "key": "C major"
     }
   ],
@@ -64,9 +64,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Texture\", viva.pressbooks.pub/openmusictheory/chapter/texture/ (read via the Internet Archive, 2026-11-26). It defines polyphony as lines with separate melodies and rhythms, in contrast to same-rhythm homophony; it does not support the corpus statistics, which come from our own measurements.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/texture/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -75,5 +83,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

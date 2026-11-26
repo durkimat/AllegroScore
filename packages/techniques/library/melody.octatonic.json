@@ -4,8 +4,8 @@
   "name": "Octatonic scale",
   "category": "melody",
   "summary": "Octatonic scale: tense and mysterious, rich in diminished chords.",
-  "description": "The Octatonic scale is built from eight notes alternating half and whole steps (C D-flat E-flat E F-sharp G A B-flat). It sounds tense and mysterious, rich in diminished chords. Because of its symmetry it does not point to a single tonic in the way a major scale does, so the composer must choose a centre by repetition and emphasis. It is used for a particular colour, for a passage that floats, or to depart from ordinary key harmony.",
-  "whenToUse": "For a particular colour, a floating or dreamlike passage, or a departure from normal key harmony.",
+  "description": "The octatonic (diminished) scale has eight notes that alternate half and whole steps; it may begin with either. One example is C D-flat E-flat E F-sharp G A B-flat. Because the pattern repeats, there are only three different octatonic collections. It contains diminished and fully diminished chords and also several major and minor triads and many kinds of seventh chord, with roots related by thirds and tritones, not fifths. So it offers no ordinary dominant-to-tonic progression within the collection, and its symmetry means a centre has to be established by emphasis. It appears especially in Russian music before 1900 and widely afterwards.",
+  "whenToUse": "For a colour outside ordinary major-minor harmony, often tense or unsettled, or to move among chords whose roots are a third or tritone apart.",
   "howToApply": [
     "Choose the starting note and write it out, keeping every note inside the scale.",
     "Emphasise the note you want to feel as the centre by repetition and long values.",
@@ -13,7 +13,7 @@
     "Support with a drone, a repeated figure or chords built from the scale.",
     "Return to a normal scale or end on the centre note to close."
   ],
-  "impact": "A distinctive colour: tense and mysterious, rich in diminished chords.",
+  "impact": "A distinctive, often tense colour with rich chord possibilities and no built-in pull to one tonic.",
   "constraints": [
     {
       "rule": "parallel-perfects",
@@ -59,9 +59,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Collections\", viva.pressbooks.pub/openmusictheory/chapter/collections/ (read via the Internet Archive, 2026-11-26). The chapter describes the octatonic collection's alternating steps, its three transpositions, and the triads and seventh chords it contains without fifth-related roots.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/collections/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -70,5 +78,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

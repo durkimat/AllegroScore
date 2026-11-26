@@ -4,14 +4,14 @@
   "name": "Syncopation",
   "category": "rhythm",
   "summary": "Syncopation deliberately shifts rhythmic emphasis away from strong beats onto weak beats or offbeats, creating momentum and metric tension.",
-  "description": "Syncopation occurs when an accent, note entrance, or held duration lands off the primary metric pulse. By placing longer notes on weak subdivisions or tying notes across strong downbeats, the anticipated metric pulse is momentarily displaced. This generates an engaging friction between the listener's internal pulse expectation and the actual surface rhythm. When applied in counterpoint, syncopating one voice against steady quarter-note movement in others adds vitality and linear independence.",
+  "description": "Syncopation is surface rhythm that contradicts the hierarchy of the underlying meter by stressing positions off the beat or otherwise weak. It can be made with longer notes that begin off the beat, ties across beats or barlines, dots, rests on the strong positions, or accent markings. It can happen at the level of the beat, the division or a smaller subdivision. In pop and rock a common kind takes a run of equal notes and shifts them early by half their length, and the 3+3+2 grouping called tresillo is another frequent pattern. The effect depends on the listener still feeling the regular pulse.",
   "whenToUse": "Use syncopation to inject energy into dynamic passages, avoid rhythmic monotony, or build rhythmic drive leading into structural cadence points. It is fundamental in jazz, popular music, romantic dance forms, and lively contrapuntal textures.",
   "howToApply": [
-    "Maintain a clear, grounding pulse in at least one background voice.",
-    "Initiate an offbeat entrance on a weak subdivision such as an eighth-note offbeat.",
-    "Extend or tie the offbeat note across the next strong beat boundary.",
-    "Ensure syncopated melodic steps or leaps remain smooth and vocal to avoid awkward transitions.",
-    "Resolve the syncopated duration cleanly back onto a steady beat to re-establish metric clarity."
+    "Keep the pulse clear enough, often in another part, for the displacement to be felt.",
+    "Choose how to create the stress off the beat: a longer off-beat note, a tie, a dot, a rest on the strong position, or an accent.",
+    "If using a tie, extend the off-beat note across the next beat.",
+    "Keep the pitch line singable so the rhythm stays easy to perform.",
+    "Return to on-beat attacks when you want the meter to feel settled again."
   ],
   "impact": "Syncopation creates a psychological feeling of lift and forward momentum by withholding expected strong-beat accents, heightened through active rhythmic tracking by the listener.",
   "constraints": [
@@ -29,14 +29,14 @@
       "title": "Smooth Soprano Offbeat Syncopation",
       "kind": "good",
       "notation": "S: C5q E5e G5q~ G5e E5q\nA: G4q C5q B4q C5q\nT: E4q F4q D4q C4q\nB: C3q A2q G2q C3q",
-      "commentary": "The soprano enters on the offbeat of beat 2 (E5e to G5q~) and holds across beat 3 before resolving on beat 4. All voices remain comfortably in range and melodic motion stays within safe vocal leap limits.",
+      "commentary": "The soprano's E5 eighth falls on beat 2, then G5 enters on the offbeat of beat 2 and is tied across beat 3 before E5 arrives on beat 4. All voices remain comfortably in range and melodic motion stays within safe vocal leap limits.",
       "key": "C major"
     },
     {
       "title": "Syncopation with Excessive Leap and Out-of-Range Pitch",
       "kind": "bad",
       "notation": "S: C5q E5e C6q~ C6e E5q\nA: G4q C5q B4q C5q\nT: E4q F4q D4q C4q\nB: C3q A2q G2q C3q",
-      "commentary": "The soprano leaps a major 6th off the beat up to C6, violating both melodic-leap guidelines for smooth line writing and exceeding the standard soprano comfortable range (C5-G5).",
+      "commentary": "The soprano leaps a minor 6th up to C6 on the offbeat, breaking smooth-line leap guidelines and going above the usual soprano upper limit of G5.",
       "key": "C major"
     }
   ],
@@ -68,9 +68,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Other Rhythmic Essentials\", viva.pressbooks.pub/openmusictheory/chapter/other-rhythmic-essentials/ (read via the Internet Archive, 2026-11-26). The chapter describes syncopation as off-beat stress that works against the meter and can be produced by ties, dots, rests or accents.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/other-rhythmic-essentials/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -79,7 +87,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Offbeat stresses displace metric expectations, generating rhythmic tension that resolves when the pulse realigns with strong beat arrivals.",
     "emotions": [

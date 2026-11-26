@@ -4,11 +4,11 @@
   "name": "Circle-of-fifths progression",
   "category": "harmony",
   "summary": "A circle-of-fifths progression moves chord roots downward by fifths (or upward by fourths), creating strong directional momentum and a smooth path toward tonal resolution.",
-  "description": "The circle-of-fifths progression is a foundational harmonic engine in Baroque and common-practice music. By moving root notes down by a fifth at each step (such as vi–ii–V–I), every chord acts as a strong dynamic precursor to the next. Common tones can easily be retained in inner voices, enabling exceptionally smooth voice leading. This creates a compelling sequence of expectation and fulfillment that culminates naturally in the tonic.",
+  "description": "In a circle-of-fifths (descending-fifths) progression each root lies a fifth below the one before, usually written in the bass as alternating falling fifths and rising fourths, so that every other chord steps down the scale. It is a staple of tonal harmony, as in vi-ii-V-I. A chain kept within one key cannot use perfect fifths all the way: one link (between IV and vii° in major) is an augmented fourth or diminished fifth, and keeping every fifth perfect would leave the key. Applied dominants or sevenths can be added to intensify it. Neighbouring triads share a note, which the upper voices can hold. In a longer sequence, voice each repetition of the two-chord pattern the same way.",
   "whenToUse": "Use this technique when preparing a strong cadence, constructing a driving phrase sequence, or establishing clear tonal direction in a passage.",
   "howToApply": [
     "Select a starting point on the circle of fifths, such as the submediant (vi) or mediant (iii).",
-    "Move the bass line by root position down a fifth (or up a fourth) for each successive chord.",
+    "Keep the chords in root position and move the bass down a fifth or up a fourth; in a diatonic chain, let the one diminished or augmented step stand so the music stays in key.",
     "Retain common tones between adjacent chords in the same inner voice whenever possible.",
     "Move the remaining upper voices by step to complete each chord's triad.",
     "Ensure the leading tone in the V chord resolves step-wise up to the tonic in the final I chord.",
@@ -79,9 +79,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Chromatic Sequences\", viva.pressbooks.pub/openmusictheory/chapter/chromatic-sequences/ (read via the Internet Archive, 2026-11-26). The chapter's descending-fifths sequence shows that a diatonic chain includes one augmented fourth to stay in key, that applied dominants can decorate it, and that voicing must be consistent between repetitions.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chromatic-sequences/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -90,7 +98,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Descending fifth root motion continuously sets up expected harmonic arrivals, maximizing structural tension and resolution cycles to reinforce stability.",
     "emotions": [

@@ -4,14 +4,14 @@
   "name": "Embellishing a melody (decoration and runs)",
   "category": "melody",
   "summary": "Filling in or ornamenting a plain line with passing notes, neighbour notes, turns and scale runs while keeping its outline.",
-  "description": "To embellish a melody, keep its main notes (the skeleton) and add smaller notes between and around them: passing notes fill the gaps, neighbour notes circle a note, turns ornament a long note, and runs connect two distant chord notes. The skeleton should still be audible on the strong beats. The art is restraint: decorate where the line is static, leave it plain where it already moves, and avoid decorating every note in every bar.",
+  "description": "To embellish a melody, keep its main notes (the skeleton) and add smaller notes between and around them: passing tones fill gaps by step in one direction, neighbour tones step away and back, turns (or double neighbours) circle a note with the steps above and below, and runs connect two distant chord notes. Other embellishing tones include the appoggiatura and escape tone (which involve a leap) and the suspension and anticipation. The skeleton should remain audible: it usually falls on the strong beats, although accented figures such as the appoggiatura and suspension deliberately delay it. The art is restraint: decorate where the line is static, leave it plain where it already moves, and avoid decorating every note in every bar.",
   "whenToUse": "When a plain melody needs life, or when varying a repeat.",
   "howToApply": [
     "Identify the skeleton notes (the main notes on strong beats).",
     "Fill larger gaps with scale steps (passing notes) and ornament long notes with a neighbour or turn.",
-    "Land on the skeleton note exactly at the strong beat.",
+    "For plain passing and neighbour decoration, land on the skeleton note on its strong beat; delay it only on purpose, as with an appoggiatura or suspension.",
     "Decorate some notes and not others, so the shape varies.",
-    "Keep decorations short, stepwise and inside the key unless a chromatic note is intended."
+    "Keep decorations short, mostly stepwise and inside the key unless a chromatic note is intended."
   ],
   "impact": "Elegance and sparkle: the same tune with more life.",
   "constraints": [
@@ -35,7 +35,7 @@
     {
       "title": "The same line with passing and neighbour notes",
       "kind": "after",
-      "notation": "S: E5q F5q G5q A5q C6q B5q A5q G5q\nA: C5h D5h E5h F5h\nT: G4h G4h G4h G4h\nB: C3h E3h G2h C3h",
+      "notation": "S: E5q F5q G5e A5e G5q C6q B5e A5e G5h\nA: C5h D5h E5h D5h\nT: G4h G4h G4h G4h\nB: C3h E3h G2h C3h",
       "commentary": "The main notes are still on strong beats; steps and a neighbour fill the gaps.",
       "key": "C major"
     }
@@ -71,9 +71,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Embellishing Tones\", viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/ (read via the Internet Archive, 2026-11-26). The chapter sorts embellishing tones, including passing, neighbour, appoggiatura, escape, suspension and anticipation figures, by how each is approached and left.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -82,5 +90,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

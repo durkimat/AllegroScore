@@ -6,9 +6,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Introduction to Harmony, Cadences, and Phrase Endings\", viva.pressbooks.pub/openmusictheory/chapter/intro-to-harmony/ (read via the Internet Archive, 2026-11-26). The chapter defines a half cadence as a phrase ending on V after any of various chords, calls it the weakest cadence, notes the occasional Romantic V7 and gives typical soprano lines.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/intro-to-harmony/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -17,7 +25,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "related": [
     "harmony.cadence.authentic"
   ],
@@ -56,12 +64,12 @@
     "phrase-end"
   ],
   "summary": "End a phrase on the dominant (V) so it sounds unfinished, like a question awaiting an answer.",
-  "description": "A half cadence is any phrase ending that stops on the dominant chord. It leaves the music open and expecting continuation, so it often ends the first phrase of a pair, with an authentic cadence answering it.",
+  "description": "A half cadence is a phrase ending that stops on the dominant: a progression from some chord to V. It sounds unfinished and is the weakest of the main cadence types, so it often ends the first phrase of a pair, with an authentic cadence answering it. The final chord is normally a plain V triad, though a V7 occasionally appears, particularly in Romantic music. In a minor key V needs the raised leading tone. The minor-key progression iv6-V is called a Phrygian half cadence.",
   "whenToUse": "At the end of a first phrase or an antecedent, or whenever the music should pause without closing.",
   "howToApply": [
     "Choose a chord such as I, ii or IV that leads naturally to V.",
-    "Move to the dominant chord (V or V7) on a strong beat and let it last long enough to be heard as an ending.",
-    "Keep the leading tone in an outer voice and avoid doubling it.",
+    "End the phrase on the dominant (normally the V triad; a final V7 is occasional) and let it be heard as an arrival. In minor, raise the leading tone.",
+    "Do not double the leading tone. With only I and V, typical soprano lines are 1-7 and 3-2.",
     "Do not resolve to the tonic; let the next phrase begin from there.",
     "Avoid parallel fifths and octaves into the dominant."
   ],

@@ -6,9 +6,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"First-Species Counterpoint\", viva.pressbooks.pub/openmusictheory/chapter/first-species-counterpoint/ (read via the Internet Archive, 2026-11-26). The chapter bans consecutive perfect consonances of the same size, counting compound forms, because they weaken line independence, and also bans similar motion into a perfect interval.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/first-species-counterpoint/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -17,7 +25,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "related": [
     "voice-leading.spacing-and-range",
     "counterpoint.first-species"
@@ -48,12 +56,12 @@
   "name": "Avoid parallel fifths and octaves",
   "category": "voice-leading",
   "summary": "Do not move two voices in the same direction by the same perfect interval.",
-  "description": "In traditional part-writing, two voices a perfect fifth or octave apart should not move to another perfect fifth or octave in the same direction. Such motion makes the two lines blend into one, which weakens the independence that part-writing aims for. Contrary or oblique motion keeps the voices distinct. Similar motion into a perfect interval between the outer voices ('hidden' fifths or octaves) is also treated with caution, especially when the upper voice leaps.",
+  "description": "In traditional part-writing, two voices forming a perfect unison, fifth or octave should not move straight on to another of the same size. Compound intervals count too (a twelfth counts as a fifth). Such motion makes the two lines tend to fuse, weakening the independence part-writing aims for. Parallel motion is the clearest case; strict species counterpoint also rules out consecutive perfect intervals of the same size reached by other movement between two notes, such as a fifth going to a twelfth in contrary motion. Repeating the same notes is not a parallel, and when one voice stays still (oblique motion) the other cannot make one. Strict first species further forbids reaching any perfect consonance by similar motion (direct or 'hidden' fifths and octaves); chorale styles are usually looser, concentrating on the outer voices.",
   "whenToUse": "Whenever writing or checking four-part (or any multi-voice) harmony in a common-practice style.",
   "howToApply": [
     "List the intervals between each pair of voices on every chord change.",
-    "Where two voices are a fifth or octave apart and both move, check whether they move the same way to the same kind of interval.",
-    "Fix by changing one voice's note, using a different chord inversion, or moving one voice in contrary motion.",
+    "Where two voices form a unison, fifth or octave (or its compound) and both move, check whether they arrive on the same size of interval.",
+    "Fix by changing one voice's note or using a different chord position, and re-check: contrary motion alone is not enough if the interval size is repeated.",
     "Check the outer voices for similar motion into a perfect interval, and prefer stepwise motion in the upper voice there."
   ],
   "impact": "Keeps each voice a distinct line; parallel perfect intervals sound hollow and make two parts seem to merge.",
@@ -67,8 +75,8 @@
     {
       "title": "Fixed by contrary motion",
       "kind": "good",
-      "notation": "S: D5h E5h\nB: G4h F4h",
-      "commentary": "The bass moves down, so the fifth becomes a sixth."
+      "notation": "S: D5h E5h\nB: G4h C4h",
+      "commentary": "The bass moves down while the soprano rises, so the fifth opens to a tenth (a compound third)."
     }
   ],
   "levels": [

@@ -4,7 +4,7 @@
   "name": "The retardation (a suspension that resolves up)",
   "category": "harmony",
   "summary": "A held note that clashes with the new bass, then rises a step to the consonance.",
-  "description": "A retardation is like a suspension, but the held note resolves upward by step instead of downward. The commonest is the 7-8: the leading note held over the tonic bass, resolving up to the tonic. It sounds more yearning than a suspension and is common in the Classical and Romantic periods. The rule for suspensions (resolve down) does not apply, so the engine's suspension rule should not be applied to it.",
+  "description": "A retardation is like a suspension, but the held or repeated note resolves upward by step instead of downward. Like a suspension, it is placed where the stress is greater than on its neighbours. A familiar form holds the leading tone over the arriving tonic bass and then rises to the tonic (7-8). Because a retardation rises, the rule that suspensions resolve down does not apply, so the engine's suspension rule should not be applied to it.",
   "whenToUse": "For a yearning approach to the tonic or another stable chord.",
   "howToApply": [
     "Hold a note over the change of bass so it clashes (for example the leading note over the tonic bass).",
@@ -63,9 +63,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Embellishing Tones\", viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/ (read via the Internet Archive, 2026-11-26). The chapter treats the retardation as the upward-resolving partner of the suspension: the note is held over in the same way, but moves up by step, from an accented position.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -74,5 +82,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

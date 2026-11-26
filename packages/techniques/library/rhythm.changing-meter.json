@@ -4,13 +4,13 @@
   "name": "Changing meter",
   "category": "rhythm",
   "summary": "Switching the time signature from bar to bar (3/4, 2/4, 5/8) for an unpredictable pulse.",
-  "description": "Changing meter alternates time signatures in succession. It is used to follow the stress of text, to unsettle the pulse, or to create driving rhythmic patterns. The changes should be planned so the performers can feel the beat, and any beat or subdivision that stays constant (the eighth note, say) helps hold it together.",
+  "description": "Changing meter is any change of time signature during a piece, whether once or from bar to bar. It can follow the stresses of a text, unsettle the pulse or create driving patterns, and it is common in some folk traditions such as Greek music. Something may stay constant across the change: often the division (such as the eighth note), in which case beat lengths may vary, or instead the beat itself while its division changes, for example from simple to compound. The score should make clear which note value carries over.",
   "whenToUse": "When the text or the music has natural stresses that do not fit one metre.",
   "howToApply": [
     "Write the rhythm freely first and find the natural groupings.",
     "Choose time signatures that fit them.",
-    "Keep a constant subdivision (such as the eighth note) through the changes.",
-    "Mark the beats clearly in the notation.",
+    "Decide what stays constant through each change, the division or the beat, and mark the equivalence.",
+    "Mark the beats and groupings clearly in the notation.",
     "Do not change meter without a reason in the music or the text."
   ],
   "impact": "A pulse that follows the speech or the drama.",
@@ -50,9 +50,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Twentieth-Century Rhythmic Techniques\", viva.pressbooks.pub/openmusictheory/chapter/twentieth-century-rhythmic-techniques/ (read via the Internet Archive, 2026-11-26). The chapter treats any change of meter as changing meter and notes that either the division or the beat may be held constant.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/twentieth-century-rhythmic-techniques/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -61,5 +69,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

@@ -4,13 +4,13 @@
   "name": "A stepwise bass line",
   "category": "voice-leading",
   "summary": "Connect harmony smoothly by writing a bass line that moves primarily by step using chord inversions.",
-  "description": "A stepwise bass line creates a clear, melodic foundation that guides the listener smoothly between harmonies. By using first- and second-inversion chords alongside root-position triads, the bass moves scalar step-by-step rather than jumping between roots. This approach strengthens linear counterpoint and eliminates clunky harmonic jumps. It is a fundamental technique in Baroque continuo playing and Common Practice voice leading.",
+  "description": "A stepwise bass line gives the harmony a melodic foundation that leads the listener from chord to chord. Using first-inversion (and carefully prepared second-inversion) chords and seventh-chord inversions alongside root-position triads lets the bass walk along the scale instead of jumping between roots. A chain of first-inversion chords is the simplest harmonisation of a scale in the bass, but it gives little sense of arrival; the eighteenth-century 'rule of the octave' improves on it by giving root-position chords to the tonic and dominant, with a customary chord for each bass degree. Sequential patterns such as 5-6 or chains of suspensions can also carry a scale bass. Second-inversion triads are dissonant against the bass and need a recognised use, such as a passing six-four.",
   "whenToUse": "Use when creating expressive transitions between harmonic pillars or when you want the bass to function as a compelling melody in its own right.",
   "howToApply": [
     "Choose a starting bass note and a target destination note several beats later.",
     "Outline a scalar path (ascending or descending) between the two bass notes.",
-    "Select appropriate chord inversions for each step along the scalar bass line.",
-    "Write the soprano voice primarily in contrary motion to the bass line to avoid parallel fifths and octaves.",
+    "Select a root position or inversion for each bass note, putting stable root-position chords at the points of arrival and using six-four chords only in accepted ways.",
+    "Write the soprano against the bass using contrary motion or parallel thirds, sixths or tenths, avoiding parallel fifths and octaves.",
     "Fill in the inner voices (alto and tenor) with smooth motion, keeping within standard voice ranges."
   ],
   "impact": "Provides a sense of fluid momentum and elegance, turning chord progressions into cohesive linear counterpoint rather than static block chords.",
@@ -33,7 +33,7 @@
       "title": "Smooth Descending Stepwise Bass Line",
       "kind": "good",
       "notation": "S: E5q D5q C5q B4q\nA: G4q G4q E4q G4q\nT: C4q D4q A3q D4q\nB: C3q B2q A2q G2q",
-      "commentary": "The bass descends step-by-step from C3 to G2 using inverted chords (I - V6 - vi - V). The soprano moves in contrary motion against the bass, avoiding parallel fifths and octaves while maintaining smooth voice leading.",
+      "commentary": "The bass descends step-by-step from C3 to G2 using inverted chords (I - V6 - vi - V). The soprano descends with the bass in parallel tenths, which is safe because tenths are imperfect consonances; there are no parallel fifths or octaves between them.",
       "detects": [
         "chord:I",
         "chord:V6",
@@ -78,9 +78,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant schemas – The Rule of the Octave and Harmonizing the Scale with Sequences\", viva.pressbooks.pub/openmusictheory/chapter/rule-of-the-octave/ (read via the Internet Archive, 2026-11-26). The chapter harmonises a scale in the bass, moving from parallel first-inversion chords to the rule of the octave with stable chords on tonic and dominant, and then to sequential patterns.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/rule-of-the-octave/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -89,7 +97,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Stepwise bass motion preserves auditory stream integration, allowing the bass to be perceived as an independent melody while smooth voice leading reduces harmonic tension.",
     "emotions": [

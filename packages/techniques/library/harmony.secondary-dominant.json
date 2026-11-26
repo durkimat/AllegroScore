@@ -4,12 +4,12 @@
   "name": "Secondary dominants",
   "category": "harmony",
   "summary": "Secondary dominants temporarily tonicise a scale degree other than the tonic by introducing its altered dominant chord and chromatic leading tone.",
-  "description": "A secondary dominant is an altered dominant chord built to point directly to a target diatonic chord rather than the primary tonic. By inserting a chromatic accidental—most commonly raising a scale degree to create a temporary leading tone—it injects harmonic direction and momentum toward the target chord. In common-practice music, the secondary dominant of the dominant (V7/V) is the most frequent application. Proper voice leading requires resolving the secondary leading tone upward by step while resolving seventh intervals downward.",
+  "description": "A secondary (applied) dominant is a V or V7 borrowed from the key of a chord other than the tonic, to make that chord sound briefly like a tonic. It usually needs an accidental: often a raised note acting as a temporary leading tone, but V7/IV instead needs the lowered seventh degree. Any major or minor triad can be tonicised; diminished and augmented triads cannot. V7/V is especially common. Applied leading-tone chords (vii° and vii°7 of a chord) do the same job. The temporary leading tone and the chordal seventh normally resolve as they would in the temporary key, up and down by step. When the target is itself a seventh chord, the temporary leading tone may instead fall a half step to become its seventh.",
   "whenToUse": "Use secondary dominants to intensify harmonic arrival points, introduce subtle chromatic color, or propel the harmony toward structural cadences. They work exceptionally well right before a half cadence or final authentic cadence to reinforce the dominant.",
   "howToApply": [
     "Identify the target diatonic chord you wish to emphasize (such as V).",
     "Find the pitch a perfect fifth above that target chord's root to serve as the secondary dominant root.",
-    "Build a major triad or dominant seventh chord on that root, incorporating the necessary chromatic accidental.",
+    "Build a major triad or dominant seventh chord on that root, adding whatever accidentals that quality needs (V7/IV needs a lowered note, not a raised one).",
     "Voice the chord so the temporary chromatic leading tone resolves upward by half step into the target root.",
     "Ensure any chord seventh resolves downward by step to the third of the target chord.",
     "Check all four voices to prevent parallel fifths or octaves during the resolution."
@@ -77,9 +77,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Tonicization\", viva.pressbooks.pub/openmusictheory/chapter/tonicization/ (read via the Internet Archive, 2026-11-26). The chapter explains applied dominant and leading-tone chords, which chords can be tonicised, and how their tendency tones resolve, including the exception before a seventh chord.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/tonicization/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -88,7 +96,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Dominant seventh sonorities elicit distinct emotional responses such as nostalgia or longing, while chromatic leading tones increase localized harmonic tension.",
     "emotions": [

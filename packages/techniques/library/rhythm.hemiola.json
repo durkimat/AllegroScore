@@ -3,9 +3,9 @@
   "version": 1,
   "name": "Hemiola",
   "category": "rhythm",
-  "summary": "A metric realignment in triple meter where two bars of 3/4 are re-grouped as three beats of double length (3/2), creating a rhythmic broadening typically leading into a major cadence.",
-  "description": "Hemiola shifts the metric accents across a pair of triple-meter measures so that three half-note pulses replace six quarter-note pulses. Rather than accenting beat one of each 3/4 bar, harmonic or melodic changes occur on beat one of the first bar, beat three of the first bar, and beat two of the second bar. This temporary shift creates metric tension by playing three macro-beats against the established triple subdivision. It is a cornerstone technique in Baroque cadential writing and late Romantic phrasing, generating momentum and gravity before a structural resolution.",
-  "whenToUse": "Apply a hemiola immediately before a final or structural cadence in 3/4 or 6/8 meter. Use it when you want to signal the end of a long phrase by broadening the pulse without altering the underlying tempo.",
+  "summary": "A grouping in which two bars of triple meter are heard as three groups of two beats, often broadening the approach to a cadence.",
+  "description": "A hemiola sets groups of two against the meter's groups of three. In its familiar form, the six quarter-note beats of two 3/4 bars are heard as three half-note groups (as in a bar of 3/2) in place of two dotted-half groups. In that pattern, accents or chord changes fall on beat 1 of the first bar, beat 3 of the first bar and beat 2 of the second. The conflict may sit in the whole texture or in some parts while others keep the written meter. It is often found at important cadences in Baroque and later triple-meter music, where it heightens the tension before the resolution. In 6/8 the related two-against-three shift regroups the six eighth notes of one bar into three pairs (a 3/4 feel).",
+  "whenToUse": "Often just before an important cadence in triple meter, or wherever you want a temporary clash of two- and three-beat groupings without changing tempo. In 6/8, regroup a bar's six eighths as three pairs.",
   "howToApply": [
     "Identify a two-measure cadential phrase in 3/4 time total length of six quarter notes.",
     "Group the six quarter beats into three equal segments of two quarter beats each (half notes).",
@@ -14,7 +14,7 @@
     "Ensure outer voices avoid parallel octaves or fifths when moving across the metric boundaries.",
     "Resolve cleanly to the tonic on beat 1 of the following measure to restore standard meter."
   ],
-  "impact": "The listener experiences a momentary feeling of metric expansion and grounded weight, as the music seems to slow down rhythmically while maintaining its forward tempo. This heightened metric tension resolves smoothly into the final chord, reinforcing stability and phrase closure.",
+  "impact": "The listener senses the beats regrouping, which can feel like a broadening and raises tension; the return to the written meter, usually with the arrival chord, releases it.",
   "constraints": [
     {
       "rule": "parallel-perfects",
@@ -78,9 +78,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Metrical Dissonance\", viva.pressbooks.pub/openmusictheory/chapter/metrical-dissonance/ (read via the Internet Archive, 2026-11-26). The chapter describes hemiola as a clash of two- and three-groupings, often at cadences where two triple bars can be heard as three groups of two beats.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/metrical-dissonance/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -89,7 +97,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Grouping six quarter beats into three half-note pulses disrupts the expected triple meter grid, building metric tension that resolves at the cadence.",
     "emotions": [

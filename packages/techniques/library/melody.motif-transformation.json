@@ -4,11 +4,11 @@
   "name": "Transforming a motif (inversion, retrograde, rhythm change)",
   "category": "melody",
   "summary": "Reusing a short motif in a changed form: upside down, backwards, with a new rhythm or in a new mode.",
-  "description": "A motif can be developed by changing it while keeping its identity. Inversion turns the intervals upside down (a rise becomes a fall). Retrograde plays it backwards. Rhythmic change keeps the pitches but alters the durations. Transposing it to the minor changes its mood. Each version is recognisable enough to feel related and different enough to feel new, so a long piece can grow from a handful of notes.",
+  "description": "A motif can be developed by changing it while keeping its identity. Inversion turns its direction upside down (a rise becomes a fall); it may keep the exact interval sizes or adjust them to stay in the key. Retrograde states it backward. Its durations can be lengthened or shortened, or the rhythm rewritten; it can be shifted to a different place in the bar (displacement), have its interval sizes altered, or be embellished. Moving it into the minor changes its mood. The more features are changed at once, the harder the connection is to hear.",
   "whenToUse": "When a piece needs unity without monotony, or when developing material for a middle section.",
   "howToApply": [
     "Pick a motif of three to six notes with a clear shape.",
-    "Invert it: keep the first note and mirror every interval around it.",
+    "Invert it: choose a starting note, then reverse the direction of each interval, either exactly or using the notes of the key.",
     "Try the retrograde or a changed rhythm and keep whichever is musical.",
     "Place each version in a different voice or phrase.",
     "Keep at least the rhythm or the contour recognisable."
@@ -36,7 +36,7 @@
       "title": "The same motif inverted (falling)",
       "kind": "after",
       "notation": "S: G5q F5q E5q C5q\nA: C5h C5h\nT: E4h G4h\nB: C3h C3h",
-      "commentary": "The intervals are mirrored: where the motif rose it now falls.",
+      "commentary": "A diatonic inversion starting on G: each rise (step, step, third) becomes a fall of the same generic size.",
       "key": "C major"
     }
   ],
@@ -71,9 +71,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Foundational Concepts for Phrase-Level Forms\", viva.pressbooks.pub/openmusictheory/chapter/foundational-concepts/ (read via the Internet Archive, 2026-11-26). The chapter lists inversion, retrograde, duration changes, displacement, interval alteration and embellishment as common ways a motive is transformed.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/foundational-concepts/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -82,5 +90,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

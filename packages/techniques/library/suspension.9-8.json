@@ -4,14 +4,14 @@
   "name": "The 9-8 suspension",
   "category": "harmony",
   "summary": "A note held over from the previous chord becomes a ninth above the new bass, then falls a step to the octave.",
-  "description": "In a 9-8 suspension the upper voice holds a note while the bass moves to a note a step below it, creating a ninth. The held note then resolves down a step to the octave over the bass. It is the upper-voice counterpart of the 2-3 in the bass. It is stronger than the 4-3 because the clash is a second (or ninth), and it is a classic way to build tension before a cadence.",
+  "description": "In a 9-8 suspension an upper voice holds a note that was consonant over the previous bass note, so that it forms a ninth above the new bass, and then resolves down by step to the octave. The bass can arrive from various directions; a step upward after a third is one simple preparation. Because it resolves to a perfect consonance, strict counterpoint prefers 7-6 and 4-3 suspensions and avoids two 9-8s in a row, which expose consecutive octaves between the resolutions. It should not be confused with the 2-3 suspension, in which the lower voice is suspended and which is the inversion of the 7-6.",
   "whenToUse": "Before a cadence, or to give a held note an expressive pull.",
   "howToApply": [
     "Prepare: the upper voice has a consonant note over the old bass.",
     "Tie the note across the change of bass so it becomes a ninth over the new bass.",
     "Keep the other voices still while the dissonance sounds.",
     "Resolve the upper voice down a step to the octave on the next beat.",
-    "Do not double the resolution note in another voice."
+    "Apart from the bass, avoid sounding the note of resolution in another voice while the suspension is held."
   ],
   "impact": "A pointed ache that melts when it resolves.",
   "constraints": [
@@ -67,9 +67,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Fourth-Species Counterpoint\", viva.pressbooks.pub/openmusictheory/chapter/fourth-species-counterpoint/ (read via the Internet Archive, 2026-11-26). The chapter lists 9-8 among the dissonant suspensions above a lower part, prefers 7-6 and 4-3, and warns against successive 9-8s.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/fourth-species-counterpoint/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -78,5 +86,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

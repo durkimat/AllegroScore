@@ -6,9 +6,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft written by hand from standard common-practice theory and machine-checked. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant schemas – The Rule of the Octave and Harmonizing the Scale with Sequences\", viva.pressbooks.pub/openmusictheory/chapter/rule-of-the-octave/ (read via the Internet Archive, 2026-11-26). The chapter presents chains of 7-6 suspensions over a scale in the bass as a decorated run of 6/3 chords, which in ascending form needs the upper part to leap to restart.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/rule-of-the-octave/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -17,7 +25,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "related": [
     "suspension.4-3",
     "suspension.7-6"
@@ -29,11 +37,8 @@
     {
       "title": "Three linked 7-6 suspensions over a stepping bass",
       "kind": "good",
-      "notation": "S: C5h~ C5q B4q~ B4q A4q~ A4q G4q\nA: G4w G4h F4h\nT: E4w D4h D4h\nB: E3h D3h C3h B2h",
-      "commentary": "The bass steps down every two beats. C is held over D (a seventh) and falls to B; B is held over C and falls to A; A is held over B and falls to G. Each resolution prepares the next suspension.",
-      "detects": [
-        "nct:suspension"
-      ]
+      "notation": "S: C5h~ C5q B4q~ B4q A4q~ A4q G4q\nA: G4h F4h E4h D4h\nB: E3h D3h C3h B2h",
+      "commentary": "The bass steps down every two beats. C is held over D (a seventh) and falls to B; B is held over C and falls to A; A is held over B and falls to G. Each resolution prepares the next suspension."
     },
     {
       "title": "A chain whose line rises instead of resolving",
@@ -71,7 +76,7 @@
     "Place the upper voice so its first note is consonant with the first bass note.",
     "Hold or tie that note over the next bass note so it forms a seventh above the bass on the strong beat.",
     "Resolve it down by step to a sixth above the bass on the weak beat, and tie that note over the following bass note to make the next suspension.",
-    "Fill in the inner voices with simple chord notes, avoiding parallel fifths and octaves, and end the chain with a cadence."
+    "Keep other voices to simple notes that make a 6/3 chord at each resolution, avoiding parallel fifths and octaves, and end the chain with a cadence."
   ],
   "impact": "A chain keeps the listener in a state of mild unrest that never fully settles until the chain ends, so each small resolution feels like a sigh rather than an arrival.",
   "constraints": [

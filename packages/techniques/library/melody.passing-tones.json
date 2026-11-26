@@ -6,9 +6,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Embellishing Tones\", viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/ (read via the Internet Archive, 2026-11-26). The chapter describes passing tones as approached and left by step in the same direction, ascending or descending.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -17,7 +25,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "related": [
     "melody.neighbour-tones"
   ],
@@ -46,13 +54,13 @@
   "name": "Passing tones",
   "category": "melody",
   "summary": "Fill the gap between two chord tones with notes that pass by step on weak beats.",
-  "description": "A passing tone is a note that is not part of the chord. It moves by step between two different chord tones, usually on a weak beat, so the line flows from one to the other. Used between chord tones a third apart it fills the gap with one note; between tones further apart it can use several.",
+  "description": "A passing tone connects two other notes by step, approached and left in the same direction, either rising or falling. It is usually not part of the chord. Between chord tones a third apart one passing tone fills the gap; a wider span may take more than one. It most often falls on a weak beat or part of a beat, so the line flows from one chord tone to the next. Accented passing tones on stronger positions also occur and sound more prominent. The two outer notes may belong to the same chord or to different chords.",
   "whenToUse": "When a melody moves between chord tones with a leap and you want it to flow, or when a line feels static and needs motion.",
   "howToApply": [
     "Find two successive chord tones, usually a third apart.",
     "Insert the note (or notes) between them, moving in the same direction by step.",
     "Put the passing tone on a weak beat or a weak part of the beat, shorter than the chord tones.",
-    "Keep the surrounding harmony unchanged and check the passing note does not clash badly with other voices on a strong beat."
+    "Check that the passing note does not clash badly with other voices, especially if it falls on a strong beat."
   ],
   "impact": "Adds forward motion and smoothness without changing the harmony; the non-chord note creates a small, brief tension that resolves as the line arrives at the next chord tone.",
   "examples": [

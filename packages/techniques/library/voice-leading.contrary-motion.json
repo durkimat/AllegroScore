@@ -4,13 +4,13 @@
   "name": "Contrary motion between the outer voices",
   "category": "voice-leading",
   "summary": "Move the soprano and bass in opposite directions to maintain linear voice independence and prevent parallel perfect intervals.",
-  "description": "In four-part chorale writing, the outer voices (soprano and bass) form the primary structural framework of the counterpoint. Contrary motion occurs when the soprano ascends as the bass descends, or vice versa. This directional opposition naturally eliminates prohibited parallel fifths and octaves while giving both outer lines a distinct melodic profile. Employing contrary motion is one of the most effective strategies for achieving balance and voice independence in common-practice harmonizations.",
+  "description": "The soprano and bass form the outer frame of four-part writing and are heard most clearly. In contrary motion one rises while the other falls. This is generally the best kind of motion for keeping two lines independent, and it cannot produce parallel motion between the two voices that use it. It is not a complete safeguard: two voices can still go from one fifth to a twelfth, or from a unison to an octave, in contrary motion, which strict counterpoint also forbids, and other voice pairs may still move in parallels. Mix it with oblique motion and parallel thirds or sixths, which are also normal.",
   "whenToUse": "Use contrary motion when connecting root-position triads or approaching major structural points such as cadences, particularly when both outer voices move simultaneously by step or leap.",
   "howToApply": [
     "Identify the intended melodic direction of the soprano line across a chord transition.",
     "Direct the bass line in the opposite direction (e.g., if the soprano ascends, lead the bass downward).",
     "Fill in the alto and tenor voices to complete each triad while maintaining standard voice ranges and spacing.",
-    "Verify that no parallel fifths or octaves are created between any pair of voices.",
+    "Verify that no parallel or consecutive fifths or octaves are created between any pair of voices, including by contrary motion.",
     "Ensure both soprano and bass maintain natural melodic contours without unnecessary or awkward leaps."
   ],
   "impact": "Creates clear structural separation between the outer lines, giving the harmony a balanced, stable contrapuntal foundation.",
@@ -29,7 +29,7 @@
       "title": "Clean contrary motion across I-IV-V-I progression",
       "kind": "good",
       "notation": "S: E5q F5q D5q C5q\nA: G4q A4q G4q G4q\nT: E4q C4q B3q E4q\nB: C4q F3q G3q C4q",
-      "commentary": "The soprano and bass move in opposite pitch directions on every beat (E5->F5 up while C4->F3 down; F5->D5 down while F3->G3 up; D5->C5 down while G3->C4 up). All inner voices move smoothly without any parallel fifths or octaves.",
+      "commentary": "The soprano and bass move in opposite pitch directions on every beat (E5->F5 up while C4->F3 down; F5->D5 down while F3->G3 up; D5->C5 down while G3->C4 up). There are no parallel fifths or octaves. At the last change, however, the tenor's leading tone B3 leaps up to E4 and does not rise to C, which strict style would avoid.",
       "detects": [
         "chord:I",
         "chord:IV",
@@ -73,9 +73,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"First-Species Counterpoint\", viva.pressbooks.pub/openmusictheory/chapter/first-species-counterpoint/ (read via the Internet Archive, 2026-11-26). The chapter prefers contrary motion for variety and independence of lines, while forbidding consecutive perfect consonances of the same size.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/first-species-counterpoint/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -84,7 +92,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Contrary motion eliminates consecutive perfect intervals between outer voices and strengthens their perceptual independence.",
     "emotions": [

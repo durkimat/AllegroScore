@@ -4,12 +4,12 @@
   "name": "Turnarounds",
   "category": "harmony",
   "summary": "A short progression at the end of a chorus that leads back to the start: I-vi-ii-V is the commonest.",
-  "description": "A turnaround is a pattern of chords, one or two bars long, that carries the harmony from the end of a form back to its beginning. The standard version is I-vi-ii-V; variations substitute dominant chords or tritone substitutions for some steps. It keeps the music moving forward at the point where it would otherwise stop.",
+  "description": "A turnaround is a progression at the end of a section or form that leads back to the tonic at the start of what follows. The typical pattern is I-vi-ii-V (resolving to I), and in jazz the word often refers to vi-ii-V-I; chord qualities vary widely. Because the roots mostly move by fifth, chords can be turned into applied dominants (V7/ii for vi), a ii-V can be built to lead to ii, and a dominant seventh can be replaced by the one a tritone away. A tritone substitute works best when the chord resolves down a half step, and using it on alternate chords gives a chromatic bass line.",
   "whenToUse": "At the end of a jazz chorus or a blues, to lead back to the top.",
   "howToApply": [
     "Choose the pattern (I, vi, ii, V).",
     "Keep the bass moving by fifths or steps.",
-    "Substitute dominant sevenths for vi or ii for extra drive.",
+    "Turn vi or ii into a dominant seventh on the same root for extra drive, or replace a dominant seventh with the one a tritone away, preferably where it then falls by a half step.",
     "Resolve to the tonic of the next chorus.",
     "Let the melody pause or hold a note across the turnaround."
   ],
@@ -49,9 +49,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"ii–V–I\", viva.pressbooks.pub/openmusictheory/chapter/ii-v-i/ (read via the Internet Archive, 2026-11-26). The chapter describes the turnaround as a loop back to the tonic, typically I-vi-ii-V-I, with applied-chord variants.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/ii-v-i/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -60,5 +68,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

@@ -4,12 +4,12 @@
   "name": "Parallel 6/3 chords (fauxbourdon)",
   "category": "harmony",
   "summary": "A run of first-inversion chords moving together by step, a smooth, hymn-like sound.",
-  "description": "Parallel 6/3 chords are triads in first inversion moving in parallel, usually the upper voices in parallel thirds or sixths over a bass moving by step. They produce a smooth stepwise texture without parallel fifths, because first-inversion triads have no perfect fifth above the bass. The technique is old (fauxbourdon in the Renaissance) and still used for flowing passages. It is easy to sing in a choir.",
+  "description": "This sequence is a run of first-inversion triads moving together by step over a stepwise bass. In three voices, put each chord's root on top: the upper pair then moves in parallel fourths, and the outer voices in parallel sixths. If the fifth is placed above the root, the upper voices make parallel fifths, so voicing matters. In four voices the extra part cannot simply double a line without parallel octaves, so one voice has to leap about. The pattern is often decorated with a chain of 7-6 suspensions, and it is related to the old practice of fauxbourdon. It can also be made chromatic.",
   "whenToUse": "To move smoothly along a stepwise bass, to fill a long passage, or for a medieval or Renaissance colour.",
   "howToApply": [
     "Choose a stepwise bass line, up or down.",
     "Put a first-inversion triad on each bass note.",
-    "Move the upper voices in parallel thirds or sixths with the bass.",
+    "Keep the chord roots in the top voice, moving in sixths with the bass, with the middle voice a fourth below the top; in four parts, vary the extra voice to avoid parallel octaves.",
     "Change texture or add a cadence at the end of the run.",
     "Keep it to one run per phrase."
   ],
@@ -58,9 +58,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Chromatic Sequences\", viva.pressbooks.pub/openmusictheory/chapter/chromatic-sequences/ (read via the Internet Archive, 2026-11-26). The chapter's section on parallel 6/3 chords describes successive first-inversion triads, the need for one voice to move about in four parts, pairing with 7-6 suspensions and chromatic versions.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chromatic-sequences/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -69,5 +77,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

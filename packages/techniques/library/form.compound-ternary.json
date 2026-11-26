@@ -3,15 +3,15 @@
   "version": 1,
   "name": "Compound ternary form",
   "category": "form",
-  "summary": "A large A B A in which each section is itself a small binary or ternary form, as in a minuet and trio.",
-  "description": "In compound ternary form each of the three sections is a complete piece in its own right. The minuet and trio is the classic example: the minuet (itself in rounded binary) is followed by a contrasting trio (also binary), then the minuet returns without repeats. Transitions and a coda may link the sections. It gives a long piece an easily heard plan.",
+  "summary": "A large A B A in which at least one section is itself a complete form, usually binary; in a minuet and trio all three are.",
+  "description": "A ternary form is compound when one or more of its A, B and returning A sections is a complete form in itself, most often a binary form. In the minuet and trio, and the scherzo and trio, all three sections are usually complete forms, often rounded binary: the minuet, then a contrasting trio, then the minuet again, which by performing custom is usually played without its repeats. In 19th-century examples the final A is often shortened and is no longer a complete form. A large section may be repeated by itself, but A and B are not repeated together as one unit. Small transitions, retransitions and prefixes, and small or large suffixes, may appear around the sections.",
   "whenToUse": "For a dance movement or a longer piece with a contrasting middle.",
   "howToApply": [
     "Write the first section as a complete small form that ends in the home key.",
-    "Write a contrasting middle section (often in a related key and with a lighter texture).",
-    "Return to the first section, usually without repeats.",
-    "Add a short transition or coda if needed.",
-    "Keep all three sections in the same metre and tempo."
+    "Write a contrasting middle section, roughly in proportion to the first. Contrast can come from key, mode, texture, rhythm, melody, register, instrumentation or even metre.",
+    "Return to the first section. In a minuet and trio its repeats are usually left out this time.",
+    "Add short links, a suffix or a coda if needed.",
+    "In a minuet and trio, keep the dance's metre throughout; other compound ternary pieces may change metre or character for the middle section."
   ],
   "impact": "A clear, balanced large shape.",
   "constraints": [
@@ -50,9 +50,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Ternary Form\", viva.pressbooks.pub/openmusictheory/chapter/ternary-form/ (read via the Internet Archive, 2026-11-26). The chapter says a ternary form is compound when at least one section is a complete form, and describes the minuet and trio, the ways B can contrast and the shortened final A of the 19th century.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/ternary-form/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -61,5 +69,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

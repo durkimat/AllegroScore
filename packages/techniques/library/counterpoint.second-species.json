@@ -4,14 +4,15 @@
   "name": "Second species counterpoint (two notes against one)",
   "category": "counterpoint",
   "summary": "Two notes in the added line against each note of the given line, with consonance on the strong beat and a stepwise dissonance allowed on the weak one.",
-  "description": "Second species adds a second note to each bar of the added line. The first note of each pair (the strong beat) must be consonant with the given line. The second (weak) note may be dissonant only if it is a passing note, approached and left by step in the same direction. The exercise teaches how to fill the space between consonances with stepwise motion, and the last bar is a whole note on a perfect consonance, approached by a leading tone in a minor mode.",
+  "description": "Second species gives the added line two half notes against each whole note of the given line. The first note of each pair (the strong beat) must be consonant with the given line. The second (weak) note may be dissonant only if it is a passing note, approached and left by step in the same direction. A consonant weak note has more freedom: it can pass or act as a neighbour by step, or take part in one of several standard leaping patterns. The exercise teaches how to fill the space between consonances smoothly. It ends with the usual two-part cadence: the added line finishes on the tonic, a unison or octave with the given line, reached by step from the leading tone when the given line falls from the second degree, or from the second degree when the given line has the leading tone.",
   "whenToUse": "To learn or check a line written against a plainchant-style given line, and to understand how passing notes behave.",
   "howToApply": [
-    "Start and end on a perfect consonance (octave, unison or fifth at the start).",
-    "Put a consonance on every strong beat, preferring thirds and sixths and avoiding two perfect consonances in a row on successive strong beats.",
-    "On weak beats use a consonance, or a dissonant note that is a step between two notes of the same direction.",
-    "Keep the line singable: mostly steps, small leaps, no more than one large leap at a time.",
-    "Finish with a whole note on the octave, approached by a leading tone."
+    "Start on a unison, fifth or octave above the given line (unison or octave if below it); you may open with a half rest, which makes the two-to-one rhythm clear.",
+    "Put a consonance, but not a unison, on every strong beat, preferring thirds and sixths; do not start two bars in a row on the same perfect interval or more than three on the same imperfect one.",
+    "On weak beats use a consonance, or a passing dissonance; never leap into or out of a dissonance or turn around on it.",
+    "Check each weak note against the next strong beat as in first species: no parallel fifths or octaves across the barline.",
+    "Keep the line singable, mostly by step with a single high point; when you must leap, it is better to leap inside the bar than across the barline.",
+    "Finish by contrary stepwise motion onto a whole-note unison or octave. The bar before may be a whole note or two half notes, with its last note a step from the final."
   ],
   "impact": "A line that moves more freely but is still strictly governed, so the harmony underneath stays clear.",
   "constraints": [
@@ -28,8 +29,8 @@
     {
       "title": "Two notes against each note of the given line",
       "kind": "good",
-      "notation": "S: A4h F4h C5h A4h B4h G4h D5w\nB: D3w F3w E3w D3w",
-      "commentary": "The given line is in the bass. Every strong beat is a consonance and the last bar is an octave.",
+      "notation": "S: Rh D4h A3h B3h C#4w D4w\nB: D3w F3w E3w D3w",
+      "commentary": "The given line is in the bass. The line opens after a half rest. Every strong beat is a consonance, the B is a dissonant passing note between A and C sharp, and the C sharp (a sixth) moves up by step to the final octave as the bass steps down.",
       "key": "D minor"
     }
   ],
@@ -60,9 +61,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Second-Species Counterpoint\", viva.pressbooks.pub/openmusictheory/chapter/second-species-counterpoint/ (read via the Internet Archive, 2026-11-26). The chapter limits weak-beat dissonance to passing notes, lists the consonant weak-beat patterns, and gives the rules for openings, downbeats and the cadence.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/second-species-counterpoint/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -71,5 +80,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

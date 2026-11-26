@@ -4,14 +4,14 @@
   "name": "Invertible (double) counterpoint",
   "category": "counterpoint",
   "summary": "Two lines written so they still work when the upper and lower voice are swapped.",
-  "description": "In invertible counterpoint, two lines can swap places (the upper line moves down an octave, the lower up an octave) and still make good harmony. Because the interval between the lines changes (a third becomes a sixth, a fifth becomes a fourth), the lines must be written to avoid the intervals that become dissonant on inversion. It lets a fugue reuse a subject and countersubject in different voices, and gives a composer free variation.",
+  "description": "In invertible counterpoint, two lines can swap places (one or both moved by an octave so the upper line becomes the lower) and still make good harmony. At the octave, intervals within an octave change into their complements: unisons and octaves swap, as do thirds and sixths, seconds and sevenths, and fifths and fourths. A fifth is therefore the trap, because it turns into a fourth, which needs dissonance treatment in two-part writing. A 4-3 suspension also fails, since it turns into 5-6, which has no dissonance, whereas 7-6 and 2-3 suspensions turn into each other. It lets a fugue reuse a subject and countersubject in different voices, and gives a composer free variation.",
   "whenToUse": "When a theme and its companion line will be heard in both arrangements, as in a fugue.",
   "howToApply": [
-    "Write the two lines with mostly thirds and sixths between them.",
-    "Avoid a perfect fifth between the lines (it inverts to a fourth, which counts as a dissonance).",
+    "Rely on unisons, octaves, thirds and sixths between the lines (seconds and sevenths where a seventh chord calls for them).",
+    "Avoid a perfect fifth between the lines (it inverts to a fourth, which counts as a dissonance); leave the chord's fifth to a free third part if there is one.",
     "Use contrary motion so the lines stay independent.",
     "Test the swap: move the top line down an octave and the lower line up an octave and check the result.",
-    "Keep suspensions and dissonances prepared so they still resolve after inversion."
+    "Use 7-6 and 2-3 suspensions, not 4-3, and develop both arrangements side by side."
   ],
   "impact": "Economy: the same material, heard in a different arrangement, that still sounds right.",
   "constraints": [
@@ -69,9 +69,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"High Baroque Fugal Exposition\", viva.pressbooks.pub/openmusictheory/chapter/high-baroque-fugal-exposition/ (read via the Internet Archive, 2026-11-26). Its countersubject section covers inversion at the octave: avoid fifths and 4-3 suspensions, and prefer 7-6 and 2-3.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/high-baroque-fugal-exposition/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -80,5 +88,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

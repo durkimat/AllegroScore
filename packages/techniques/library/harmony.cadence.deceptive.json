@@ -6,9 +6,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"La (6̂) in the Bass at Beginnings, Middles, and Endings\", viva.pressbooks.pub/openmusictheory/chapter/la-in-the-bass/ (read via the Internet Archive, 2026-11-26). The chapter describes V(7)-vi as the most common deceptive motion (V-IV6 next), advises resolving the leading tone up while the other upper voices move down, and prefers the term deceptive motion.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/la-in-the-bass/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -17,7 +25,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "related": [
     "harmony.cadence.authentic"
   ],
@@ -55,13 +63,13 @@
   "name": "Deceptive cadence (V to vi)",
   "category": "harmony",
   "summary": "Move from the dominant to the submediant instead of the tonic, to delay the ending.",
-  "description": "A deceptive cadence begins like an authentic cadence but resolves the dominant to vi (in major) instead of I. The expectation of the tonic is not met, so the phrase feels unfinished and usually continues. In four parts the leading tone still rises to the tonic, which is the third of the vi chord, and the third is commonly doubled.",
+  "description": "A deceptive cadence, which some theorists prefer to call deceptive motion because it avoids a cadence rather than making one, sets up an authentic cadence and then moves the dominant somewhere other than the tonic. The usual goal is vi (VI in minor); less often it is IV6, which has the same bass note. The expected close does not arrive, so the phrase usually continues. In the usual four-part writing the leading tone rises to the tonic while the other upper voices fall, against the rising bass, which doubles the third of the vi chord and avoids parallels.",
   "whenToUse": "To extend a phrase, avoid a too-early ending, or add a moment of surprise before the final cadence.",
   "howToApply": [
     "Use V (or V7) as in an authentic cadence.",
-    "Resolve to vi (in major) in root position, with the bass moving up a step.",
+    "Resolve to vi (VI in minor), usually in root position, with the bass moving up a step; IV6 is a less common alternative.",
     "Let the leading tone rise to the tonic, which is the third of vi.",
-    "Double the third of vi and check for parallel fifths and octaves.",
+    "Move the other upper voices down, against the bass; this doubles the third of vi and helps avoid parallel fifths and octaves.",
     "Follow with a further phrase or a final authentic cadence."
   ],
   "impact": "A pleasant surprise: the music sounds as if it will close, then turns aside, which adds interest and a sense of continuing.",
@@ -69,8 +77,8 @@
     {
       "title": "Deceptive cadence in C",
       "kind": "good",
-      "notation": "S: D5h C5h\nA: B4h G4h\nT: G4h E4h\nB: G3h A3h",
-      "commentary": "V (G B D) moves to vi (A C E): the bass rises by a step instead of falling to C.",
+      "notation": "S: B4h C5h\nA: G4h E4h\nT: D4h C4h\nB: G3h A3h",
+      "commentary": "V (G B D) moves to vi (A C E): the bass rises by a step instead of falling to C, the leading tone B rises to C, and the other upper voices fall.",
       "detects": [
         "cadence:deceptive"
       ]

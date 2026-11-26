@@ -16,20 +16,16 @@
   "impact": "Honesty about intent: knowing the difference between a deliberate effect and a slip.",
   "constraints": [
     {
-      "rule": "parallel-perfects",
-      "severity": "error"
-    },
-    {
       "rule": "voice-crossing",
       "severity": "error"
     }
   ],
   "examples": [
     {
-      "title": "A deliberate doubling in a march",
+      "title": "Parallel chords used on purpose for a bare, marching sound",
       "kind": "good",
-      "notation": "S: C5q C5q G4q G4q E5h D5h\nA: E4q E4q C4q C4q G4h G4h\nT: G3q G3q E3q E3q C4h B3h\nB: C3q C3q C3q C3q C3h G2h",
-      "commentary": "The parts move in parallel on purpose, as in a march; the repeated pattern shows intent.",
+      "notation": "S: C5q D5q E5q D5q C5h C5h\nA: E4q F4q G4q F4q E4h E4h\nT: G3q A3q B3q A3q G3h G3h\nB: C3q D3q E3q D3q C3h C3h",
+      "commentary": "All four voices move in the same direction, so tenor and bass make parallel fifths and soprano and bass parallel octaves. In strict four-part writing these are errors. Here they are kept throughout, as one thickened line, so the listener hears a deliberate colour and not a slip. The parallel-perfects rule is switched off for this technique for that reason.",
       "key": "C major"
     }
   ],
@@ -75,5 +71,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

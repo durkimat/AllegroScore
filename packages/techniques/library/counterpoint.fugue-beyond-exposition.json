@@ -4,14 +4,15 @@
   "name": "Fugue after the exposition: episodes, middle entries, redundant entry, final entries",
   "category": "counterpoint",
   "summary": "What happens in a fugue once all voices have entered: episodes, subject entries in other keys, and a final return.",
-  "description": "After the exposition, a fugue alternates episodes with middle entries. An episode is a passage without the full subject, built from fragments of it in sequence, which modulates. Middle entries state the subject in new keys. A redundant entry is an extra subject statement in the exposition. A counter-exposition re-states the subject in the opposite keys. The fugue usually builds to a pedal on the dominant, a final entry in the home key, sometimes with stretto, and a coda.",
+  "description": "After the exposition, a fugue typically alternates episodes with further entries, though the balance varies and some fugues are mostly entries. An episode is a passage with no complete statement of the subject. It may use fragments of the subject, other earlier material, sequences or new ideas, and it often modulates or gives relief from constant entries. Middle entries state the subject, often in new keys and sometimes altered, for example inverted. A redundant entry is a subject or answer statement beyond the number of voices, heard in the exposition. A counter-exposition is a further full round of entries later in the fugue. A false entry begins the head of the subject and then goes elsewhere. Toward the end a fugue may build tension with stretto or a prolonged dominant (often over a repeated or held bass note) before closing, sometimes with a coda. None of these late devices is compulsory.",
   "whenToUse": "To extend a fugue beyond its opening, or to analyse one.",
   "howToApply": [
-    "After the exposition, write an episode using fragments of the subject in a sequence.",
+    "After the exposition, write an episode, for example from fragments of the subject in a sequence; two to four steps of a sequence is common.",
     "Modulate to a related key and state the subject there (a middle entry).",
     "Alternate episodes and entries, using stretto, inversion or augmentation to build interest.",
-    "Prepare the return with a dominant pedal.",
-    "Make a final entry in the home key and a cadence."
+    "Let a voice drop out for a while to thin the texture and make its return stand out.",
+    "Consider preparing the ending with a prolonged dominant.",
+    "Return to the home key, usually with a final entry, and close with a cadence."
   ],
   "impact": "Growth and return: a fugue that develops, not just repeats.",
   "constraints": [
@@ -52,9 +53,16 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, Music Composition & Theory (CC BY 4.0), ch. 6 \"Composing a Fugue\", PDF pages 73-77 (2026-11-26). The chapter works through episodes, transposed and inverted entries, a counter-exposition, false entries, sequence, a dominant-based climax, stretto and a coda; the term redundant entry is not from this source.",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -63,5 +71,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

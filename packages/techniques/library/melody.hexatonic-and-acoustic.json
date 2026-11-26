@@ -3,17 +3,17 @@
   "version": 1,
   "name": "Hexatonic and acoustic scales",
   "category": "melody",
-  "summary": "Hexatonic and acoustic scales: colourful and slightly unstable, common in Impressionist and later music.",
-  "description": "The Hexatonic and acoustic scales is built from six-note collections (the augmented scale of alternating minor thirds and half steps) and the acoustic scale (a major scale with a raised fourth and lowered seventh). It sounds colourful and slightly unstable, common in Impressionist and later music. Because of its symmetry it does not point to a single tonic in the way a major scale does, so the composer must choose a centre by repetition and emphasis. It is used for a particular colour, for a passage that floats, or to depart from ordinary key harmony.",
-  "whenToUse": "For a particular colour, a floating or dreamlike passage, or a departure from normal key harmony.",
+  "summary": "Two different collections: the symmetrical six-note hexatonic scale and the seven-note acoustic scale, both found in twentieth-century and related music.",
+  "description": "These are two separate resources. The hexatonic collection has six notes alternating half steps and minor thirds (for example C, C-sharp, E, F, G-sharp, A). Because it repeats symmetrically there are only four different transpositions; it contains major, minor and augmented triads but does not by itself point to a tonic. In other contexts 'hexatonic' can simply mean any six-note scale. The acoustic collection has seven notes: like a major scale with a raised fourth and lowered seventh (C D E F-sharp G A B-flat), or Mixolydian with a raised fourth. It roughly matches the lower partials of the harmonic series. It is not symmetrical in the way the hexatonic collection is. With either one, the composer who wants a centre establishes it through emphasis. The example below uses the acoustic scale.",
+  "whenToUse": "For a colour outside ordinary major-minor harmony, in either an original passage or a contrast with diatonic material.",
   "howToApply": [
-    "Choose the starting note and write it out, keeping every note inside the scale.",
+    "Decide which of the two collections you want, choose its starting note and write it out.",
     "Emphasise the note you want to feel as the centre by repetition and long values.",
-    "Use leaps and steps within the scale for the melody.",
-    "Support with a drone, a repeated figure or chords built from the scale.",
+    "Use leaps and steps within the collection for the melody.",
+    "Support with a drone, a repeated figure or chords built from the collection.",
     "Return to a normal scale or end on the centre note to close."
   ],
-  "impact": "A distinctive colour: colourful and slightly unstable, common in Impressionist and later music.",
+  "impact": "A distinctive colour that stands apart from ordinary major and minor.",
   "constraints": [
     {
       "rule": "parallel-perfects",
@@ -29,7 +29,7 @@
       "title": "Hexatonic and acoustic scales",
       "kind": "good",
       "notation": "S: C5q D5q E5q F#5q G5q A5q Bb5q C6q\nB: C3w C3w",
-      "commentary": "A tune on the Hexatonic and acoustic scales over a held bass.",
+      "commentary": "A tune on the acoustic scale on C (F-sharp and B-flat) over a held bass; it does not use the hexatonic collection.",
       "key": "C major"
     }
   ],
@@ -59,9 +59,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Collections\", viva.pressbooks.pub/openmusictheory/chapter/collections/ (read via the Internet Archive, 2026-11-26). The chapter defines the six-note hexatonic collection, with four transpositions, and the seven-note acoustic collection with raised fourth and lowered seventh.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/collections/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -70,5 +78,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

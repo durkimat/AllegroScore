@@ -3,11 +3,11 @@
   "version": 1,
   "name": "Added-note chords (add9, add6, sus2, sus4)",
   "category": "harmony",
-  "summary": "A triad with one extra note, such as the second or sixth, left unresolved for a shimmering, open colour.",
-  "description": "An added-note chord is an ordinary triad plus a note that is not a third: the ninth (a second above the octave), the sixth, or a suspended second or fourth in place of the third. The extra note is not treated as a dissonance to be resolved; it is a colour that stays. They are common in the late Romantic period, in folk-influenced and choral music, and in popular styles. In a choir they are easy to sing because the extra note can be a held note in one voice against a stable chord.",
+  "summary": "Triads coloured by an added note (second, ninth or sixth), or with the third replaced by a fourth or second (sus).",
+  "description": "There are two related kinds. An added-note chord keeps the whole triad and adds a note without implying a seventh: add9 puts the ninth above the triad, add2 puts the same pitch class inside it, and an added sixth is usually written simply as 6 (C6). So Cadd9 (C-E-G-D) differs from C9, which also contains a minor seventh. A suspended chord replaces the third: sus (or sus4) uses a perfect fourth above the root, sus2 a major second. A sus chord is often followed by the plain triad on the same root, as in a suspension, but it does not have to be; in many styles these notes simply stay as colour.",
   "whenToUse": "To add shimmer or openness to a chord, especially at a cadence or a held chord.",
   "howToApply": [
-    "Choose a triad and add the second (ninth) or sixth above the root.",
+    "For an added-note chord, keep the triad and add the second, ninth or sixth above the root; for a sus chord, replace the third with the fourth or second.",
     "Give the added note to a single voice and let it sit on a long note.",
     "Keep the other voices on a plain triad.",
     "Approach the added note by step or let it be held from the previous chord.",
@@ -64,9 +64,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Chord Symbols\", viva.pressbooks.pub/openmusictheory/chapter/chord-symbols/ (read via the Internet Archive, 2026-11-26). The chapter explains that add means a note added without an implied seventh, that an added sixth is written as 6, and that sus chords replace the third with a perfect fourth by default or a major second.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chord-symbols/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -75,5 +83,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

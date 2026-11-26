@@ -4,14 +4,14 @@
   "name": "Introductions and retransitions",
   "category": "form",
   "summary": "A slow or sparse opening before the main theme, and a passage that leads back to the main theme.",
-  "description": "An introduction sets the mood, key and tempo before the main material. It is often slow, on the dominant or tonic, and sometimes hints at the main theme. A retransition is the passage in the middle of a form that leads back to the returning theme, usually ending on a dominant chord to prepare the return. Both are connective sections and make a form feel planned.",
-  "whenToUse": "To open a piece gradually, or to lead the music back to an earlier theme.",
+  "description": "Both are auxiliary sections, supporting the core sections of a piece, but of different kinds. An introduction is external: it comes before the piece proper starts. It can be as small as a bar or two of accompaniment before the tune enters, or a large section with at least one complete phrase. Large introductions are often slower than what follows and often have their own material. A retransition is connective: it leads from a contrasting section back to the return of the main section, such as A in ternary or rondo form or the first theme at a sonata recapitulation. (A passage leading away from the main section is a transition.) A retransition often drives to the dominant of the home key and prolongs it. It may be small or large, and may stop on a half cadence or run straight into the return.",
+  "whenToUse": "To prepare the start of a piece, or to lead the music back to its main theme.",
   "howToApply": [
-    "For an introduction, use a slow tempo, a held chord or a quiet motif.",
-    "End it on the dominant to lead into the main theme.",
-    "For a retransition, hold or repeat the dominant chord.",
-    "Reduce the activity just before the return, then bring the theme back at full strength.",
-    "Keep both short in proportion to the main sections."
+    "For a small introduction, start the accompaniment, a held chord or a short figure before the tune enters.",
+    "For a large introduction, write at least one full phrase, often in a slower tempo, and make the start of the main section easy to hear. Ending on the dominant is one common way to lead in.",
+    "For a retransition, head for the dominant of the home key.",
+    "Once there, you can stay on it ('standing on the dominant', often over a dominant pedal) to build anticipation.",
+    "Decide how the theme returns: after a half cadence and a short gap or single-line link, or overlapping the end of the retransition."
   ],
   "impact": "Preparation: the arrival of the theme feels earned.",
   "constraints": [
@@ -50,9 +50,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Formal Sections in General\", viva.pressbooks.pub/openmusictheory/chapter/formal-sections-in-general/ (read via the Internet Archive, 2026-11-26). The chapter classes introductions as prefixes and retransitions as connective sections that usually head for the home dominant before the main section returns.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/formal-sections-in-general/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -61,5 +69,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

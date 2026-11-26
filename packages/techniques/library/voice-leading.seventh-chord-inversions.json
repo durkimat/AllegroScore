@@ -4,13 +4,13 @@
   "name": "Voice leading with seventh chords and their inversions",
   "category": "voice-leading",
   "summary": "Resolving the seventh down by step and handling each inversion so the parts move smoothly.",
-  "description": "A seventh chord has four notes, so all four voices play a chord note, and the seventh must resolve down by step. In root position the chord is often complete; the fifth may be left out and the root doubled in the resolution. Inversions (6/5, 4/3, 4/2) change which note is in the bass, and the voice leading changes with it: the bass of 4/2 steps down, the bass of 6/5 (on the leading tone) steps up. Keeping the common tones and resolving the tendency tones correctly keeps the chords smooth.",
+  "description": "A seventh chord has four notes, so in four parts a complete one gives each voice a different note and nothing is doubled. The chordal seventh normally resolves down by step. For a root-position V7 going to I there are three standard options: resolve every active note normally from a complete V7, which leaves a tonic with three roots, one third and no fifth; omit the fifth of V7 and double its root, so that the tonic can be complete; or, from a complete V7, let an inner-voice leading tone leap down to the fifth degree. Inversions of V7 have predictable bass lines: 6/5 has the leading tone in the bass, which rises to the tonic (I); 4/2 has the seventh in the bass, which steps down to I6; 4/3 has the second degree in the bass, which can step up to I6 or down to I. One recognised exception to the downward seventh: in I - V4/3 - I6 the seventh may rise by step while it moves in parallel tenths with the bass. These details are for the dominant seventh; check other seventh chords in their own context.",
   "whenToUse": "Whenever seventh chords appear in a four-part choral or keyboard texture.",
   "howToApply": [
     "Identify the chord and its inversion.",
-    "Hold the common tone with the next chord.",
-    "Resolve the seventh down a step.",
-    "Resolve the leading tone up a step to the tonic.",
+    "Hold the common tone with the next chord where there is one.",
+    "Resolve the chordal seventh down a step, apart from recognised exceptions such as the I - V4/3 - I6 case.",
+    "Resolve the leading tone up to the tonic, except for an intentional leading-tone drop in alto or tenor.",
     "Check for parallel fifths and octaves and for doubled tendency tones."
   ],
   "impact": "Smooth, correct motion through dissonant chords.",
@@ -50,9 +50,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Prolonging Tonic at Phrase Beginnings with V⁶ and Inverted V⁷s\", viva.pressbooks.pub/openmusictheory/chapter/inverted-v7s/ (read via the Internet Archive, 2026-11-26). The chapter gives the usual bass resolutions of the V7 inversions in tonic prolongations and the rising-seventh exception with V4/3; root-position options were checked against the book's chapter on V7 at endings.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/inverted-v7s/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -61,5 +69,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

@@ -3,15 +3,15 @@
   "version": 1,
   "name": "Escape tone and cambiata",
   "category": "melody",
-  "summary": "Decorative non-chord tones that move by combining a step and a leap: the escape tone steps away from a chord tone and leaps in the opposite direction, while the cambiata steps down, leaps down a third, and steps back up.",
-  "description": "Non-harmonic embellishments enrich contrapuntal lines by introducing brief moments of dissonance before resolving to target chord tones. An escape tone (échappée) leaves a chord tone by step in one direction—most often ascending—and then leaps away in the opposite direction to a tone belonging to the next chord. The cambiata is a classic multi-note figure where a voice steps down from a chord tone, leaps down a third to an unaccented non-chord tone, and subsequently steps upward to resolve. Both techniques inject melodic variety and momentum into Renaissance polyphony and Common Practice counterpoint.",
+  "summary": "Two decorative figures that combine a step and a leap: the escape tone steps away from a chord tone and leaps back the other way, while the classic cambiata (nota cambiata) steps into a dissonance, leaps a third onward in the same direction, and then moves by step the other way.",
+  "description": "An escape tone (échappée) is the reverse shape of that: the line steps to it, then jumps away the other way, and it usually sits in a weak rhythmic spot. Stepping up and leaping down is more common than the reverse. The nota cambiata of species counterpoint is a five-note figure. In its common form the line steps down to a dissonance, leaps down a third to a consonance, then steps up twice, so that it ends one step below where it began, on the pitch of the dissonant second note. The first, third and fifth notes are consonant; the figure can also be inverted. It is unusual because it leaps away from a dissonance. Some modern textbooks use 'cambiata' (changing tone) for a different, shorter idea: the mirror image of the escape tone, approached by leap and left by step in the opposite direction. Say which meaning you intend.",
   "whenToUse": "Use escape tones to add a light, unexpected ornamental leap at cadences or phrase climaxes. Use cambiatas to create elegant, flowing Renaissance-style scalar decorations that bypass direct stepwise resolutions.",
   "howToApply": [
-    "Identify two adjacent chords where a voice can ornamentally bridge the transition.",
-    "For an escape tone, move from a chord tone by step (typically upward) onto a weak beat or division.",
-    "Leap from the escape tone in the opposite direction (downward by a third or more) to land on a tone of the next chord.",
-    "For a cambiata, step down from a chord tone to a passing dissonance, leap down a third to another non-chord tone, and resolve by stepping up.",
-    "Ensure all decorative non-chord notes fall on metrically weaker positions than the principal chord tones."
+    "Choose a place where a voice can decorate the way from one structural note to the next.",
+    "For an escape tone, move from a chord tone by step (often upward) onto a weak beat or division.",
+    "Leap from the escape tone in the opposite direction (often by a third) to a note of the following harmony.",
+    "For a downward nota cambiata, step down from a consonance to a dissonance, leap down a third to a consonance, then step up twice; invert every direction for the rising form.",
+    "Keep the dissonant note in a weak metrical position."
   ],
   "impact": "These figures briefly heighten melodic tension and surprise by defying purely stepwise expectations, giving outer and inner voices an agile, decorative quality without compromising underlying harmonic clarity.",
   "constraints": [
@@ -40,7 +40,7 @@
       "title": "Escape Tone with Awkward Melodic Leap",
       "kind": "bad",
       "notation": "S: C5q D5q C4q C5q\nA: G4q G4q G4q G4q\nT: E4q E4q D4q E4q\nB: C3q C3q G3q C3q",
-      "commentary": "The soprano steps up to D5 as an escape tone but then leaps down a compound interval (a ninth) to C4, breaking vocal range and melodic leap guidelines.",
+      "commentary": "The soprano steps up to D5 as an escape tone but then leaps down a compound interval (a ninth) to C4, a very awkward leap that breaks melodic-leap guidelines.",
       "key": "C major"
     }
   ],
@@ -73,9 +73,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Embellishing Tones\", viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/ (read via the Internet Archive, 2026-11-26). The chapter describes the escape tone as stepped into and leapt from in the opposite direction on a weaker part of the beat; the five-note nota cambiata was checked against the book's Third-Species Counterpoint chapter.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -84,7 +92,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Transient dissonances introduced by escape tones and cambiatas temporarily increase harmonic tension and lower perceived valence before resolving smoothly to a consonant chord tone.",
     "emotions": [

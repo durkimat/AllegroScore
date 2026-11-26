@@ -4,14 +4,14 @@
   "name": "Augmented sixth chords",
   "category": "harmony",
   "summary": "The augmented sixth chord is a chromatic predominant harmony featuring an augmented sixth interval between the bass (flat sixth degree) and an upper voice (raised fourth degree) that resolves outward by step to an octave on the dominant.",
-  "description": "Originating as chromatic embellishments of predominant harmonies, augmented sixth chords strongly intensify cadential arrivals. The defining interval is the augmented sixth formed between the lowered sixth scale degree (in the bass) and the raised fourth scale degree (usually in the soprano). Upon resolution, both outer voices expand outward by half step to double the dominant root. The three classic variants—Italian (doubled tonic), French (tonic and raised second), and German (tonic and lowered third)—offer distinct harmonic colors while sharing this outer voice movement.",
+  "description": "Augmented sixth chords are chromatic predominant chords built around the augmented sixth between the lowered sixth degree (normally in the bass) and the raised fourth degree (in any upper voice). Both notes lie a half step from the fifth degree and resolve outward onto it, an octave on the root of a root-position dominant, which may carry a seventh or be preceded by a cadential six-four. The chords are not normally analysed by root. Besides the augmented sixth, the Italian type contains the tonic (usually doubled in four parts), the French the tonic and second degree, and the German the tonic and lowered third degree (in major keys often respelled as the raised second). They occur in major and minor keys but are more common in minor.",
   "whenToUse": "Use augmented sixth chords before major structural cadences or half-cadences to build harmonic tension and highlight the upcoming dominant. They are particularly effective in dramatic Classical transitions and Romantic climaxes.",
   "howToApply": [
     "Place the lowered sixth scale degree (F in A minor) in the bass voice.",
-    "Place the raised fourth scale degree (D# in A minor) in an upper voice ( soprano or alto) to create the augmented sixth interval.",
-    "Add remaining chord members according to type: doubled tonic (C) for Italian, tonic and raised second (C, B) for French, or tonic and lowered third (C, Eb/C natural in minor) for German.",
+    "Place the raised fourth scale degree (D# in A minor) in any upper voice to create the augmented sixth interval.",
+    "Add the remaining notes according to type, shown here in A minor: Italian, A doubled (F-A-A-D#); French, A and B (F-A-B-D#); German, A and C (F-A-C-D#). In a major key the German chord's lowered third is a chromatic note.",
     "Resolve the bass down by half step to the fifth scale degree (E) and the upper raised fourth up by half step to the fifth scale degree (E), achieving an octave on the dominant.",
-    "When using a German sixth chord, voice the resolution through a tonic six-four chord before moving to the dominant to avoid parallel perfect fifths."
+    "A German sixth that moves straight to V makes parallel fifths: normally resolve it through a cadential six-four (some composers, Mozart among them, accepted the fifths). The other types may use the six-four too."
   ],
   "impact": "Creates an urgent chromatic tension that expands smoothly into a satisfying, stable arrival on the dominant triad.",
   "constraints": [
@@ -73,9 +73,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Augmented Sixth Chords\", viva.pressbooks.pub/openmusictheory/chapter/augmented-sixth-chords/ (read via the Internet Archive, 2026-11-26). The chapter defines the Italian, French and German chords by the notes added to the augmented sixth, resolves that interval outward to the fifth degree over a root-position dominant, and notes the cadential six-four after the German chord.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/augmented-sixth-chords/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -84,7 +92,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "The strong linear pull of the augmented sixth interval resolving outward by half step creates localized chromatic tension that resolves into stability.",
     "emotions": [

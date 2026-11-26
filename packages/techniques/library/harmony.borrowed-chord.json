@@ -4,11 +4,11 @@
   "name": "Borrowed chords (modal mixture)",
   "category": "harmony",
   "summary": "Modal mixture imports harmonies from the parallel minor mode into a major key to add a nostalgic, bittersweet shade to the musical progression.",
-  "description": "Modal mixture expands a major key's harmonic palette by borrowing chords built from the parallel minor mode. The minor subdominant (iv) and flat submediant (bVI) are among the most common borrowed chords because they introduce the lowered sixth scale degree (Ab in C major). This chromatic inflection momentarily darkens the harmony without displacing the established major tonic center. Smooth voice leading typically directs the lowered sixth scale degree downward by step to the fifth scale degree upon resolving to dominant or tonic harmony.",
+  "description": "Modal mixture borrows notes and chords from the parallel minor into a major key (using the natural minor collection). It changes a chord's quality but not its function. Common examples borrow only the lowered sixth degree (iv, ii°6 and the half-diminished ii7), while borrowing the lowered third and seventh as well gives chords such as bVI, bIII and bVII, whose flat sign means the root is lowered a half step. Borrowed chords colour the music without removing the major tonic, and once mixture appears in a predominant area it often continues until the harmony moves on. The lowered sixth degree tends to fall to the fifth. Mixture also occurs in melodies, tonicisations and modulations; in minor keys its common form is the Picardy third.",
   "whenToUse": "Apply modal mixture during pre-cadential passages, emotional climax points, or phrase repetitions where a sudden shift to wistful melancholy is desired.",
   "howToApply": [
     "Establish the major key context clearly with an initial diatonic tonic chord (I).",
-    "Choose a minor-mode chord such as the minor subdominant (iv) containing the lowered sixth scale degree.",
+    "Choose a borrowed chord such as the minor subdominant (iv), which contains the lowered sixth degree. Take the whole chord from minor: using the lowered sixth against the major third degree is unusual.",
     "Approach the chromatic pitch (b6) by step or step-like motion in an inner or upper voice.",
     "Resolve the lowered sixth scale degree downward by step to scale degree 5 over the dominant (V) or tonic (I) chord.",
     "Check voice leading across all four voices to prevent parallel fifths, parallel octaves, or voice crossing."
@@ -74,9 +74,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Modal Mixture\", viva.pressbooks.pub/openmusictheory/chapter/modal-mixture/ (read via the Internet Archive, 2026-11-26). The chapter describes mixture as borrowing from the parallel key that changes chord quality but not function, and lists iv, ii°6, the half-diminished ii7, bVI, bIII and bVII among the results.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/modal-mixture/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -85,7 +93,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Inserting a minor-mode triad into a major context introduces a chromatic alteration (b6) that alters valence while maintaining harmonic stability.",
     "emotions": [

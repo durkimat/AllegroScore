@@ -4,11 +4,11 @@
   "name": "Imitation and canon",
   "category": "counterpoint",
   "summary": "A polyphonic technique where a leading voice states a primary melody and a secondary voice repeats it after a short delay at a specified interval.",
-  "description": "Imitation forms the foundation of Renaissance polyphony and Baroque fugal writing. The leading voice (dux or subject) introduces a concise melodic idea, which is then copied by a follower voice (comes or answer) at a predetermined time delay and pitch interval, such as the unison, octave, or fifth. In strict canon, the follower reproduces the leader line note-for-note throughout the entire passage, whereas in free imitation, the follower adapts intervals or drops the repetition after the initial phrase. Successful execution requires composing the initial line so that it serves as valid counterpoint against its own delayed repetition.",
+  "description": "Imitation forms the foundation of Renaissance polyphony and Baroque fugal writing. The leading voice (dux or subject) introduces a concise melodic idea, which is then copied by a follower voice (comes or answer) after a time delay at a chosen pitch interval. At the opening of a section that interval is usually a perfect one (unison, fourth, fifth or octave), though others occur, especially later. The terms subject and answer belong mainly to fugue. The entries should overlap meaningfully and normally fall at comparable places in the metre (strong beat answering strong beat). In strict canon, the follower reproduces the leader line note-for-note throughout the entire passage, whereas in free imitation, the follower may adapt details or continue freely after the opening, ideally keeping at least the rhythm and the distinctive shape of the start. Successful execution requires composing the initial line so that it serves as valid counterpoint against its own delayed repetition.",
   "whenToUse": "Use this technique when constructing fugal expositions, dense polyphonic textures, or thematic dialogue between voice registers in Renaissance motets and Baroque instrumental works.",
   "howToApply": [
     "Draft a distinct, rhythmed melodic motif in the primary voice (dux).",
-    "Select a fixed time offset (e.g., two beats later) and transposition interval (e.g., octave higher) for the entering follower voice (comes).",
+    "Select a fixed time offset (e.g., two beats later) and transposition interval (e.g., octave higher) for the entering follower voice (comes), entering on a comparable beat and while the first voice is still going; shorter ideas need shorter delays.",
     "Write the continuation of the dux so that it forms consonant counterpoint against the entry of the comes.",
     "Monitor voice leading strictly to ensure the offset entry does not accidentally produce parallel fifths or octaves with the original voice.",
     "Fill out the remaining voices with supportive harmonic counterpoint that completes the underlying chord progressions."
@@ -32,15 +32,15 @@
     {
       "title": "Imitation at the fourth, entering two beats later",
       "kind": "good",
-      "notation": "S: Rh C5q D5q E5q C5q E5h\nA: G4q A4q B4q G4q C5h Rh\nT: Rw C4h D4h\nB: C3h F2h G2h C3h",
-      "commentary": "The alto states a four-note idea; two beats later the soprano answers with the same shape a fourth higher while the alto moves on. The lower voices support with simple chords and the lines never cross.",
+      "notation": "S: Rh C5q B4q A4q C5q E5h\nA: G4q F4q E4q G4q F4h G4h\nT: Rw C4h C4h\nB: C3h E3h F3h C3h",
+      "commentary": "The alto states a four-note idea; two beats later the soprano answers with the same shape a fourth higher while the alto finishes it in consonance with the new entry and then moves on. The lower voices support with simple chords and the lines never cross.",
       "key": "C major"
     },
     {
-      "title": "Faulty Imitation with Voice Crossing and Parallel Octaves",
+      "title": "Faulty Imitation Collapsing into Parallel Unisons",
       "kind": "bad",
       "notation": "S: Rh C5q D5q E5q F5q E5h\nA: C4q D4q C5q D5q E5q F5q E5h\nT: G3h G3h C4h G3h\nB: C3h C3h C3h C3h",
-      "commentary": "The Alto attempts to prepare the imitation by leaping directly into the Soprano register on beat 3 (C5 D5), causing severe voice crossing. As both voices move together in step from beat 5 onwards (E-F-E), they create blatant parallel octaves.",
+      "commentary": "On beat 3 the Alto leaps up into the Soprano's line, and from there to the end the two voices sing the same pitches (C5, D5, E5, F5, E5). These parallel unisons leave only one line, so there is no delay between the entries and no independence between the parts.",
       "key": "C major"
     }
   ],
@@ -73,9 +73,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"16th-Century Contrapuntal Style\", viva.pressbooks.pub/openmusictheory/chapter/16th-century-contrapuntal-style/ (read via the Internet Archive, 2026-11-26). Its section on imitation covers entry intervals, metrical placement, overlap and how closely the follower keeps to the opening idea.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/16th-century-contrapuntal-style/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -84,7 +92,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Imitation establishes structural unity through melodic thematic repetition, while clean voice-leading and major-mode cadential resolution foster feelings of stability and positive emotional tone.",
     "emotions": [

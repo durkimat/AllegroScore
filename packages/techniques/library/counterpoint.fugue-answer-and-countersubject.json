@@ -4,13 +4,13 @@
   "name": "The fugal answer and countersubject",
   "category": "counterpoint",
   "summary": "How the second voice answers the subject (at the dominant, with small changes) and the line it plays against it.",
-  "description": "In a fugue the subject enters alone, then the second voice enters with the answer, the subject transposed to the dominant. If the subject starts by leaping from the tonic to the dominant, a tonal answer changes that leap so the music stays in the home key (a fifth becomes a fourth). While the answer sounds, the first voice plays a countersubject, a companion line that is written to work with the subject and is often reused. The result is a texture where every voice has the same thematic importance.",
+  "description": "In a fugue the subject enters alone, then the second voice enters with the answer, the subject transposed to the dominant. A real answer is an exact transposition; a tonal answer alters a few notes. A tonal answer is called for when the subject starts on the dominant or stresses it near the start (the answer replies with the tonic, not the second degree), or when the subject modulates (an answer to a subject that moves to the dominant must lead back to the tonic). So a leap from tonic up to dominant (a fifth) is typically answered by a leap from dominant up to tonic (a fourth), and the reverse. The changes are kept as small as possible. While the answer sounds, the first voice may play a countersubject, a companion line that complements the subject and answer and returns with later entries. Many fugues have no regular countersubject. If it is to appear both above and below the subject, it must be written in invertible counterpoint.",
   "whenToUse": "When writing the exposition of a fugue.",
   "howToApply": [
     "State the subject alone in the first voice.",
-    "Answer it at the fifth above or fourth below; change the opening leap if the subject outlines tonic and dominant (tonal answer).",
-    "Give the first voice a countersubject against the answer.",
-    "Check the countersubject for thirds, sixths and clean dissonances.",
+    "Answer it at the fifth above or fourth below; if the subject stresses the dominant near its start or modulates, adjust as few notes as possible (tonal answer).",
+    "Give the first voice a countersubject against the answer, sketching it against both subject and answer, and change it only where the answer itself changes.",
+    "Make the countersubject imply clear harmony and move when the other line holds; to invert it, rely on unisons, octaves, thirds and sixths, avoid fifths, and use 7-6 or 2-3 suspensions rather than 4-3.",
     "Bring in the remaining voices in turn, keeping the countersubject going where possible."
   ],
   "impact": "Coherence: every voice carries the subject, with a countermelody that grows with it.",
@@ -60,9 +60,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"High Baroque Fugal Exposition\", viva.pressbooks.pub/openmusictheory/chapter/high-baroque-fugal-exposition/ (read via the Internet Archive, 2026-11-26). The chapter says when an answer must be tonal and how to build a countersubject, including one that inverts at the octave.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/high-baroque-fugal-exposition/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -71,5 +79,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

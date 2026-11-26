@@ -3,14 +3,14 @@
   "version": 1,
   "name": "Appoggiatura",
   "category": "melody",
-  "summary": "An appoggiatura is an accented non-chord tone reached by leap on a strong beat that resolves downward by step to a consonant chord tone.",
-  "description": "The appoggiatura creates prominent harmonic tension by placing a dissonant, non-chord pitch directly on a metrically accented beat. Because it is approached via a melodic leap, it immediately attracts the listener's attention before releasing tension as it steps down to the expected chord tone. This expressive 'sigh' figure is a hallmark of emotional and expressive writing in common-practice, classical, and romantic repertoire. Proper voice leading ensures that the leap and subsequent resolution do not create parallel fifths or octaves with lower voices.",
+  "summary": "An appoggiatura is an accented non-chord tone, typically reached by leap, that resolves by step (most often downward) to a chord tone.",
+  "description": "The appoggiatura creates prominent tension by placing a non-chord note in a metrically stronger position than the notes around it, usually a dissonance against the harmony. In its typical form the line jumps to it and then moves one step back the other way; that step more often goes down than up. Textbooks differ on how essential the leap is: some define the figure by it, while others also accept an appoggiatura that is not approached by leap and stress the downward stepwise resolution. The expressive leaning effect makes it a favourite in lyrical writing. Check the other voices so that the approach and resolution do not create parallel fifths or octaves.",
   "whenToUse": "Use an appoggiatura on structural beats or melodic climaxes to intensify emotional expression. It is especially effective in lyrical phrases, slow movements, and cadential approaches.",
   "howToApply": [
-    "Identify a target chord tone on a strong beat where resolution will occur.",
-    "Approach the strong beat by leaping into an accented non-chord tone, usually one step above the target resolution note.",
-    "Place the dissonant appoggiatura pitch directly on the strong metrical beat.",
-    "Resolve the dissonance on a weaker beat by stepping down to the target consonant chord tone.",
+    "Identify a target chord tone and a strong beat or strong part of a beat just before it resolves.",
+    "Approach by leap into a non-chord tone a step away from the target, most often the step above.",
+    "Place the appoggiatura on the stronger position, before the target note.",
+    "Resolve by step to the chord tone on a weaker position, normally in the direction opposite to the leap.",
     "Ensure that the leap and resolution avoid parallel fifths or octaves against the lower voices."
   ],
   "impact": "The appoggiatura creates a brief surge of harmonic tension on an accented beat, drawing the listener's focus before relaxing into a smooth downward resolution.",
@@ -68,9 +68,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Embellishing Tones\", viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/ (read via the Internet Archive, 2026-11-26). The chapter describes the appoggiatura as approached by leap, left by step in the opposite direction, usually on a stronger part of the beat, and more often resolving downward.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -79,7 +87,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Placing a dissonant non-chord tone on an accented beat momentarily elevates psychological tension and arousal, which then resolves smoothly into pleasant harmonic stability as the voice steps down.",
     "emotions": [

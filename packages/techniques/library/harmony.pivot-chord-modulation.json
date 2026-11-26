@@ -4,13 +4,13 @@
   "name": "Pivot-chord modulation",
   "category": "harmony",
   "summary": "Changing key by using a chord that belongs to both the old and the new key as the hinge.",
-  "description": "A pivot chord is a chord that can be heard in two keys, as a ii in the old key and a vi in the new one, for example. The music uses it as a hinge: the chord is approached as part of the old key and left as part of the new. A cadence in the new key then confirms the change. This is the standard way to modulate smoothly between closely related keys in common-practice music.",
+  "description": "A pivot chord is a chord diatonic in both the old key and the new one, for example ii in the old key heard as vi in the new. It is heard first in the old key and then reinterpreted in the new, which makes the change subtler than a direct modulation. A cadence in the new key then establishes it; without one the passage may sound like a brief tonicisation. The best pivots are predominants in both keys; a tonic that becomes a predominant is next best, and readings such as V becoming I are weak. Pivots are a common way to reach closely related keys (those whose signatures differ by no more than one accidental).",
   "whenToUse": "To move to a related key (the dominant, the relative, the subdominant) smoothly and convincingly.",
   "howToApply": [
     "Pick the new key, usually closely related.",
-    "Find a chord diatonic in both keys.",
+    "List the triads of both keys and find a chord in both, preferably one that is a predominant in each.",
     "Approach it in the old key and follow it with the chord that makes sense only in the new key (often a dominant or a pre-dominant).",
-    "Confirm the new key with a cadence.",
+    "Confirm the new key with a cadence, without rushing to it; a deceptive motion first can help the ear adjust.",
     "Keep the voice leading smooth across the pivot."
   ],
   "impact": "A smooth change of key without a jolt.",
@@ -51,9 +51,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Extended Tonicization and Modulation to Closely Related Keys\", viva.pressbooks.pub/openmusictheory/chapter/extended-tonicization-and-modulation-to-closely-related-keys/ (read via the Internet Archive, 2026-11-26). The chapter defines a pivot chord as diatonic in both keys, ranks the best pivot functions, defines closely related keys and stresses cadences in establishing the new key.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/extended-tonicization-and-modulation-to-closely-related-keys/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -62,5 +70,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

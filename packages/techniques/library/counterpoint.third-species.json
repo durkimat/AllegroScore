@@ -3,15 +3,16 @@
   "version": 1,
   "name": "Third species counterpoint (four notes against one)",
   "category": "counterpoint",
-  "summary": "Four notes of the added line against each note of the given line, using passing notes, neighbour notes and the cambiata.",
-  "description": "Third species has four quarter notes per bar. The first must be consonant. The others may be consonances, passing notes, neighbour notes, or the cambiata figure (a stepwise dissonance that leaps a third away). The line should have a clear shape with a high point and not just run up and down. It prepares the florid writing of fifth species.",
+  "summary": "Four notes of the added line against each note of the given line, using passing notes, neighbour notes, the double neighbour and the nota cambiata.",
+  "description": "Third species has four quarter notes per bar. The first must be consonant. Beats two to four may be consonances or dissonances. A dissonance is normally a passing or neighbour note, entered and left by step (two passing dissonances in a row are possible if the line keeps stepping the same way). Two figures allow a leap from a dissonance. In the double neighbour, beats one and four are the same note and beats two and three are the notes a step above and below it, in either order. The nota cambiata is a five-note figure from one downbeat to the next that moves overall by one step: down a step, down a third, then up two steps (or the exact reverse); its second note is the dissonance, and the first, third and fifth must be consonant. The line should have a clear shape with a high point and not just run up and down. It prepares the florid writing of fifth species.",
   "whenToUse": "To learn how a smooth, moving line sits over a slow one, and to check passing and neighbour notes.",
   "howToApply": [
-    "Begin with a consonance on the first beat of each bar.",
-    "Fill the bar with steps, using a leap of a third or fourth only between consonances.",
-    "Allow a dissonance on beats two or four only as a passing note or neighbour note.",
-    "Avoid repeating a note and avoid leaps larger than a fifth except the octave.",
-    "Aim for one highest note in the phrase, and a leading tone at the cadence."
+    "Put a consonance, not a unison, on the first beat of each bar; you may open with a quarter rest.",
+    "Move mostly by step; leap freely only between consonances, and follow a large leap with a step the other way.",
+    "Allow a dissonance on beat two, three or four only as a passing or neighbour note, or inside a double neighbour or nota cambiata.",
+    "Avoid repeating a note and avoid awkward leaps (dissonant intervals, most sixths and anything over an octave).",
+    "Check across barlines: if a downbeat is a fifth, beats three and four before it must not be; if it is an octave, beats two to four before it must not be.",
+    "Aim for one highest note, and end on a whole-note tonic reached by step: from the leading tone if the given line has the second degree, or from the second degree if it has the leading tone."
   ],
   "impact": "A flowing line that feels alive over a still one.",
   "constraints": [
@@ -28,8 +29,8 @@
     {
       "title": "Four quarters against each note",
       "kind": "good",
-      "notation": "S: A4q G4q F4q A4q A4q C5q D5q C5q E5q D5q B4q C#5q D5w\nB: D3w F3w E3w D3w",
-      "commentary": "Passing notes fill between consonances; the last bar is an octave reached from the leading tone.",
+      "notation": "S: A4q G4q F4q G4q A4q C5q D5q C5q E5q D5q B4q C#5q D5w\nB: D3w F3w E3w D3w",
+      "commentary": "Passing and neighbour notes decorate the line. In the third bar, E-D-B-C sharp leading to D is a nota cambiata: the dissonant D leaps down a third before the line steps back up. The final octave is reached from the leading tone.",
       "key": "D minor"
     }
   ],
@@ -61,9 +62,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Third-Species Counterpoint\", viva.pressbooks.pub/openmusictheory/chapter/third-species-counterpoint/ (read via the Internet Archive, 2026-11-26). The chapter describes the four-to-one rules, the passing, neighbour, double-neighbour and cambiata figures, and the cadence.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/third-species-counterpoint/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -72,5 +81,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

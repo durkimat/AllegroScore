@@ -4,14 +4,14 @@
   "name": "Theme and variation",
   "category": "form",
   "summary": "Restating one theme several times, changing one thing at a time.",
-  "description": "A variation keeps something fixed (the harmony, the melody outline, or the bass line) and changes something else (the rhythm, the texture, the register, the mood, the mode). Good variations change one or two things per statement, so the listener can tell what is the same and what is new. A set usually builds, with the surface getting busier, then breaks the pattern with a slow or minor variation before a lively finish.",
+  "description": "A variation set restates a theme in new ways, keeping enough of it (such as the melody, the bass line or the harmonic plan) to connect each version to the original. The theme can be your own or borrowed, and works best with a clear character. Common changes include moving the tune to the bass or an inner voice, decorating it, changing the metre, switching to the parallel major or minor, or building a canon or fugue from its ideas. The kept elements need not be rigid: reharmonising, especially in later variations, stops a set from becoming tiresome. In a ground-bass or chaconne set the repeating bass is the anchor. Many sets move from simple to complex in waves, with a sudden drop in activity before building again. The number, order and style of variations are the composer's choice.",
   "whenToUse": "When a theme is good but a single statement is too short, or when asked to make a repeat more interesting without losing the tune.",
   "howToApply": [
-    "Decide what stays: usually the bass line and harmony, or the melody shape.",
-    "Change one layer per variation: decorate the melody, change the accompaniment pattern, move the tune to a different voice, or change the mode.",
-    "Raise the activity gradually across the set.",
-    "Place one contrasting variation (slow, minor, or sparse) before the end.",
-    "Finish with a variation that restates the theme clearly or speeds it up."
+    "Choose a theme with a clear profile and decide what will keep each variation recognisable.",
+    "Give each variation its own defining idea. As a starting point, change one or two things: decoration, accompaniment, which voice has the tune, metre or mode.",
+    "Start simply, then build activity in waves, letting it drop back before building higher.",
+    "For contrast, you might include a sparse variation or one in the parallel key, and reharmonise some passages.",
+    "End with a return of the theme (as it was or lightly changed) or with a climactic final variation; a coda can add closure."
   ],
   "impact": "Recognition with freshness: the listener enjoys hearing the familiar tune in new clothes.",
   "constraints": [
@@ -35,7 +35,7 @@
     {
       "title": "First variation: the tune in running eighths",
       "kind": "after",
-      "notation": "S: E5e F5e E5e D5e D5e E5e D5e C5e C5e D5e C5e B4e D5e E5e D5e C5e\nA: C5h B4h G4h G4h\nT: G4h G4h E4h F4h\nB: C3h G2h C3h G2h",
+      "notation": "S: E5e F5e E5e D5e D5e E5e D5e C5e C5e D5e C5e B4e D5e E5e D5e B4e\nA: C5h B4h G4h G4h\nT: G4h G4h E4h F4h\nB: C3h G2h C3h G2h",
       "commentary": "The lower voices and bass are unchanged; only the melody is decorated, so the listener hears the same tune with more movement.",
       "key": "C major"
     }
@@ -69,9 +69,16 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, Music Composition & Theory (CC BY 4.0), chapter 8 'Composing a Theme and Variations' and chapter 1 'Composing a Basso Ostinato', PDF pages 98-107 and 11-13 (2026-11-26). The chapters show variation by moving, decorating, re-metring, changing the mode of or fugally treating a theme, with freedom over reharmonisation, order and ending.",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -80,5 +87,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

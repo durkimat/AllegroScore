@@ -6,9 +6,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Fourth-Species Counterpoint\", viva.pressbooks.pub/openmusictheory/chapter/fourth-species-counterpoint/ (read via the Internet Archive, 2026-11-26). The chapter explains the three stages of a suspension and lists 7-6, resolving to an imperfect consonance, among the preferred types.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/fourth-species-counterpoint/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -17,7 +25,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "related": [
     "suspension.4-3"
   ],
@@ -62,8 +70,8 @@
     "sequence"
   ],
   "summary": "Hold a note that forms a seventh above the bass, then let it fall a step to a sixth.",
-  "description": "In a 7-6 suspension the upper voice holds a note while the bass moves, so the held note forms a seventh above the new bass. It then resolves down by step to a sixth. It is common in a chain of suspensions and in inner and upper voices where the 4-3 is not available.",
-  "whenToUse": "To add tension inside a phrase, for a chain of suspensions (7-6, 7-6, ...), or when the 4-3 is already used elsewhere.",
+  "description": "In a 7-6 suspension the upper voice holds a note while the bass moves, so the held note forms a seventh above the new bass. It then resolves down by step to a sixth, an imperfect consonance, which makes it (with the 4-3) one of the most useful suspensions. It often appears in chains. Inverted, with the suspended note in the lower part, it corresponds to the 2-3 suspension.",
+  "whenToUse": "To add tension inside a phrase, or to build a chain of suspensions (7-6, 7-6, ...), especially over a bass that falls by step.",
   "howToApply": [
     "Pick a note in an upper voice that is a consonance with the first bass note.",
     "Hold it (or tie it) as the bass moves up or down so it becomes a seventh above the new bass.",

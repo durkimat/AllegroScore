@@ -4,16 +4,16 @@
   "name": "Phrase contraction",
   "category": "form",
   "summary": "Shortening a phrase below its expected length, for a rush toward the cadence.",
-  "description": "The opposite of expansion, contraction cuts a phrase short: a four-bar phrase becomes three bars, or the last unit is compressed. It speeds the music up, heightens tension, and can be used at the end of a section to hurry toward a cadence. Like expansion, it only works because the expected length has been set up first.",
-  "whenToUse": "To create urgency before a cadence or at the end of a section.",
+  "description": "The opposite of expansion, contraction makes a phrase, or part of one, shorter than expected. It always happens within a phrase and is less common than expansion. For example, after a four-bar first half the listener expects another four bars, but the second half takes only three, so the cadence feels abrupt. It only registers because something has set up the expected length, such as the balance between the two halves of a familiar phrase type. It is not the same as fragmentation, where smaller units are a normal feature of a continuation, or as shortening the note values of a motive.",
+  "whenToUse": "When you want a cadence to arrive sooner than the listener expects.",
   "howToApply": [
-    "Set up a regular phrase length first.",
-    "Drop a bar or compress the last unit so the cadence comes early.",
-    "Raise the activity (shorter notes, faster harmonic rhythm).",
-    "Resolve with a clear cadence.",
+    "Set up an expected length first, for instance with a regular opening half of a phrase.",
+    "Shorten what follows, for example by answering four bars with three, so the cadence comes early.",
+    "Optionally add shorter notes or faster chord changes to push toward the cadence; contraction does not require them.",
+    "End with a cadence that is clear enough for the shortfall to be heard.",
     "Use it sparingly."
   ],
-  "impact": "Urgency: the phrase rushes to its end.",
+  "impact": "Abruptness: the phrase ends before the listener is ready for it.",
   "constraints": [
     {
       "rule": "parallel-perfects",
@@ -49,9 +49,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Expansion and Contraction at the Phrase Level\", viva.pressbooks.pub/openmusictheory/chapter/expansion-and-contraction/ (read via the Internet Archive, 2026-11-26). The chapter describes contraction as the rarer case of a phrase falling short of its expected length, which tends to make the cadence feel sudden.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/expansion-and-contraction/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -60,5 +68,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

@@ -4,12 +4,12 @@
   "name": "Ametric (unmetered) music",
   "category": "rhythm",
   "summary": "Music with no regular beat, measured by time or by phrases instead of bars.",
-  "description": "In ametric music there is no regular pulse: the performers follow the flow of a line, a conductor's cues or a time scale in seconds. It is used for plainchant, free recitative, atmospheric openings and some twentieth-century works. Notation can use proportional spacing, no barlines, or a time grid. It gives a floating, timeless quality.",
+  "description": "Ametric music has no perceivable meter: the listener cannot pick out a regular pattern of beats. This is about what is heard, so such music may be written without a time signature, may still use ordinary note values, or may even carry a time signature that syncopation, tuplets and hidden barlines keep the listener from hearing. It occurs in Gregorian chant, some cadenzas, free improvisation and post-tonal music. One twentieth-century notation, timeline notation, measures the music in seconds in place of bars and beats, often producing an ametric effect, sometimes together with graphic symbols.",
   "whenToUse": "For a free, floating, timeless texture, or a recitative.",
   "howToApply": [
-    "Remove barlines or mark them only for reference.",
-    "Write note values that suggest relative length rather than exact beats.",
-    "Mark approximate durations or use cues.",
+    "Decide how to notate it: no time signature or barlines, a timeline in seconds, or conventional notation that deliberately hides the beat.",
+    "Choose rhythms that do not settle into a repeating beat pattern, and say how freely the note values are to be taken.",
+    "Mark approximate durations in seconds or use cues where players must coordinate.",
     "Keep lines flowing and phrases clear.",
     "Return to a regular pulse for contrast if desired."
   ],
@@ -48,9 +48,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Twentieth-Century Rhythmic Techniques\", viva.pressbooks.pub/openmusictheory/chapter/twentieth-century-rhythmic-techniques/ (read via the Internet Archive, 2026-11-26). The chapter defines ameter as having no perceivable meter, with or without a written signature, and describes timeline notation in seconds.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/twentieth-century-rhythmic-techniques/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -59,5 +67,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

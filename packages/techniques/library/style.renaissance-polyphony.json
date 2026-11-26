@@ -3,15 +3,15 @@
   "version": 1,
   "name": "16th-century polyphony",
   "category": "style",
-  "summary": "Imitative vocal writing with smooth modal lines, even note flow, careful dissonance and text-led rhythm.",
-  "description": "Sixteenth-century choral music, from Palestrina to the madrigalists, is built from interwoven lines. Each voice enters in imitation on the same phrase of text, the lines are smooth and mostly stepwise, the rhythm flows in even note values without strong accents, and dissonance is carefully prepared and resolved. The harmony is modal, with clear cadences at the ends of phrases. Text setting is syllabic with occasional melismas on important words.",
+  "summary": "Largely imitative vocal writing with smooth modal lines, clear metrical placement, careful dissonance and text-led phrases.",
+  "description": "The imitative choral style of the 16th century, especially as in Palestrina, is built from independent lines. Imitation is a common way to begin movements and large sections, typically with a new point of imitation for each new phrase of text, and each phrase often overlaps the next, even across strong cadences. Not everything is imitative: in Masses, the Gloria and Credo are often more chordal. Lines move mostly by step in arch-like shapes; they often start, and often end, in slower notes. Although the original parts had no barlines, a clear sense of strong and weak beats governs rhythm and dissonance. Dissonance is mainly passing and neighbour notes in short values and prepared suspensions; the nota cambiata is a special figure that leaves a dissonance by leap. Composers thought in intervals between the parts, not in chords or Roman numerals. The final sonority is a bare fifth or a major triad. Text is set clearly, with stressed syllables on strong beats and usually at least a half note, in the original values, for each syllable.",
   "whenToUse": "For an a cappella choral piece with a Renaissance sound.",
   "howToApply": [
     "Choose a mode and a short motif for each phrase of text.",
-    "Bring the voices in one after another with the same motif, at the fifth or octave.",
-    "Keep lines mostly stepwise with small leaps balanced by a step back.",
-    "Treat dissonances strictly: passing notes on weak beats and prepared suspensions.",
-    "Cadence at the end of each text phrase, then start the next phrase with a new motif."
+    "Bring the voices in one after another with that motif, usually starting at a perfect interval (unison, fourth, fifth or octave) and at metrically similar points, overlapping the entries.",
+    "Move mostly by step. Follow a large leap with motion the other way; avoid sevenths, tritones and descending sixths, even as outlines; use rising sixths with care, mainly the minor sixth.",
+    "Use passing and neighbour notes in short values. For suspensions, prepare on a weak beat, sound the dissonance on a strong one and resolve down by step. Avoid parallel fifths and octaves.",
+    "Shape each text phrase towards a cadence, approaching the final mostly by step (raising the note below it where the mode calls for it, but not in Phrygian), and let the next point of imitation overlap."
   ],
   "impact": "The glow of the high Renaissance: lines that seem to float.",
   "constraints": [
@@ -52,9 +52,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"16th-Century Contrapuntal Style\", viva.pressbooks.pub/openmusictheory/chapter/16th-century-contrapuntal-style/ (read via the Internet Archive, 2026-11-26). The chapter gives rules of thumb for imitation, melody, rhythm, text setting, texture and dissonance in this style.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/16th-century-contrapuntal-style/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -63,5 +71,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

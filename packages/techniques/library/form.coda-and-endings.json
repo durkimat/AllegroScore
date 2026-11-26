@@ -3,16 +3,16 @@
   "version": 1,
   "name": "Codas and endings that wind down",
   "category": "form",
-  "summary": "A coda extension winds down a movement post-cadence by repeating tonic harmony, introducing plagal motions, slowing harmonic rhythm, and reducing texture and dynamics.",
-  "description": "After reaching the main structural cadence, a winding-down coda provides an emotional dissipation phase before final silence. This technique often employs a plagal ('amen') IV–I progression over a tonic bass, gradually expanding note durations to slow down harmonic momentum. Inner voices move by smooth step while common tones are sustained in the upper voice. The result transforms what could be an abrupt stop into a calm, gentle fade.",
-  "whenToUse": "Use at the end of a major-key common-practice or Romantic piece after the main authentic cadence has landed. It is ideal for serene, sacred, or contemplative conclusions where an immediate pause would sound too abrupt.",
+  "summary": "An ending added after the closing cadence can wind a piece down with tonic harmony, plagal motion, longer notes and softer, thinner writing.",
+  "description": "Music added after a cadence is a suffix. Names depend roughly on size: a short post-cadential extension (a bar or two) usually just prolongs the final tonic or repeats the cadence chords, a codetta is a medium-sized tail to a section, and a coda is a large closing section after the end of a whole piece or movement, often with several phrases and sometimes bringing back or introducing themes. Not every coda is quiet: some are energetic or even unstable for a while. This entry covers the calm kind of ending, often built on plagal ('amen') motion: IV to I after an authentic cadence, which prolongs the tonic that the cadence has already reached. Longer note values, a slower harmonic rhythm and softer, thinner writing are our suggestions for making it settle. The short example shows only the plagal tail, which by itself is a post-cadential extension, not a full coda.",
+  "whenToUse": "Use after the final authentic cadence when an immediate stop would sound too abrupt and you want a calm, contemplative or hymn-like close.",
   "howToApply": [
-    "Confirm the primary tonic cadence on a strong beat to fulfill the main harmonic goal.",
-    "Introduce a plagal IV chord following the tonic to begin the extension.",
-    "Decelerate the harmonic rhythm by shifting from moving beats to sustained half and whole notes.",
-    "Keep common tones static (such as C in soprano) while inner voices resolve smoothly by step (F to E, A to G).",
-    "Avoid voice-leading errors like parallel fifths when moving simultaneously between subdominant and tonic chords.",
-    "Allow dynamics to fade gently as the final tonic chord holds into silence."
+    "First reach a clear authentic cadence, ideally a perfect one with the tonic note in the melody.",
+    "Add IV and return to I to prolong the tonic. In four parts, root position for both chords is simplest.",
+    "Use complete chords, double the bass, and move each upper voice by step or hold it as a common tone.",
+    "Often keep the tonic note on top (C in C major) while F falls to E and A falls to G in the lower voices.",
+    "Watch for parallels, especially if either chord is inverted.",
+    "For a calm effect, lengthen the notes, let the dynamics fade and hold the final tonic. For a longer coda, add whole phrases, which may recall earlier material."
   ],
   "impact": "It lowers the listener's psychological arousal, settling tension smoothly into a state of peaceful resolution and emotional completion.",
   "constraints": [
@@ -73,16 +73,31 @@
     "ending",
     "wind-down",
     "amen-cadence",
-    "tonic-pedal",
     "common-practice",
     "romantic"
   ],
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Expansion and Contraction at the Phrase Level\", viva.pressbooks.pub/openmusictheory/chapter/expansion-and-contraction/ (read via the Internet Archive, 2026-11-26). The chapter treats post-cadential extensions, codettas and codas as suffixes that differ mainly in size, substance and position.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/expansion-and-contraction/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Plagal Motion as a Form of Prolongation\", viva.pressbooks.pub/openmusictheory/chapter/plagal-motion/ (read via the Internet Archive, 2026-11-26). The chapter explains IV to I after an authentic cadence as a way of prolonging the tonic and gives voice-leading advice for writing it.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/plagal-motion/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -91,7 +106,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Plagal resolutions in major keys lower emotional arousal and reinforce harmonic stability, releasing residual tension after structural climaxes.",
     "emotions": [
@@ -104,8 +119,7 @@
     ],
     "dependsOn": [
       "major key",
-      "slowed harmonic rhythm",
-      "tonic pedal"
+      "slowed harmonic rhythm"
     ],
     "basis": "research",
     "sources": [

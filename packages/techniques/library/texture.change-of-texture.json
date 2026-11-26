@@ -4,7 +4,7 @@
   "name": "Changing texture for contrast",
   "category": "texture",
   "summary": "Moving between thin and thick, chordal and imitative, solo and tutti to give sections their own character.",
-  "description": "Texture is how many parts are sounding and how they relate to each other (one line, melody with accompaniment, block chords, imitative lines). Switching texture is a way to mark a new section, a climax or a contrast without changing the notes much. A common pattern is a thin or unison opening that thickens into harmony, imitative entries that settle into a chorale, or a solo against a quiet chord.",
+  "description": "Texture is the density of the parts and how they relate to each other. The four usual categories are monophony (a single unaccompanied line, including everyone in unison), heterophony (differently decorated versions of one melody at once), homophony (parts supporting one another, either as a melody with accompaniment or moving in the same rhythm, as in block chords) and polyphony (independent lines with their own rhythms, as in imitative writing). Most pieces use more than one. Switching texture is a way to mark a new section, a climax or a contrast without changing the notes much. A common pattern is a thin or unison opening that thickens into harmony, imitative entries that settle into a chorale, or a solo against a quiet chord.",
   "whenToUse": "When a long passage keeps the same texture, or when a new section needs its own character.",
   "howToApply": [
     "List the textures you will use (solo, melody and chords, imitation, block chords).",
@@ -28,8 +28,8 @@
     {
       "title": "One voice, then two, then chords",
       "kind": "good",
-      "notation": "S: E5q F5q G5q E5q G5h G5h\nA: Rh Rh C5q D5q E5q C5q\nT: Rw G4h G4h\nB: Rw C3h C3h",
-      "commentary": "The soprano is alone, the alto joins in imitation, then the tenor and bass arrive to complete the chord.",
+      "notation": "S: E5q F5q G5q E5q G5h G5h\nA: Rh Rh C5q D5q E5q C5q\nT: Rw Rh G4h\nB: Rw Rh C3h",
+      "commentary": "The soprano is alone, the alto joins in imitation a third lower, then the tenor and bass arrive to complete the chord.",
       "key": "C major"
     }
   ],
@@ -65,9 +65,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Texture\", viva.pressbooks.pub/openmusictheory/chapter/texture/ (read via the Internet Archive, 2026-11-26). The chapter defines the main texture types and notes that most works move between them; the composing advice here is our own.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/texture/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -76,5 +84,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

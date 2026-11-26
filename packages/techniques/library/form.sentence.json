@@ -4,16 +4,16 @@
   "name": "The sentence (presentation and continuation)",
   "category": "form",
   "summary": "A phrase built from a short idea stated and repeated, then driven forward by shorter units to a cadence.",
-  "description": "A sentence has two halves. The presentation states a basic idea and repeats it (exactly, or on a different chord or step). The continuation then breaks the idea into smaller pieces, speeds up the harmonic and melodic motion, and ends on a cadence. The repeat creates expectation; the fragmenting and acceleration release it. It is the usual way a classical theme gets momentum out of very little material.",
+  "description": "A sentence is a single phrase with two parts. The presentation states a basic idea and repeats it, exactly or varied (decorated, transposed, reharmonised or with changed intervals); it normally starts on the tonic and does not end with a cadence. The continuation is less stable and drives to a cadence. It usually shows some of these: fragmentation (units shorter than before, not necessarily made from the basic idea), faster note values, faster chord changes and sequences. It need not show all of them, and some continuations do not fragment. In the model sentence the two parts are the same length, four or eight bars in all, but the continuation is often longer and only rarely shorter. It is a very common type of Classical theme.",
   "whenToUse": "When a theme needs to move forward rather than sit in a balanced question and answer, or when you have a good short motif and want to develop it into a whole phrase.",
   "howToApply": [
-    "Write a short basic idea of one or two beats to a bar.",
-    "Repeat it in the next unit, changing the harmony (tonic then dominant is the classic) or shifting it by a step.",
-    "In the continuation, cut the idea down to its first notes (fragmentation) and let the pieces come twice as often.",
-    "Raise the surface activity or move the harmony faster, so the phrase leans toward its end.",
-    "Close with a cadence, usually a perfect authentic one if the sentence ends a section."
+    "Write a basic idea, often two bars long (one or four bars also occur).",
+    "Repeat it, exactly or varied. The presentation may prolong the tonic, move from tonic to dominant, or move to a predominant such as ii6.",
+    "In the continuation, try shorter units (fragmentation), for example one-bar units after two-bar ideas. They may come from the basic idea or be new.",
+    "Add some or all of: faster note values, faster chord changes and sequences.",
+    "Close with a cadence: perfect authentic, imperfect authentic or half."
   ],
-  "impact": "Drive and inevitability: the listener hears the same idea twice, then feels the music tighten and rush toward the close.",
+  "impact": "Drive: the listener hears an idea established by repetition, then feels the music tighten toward the close.",
   "constraints": [
     {
       "rule": "parallel-perfects",
@@ -26,10 +26,10 @@
   ],
   "examples": [
     {
-      "title": "Idea, repeat, then fragments to the cadence",
+      "title": "Idea, repeat, then faster motion to the cadence",
       "kind": "good",
       "notation": "S: E5q G5q E5q G5q F5e E5e D5q E5q D5q C5h\nA: G4w G4w E4h\nT: E4w B3w G3h\nB: C3h E3h G2q A2q B2q G2q C3h",
-      "commentary": "The first four beats state the idea and repeat it a step apart; the last four fragment it into shorter pieces and arrive on C.",
+      "commentary": "A miniature sentence. Beats 1-2 give the idea and beats 3-4 repeat its melody exactly while the bass moves from C to E. From beat 5 the notes and the bass changes come faster (a new bass note every beat) until V-I arrives on C at beat 9.",
       "key": "C major"
     }
   ],
@@ -61,9 +61,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"The Phrase, Archetypes, and Unique Forms\", viva.pressbooks.pub/openmusictheory/chapter/phrase-archetypes-unique-forms/ (read via the Internet Archive, 2026-11-26). The chapter describes the sentence as a presentation plus a continuation and lists the traits and cadences a continuation may have.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/phrase-archetypes-unique-forms/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -72,5 +80,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

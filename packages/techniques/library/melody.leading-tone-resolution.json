@@ -6,9 +6,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Strengthening Endings with V⁷\", viva.pressbooks.pub/openmusictheory/chapter/strengthening-endings-with-v7/ (read via the Internet Archive, 2026-11-26). The chapter resolves the leading tone of V7 up to the tonic and allows it to drop to the fifth degree only in alto or tenor to complete the tonic chord.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/strengthening-endings-with-v7/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -17,7 +25,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "related": [],
   "prerequisites": [
     "voice-leading.avoid-parallel-perfects"
@@ -27,7 +35,7 @@
       "title": "Leading tone rises",
       "kind": "good",
       "notation": "S: B4h C5h\nA: D4h E4h\nT: G3h G3h\nB: G2h C3h",
-      "commentary": "B rises to C; G and the others move by the smallest steps."
+      "commentary": "B rises to C and D steps up to E, while the inner G holds and the bass leaps from G to C."
     }
   ],
   "levels": [
@@ -56,12 +64,12 @@
     "seventh-degree"
   ],
   "summary": "Take the leading tone up a semitone to the tonic, and do not double it.",
-  "description": "The leading tone is the note a semitone below the tonic. It is a very active note that wants to rise to the tonic, especially in the outer voices at a cadence. In inner voices it may drop a third to the dominant instead when that keeps the chord complete. It is not doubled, because two voices would then both rise to the same note.",
+  "description": "The leading tone is the note a semitone below the tonic (in minor keys it must be raised). It is an active note that tends to rise to the tonic, and in the soprano or bass it should normally do so. In an inner voice of a complete V7 it may instead leap down a third to the dominant (a 'leading-tone drop') so that the tonic chord is complete. If instead every active note of a complete V7 resolves normally, the tonic has three roots, one third and no fifth, which is also acceptable. The leading tone is not doubled: if both copies resolved as expected they would make parallel octaves.",
   "whenToUse": "Whenever the dominant chord (V or V7) or the leading-tone chord (vii\u00b0) leads to the tonic, and at cadences.",
   "howToApply": [
     "Find the leading tone in the dominant chord.",
-    "Move it up by a semitone to the tonic in the next chord, especially if it is in the soprano or bass.",
-    "If it is in an inner voice and the next chord would lack a note, it may fall a third to the dominant.",
+    "Move it up by a semitone to the tonic in the next chord, particularly if it is in the soprano or bass.",
+    "If it is in the alto or tenor and you want a complete tonic chord, it may leap down a third to the dominant.",
     "Make sure no other voice sounds the leading tone at the same time.",
     "Check the resolution for parallel octaves."
   ],

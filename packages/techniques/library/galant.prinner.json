@@ -3,13 +3,13 @@
   "version": 1,
   "name": "The Prinner (galant schema)",
   "category": "harmony",
-  "summary": "A stock closing pattern: the melody steps down 6-5-4-3 over a bass stepping down 4-3-2-1.",
-  "description": "The Prinner is one of the stock patterns of the 18th-century galant style. The melody falls by step through scale degrees 6, 5, 4, 3 while the bass falls through 4, 3, 2, 1, so the two lines move in parallel tenths. It is often a response to an opening gambit and leads toward a cadence. Knowing it lets a composer recognise and write a convincing eighteenth-century answer phrase.",
+  "summary": "A stock galant answering pattern with a closing feel: the melody steps down 6-5-4-3 over a bass stepping down 4-3-2-1.",
+  "description": "The Prinner is one of the stock patterns of the 18th-century galant style and a typical reply to an opening gambit. The melody falls by step through scale degrees 6, 5, 4, 3 while the bass falls through 4, 3, 2, 1, mostly in parallel tenths. The outer stages usually take root-position chords (IV and I) and the two middle ones first-inversion chords (I6 and vii°6), often with a 7-6 suspension on the third stage; in the prototype stages one and three are metrically strong. Variants add a root-position V before the final chord, or modulate to the dominant (the modulating Prinner: melody 3-2-1-7 over bass 1-7-6-5 in the home key).",
   "whenToUse": "To write the middle or answering phrase of a classical-style melody, or to recognise one in an analysis.",
   "howToApply": [
     "Write the melody stepping down from the sixth degree to the third.",
     "Write the bass stepping down from the fourth degree to the tonic, in parallel tenths with the melody.",
-    "Fill in chords on each pair (IV, I6, V4/3 or ii6, I).",
+    "Harmonise the four stages IV, I6, vii°6, I, if you like with a 7-6 suspension on the third stage; a root-position V may be added before the final I.",
     "Follow it with a cadence.",
     "Keep the inner voices smooth so the two outer lines carry the pattern."
   ],
@@ -28,7 +28,7 @@
     {
       "title": "The Prinner in C major",
       "kind": "good",
-      "notation": "S: A4h G4h F4h E4h\nA: F4h E4h D4h C4h\nT: C4h C4h B3h G3h\nB: F3h E3h D3h C3h",
+      "notation": "S: A4h G4h F4h E4h\nA: C4h C4h B3h G3h\nB: F3h E3h D3h C3h",
       "commentary": "The melody falls 6-5-4-3 (A, G, F, E) over a bass 4-3-2-1 (F, E, D, C), in parallel tenths.",
       "key": "C major"
     }
@@ -58,9 +58,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Galant Schemas\", viva.pressbooks.pub/openmusictheory/chapter/galant-schemas/ (read via the Internet Archive, 2026-11-26). The chapter presents the Prinner as a typical response to an opening schema, with melody 6-5-4-3 in tenths over bass 4-3-2-1, 5/3 chords on the outer stages and 6/3 chords on the middle ones, often with a 7-6 suspension.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/galant-schemas/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -69,5 +77,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

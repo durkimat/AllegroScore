@@ -3,15 +3,15 @@
   "version": 1,
   "name": "Sonata form",
   "category": "form",
-  "summary": "A three-part plan: exposition (two themes in two keys), development (themes broken up and travelled), recapitulation (both themes home).",
-  "description": "Sonata form organises a movement around a conflict of keys. The exposition presents a first theme in the home key, a transition (ending on a half cadence, the medial caesura), a second theme in a related key (the dominant or relative major), and closes in that key. The development takes the material through many keys and fragments it. The recapitulation brings the themes back with the second theme now in the home key, resolving the conflict, followed by a coda. An introduction and a closing area are common. It is the standard large form of the Classical period.",
-  "whenToUse": "For a long instrumental or choral movement that needs a dramatic arc, or to understand the shape of a Classical piece.",
+  "summary": "A three-part plan: exposition (two themes in two keys), an unstable development, and a recapitulation (both themes in the home key).",
+  "description": "Sonata form organises a movement around a conflict of keys, in two large reprises like a rounded, balanced binary form. The exposition (first reprise) has a primary theme in the tonic ending with a tonic-key cadence, a transition, a secondary theme in another key (usually V in major; III or minor v in minor) and, usually, a closing section in that key. The transition leads to the medial caesura, a break that is most often prepared by a half cadence (in the home key or the new one) and may be bridged by a single line. The secondary theme's goal is a satisfying perfect authentic cadence in its key, after which the closing section follows. The development is unstable, with sequences, modulation, chromaticism and partial themes; it may use exposition material or new ideas, and usually ends with a retransition that prepares the home key. The recapitulation restates the exposition with the secondary theme and closing section now in the tonic, which usually means rewriting part of the path before them. A slow introduction and a coda are optional. It is a central large form of the Classical period, often used for first movements.",
+  "whenToUse": "For a long instrumental movement that needs a dramatic arc, or to understand the shape of a Classical piece.",
   "howToApply": [
-    "Write a first theme in the home key and end it with a clear cadence.",
-    "Write a transition that moves to the new key and stops on a half cadence.",
-    "Write a contrasting second theme in the new key, then a closing section that confirms that key.",
-    "Develop the material: fragment, sequence and modulate; end on a dominant (the dominant preparation).",
-    "Bring back both themes in the home key and finish with a coda."
+    "Write a primary theme in the home key and end it with a cadence in that key.",
+    "Write a transition that gains energy and leads to a medial caesura, usually on a half cadence, often moving to the new key.",
+    "Write a secondary theme in the new key, drive it to a perfect authentic cadence there, then add a closing section that stays in that key.",
+    "Develop: use sequences, modulation and fragments of old or new ideas, then head for the home dominant before the return.",
+    "Recapitulate in the same order with the secondary theme and closing section in the tonic, rewriting the transition (or an earlier passage) as needed. Add a coda if you want one."
   ],
   "impact": "A long arc of tension and homecoming.",
   "constraints": [
@@ -52,9 +52,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Sonata Form\", viva.pressbooks.pub/openmusictheory/chapter/sonata-form/ (read via the Internet Archive, 2026-11-26). The chapter lays out the sections of the exposition, development and recapitulation, their usual keys, the medial caesura and the optional introduction and coda.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/sonata-form/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -63,5 +71,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

@@ -26,10 +26,10 @@
   ],
   "examples": [
     {
-      "title": "A walking bass under a sequence",
+      "title": "A walking bass under a repeating figure",
       "kind": "good",
       "notation": "S: E5q D5q C5q D5q E5q D5q C5q D5q\nA: G4h A4h G4h A4h\nT: C4h C4h C4h C4h\nB: C3q D3q E3q F3q G3q F3q E3q D3q",
-      "commentary": "The bass walks in quarters while the upper voice repeats a pattern.",
+      "commentary": "The bass walks in quarter notes, up and back down by step, while the top voice repeats a short figure.",
       "key": "C major"
     }
   ],
@@ -73,5 +73,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

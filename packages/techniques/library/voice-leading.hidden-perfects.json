@@ -4,13 +4,13 @@
   "name": "Hidden (direct) fifths and octaves",
   "category": "voice-leading",
   "summary": "Two voices moving in the same direction to a perfect fifth or octave, which makes the interval stand out.",
-  "description": "Hidden fifths and octaves occur when two voices, usually the outer ones, move in the same direction and land on a perfect fifth or octave. Unlike true parallels they are not consecutive, so they are milder. The traditional rule is to avoid them in the outer voices unless the upper voice moves by step, which softens the effect. Inner voices are more tolerant.",
+  "description": "Hidden (direct) fifths and octaves occur when two voices move in the same direction into a perfect fifth or octave from some other interval. Because they do not repeat the same perfect interval, they are generally treated as a milder fault than parallels, but the arrival still draws attention to an exposed interval. How strict to be depends on the exercise. First-species counterpoint forbids any similar motion into a perfect consonance; in later species, those that occur only between successive downbeats, with notes in between, are tolerated. In chorale-style writing, a common looser convention restricts the concern to the outer voices and allows the case where the upper voice moves by step; conventions vary between teachers and textbooks.",
   "whenToUse": "When checking the outer voices of a chorale or keyboard texture.",
   "howToApply": [
     "Look at soprano and bass at every chord change.",
-    "If both move in the same direction and land on a fifth or octave, check whether the soprano moves by step.",
-    "If it does not, change one voice: contrary motion, or a different chord position.",
-    "In inner voices the rule is looser; keep it as a preference.",
+    "If both move in the same direction and land on a fifth or octave, check which rule your style or course uses; a common one allows it only when the soprano moves by step.",
+    "If it is not allowed, change one voice: use contrary or oblique motion, or a different chord position.",
+    "In four-part style, treat inner-voice cases as less serious; in strict two-part counterpoint avoid them altogether.",
     "Accept a hidden octave when the texture clearly calls for it (a climax, a unison)."
   ],
   "impact": "Cleaner outer voices, where the ear is most sensitive.",
@@ -62,9 +62,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"First-Species Counterpoint\", viva.pressbooks.pub/openmusictheory/chapter/first-species-counterpoint/ (read via the Internet Archive, 2026-11-26). The chapter identifies similar motion into a fifth or octave as direct or hidden intervals and forbids it in first species because it highlights an already prominent interval.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/first-species-counterpoint/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -73,5 +81,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

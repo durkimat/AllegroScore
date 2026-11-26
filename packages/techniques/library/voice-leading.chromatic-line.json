@@ -30,7 +30,7 @@
       "title": "Chromatic ascending line in the Alto",
       "kind": "good",
       "notation": "S: E5q E5q E5q E5q\nA: G4q G#4q A4q Bb4q\nT: C4q B3q C4q C4q\nB: C3q E3q A2q C3q",
-      "commentary": "The Alto voice ascends chromatically (G4 - G#4 - A4 - Bb4) across four beats, reinterpreting the harmony from C major (I) to E/G# (V6/vi) to A minor (vi) and C7 (V7/IV). All voices move smoothly without parallel fifths or octaves.",
+      "commentary": "The Alto voice ascends chromatically (G4 - G#4 - A4 - Bb4) across four beats, reinterpreting the harmony from C major (I) to E major in root position (V/vi) to A minor (vi) and C7 (V7/IV). All voices move smoothly without parallel fifths or octaves.",
       "detects": [
         "chord:I",
         "chord:vi"

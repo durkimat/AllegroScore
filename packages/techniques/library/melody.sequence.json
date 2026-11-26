@@ -4,15 +4,15 @@
   "name": "Melodic sequence",
   "category": "melody",
   "summary": "A composition technique where a short melodic motif is immediately repeated at higher or lower pitch levels, driving harmonic momentum and directional travel.",
-  "description": "A melodic sequence takes an initial musical phrase (the pattern) and transposes it step-by-step upward or downward, establishing a strong sense of continuity and trajectory. Most commonly, the supporting harmony transposes in tandem, such as following a circle-of-fifths progression. Diatonic sequences remain within the host key, while chromatic or modulating sequences push toward new tonal centers. Because the listener quickly grasps the recurring motif, sequences serve as ideal engines for transitional passages, thematic developments, and climactic builds.",
+  "description": "A melodic sequence repeats a pattern at a different pitch level, moving consistently up or down by a chosen interval, which gives a strong sense of direction. The harmony often moves with it, for example around the circle of fifths. A diatonic (tonal) sequence moves each note by scale degree and stays in the key, so some interval qualities change. A chromatic (real) sequence keeps the exact intervals and tends to lead away from the key. The two can be mixed: altering the last step or steps of a diatonic sequence is a way to modulate. Sequences are common in transitions, developments and build-ups.",
   "whenToUse": "Use a sequence during developmental sections, modulations, or transitional build-ups to generate momentum and purposeful movement. Avoid overextending sequences past three or four repetitions, as excessive repetition can make the structure feel mechanical.",
   "howToApply": [
     "Craft a concise, recognizable melodic motif (typically 1 to 2 beats or bars in length) in the lead voice.",
-    "Choose a transposition interval pattern, such as descending by step or moving around the circle of fifths.",
+    "Decide the direction, the interval between statements, the number of statements, and whether the transposition is diatonic or chromatic.",
     "Harmonize the initial motif using standard counterpoint and voice leading.",
     "Transpose both the melody and its supporting harmony to the next sequential pitch level.",
-    "Maintain consistent voice-leading intervals between iterations to avoid parallel fifths and octaves.",
-    "Break the sequence after 2-4 iterations by leading into a clear cadential formula."
+    "Keep the voice leading consistent between statements, and check the joins as well as the pattern itself for parallel fifths and octaves.",
+    "Break the sequence, often after two to four statements, by leading into a cadence or free material."
   ],
   "impact": "Gives the listener a strong feeling of purposeful direction, expectation, and momentum as the familiar pattern unfolds predictably across new pitch levels.",
   "constraints": [
@@ -37,7 +37,7 @@
       "title": "Parallel Sequence with Voice-Leading Errors",
       "kind": "bad",
       "notation": "S: E5q F5q D5q E5q C5q D5q B4q C5q\nA: C5q D5q B4q C5q A4q B4q G4q A4q\nT: G4q A4q F4q G4q E4q F4q D4q E4q\nB: C4q D4q B3q C4q A3q B3q G3q A3q",
-      "commentary": "Transposing all four voices in parallel motion creates severe parallel octaves between the Bass and Soprano (C4-E5 to D4-F5) and parallel fifths between the Bass and Tenor (C4-G4 to D4-A4).",
+      "commentary": "Transposing all four voices in parallel motion creates severe parallel octaves between the Bass and Alto (C4-C5 to D4-D5) and parallel fifths between the Bass and Tenor (C4-G4 to D4-A4).",
       "key": "C major"
     }
   ],
@@ -70,9 +70,16 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, Music Composition & Theory (CC BY 4.0), chapter 34, The Sequence, PDF pages 277-279 (2026-11-26). The section treats a sequence as repetition with transposition and distinguishes diatonic, chromatic and modulating types by interval, direction and number of steps.",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -81,7 +88,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Sequential repetition engages the brain's pattern-recognition mechanisms, allowing the listener to anticipate the next harmonic step and experience a satisfying sense of logical motion.",
     "emotions": [

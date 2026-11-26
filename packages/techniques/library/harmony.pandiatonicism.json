@@ -4,14 +4,14 @@
   "name": "Pandiatonicism",
   "category": "harmony",
   "summary": "Using all the notes of one diatonic scale freely, without the usual rules of chord function.",
-  "description": "Pandiatonic writing keeps to the seven notes of a single key but treats them as equal, with no leading-tone pull and no required chord progressions. Chords can be made of any combination of the scale notes, and parts move freely among them. The result is bright, clean and open, as in Copland and Stravinsky. A clear tonic and a steady rhythm keep it grounded.",
+  "description": "Pandiatonic music uses the notes of a diatonic collection without trying to make any one pitch sound like the centre. In that sense it is neither tonal nor modal: there is no required functional progression and no leading-tone pull towards a tonic. Chords and lines can combine the collection's notes freely. Stravinsky wrote such passages, for example in the opening of Petrushka. (The word is sometimes used more loosely for free diatonic writing that still has a centre; the stricter sense is followed here.)",
   "whenToUse": "For a bright, open, American-sounding or neoclassical texture.",
   "howToApply": [
     "Choose a key and use only its notes.",
     "Build chords from any combination of the scale tones.",
-    "Keep a clear tonic by repetition and a steady bass.",
+    "Avoid making any one pitch sound like home: do not rely on cadences, a tonic drone or repeated emphasis on one note. (If you want a centre, the result is closer to modal or free diatonic writing.)",
     "Let the parts move stepwise and in contrary motion.",
-    "End on an open chord of the key."
+    "End without a conventional tonal or modal cadence."
   ],
   "impact": "Bright, open clarity.",
   "constraints": [
@@ -49,9 +49,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Collections\", viva.pressbooks.pub/openmusictheory/chapter/collections/ (read via the Internet Archive, 2026-11-26). A short section of the chapter defines pandiatonic music as using a diatonic collection without establishing a pitch centre and cites passages by Stravinsky.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/collections/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -60,5 +68,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

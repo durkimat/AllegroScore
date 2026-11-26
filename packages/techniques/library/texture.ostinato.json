@@ -4,12 +4,12 @@
   "name": "Ostinato",
   "category": "texture",
   "summary": "An ostinato is a persistently repeated musical phrase or rhythmic pattern played in one voice while higher or surrounding voices change around it.",
-  "description": "An ostinato provides a structural anchor and rhythmic pulse by endlessly repeating a short motif, typically in the bass or lower inner voice. While the ostinato remains constant, changing upper harmonies create dynamic recontextualizations of the same repeated notes. This technique originated in early polyphony and baroque ground-bass forms like the chaconne, and it remains a core device in romantic symphonic works, film scoring, and modern popular music. By balancing repetition with upper-voice motion, composers build relentless momentum or hypnotic stasis.",
+  "description": "An ostinato provides a structural anchor and rhythmic pulse by persistently repeating a musical idea, pitched or purely rhythmic, one bar or several long. It can be in any voice, including percussion. Against a constant ostinato, changes in the other parts can recast the same repeated notes. A ground bass is the particular case of an ostinato in the bass that repeats through a section or work; the Baroque chaconne and passacaglia, both in triple metre, are types of ground bass. Every ground bass is an ostinato, but not every ostinato is a ground bass. If the length of an ostinato does not fit the metre, its repetitions pull against the beat (a grouping dissonance). The device is also common in later orchestral music, film scoring and popular music. By balancing repetition with upper-voice motion, composers build relentless momentum or hypnotic stasis.",
   "whenToUse": "Use an ostinato when you need to establish a driving rhythmic pulse, create cumulative emotional tension, or unify a section with shifting upper harmonies over a stable foundation.",
   "howToApply": [
     "Design a short, memorable 1-bar or 2-bar melodic or rhythmic figure to serve as the repeated pattern.",
     "Assign the ostinato pattern to a foundational voice, most commonly the bass or tenor line.",
-    "Compose upper-voice chord progressions that harmonally recontextualize the fixed notes of the ostinato.",
+    "Compose upper-voice chord progressions that harmonically recontextualize the fixed notes of the ostinato.",
     "Ensure smooth voice leading in upper parts to avoid parallel fifths or octaves against the moving ostinato.",
     "Vary the texture, instrumentation, or dynamic intensity over time to keep the persistent repetition engaging."
   ],
@@ -29,7 +29,7 @@
       "title": "Clean Bass Ostinato with Changing Upper Harmony",
       "kind": "good",
       "notation": "S: C5h D5h D5h E5h\nA: G4h A4h B4h C5h\nT: E4h F4h F4h E4h\nB: C3q G3q C3q G3q C3q G3q C3q G3q",
-      "commentary": "The bass maintains a strict 1-bar ostinato pattern (C3-G3 repeated), creating continuous rhythmic drive. The upper voices move smoothly through harmonies (I - ii - V7 - I) without creating voice-crossing or parallel fifths.",
+      "commentary": "The bass maintains a strict two-beat ostinato (C3-G3, twice in each 4/4 bar), creating continuous rhythmic drive. The upper voices move smoothly through harmonies (I - ii - V7 - I) without creating voice-crossing or parallel fifths.",
       "detects": [
         "chord:I",
         "chord:ii",
@@ -73,9 +73,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Ground Bass\", viva.pressbooks.pub/openmusictheory/chapter/ground-bass/ (read via the Internet Archive, 2026-11-26). The chapter defines ostinato as any long-repeated pattern in one voice and distinguishes it from ground bass, chaconne and passacaglia.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/ground-bass/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -84,7 +92,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "The unchanging bass motif provides a predictable frame of reference, allowing changes in consonance and dissonance in the upper voices to register heightened structural tension and resolution.",
     "emotions": [

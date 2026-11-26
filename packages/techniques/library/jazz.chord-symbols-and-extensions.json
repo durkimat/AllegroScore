@@ -4,13 +4,13 @@
   "name": "Jazz chord symbols and extensions",
   "category": "harmony",
   "summary": "Naming chords by letter and quality (Cmaj7, Dm7, G7, G7b9) and adding extensions: ninths, elevenths, thirteenths.",
-  "description": "Jazz harmony is written with chord symbols: a letter for the root and a code for the quality (maj7, m7, 7, dim7, m7b5) plus extensions (9, 11, 13) and alterations (b9, #9, #11, b13), and added or suspended notes (add9, sus4). A symbol tells the player which notes to use and leaves the exact voicing to them. Seventh chords are the basic building block; extensions give colour. Chord symbols and roman numerals describe the same harmony in two ways.",
+  "description": "Lead-sheet chord symbols give a root, quality, any extensions or alterations and, after a slash, a bass note other than the root (which need not belong to the chord). By default the triad is major, a bare 7 is a minor seventh (so C7 is a dominant seventh), and ninths and thirteenths are major and elevenths perfect. A 9, 11 or 13 implies the seventh and the extensions beneath it, whereas add9 adds a note without a seventh. A sharp or flat before an extension raises or lowers it a half step from the default, whatever the written note turns out to be. Sus replaces the third, with a perfect fourth unless sus2 is written. Symbols name actual pitches without reference to a key, unlike Roman numerals, and leave much of the voicing to the player. Spellings vary, so be consistent.",
   "whenToUse": "To write or read lead-sheet harmony and to describe chord colours.",
   "howToApply": [
     "Choose the root and the quality (major seventh, minor seventh, dominant seventh).",
     "Add extensions for colour (9, 11, 13) where the melody allows.",
-    "Add alterations on dominants for tension (b9, #9, #11, b13).",
-    "Omit notes that clash with the melody.",
+    "Add alterations (b9, #9, #11, b13) for tension, especially on dominants, writing the 7 first and often putting alterations in parentheses.",
+    "Players may omit chord members, often the fifth; avoid extensions that clash with the melody.",
     "Write the symbol above the stave at the chord change."
   ],
   "impact": "A compact, flexible way to name harmony.",
@@ -51,9 +51,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Chord Symbols\", viva.pressbooks.pub/openmusictheory/chapter/chord-symbols/ (read via the Internet Archive, 2026-11-26). The chapter sets out default qualities, how extensions imply lower ones, add and sus notation, alterations, slash bass notes and the contrast with Roman numerals.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chord-symbols/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -62,5 +70,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

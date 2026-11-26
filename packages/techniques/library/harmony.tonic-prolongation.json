@@ -4,13 +4,13 @@
   "name": "Prolonging the tonic",
   "category": "harmony",
   "summary": "Tonic prolongation expands the primary key area over several beats using passing or neighboring inverted chords before advancing the harmonic progression.",
-  "description": "Prolonging the tonic establishes a firm sense of key center at the start of a phrase or section without sounding static. Rather than repeating a root-position tonic chord, composers insert first-inversion passing or neighbor chords such as V6 or IV6 between tonic iterations (e.g., I - V6 - I6). Smooth, stepwise voice leading in the outer voices creates linear motion while keeping the underlying harmony grounded in the tonic function. This technique provides momentum and harmonic breadth before moving toward pre-dominant and dominant harmonies.",
+  "description": "Prolonging the tonic keeps its influence over several chords, typically to establish the key at the start of a phrase. The commonest way places a weaker dominant-function chord (V6 or an inverted V7) between two tonic chords, which are I or I6. The bass decides the choice: 1-7-1 takes V6 or V6/5 (I-V6-I); 1-2-3 or 1-2-1 takes V4/3 (I-V4/3-I6, or less often back to I); and 1-4-3 takes V4/2 (I-V4/2-I6). Because active notes resolve normally, V6 does not lead to I6 in these patterns. The vii°6 and vii°7 chords can replace the dominant chords, and IV6 can also prolong the tonic, as in I-IV6-I6. The tonic sounds primary because it falls on stronger beats and appears in root position at least once.",
   "whenToUse": "Use tonic prolongation at the beginning of a musical phrase to solidify the key center before introducing structural harmonic movement. It is ideal for opening themes, expository sections, or broad classical phrases.",
   "howToApply": [
     "Begin on a root-position tonic chord (I) on a strong beat.",
-    "Move the bass line by step, either rising to the third (E in C major) or falling to a neighbor note.",
-    "Insert a weaker inverted chord such as V6 or IV6 on the intermediary beat.",
-    "Arrive at the first-inversion tonic (I6) or return to root position (I) to complete the prolongation expansion.",
+    "Choose a bass line: down a step to the seventh degree and back, up through the second to the third (or back to the first), or up to the fourth and down to the third.",
+    "Match the middle chord to the bass: V6 or V6/5 on the seventh degree, V4/3 on the second, V4/2 on the fourth; IV6 or vii° chords are alternatives.",
+    "Resolve active notes normally and finish on I or I6 as the bass requires (V4/2 goes to I6; V6 goes back to I).",
     "Ensure the soprano moves in contrary or smooth scalar motion against the bass to prevent parallel perfect intervals."
   ],
   "impact": "It creates a sense of spatial expansiveness and stability while maintaining linear forward motion, allowing the listener to absorb the key signature comfortably.",
@@ -29,7 +29,7 @@
       "title": "Staying on the tonic: I - V - I6 - I",
       "kind": "good",
       "notation": "S: E5h D5h E5h G5h\nA: G4h G4h G4h G4h\nT: C4h B3h C4h E4h\nB: C3h G2h E3h C3h",
-      "commentary": "The harmony leaves the tonic for a passing dominant and returns through a first-inversion tonic, so the key is established without going anywhere; the soprano ends on the fifth to avoid parallel octaves with the bass.",
+      "commentary": "The harmony leaves the tonic for a root-position dominant and returns through a first-inversion tonic, so the key is established without going anywhere; the soprano ends on the fifth to avoid parallel octaves with the bass.",
       "detects": [
         "chord:I6"
       ]
@@ -77,9 +77,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Prolonging Tonic at Phrase Beginnings with V⁶ and Inverted V⁷s\", viva.pressbooks.pub/openmusictheory/chapter/inverted-v7s/ (read via the Internet Archive, 2026-11-26). The chapter shows tonic prolonged by V6 or inverted V7 chords between I or I6, with the matching bass patterns and normal resolution of the dominant's active notes.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/inverted-v7s/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -88,7 +96,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Linear passing motions over functional harmonies generate subtle tension and release while preserving the central key area.",
     "emotions": [

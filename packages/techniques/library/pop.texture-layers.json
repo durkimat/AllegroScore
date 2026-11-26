@@ -3,12 +3,12 @@
   "version": 1,
   "name": "Pop texture: the layers of an arrangement",
   "category": "texture",
-  "summary": "A pop arrangement has layers: the beat, the bass, the melody, the harmony and a novelty layer.",
-  "description": "A pop texture is built from layers. The explicit beat layer (drums, claps), the functional bass layer (bass line, lower harmony), the melodic layer (the lead, the vocal), the harmonic filler layer (pads, rhythm guitar, piano chords), and a novelty layer (a hook or a sound that appears occasionally). Entering and removing layers shapes a song from verse to chorus. A choir can take any layer.",
+  "summary": "A pop arrangement can be heard as functional layers: the beat, the bass, the melody, harmonic filler and sometimes a novelty layer.",
+  "description": "A pop texture can be described by what each part does (functional layers; Allan Moore named four, and Megan Lavengood added the novelty layer). The explicit beat layer, mostly percussion, makes the pulse and metre clear, usually with regular, repeating patterns. The functional bass layer gives the harmonic foundation from the bass register, most often with chord roots on the first beat of each chord change. The melodic layer carries the main line, usually a voice, sometimes joined or replaced by instruments, often with bright tone colour. The harmonic filler layer thickens the sound and fills in the harmony, typically with guitars, keyboards or synths, though horns, strings or a choir can do it too, depending on style. The novelty layer plays off the melody with interjections or call-and-response, usually in a tone colour that stands out; it is the least essential. A layer may be one instrument or several, one instrument can change or share roles, and some songs or genres leave a layer out. Bringing layers in and out helps shape the form of a song.",
   "whenToUse": "To arrange a pop song or to plan build and release in a song.",
   "howToApply": [
-    "List the five layers.",
-    "Assign each to instruments or voices.",
+    "Decide which of the five layers the song needs; not all of them are compulsory.",
+    "Assign each to instruments or voices by the job they will do, which may change between sections.",
     "Start thin (beat and bass) and add layers for the chorus.",
     "Strip layers back for a breakdown.",
     "Add the novelty layer sparingly."
@@ -48,9 +48,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Texture in Pop Music\", viva.pressbooks.pub/openmusictheory/chapter/texture-in-pop-music/ (read via the Internet Archive, 2026-11-26). The chapter defines the five functional layers and notes that they may combine instruments, be absent, and enter or leave with the form.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/texture-in-pop-music/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -59,5 +67,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

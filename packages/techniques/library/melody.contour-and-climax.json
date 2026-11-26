@@ -4,13 +4,13 @@
   "name": "Melodic contour and the climax note",
   "category": "melody",
   "summary": "Shaping a melody so it has a direction and a single highest point where the energy peaks.",
-  "description": "Good melodies have a shape: a rise, a high point, and a fall. The highest note (the climax) usually appears once, late in the phrase, on a strong beat, and is approached by a leap or a build and left by step. Shapes that wander without a peak, or that peak early and fade, feel aimless. A long piece has a hierarchy of climaxes: each phrase has one and the whole piece has a highest one.",
+  "description": "Good melodies have a shape, very often an arch: a rise to a high point and a fall, with mostly stepwise motion and a few leaps. A strong guideline, strict in species counterpoint, is that the highest note (the climax) appears only once. Placing it past the middle of the phrase is common. It is often made prominent by length, metrical position or the way it is approached; after a large leap up to it, turn back downward by step. A longer line may also have lesser, local high points below the main one. Shapes with no clear peak tend to wander. Across a whole piece, composers often save the highest or strongest climax for later on. Real melodies include other shapes, so treat these as guidelines.",
   "whenToUse": "When a melody has no direction, or when planning the shape of a piece or section.",
   "howToApply": [
-    "Decide where the highest point of the phrase falls (about two-thirds through is common).",
+    "Decide where the highest point of the phrase falls (past the middle, about two-thirds through, is common).",
     "Build toward it with a rising line, a leap, or longer notes.",
-    "Use the highest note only once in the phrase, on a strong beat.",
-    "Come down by step after the peak so the phrase settles.",
+    "Use the highest note only once in the phrase, and make it prominent, for example on a strong beat or with a longer value.",
+    "Come down mainly by step after the peak, especially if it was reached by a large leap.",
     "Plan the whole piece so its biggest climax is higher or stronger than the others."
   ],
   "impact": "Direction and release: a melody that seems to go somewhere.",
@@ -64,9 +64,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Introduction to Species Counterpoint\", viva.pressbooks.pub/openmusictheory/chapter/species-counterpoint/ (read via the Internet Archive, 2026-11-26). The chapter asks for a single climax, usually heard once, in a mostly stepwise line with a clear shape, and describes the common tendency of melodies to arch up and back down.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/species-counterpoint/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -75,5 +83,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

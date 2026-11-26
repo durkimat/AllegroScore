@@ -3,14 +3,14 @@
   "version": 1,
   "name": "Fragmentation",
   "category": "melody",
-  "summary": "Breaking a theme into smaller pieces and repeating them, usually to build energy.",
-  "description": "Fragmentation takes the first or last few notes of a theme and uses them alone, often passed between voices or repeated at different pitches. Because the pieces are shorter than the original, they come faster and the music accelerates without changing tempo. It is the standard way a classical development section creates tension and the typical second half of a sentence.",
+  "summary": "Continuing with units shorter than those heard before, often small pieces of a theme, usually to build energy.",
+  "description": "Fragmentation means making the grouping units shorter than those already established: if the ideas were two bars long, the music now proceeds in one-bar or shorter units. The term describes length only. The fragments are often cut from the theme and repeated or passed between voices, but they need not come from it. Because ideas now succeed one another more quickly, the music feels more pressed without a change of tempo. It is the clearest sign of the continuation in a classical sentence, where it often appears with faster note values, sequences and quicker chord changes, though not every continuation fragments. It is also a common tool in development passages.",
   "whenToUse": "In a development, a build-up, or the second half of a phrase that needs to tighten.",
   "howToApply": [
-    "Choose the part of the theme that is most characteristic (usually the first two or three notes).",
+    "Note how long the previous units are, then choose a shorter one, often a characteristic part of the theme.",
     "Repeat it alone, then shorten further if needed.",
     "Pass it between voices or move it through a sequence.",
-    "Let the harmony change faster as the fragments shorten.",
+    "Consider letting the harmony change faster as the units shorten.",
     "End the passage with a cadence or a long note that releases the tension."
   ],
   "impact": "Urgency: the music seems to compress.",
@@ -61,9 +61,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"The Phrase, Archetypes, and Unique Forms\", viva.pressbooks.pub/openmusictheory/chapter/phrase-archetypes-unique-forms/ (read via the Internet Archive, 2026-11-26). The chapter defines fragmentation as shortening the unit size, lists it among the traits of a sentence's continuation, and notes that not every continuation has it.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/phrase-archetypes-unique-forms/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -72,5 +80,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

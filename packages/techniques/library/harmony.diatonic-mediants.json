@@ -4,14 +4,14 @@
   "name": "Diatonic mediants",
   "category": "harmony",
   "summary": "Moving between chords a third apart that both belong to the key (I to iii, I to vi).",
-  "description": "A diatonic mediant move goes up or down a third to another chord of the same key. I to vi, I to iii and IV to ii share two notes, so the change is smooth. These are the gentlest of the third relations (the chromatic and doubly chromatic mediants are more striking). They are common in pop and folk harmony and in classical music as substitutes for the tonic.",
+  "description": "A diatonic mediant relationship links two major or minor triads of the same key whose roots are a third apart, such as C and A minor or C and E minor. The two chords share two notes and one is major while the other is minor (pairs involving the diminished triad do not fit this pattern). These are the closest of the third relations; chromatic mediants (one common note, same quality) and doubly chromatic ones (no common note, opposite quality) sound more remote. In common-practice music vi can link the tonic to a stronger predominant, while iii is rare, is not simply a substitute for I6, and typically follows I, in root position, under a descending seventh degree before a predominant.",
   "whenToUse": "To change colour gently without leaving the key.",
   "howToApply": [
     "Choose two chords a third apart in the key.",
     "Keep the two common notes in the same voices.",
-    "Move the other voice by step.",
-    "Use them as substitutes for the tonic or as links in a sequence.",
-    "Resolve to a dominant or a predominant afterwards."
+    "In the upper voices, move the remaining note by step; a root-position bass will usually leap to the new root.",
+    "In popular and later styles, try them as gentle changes of colour near the tonic; in common-practice writing do not treat iii as a stand-in for I6.",
+    "In common-practice writing, continue to a stronger predominant or to the dominant."
   ],
   "impact": "A smooth, gentle change of colour.",
   "constraints": [
@@ -49,9 +49,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Mediants\", viva.pressbooks.pub/openmusictheory/chapter/mediants/ (read via the Internet Archive, 2026-11-26). The chapter defines diatonic mediants as third-related triads within one key that share two notes and differ in quality, and contrasts them with chromatic and doubly chromatic mediants.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/mediants/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -60,5 +68,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

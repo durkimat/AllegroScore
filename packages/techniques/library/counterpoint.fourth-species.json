@@ -4,14 +4,16 @@
   "name": "Fourth species counterpoint (syncopation and suspension)",
   "category": "counterpoint",
   "summary": "Tying a note across the barline so it becomes a dissonance against the new note, then resolving it down by step.",
-  "description": "In fourth species the added line is shifted half a bar and each note is tied over the barline. When the given line moves, the tied note may become a dissonance, which must resolve down by step on the weak half of the bar. A chain of these gives the 4-3, 7-6 and 9-8 suspensions. If the tied note is still consonant, there is no dissonance and the line simply continues. This is the most expressive species and the direct ancestor of the suspensions in common-practice harmony.",
+  "description": "In fourth species the added line is shifted half a bar and each note is tied over the barline. The note is prepared as a consonance on the weak half of a bar. When the given line moves, the tied note may become a dissonance on the strong beat, which must resolve down by step to a consonance on the weak half. Above the given line the usual dissonant suspensions are 7-6, 4-3 and 9-8; below it the main one is 2-3. The 7-6 and 4-3 (above) and 2-3 (below) are especially useful because they resolve to imperfect consonances. If the tied note is still consonant, there is no dissonance and the line is free to step or leap on. This is the most expressive species and the direct ancestor of the suspensions in common-practice harmony.",
   "whenToUse": "To write or check suspensions, or to give a line tension against a slow moving part.",
   "howToApply": [
     "Start with a half rest, then a note on the weak half of the bar.",
-    "Tie it across the barline to the next bar.",
-    "If the tie creates a dissonance, resolve it down by step on the next beat.",
-    "If it does not, move on by step; you can break the tie and fill in.",
-    "End with a suspension into an octave or a cadence and avoid ending on a dissonance."
+    "Make that weak-beat note consonant, and tie it across the barline; look for dissonant suspensions wherever possible.",
+    "If the tie creates a dissonance, resolve it down by step on the next weak beat.",
+    "If the tie stays consonant, you may continue by step or leap; an occasional upward leap keeps the line from sinking too low.",
+    "Avoid runs that put fifths or octaves on successive weak beats, such as two 9-8 suspensions in a row.",
+    "Only if no tie works, drop the ties briefly and follow second-species rules for a bar or two.",
+    "Use a given line that ends 2-1. In the bar before the last, suspend the tonic and resolve it to the leading tone (7-6 above, 2-3 below), then end on a whole-note tonic."
   ],
   "impact": "Tension and release: a dissonance that is held, then gives way.",
   "constraints": [
@@ -33,7 +35,7 @@
       "title": "A chain of 4-3 suspensions",
       "kind": "good",
       "notation": "S: Rh A4h~ A4h G4h~ G4h F4h\nB: D3w E3w D3w",
-      "commentary": "The tied A is a fourth over E (a 4-3 suspension) and resolves to G; the same happens again over D.",
+      "commentary": "The tied A is a fourth (plus an octave) over E, a 4-3 suspension, and resolves to G; the same happens again over D. This is an extract showing the chain, not a complete exercise with its final cadence.",
       "key": "D minor"
     }
   ],
@@ -67,9 +69,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Fourth-Species Counterpoint\", viva.pressbooks.pub/openmusictheory/chapter/fourth-species-counterpoint/ (read via the Internet Archive, 2026-11-26). The chapter sets out preparation, suspension and resolution, the suspension types above and below, breaking species, and the required final cadence.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/fourth-species-counterpoint/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -78,5 +88,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

@@ -4,10 +4,10 @@
   "name": "Triplet figures",
   "category": "rhythm",
   "summary": "Three notes in the time of two, used for a rolling, flowing or lilting feel inside a duple beat.",
-  "description": "A triplet fits three equal notes into the space of two of the same kind (three eighths in the time of two). It gives a rolling quality that duple eighths do not. In a sample of 128 19th-century songs about 13% of bars contained a tuplet, and 7% of all notes were part of one; in the pieces Prof wrote there were none at all. Triplets are common in vocal lines (a lilting turn on one word), in a bass or inner part (a rolling figure), and at cadences. A single triplet group in a line is enough to change its character.",
+  "description": "A triplet fits three equal notes into the time normally divided in two, borrowing a three-part division into simple meter. It most often divides one beat, but can also divide a smaller unit (three sixteenths in the time of an eighth) or span several beats (three quarter notes in the time of a half note). It is written with a 3. The matching device in compound meter is the duplet. It gives a rolling quality that duple eighths do not. In a sample of 128 19th-century songs about 13% of bars contained a tuplet, and 7% of all notes were part of one; in the pieces Prof wrote there were none at all. Triplets are common in vocal lines (a lilting turn on one word), in a bass or inner part (a rolling figure), and at cadences. A single triplet group in a line is enough to change its character.",
   "whenToUse": "To add flow or lilt to a line, to ornament a long note, or to set a different pulse against duple parts.",
   "howToApply": [
-    "Choose one beat to carry the triplet and write three equal notes in it.",
+    "Choose the span to carry the triplet (most often one beat) and write three equal notes in it.",
     "Use stepwise or arpeggio motion inside the group so it sounds like one gesture.",
     "Land on a chord note on the first note of the group.",
     "Return to duple notes after the group so the triplet stands out.",
@@ -64,9 +64,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Other Rhythmic Essentials\", viva.pressbooks.pub/openmusictheory/chapter/other-rhythmic-essentials/ (read via the Internet Archive, 2026-11-26). The chapter defines the triplet as a three-part division in simple meter that can occur at beat, subdivision or multi-beat level, and contrasts it with the duplet.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/other-rhythmic-essentials/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -75,5 +83,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

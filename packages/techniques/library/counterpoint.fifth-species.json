@@ -4,13 +4,13 @@
   "name": "Fifth species (florid) counterpoint",
   "category": "counterpoint",
   "summary": "A free line that mixes note values from the earlier species, with a clear rhythmic shape.",
-  "description": "Florid counterpoint combines half notes, quarters, eighths, ties and suspensions in one line. The rules stay the same: consonance on strong beats, stepwise dissonances, no parallel perfects. The skill is rhythmic: the line should have a recognisable pattern (long-short groups, a moment of eighths for climax), not a random mix. It is the closest exercise to real contrapuntal writing.",
+  "description": "Florid counterpoint combines half notes, quarters, eighths, ties and suspensions in one line. The rules of the earlier species carry over: downbeats are consonant except for properly prepared and resolved suspensions, other dissonances follow the passing and neighbour figures already learned, and parallel perfect intervals stay forbidden. Suspensions may now be decorated before they resolve, for example with an anticipation of the resolution, and eighth notes appear for the first time. It begins on a perfect consonance and ends with the usual stepwise two-part cadence. The skill is also rhythmic: the line should have a recognisable pattern (long-short groups, a moment of eighths for climax), not a random mix. It is the closest exercise to real contrapuntal writing.",
   "whenToUse": "To write a free melodic line against a given line that sounds composed.",
   "howToApply": [
     "Choose a rhythmic character for each bar (long, then moving).",
-    "Use eighths only in stepwise pairs on weak beats.",
-    "Keep consonances on strong beats and approach dissonances by step.",
-    "Plan a high point and a cadence with a suspension if possible.",
+    "Use eighths only in pairs that fill the second or fourth quarter of the bar, as passing notes or as part of a decorated suspension.",
+    "Keep strong beats consonant unless the note is a suspension: prepare it as a consonance, tie it, and resolve it down by step.",
+    "Begin on a perfect consonance, plan a high point, and finish with the stepwise cadence (7-1 against 2-1), ideally with a suspension.",
     "Check every bar for parallel fifths and octaves between successive downbeats."
   ],
   "impact": "Fluidity and character: counterpoint that sounds like music, not an exercise.",
@@ -28,8 +28,8 @@
     {
       "title": "A mixed-rhythm line over the given line",
       "kind": "good",
-      "notation": "S: A4h F4q G4q A4q C5q D5e C5e A4q E5h D5q C#5q D5w\nB: D3w F3w E3w D3w",
-      "commentary": "Halves, quarters and a pair of eighths in one line, ending on an octave from the leading tone.",
+      "notation": "S: D4q E4q F4q D4q A3q B3e C4e D4h~ D4h C#4h D4w\nB: D3w F3w E3w D3w",
+      "commentary": "Quarters, a pair of passing eighths on the second beat, and a tie. The D prepared over F becomes a seventh over E, resolves down to C sharp (7-6), and the leading tone steps up to the final octave.",
       "key": "D minor"
     }
   ],
@@ -61,9 +61,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Fifth-Species Counterpoint\", viva.pressbooks.pub/openmusictheory/chapter/fifth-species-counterpoint/ (read via the Internet Archive, 2026-11-26). The chapter says florid writing combines the earlier species, adds decorated suspensions and paired eighth notes on the second or fourth quarter, and ends with the standard two-part cadence.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/fifth-species-counterpoint/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -72,5 +80,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

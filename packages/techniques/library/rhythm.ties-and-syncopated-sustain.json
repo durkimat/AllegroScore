@@ -9,9 +9,9 @@
   "howToApply": [
     "Pick the note that should sound over the beat or barline and write it as two notes of the same pitch joined by a tie.",
     "Tie across the strong beat in one part while other parts mark it, so the pulse stays audible.",
-    "Use a tie over the barline into a note that is a consonance or a suspension that then resolves.",
+    "When tying over the barline, make the held note either a consonance, or a suspension: consonant when first struck, dissonant when the others move on the strong beat, then resolving down by step.",
     "Do not tie in every part at once: the pulse disappears.",
-    "Make sure the tied note is a chord note at the point where it is struck again."
+    "At the moment the beat arrives, check the held note against the new harmony; the tied portion is not struck again."
   ],
   "impact": "Flow and lift: lines seem to float across the bar instead of stepping on each beat.",
   "constraints": [
@@ -63,9 +63,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Fourth-Species Counterpoint\", viva.pressbooks.pub/openmusictheory/chapter/fourth-species-counterpoint/ (read via the Internet Archive, 2026-11-26). The chapter works with notes tied over the barline, either as consonances or as prepared dissonant suspensions that resolve down by step.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/fourth-species-counterpoint/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -74,5 +82,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

@@ -4,7 +4,7 @@
   "name": "Pedal point",
   "category": "harmony",
   "summary": "A pedal point sustains or repeats a single pitch in the bass while upper voices move through changing harmonies, building tension that releases when the harmony realigns with the bass note.",
-  "description": "A pedal point holds a foundational pitch—most commonly the dominant or tonic—in the lowest voice while the upper voices navigate a series of changing chords. As upper harmonies move away from the sustained bass note, dissonance accumulates between the upper chords and the stationary foundation. This harmonic friction creates a strong pull toward resolution, which arrives when the upper voices return to a chord consonant with the pedal. Widely used in Baroque organ music and fugal codas as well as Romantic orchestral climaxes, pedal points anchor complex linear motion within a clear tonal framework.",
+  "description": "A pedal point is a pitch held or repeated while the harmony above or around it changes, including to chords that do not contain it. It is most often in the bass and is usually named by its scale degree, with tonic and dominant pedals especially common. When the upper voices move to harmonies foreign to the pedal, the clash builds tension; it relaxes when they return to a chord that includes the pedal note. Pedals can extend a harmonic region, for instance near the end of a fugue or before an important arrival.",
   "whenToUse": "Use a pedal point during fugal codas, major section transitions, or climactic approach passages where you want to prolong a single functional harmonic region while maintaining momentum in the upper voices.",
   "howToApply": [
     "Choose a sustained bass pitch, typically scale degree 1 (tonic) or scale degree 5 (dominant).",
@@ -71,9 +71,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Embellishing Tones\", viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/ (read via the Internet Archive, 2026-11-26). The chapter briefly defines pedal tones as static notes, often in the bass, under chord changes that do not include them, labelled by scale degree.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -82,7 +90,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Holding a static bass pitch while upper voices shift creates dynamic fluctuations in consonance and dissonance, driving psychological tension until a consonant resolution arrives.",
     "emotions": [

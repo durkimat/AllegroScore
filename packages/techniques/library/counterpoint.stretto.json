@@ -4,7 +4,7 @@
   "name": "Stretto",
   "category": "counterpoint",
   "summary": "Entries of the theme that overlap, each starting before the previous one has finished.",
-  "description": "In a stretto the second voice comes in with the theme while the first is still playing it, so the entries crowd together. It raises tension, so it is used near the end of a fugue or a section. The theme must be built so that it works against itself at a short delay. The closer the entries, the more intense the passage.",
+  "description": "In a stretto the second voice comes in with the theme while the first is still playing it, so the entries crowd together. The overlapping entries may carry the whole theme or only its opening motive. Stretto is a common way to add urgency in a fugue, often toward the end of the piece or a section. Complete overlapping statements only work if the theme makes good counterpoint with itself at the chosen delay. Shortening the time between entries tends to make the passage more intense.",
   "whenToUse": "To build excitement toward a climax or the end of a fugal passage.",
   "howToApply": [
     "Check the theme against a copy of itself at a short delay (one or two beats).",
@@ -26,10 +26,10 @@
   ],
   "examples": [
     {
-      "title": "The answer enters two beats after the subject",
+      "title": "A second entry two beats after the first",
       "kind": "good",
       "notation": "S: C5q D5q E5q F5q G5h Rh\nA: Rh C4q D4q E4q F4q G4h\nB: C3h C3h G2h C3h",
-      "commentary": "The alto enters while the soprano is still playing the same theme.",
+      "commentary": "The alto enters an octave lower while the soprano is still playing the same theme. (This is an entry at the octave, not a fugal answer, which would be at the dominant.)",
       "key": "C major"
     }
   ],
@@ -62,9 +62,16 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Rubin, Music Composition & Theory (CC BY 4.0), ch. 6 \"Composing a Fugue\", section on stretto, PDF page 76 (2026-11-26). It defines stretto as overlapping entries, whole or just the opening motive, used to add urgency by shortening the gap between statements.",
+      "licence": "cc-by",
+      "use": "reference",
+      "note": "CC BY 4.0: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -73,5 +80,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

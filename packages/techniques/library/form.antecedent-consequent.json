@@ -3,17 +3,17 @@
   "version": 1,
   "name": "Question-and-answer phrases (period)",
   "category": "form",
-  "summary": "A periodic structure pairs an unresolved antecedent phrase ending on a half cadence with a resolving consequent phrase ending on an authentic cadence.",
-  "description": "The question-and-answer period is a foundational structural unit in common-practice musical form. The first phrase (antecedent) sets up melodic and harmonic expectation, intentionally leaving the harmony open on a half cadence (V). The second phrase (consequent) begins similarly to or identically with the antecedent but modifies its ending to reach a firm authentic cadence (V-I). This symmetry creates a satisfying balance of musical dynamic tension followed by conclusive resolution.",
-  "whenToUse": "Use this structure when crafting main themes, song verses, or structural melodies that need clear phrase division and thematic symmetry. It works best in classical and early romantic styles where balance and clear formal hierarchy are desired.",
+  "summary": "A period pairs an antecedent phrase ending on a weaker cadence (usually a half cadence) with a consequent phrase ending on a stronger one (usually a perfect authentic cadence).",
+  "description": "The question-and-answer period is a common phrase-level form made of two phrases. Both phrases open with a main idea and answer it with a different one. The first phrase (antecedent) typically starts on the tonic and closes less firmly, usually on V (a half cadence). The second phrase (consequent) usually begins like the antecedent, though it may begin differently, and changes its continuation so that it ends with a stronger cadence, usually a perfect authentic cadence (root-position V to I with the tonic note in the melody). What makes it a period is this weak-then-strong pair of endings: if both phrases end with the same cadence, the result is heard as a repeated phrase instead.",
+  "whenToUse": "Use this structure for main themes and other melodies that need two clearly related phrases, the second completing what the first leaves open. It is especially typical of Classical-style writing.",
   "howToApply": [
-    "Draft a 4-beat or 8-beat antecedent phrase that establishes a clear melodic profile in the tonic key.",
-    "Harmonize the end of the antecedent phrase with a half cadence (ending on V) to create an open, unresolved feeling.",
-    "Begin the consequent phrase with the same or closely parallel melodic motive as the antecedent.",
-    "Diverge in the final beats of the consequent phrase to lead toward a strong authentic cadence (V to I).",
+    "Draft an antecedent phrase (often four bars) in the tonic key, made of a basic idea and a contrasting idea.",
+    "End the antecedent with a weaker cadence, most often a half cadence on V, so that it sounds unfinished.",
+    "Begin the consequent with the same or a closely related basic idea. It is usually as long as the antecedent, or longer.",
+    "Change the second half of the consequent, slightly or completely, so that it reaches a perfect authentic cadence. If the period modulates, this usually happens in the consequent.",
     "Check voice leading across both phrases to avoid parallel fifths/octaves and improper voice crossing."
   ],
-  "impact": "The dynamic creates a narrative arc of expectation and fulfillment. The half cadence creates tension by leaving the dynamic open, while the subsequent authentic cadence satisfies the listener's expectation for tonal stability.",
+  "impact": "The pair of phrases creates expectation and fulfilment: the weaker first cadence sounds like an incomplete statement, and the stronger second cadence completes it.",
   "constraints": [
     {
       "rule": "parallel-perfects",
@@ -70,9 +70,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"The Phrase, Archetypes, and Unique Forms\", viva.pressbooks.pub/openmusictheory/chapter/phrase-archetypes-unique-forms/ (read via the Internet Archive, 2026-11-26). The chapter defines the period as an antecedent and a consequent whose cadences go from weaker to stronger, and contrasts it with the repeated phrase.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/phrase-archetypes-unique-forms/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -81,7 +89,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "The half cadence at the end of the antecedent creates an open harmonic state that heightens tension, which is subsequently resolved by the authentic cadence in major mode, boosting perceived stability and valence.",
     "emotions": [

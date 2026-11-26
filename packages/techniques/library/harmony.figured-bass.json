@@ -4,10 +4,10 @@
   "name": "Figured bass and its realisation",
   "category": "harmony",
   "summary": "A bass line with numbers under it that tell the player which intervals to add above it.",
-  "description": "In figured bass the numbers show the intervals above the bass note: 6 means a first-inversion triad, 6/4 a second-inversion triad, 7 a seventh chord. A bare bass note means a root-position triad. A keyboard player realises it by filling in the chords in a smooth, idiomatic way, and a composer can read a bass line this way too. It is the foundation of Baroque accompaniment and of Roman-numeral analysis.",
+  "description": "In figured bass, figures under a bass note show intervals to be sounded above that bass (not above the chord's root), taken from the key signature unless altered. For triads, no figure means 5/3 (root position), 6 means 6/3 (first inversion) and 6/4 means second inversion. For seventh chords, 7 is root position, 6/5 first inversion, 4/3 second and 4/2 (sometimes just 2) third. An accidental beside a figure alters that interval; an accidental on its own alters the third above the bass; a slash through a figure or a plus before it raises the note a half step. Turning the figures into chords is called realising them. The same figures are attached to Roman numerals to show inversion.",
   "whenToUse": "To read or write Baroque-style accompaniment from a bass line, or to analyse one.",
   "howToApply": [
-    "Read the bass note and its figures.",
+    "Read the bass note and its figures, applying the key signature and any accidentals, slashes or plus signs.",
     "Add the intervals above the bass in the right hand (two or three notes).",
     "Keep the upper voices smooth, with common tones where possible.",
     "Avoid parallel fifths and octaves with the bass.",
@@ -49,9 +49,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Inversion and Figured Bass\", viva.pressbooks.pub/openmusictheory/chapter/inversion-and-figured-bass/ (read via the Internet Archive, 2026-11-26). The chapter explains that figures count intervals above the bass, gives the full and abbreviated figures for triad and seventh-chord inversions, and explains altered, lone, slashed and plus-marked figures.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/inversion-and-figured-bass/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -60,5 +68,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

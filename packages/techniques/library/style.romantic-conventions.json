@@ -26,10 +26,10 @@
   ],
   "examples": [
     {
-      "title": "A long line with a colour chord",
+      "title": "A long line with a borrowed colour chord",
       "kind": "good",
-      "notation": "S: E5h G5h A5h G5h\nA: C5w C5w\nT: G4w E4w\nB: C3h B2h D3h G2h",
-      "commentary": "A lyrical rise and fall over a stepwise bass, ending on a half-cadence colour.",
+      "notation": "S: E5h A5h Ab5h G5h\nA: C5h C5h C5h C5h\nT: G4h F4h F4h E4h\nB: C3h F3h F3h C3h",
+      "commentary": "The tune rises to its high point over IV. The chord then darkens to a minor iv, borrowed from C minor: the A falls to A flat and on to G as the music settles on I.",
       "key": "C major"
     }
   ],
@@ -73,5 +73,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

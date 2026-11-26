@@ -34,7 +34,7 @@
       "title": "A busy countermelody in the alto against a slower tune",
       "kind": "good",
       "notation": "S: E5h E5h D5h C5h\nA: C5q B4q A4q G4q A4q B4q C5q G4q\nT: G3w G3h E3h\nB: C3h C3h G2h C3h",
-      "commentary": "The soprano tune moves in long notes, so the alto adds a flowing second melody that mostly moves in the opposite direction; the tenor and bass hold the harmony steady."
+      "commentary": "The soprano tune moves in long notes, so the alto adds a flowing second melody that moves while the soprano holds and, in the second bar, first rises as the soprano falls; the tenor and bass hold the harmony steady."
     },
     {
       "title": "Countermelody with Parallel Octaves",
@@ -89,7 +89,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Resolving a countermelody into a clear authentic major cadence provides positive emotional valence and harmonic stability.",
     "emotions": [

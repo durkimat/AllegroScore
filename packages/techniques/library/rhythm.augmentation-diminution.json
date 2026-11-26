@@ -4,14 +4,14 @@
   "name": "Augmentation and diminution",
   "category": "rhythm",
   "summary": "Restating a melody with all its note lengths doubled (augmentation) or halved (diminution).",
-  "description": "The same melodic contour sounds quite different when stretched or squeezed. Augmentation gives a theme a monumental, grave quality, often in the bass under a faster counterpoint. Diminution gives the theme speed and urgency and is common near a climax or in a stretto. Because the pitches are unchanged the listener recognises the tune, which makes the technique a powerful way to develop material without inventing new notes.",
+  "description": "The same melodic line sounds quite different when stretched or squeezed. In augmentation its note values are lengthened proportionally, most simply doubled; in diminution they are shortened, most simply halved. Augmentation can give a theme breadth and weight, for instance in a bass under faster counterpoint or in a canon where the following voice moves in longer values. Diminution can give it speed and urgency, for instance near a climax. Because the pitches and the proportions between the notes stay the same, the tune can still be recognised, which makes this a way to develop material without new notes.",
   "whenToUse": "When developing a motif, building toward a climax (diminution), or giving a closing statement weight (augmentation).",
   "howToApply": [
     "Choose a clear melodic shape that survives a change of speed.",
-    "For augmentation, double every note value and extend the harmony underneath to fit.",
-    "For diminution, halve every value and repeat or add material to fill the time.",
+    "For augmentation, multiply every note value by the same factor (usually two) and extend the harmony underneath to fit.",
+    "For diminution, divide every value by the same factor (usually two) and repeat or add material to fill the time.",
     "Often combine them: the original in one voice with the augmentation in another.",
-    "Check that the lengthened or shortened version still lands on chord notes at strong beats."
+    "Check that the lengthened or shortened version still works against the harmony, especially on strong beats."
   ],
   "impact": "Grandeur (augmentation) or urgency (diminution) while the listener recognises the material.",
   "constraints": [
@@ -35,8 +35,8 @@
     {
       "title": "The same motif at half speed in the bass, doubled values",
       "kind": "after",
-      "notation": "S: G5h F5h E5w\nA: C5h B4h C5w\nT: E4h D4h C4w\nB: C3h E3h G3w",
-      "commentary": "The bass line broadens the motif while the upper voices move at their own pace.",
+      "notation": "S: G5h F5h E5w\nA: C5h B4h C5w\nT: E4h D4h C4w\nB: E3h F3h G3w",
+      "commentary": "The bass takes the opening E-F-G of the motif with its note values doubled, while the upper voices move at their own pace.",
       "key": "C major"
     }
   ],

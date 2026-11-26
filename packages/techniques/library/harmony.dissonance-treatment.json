@@ -4,13 +4,13 @@
   "name": "Treating dissonance: preparation and resolution",
   "category": "harmony",
   "summary": "How to use a clash on purpose: prepare it, strike it on a strong beat, and release it by step.",
-  "description": "A dissonance is a sound that wants to move. In common-practice music a dissonance is usually prepared (the note was already there as a consonance), struck on a strong beat, and resolved, normally down by step, to a consonance. How strictly this is done depends on the style: strict in Renaissance counterpoint, freer in the Romantic period, and in later styles the dissonance may be left unresolved as colour. The decisions to make are: how sharp the clash is, whether it is prepared, how long it lasts, and where it resolves. Weak dissonances (passing and neighbour notes) pass unnoticed; strong ones (suspensions, appoggiaturas, unprepared sevenths and ninths) make the tension.",
+  "description": "A dissonance usually sounds as something that wants to move. In common-practice music most dissonances are embellishing tones in a three-note figure that begins and ends on consonances, and the types differ in how they arrive, where they fall and how they leave. Passing and neighbour notes move in by step and out by step. A suspension is held or repeated from a consonance, sounds on a stronger beat and falls by step; a retardation does the same but rises. An appoggiatura arrives by leap, usually on a strong part of the beat, and leaves by step the other way; an escape tone arrives by step and leaps away the other way, usually weakly. So not every dissonance is prepared, accented or resolved downwards. Strictness depends on style, and later music may leave dissonances unresolved as colour.",
   "whenToUse": "Whenever a passage feels too bland or too consonant, or when choosing how much tension a chord should carry.",
   "howToApply": [
     "Decide how strong the tension should be: passing note, suspension, appoggiatura, or an unprepared clash.",
-    "Prepare it: hold the note over from the previous consonant chord, if the style asks for that.",
-    "Put it on the strong beat and make it last about as long as the preparation.",
-    "Resolve it by step, usually downward, onto a consonance, while the other parts stay still.",
+    "For a suspension or retardation, prepare the note as a consonance and hold or repeat it into the new harmony.",
+    "Put suspensions on a stronger beat than their preparation and resolution; appoggiaturas also usually take the stronger position, escape tones the weaker.",
+    "In common-practice style, leave the dissonance as its type requires: suspensions down by step, retardations up, passing notes onwards in the same direction.",
     "In a later or freer style, leave the dissonance unresolved or resolve it late for colour."
   ],
   "impact": "Tension and release: the heart of expressive harmony.",
@@ -66,9 +66,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and from measurements of public-domain music (OpenScore Lieder, Bach chorales, Monteverdi madrigals; statistics only, nothing copied), then machine-checked. Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Embellishing Tones\", viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/ (read via the Internet Archive, 2026-11-26). The chapter sorts embellishing tones by how they are approached and left, covering passing and neighbour tones, appoggiaturas, escape tones, suspensions, retardations, pedals and anticipations.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -77,5 +85,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

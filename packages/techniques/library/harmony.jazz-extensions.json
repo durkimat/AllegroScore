@@ -4,14 +4,14 @@
   "name": "Chord extensions (sevenths, ninths, thirteenths)",
   "category": "harmony",
   "summary": "Chord extensions stack upper-structure intervalic additions—sevenths, ninths, and thirteenths—above basic triads to create rich harmonic color and smooth voice-leading pathways.",
-  "description": "Extended chords expand traditional triad structures by adding thirds above the fifth, incorporating the 7th, 9th, 11th, or 13th. In jazz and popular styles, these extra chord tones add emotional depth and sophistication to standard functional progressions. To prevent muddy textures, upper extensions are voiced primarily in the soprano and alto voices while leaving the bass and tenor to anchor the essential root and guide tones (3rd and 7th). Smooth resolution of extensions typically involves retaining common tones or step-wise motion into the next chord.",
+  "description": "Extended chords continue the stack of thirds past the fifth to the seventh, ninth, eleventh and thirteenth. In a chord symbol a higher extension implies those below it, although players often leave notes out. Idiomatic jazz voicing puts extensions in the higher voices, spaces low notes widely, and usually omits the fifth first; the third and seventh, which show the chord's quality, are the core, with the root in the bass (or left to a bass player). For smooth joins, one line often moves between thirds and sevenths from chord to chord, and a second between ninths and thirteenths. An eleventh needs care on major and dominant chords because it clashes with the major third. In common-practice and Romantic music, by contrast, ninths and thirteenths on the dominant are usually treated as notes that resolve: the ninth down by step, the thirteenth often down a third or held.",
   "whenToUse": "Apply chord extensions in jazz, pop, R&B, or modern screen scoring when standard triads feel static or plain. They are particularly effective on tonic major and dominant chords to smooth cadential transitions.",
   "howToApply": [
     "Establish the foundational chord framework using the bass for the root and tenor/alto for core guide tones (3rd and 7th).",
     "Select appropriate extensions (such as the 9th or 13th) that fit the underlying mode or key signature.",
     "Voice upper extensions in the soprano or alto registers to maintain clarity and transparency.",
     "Ensure adjacent upper voices (Soprano-Alto and Alto-Tenor) remain within an octave of each other to avoid wide texture gaps.",
-    "Resolve the extended notes by step-wise motion or hold them as common tones into the following harmony."
+    "Connect upper notes by common tone or small steps; in jazz an extension need not resolve as a classical dissonance would."
   ],
   "impact": "Extensions soften functional cadences and increase harmonic richness without destabilizing the tonal center. Placing dissonances higher in the register creates spatial warmth and a subtle expressive tension.",
   "constraints": [
@@ -69,9 +69,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Jazz Voicings\", viva.pressbooks.pub/openmusictheory/chapter/jazz-voicings/ (read via the Internet Archive, 2026-11-26). The chapter advises placing extensions high, omitting the fifth before other chord members, and connecting thirds, sevenths, ninths and thirteenths with minimal movement.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/jazz-voicings/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -80,7 +88,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Adding upper-structure notes increases acoustic complexity while preserving functional motion. Research shows seventh chords evoke nostalgic associations, and adding dissonant chord extensions slightly tempers valence while maintaining arousal.",
     "emotions": [

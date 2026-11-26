@@ -4,7 +4,7 @@
   "name": "Developing a motif",
   "category": "melody",
   "summary": "Expand a short musical idea into a longer, cohesive phrase through repetition, sequence, rhythmic variation, or contour inversion.",
-  "description": "Motif development transforms a brief thematic kernel into a sustained melodic line. By maintaining key intervallic relationships or rhythmic gestures while altering pitch levels or directions, the composer builds thematic unity across a phrase. This technique prevents mechanical repetition by introducing continuous subtle variation while keeping the musical material recognizable.",
+  "description": "Motif development turns a brief, recurring idea into a longer line. A motif is short, smaller than a complete musical idea. It stays recognisable while something changes: it can be transposed (including in sequence), lengthened or shortened in its note values, inverted, played backward (retrograde), moved to a different place in the bar (displacement), given altered intervals, or embellished. A motif may be mainly a pitch, rhythm or contour idea. Mixing exact and varied returns gives unity without mechanical repetition.",
   "whenToUse": "Use during phrase expansions, developmental sections, or transitions to maintain thematic coherence while driving melodic momentum.",
   "howToApply": [
     "Establish a clear initial motif of two to four notes with a distinct rhythm and contour.",
@@ -13,7 +13,7 @@
     "Invert the contour of the motif, turning ascending steps or leaps into descending ones.",
     "Connect motivic statements smoothly, ensuring voice leading avoids awkward or unvocalic leaps."
   ],
-  "impact": "Creates structural unity and narrative momentum, giving the listener a satisfying sense of logical organic growth.",
+  "impact": "Creates structural unity and a sense that the line grows from one idea.",
   "constraints": [
     {
       "rule": "melodic-leap",
@@ -62,9 +62,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Foundational Concepts for Phrase-Level Forms\", viva.pressbooks.pub/openmusictheory/chapter/foundational-concepts/ (read via the Internet Archive, 2026-11-26). The chapter defines a motive as a short recurring unit and lists its usual transformations, including lengthening, shortening, inversion, displacement, retrograde, interval changes and embellishment.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/foundational-concepts/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -73,7 +81,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Motivic repetition fosters perceptual familiarity, while variation keeps listener attention engaged without causing cognitive fatigue.",
     "emotions": [

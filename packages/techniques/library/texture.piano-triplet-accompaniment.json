@@ -4,7 +4,7 @@
   "name": "Triplet arpeggios under a duple melody",
   "category": "texture",
   "summary": "The piano rolls a broken chord in triplets while the voices sing in even notes, giving a gentle three-against-two.",
-  "description": "A classic Romantic accompaniment: the piano plays continuous triplet arpeggios (eight triplets in a 4/4 bar, or twelve in 12/8) under a melody in even notes or longer values. The voices and the piano do not line up beat by beat, so the texture shimmers. It is very common in songs and in choral works with piano. The harmony changes only with the chord, so the pattern stays simple. In a sample of real songs the keyboard started a note at a time when no singer did about 58% of the time; this is one of the main ways it does that.",
+  "description": "A classic Romantic accompaniment: the piano plays continuous triplet arpeggios (twelve triplet eighths, in four groups of three, in a 4/4 bar; 12/8 writes the same twelve eighths without triplet signs) under a melody in even notes or longer values. The voices and the piano do not line up beat by beat, so the texture shimmers. It is very common in songs and in choral works with piano. The harmony changes only with the chord, so the pattern stays simple. In a sample of real songs the keyboard started a note at a time when no singer did about 58% of the time; this is one of the main ways it does that.",
   "whenToUse": "To give a song or choral piece a flowing, rocking or sea-like accompaniment, or to make the piano independent of the voices.",
   "howToApply": [
     "Write the piano part as groups of three notes per beat, outlining the chord (low, middle, high).",
@@ -74,5 +74,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

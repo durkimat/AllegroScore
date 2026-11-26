@@ -4,14 +4,14 @@
   "name": "Neapolitan sixth",
   "category": "harmony",
   "summary": "The Neapolitan sixth is a chromatic major triad built on the lowered second scale degree in first inversion, functioning as a poignant pre-cadential chord.",
-  "description": "In a minor key, the Neapolitan chord replaces the standard diminished supertonic (ii°) with a major triad on the flattened second scale degree (Bb major in A minor). Placing the third of the chord (scale degree 4, D) in the bass puts it in first inversion (bII6) and allows smooth voice leading to the dominant. Doubling the bass degree avoids doubling chromatic alterations and keeps the voice leading clean. The characteristic expressive moment is the resolution of the lowered second degree down to the leading tone or tonic over the dominant harmonic arrival.",
-  "whenToUse": "Use the Neapolitan sixth at major cadential points in minor keys to add dramatic weight, dark color, and poignant emotional urgency before resolving to V or I64.",
+  "description": "The Neapolitan chord is a major triad on the lowered second degree (Bb major in A minor), usually in first inversion (bII6), with the fourth degree in the bass. It works like a chromatic version of ii°6 in minor or ii6 in major: a predominant, typically heading to a cadence, found in both modes but more often in minor. The bass note, the chord's third, is the usual note to double. The lowered second keeps moving down to the leading tone, often passing through the tonic note over a cadential six-four, and the lowered sixth tends to fall to the fifth. An applied vii°7 of V may come between bII6 and V. Root-position bII is less common.",
+  "whenToUse": "Use the Neapolitan sixth as a dramatic predominant, especially approaching a cadence in a minor key, before V or a cadential six-four.",
   "howToApply": [
     "Build a major triad on the lowered second scale degree (Bb-D-F in A minor).",
     "Place the third of the chord (D) in the bass to form the first inversion bII6.",
-    "Double the doubled bass note (D) in an inner voice to ensure balanced voicing and avoid parallel octaves.",
+    "Double the bass note (D, the third of the chord) in an upper voice.",
     "Place the lowered second scale degree (Bb) in an upper voice, preferably the soprano.",
-    "Resolve the lowered second degree down by step or diminished third to the dominant chord tone (G# or E)."
+    "Resolve the lowered second down to the leading tone (Bb to G#), directly as a diminished third or through the tonic note over a cadential six-four (Bb-A-G#); let the lowered sixth (F) fall to E."
   ],
   "impact": "Creates a sudden, dark chromatic shift that increases emotional tension before releasing into a strong dominant cadence.",
   "constraints": [
@@ -78,9 +78,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Neapolitan 6th (♭II⁶)\", viva.pressbooks.pub/openmusictheory/chapter/bii6/ (read via the Internet Archive, 2026-11-26). The chapter treats the Neapolitan sixth as a chromatic predominant like ii6, with the lowered second falling to the leading tone, often by way of the tonic note over a cadential six-four.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/bii6/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -89,7 +97,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Substituting a diatonic pre-cadential chord with a major chord on the flattened supertonic introduces strong chromatic contrast while maintaining cadential drive.",
     "emotions": [

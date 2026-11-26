@@ -4,11 +4,11 @@
   "name": "Modulating by sequence",
   "category": "harmony",
   "summary": "Repeating a figure at a new pitch level until the music arrives in a new key.",
-  "description": "A sequence moves a short pattern up or down by a fixed step. If each repetition is a step of a key further away, the harmony drifts and the sequence ends in a new key without a sudden pivot. Because the pattern is recognisable, the listener follows the modulation easily. It is a core baroque method of travelling from one key to another and is a good tool for development sections.",
+  "description": "A sequence repeats a short pattern at successive pitch levels, keeping the voice leading the same in each copy. A diatonic sequence adjusts interval qualities to stay in one key; adding applied dominants can colour it without leaving that key's path. A truly chromatic sequence keeps both the size and quality of the transposition, and so can quickly travel to a distant key. To modulate, the composer leaves the sequence at a suitable chord, treats it as leading into the new key and confirms that key, ideally with a cadence.",
   "whenToUse": "When moving to a related key and wanting momentum instead of a plain cadence, or in a development or middle section.",
   "howToApply": [
     "Write a short pattern of one or two beats with a clear harmonic goal.",
-    "Repeat it a step higher or lower, adjusting accidentals so it fits the new local key.",
+    "Repeat it at a fixed distance (often a step), either adjusting notes to stay in the current key (diatonic) or transposing exactly (chromatic), and voice every copy the same way.",
     "Continue for three or four steps and let the pattern lead into the new tonic.",
     "Confirm the new key with a cadence.",
     "Keep the voice-leading clean at each repetition (no parallels at the joins)."
@@ -28,8 +28,8 @@
     {
       "title": "A falling pattern that ends on the dominant of the new key",
       "kind": "good",
-      "notation": "S: E5q D5q C5q B4q D5q C5q B4q A4q C5q B4q A4q G#4q\nA: G4h G4h F4h F4h E4h E4h\nT: C4w C4w C4w\nB: C3h C3h D3h D3h A2h A2h",
-      "commentary": "A pattern repeated a step lower each time, drifting toward A minor.",
+      "notation": "S: E5q D5q C5q B4q D5q C5q B4q A4q C5q B4q A4q G#4q\nA: G4h G4h F4h F4h E4h E4h\nT: C4w C4w C4h B3h\nB: C3h C3h D3h D3h A2h E3h",
+      "commentary": "A pattern repeated a step lower each time, drifting toward A minor and ending on its dominant, E major.",
       "key": "C major"
     }
   ],
@@ -62,9 +62,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Chromatic Sequences\", viva.pressbooks.pub/openmusictheory/chapter/chromatic-sequences/ (read via the Internet Archive, 2026-11-26). The chapter distinguishes diatonic from chromatic sequences, stresses consistent voice leading and shows a sequence being left in order to modulate.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chromatic-sequences/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -73,5 +81,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

@@ -4,13 +4,13 @@
   "name": "Call and response",
   "category": "texture",
   "summary": "A musical conversation where one voice or group presents an initiating phrase (the call) and another voice or group answers with a complementary or contrasting phrase (the response).",
-  "description": "Call and response creates immediate conversational structure by alternating musical material between two distinct vocal or instrumental groups. The leader or primary group states a short, memorable motif that leaves a harmonic or rhythmic opening. The answering ensemble then responds with a statement that either echoes, resolves, or contrasts the initial phrase. This technique provides natural formal clarity, spatial interest, and rhythmic drive across both classical polyphony and modern popular styles.",
+  "description": "Call and response creates immediate conversational structure by alternating musical material between two distinct vocal or instrumental groups. The leader or primary group states a short, memorable motif that leaves a harmonic or rhythmic opening. The answering ensemble then responds with a statement that either echoes, resolves, or contrasts the initial phrase. The two sides need not be matching groups: in the blues, for instance, a sung line is often the call and an instrumental fill in the gap after it is the response. The blues habit probably has its roots in the songs that enslaved Africans and African Americans sang while working. The technique also gives formal clarity, spatial interest, and rhythmic drive in many other styles.",
   "whenToUse": "Use this technique to establish vocal dialogue, create textural variety between ensemble sections, or build rhythmic energy in verse-chorus and developmental passages.",
   "howToApply": [
     "Assign distinct voice groups or timbres to act as the caller and the responder.",
     "Compose an initiating phrase (call) for the first group that leaves space or harmonic open-endedness at its conclusion.",
     "Insert rests or sustained background padding in the non-calling voices during the call to highlight the primary phrase.",
-    "Write an answering phrase (response) for the second group that matches the duration of the call while resolving its pitch or rhythmic implication.",
+    "Write an answering phrase (response) for the second group that resolves, echoes or contrasts with the call; it can match the call's length or simply fill the space the caller leaves.",
     "Ensure both groups respect voice ranges and avoid voice crossing when alternating active lines."
   ],
   "impact": "It engages the listener by establishing an intuitive dynamic of question and answer, enhancing perceptual clarity through spatial and timbral contrast.",
@@ -66,9 +66,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Blues Melodies and the Blues Scale\", viva.pressbooks.pub/openmusictheory/chapter/blues-melodies-and-the-blues-scale/ (read via the Internet Archive, 2026-11-26). It explains call and response in blues phrasing, a sung call answered by instrumental fill, and its likely roots in African American work songs; it does not cover choral or classical uses.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/blues-melodies-and-the-blues-scale/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -77,7 +85,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Alternating distinct voice groups activates spatial perception and expectation systems, making musical statements feel like active social dialogue.",
     "emotions": [

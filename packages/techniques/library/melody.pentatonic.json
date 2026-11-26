@@ -3,15 +3,15 @@
   "version": 1,
   "name": "Pentatonic melody",
   "category": "melody",
-  "summary": "A tune built from five notes of the scale (no fourth or seventh in major), which never clashes with a drone or a tonic chord.",
-  "description": "A major pentatonic scale leaves out the fourth and seventh degrees (C D E G A). With those notes gone there are no semitones and no tritone, so every note works against the tonic chord and the melody sounds open and natural. Many folk songs and children's songs use it. It is easy to sing and hard to get wrong, though the result can sound plain if the rhythm is plain.",
+  "summary": "A tune built from five notes (in the major form, the major scale without its fourth and seventh), with no semitones or tritone.",
+  "description": "The major pentatonic scale uses degrees 1, 2, 3, 5 and 6 of the major scale (C D E G A). Without the fourth and seventh it has no semitones and no tritone, so it sounds open and its notes rarely clash harshly with a tonic chord or drone, although D and A are still not members of a C major triad. Any of the five notes can act as the tonal centre, giving five modes; the minor pentatonic (A C D E G) is a very common one. A pentatonic tune does not have to be harmonised with its own five notes, which form only two complete triads. It is widespread in music around the world, including folk and popular styles. A plain rhythm can make it sound plain.",
   "whenToUse": "For a folk, children's or simple tune, or when a singable melody is needed.",
   "howToApply": [
-    "Choose the five notes (in C major: C, D, E, G, A).",
-    "Build the melody from steps and small leaps within them.",
-    "End the phrases on the tonic or the third.",
+    "Choose the five notes (in C major pentatonic: C, D, E, G, A) and decide which one is the centre.",
+    "Build the melody from steps (including the gaps of a minor third between neighbouring scale notes) and small leaps.",
+    "In a simple major tune, end phrases on a stable note such as the tonic or third.",
     "Vary the rhythm to avoid sounding plain.",
-    "Add a drone or simple chords made from the same five notes."
+    "Add a drone or chords; these may use only the five notes or draw on others."
   ],
   "impact": "Openness and simplicity: a tune that is easy to sing and to remember.",
   "constraints": [
@@ -29,7 +29,7 @@
       "title": "A tune from C, D, E, G, A",
       "kind": "good",
       "notation": "S: C5q D5q E5q G5q A5q G5q E5q D5q\nA: E4w G4w\nB: C3w C3w",
-      "commentary": "No F or B appears, so the melody never clashes with the held C.",
+      "commentary": "No F or B appears, so there are no semitones or tritones in the tune and it sits comfortably over the held C.",
       "key": "C major"
     }
   ],
@@ -61,9 +61,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Collections\", viva.pressbooks.pub/openmusictheory/chapter/collections/ (read via the Internet Archive, 2026-11-26). The chapter describes the pentatonic collection as lacking the diatonic half steps, able to centre on any member, and not requiring pentatonic harmony.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/collections/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -72,5 +80,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

@@ -29,7 +29,7 @@
     {
       "title": "Clean octave unison expanding into plagal resolution",
       "kind": "good",
-      "notation": "S: C5q D5q E5q F5q E5h\nA: C4q D4q E4q A4q G4h\nT: C4q D4q E4q F4q E4h\nB: C3q D3q E3q F3q C3h",
+      "notation": "S: C5q D5q E5q F5q E5h\nA: C4q D4q E4q A4q G4h\nT: C4q D4q E4q C4q C4h\nB: C3q D3q E3q F3q C3h",
       "commentary": "The phrase begins with three beats of octave unison on C-D-E across all four voices. On beat 4, the voices fan out into a complete F major triad (IV) before resolving smoothly into a C major triad (I). Upper voice spacing remains within an octave and no voices cross.",
       "detects": [
         "chord:IV",
@@ -83,7 +83,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Monophonic octave unison focuses auditory attention on melodic contour and pitch class, making the sudden influx of multi-frequency vertical harmony feel expansive and emotionally grounded.",
     "emotions": [

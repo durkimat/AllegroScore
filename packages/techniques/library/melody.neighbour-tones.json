@@ -6,9 +6,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Embellishing Tones\", viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/ (read via the Internet Archive, 2026-11-26). The chapter describes neighbour tones as approached and left by step in opposite directions, with upper and lower forms.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -17,7 +25,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "related": [
     "melody.passing-tones"
   ],
@@ -36,7 +44,7 @@
   "name": "Neighbour tones",
   "category": "melody",
   "summary": "Step away from a chord tone and return to it, as a small ornament in the line.",
-  "description": "A neighbour tone moves by step away from a chord tone and then straight back to the same note. An upper neighbour goes up and returns; a lower neighbour goes down and returns. It normally falls on a weak beat and decorates a held or repeated note.",
+  "description": "A neighbour tone moves by step away from a note, usually a chord tone, and straight back to it, so it is approached and left by step in opposite directions. An upper neighbour goes up and returns; a lower neighbour goes down and returns. It most often falls on a weak beat or weak part of a beat; an accented neighbour on a strong position is also possible and sounds more pointed. It may be a dissonance or, less often, consonant with the bass.",
   "whenToUse": "When a repeated or long note makes a line feel static, or to add a gentle ornament without changing the harmony.",
   "howToApply": [
     "Pick a chord tone that is repeated or held.",

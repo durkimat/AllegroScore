@@ -4,12 +4,12 @@
   "name": "Polymeter and metric modulation",
   "category": "rhythm",
   "summary": "Two different metres at once, or a new tempo derived from an old one by treating a different note value as the beat.",
-  "description": "In polymeter parts play in different time signatures at the same time (3/4 against 4/4), so their strong beats line up only every few bars. In metric modulation the speed changes by giving a new note value (a triplet, a dotted note) the role of the old beat, so the tempo shifts without a pause. Both are devices of twentieth-century music and need careful notation.",
-  "whenToUse": "For rhythmic complexity or a shift of tempo that feels organic.",
+  "description": "In polymeter two or more meters are heard at once. It can be explicit, with different time signatures written in different parts, or implicit, where all parts share one signature but accents and grouping suggest another; the implicit kind is closely related to grouping dissonance. How often the downbeats coincide depends on the bar lengths: 3/4 against 4/4 with equal quarter notes realigns every twelve beats, while meters with equal bar lengths, such as 3/4 and 6/8 with equal eighths, share every barline but group the inside differently. Metric modulation is a different device: a change of tempo made smoothly by letting a note value or grouping in the old tempo equal one in the new, usually shown as 'note value = note value'. Both are especially associated with twentieth-century music, though polymeter has earlier and non-Western precedents.",
+  "whenToUse": "For layered rhythmic complexity (polymeter), or for a precisely related, smooth change of tempo (metric modulation).",
   "howToApply": [
-    "For polymeter, choose two metres and notate each in its own part.",
-    "Write them so the parts realign at a clear point.",
-    "For metric modulation, find a note value common to both tempos (for example a triplet quarter).",
+    "For polymeter, choose two metres and either notate each in its own part or imply the second through accents and grouping.",
+    "Decide which note value stays equal and work out where the parts realign.",
+    "For metric modulation, find a duration that exists in both tempos (for example a quarter-note triplet, or the shared eighth note).",
     "Mark the equivalence in the score.",
     "Keep other parts simple so the effect is audible."
   ],
@@ -50,9 +50,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Twentieth-Century Rhythmic Techniques\", viva.pressbooks.pub/openmusictheory/chapter/twentieth-century-rhythmic-techniques/ (read via the Internet Archive, 2026-11-26). The chapter separates explicit from implicit polymeter and defines metric modulation as a smooth tempo change through durations shared by both tempos.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/twentieth-century-rhythmic-techniques/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -61,5 +69,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

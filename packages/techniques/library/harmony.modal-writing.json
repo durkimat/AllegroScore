@@ -4,12 +4,12 @@
   "name": "Writing in a church mode",
   "category": "harmony",
   "summary": "Modal writing creates distinctive harmonic color by emphasizing characteristic modal intervals while avoiding modern tonal leading-tone cadences.",
-  "description": "Church modes derive their unique flavors from specific characteristic notes, such as the raised sixth in Dorian or the lowered seventh in Mixolydian. Writing effectively in a mode requires frequently highlighting this defining pitch through melodic movement or primary harmonies. To maintain the modal identity, traditional leading tones that create strong tonal pull (such as a raised seventh step resolving to the tonic) are avoided or altered. Cadences are formed using modal steps (such as bVII-i or v-i) rather than conventional major-dominant V-I resolutions.",
-  "whenToUse": "Use church modes when seeking archaic, contemplative, folk-like, or mystical atmospheres in Renaissance-style polyphony or modern modal composition.",
+  "description": "Modes are often told apart by colour notes measured against major or natural minor: Dorian is minor with a raised sixth, Phrygian minor with a lowered second, Mixolydian major with a lowered seventh and Lydian major with a raised fourth. To make a mode heard, especially in modern writing, bring out the colour note and keep the intended tonic clear by repeating it, lengthening it, placing it on strong beats, using it as the lowest note or a drone, and ending on it. In modern and popular modal styles, a leading tone added to a mode that lacks one weakens its identity, and cadences such as bVII-I or v-i, or a i-IV alternation in Dorian, keep the modal sound (Lydian, however, has a natural leading tone). Renaissance practice differs: at cadences the note below the final was normally raised when approached from below, except in Phrygian.",
+  "whenToUse": "For modern, folk-like or popular writing that should sound modal rather than major or minor. For Renaissance style, follow its cadence practice, including raised leading notes.",
   "howToApply": [
     "Select a target mode (e.g., Dorian, Phrygian, or Mixolydian) and identify its defining characteristic note.",
     "Form main harmonic steps using triads built on modal scale degrees that contain the characteristic interval.",
-    "Avoid raising scale degree 7 into a sharp leading tone at cadential points to prevent slipping into standard minor/major tonality.",
+    "In modern modal writing, do not raise the lowered seventh of Dorian, Mixolydian or Phrygian into a leading tone. (In Renaissance style, raise it at cadences, except in Phrygian.)",
     "Use modal cadential patterns such as v-i, bVII-i, or IV-i to close phrases smoothly.",
     "Ensure smooth voice leading to avoid parallel fifths or octaves between outer or inner voices."
   ],
@@ -36,7 +36,7 @@
       "title": "Modal Phrase with Parallel Perfects",
       "kind": "bad",
       "notation": "S: D5q G5q C5q D5q\nA: A4q B4q A4q A4q\nT: A4q D4q E4q F4q\nB: D3q G3q A3q D3q",
-      "commentary": "This attempt at modal harmony introduces parallel octaves between the bass and soprano (D-D to G-G) and parallel fifths between the bass and tenor (D-A to G-D) across beats 1 and 2.",
+      "commentary": "This attempt at modal harmony introduces parallel octaves between the bass and soprano (D-D to G-G) and consecutive fifths by contrary motion between the bass and tenor (D-A to G-D) across beats 1 and 2.",
       "key": "D minor"
     }
   ],
@@ -71,9 +71,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Diatonic Modes\", viva.pressbooks.pub/openmusictheory/chapter/diatonic-modes/ (read via the Internet Archive, 2026-11-26). The chapter describes each mode's colour note and ways composers establish a modal tonic, such as repetition, long notes, drones, accents, the lowest voice and cadences.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/diatonic-modes/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -82,7 +90,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "By omitting the modern major leading-tone tension, modal cadences decrease directional harmonic drive while retaining consonance and stability (Arthurs). Modal triads without harsh dissonances evoke historical or reflective moods (Smit et al., 2020; Lahdelma & Eerola, 2016).",
     "emotions": [

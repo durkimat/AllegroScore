@@ -6,9 +6,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft, written in our own words from standard common-practice theory. Not yet cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Introduction to Species Counterpoint\", viva.pressbooks.pub/openmusictheory/chapter/species-counterpoint/ (read via the Internet Archive, 2026-11-26). The chapter calls for mostly stepwise lines, large leaps answered by a step the other way, limits on consecutive leaps, and a single climax.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/species-counterpoint/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -17,7 +25,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "related": [
     "melody.passing-tones",
     "melody.neighbour-tones"
@@ -47,12 +55,12 @@
   "name": "Stepwise contour with recovered leaps",
   "category": "melody",
   "summary": "Move mostly by step, and balance any leap by moving back the other way.",
-  "description": "Singable melodies move mainly by step. When a line leaps, it usually turns back in the opposite direction by step, so the leap is 'recovered' and the line does not run away. A melody normally has a single highest point (its climax) that the shape builds toward. Large leaps and awkward intervals such as the tritone are used sparingly because they are hard to pitch and stand out.",
+  "description": "Singable melodies move mostly by step, with small leaps more common than large ones. After a large leap (a fourth or more) the line usually turns back by step, so the leap is 'recovered' and the line does not run away; small leaps need this less. Avoid piling up leaps, particularly several in the same direction. Between large leaps, lines tend to keep going in the same direction for a while rather than zigzagging constantly. A melody commonly has a single highest point (its climax) that the shape builds toward. Tritones, sevenths and other awkward leaps are used sparingly, and are forbidden in strict species counterpoint.",
   "whenToUse": "Writing or improving any vocal or instrumental line, especially a line in a choir part.",
   "howToApply": [
-    "Mark the leaps in the line (anything larger than a step).",
-    "After each leap, continue in the opposite direction, preferably by step.",
-    "Replace tritone leaps and leaps larger than an octave unless there is a strong musical reason.",
+    "Mark the leaps in the line (anything of a third or more).",
+    "After each large leap (a fourth or more), turn back in the opposite direction, preferably by step; avoid several leaps in a row in the same direction.",
+    "Replace tritone and seventh leaps and leaps larger than an octave unless there is a strong musical reason.",
     "Check the line has one clear high point and does not repeatedly peak at the same pitch."
   ],
   "impact": "Stepwise motion feels smooth and vocal; a recovered leap feels like a gesture with a purpose. A line that leaps around without recovery feels angular and unstable.",

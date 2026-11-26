@@ -4,14 +4,14 @@
   "name": "Harmonic rhythm",
   "category": "rhythm",
   "summary": "How often the chords change, a pacing tool that can differ from the speed of the melody.",
-  "description": "Harmonic rhythm is the rate at which the chords change. Fast melodic notes over a slow harmonic rhythm sound relaxed (one chord for a whole bar of running notes). A fast harmonic rhythm sounds restless. Most phrases change chords slowly early on, speed up toward the cadence, and slow down again on the final chord. A passage where the melody is busy and the chord changes every beat is exhausting; a passage where nothing changes and nothing moves is static.",
+  "description": "Harmonic rhythm is the rate at which the chords change, often described as chords per bar. It is separate from the surface rhythm of the notes: running notes over one chord per bar can feel unhurried, while frequent chord changes feel more pressing. A classic pattern, seen in the continuation of a sentence, is for chords to change more often as the music drives toward the cadence than they did in the opening ideas. This is a common design, not a rule for every phrase. Constant fast changes under a busy melody can tire the ear, and long stretches where neither harmony nor line moves can feel static.",
   "whenToUse": "When a passage feels either rushed or static, or when planning how much tension a phrase should build before its cadence.",
   "howToApply": [
     "Decide the chord change rate for the phrase: one per bar, one per two beats, one per beat.",
-    "Begin slower and accelerate in the last bar before the cadence.",
-    "Match the melody: if the melody is busy, keep the harmony slower; if the melody is long notes, let the harmony move.",
+    "If you want drive toward the cadence, begin slower and change chords more often in the approach to it.",
+    "Consider balancing it with the melody: a busy melody is often clearer over slower harmony, and long notes leave room for the harmony to move.",
     "Do not change chords on every melodic note unless that is the effect you want.",
-    "Slow down at the final chord and let it ring."
+    "Let the final chord last long enough to feel like an arrival."
   ],
   "impact": "A sense of pacing: relaxation when chords stay, urgency when they speed up.",
   "constraints": [
@@ -63,9 +63,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory, then machine-checked (examples parse and pass the engine). Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"The Phrase, Archetypes, and Unique Forms\", viva.pressbooks.pub/openmusictheory/chapter/phrase-archetypes-unique-forms/ (read via the Internet Archive, 2026-11-26). The chapter lists faster chord changes than in the earlier ideas as one trait of a sentence's continuation, which drives to the cadence.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/phrase-archetypes-unique-forms/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -74,5 +82,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

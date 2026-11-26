@@ -4,7 +4,7 @@
   "name": "Ascending-fifths sequence",
   "category": "harmony",
   "summary": "A chain of chords whose roots rise by a fifth (or fall by a fourth), moving the music steadily away from the home key.",
-  "description": "In an ascending-fifths sequence each chord root is a fifth above the last (C, G, D, A...). It is the circle of fifths run in reverse, and because each chord feels like a dominant of the next only in the descending direction, the ascending version sounds brighter and less settled. It is rarer than the descending sequence and is used for lift and for moving away from home. Voice leading is smoothest when upper voices keep common tones or move by step.",
+  "description": "In an ascending-fifths sequence each chord root is a fifth above the last (for example C, G, D, A). It reverses the direction of the more common descending-fifths chain: instead of each chord acting like a dominant leading to the next, each new chord stands in a dominant relation to the one before, so the motion feels less like arriving and more like climbing. It can stay diatonic or use chromatic chords to move to other keys. Voice leading is smoothest when upper voices keep common tones or move by step.",
   "whenToUse": "To build energy, to climb toward a climax, or to travel to a distant key.",
   "howToApply": [
     "Choose the starting chord and how many steps the chain will take (three to five).",
@@ -29,7 +29,7 @@
       "title": "C, G, D rising by fifths",
       "kind": "good",
       "notation": "S: E5h D5h F#5h\nA: C5h B4h A4h\nT: G4h B3h D4h\nB: C3h G2h D3h",
-      "commentary": "The bass rises a fifth, then falls a fourth, the upper voices keep a smooth line, and the chain arrives on D.",
+      "commentary": "The bass falls a fourth (equivalent to rising a fifth) and then rises a fifth, the upper voices keep a smooth line, and the chain arrives on D.",
       "key": "D major"
     }
   ],
@@ -70,5 +70,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

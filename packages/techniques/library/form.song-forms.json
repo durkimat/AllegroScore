@@ -4,13 +4,13 @@
   "name": "Strophic, through-composed and AABA song forms",
   "category": "form",
   "summary": "The ways a song is laid out: the same music for every verse, new music throughout, or a 32-bar A A B A plan.",
-  "description": "In strophic form every verse of text is set to the same music. In modified strophic form the music is changed a little for some verses. In through-composed form the music is new for each verse and follows the text. The 32-bar AABA form has two statements of a tune, a contrasting bridge, and a final statement of the tune. Verse-chorus form alternates a changing verse with a returning chorus. Nineteenth-century art songs use the first three; popular songs use the last two.",
+  "description": "In strophic form one musical unit, the strophe, is repeated for the whole song (AAA), usually with new words each time. In modified strophic form the music is changed a little for some verses. In through-composed form the sections do not come back: new music follows the text as it goes, although motives may recur. AABA form, called 32-bar song form because older examples have four eight-bar sections, has two strophes, a contrasting bridge and the strophe again; popular songs often then repeat BA or the whole cycle. The bridge builds anticipation for the return, often moving away from the tonic harmony and ending on the dominant. Verse-chorus form divides the main material between verses, whose words change, and a chorus, which keeps its words and music, is usually the more intense section and is a whole section of its own (unlike a refrain, a short recurring line inside a section). Prechoruses, a bridge and other sections may be added, and any of these forms can have an intro and an ending. Strophic and modified strophic settings and through-composed settings are all found in art song; in popular music, strophic and AABA forms were especially common in older styles, and verse-chorus form has dominated much of it since around the 1960s and 70s.",
   "whenToUse": "When setting words: choose how the music will follow the text.",
   "howToApply": [
     "Decide whether the music should repeat for each verse (strophic) or follow the changing words (through-composed).",
     "For repeating music, keep the tune the same and vary the accompaniment.",
-    "For AABA, write a tune, repeat it, write a contrasting bridge, and return to the tune.",
-    "For verse-chorus, write a strong, repeated chorus and a lighter verse.",
+    "For AABA, write a tune, repeat it with new words, write a contrasting bridge that leads back (often ending on V), and return to the tune.",
+    "For verse-chorus, put the hook and unchanging words in the chorus, and let the verses, usually less intense, carry the changing words.",
     "Mark the ends of sections with cadences."
   ],
   "impact": "A form that matches how the text is shaped.",
@@ -50,9 +50,25 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"AABA Form and Strophic Form\", viva.pressbooks.pub/openmusictheory/chapter/aaba-and-strophic-form/ (read via the Internet Archive, 2026-11-26). The chapter describes strophic and 32-bar AABA form in popular music and the role of the bridge; it does not cover art-song or modified strophic settings.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/aaba-and-strophic-form/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Verse-Chorus Form\", viva.pressbooks.pub/openmusictheory/chapter/verse-chorus-form/ (read via the Internet Archive, 2026-11-26). The chapter distinguishes changing verses from the fixed, usually more intense chorus and separates a chorus from a refrain.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/verse-chorus-form/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -61,5 +77,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

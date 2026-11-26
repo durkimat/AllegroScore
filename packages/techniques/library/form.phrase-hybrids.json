@@ -3,17 +3,17 @@
   "version": 1,
   "name": "Hybrid, compound and repeated phrase forms",
   "category": "form",
-  "summary": "Combining phrase types: a repeated phrase, a sentence joined to a period, or a beginning of one type and an end of another.",
-  "description": "Beyond the sentence and the period, phrases combine in other ways. The repeated phrase states a phrase and repeats it (with or without change). A compound form joins several archetypes into a longer unit. A hybrid form begins like one archetype and ends like another (a presentation like a sentence followed by a cadence like a period). Recognising these helps a composer plan a long melody without sounding square.",
-  "whenToUse": "When a melody has to run on beyond eight bars without becoming square.",
+  "summary": "Other phrase-level forms: the repeated phrase, compound forms that nest one form inside another, and hybrids that join the beginning of one type to the ending of another.",
+  "description": "A hybrid pairs a beginning from one archetype with an ending from another. There are three beginnings: an antecedent (basic idea, contrasting idea, weak cadence), a compound basic idea (the same two ideas with no cadence) and a presentation (basic idea and its repetition, no cadence). There are three endings: a consequent (starts again with a basic idea and ends with an authentic cadence), a continuation (instability, often with fragmentation or acceleration, ending on any of the usual cadences) and a cadential ending (an expanded cadence, typically on a bass of 3-4-5-1 or a decorated form of it, ending authentically and without fragmentation). Slightly less common hybrids are compound basic idea + consequent, compound basic idea + continuation and antecedent + continuation; the two with a cadential ending after an antecedent or compound basic idea are occasional; a presentation followed by a cadential ending or a consequent is rare or absent. A repeated phrase is a phrase followed by a written-out, often varied, repeat that keeps the same cadence (music merely between repeat signs does not usually count). A compound form contains smaller forms, for example a period whose antecedent and consequent are each sentences. Many phrases follow none of these patterns.",
+  "whenToUse": "When a melody fits neither a plain sentence nor a plain period, or when you want another way to join a beginning to an ending.",
   "howToApply": [
-    "Choose the archetypes you will combine.",
-    "Write the beginning in the first style and the ending in the second.",
-    "Repeat a phrase if the idea is strong, varying the ending.",
-    "Mark each cadence so the structure is audible.",
-    "Avoid more than two phrases of the same shape in a row."
+    "Choose a beginning: antecedent, compound basic idea or presentation.",
+    "Choose a different archetype's ending: consequent, continuation or cadential. Start with one of the more usual pairings, such as antecedent + continuation.",
+    "For a repeated phrase, write the repeat out, vary it if you like, and keep the same type of cadence. A stronger second cadence suggests a period instead.",
+    "For a longer compound form, build each part of a larger pattern from a smaller one, such as two sentences arranged as antecedent and consequent.",
+    "Make each cadence, or its deliberate absence, clear so the structure can be heard."
   ],
-  "impact": "Longer, less predictable melodic shapes.",
+  "impact": "More varied phrase shapes built from familiar parts.",
   "constraints": [
     {
       "rule": "parallel-perfects",
@@ -51,9 +51,25 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Hybrid Phrase-Level Forms\", viva.pressbooks.pub/openmusictheory/chapter/hybrid-phrase-level-forms/ (read via the Internet Archive, 2026-11-26). The chapter sets out three beginning types and three ending types and ranks how often each pairing occurs.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/hybrid-phrase-level-forms/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"The Phrase, Archetypes, and Unique Forms\", viva.pressbooks.pub/openmusictheory/chapter/phrase-archetypes-unique-forms/ (read via the Internet Archive, 2026-11-26). The chapter defines the repeated phrase and compound forms and notes that many phrases follow no archetype.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/phrase-archetypes-unique-forms/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -62,5 +78,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

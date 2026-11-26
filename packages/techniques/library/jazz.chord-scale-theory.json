@@ -4,14 +4,14 @@
   "name": "Chord-scale theory",
   "category": "harmony",
   "summary": "Matching each chord to a scale (a mode) that a soloist can use over it.",
-  "description": "Chord-scale theory pairs each chord with a scale whose notes fit it: Dorian over a minor seventh, Mixolydian over a dominant seventh, Lydian over a major seventh, Locrian over a half-diminished chord. The scale tells an improviser which notes sound consonant, which are tensions, and which to avoid. It is a guide, not a rule: the melody and the context decide.",
+  "description": "In chord-scale theory, an improviser matches every chord to a scale, chosen according to the job the chord does in the key. In a major key the diatonic sevenths take the modes on their roots: Imaj7 Ionian, ii7 Dorian, iii7 Phrygian, IVmaj7 Lydian, V7 Mixolydian, vi7 Aeolian and the half-diminished vii Locrian. A beginner's ii-V-I uses Dorian, Mixolydian and Ionian. So a quality alone does not fix the scale: a major seventh may take Ionian or Lydian, a minor seventh Dorian, Phrygian or Aeolian. These scales are not new keys. The method has limits: used alone it can neglect voice leading between chords, chromatic and blues vocabulary, and learning by ear and transcription.",
   "whenToUse": "To improvise or to write a melody over jazz chords.",
   "howToApply": [
-    "Identify each chord and its quality.",
-    "Choose the scale that matches it (Dorian, Mixolydian, Lydian).",
-    "Build the melody mostly from chord tones on strong beats.",
+    "Identify each chord's quality and its function (Roman numeral) in the current key.",
+    "Choose the scale that fits that function (for example Dorian for ii7, Mixolydian for V7, Ionian for Imaj7, Lydian for IVmaj7).",
+    "Place chord tones on downbeats so the line follows the changes.",
     "Use the other scale notes as passing notes and tensions.",
-    "Avoid the notes the scale marks as clashes."
+    "Listen for scale notes that clash when held against the chord, and connect one chord to the next smoothly instead of restarting on each."
   ],
   "impact": "A map of what notes work over each chord.",
   "constraints": [
@@ -53,9 +53,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by Claude from standard common-practice theory and the topic lists of public curricula (AP Music Theory, Royal Conservatory, Open Music Theory, Rubin's Music Composition & Theory), in our own words, then machine-checked (examples parse and pass the engine). Not reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"Chord-Scale Theory\", viva.pressbooks.pub/openmusictheory/chapter/chord-scale-theory/ (read via the Internet Archive, 2026-11-26). The chapter relates diatonic seventh chords to modes by function, advises placing chord tones on downbeats and discusses the method's limitations.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/chord-scale-theory/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -64,5 +72,5 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-25",
-  "updatedAt": "2026-11-25"
+  "updatedAt": "2026-11-26"
 }

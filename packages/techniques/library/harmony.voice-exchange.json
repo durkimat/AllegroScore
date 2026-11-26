@@ -3,16 +3,16 @@
   "version": 1,
   "name": "Voice exchange",
   "category": "voice-leading",
-  "summary": "Voice exchange is a contrapuntal technique where two voices swap pitch classes over successive beats, prolonging a harmony while avoiding parallel motion.",
-  "description": "In a voice exchange, one voice moves from pitch A to pitch B while another voice simultaneously moves from pitch B to pitch A via contrary motion. This pattern frequently occurs between the soprano and bass to transition smoothly between a triad in root position and its first inversion, often connected by a passing step. Because the two exchanging voices move in opposite directions, the swap naturally avoids parallel octaves and fifths while maintaining smooth linear momentum. It allows composers to expand a single harmonic unit across multiple beats without sounding static.",
+  "summary": "In a voice exchange two voices trade notes, each taking over the pitch class the other had, which usually prolongs one harmony.",
+  "description": "In a voice exchange, two voices swap notes: one moves from A to B while the other moves from B to A (an upper voice going from C to E while the bass goes from E to C, or the reverse). The two lines normally travel in contrary motion, by step through a passing note or directly by leap. A familiar diatonic use is between the bass and an upper voice, most often the soprano, linking a triad in root position with its first inversion over a passing chord. It is also used chromatically, as in the omnibus progression, where two voices move by semitone through a prolonged dominant seventh while the others hold. The exchange does not protect the other voice pairs, so they still need checking for parallels. Some writers also use the term for something different: two parts swapping whole melodic ideas when a passage returns.",
   "whenToUse": "Use voice exchange during tonic prolongations or phrase expansions to add melodic movement and change bass inversions without altering the underlying root.",
   "howToApply": [
-    "Select two chord factors of a single triad to swap between two voices, such as the root and third (C and E in C major).",
-    "Assign the lower note to the bass and the higher note to an upper voice (usually soprano) on the initial beat.",
-    "Move the upper voice downward step-wise to the target note across the phrase.",
-    "Move the lower voice upward step-wise to the target note simultaneously, creating contrary motion.",
-    "Fill in the remaining voices with smooth passing tones or held common tones to support the passing sonorities on the middle beats.",
-    "Verify that no parallel octaves or voice-crossing errors occur during the exchange."
+    "Select two notes of a single chord to trade between two voices, such as the root and third (C and E in C major).",
+    "Give one of them to the bass and the other to an upper voice (often the soprano) on the first beat.",
+    "Move one voice to the other's starting pitch class, by step or by leap.",
+    "Move the second voice the opposite way to the first voice's starting pitch class, arriving at the same time.",
+    "If the voices move by step, harmonise the passing notes with smooth passing tones or held common tones in the other voices.",
+    "Check every voice pair for parallel octaves and fifths and for voice crossing."
   ],
   "impact": "It creates a sense of fluid linear movement and register redistribution while maintaining harmonic stability, giving the listener melodic variety without introducing new harmonic tension.",
   "constraints": [
@@ -78,9 +78,17 @@
   "sources": [
     {
       "kind": "original",
-      "citation": "AllegroScore draft: written by a language model from a short brief and our own notes, then machine-checked. Not cross-checked against published sources or reviewed by a music theorist.",
+      "citation": "AllegroScore draft, checked and corrected against the reference below on 2026-11-26 and machine-checked. Not reviewed by a music theorist.",
       "licence": "original",
       "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Open Music Theory, version 2 (Gotham et al.), \"The Omnibus Progression\", viva.pressbooks.pub/openmusictheory/chapter/the-omnibus-progression/ (read via the Internet Archive, 2026-11-26). The chapter defines a voice exchange as two voices trading notes and shows one, moving in contrary motion while other voices hold, prolonging a dominant seventh.",
+      "url": "https://viva.pressbooks.pub/openmusictheory/chapter/the-omnibus-progression/",
+      "licence": "cc-by-sa",
+      "use": "reference",
+      "note": "CC BY-SA: cited as a reference, wording not copied."
     }
   ],
   "status": "draft",
@@ -89,7 +97,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Redistributing pitch classes between outer voices via contrary motion produces visual and auditory symmetry while keeping the harmonic root stable.",
     "emotions": [

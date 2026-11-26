@@ -28,7 +28,7 @@
     {
       "title": "A running alto against long notes",
       "kind": "good",
-      "notation": "S: E5w D5w\nA: C5e D5e E5e F5e G5e F5e E5e D5e C5e D5e E5e D5e B4q G4q\nT: G4w G4w\nB: C3w G2w",
+      "notation": "S: E5w D5w\nA: C5e D5e E5e F5e G5e F5e E5e C5e D5e E5e D5e C5e B4q G4q\nT: G4w G4w\nB: C3w G2w",
       "commentary": "Only the alto moves quickly; every strong beat lands on a chord note and the other parts sit on long notes.",
       "key": "C major"
     }

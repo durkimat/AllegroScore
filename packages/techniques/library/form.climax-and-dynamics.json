@@ -30,10 +30,10 @@
   ],
   "examples": [
     {
-      "title": "Smooth gradual ascent to a melodic climax",
+      "title": "A gradual ascent to a single melodic climax",
       "kind": "good",
       "notation": "S: E4q G4q C5q F5q E5q D5q\nA: C4q E4q G4q A4q G4q F4q\nT: C4q C4q E4q C4q C4q B3q\nB: C3q C3q E3q F3q G3q G3q",
-      "commentary": "The soprano line climbs smoothly by small intervals to a high peak on F5 over IV, then steps down over a cadential 6/4 to V7. Voice spacing and ranges remain properly balanced throughout.",
+      "commentary": "The soprano climbs through chord notes, by a third and two fourths, to one high point on F5 over IV, then steps down over a cadential 6/4 to V7. The extract stops on the dominant. Voice spacing and ranges stay balanced throughout.",
       "detects": [
         "chord:I",
         "chord:I6",
@@ -89,7 +89,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Higher melodic pitch height directly elevates listener arousal, while introducing and resolving harmonic dissonance creates a dynamic balance between tension and relaxation.",
     "emotions": [
