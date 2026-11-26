@@ -1364,6 +1364,7 @@ check('the rules are run on the composer\'s own music, with no model: this piece
 check('a summary says how many errors and warnings there are', /Problems: \d+ errors?, \d+ warnings?/.test(await pb.getByTestId('problems-summary').textContent()));
 await pb.getByTestId('problems-summary').click();
 check('opening it lists them, each with the bar and voices', (await pb.getByTestId('problem-item').count()) > 0 && /^m\d+/.test(await pb.getByTestId('problem-item').first().textContent()));
+check('the panel says what the rules cannot check: this piece has a piano playing chords', (await pb.getByTestId('problems-unchecked').textContent()).includes('voice leading is not checked there'));
 check('they are marked on the score, red for errors', (await pb.locator('.problem-mark.error').count()) > 0);
 await pb.getByTestId('problem-item').first().click();
 check('clicking one selects the bar and voices it is about', await pb.evaluate(() => { const p = __model.problems.filter((x) => x.severity !== 'info')[0]; return __model.selection.fromMeasure === p.measureNumber - 1 && __model.selection.toMeasure === p.measureNumber - 1 && __model.regions.length === 1; }));

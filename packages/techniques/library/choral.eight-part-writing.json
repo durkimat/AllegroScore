@@ -37,8 +37,8 @@
       "title": "Smooth Eight-Part Divisi Cadence in C Major",
       "kind": "good",
       "key": "C major",
-      "notation": "S: [C5 E5]h [B4 D5]h\nA: [E4 G4]h [D4 G4]h\nT: [G3 C4]h [G3 B3]h\nB: [C3 E3]h [G2 D3]h",
-      "commentary": "All four staves use two-note divisi brackets to form complete eight-voice harmonies (I to V). The voices move by step or small leap, remain strictly within comfortable vocal ranges, and avoid any parallel fifths or octaves.",
+      "notation": "S: [C5 G5]h [B4 G5]h\nA: [E4 G4]h [D4 G4]h\nT: [G3 C4]h [G3 D4]h\nB: [C3 G3]h [G2 G3]h",
+      "commentary": "All four parts split in two, making eight lines on I and then V. Parallel fifths and octaves are avoided mainly by keeping the shared G still in several lines and by letting the tenors' C rise while other lines fall. The third of each chord (E, then B, the leading note) appears only once.",
       "detects": [
         "chord:I",
         "chord:V"
@@ -86,7 +86,7 @@
   ],
   "reviews": [],
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-26",
   "effect": {
     "reason": "Dense multi-part chord sonorities distribute overtone energy evenly across the vocal spectrum, creating high emotional richness and warmth.",
     "emotions": [

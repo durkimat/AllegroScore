@@ -251,10 +251,11 @@ function ProblemsSection({ model }: { model: AppModel }) {
   const notes = problems.length - errors.length - warnings.length;
   const shown = [...errors, ...warnings];
   const list = all ? shown : shown.slice(0, 40);
+  const notChecked = model.notChecked;
   return (
     <div className="problems" data-testid="problems">
       <button className={`chip link ${errors.length ? 'bad' : warnings.length ? 'warn' : ''}`} data-testid="problems-summary" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {errors.length === 0 && warnings.length === 0 ? 'No problems found' : `Problems: ${errors.length} error${errors.length === 1 ? '' : 's'}, ${warnings.length} warning${warnings.length === 1 ? '' : 's'}`} {open ? '▾' : '▸'}
+        {errors.length === 0 && warnings.length === 0 ? (notChecked.length ? 'No problems found in what was checked' : 'No problems found') : `Problems: ${errors.length} error${errors.length === 1 ? '' : 's'}, ${warnings.length} warning${warnings.length === 1 ? '' : 's'}`} {open ? '▾' : '▸'}
       </button>
       {open && (
         <div className="problems-body">
@@ -269,6 +270,7 @@ function ProblemsSection({ model }: { model: AppModel }) {
             <button className="btn small primary" data-testid="problems-tidy" disabled={errors.length === 0} title="The rules engine moves the notes involved in errors a step or two where that helps, with no AI. You preview it and accept or reject." onClick={() => model.tidy()}>Tidy voice leading</button>
             <span className="muted">Free and instant. Warnings are left for you to decide.</span>
           </div>
+          {notChecked.length > 0 && <ul className="problems-unchecked muted" data-testid="problems-unchecked">{notChecked.map((n) => <li key={n}>{n}</li>)}</ul>}
           {shown.length === 0 && <p className="muted">Nothing the rules object to{notes > 0 ? ` (${notes} note${notes === 1 ? '' : 's'} for information)` : ''}.</p>}
           <ul className="problem-list">
             {list.map((p, i) => {

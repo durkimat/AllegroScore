@@ -216,6 +216,13 @@ function harmonyOf(score: Score, notes: SoundingNote[], fromBar: number, toBar: 
 function cadencesOf(harmony: HarmonyEvent[], notes: SoundingNote[]): Cadence[] {
   const out: Cadence[] = [];
   const withChord = harmony.filter((h) => h.chord);
+  /** The dominant may pass through the chord on the leading note (still dominant harmony) on its way to chord vi. */
+  const throughLeadingChord = (i: number): boolean => {
+    const [dominant, passing, goal] = [withChord[i - 2], withChord[i - 1], withChord[i]];
+    if (!dominant || !passing || !goal) return false;
+    const rel = (h: HarmonyEvent) => (h.chord!.root - tonicOf(goal.key) + 12) % 12;
+    return rel(dominant) === 7 && (dominant.chord!.quality === 'major' || dominant.chord!.quality === 'dominant7') && rel(passing) === 11 && ['diminished', 'diminished7', 'half-diminished7'].includes(passing.chord!.quality);
+  };
   for (let i = 1; i < withChord.length; i++) {
     const prev = withChord[i - 1]!;
     const cur = withChord[i]!;
@@ -231,8 +238,8 @@ function cadencesOf(harmony: HarmonyEvent[], notes: SoundingNote[]): Cadence[] {
       out.push({ kind: perfect ? 'authentic (perfect)' : 'authentic (imperfect)', bar: cur.bar, beat: cur.beat, chords: label });
     } else if (rel(prev) === 5 && rel(cur) === 0 && (prev.chord!.quality === 'major' || prev.chord!.quality === 'minor')) {
       out.push({ kind: 'plagal', bar: cur.bar, beat: cur.beat, chords: label });
-    } else if (isDominant(prev) && (rel(cur) === 9 || rel(cur) === 8) && cur.chord!.quality !== 'dominant7') {
-      out.push({ kind: 'deceptive', bar: cur.bar, beat: cur.beat, chords: label });
+    } else if ((rel(cur) === 9 || rel(cur) === 8) && cur.chord!.quality !== 'dominant7' && (isDominant(prev) || throughLeadingChord(i))) {
+      out.push({ kind: 'deceptive', bar: cur.bar, beat: cur.beat, chords: isDominant(prev) ? label : `${withChord[i - 2]!.roman} - ${label}` });
     }
   }
   const last = withChord.at(-1);

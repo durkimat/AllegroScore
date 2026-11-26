@@ -12,7 +12,7 @@ describe('hidden faults', () => {
     expect(hidden.map((i) => (i.expect === 'none' ? 0 : i.expect.split(';').length))).toEqual([1, 2, 1, 2, 0, 1, 2, 1, 2, 0]);
     expect(hidden.every((i) => i.score.measures.length === 8)).toBe(true);
   });
-  it('uses no bar where a voice splits into chords: the rule checker skips a whole part that has one (found in the first live run of version 2)', () => {
+  it('uses no bar where a voice splits into chords: the answer key is clearest with one note a voice (the first live run of version 2 showed the checker then skipped such parts)', () => {
     expect(hidden.every((i) => i.score.measures.every((m) => Object.values(m.voices).every((v) => v.every((e) => e.pitches.length <= 1))))).toBe(true);
   });
   it('defines the faults as the checker finds them: fifths reached in opposite directions do not count', () => {

@@ -30,8 +30,8 @@
 - Hidden items no longer use bars with split parts, so the set differs from the one in this run.
 
 ### Faults found in our own tools
-1. **The rule checker silently skips a whole part that has any chord (divisi) in the stretch checked** (`usable` in `packages/core/src/rules/context.ts`, and three single-line rules in `builtin.ts`). Crossing, parallels and other checks vanish for that part, and the app shows no problem. **Not yet fixed.** None of the 20 pilot pieces has a sung part with chords.
-2. **The deceptive-cadence detector misses a dominant that passes through a diminished chord to vi.**
+1. **The rule checker silently skips a whole part that has any chord (divisi) in the stretch checked** (`usable` in `packages/core/src/rules/context.ts`, and three single-line rules in `builtin.ts`). Crossing, parallels and other checks vanished for that part, and the app showed no problem. None of the 20 pilot pieces has a sung part with chords. **Fixed 2026-11-26:** a sung part that splits is now checked along its highest and its lowest notes (crossing and spacing only between the facing notes; Tidy and automatic repair report chord problems and never move a chord). Instrument parts with chords, and middle notes of a three-way split, are still not checked, and the Problems panel now says so. The fix showed that the library's own eight-part example had four sets of parallel octaves while saying it had none; it has been rewritten.
+2. **The deceptive-cadence detector missed a dominant that passes through a diminished chord to vi.** **Fixed 2026-11-26.** Re-marking the saved composed answers with the fixed engine gives the same results as the hand review above (the two `prof` answers now pass; the `bare` answer that never reached vi still fails).
 3. A chord item whose root is a diminished seventh should not be asked as "name the root".
 
 ## Version 3 (not built)

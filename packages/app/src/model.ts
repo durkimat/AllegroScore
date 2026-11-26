@@ -8,7 +8,7 @@ import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
-  setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
+  setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
 import type { Problem, TextureNote, StyleSuggestion, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
 import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
@@ -437,6 +437,12 @@ export class AppModel {
   }
   #problemCache: { key: unknown[]; problems: Problem[] } | null = null;
   /** Every rule problem in the score (or the selection), worst first within each bar. Cached until the score, the checks or the selection change. */
+  /** What the rules cannot look at in the bars being checked, so that "no problems" is not read as more than it is. */
+  get notChecked(): string[] {
+    const score = this.displayed;
+    if (this.problemsScope !== 'selection' || this.deselected) return uncheckedLines(score);
+    return [...new Set(this.regions.flatMap((r) => uncheckedLines(score, { fromMeasure: r.fromMeasure, toMeasure: r.toMeasure, staves: r.staves })))];
+  }
   get problems(): Problem[] {
     const score = this.displayed;
     const scoped = this.problemsScope === 'selection' && !this.deselected;

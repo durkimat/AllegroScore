@@ -29,7 +29,8 @@ export function repairErrors(score: Score, commands: Command[], changed: Set<str
     let best: { cmd: Command; state: Judgement; size: number } | undefined;
     for (const id of ids) {
       const loc = locateEvent(preview, id);
-      if (!loc || loc.event.pitches.length === 0) continue;
+      // a chord is left alone: moving all its notes together would rewrite it
+      if (!loc || loc.event.pitches.length !== 1) continue;
       const key = keyAt(preview, loc.measureIndex);
       for (const k of [1, -1, 2, -2]) {
         const cmd: Command = { type: 'setPitches', eventId: id, pitches: loc.event.pitches.map((p) => stepPitch(p, k, key)) };

@@ -71,7 +71,8 @@ export function tidyScore(score: Score, opts: TidyOptions): TidyResult {
     for (const ids of [order(lower), order(any)]) {
       for (const id of ids.slice(0, 40)) {
         const loc = locateEvent(cur, id);
-        if (!loc || loc.event.pitches.length === 0 || loc.event.tieToNext || loc.event.grace) continue;
+        // a chord is left alone: moving all its notes together would rewrite a divisi the composer wrote
+        if (!loc || loc.event.pitches.length !== 1 || loc.event.tieToNext || loc.event.grace) continue;
         const prev = loc.index > 0 ? cur.measures[loc.measureIndex]!.voices[loc.voice]![loc.index - 1] : undefined;
         if (prev?.tieToNext) continue;
         const f = Math.max(0, loc.measureIndex - 1);

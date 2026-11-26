@@ -18,6 +18,10 @@ How to get the latest build: restart the docker stack (it rebuilds from the proj
 ### Texture notes and the rhythm map
 - [ ] **Texture section in the Prof panel** (under Problems). Open it on a score of your own. Are the notes useful or noisy? Is "I meant this" enough to quiet one? Does "Show where" select the right bars? Does the rhythm map make block chords obvious (solid shaded stripes)? Note anything the engine should have flagged but did not.
 
+### Rule checker on split parts (divisi)
+- [ ] Parts that split into two notes are now checked along their top and bottom notes. If you have a score with divisi, open the Problems panel: are the new findings right, or does it object to doublings you meant? Check that it says what it could not check (for example the piano's chords).
+- [ ] Play the rewritten eight-part example (`choral.eight-part-writing` in the library). Does it sound like a good eight-part I to V?
+
 ### Chord reading
 - [ ] **Prof's library choices** (now picked by the model; one extra short request per question). When you ask Prof something in everyday words, are the techniques it cites the ones you would expect?
 - [ ] **Does Prof name chords as you would?** The engine now looks at half-beats and uses the key to pick between readings (agreement with human analysts on chord roots: 68% to 74%). Open a score you know well (a hymn, a Bach chorale, a simple song), ask Prof for the harmony or open the chord labels, and check ten bars. Note where the label is wrong (a passing note read as a chord, an inversion with the wrong root, a secondary dominant missed). Those examples are what the next improvement needs. Also check that labels do not flicker: one chord per bar of a slow hymn should not turn into several.

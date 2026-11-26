@@ -67,7 +67,10 @@ export interface LineNote {
   bar: number;
 }
 
-/** One voice of one staff as a sequence of single notes (chords make it `polyphonic`). */
+/**
+ * One voice of one staff as a sequence of single notes. A sung line that splits into chords (divisi) is read as two lines, its highest notes and its lowest, which
+ * share the voice key. An instrument's line with chords is `polyphonic` and the rules about separate lines leave it out.
+ */
 export interface Line {
   key: string;
   part: string;
@@ -77,6 +80,8 @@ export interface Line {
   vocal: boolean;
   notes: LineNote[];
   polyphonic: boolean;
+  /** For a divisi sung line: which edge of the split this is. */
+  split?: 'top' | 'bottom';
 }
 
 /** Two lines sounding together at a moment `t` (either note may be missing: a rest). */

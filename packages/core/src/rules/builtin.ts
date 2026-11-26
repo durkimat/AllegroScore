@@ -77,8 +77,12 @@ const hiddenPerfects: RuleCheck = (ctx, cfg) => {
   }
 };
 
+/** Crossing and spacing are about the notes of two voices that face each other: the bottom of the upper one and the top of the lower one. */
+const facing = (pair: LinePair): boolean => pair.upper.split !== 'top' && pair.lower.split !== 'bottom';
+
 const voiceCrossing: RuleCheck = (ctx, cfg) => {
   for (const pair of ctx.pairs()) {
+    if (!facing(pair)) continue;
     for (const m of pair.moments) {
       if (!m.a || !m.b || m.t < ctx.lo || m.t >= ctx.hi) continue;
       if ((pair.upper.type !== undefined || pair.lower.type !== undefined) && m.a.midi < m.b.midi && m.a.start === m.t) {
@@ -92,7 +96,7 @@ const voiceSpacing: RuleCheck = (ctx, cfg) => {
   const maxGap = num(cfg, 'maxGap', 12);
   for (const pair of ctx.pairs()) {
     const { upper, lower } = pair;
-    if (!upper.type || !lower.type || lower.type === 'B' || TYPE_ORDER.indexOf(lower.type) !== TYPE_ORDER.indexOf(upper.type) + 1) continue;
+    if (!facing(pair) || !upper.type || !lower.type || lower.type === 'B' || TYPE_ORDER.indexOf(lower.type) !== TYPE_ORDER.indexOf(upper.type) + 1) continue;
     for (const m of pair.moments) {
       if (!m.a || !m.b || m.t < ctx.lo || m.t >= ctx.hi) continue;
       if (m.a.midi - m.b.midi > maxGap && (m.a.start === m.t || m.b.start === m.t)) {
