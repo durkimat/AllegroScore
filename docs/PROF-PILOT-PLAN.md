@@ -38,6 +38,26 @@ A condition counts as better only if it wins on average over at least three runs
 ## Run on 2026-11-26
 Tasks L1 (Brahms lullaby) and L2 (Greensleeves); conditions F0 (bare), F1 (short brief), F5 (tune-aware brief) and R (draft then revise); gemini-4-neon at medium thinking; two runs; the first usable option of each run. **16 pieces, none dropped, the melody unchanged in all 16.** 21 requests, 499,340 tokens (376,997 of them thinking), against the estimate of 1.2 million. Pieces and per-piece figures are in `benchmarks/pilot-2026-11/manifest.json`; figures by method are deliberately not written here until the listening is done, so the listener can read this page. Comparison pieces added: Brahms's own song and a published four-part hymn setting of Greensleeves (strong), and one held chord per bar (weak). The review screen offers this set first, with three hidden repeats and names withheld until everything is rated. Not done: the style comparison, and a second listener. The decision rule asked for at least three runs per tune: with two, treat any winner as a lead to test, not a result.
 
+## Results (project owner's ratings, received 2026-11-26)
+`benchmarks/pilot-2026-11/ratings-matthew.csv`: 20 pieces and 3 hidden repeats, rated blind, **before** the fix for the silent choir on listening screens (which sounds were heard is not recorded). Repeats: unchanged once, up one point on both scales twice.
+| Method (4 pieces each) | Interest | Musicality | Kept |
+|---|---|---|---|
+| F0 bare | 4.0 | 4.25 | 3 of 4 |
+| F1 short brief | 4.5 | 4.25 | 3 of 4 |
+| F5 tune-aware brief | 4.5 | 4.25 | 3 of 4 |
+| R draft then revise | 4.75 | 4.25 | 4 of 4 |
+- **No winner under the decision rule:** the gaps are no larger than the listener's own wobble, with two runs. R is a lead to test. Greensleeves scored higher than the lullaby for every method on interest or equal.
+- Rule errors again did not predict ratings (several Greensleeves pieces with 11 to 14 errors were rated 5).
+- **The comparison pieces did not calibrate well.** Each lacks parts the others have, and the Brahms file gives the singer an oboe sound (MIDI program 69), heard as a trumpet. Next time, comparison pieces need the same forces.
+- **Owner's main finding: the parts plod.** Little free, flowing movement or counterpoint, most obvious on Greensleeves; piano figures that never change.
+
+### The plod, measured (one-off script, same measure on both)
+| | 30 Bach chorales (music21 corpus, statistics only): quartiles | 16 pilot pieces: range |
+|---|---|---|
+| Lower-voice notes that start while the tune holds a note | 23% / 27% / 32% | 0% to 12% |
+| Lower-voice bars with the same rhythm as the bar before | 2% / 4% / 10% | 13% to 44% |
+Piano bars copying the previous rhythm: 32% to 100% (169 songs for voice and piano: median 53%, upper quarter 69% and above). The three pieces the listener called regular in the piano were at 86% to 100%. Chorales are one style, with four voices and no piano, so these are a direction, not a target. Causes not yet tested: nothing asked for counterpoint, and the texture plan used by F5 says the piano "supports with a steady figure" (F0, F1 and some R pieces have very regular pianos too, so that line is not the whole cause).
+
 ## What is ready
 - The harness has the pilot conditions: `F5` (tune-aware brief; `QUALITY_STYLE=0|1|2` picks which suggested style) and `R` (draft then revise), plus a pilot task `L1` (Brahms Lullaby: write alto, tenor, bass and piano under the melody) and a gate that records whether the melody was left exactly as it was (`melodyIntact` in the manifest). Example, when credit is available: `QUALITY_BENCH=1 QUALITY_KEY_FILE=... QUALITY_ONLY=L1-P1 QUALITY_CONDITIONS=F0-neon:medium,F1-neon:medium,F5-neon:medium,R-neon:medium QUALITY_OUT=benchmarks/pilot-2026-11 npx vitest run packages/ai/src/quality-bench.test.ts`.
 - Sound: a General MIDI sound bank (MuseScore General through SpessaSynth) so listening is not held back by the old synthesiser. Not yet heard by the owner.
