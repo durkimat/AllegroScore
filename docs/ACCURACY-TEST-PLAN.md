@@ -1,4 +1,24 @@
-# Measuring how accurate Prof is (proposal, 2026-11-26; not built yet)
+# Measuring how accurate Prof is (2026-11-26)
+
+## Version 1 is built; no real model has taken it yet
+41 items (`packages/ai/src/accuracy.ts`), the same every time. Every third item of each kind is held out.
+| Kind | Items | How it is marked |
+|---|---|---|
+| Spot a planted fault | 11: two each of parallels, crossing, spacing and range, and 3 clean passages. Each is checked to have exactly that fault by the rule checker | automatically, from the final `ANSWER:` line |
+| Write a named cadence or non-chord tone | 10 (four cadence types, a suspension, a passing note) | the engine's detectors on the first option Prof would show. A "not found" needs a person's look |
+| Name a chord in a real song | 10 songs from the analysed set, one chord each | automatically against the human analysis; root first, quality second. Needs the local song copies (not in the repository) |
+| Explain a technique | 10, with checklists from source-checked entries | a person, on a shuffled sheet that hides which method answered |
+
+Each item is asked two ways: **prof** (as the app asks: library, engine analysis, rule list) and **bare** (the question alone). Reading the results:
+- With about 10 items of a kind, one or two items' difference is noise. Use `ACCURACY_RUNS` to repeat.
+- In `prof`, explanation questions can be helped by the very library entry the checklist came from: that shows whether Prof passes the library on correctly, not whether the library is right.
+- In `prof`, spot-the-fault gets the list of rules checked, and library entries chosen partly from the faults the engine found: this is how the app behaves, but it is a hint.
+- In `prof`, chord questions include the engine's own reading. The engine disagrees with the human on 2 of the 10, so these show whether Prof can overrule a wrong or doubtful label.
+- A human analysis can be debatable; read any miss before believing it.
+
+Run: see the top of `packages/ai/src/accuracy-live.test.ts`. A rehearsal with a stand-in sent 82 requests with about 160,000 input tokens; a real model adds its replies and thinking. Requests and tokens are capped (120 and 600,000 by default).
+
+# Background and sources
 
 ## What to test, and where the right answers come from
 | Kind of task | Where the answer key comes from | How it is marked |
@@ -23,5 +43,5 @@ Making questions from marked-up scores avoids copying anyone's exam paper, gives
 
 Not searched yet: Open Music Theory's worksheets and answer keys, and openly licensed university quiz banks.
 
-## First version (about 40 items)
-10 chord/cadence reading, 10 planted errors, 10 "use this technique", 10 explanations. Report each kind separately: one combined score would hide where Prof is weak. Run each item more than once, since answers vary between runs. Record every real wrong answer the owner meets as a new item.
+## Keeping it useful
+Report each kind separately: one combined score would hide where Prof is weak. Run each item more than once, since answers vary between runs. Record every real wrong answer the owner meets as a new item.

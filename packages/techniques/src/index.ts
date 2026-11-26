@@ -4,3 +4,4 @@ export { selectTechniques, learningPath, renderForPrompt, constraintsOf, techniq
 export type { Query } from './retrieve';
 export { LIBRARY } from './library';
 export * from './listening';
+export { scoreFor } from './example-harness';
