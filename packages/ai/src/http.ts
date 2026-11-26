@@ -199,6 +199,32 @@ export class HttpProvider implements ProfProvider {
     }
   }
 
+  /** One short plain-text request, with no retry on a bad answer: the caller has a fallback. */
+  async complete(system: string, user: string, signal?: AbortSignal): Promise<string> {
+    const f = this.o.fetch ?? fetch;
+    if (signal?.aborted) throw new Error('Cancelled');
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), Math.min(this.o.timeoutMs ?? 60_000, 60_000));
+    signal?.addEventListener('abort', () => ctrl.abort(), { once: true });
+    try {
+      this.o.meter?.take(this.o.model);
+      const res = await f(`${this.o.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${this.o.apiKey}` },
+        // room for hidden thinking, which counts against the limit; a choice needs little of it
+        body: JSON.stringify({ model: this.o.model, max_tokens: DEFAULT_MAX_TOKENS, ...(this.o.reasoningEffort ? { reasoning_effort: 'low' } : {}), temperature: 0.2, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
+        signal: ctrl.signal,
+      });
+      const text = await res.text();
+      if (!res.ok) throw new Error(`The model service answered ${res.status}: ${text.slice(0, 200)}`);
+      const body = JSON.parse(text) as ChatResponse & { usage?: unknown };
+      this.o.meter?.add(this.o.model, body.usage);
+      return body.choices?.[0]?.message?.content ?? '';
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async #askOnce(request: ProfRequest, shorter: boolean, limit: number): Promise<ProfReply> {
     const f = this.o.fetch ?? fetch;
     const earlier = historyMessages(request.history);

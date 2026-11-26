@@ -68,4 +68,6 @@ export interface ProfProvider {
   /** True when the provider has a fast and a strong model and honours `request.tier`. */
   readonly tiers?: boolean;
   ask(request: ProfRequest): Promise<ProfReply>;
+  /** A short plain-text question (no score, no options), for side tasks such as choosing library entries. Optional. */
+  complete?(system: string, user: string, signal?: AbortSignal): Promise<string>;
 }

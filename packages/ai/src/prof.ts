@@ -4,6 +4,7 @@ import type { Technique } from '@allegroscore/techniques';
 import { constraintsOf, renderForPrompt, selectTechniques } from '@allegroscore/techniques';
 import { annotateDurationErrors, padShortBars } from './durations';
 import { groundingTags } from './grounding';
+import { pickTechniques } from './pick';
 import { chooseTier } from './router';
 import type { Quality, Tier } from './router';
 import { repairErrors } from './repair';
@@ -46,6 +47,11 @@ export interface AskProfOptions {
   rules?: RuleSet;
   /** The technique library. Relevant entries are put in the prompt, and citations are checked against it. */
   library?: Technique[];
+  /**
+   * How library entries are chosen: `words` (default) by word matching; `model` has the model pick from a word-matched shortlist, one extra short request.
+   * Falls back to `words` if the provider cannot do that or the answer is unusable.
+   */
+  retrieval?: 'words' | 'model';
   /** How much effort: `quick` always uses the fast model, `careful` the strong one, `auto` (default) chooses by the task and escalates if the fast model fails. */
   quality?: Quality;
   /** Give the model the library's rules, techniques and the engine's analysis (default true). `false` asks the bare question, for measuring what the library adds; every option is still checked the same way. */
@@ -148,7 +154,14 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
   const partName = (id: string) => score.parts.find((p) => p.id === id)?.name ?? id;
   const library = grounded ? (opts.library ?? []) : [];
   const pinned = scored ? pinnedTechniques(score, rangeForRules).flatMap((id) => library.filter((t) => t.id === id)) : [];
-  const found = library.length > 0 ? selectTechniques(library, { text: `${opts.task} ${existing.map((p) => p.message).join(' ')}`, tags: groundingTags(analysis, existing, opts.task), ...(style ? { style, ...(strict ? { strictStyle: true } : {}) } : {}) }, 3).map((r) => r.technique) : [];
+  const query = { text: `${opts.task} ${existing.map((p) => p.message).join(' ')}`, tags: groundingTags(analysis, existing, opts.task), ...(style ? { style, ...(strict ? { strictStyle: true } : {}) } : {}) };
+  let found: Technique[] = [];
+  if (library.length > 0) {
+    if (opts.retrieval === 'model' && opts.provider.complete) {
+      opts.onProgress?.('Choosing techniques from the library…');
+      found = (await pickTechniques((system, user, signal) => opts.provider.complete!(system, user, signal), library, query, 3, opts.signal)).techniques;
+    } else found = selectTechniques(library, query, 3).map((r) => r.technique);
+  }
   const offered = [...pinned, ...found.filter((t) => !pinned.some((x) => x.id === t.id))];
   const known = new Set((opts.library ?? []).map((t) => t.id));
   const techniques = offered.length > 0 ? offered.map(renderForPrompt).join('\n\n') : undefined;

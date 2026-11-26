@@ -56,6 +56,10 @@ export class RoutedProvider implements ProfProvider {
   get lastUsage(): unknown {
     return ((this.lastTier === 'strong' ? this.strong : this.fast) as { lastUsage?: unknown }).lastUsage;
   }
+  /** Side tasks go to the fast model. */
+  complete(system: string, user: string, signal?: AbortSignal): Promise<string> {
+    return this.fast.complete ? this.fast.complete(system, user, signal) : Promise.reject(new Error('this model cannot be asked side questions'));
+  }
   ask(request: ProfRequest): Promise<ProfReply> {
     this.lastTier = request.tier === 'strong' ? 'strong' : 'fast';
     return (this.lastTier === 'strong' ? this.strong : this.fast).ask(request);
