@@ -26,5 +26,14 @@ On the fresh set the word ranker now puts an acceptable entry first for **16 of 
 
 `pickTechniques` (`packages/ai/src/pick.ts`) does this: a separate short request, the 20 candidates in alphabetical order so the ranker does not steer, and a fall-back to word matching if the call fails or names nothing on the list. `askProf` uses it only with `retrieval: 'model'`; the app does not turn it on yet. **It has not been measured with a real model.** `packages/ai/src/retrieval-live.test.ts` will do that (39 requests, about 58,000 input tokens in a rehearsal against a fake service). With 39 requests, and answer lists written by us, only a large difference will mean much; a good pick we did not list counts as a miss, so read the rows.
 
+## 2026-11-26: measured live, and now on in the app
+gemini-4-neon, one run over the 39 fresh requests, 39 extra requests, 71,294 tokens in all (about 1,800 a question, a quarter of it thinking). Results in `docs/coverage/retrieval-model.json`.
+| An acceptable entry is… | Word matching | Model picks from 20 |
+|---|---|---|
+| first | 16 of 39 (41%) | **32 of 39 (82%)** |
+| in the top three | 24 of 39 (62%) | **35 of 39 (90%)** |
+
+It put a right entry first in 17 requests where word matching did not, and the reverse happened once. In two of its four top-three misses the right entry was not on the shortlist. Limits: one run, one model, 39 requests, and answer lists written by us. The app now uses it; a failed or unusable answer falls back to word matching. Anything above that says it is off or unmeasured is out of date.
+
 ## Earlier recommendation (the design above replaces it: a separate request lets the chosen entries be sent in full)
 A two-stage retrieval: the word ranker proposes about 15 candidates, and the model that is already answering the request picks the best three to five from their one-line descriptions. The extra cost is a few hundred words in a prompt that is already being sent, and no extra request. This also fits "Prof as a brief builder". It should be measured on the fresh set before it is trusted: when the model-written brief was tried in the benchmark (condition FA) it chose cautious techniques and scored lowest, so the picking prompt needs to ask for variety and the engine's rhythm and texture facts should be part of it.

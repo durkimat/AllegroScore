@@ -59,6 +59,13 @@ describe('model-assisted retrieval (with a fake model)', () => {
     expect(meter.requests).toBe(1);
     expect(meter.totalTokens).toBe(15);
   });
+
+  it('never asks for more room than the composer allows', async () => {
+    const sent: number[] = [];
+    const fetch = (async (_url: string, init: RequestInit) => { sent.push(JSON.parse(String(init.body)).max_tokens); return new Response('{"choices":[{"message":{"content":"ok"}}]}'); }) as unknown as typeof globalThis.fetch;
+    for (const maxTokens of [4000, 40000]) await new HttpProvider({ baseUrl: 'http://x/v1', apiKey: 'k', model: 'm', maxTokens, fetch }).complete('s', 'u');
+    expect(sent).toEqual([4000, 8000]);
+  });
 });
 
 describe('askProf with model-assisted retrieval', () => {

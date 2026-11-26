@@ -212,7 +212,7 @@ export class HttpProvider implements ProfProvider {
         method: 'POST',
         headers: { 'content-type': 'application/json', authorization: `Bearer ${this.o.apiKey}` },
         // room for hidden thinking, which counts against the limit; a choice needs little of it
-        body: JSON.stringify({ model: this.o.model, max_tokens: DEFAULT_MAX_TOKENS, ...(this.o.reasoningEffort ? { reasoning_effort: 'low' } : {}), temperature: 0.2, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
+        body: JSON.stringify({ model: this.o.model, max_tokens: Math.min(this.o.maxTokens ?? DEFAULT_MAX_TOKENS, DEFAULT_MAX_TOKENS), ...(this.o.reasoningEffort ? { reasoning_effort: 'low' } : {}), temperature: 0.2, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
         signal: ctrl.signal,
       });
       const text = await res.text();

@@ -1629,6 +1629,8 @@ export class AppModel {
         // The checks that apply to this score's style, at the trust level the user has chosen.
         settings: this.ruleSettings,
         library: LIBRARY,
+        // the model picks techniques from a word-matched shortlist (one extra short request; word matching alone if that fails)
+        retrieval: 'model',
         quality,
         ambition: this.ambition,
         signal,

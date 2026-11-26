@@ -48,7 +48,7 @@ export interface AskProfOptions {
   /** The technique library. Relevant entries are put in the prompt, and citations are checked against it. */
   library?: Technique[];
   /**
-   * How library entries are chosen: `words` (default) by word matching; `model` has the model pick from a word-matched shortlist, one extra short request.
+   * How library entries are chosen (the app asks for `model`): `words` (default) by word matching; `model` has the model pick from a word-matched shortlist, one extra short request.
    * Falls back to `words` if the provider cannot do that or the answer is unusable.
    */
   retrieval?: 'words' | 'model';

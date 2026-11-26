@@ -1107,10 +1107,19 @@ await lay.evaluate(() => { __model.selectAll(); });
 check('selecting everything is called the whole score in the Prof panel', (await lay.getByTestId('selection-chip').textContent()).startsWith('Whole score'));
 // ---- a reply that runs out of room: soft limit, retry with more, tokens shown ----
 const seenLimits = [];
+const sidePicks = [];
 let calls = 0;
 const goodNotation = '#allegro 0.2\nm5\nS1: D5h{-o} F#5h{Glo-}\nm6\nS1: E5h{-ri-} C#5h{-a}';
 await lay.route('**/llm/v1/chat/completions', async (route) => {
-  seenLimits.push(JSON.parse(route.request().postData()).max_tokens);
+  const body = JSON.parse(route.request().postData());
+  // the short side question that picks library techniques: answer it with the first entry offered
+  if (body.messages[0].content.startsWith('You choose which entries')) {
+    sidePicks.push(body.max_tokens);
+    const id = body.messages[1].content.split('ENTRIES:\n')[1].split(':')[0];
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ choices: [{ message: { content: JSON.stringify({ ids: [id] }) } }], usage: { prompt_tokens: 90, completion_tokens: 10, total_tokens: 100 } }) });
+    return;
+  }
+  seenLimits.push(body.max_tokens);
   const first = ++calls === 1;
   await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
     choices: [{ message: { content: first ? '{"message":"Here is' : JSON.stringify({ message: 'ok', options: [{ title: 'Smoother', explanation: 'x', techniques: [], notation: goodNotation }] }) }, finish_reason: first ? 'length' : 'stop' }],
@@ -1121,7 +1130,8 @@ await lay.evaluate(() => { __model.setModelSettings({ kind: 'http', baseUrl: '/l
 await lay.getByRole('button', { name: 'Rework this' }).click();
 await lay.waitForSelector('[data-testid="card-A"]', { timeout: 15000 });
 check('a cut-off reply is asked again with twice the room', JSON.stringify(seenLimits) === '[4000,8000]', JSON.stringify(seenLimits));
-check('the Prof panel shows the tokens the question used, retries and hidden thinking included', (await lay.getByTestId('usage-line').textContent()).includes('7,200 tokens') && (await lay.getByTestId('usage-line').textContent()).includes('500 thinking') && (await lay.getByTestId('usage-line').textContent()).includes('2 requests'));
+check('the Prof panel shows the tokens the question used, retries and hidden thinking included', (await lay.getByTestId('usage-line').textContent()).includes('7,300 tokens') && (await lay.getByTestId('usage-line').textContent()).includes('500 thinking') && (await lay.getByTestId('usage-line').textContent()).includes('3 requests'));
+check('the model is asked once to pick techniques, within the composer\'s token limit', JSON.stringify(sidePicks) === '[4000]', JSON.stringify(sidePicks));
 await lay.evaluate(() => __model.setModelSettings({ kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '', maxTokens: 8000 }));
 await lay.unroute('**/llm/v1/chat/completions');
 await lay.evaluate(() => { __model.setModelSettings({ ...__model.modelSettings, kind: 'http', baseUrl: '/llm/v1', model: 'x' }); });

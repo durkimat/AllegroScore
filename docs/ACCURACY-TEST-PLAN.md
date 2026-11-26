@@ -1,6 +1,22 @@
 # Measuring how accurate Prof is (2026-11-26)
 
-## Version 1 is built; no real model has taken it yet
+## First live run (2026-11-26, gemini-4-neon at low thinking, one run, word-matched library): version 1 is too easy
+82 answers, no failed requests, 88 requests, 392,321 tokens (185,129 of them thinking). Results in `benchmarks/accuracy/`.
+| Kind | prof | bare |
+|---|---|---|
+| Spot a planted fault | 10 of 11 as marked; 11 of 11 after the correction below | the same |
+| Write a named cadence or non-chord tone | 10 of 10 | 10 of 10 |
+| Name a chord | 10 of 10 | 10 of 10 |
+| Explanations | not yet marked | not yet marked |
+- **Correction:** the one "miss", err-09, was a fault in the test. Its "clean" passage had a tenor A4, above the usual C3-G4, and passed because the app's check allows two semitones. Both methods named it, correctly. Clean passages must now meet the strict range, so the fault items built today differ a little from the ones in that run; do not compare them item by item.
+- **What it shows:** on short, basic tasks this model does not need Prof's grounding. The test cannot show a difference between methods, because both are at the top. It does not show that Prof is accurate on long pieces, full piano-and-choir writing, applied technique, or subtle faults.
+- Five composed answers were read by hand (deceptive cadences and a 4-3 suspension) and were right.
+- On the two chords where the engine disagrees with the human analyst, `prof` answered with the human's reading, so the engine's label did not lead it astray there.
+
+## Version 2: harder items (not built)
+Faults hidden in longer passages (8 to 16 bars, more than one voice pair, sometimes two faults); chords between beats, inversions with figures, applied chords and key changes; writing under constraints (a given melody, two techniques at once, a named place, over 8 bars) checked for each constraint; explanations of what happens in a given score, not of a textbook term.
+
+## Version 1
 41 items (`packages/ai/src/accuracy.ts`), the same every time. Every third item of each kind is held out.
 | Kind | Items | How it is marked |
 |---|---|---|

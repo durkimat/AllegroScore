@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_RULE_SETTINGS, applyCommand, applyNotation, checkScoreRules, createSequentialIds } from '@allegroscore/core';
-import { LIBRARY } from '@allegroscore/techniques';
-import { FAULTS, answerLine, explainItems, markChord, markFault, markWritten, spotErrorItems, useTechniqueItems, type Item } from './accuracy';
+import { applyCommand, applyNotation, createSequentialIds } from '@allegroscore/core';
+import { LIBRARY, scoreFor } from '@allegroscore/techniques';
+import { FAULTS, answerLine, problemsOf, explainItems, markChord, markFault, markWritten, spotErrorItems, useTechniqueItems, type Item } from './accuracy';
 
 const errors = spotErrorItems(LIBRARY);
 
@@ -12,9 +12,13 @@ describe('planted errors', () => {
   });
   it('each has exactly the fault in its answer key, by the rule checker, and clean ones have none', () => {
     for (const i of errors) {
-      const found = new Set(checkScoreRules(i.score, i.range, DEFAULT_RULE_SETTINGS).problems.map((p) => FAULTS[p.code] ?? p.code));
+      const found = new Set(problemsOf(i.score).map((p) => FAULTS[p.code] ?? p.code));
       expect([...found], i.id).toEqual(i.expect === 'none' ? [] : [i.expect]);
     }
+  });
+  it('does not call a passage clean when a voice goes even slightly beyond its usual range', () => {
+    const tenorHigh = scoreFor('S: E5h D5h\nA: C5h B4h\nT: A4h G4h\nB: C3h G2h').score;
+    expect(problemsOf(tenorHigh).map((p) => p.code)).toContain('voice-range');
   });
   it('is the same every time', () => {
     expect(spotErrorItems(LIBRARY).map((i) => i.expect + JSON.stringify(i.score.measures[0]!.voices, (k, v) => (k === 'id' ? undefined : v)))).toEqual(errors.map((i) => i.expect + JSON.stringify(i.score.measures[0]!.voices, (k, v) => (k === 'id' ? undefined : v))));

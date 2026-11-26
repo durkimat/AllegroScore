@@ -3,7 +3,7 @@
  * error, write a named cadence or non-chord tone, name a chord in a real song); explanations get a checklist for a person to mark. Every third item of each kind
  * is held out: never use those to improve prompts, entries or the engine.
  */
-import { DEFAULT_RULE_SETTINGS, analyse, applyCommand, beatTicks, checkScoreRules, createScore, createSequentialIds, measureLength, pcName, serializeNotation } from '@allegroscore/core';
+import { DEFAULT_RULE_SETTINGS, analyse, applyCommand, beatTicks, checkRules, checkScoreRules, createScore, createSequentialIds, measureLength, pcName, serializeNotation } from '@allegroscore/core';
 import type { HumanChordLabel, ProposalRange, Score } from '@allegroscore/core';
 import { scoreFor } from '@allegroscore/techniques';
 import type { Technique } from '@allegroscore/techniques';
@@ -36,7 +36,15 @@ export const FAULTS: Record<string, string> = {
   'voice-range': 'a note outside its voice\'s range',
 };
 
-const problemsOf = (s: Score) => checkScoreRules(s, everything(s), DEFAULT_RULE_SETTINGS).problems;
+/**
+ * The app's checks, plus voice ranges with no leeway. The app allows two semitones beyond the usual range, which made a "clean" passage with a tenor A4 into a
+ * question where the model was right and the answer key wrong (first live run, 2026-11-26).
+ */
+export const problemsOf = (s: Score) => {
+  const app = checkScoreRules(s, everything(s), DEFAULT_RULE_SETTINGS).problems.filter((p) => p.code !== 'voice-range');
+  return [...app, ...checkRules(s, STRICT_RANGE, everything(s))];
+};
+const STRICT_RANGE = { id: 'accuracy-range', name: 'Usual voice ranges', rules: [{ rule: 'voice-range', severity: 'warning' as const, params: { tolerance: 0 } }] };
 const STEP_NAMES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 
 /** Every way of moving one note of a clean passage (by scale steps, keeping letters natural) that creates faults of exactly one kind, and of the kind asked for. */
@@ -127,7 +135,10 @@ export function useTechniqueItems(): Item[] {
 
 export interface Written { found: boolean; ruleErrors: number }
 
-/** Does the engine find what was asked for in a score Prof wrote? A "no" needs a person's look: the detectors are not perfect. */
+/**
+ * Does the engine find what was asked for in a score Prof wrote? A "no" needs a person's look, because the detectors are not perfect. A "yes" is lenient: any
+ * suspension counts (not only a 4-3), and a cadence is judged from the engine's reading of the chords.
+ */
 export function markWritten(item: Item, written: Score): Written {
   const a = analyse(written, { fromMeasure: 0, toMeasure: written.measures.length - 1 });
   const [type, name] = item.expect.split(':') as [string, string];
