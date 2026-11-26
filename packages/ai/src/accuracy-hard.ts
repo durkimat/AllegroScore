@@ -71,7 +71,7 @@ const LIMITS = 'Judge only these four faults. Parallel fifths or octaves: two vo
 /** Eight-bar passages built from clean one-bar library examples in one key, joined only where the join stays clean; then 0, 1 or 2 faults are hidden in them. */
 export function hiddenFaultItems(library: Technique[], plan: number[] = [1, 2, 1, 2, 0, 1, 2, 1, 2, 0], key = 'C major'): Item[] {
   const seen = new Set<string>();
-  const pool = library.flatMap((t) => t.examples.filter((x) => x.kind === 'good' && x.key === key && ['S:', 'A:', 'T:', 'B:'].every((v) => x.notation.includes(v)) && !/R[whqest]|~|:\d|</.test(x.notation)))
+  const pool = library.flatMap((t) => t.examples.filter((x) => x.kind === 'good' && x.key === key && ['S:', 'A:', 'T:', 'B:'].every((v) => x.notation.includes(v)) && !/R[whqest]|~|:\d|<|\[/.test(x.notation)))
     .map((x) => x.notation.trim())
     .filter((n) => { if (seen.has(n)) return false; seen.add(n); const r = scoreFor(n, key); return !r.error && r.score.measures[0]!.time === undefined ? true : !r.error; })
     .filter((n) => { const s = fromBars([n], key); return s !== undefined && faultsIn(s).length === 0; });

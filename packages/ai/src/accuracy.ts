@@ -70,7 +70,7 @@ export function plant(notation: string, key: string | undefined, rule: string): 
 }
 
 export function spotErrorItems(library: Technique[], perFault = 2, clean = 3): Item[] {
-  const passages = library.flatMap((t) => t.examples.filter((x) => x.kind === 'good' && ['S:', 'A:', 'T:', 'B:'].every((v) => x.notation.includes(v)) && !/R[whqest]/.test(x.notation)))
+  const passages = library.flatMap((t) => t.examples.filter((x) => x.kind === 'good' && ['S:', 'A:', 'T:', 'B:'].every((v) => x.notation.includes(v)) && !/R[whqest]|\[/.test(x.notation)))
     .filter((x) => { const r = scoreFor(x.notation, x.key); return !r.error && problemsOf(r.score).length === 0; });
   const items: Item[] = [];
   const used = new Set<string>();

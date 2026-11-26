@@ -13,8 +13,29 @@
 - Five composed answers were read by hand (deceptive cadences and a 4-3 suspension) and were right.
 - On the two chords where the engine disagrees with the human analyst, `prof` answered with the human's reading, so the engine's label did not lead it astray there.
 
-## Version 2: harder items (not built)
-Faults hidden in longer passages (8 to 16 bars, more than one voice pair, sometimes two faults); chords between beats, inversions with figures, applied chords and key changes; writing under constraints (a given melody, two techniques at once, a named place, over 8 bars) checked for each constraint; explanations of what happens in a given score, not of a textbook term.
+## Version 2: harder items, first run 2026-11-26 (gemini-4-neon, low thinking, one run, model-picked library)
+26 items (`packages/ai/src/accuracy-hard.ts`): 10 eight-bar passages with 0 to 2 hidden faults, 10 harder chords, 6 melodies to harmonise with demands at named bars. 78 requests, 469,512 tokens (272,283 thinking). One bare chord request timed out. Results: `benchmarks/accuracy/2026-11-26-gemini-4-neon-v2.json`.
+| Kind | prof, as marked | bare, as marked | prof, after review | bare, after review |
+|---|---|---|---|---|
+| Hidden faults | 9/10 | 8/10 | 10/10 | 9/10 |
+| Hard chords | 9/10 | 8/9 | 9/9 | 8/8 |
+| Composing to demands | 4/6 | 5/6 | 6/6 | 5/6 |
+| Total | 22/26 | 21/25 | 25/25 | 22/24 |
+
+**The review was done after seeing the results, so read both sets of columns.** The changes:
+- **hidden-03 was a faulty item.** Both methods reported a voice crossing and parallel octaves that the key did not have. The crossing is real (tenor A4 above alto G4); the checker missed it because another bar had split parts (see below). The octaves also fit the question's definition, between notes in an eight-part bar.
+- **hardchord-06 is set aside.** The human analysis calls it a diminished seventh applied to ii (root A sharp). The score spells it from F double sharp and it returns to V, which supports the answer both methods gave. A diminished seventh's root cannot be settled by its sound.
+- **compose-04 (prof) and compose-05 (prof) had deceptive cadences the engine missed:** the dominant passes through a diminished chord on its way to vi, and the detector wants the dominant immediately before. compose-04 (bare) never reached vi: a real miss, as was hidden-07 (bare, a missed parallel).
+- **Still too close to the top** to show a reliable difference between the methods, from one run.
+- Hidden items no longer use bars with split parts, so the set differs from the one in this run.
+
+### Faults found in our own tools
+1. **The rule checker silently skips a whole part that has any chord (divisi) in the stretch checked** (`usable` in `packages/core/src/rules/context.ts`, and three single-line rules in `builtin.ts`). Crossing, parallels and other checks vanish for that part, and the app shows no problem. **Not yet fixed.** None of the 20 pilot pieces has a sung part with chords.
+2. **The deceptive-cadence detector misses a dominant that passes through a diminished chord to vi.**
+3. A chord item whose root is a diminished seventh should not be asked as "name the root".
+
+## Version 3 (not built)
+At this size the model handles these. Next: whole-song questions, several techniques sustained over 16 bars or more with piano, judging which of two settings is better and why (against the owner's ratings), and repeats to measure variation.
 
 ## Version 1
 41 items (`packages/ai/src/accuracy.ts`), the same every time. Every third item of each kind is held out.
