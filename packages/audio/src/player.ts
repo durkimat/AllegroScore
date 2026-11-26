@@ -17,6 +17,16 @@ export interface PlayerOptions {
   soundfont?: SoundfontEngine;
 }
 
+let shared: AudioContext | undefined;
+/**
+ * One audio context for every player on the page. The sound bank's synthesiser is built on the first context that plays it and cannot be connected to another: when
+ * the editor and the listening screens each made their own, whichever came second was silent wherever the bank was used.
+ */
+export function sharedAudioContext(): AudioContext {
+  if (!shared || shared.state === 'closed') shared = new AudioContext();
+  return shared;
+}
+
 /**
  * Transport for a built `Playback`: play, pause, stop, seek, loop a region. Notes are scheduled just ahead of the clock, so long scores
  * do not create thousands of audio nodes at once.
@@ -49,7 +59,7 @@ export class Player {
     this.#library = options.library;
     this.#soundfont = options.soundfont;
     this.#lookahead = options.lookahead ?? 0.6;
-    this.#factory = options.contextFactory ?? (() => new AudioContext());
+    this.#factory = options.contextFactory ?? sharedAudioContext;
   }
 
   /** Sets what to play. `region` limits playback to a time span (for selections); `loop` repeats it. Stops any current playback. */
@@ -235,7 +245,8 @@ export class Player {
   /** Releases the audio context (call when leaving the page). */
   async dispose(): Promise<void> {
     this.stop();
-    await this.#ctx?.close();
+    // the shared context belongs to the page, not to one player
+    if (this.#ctx !== shared) await this.#ctx?.close();
     this.#ctx = undefined;
   }
 

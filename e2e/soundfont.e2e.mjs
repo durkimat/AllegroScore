@@ -42,5 +42,17 @@ await p.waitForTimeout(4000);
 const peak = await p.evaluate(() => window.__peak);
 check('playing the demo through the sound bank is audible', peak > 0.02, `peak ${peak.toFixed(3)}`);
 check('the notes were played by the sound bank, not the built-in synthesiser', (await p.evaluate(() => window.__bankNotes)) > 20, `notes ${await p.evaluate(() => window.__bankNotes)}`);
+// the listening screens have their own players: after the editor has played, a choir-only piece there must still be heard
+await p.evaluate(() => { __model.player.stop(); });
+await p.waitForTimeout(800);
+await p.getByTestId('file-listening').click();
+await p.getByTestId('lt-benchmark').click();
+await p.waitForSelector('[data-testid="bm"]', { timeout: 20000 });
+check('the listening screen says the sampled instruments are in use', (await p.getByTestId('bm-sounds').textContent()).startsWith('Sounds: sampled instruments (the choir'));
+await p.evaluate(() => { window.__peak = 0; });
+await p.getByTestId('bm-play-start').click(); // the starting point of a pilot piece: the tune alone, sung by the choir
+await p.waitForTimeout(12000);
+const pilotPeak = await p.evaluate(() => window.__peak);
+check('a choir-only piece is audible on the listening screen after the editor has played', pilotPeak > 0.01, `peak ${pilotPeak.toFixed(3)}`);
 check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
 await b.close();

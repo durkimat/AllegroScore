@@ -6,6 +6,7 @@ import type { AppModel } from './model';
 import { consistency, groupOf, loadPrefs, loadSeed, pairsFor, percent, prefsToCsv, savePrefs, winTable, withRepeats } from './benchmark';
 import type { BenchEntry, Preference } from './benchmark';
 import { BenchmarkSetPicker, chosenSet } from './BenchmarkSet';
+import { SoundStatus } from './SoundStatus';
 
 const manifestLoaders = import.meta.glob('../../../benchmarks/*/manifest.json', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 const fileLoaders = import.meta.glob('../../../benchmarks/*/{outputs,starts}/*.musicxml', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
@@ -131,6 +132,7 @@ export function BenchmarkCompare({ model, onBack }: { model: AppModel; onBack: (
         </div>
       </div>
       <BenchmarkSetPicker keys={Object.keys(manifestLoaders)} value={setKey ?? ''} testId="bc-set" onChange={(k) => { setIndex(0); setSetKey(k); }} />
+      <SoundStatus model={model} />
       {error && <p className="error" role="alert">{error}</p>}
       {pair && !finished && (
         <>

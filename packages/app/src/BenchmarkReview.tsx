@@ -5,6 +5,7 @@ import { Player, buildPlayback } from '@allegroscore/audio';
 import type { AppModel } from './model';
 import { groupOf, loadBlind, loadRatings, loadSeed, orderPieces, percent, ratedCount, ratingsToCsv, saveBlind, saveRatings, hasAnchors, withPieceRepeats } from './benchmark';
 import { BenchmarkSetPicker, chosenSet } from './BenchmarkSet';
+import { SoundStatus } from './SoundStatus';
 import type { BenchEntry, Rating } from './benchmark';
 
 // The benchmark folders are part of the repository. Each file is fetched only when it is first played (every one is its own small chunk).
@@ -210,6 +211,7 @@ export function BenchmarkReview({ model, onClose, onBack }: { model: AppModel; o
         <div><b>What was asked:</b> “{cur.prompt}”</div>
       </div>
 
+      <SoundStatus model={model} />
       <div className="lt-play">
         <button className="btn primary" data-testid="bm-play" onClick={() => void play('piece')}>{playing === 'piece' ? '■ Stop' : '▶ Play this piece'}</button>
         <button className="btn" data-testid="bm-play-start" onClick={() => void play('start')}>{playing === 'start' ? '■ Stop' : '▶ Play the starting point'}</button>
