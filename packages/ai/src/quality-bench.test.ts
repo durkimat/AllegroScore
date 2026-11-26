@@ -157,6 +157,25 @@ TASKS.push(...(pilotAvailable('brahms-lullaby-melody.musicxml') ? [{
   prompts: [{ id: 'P1', text: 'Write alto, tenor and bass parts and a piano accompaniment under this melody, in the style of a gentle lullaby. Keep the soprano melody exactly as it is, and make it musically interesting.' }],
 } satisfies Task] : []));
 
+/** The other pilot tunes (sources and licences in benchmarks/pilot-2026-11/README.md). */
+const PILOT_TUNES = [
+  { id: 'L2', file: 'greensleeves-melody.musicxml', name: 'Greensleeves', about: 'The traditional tune, 17 bars with a pick-up, E minor, 6/8, from a public-domain hymn setting (Mutopia)', style: 'a style that suits its modal, lilting character' },
+  { id: 'L3', file: 'ode-to-joy-melody.musicxml', name: 'Ode to Joy', about: "Beethoven's tune, 16 bars, G major, 4/4, from a public-domain hymn setting (Mutopia)", style: 'a style of your choosing that is more than a plain hymn' },
+  { id: 'L4', file: 'habanera-melody.musicxml', name: 'Habanera', about: "The sung opening of the Habanera from Bizet's Carmen, 5 bars, D minor, 2/4", style: 'a style that keeps its dance character' },
+  { id: 'L5', file: 'dies-irae-melody.musicxml', name: 'Dies irae', about: 'The first verse of the plainchant, from GregoBase (CC0). Chant has no metre: it is written here in 4/4 quarter notes with each phrase\'s last note held', style: 'a style that respects the mode of the chant' },
+];
+for (const t of PILOT_TUNES) {
+  if (!pilotAvailable(t.file)) continue;
+  TASKS.push({
+    id: t.id,
+    title: `${t.name}: write the other parts`,
+    startingPoint: `${t.about}; alto, tenor, bass and piano are empty. Whole score selected.`,
+    start: () => pilotStart(t.file),
+    range: (sc: Score) => ({ fromMeasure: 0, toMeasure: sc.measures.length - 1, staves: allStaves(sc) }),
+    prompts: [{ id: 'P1', text: `Write alto, tenor and bass parts and a piano accompaniment under this melody, in ${t.style}. Keep the soprano melody exactly as it is, and make it musically interesting.` }],
+  });
+}
+
 /* ---- measuring ---- */
 
 interface Metrics {
@@ -520,6 +539,17 @@ describe.skipIf(!live)('quality benchmark', () => {
 });
 
 describe('pilot starting points', () => {
+  it.each(PILOT_TUNES)('$name: the start keeps every note of the checked melody, with empty parts beneath', ({ file }) => {
+    const source = parseMusicXml(readFileSync(join('benchmarks/pilot-2026-11/starts', file)), createSequentialIds(1));
+    expect(source.warnings).toEqual([]);
+    const line = (sc: Score, part: string) => sc.measures.flatMap((m) => (m.voices[`${part}:0:1`] ?? []).map((e) => `${e.pitches.map((p) => `${p.step}${p.alter ?? 0}${p.octave}`).join('+') || 'R'}/${eventTicks(e)}`));
+    const start = pilotStart(file);
+    expect(line(start, 'S')).toEqual(line(source.score, source.score.parts[0]!.id));
+    const written = readFileSync(join('benchmarks/pilot-2026-11/starts', file.replace('.musicxml', '.notes.txt')), 'utf8').trim().split(' ').filter((n) => n !== 'rest');
+    expect(start.measures.flatMap((m) => (m.voices['S:0:1'] ?? []).filter((e) => e.pitches.length > 0)).length).toBe(written.length);
+    expect(['A', 'T', 'B'].every((p) => start.measures.every((m) => (m.voices[`${p}:0:1`] ?? []).every((e) => e.pitches.length === 0)))).toBe(true);
+  });
+
   it.skipIf(!pilotAvailable('brahms-lullaby-melody.musicxml'))('the Brahms lullaby start has the melody, empty parts beneath, and the melody gate works', () => {
     const t = TASKS.find((x) => x.id === 'L1')!;
     const start = t.start();

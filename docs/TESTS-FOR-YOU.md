@@ -25,7 +25,7 @@ How to get the latest build: restart the docker stack (it rebuilds from the proj
 - [ ] **Hear four rewritten examples** (open them from the library and press Play): `suspension.chain` (should sound like three linked 7-6 suspensions), `voice-leading.deliberate-rule-breaking` (now parallel chords on purpose, a bare marching sound), `style.romantic-conventions` (the minor iv "colour chord"), `counterpoint.first-species`. Do they sound like what the text describes?
 
 ## Needed from you (so I can carry on)
-- [ ] **Scores for four pilot tunes**, as MusicXML (.musicxml or .mxl) or MuseScore (.mscz) files, melody only is enough: **Greensleeves, Ode to Joy, Habanera (Carmen, Bizet), Dies irae**. Public-domain sources that usually have them: MuseScore.com (search the title, filter "Free", download as MusicXML), IMSLP.org (public-domain scores; some have MusicXML), and for the chant GregoBase.com (gabc files; or any chant score). Drop them into `benchmarks/pilot-2026-11/incoming/` or send them. The Brahms Lullaby is already done from a CC0 source (`benchmarks/pilot-2026-11/`). Please check each tune is the one you know (especially Greensleeves).
+- [ ] **Check the four pilot tunes by ear.** I found them (sources in `benchmarks/pilot-2026-11/README.md`). Open each file in `benchmarks/pilot-2026-11/starts/` in the app and press Play: `greensleeves`, `ode-to-joy`, `habanera`, `dies-irae`. Is each the tune as you know it? Greensleeves and Ode to Joy are hymn versions, so a few notes or rhythms may differ from the version in your head. The Habanera is only the sung opening (5 bars): say if that is too short. The Dies irae rhythm is my own choice, because chant has none.
 
 ## Done
 (none yet)

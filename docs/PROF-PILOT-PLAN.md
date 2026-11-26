@@ -44,7 +44,7 @@ A condition counts as better only if it wins on average over at least three runs
 - Brief builder, benchmark harness with blind review and repeat runs, and pairwise "which would you rather hear again?" with a win-share table and CSV export.
 
 ## What is not ready
-- The melodies, entered from checked sources.
+- The project owner's check of the four newer melodies by ear (sources in `benchmarks/pilot-2026-11/README.md`; tasks `L1` to `L5`).
 - Anchors and hidden repeats in the review screen (pairwise comparison is built: Listening test, "Which do you prefer? (pairs)"; methods stay hidden until the results table).
 - Model-assisted retrieval (the word ranker proposes candidates and the model picks), which should be measured on the fresh set first.
 
