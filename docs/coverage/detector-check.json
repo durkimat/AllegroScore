@@ -1,0 +1,149 @@
+{
+  "stats": {
+    "pieces": 176,
+    "skipped": 3,
+    "labels": 13772,
+    "parsed": 13277,
+    "engineChord": 13242,
+    "onsetMatch": 9839,
+    "spanMatch": 11180,
+    "shifted": 10
+  },
+  "by": {
+    "triad in inversion": {
+      "n": 2812,
+      "hit": 1896
+    },
+    "seventh chord": {
+      "n": 3359,
+      "hit": 2302
+    },
+    "triad, root position": {
+      "n": 5877,
+      "hit": 4907
+    },
+    "applied (secondary) chord": {
+      "n": 1105,
+      "hit": 658
+    },
+    "chromatic root (flat or sharp)": {
+      "n": 124,
+      "hit": 76
+    }
+  },
+  "interval": {
+    "1": 126,
+    "2": 190,
+    "3": 659,
+    "4": 524,
+    "5": 410,
+    "6": 212,
+    "7": 468,
+    "8": 186,
+    "9": 438,
+    "10": 133,
+    "11": 57
+  },
+  "topConfusions": [
+    [
+      "I6 (E) vs Ab",
+      21
+    ],
+    [
+      "V7 (Bb) vs Eb",
+      19
+    ],
+    [
+      "V (D) vs G",
+      19
+    ],
+    [
+      "V (E) vs A",
+      19
+    ],
+    [
+      "V7 (Eb) vs Ab",
+      18
+    ],
+    [
+      "I6 (B) vs Eb",
+      17
+    ],
+    [
+      "I64 (Eb) vs G",
+      16
+    ],
+    [
+      "V7 (B) vs E",
+      16
+    ],
+    [
+      "V (Bb) vs Eb",
+      15
+    ],
+    [
+      "V7 (D) vs G",
+      14
+    ],
+    [
+      "V7 (E) vs C#",
+      13
+    ],
+    [
+      "V (Bb) vs G",
+      13
+    ],
+    [
+      "V7 (A) vs D",
+      13
+    ],
+    [
+      "ii6 (B) vs D",
+      13
+    ],
+    [
+      "viio42 (Bb) vs G",
+      12
+    ],
+    [
+      "V7 (F#) vs C#",
+      12
+    ],
+    [
+      "I6 (G) vs B",
+      12
+    ],
+    [
+      "viio6 (Ab) vs B",
+      12
+    ],
+    [
+      "V (Eb) vs C",
+      12
+    ],
+    [
+      "i6 (E) vs G",
+      12
+    ],
+    [
+      "i6 (B) vs D",
+      11
+    ],
+    [
+      "V7 (Eb) vs Bb",
+      11
+    ],
+    [
+      "i6 (G) vs Bb",
+      11
+    ],
+    [
+      "I64 (E) vs Ab",
+      11
+    ],
+    [
+      "I64 (B) vs Eb",
+      10
+    ]
+  ]
+}

@@ -1,0 +1,814 @@
+{
+  "summary": {
+    "date": "2026-11-26",
+    "model": "gemini-4-neon",
+    "queries": 39,
+    "answeredByModel": 39,
+    "words": {
+      "first": 16,
+      "top3": 24
+    },
+    "picked": {
+      "first": 32,
+      "top3": 35
+    },
+    "rightEntryInShortlist": 37,
+    "usage": "requests 39/39, prompt tokens 52601, completion tokens 1173, thinking tokens 17520, total 71294"
+  },
+  "rows": [
+    {
+      "text": "make this truly exciting",
+      "expect": [
+        "rhythm.acceleration",
+        "form.climax-and-dynamics",
+        "rhythm.single-voice-decoration",
+        "melody.embellishment-and-diminution"
+      ],
+      "words": [
+        "harmony.chromatic-sequences",
+        "harmony.mode-lydian",
+        "harmony.sequence-5-6"
+      ],
+      "model": [
+        "harmony.chromatic-sequences",
+        "rhythm.single-voice-decoration",
+        "harmony.sequential-modulation"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "throw as many baroque embellishments at it as you can",
+      "expect": [
+        "melody.embellishment-and-diminution",
+        "style.baroque-conventions",
+        "rhythm.single-voice-decoration"
+      ],
+      "words": [
+        "style.baroque-conventions",
+        "choral.melisma",
+        "melody.embellishment-and-diminution"
+      ],
+      "model": [
+        "melody.embellishment-and-diminution",
+        "rhythm.single-voice-decoration",
+        "style.baroque-conventions"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "the piano part needs to be far more complex and interesting",
+      "expect": [
+        "texture.piano-independent-role",
+        "texture.piano-arpeggiated-accompaniment",
+        "texture.piano-triplet-accompaniment",
+        "texture.voice-and-piano"
+      ],
+      "words": [
+        "texture.piano-independent-role",
+        "texture.voice-and-piano",
+        "texture.piano-arpeggiated-accompaniment"
+      ],
+      "model": [
+        "texture.piano-independent-role",
+        "texture.piano-triplet-accompaniment",
+        "texture.piano-arpeggiated-accompaniment"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "I expect the vocal parts to have runs in thirds",
+      "expect": [
+        "melody.embellishment-and-diminution",
+        "rhythm.single-voice-decoration",
+        "choral.melisma"
+      ],
+      "words": [
+        "melody.embellishment-and-diminution",
+        "rhythm.single-voice-decoration",
+        "melody.neighbour-tones"
+      ],
+      "model": [
+        "choral.melisma",
+        "melody.embellishment-and-diminution"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "avoid all the parts doing the same thing",
+      "expect": [
+        "rhythm.layering",
+        "texture.rhythmic-independence",
+        "voice-leading.contrary-motion"
+      ],
+      "words": [
+        "rhythm.layering",
+        "voice-leading.avoid-parallel-perfects",
+        "rhythm.complementary-rhythm"
+      ],
+      "model": [
+        "rhythm.layering",
+        "texture.rhythmic-independence",
+        "rhythm.complementary-rhythm"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "something like a triplet arpeggio underneath the choir",
+      "expect": [
+        "texture.piano-triplet-accompaniment",
+        "rhythm.triplets",
+        "texture.piano-arpeggiated-accompaniment"
+      ],
+      "words": [
+        "texture.piano-triplet-accompaniment",
+        "rhythm.triplets",
+        "rhythm.compound-time"
+      ],
+      "model": [
+        "texture.piano-triplet-accompaniment",
+        "texture.piano-arpeggiated-accompaniment",
+        "rhythm.triplets"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "there is nothing but long notes in the voices",
+      "expect": [
+        "rhythm.single-voice-decoration",
+        "rhythm.layering",
+        "rhythm.triplets",
+        "rhythm.dotted-rhythms",
+        "texture.rhythmic-independence"
+      ],
+      "words": [
+        "choral.vowels-and-high-notes",
+        "jazz.voicings",
+        "jazz.swing-rhythm"
+      ],
+      "model": [
+        "texture.rhythmic-independence",
+        "counterpoint.third-species",
+        "counterpoint.second-species"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "the harmony never leaves the same few chords",
+      "expect": [
+        "harmony.borrowed-chord",
+        "harmony.secondary-dominant",
+        "harmony.chromatic-mediant",
+        "harmony.pivot-chord-modulation",
+        "harmony.circle-of-fifths"
+      ],
+      "words": [
+        "harmony.chromatic-sequences",
+        "harmony.common-tone-chords",
+        "pop.fragile-and-absent-tonic"
+      ],
+      "model": [
+        "harmony.borrowed-chord",
+        "harmony.chromatic-mediant",
+        "harmony.pivot-chord-modulation"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "I want it to feel like it is travelling somewhere",
+      "expect": [
+        "harmony.sequential-modulation",
+        "harmony.pivot-chord-modulation",
+        "form.climax-and-dynamics",
+        "melody.sequence"
+      ],
+      "words": [
+        "rhythm.compound-time",
+        "rhythm.hemiola",
+        "pop.fragile-and-absent-tonic"
+      ],
+      "model": [
+        "harmony.chromatic-sequences",
+        "melody.sequence",
+        "melody.contour-and-climax"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "how do I make the cadence feel more final",
+      "expect": [
+        "harmony.cadence.authentic",
+        "form.coda-and-endings",
+        "harmony.cadential-six-four"
+      ],
+      "words": [
+        "rhythm.hemiola",
+        "harmony.cadence.deceptive",
+        "harmony.cadence.authentic"
+      ],
+      "model": [
+        "harmony.cadence.authentic",
+        "harmony.cadential-six-four",
+        "form.coda-and-endings"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "give the basses something more interesting than held notes",
+      "expect": [
+        "melody.bass-line-in-steps",
+        "texture.ground-bass",
+        "rhythm.layering",
+        "texture.piano-bass-patterns"
+      ],
+      "words": [
+        "harmony.six-four-chords",
+        "texture.drone",
+        "suspension.retardation"
+      ],
+      "model": [
+        "melody.bass-line-in-steps",
+        "harmony.first-inversion-chords",
+        "texture.ground-bass"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "a tune that sounds like it belongs in a hymnal",
+      "expect": [
+        "harmony.harmonise-chorale-melody",
+        "choral.homophonic-chorale-texture"
+      ],
+      "words": [
+        "melody.pentatonic",
+        "texture.drone",
+        "form.variation"
+      ],
+      "model": [
+        "harmony.harmonise-chorale-melody",
+        "harmony.modal-writing",
+        "melody.pentatonic"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "turn this into a piece for a small ensemble of voices with a late romantic feel",
+      "expect": [
+        "style.romantic-conventions",
+        "harmony.chromatic-mediant",
+        "choral.register-and-colour"
+      ],
+      "words": [
+        "style.romantic-conventions",
+        "rhythm.triplets",
+        "choral.eight-part-writing"
+      ],
+      "model": [
+        "style.romantic-conventions",
+        "choral.eight-part-writing",
+        "voice-leading.chromatic-line"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "what makes music sound old fashioned and modal",
+      "expect": [
+        "harmony.modal-writing",
+        "style.renaissance-polyphony",
+        "harmony.mode-dorian",
+        "harmony.mode-phrygian",
+        "harmony.mode-mixolydian"
+      ],
+      "words": [
+        "pop.schemas-classical-and-modal",
+        "harmony.modal-writing",
+        "harmony.borrowed-chord"
+      ],
+      "model": [
+        "harmony.modal-writing",
+        "style.renaissance-polyphony",
+        "harmony.sequence-parallel-63"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "add a lilt to the dance section",
+      "expect": [
+        "rhythm.dotted-rhythms",
+        "rhythm.compound-time",
+        "style.dance-types",
+        "rhythm.triplets"
+      ],
+      "words": [
+        "style.dance-types",
+        "rhythm.dotted-rhythms",
+        "harmony.added-note-chords"
+      ],
+      "model": [
+        "rhythm.compound-time",
+        "rhythm.dotted-rhythms",
+        "rhythm.triplets"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "the first half should end open and the second half should answer it",
+      "expect": [
+        "harmony.cadence.half",
+        "form.antecedent-consequent",
+        "form.binary-and-ternary"
+      ],
+      "words": [
+        "harmony.cadence.half",
+        "form.antecedent-consequent",
+        "counterpoint.fugue-answer-and-countersubject"
+      ],
+      "model": [
+        "form.antecedent-consequent",
+        "harmony.cadence.half",
+        "harmony.cadence.authentic"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "bridge the gap between the verse and the chorus",
+      "expect": [
+        "form.transition",
+        "form.song-forms",
+        "form.introduction-retransition"
+      ],
+      "words": [
+        "form.song-forms",
+        "melody.passing-tones",
+        "form.transition"
+      ],
+      "model": [
+        "form.transition",
+        "rhythm.rests-and-silence",
+        "pop.texture-layers"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "one singer holds while others weave around them",
+      "expect": [
+        "harmony.pedal-point",
+        "texture.drone",
+        "texture.countermelody",
+        "rhythm.single-voice-decoration"
+      ],
+      "words": [
+        "rhythm.single-voice-decoration",
+        "choral.breath-and-phrasing",
+        "rhythm.complementary-rhythm"
+      ],
+      "model": [
+        "texture.rhythmic-independence",
+        "counterpoint.third-species",
+        "rhythm.ties-and-syncopated-sustain"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "pull the harmony away from the key for a moment",
+      "expect": [
+        "harmony.borrowed-chord",
+        "harmony.chromatic-mediant",
+        "harmony.secondary-dominant",
+        "harmony.neapolitan-sixth",
+        "harmony.nonfunctional-tonality"
+      ],
+      "words": [
+        "harmony.chromatic-mediant",
+        "harmony.sequential-modulation",
+        "harmony.tonic-prolongation"
+      ],
+      "model": [
+        "harmony.secondary-dominant",
+        "harmony.chromatic-mediant",
+        "harmony.borrowed-chord"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "simplest possible accompaniment for beginners",
+      "expect": [
+        "texture.piano-bass-patterns",
+        "accompaniment.alberti-bass",
+        "texture.voice-and-piano"
+      ],
+      "words": [
+        "texture.piano-triplet-accompaniment",
+        "accompaniment.alberti-bass",
+        "texture.piano-arpeggiated-accompaniment"
+      ],
+      "model": [
+        "texture.piano-bass-patterns",
+        "accompaniment.alberti-bass",
+        "texture.piano-arpeggiated-accompaniment"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "I would like the tune to return with something added",
+      "expect": [
+        "form.variation",
+        "melody.embellishment-and-diminution",
+        "form.rondo",
+        "form.binary-and-ternary"
+      ],
+      "words": [
+        "harmony.harmonise-chorale-melody",
+        "harmony.added-note-chords",
+        "form.rondo"
+      ],
+      "model": [
+        "texture.countermelody",
+        "form.variation",
+        "melody.embellishment-and-diminution"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "a surprise in the middle of the phrase",
+      "expect": [
+        "harmony.cadence.deceptive",
+        "harmony.chromatic-mediant",
+        "harmony.borrowed-chord",
+        "form.phrase-extension-and-elision"
+      ],
+      "words": [
+        "form.phrase-extension-and-elision",
+        "form.phrase-contraction",
+        "form.phrase-hybrids"
+      ],
+      "model": [
+        "harmony.cadence.deceptive",
+        "harmony.chromatic-mediant",
+        "form.phrase-contraction"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "when is it fine for the parts to double each other",
+      "expect": [
+        "voice-leading.doubling-and-unison",
+        "voice-leading.deliberate-rule-breaking"
+      ],
+      "words": [
+        "choral.divisi-and-doubling",
+        "counterpoint.invertible",
+        "texture.antiphonal-writing"
+      ],
+      "model": [
+        "voice-leading.doubling-and-unison",
+        "choral.divisi-and-doubling",
+        "voice-leading.deliberate-rule-breaking"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "fast notes for one voice and the rest underneath",
+      "expect": [
+        "rhythm.single-voice-decoration",
+        "rhythm.layering",
+        "texture.countermelody"
+      ],
+      "words": [
+        "rhythm.rests-and-silence",
+        "counterpoint.second-species",
+        "counterpoint.third-species"
+      ],
+      "model": [
+        "rhythm.single-voice-decoration",
+        "counterpoint.third-species",
+        "choral.melisma"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "something playful with notes bouncing between the voices",
+      "expect": [
+        "rhythm.complementary-rhythm",
+        "texture.call-and-response",
+        "rhythm.offbeat-entries"
+      ],
+      "words": [
+        "voice-leading.contrary-motion",
+        "jazz.voicings",
+        "harmony.voice-exchange"
+      ],
+      "model": [
+        "rhythm.complementary-rhythm",
+        "texture.call-and-response",
+        "counterpoint.invention"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "a dramatic pause before the final chord",
+      "expect": [
+        "rhythm.rests-and-silence",
+        "rhythm.tempo-and-rubato",
+        "form.coda-and-endings"
+      ],
+      "words": [
+        "harmony.neapolitan-sixth",
+        "harmony.augmented-sixth",
+        "harmony.cadential-six-four"
+      ],
+      "model": [
+        "rhythm.rests-and-silence",
+        "harmony.cadence.half"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "the song is stuck going round the same four chords",
+      "expect": [
+        "pop.schemas-four-chord",
+        "pop.schemas-classical-and-modal",
+        "harmony.borrowed-chord",
+        "form.song-forms"
+      ],
+      "words": [
+        "counterpoint.canon",
+        "texture.imitation",
+        "pop.schemas-four-chord"
+      ],
+      "model": [
+        "pop.schemas-four-chord",
+        "pop.texture-layers",
+        "texture.ground-bass"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "a feeling of waiting and anticipation",
+      "expect": [
+        "harmony.pedal-point",
+        "harmony.cadence.half",
+        "suspension.4-3",
+        "rhythm.rests-and-silence",
+        "pop.fragile-and-absent-tonic"
+      ],
+      "words": [
+        "melody.anticipation",
+        "rhythm.compound-time",
+        "galant.pastorella"
+      ],
+      "model": [
+        "pop.fragile-and-absent-tonic",
+        "rhythm.acceleration",
+        "melody.anticipation"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "a fast flowing accompaniment like water",
+      "expect": [
+        "texture.piano-arpeggiated-accompaniment",
+        "texture.piano-triplet-accompaniment",
+        "rhythm.compound-time"
+      ],
+      "words": [
+        "texture.piano-triplet-accompaniment",
+        "texture.piano-arpeggiated-accompaniment",
+        "accompaniment.alberti-bass"
+      ],
+      "model": [
+        "texture.piano-arpeggiated-accompaniment",
+        "texture.piano-triplet-accompaniment",
+        "accompaniment.alberti-bass"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "how do I write a proper fugue subject and answer",
+      "expect": [
+        "counterpoint.fugal-exposition",
+        "counterpoint.fugue-answer-and-countersubject"
+      ],
+      "words": [
+        "counterpoint.fugal-exposition",
+        "counterpoint.fugue-answer-and-countersubject",
+        "counterpoint.fugue-beyond-exposition"
+      ],
+      "model": [
+        "counterpoint.fugal-exposition",
+        "counterpoint.fugue-answer-and-countersubject"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "sing the same words over and over with small changes",
+      "expect": [
+        "style.minimalism-process-music",
+        "melody.motif-development",
+        "texture.ostinato",
+        "form.variation"
+      ],
+      "words": [
+        "choral.text-painting",
+        "choral.word-setting",
+        "form.song-forms"
+      ],
+      "model": [
+        "texture.ground-bass",
+        "counterpoint.canon"
+      ],
+      "by": "model",
+      "inShortlist": false
+    },
+    {
+      "text": "a twelve bar structure with bent notes",
+      "expect": [
+        "jazz.blues-12-bar",
+        "melody.blues-scale"
+      ],
+      "words": [
+        "jazz.blues-12-bar",
+        "melody.blues-scale",
+        "style.twelve-tone"
+      ],
+      "model": [
+        "jazz.blues-12-bar",
+        "melody.blues-scale"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "something spacious and slightly eerie",
+      "expect": [
+        "harmony.quartal-chords",
+        "melody.whole-tone",
+        "harmony.clusters-and-seconds",
+        "harmony.nonfunctional-tonality",
+        "texture.drone"
+      ],
+      "words": [
+        "counterpoint.second-species",
+        "melody.hexatonic-and-acoustic",
+        "rhythm.tempo-and-rubato"
+      ],
+      "model": [
+        "melody.hexatonic-and-acoustic"
+      ],
+      "by": "model",
+      "inShortlist": false
+    },
+    {
+      "text": "the high voices should float above the others",
+      "expect": [
+        "choral.register-and-colour",
+        "voice-leading.spacing-and-range",
+        "texture.countermelody",
+        "harmony.mode-lydian"
+      ],
+      "words": [
+        "choral.vowels-and-high-notes",
+        "voice-leading.spacing-and-range",
+        "harmony.mode-lydian"
+      ],
+      "model": [
+        "choral.register-and-colour",
+        "voice-leading.spacing-and-range",
+        "choral.vowels-and-high-notes"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "stop the parts bumping into each other",
+      "expect": [
+        "voice-leading.spacing-and-range",
+        "voice-leading.contrary-motion",
+        "voice-leading.avoid-parallel-perfects"
+      ],
+      "words": [
+        "texture.rhythmic-independence",
+        "choral.divisi-and-doubling",
+        "rhythm.complementary-rhythm"
+      ],
+      "model": [
+        "rhythm.complementary-rhythm",
+        "rhythm.layering",
+        "texture.rhythmic-independence"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "build tension by repeating the idea higher and higher",
+      "expect": [
+        "melody.sequence",
+        "rhythm.acceleration",
+        "form.climax-and-dynamics",
+        "harmony.sequence-ascending-fifths"
+      ],
+      "words": [
+        "harmony.dissonance-treatment",
+        "form.sentence",
+        "style.minimalism-process-music"
+      ],
+      "model": [
+        "melody.sequence",
+        "melody.motif-development",
+        "form.climax-and-dynamics"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "arrange this melody for four part choir",
+      "expect": [
+        "harmony.harmonise-chorale-melody",
+        "choral.homophonic-chorale-texture",
+        "voice-leading.spacing-and-range"
+      ],
+      "words": [
+        "harmony.harmonise-chorale-melody",
+        "choral.divisi-and-doubling",
+        "choral.eight-part-writing"
+      ],
+      "model": [
+        "harmony.harmonise-chorale-melody",
+        "voice-leading.spacing-and-range",
+        "choral.homophonic-chorale-texture"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "sound like a film score",
+      "expect": [
+        "harmony.chromatic-mediant",
+        "harmony.neo-riemannian",
+        "harmony.mode-lydian",
+        "harmony.nonfunctional-tonality"
+      ],
+      "words": [
+        "texture.rhythmic-independence",
+        "harmony.mode-lydian",
+        "harmony.neo-riemannian"
+      ],
+      "model": [
+        "harmony.neo-riemannian",
+        "harmony.mode-lydian",
+        "pop.schemas-classical-and-modal"
+      ],
+      "by": "model",
+      "inShortlist": true
+    },
+    {
+      "text": "bring in the choir slowly from nothing",
+      "expect": [
+        "texture.cumulative-entry",
+        "texture.unison-to-harmony",
+        "form.climax-and-dynamics"
+      ],
+      "words": [
+        "texture.antiphonal-writing",
+        "texture.cumulative-entry",
+        "choral.divisi-and-doubling"
+      ],
+      "model": [
+        "texture.cumulative-entry",
+        "style.mass-sonority",
+        "choral.register-and-colour"
+      ],
+      "by": "model",
+      "inShortlist": true
+    }
+  ]
+}

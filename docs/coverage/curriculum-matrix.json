@@ -1,0 +1,1775 @@
+{
+  "generated": "2026-11-26",
+  "summary": {
+    "techniqueTopics": 133,
+    "covered": 107,
+    "partial": 24,
+    "gap": 0,
+    "parked": 2,
+    "fundamental": 13,
+    "fundamentalEngineGap": 1
+  },
+  "items": [
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "1.1",
+      "label": "Pitch and pitch notation",
+      "kind": "fundamental",
+      "status": "engine",
+      "ids": [],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "1.2",
+      "label": "Rhythmic values",
+      "kind": "fundamental",
+      "status": "engine",
+      "ids": [],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "1.3",
+      "label": "Half steps and whole steps",
+      "kind": "fundamental",
+      "status": "engine",
+      "ids": [],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "1.4",
+      "label": "Major scales and scale degrees",
+      "kind": "fundamental",
+      "status": "engine",
+      "ids": [],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "1.5",
+      "label": "Major keys and key signatures",
+      "kind": "fundamental",
+      "status": "engine",
+      "ids": [],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "1.6",
+      "label": "Simple and compound beat division",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "rhythm.compound-time",
+        "rhythm.triplets"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "1.7",
+      "label": "Meter and time signature",
+      "kind": "fundamental",
+      "status": "engine",
+      "ids": [],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "1.8",
+      "label": "Rhythmic patterns",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "rhythm.syncopation",
+        "rhythm.hemiola",
+        "rhythm.layering"
+      ],
+      "note": "Missing: dotted and swung patterns, triplet patterns, anacrusis, rhythmic motifs as a device."
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "1.9",
+      "label": "Tempo",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "rhythm.tempo-and-rubato"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "1.10",
+      "label": "Dynamics and articulation",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "form.climax-and-dynamics"
+      ],
+      "note": "Missing: articulation (staccato, legato, accent) as a technique and shaping phrases with dynamics."
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "2.1",
+      "label": "Minor scales: natural, harmonic, melodic",
+      "kind": "fundamental",
+      "status": "engine",
+      "ids": [],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "2.2",
+      "label": "Relative keys",
+      "kind": "fundamental",
+      "status": "engine",
+      "ids": [],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "2.3",
+      "label": "Key relationships: parallel, closely and distantly related",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "harmony.modulation-to-dominant",
+        "harmony.modulation-to-relative",
+        "harmony.borrowed-chord"
+      ],
+      "note": "Missing: moving to the parallel key, distant key relationships."
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "2.4",
+      "label": "Other scales: chromatic, whole-tone, pentatonic",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "melody.pentatonic",
+        "melody.whole-tone",
+        "melody.octatonic",
+        "melody.blues-scale",
+        "voice-leading.chromatic-line"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "2.5",
+      "label": "Interval size and quality",
+      "kind": "fundamental",
+      "status": "engine",
+      "ids": [],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "2.6",
+      "label": "Interval inversion and compound intervals",
+      "kind": "fundamental",
+      "status": "engine",
+      "ids": [],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "2.7",
+      "label": "Transposing instruments",
+      "kind": "fundamental",
+      "status": "engine-gap",
+      "ids": [],
+      "note": "Out of scope until orchestration beyond choir and piano."
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "2.8",
+      "label": "Timbre",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "choral.register-and-colour"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "2.9",
+      "label": "Melodic features",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "melody.contour-and-climax",
+        "melody.stepwise-contour",
+        "melody.leading-tone-resolution"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "2.10",
+      "label": "Melodic transposition",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "melody.sequence",
+        "melody.motif-transformation"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "2.11",
+      "label": "Texture and texture types",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "texture.change-of-texture",
+        "texture.unison-to-harmony",
+        "choral.homophonic-chorale-texture",
+        "texture.voice-and-piano"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "2.12",
+      "label": "Texture devices",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "texture.imitation",
+        "texture.ostinato",
+        "texture.drone",
+        "texture.countermelody",
+        "texture.call-and-response"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "2.13",
+      "label": "Rhythmic devices",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "rhythm.syncopation",
+        "rhythm.hemiola",
+        "rhythm.augmentation-diminution",
+        "rhythm.cross-rhythm",
+        "rhythm.complementary-rhythm"
+      ],
+      "note": "Missing: hocket as a named device, ties across the bar, rhythmic ostinato."
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "3.1",
+      "label": "Triad and chord qualities",
+      "kind": "fundamental",
+      "status": "engine",
+      "ids": [],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "3.2",
+      "label": "Diatonic chords and Roman numerals",
+      "kind": "fundamental",
+      "status": "engine",
+      "ids": [],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "3.3",
+      "label": "Chord inversions and figured bass",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.first-inversion-chords",
+        "harmony.figured-bass",
+        "harmony.six-four-chords"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "3.4",
+      "label": "Seventh chords",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.seventh-chords"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "3.5",
+      "label": "Seventh chord inversions and figures",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "harmony.seventh-chords"
+      ],
+      "note": "Inversions are not treated separately."
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "4.1",
+      "label": "Soprano-bass counterpoint",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "counterpoint.first-species",
+        "voice-leading.contrary-motion",
+        "melody.bass-line-in-steps"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "4.2",
+      "label": "SATB voice leading",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "voice-leading.avoid-parallel-perfects",
+        "voice-leading.spacing-and-range",
+        "voice-leading.common-tones",
+        "voice-leading.hidden-perfects"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "4.3",
+      "label": "Harmonic progression, functional harmony and cadences",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.cadence.authentic",
+        "harmony.cadence.half",
+        "harmony.cadence.plagal",
+        "harmony.cadence.deceptive",
+        "harmony.tonic-prolongation",
+        "harmony.circle-of-fifths"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "4.4",
+      "label": "Voice leading with seventh chords",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "voice-leading.seventh-chord-inversions",
+        "harmony.seventh-chords"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "4.5",
+      "label": "Voice leading with seventh chords in inversions",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "voice-leading.seventh-chord-inversions",
+        "harmony.seventh-chords"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "5.1",
+      "label": "Predominant function: IV and ii",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "harmony.predominant-ii6"
+      ],
+      "note": "IV is not covered on its own."
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "5.2",
+      "label": "The vi chord",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "harmony.cadence.deceptive"
+      ],
+      "note": "vi as a tonic substitute is not covered."
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "5.3",
+      "label": "Predominant seventh chords",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "harmony.seventh-chords"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "5.4",
+      "label": "The iii chord",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.mediant-iii-chord"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "5.5",
+      "label": "Cadences and predominant function",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.cadence.authentic",
+        "harmony.predominant-ii6"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "5.6",
+      "label": "Cadential 6-4",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.cadential-six-four"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "5.7",
+      "label": "Additional 6-4 chords (passing, pedal, arpeggiated)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.six-four-chords"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "6.1",
+      "label": "Passing and neighbour tones (identify)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "melody.passing-tones",
+        "melody.neighbour-tones"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "6.2",
+      "label": "Passing and neighbour tones (write)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "melody.passing-tones",
+        "melody.neighbour-tones",
+        "melody.embellishment-and-diminution"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "6.3",
+      "label": "Anticipation, escape tone, appoggiatura, pedal",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "melody.anticipation",
+        "melody.escape-tone-cambiata",
+        "melody.appoggiatura",
+        "harmony.pedal-point"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "6.4",
+      "label": "Suspensions and retardations",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "suspension.4-3",
+        "suspension.7-6",
+        "suspension.9-8",
+        "suspension.chain",
+        "suspension.retardation"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "6.5",
+      "label": "Motive and motivic transformation",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "melody.motif-development",
+        "melody.motif-transformation",
+        "melody.fragmentation"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "6.6",
+      "label": "Melodic sequence",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "melody.sequence"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "6.7",
+      "label": "Harmonic sequence",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.circle-of-fifths",
+        "harmony.sequence-5-6",
+        "harmony.sequence-ascending-fifths",
+        "harmony.sequence-parallel-63",
+        "harmony.sequential-modulation"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "7.1",
+      "label": "Tonicisation through secondary dominants",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.secondary-dominant"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "7.2",
+      "label": "Part writing of secondary dominants",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "harmony.secondary-dominant"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "7.3",
+      "label": "Tonicisation through secondary leading-tone chords",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "harmony.diminished-seventh"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "7.4",
+      "label": "Part writing of secondary leading-tone chords",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "harmony.diminished-seventh"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "8.1",
+      "label": "Modes",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.modal-writing",
+        "harmony.mode-dorian",
+        "harmony.mode-phrygian",
+        "harmony.mode-lydian",
+        "harmony.mode-mixolydian"
+      ],
+      "note": ""
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "8.2",
+      "label": "Phrase relationships",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "form.antecedent-consequent",
+        "form.sentence",
+        "form.phrase-extension-and-elision"
+      ],
+      "note": "Missing: parallel versus contrasting period as separate entries, phrase group, double period."
+    },
+    {
+      "source": "AP Music Theory Course and Exam Description (College Board, 2026 edition), course framework topics",
+      "ref": "8.3",
+      "label": "Common formal sections",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.transition",
+        "form.coda-and-endings",
+        "form.introduction-retransition",
+        "form.song-forms",
+        "form.variation"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "L9 genres",
+      "label": "Dance types: sarabande, gigue, minuet, bourree, gavotte",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "style.dance-types"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "L9 form",
+      "label": "Balanced and rounded binary form",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "form.binary-and-ternary"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "L9 counterpoint",
+      "label": "Two-part contrapuntal composition over a bass; invention",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "counterpoint.first-species",
+        "counterpoint.fifth-species",
+        "texture.imitation"
+      ],
+      "note": "No entry for the two-part invention or free two-part counterpoint."
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "L10 harmony",
+      "label": "Dominant 9th and 13th chords",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.dominant-ninth-thirteenth",
+        "harmony.jazz-extensions"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "L10 harmony",
+      "label": "Chords from the melodic minor scale",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.melodic-minor-chords"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "L10 procedures",
+      "label": "Descending and ascending 5-6 sequences",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.sequence-5-6"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "L10 procedures",
+      "label": "Ascending fifths sequence",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.sequence-ascending-fifths"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "L10 form",
+      "label": "Sonata form: exposition, bridge, development, dominant preparation, recapitulation, coda",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.sonata"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "L10 form",
+      "label": "Compound ternary form",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.compound-ternary"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "L10 form",
+      "label": "Five-part rondo and sonata-rondo",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.rondo"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "L10 fugue",
+      "label": "Fugal exposition: subject, tonal and real answer, countersubject",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "counterpoint.fugal-exposition",
+        "counterpoint.fugue-answer-and-countersubject"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "L10 fugue",
+      "label": "Stretto and invertible counterpoint",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "counterpoint.stretto",
+        "counterpoint.invertible"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT fugue",
+      "label": "Redundant entry, link or codetta, episode, counter-exposition",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "counterpoint.fugue-beyond-exposition"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT harmony",
+      "label": "Neapolitan chord",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.neapolitan-sixth"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT harmony",
+      "label": "Augmented sixth chords (Italian, French, German)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.augmented-sixth"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT harmony",
+      "label": "Common-tone diminished seventh chords",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.common-tone-chords",
+        "harmony.diminished-seventh"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT harmony",
+      "label": "Altered dominants (flat 9, flat 13)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.altered-dominant",
+        "harmony.dominant-ninth-thirteenth",
+        "harmony.jazz-extensions"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT harmony",
+      "label": "Chords from modal mixture",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.borrowed-chord"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT harmony",
+      "label": "Modulation to any key: pivot chord, common-tone and enharmonic",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.pivot-chord-modulation",
+        "harmony.chromatic-modulation",
+        "harmony.sequential-modulation"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT harmony",
+      "label": "Figured bass realisation",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.figured-bass"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT harmony",
+      "label": "Chorale harmonisation in the style of Bach",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.harmonise-chorale-melody",
+        "choral.homophonic-chorale-texture"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT analysis",
+      "label": "Fugue devices: inversion, augmentation, diminution",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "rhythm.augmentation-diminution",
+        "melody.motif-transformation"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT analysis",
+      "label": "19th-century art song structure: strophic, modified strophic, through-composed",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.song-forms"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT analysis",
+      "label": "Post-1900 scales: whole-tone, octatonic, blues, modes",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "melody.synthetic-scales",
+        "melody.whole-tone",
+        "melody.octatonic",
+        "melody.blues-scale",
+        "melody.hexatonic-and-acoustic",
+        "harmony.pandiatonicism"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT analysis",
+      "label": "Post-1900 chords: quartal, quintal, polychords, clusters, added-note chords",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.quartal-chords",
+        "harmony.clusters-and-seconds",
+        "harmony.added-note-chords",
+        "harmony.polytonality"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT analysis",
+      "label": "Post-1900 procedures: ostinato, imitation, pedal",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "texture.ostinato",
+        "texture.imitation",
+        "harmony.pedal-point"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Royal Conservatory of Music, Theory Syllabus 2016 edition, Levels 9-10 Harmony & Counterpoint, ARCT Harmony & Counterpoint, ARCT Analysis",
+      "ref": "ARCT analysis",
+      "label": "Non-tonal organisation: transposition, inversion, retrograde, twelve-tone rows",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "style.twelve-tone",
+        "harmony.pitch-class-sets"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "II species",
+      "label": "Species counterpoint, first to fifth species",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "counterpoint.first-species",
+        "counterpoint.second-species",
+        "counterpoint.third-species",
+        "counterpoint.fourth-species",
+        "counterpoint.fifth-species"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "II 16th c.",
+      "label": "16th-century contrapuntal style: imitation, melody, rhythm, text setting, texture, harmony",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "style.renaissance-polyphony"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "II fugue",
+      "label": "High Baroque fugal exposition: subject, answer, countersubject, free counterpoint, links",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "counterpoint.fugal-exposition",
+        "counterpoint.fugue-answer-and-countersubject"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "II ground",
+      "label": "Ground bass and multiple harmonisations of a given bass",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "texture.ground-bass"
+      ],
+      "note": "Missing: harmonising one bass in several ways."
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "II galant",
+      "label": "Galant schemas: Meyer, Prinner, Romanesca and others",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "galant.prinner",
+        "galant.romanesca",
+        "galant.do-re-mi",
+        "galant.meyer",
+        "galant.jupiter",
+        "galant.pastorella",
+        "galant.sol-fa-mi",
+        "galant.fonte",
+        "galant.monte",
+        "galant.ponte",
+        "galant.fenaroli",
+        "galant.modulating-prinner",
+        "galant.cadences",
+        "galant.quiescenza"
+      ],
+      "note": "Checked against Open Music Theory's summary tables (2026-11-25). The Prinner and Do-Re-Mi were written earlier and agree with it."
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "II octave",
+      "label": "Rule of the octave and harmonising the scale with sequences",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.rule-of-the-octave",
+        "harmony.sequence-5-6"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "III phrase",
+      "label": "Phrase archetypes: sentence and period",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.sentence",
+        "form.antecedent-consequent"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "III phrase",
+      "label": "Repeated phrase, compound and hybrid phrase-level forms",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.phrase-hybrids"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "III expansion",
+      "label": "Expansion and contraction of phrases",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.phrase-extension-and-elision",
+        "form.phrase-contraction"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "III sections",
+      "label": "Formal sections: core and auxiliary (introduction, transition, retransition, closing, coda)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.transition",
+        "form.coda-and-endings",
+        "form.introduction-retransition",
+        "form.song-forms",
+        "form.variation"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "III binary",
+      "label": "Binary form: rounded, simple, balanced",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "form.binary-and-ternary"
+      ],
+      "note": "The three binary types are not separated."
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "III ternary",
+      "label": "Ternary form: simple and compound, contrasting B section",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "form.binary-and-ternary"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "III sonata",
+      "label": "Sonata form: exposition, development, recapitulation, MC, EEC, ESC",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.sonata"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "III rondo",
+      "label": "Rondo: refrains, episodes, five-part and sonata rondo",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.rondo"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "III song",
+      "label": "Strophic and AABA forms; verse-chorus form",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.song-forms"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "IV cadences",
+      "label": "Authentic and half cadences, cadential strength, imperfect authentic",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.cadence.authentic",
+        "harmony.cadence.half"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "IV predom",
+      "label": "Strong predominants: ii6, IV, root position ii, ii7 and other predominant sevenths",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "harmony.predominant-ii6",
+        "harmony.seventh-chords"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "IV tonic",
+      "label": "Prolonging tonic: V6, inverted V7s, leading-tone chord, plagal motion",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "harmony.tonic-prolongation",
+        "harmony.cadence.plagal"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "IV 6/4",
+      "label": "6/4 chords: cadential, passing, pedal, arpeggiated",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.cadential-six-four",
+        "harmony.six-four-chords"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "IV la",
+      "label": "Scale degree 6 in the bass; the iii chord with 3 in the bass",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.six-in-the-bass",
+        "harmony.mediant-iii-chord"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "IV tonic.",
+      "label": "Tonicisation and extended tonicisation; modulation to closely related keys with pivot chords",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.secondary-dominant",
+        "harmony.pivot-chord-modulation",
+        "harmony.modulation-to-dominant",
+        "harmony.modulation-to-relative"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "V mixture",
+      "label": "Modal mixture and the Picardy third",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.borrowed-chord",
+        "harmony.picardy-third"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "V chords",
+      "label": "Neapolitan sixth; augmented sixth chords",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.neapolitan-sixth",
+        "harmony.augmented-sixth"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "V ct",
+      "label": "Common-tone chords (CTo7, CT+6) and harmonic elision",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.common-tone-chords",
+        "harmony.diminished-seventh",
+        "harmony.harmonic-elision"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "V modulation",
+      "label": "Chromatic modulation: enharmonic reinterpretation, equal divisions of the octave",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.chromatic-modulation",
+        "harmony.pivot-chord-modulation",
+        "harmony.equal-divisions-of-the-octave"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "V sequences",
+      "label": "Chromatic sequences: descending fifths, 5-6 (ascending and descending), parallel 6/3",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.chromatic-sequences",
+        "harmony.circle-of-fifths",
+        "harmony.sequence-5-6",
+        "harmony.sequence-parallel-63",
+        "harmony.sequence-ascending-fifths"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "V omnibus",
+      "label": "The omnibus progression",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.omnibus"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "V altered",
+      "label": "Altered and extended chords",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.altered-dominant",
+        "harmony.dominant-ninth-thirteenth",
+        "harmony.jazz-extensions"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "V neoR",
+      "label": "Neo-Riemannian transformations (P, L, R) and the Tonnetz",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.neo-riemannian"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "V mediants",
+      "label": "Diatonic and chromatic mediants",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.chromatic-mediant",
+        "harmony.diatonic-mediants"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "VI jazz",
+      "label": "Jazz: swing, chord symbols, voicings, ii-V-I, substitutions, chord-scale theory, blues",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "jazz.swing-rhythm",
+        "jazz.chord-symbols-and-extensions",
+        "jazz.voicings",
+        "jazz.ii-v-i",
+        "jazz.turnarounds",
+        "jazz.substitutions",
+        "jazz.chord-scale-theory",
+        "jazz.blues-12-bar",
+        "melody.blues-scale"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "VII pop",
+      "label": "Popular music: rhythm and meter, forms, texture layers, harmonic schemas",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "pop.rhythm-backbeat-tresillo",
+        "pop.melody-and-phrasing",
+        "pop.texture-layers",
+        "pop.schemas-blues-based",
+        "pop.schemas-four-chord",
+        "pop.schemas-classical-and-modal",
+        "pop.fragile-and-absent-tonic",
+        "form.song-forms"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "VIII rhythm",
+      "label": "Twentieth-century rhythm: asymmetrical meter, ametric, changing meter, polymeter, metric modulation",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "rhythm.asymmetric-meter",
+        "rhythm.changing-meter",
+        "rhythm.polymeter",
+        "rhythm.ametric-music",
+        "texture.ostinato"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "VIII sets",
+      "label": "Pitch-class sets, normal order, prime form, interval-class vectors",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "style.twelve-tone",
+        "harmony.pitch-class-sets"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "VIII collections",
+      "label": "Pandiatonicism and scale collections: whole-tone, octatonic, hexatonic, acoustic",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "melody.synthetic-scales",
+        "melody.whole-tone",
+        "melody.octatonic",
+        "melody.blues-scale",
+        "melody.hexatonic-and-acoustic",
+        "harmony.pandiatonicism"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "VIII modes",
+      "label": "Diatonic modes in the 20th century and globally",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.modal-writing",
+        "harmony.mode-dorian",
+        "harmony.mode-phrygian",
+        "harmony.mode-lydian",
+        "harmony.mode-mixolydian"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "IX twelve-tone",
+      "label": "Twelve-tone rows, operations, matrices, composing with a row",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "style.twelve-tone",
+        "harmony.pitch-class-sets"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Open Music Theory v2 (CC BY-SA 4.0), table of contents read via the Internet Archive",
+      "ref": "X orch",
+      "label": "Orchestration: combinations, color changes, transcription from piano",
+      "kind": "technique",
+      "status": "parked",
+      "ids": [],
+      "note": "Beyond choir and piano."
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part I ch.1",
+      "label": "Composing a basso ostinato",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "texture.ground-bass",
+        "texture.ostinato"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part I ch.2",
+      "label": "Composing in binary forms",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "form.binary-and-ternary"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part I ch.3",
+      "label": "Composing in ternary forms",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "form.binary-and-ternary"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part I ch.4",
+      "label": "Composing a sonata",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.sonata"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part I ch.5",
+      "label": "Composing canons",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "counterpoint.canon",
+        "counterpoint.stretto"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part I ch.6",
+      "label": "Composing a fugue",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "counterpoint.fugal-exposition",
+        "counterpoint.fugue-answer-and-countersubject",
+        "counterpoint.fugue-beyond-exposition"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part I ch.7",
+      "label": "Composing chorale settings",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.harmonise-chorale-melody",
+        "choral.homophonic-chorale-texture"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part I ch.8",
+      "label": "Composing a theme and variations",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.variation"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part I ch.9",
+      "label": "Composing an aria (da capo and recitative)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "form.aria"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part II ch.10",
+      "label": "Quartal harmony",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.quartal-chords"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part II ch.11",
+      "label": "Synthetic scales (whole-tone, octatonic, others)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "melody.synthetic-scales",
+        "melody.whole-tone",
+        "melody.octatonic",
+        "melody.blues-scale",
+        "melody.hexatonic-and-acoustic",
+        "harmony.pandiatonicism"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part II ch.12",
+      "label": "Polytonality",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.polytonality"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part II ch.13",
+      "label": "Nonfunctional tonality",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "harmony.nonfunctional-tonality"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part II ch.14",
+      "label": "Composing with sets",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "style.twelve-tone",
+        "harmony.pitch-class-sets"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part II ch.15",
+      "label": "Dodecaphony (12-tone technique)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "style.twelve-tone",
+        "harmony.pitch-class-sets"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part II ch.16",
+      "label": "Process music (minimalism)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "style.minimalism-process-music"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part II ch.17",
+      "label": "Aleatoric music",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "style.aleatoric-music"
+      ],
+      "note": "Pre-compositional chance can be done here (the result is an ordinary score); live aleatoric sections can only be described."
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part II ch.18",
+      "label": "Mass sonority (clusters, textures as masses)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "style.mass-sonority",
+        "harmony.clusters-and-seconds"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part II ch.19",
+      "label": "Microtonality",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "style.microtonality"
+      ],
+      "note": "Described, but the score model has no microtones, so it cannot be written or played here."
+    },
+    {
+      "source": "Music Composition & Theory, Justin Henry Rubin, University of Minnesota Duluth (CC BY 4.0), contents",
+      "ref": "Part III ch.20",
+      "label": "Techniques of orchestration",
+      "kind": "technique",
+      "status": "parked",
+      "ids": [],
+      "note": "Beyond choir and piano."
+    },
+    {
+      "source": "Found by listening to Prof outputs (2026-11-25), not from a curriculum",
+      "ref": "triplets",
+      "label": "Triplet figures, triplet accompaniment against duplets",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "rhythm.triplets",
+        "texture.piano-triplet-accompaniment",
+        "rhythm.cross-rhythm"
+      ],
+      "note": "Added 2026-11-25 after no Prof piece used one (13% of bars in real songs do)."
+    },
+    {
+      "source": "Found by listening to Prof outputs (2026-11-25), not from a curriculum",
+      "ref": "piano role",
+      "label": "Independent piano part: echo, counter-melody, rhythmic contrast to the choir",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "texture.piano-independent-role",
+        "texture.piano-triplet-accompaniment"
+      ],
+      "note": ""
+    },
+    {
+      "source": "Found by listening to Prof outputs (2026-11-25), not from a curriculum",
+      "ref": "ties",
+      "label": "Ties across the barline and across beats (sustained and syncopated notes)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "rhythm.ties-and-syncopated-sustain"
+      ],
+      "note": "Measured gap: 12% of bars in real songs, none in 58 Prof pieces."
+    },
+    {
+      "source": "Found by listening to Prof outputs (2026-11-25), not from a curriculum",
+      "ref": "dotted",
+      "label": "Dotted rhythms as a character (lilt, march, French overture)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "rhythm.dotted-rhythms"
+      ],
+      "note": "Measured gap: 8% of notes in real songs, 2% in Prof pieces."
+    },
+    {
+      "source": "Found by listening to Prof outputs (2026-11-25), not from a curriculum",
+      "ref": "vocal rhythm",
+      "label": "Varied note lengths in a vocal line; equal activity with independent rhythm in choral parts",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "texture.rhythmic-independence",
+        "rhythm.layering",
+        "rhythm.single-voice-decoration"
+      ],
+      "note": "Real choral music: parts equally busy (spread 0.11) but not in lockstep; Prof pieces uneven (0.29)."
+    },
+    {
+      "source": "Found by listening to Prof outputs (2026-11-25), not from a curriculum",
+      "ref": "off-beat",
+      "label": "Starting notes between the beats (anacrusis, offbeat entries, syncopation)",
+      "kind": "technique",
+      "status": "covered",
+      "ids": [
+        "rhythm.offbeat-entries",
+        "rhythm.syncopation"
+      ],
+      "note": "Measured gap: 46% of notes in real songs, 19% in Prof pieces."
+    },
+    {
+      "source": "Found by listening to Prof outputs (2026-11-25), not from a curriculum",
+      "ref": "dissonance",
+      "label": "Dissonance as colour: treatment, added-note chords, clusters, unprepared clashes",
+      "kind": "technique",
+      "status": "partial",
+      "ids": [
+        "harmony.dissonance-treatment",
+        "harmony.added-note-chords",
+        "harmony.clusters-and-seconds",
+        "harmony.quartal-chords"
+      ],
+      "note": "Missing: dissonance by style (how strict), roughness, unprepared sevenths, polytonality."
+    }
+  ]
+}

@@ -4,6 +4,8 @@ dist/
 dist-types/
 *.tsbuildinfo
 coverage/
+# docs/coverage holds written reports, not test-coverage output
+!docs/coverage/
 
 # Legacy Qt prototype artifacts (source lives on branch archive/qt-prototype)
 build/

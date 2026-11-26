@@ -1,0 +1,619 @@
+Open Music Theory (v2), table of contents as published at https://viva.pressbooks.pub/openmusictheory/ (read via the Internet Archive, 2026-11-25). Licence: CC BY-SA 4.0. Headings only, kept as a checklist of topics.
+
+Read
+Read Book
+Introduction
+Features
+Version 2
+Accessibility
+Updates
+Resources and Community for Instructors
+Acknowledgments
+Authorship
+Contributors
+Artwork
+Financial Support
+Statement on Spotify Usage
+Instructor Resources
+Changelog
+Summer 2024
+Summer 2023
+Summer 2022
+Für Deutschsprachige
+Pour les francophones
+I. Fundamentals
+Introduction to Western Musical Notation
+Notation of Notes, Clefs, and Ledger Lines
+Notation of Notes
+Staff Notation
+Placing Notes on a Staff
+Stems and Beams
+Drawing Seconds
+Clefs
+Drawing Clefs
+Writing Ledger Lines
+Reading Clefs
+Clefs and Ranges
+Reading Treble Clef
+Reading Bass Clef
+Reading Alto Clef
+Reading Tenor Clef
+Ledger Lines
+The Keyboard and the Grand Staff
+The Piano Keyboard
+Playing the Piano
+Octave Equivalence and White-Key Letter Names on the Piano Keyboard
+The Grand Staff
+Generic Intervals (Interval Size)
+Half Steps, Whole Steps, and Accidentals
+Half Steps and Whole Steps
+Sharps, Flats, and Naturals
+The Black Keys on the Piano Keyboard
+Enharmonic equivalence
+American Standard Pitch Notation (ASPN)
+American Standard Pitch Notation and Pitch versus Pitch Class
+ASPN and Octave Designations
+ASPN and the Keyboard
+ASPN and Staff Notation
+Other Aspects of Notation
+Dynamics
+Articulations
+Tempo
+Structural Features
+Stylistic Periods
+Notating Rhythm
+Note Values
+Rest Values
+Dots and ties
+Simple Meter and Time Signatures
+Terminology
+Listening to Simple Meters
+Conducting Patterns
+Time Signatures
+Counting in Simple Meter
+Counting with Beat Units of 2, 8, and 16
+Beaming, Stems, Flags, and Multi-Measure Rests
+A Note on Ties
+Compound Meter and Time Signatures
+Listening to and Conducting Compound Meters
+Counting in Compound Meter
+Counting with Division Units of 4 and 16
+Beaming, Stems, and Flags
+Other Rhythmic Essentials
+Borrowed Divisions
+Meter Beyond Measure (Hypermeter)
+Syncopation
+Major Scales, Scale Degrees, and Key Signatures
+Major Scales
+Scale Degrees, Solfège, and Scale-Degree Names
+Key Signatures
+The Circle of Fifths
+Minor Scales, Scale Degrees, and Key Signatures
+The Minor Scale
+Natural Minor
+Harmonic Minor
+Melodic Minor
+Minor Scale Degrees, Solfège, and Scale-Degree Names
+The Parallel and Relative Relationships
+Minor Key Signatures
+Minor Keys and the Circle of Fifths
+Major or Minor?
+Introduction to Diatonic Modes and the Chromatic "Scale"
+Modes and the Parallel Relationship
+Chromatic “Scales”
+Intervals
+Size
+Perfect, Major, and Minor Qualities
+The “Major Scale” Method for Determining Quality
+Augmented and Diminished Qualities
+Doubly and Triply Augmented and Diminished Intervals
+Compound Intervals
+Intervallic Inversion
+Consonance and Dissonance
+Another Method for Intervals: The White-Key Method
+Intervallic Enharmonic Equivalence
+Triads
+Triadic Qualities and Listening to Triads
+Chord Symbols
+Triad Qualities in Major and Minor
+Spelling Triads
+Identifying Triads, Doubling, and Spacing
+Seventh Chords
+Seventh Chord Qualities and Nomenclature
+Listening to Seventh Chords
+Seventh Chord Qualities in Major and Minor
+Spelling Seventh Chords
+Identifying Seventh Chords, Doubling, and Spacing
+Inversion and Figured Bass
+Triadic Inversion and Figures
+Identifying Triads
+Seventh Chord Inversion and Figures
+Identifying Seventh Chords
+Other Figured Bass Symbols
+Roman Numerals
+Roman Numerals and Quality
+Roman Numerals for Seventh Chords
+Roman Numeral Analysis
+Roman Numerals and Figures
+Texture
+Monophony
+Heterophony
+Homophony
+Polyphony
+Chords in SATB style
+Stem Direction
+Chord Construction
+Range
+Spacing
+Voice Crossing
+Doubling
+II. Counterpoint and Galant Schemas
+Introduction to Species Counterpoint
+Consonance and dissonance
+Types of motion
+Composing a Cantus Firmus
+Rules for melodic and harmonic writing
+The Psychology of Counterpoint
+First-Species Counterpoint
+The Counterpoint Line
+Beginning and Ending
+Independence of the Lines
+Intervals and Motion
+Second-Species Counterpoint
+Strong Beats
+Weak Beats
+Demonstration
+Third-Species Counterpoint
+Other Beats
+Consonance
+Dissonance
+Fourth-Species Counterpoint
+The Suspension
+The Fourth-Species Counterpoint Line
+Fifth-Species Counterpoint
+Embellishing Suspensions
+Gradus ad Parnassum Examples
+Gradus ad Parnassum Exercises
+View Online and/or Download
+Gradus ad Parnassum Data
+16th-Century Contrapuntal Style
+Imitation
+Melody
+Rhythm and Meter
+Text Setting
+Harmony
+High Baroque Fugal Exposition
+Basic Definitions
+Structure / Voice Entries
+Subject
+Answer
+Countersubject
+Free Counterpoint
+Links
+General Matters
+Example
+Ground Bass
+Multiple Harmonizations of a Given Bass
+Analysis: Purcell’s Sonata in G Minor (Z 807)
+Galant Schemas
+Opening Gambits Such as the Meyer
+Closing Gestures Such as the Prinner
+Other
+Galant Schemas – Summary
+Overall Short Summary
+Itemized List
+Galant schemas – The Rule of the Octave and Harmonizing the Scale with Sequences
+The Rule of the Octave
+Harmonizing the Scale with Sequences
+III. Form
+Foundational Concepts for Phrase-Level Forms
+Hierarchy
+Motives
+The Idea Level, the Phrase, and Segmentation Analysis
+The Phrase, Archetypes, and Unique Forms
+The Phrase
+Two Categories: Archetypes vs. Unique Forms
+Archetype 1: The Sentence (A Special Kind of Phrase)
+Archetype 2: The Period (A Combination of Two Phrases)
+The Repeated Phrase (Another Way to Combine Two Phrases)
+Compound Phrase-Level Forms (Combining Archetypes)
+Unique Phrase-Level Forms
+Hybrid Phrase-Level Forms
+What’s a hybrid form?
+Beginnings
+Endings
+Hybrid Possibilities and Examples
+Listening to Phrase-level Forms
+Expansion and Contraction at the Phrase Level
+Internal Expansions
+External Expansions
+Contraction
+Formal Sections in General
+Overview of Formal Sections in General
+Core Sections
+Auxiliary Formal Sections
+External Auxiliary Sections
+Connective Auxiliary Sections
+Binary Form
+Repeat Structure and Types of Binary Form
+Rounded Binary Form
+Simple Binary Form
+Balancing a Binary Form
+Harmonic Expectations
+Ternary Form
+Structure of Individual Sections (Simple vs. Compound)
+Contrasting Characteristics of B
+Stability of Each Section
+Keys and Harmony
+Auxiliary Sections
+Example Analyses
+Sonata Form
+Exposition
+Development
+Recapitulation
+Similarity to Binary Form
+Additional Sonata Terminology: MC, EEC, ESC
+External Auxiliary Sections: Introduction and Closing Area
+Sonata Form Analysis Example
+Rondo
+Refrains, Episodes, and Auxiliary Sections in Rondo Form
+Five-Part Rondo Example
+Sonata Rondo Example
+Introduction to Form in Popular Music [crosslist]
+AABA and Strophic Form [crosslist]
+Verse-Chorus Form [crosslist]
+IV. Diatonic Harmony, Tonicization, and Modulation
+Introduction to Harmony, Cadences, and Phrase Endings
+Introduction to Harmony
+Introduction to Cadences
+Authentic Cadences (they sound conclusive!)
+Half Cadences (they sound inconclusive!)
+Cadential Strength and the IAC
+Hearing Cadences
+Writing Authentic Cadences (with triads only)
+Writing Half Cadences (using I and V only)
+Strengthening Endings with V⁷
+The Default Resolution of V7 to I
+Alternative Resolutions of V7 to I
+Summary
+Strengthening Endings with Strong Predominants
+Writing with ii6
+Writing with IV
+Root position ii
+Using IV and ii(6) in combination
+Embellishing Tones
+Overview
+Category 1: Embellishing tones that move by step
+Category 2: Embellishing tones that involve a leap
+Category 3: Embellishing tones involving static notes
+Strengthening Endings with Cadential 6/4
+Labeling cadential 6/4
+Writing with cadential 6/4
+Prolonging Tonic at Phrase Beginnings with V⁶ and Inverted V⁷s
+Writing Tonic Prolongations
+Combining Progressions
+Bass Line Summary
+Performing Harmonic Analysis Using the Phrase Model
+Performing a Harmonic Analysis
+Identifying the Phrase Model in Harmonic Analysis
+Prolongation at Phrase Beginnings using the Leading-Tone Chord
+Substituting the leading-tone chord in place of V(7)
+viio4/2
+Using the leading-tone chord as a half-diminished seventh chord
+6/4 Chords as Forms of Prolongation
+Summary: 6/4 chord types
+Plagal Motion as a Form of Prolongation
+Writing plagal motion after an authentic cadence
+Writing plagal motion at a phrase beginning
+La (6̂) in the Bass at Beginnings, Middles, and Endings
+Overview: uses of la (scale degree 6)
+At phrase beginnings
+At phrase middles
+At phrase endings
+The Mediant Harmonizing Mi (3̂) in the Bass
+Overview: the iii chord
+Writing with iii
+Predominant Seventh Chords
+Adding a chordal seventh to ii
+Other predominant sevenths
+Tonicization
+Tonicizing V
+Tonicizing chords other than V
+Tonicized deceptive motion
+Adding tonicization to diatonic progressions
+Secondary dominants as altered diatonic chords
+Extended Tonicization and Modulation to Closely Related Keys
+Analyzing Modulations
+Writing modulations with pivot chords
+Tonicization versus modulation
+V. Chromaticism
+Modal Mixture
+Common Progressions
+Using Modal Mixture
+Picardy Third
+Large-Scale Modal Mixture
+Musical Examples
+Neapolitan 6th (♭II⁶)
+Context
+Voice Leading
+Associated Progressions
+Augmented Sixth Chords
+Brief Overview
+Connection to the lament-bass progression
+Recognizing augmented sixth chords when analyzing
+The German Diminished Third Chord
+Musical Example
+Common-Tone Chords (CTᴼ⁷ & CT⁺⁶)
+Deriving a CTo7 chord from multiple neighbor tones
+Creating a CTo7 chord
+Recognizing CTo7 when analyzing
+Resolving CTo7 to V7
+CTo7 with incomplete neighbors
+Creating a CT+6 chord
+Harmonic Elision
+Raised-Root Elision
+Finding Harmonic Elision
+Chromatic Modulation
+Enharmonic Reinterpretation
+Reinterpreting Diminished-Seventh Chords
+Augmented Options
+Equal Divisions of the Octave
+Chromatic Sequences
+Descending-Fifths Sequence
+Ascending 5–6 Sequence
+Descending 5–6 Sequence
+Parallel 6/3 Chords
+Advanced Variations on the Chromatic Descending-Fifths Sequence
+The Omnibus Progression
+The converging omnibus progression
+The diverging omnibus progression
+Altered and Extended Chords
+Altered Chords
+Extended Chords
+“Fake” Extensions vs. “Real” Extensions
+Neo-Riemannian Triadic Progressions
+Neo-Riemannian Transformations
+The Tonnetz
+Chains or Cycles of Transformations
+Other Transformations
+More Networks of Neo-Riemannian Transformations
+Mediants
+Diatonic Mediants (Grade 1)
+Chromatic Mediants (Grade 2)
+Doubly-Chromatic Mediants (Grade 3)
+Function and Transformations
+An Example
+VI. Jazz
+Swing Rhythms
+The Basic Swing Groove
+Basics of Chord Symbols
+Extensions
+Added Notes (add) and Suspensions (sus)
+Chord Symbols vs. Roman Numerals
+Jazz Voicings
+Omitting Notes
+Smooth Voice Leading
+Jazz Voice Leading Paradigms
+Guidelines versus Rules
+ii–V–I
+ii–V–I as Schema
+Applied ii–Vs
+Turnarounds
+Embellishing Chords
+Embellishing Applied Chords
+Common-Tone Diminished Seventh Chords (CTo7)
+Rhythm and Embellishing Chords
+Embellishing Chords in a Lead Sheet
+Substitutions
+Applied Chords as Substitutions
+Mode Mixture
+Tritone Substitutions
+Substitutions in a Lead Sheet
+Chord-Scale Theory
+Basic Chord-Scale Relationships
+Chord-Scales and Major Keys
+Applying Chord-Scales to Progressions within a Key
+Limitations of Chord-Scale Theory
+Blues Harmony
+12-Bar Blues
+Jazz Blues
+Examples of Variations
+Blues Melodies and the Blues Scale
+Phrase and Lyric Structure
+The Blues Scale
+VII. Popular Music
+Rhythm and Meter in Pop Music
+Straight Syncopation
+Tresillo
+Drumbeats
+The Acoustic Drum Kit
+Five-Line Staff Notation for Drum Kit
+The Snare Drum and the Backbeat
+The Kick Drum
+Cymbals
+Compound Quadruple and Simple Triple Drumbeats
+Melody and Phrasing
+Two-Part
+Three-Part
+Four-Part
+Introduction to Form in Popular Music
+Sections within Pop Forms
+Terminology and Basic Concepts
+Analytical Notation
+AABA Form and Strophic Form
+Strophic Form
+32-Bar Song Form (AABA)
+Sections of AABA and Strophic Forms
+Refrains
+Verse-Chorus Form
+Sections within Verse-Chorus Form
+Standout Lyrics within Sections
+Texture in Pop Music
+Explicit Beat Layer
+Functional Bass Layer
+Melodic layer
+Harmonic filler layer
+Novelty layer
+Questions to ask while analyzing
+Introduction to Harmonic Schemas in Pop Music
+Blues-Based Schemas
+Plagal Motion
+Minor iv
+Double-Plagal
+Extended Plagal
+Recognizing Blues-Based Schemas
+Four-Chord Schemas
+Doo-wop
+Singer/Songwriter
+Hopscotch
+Recognizing by Ear
+Classical Schemas (in a Pop Context)
+Lament
+Circle-of-Fifths
+Puff Schemas
+I–III♯–IV
+III♯–IV as Deceptive Motion
+Modal Schemas
+Function of Modal Harmonies
+Mixolydian: ♭VII
+Aeolian: ♭VII and ♭VI
+Dorian: IV with a Minor Tonic
+Lydian: II♯
+Identifying Modes by Ear
+Pentatonic Harmony
+Fragile, Absent, and Emergent Tonics
+Fragile tonic
+Emergent Tonics
+Absent Tonics
+VIII. 20th- and 21st-Century Techniques
+Twentieth-Century Rhythmic Techniques
+Asymmetrical Meter
+Ametric Music
+Perceived vs. Notated meter
+Changing Meter
+Polymeter
+Metric Modulation
+Timeline Notation
+Feathered Notes
+Ostinato
+Pitch and Pitch Class
+Pitch
+Pitch Class
+Integer Notation
+Intervals in Integer Notation
+Pitch Intervals (ordered and unordered)
+Ordered Pitch-Class Intervals
+Interval Classes (IC)
+Pitch-Class Sets, Normal Order, and Transformations
+Pitch-Class Sets
+Normal Order
+Transposition
+Inversion
+Using the Clock Face to Transpose and Invert
+Set Class and Prime Form
+Prime Form
+The Set Class Table
+Interval-Class Vectors
+Method
+Interval-class vectors in analysis
+Analyzing with Set Theory (or not!)
+Segmentation
+Relationships Between Sets
+Theory Following Practice
+What Set Theory Won’t Tell You
+Diatonic Modes
+Church Modes
+Diatonic Modes in the 20th and 21st centuries
+Modes in a Global Context
+Collections
+Diatonic Collection and Pandiatonicism
+Pentatonic Collection
+Whole-Tone Collection
+Octatonic Collection
+Hexatonic Collection
+Acoustic Collection
+New Ways of Organizing Pitch
+Important Considerations with Collections
+Analyzing with Modes, Scales, and Collections
+In Theory
+In Practice
+Modes, Collections and Musical Meaning
+IX. Twelve-Tone Music
+Basics of Twelve-Tone Theory
+Rows
+Operations
+Enter the Matrix
+From Theory to Practice
+Naming Conventions for Rows
+Matrices
+Row Properties
+Overlapping Segments and the “All-Interval” Row
+Discrete Segments and “Derived” Rows
+(Segmental) Invariance
+Hexachords
+“Partially ordered” sets
+Other Special Types of Row Forms
+Analysis Examples - Webern Op. 21 and 24
+Webern: Symphonie Op. 21 (1928)
+Webern: Konzert Op. 24 (1934)
+Composing with Twelve Tones
+Choosing Rows
+Example Compositions
+History and Context of Serialism
+Why Serialism? What’s the Attraction?
+A Series of Precedents?
+The Emergence and Evolution of the Twelve-Tone Technique
+X. Orchestration
+Core Principles of Orchestration
+Simultaneous (Vertical) Combinations
+Successive (Horizontal) Combinations
+Subtle Color Changes
+For a timbral cadence
+To finesse a structural boundary
+For the “attack-sustain” (“resonance”) effect
+For a seamless orchestral crescendo
+For timbrally nuanced melodies
+Transcription from Piano
+Basic Principles
+Transcription Case Studies
+XI. Rhythm and Meter
+Notating Rhythm [crosslist]
+Simple Meter and Time Signatures [crosslist]
+Compound Meter and Time Signatures [crosslist]
+Other Rhythmic Essentials [crosslist]
+Hypermeter
+Hypermeter in 3s: “ritmo de tre battute”
+Hypermeter in (Performance) Practice
+Additional Levels of 3s at the Fast End?
+Sensible Limits and the Psychology of Meter
+Not Limited, and Perhaps Not So Sensible Either
+Metrical Dissonance
+Displacement Dissonance
+Grouping dissonance
+Changing Dissonance
+Swing Rhythms [crosslist]
+Rhythm and Meter in Pop Music [crosslist]
+Drumbeats [crosslist]
+Twentieth-Century Rhythmic Techniques [crosslist]
+Anthology
+Harmony Anthology
+Meter Anthology
+Twelve-Tone Anthology
+Tabular List
+Musical Notation
+Digital Workbook
+PDF Workbook
+Chapters in Development
+Ear Training Appendix
+The Basics of Sight-Singing and Dictation
+Strategies for Sight-Singing and Sight-Counting
+Strategies for Dictation
+Protonotation
+Examples for Sight-counting and Sight-singing: Level 1
+Section 1
+Section 2
+Section 3
+Examples for Sight-counting and Sight-singing: Level 2
+Section 4
+Section 5
+Section 6
