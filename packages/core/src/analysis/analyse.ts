@@ -3,7 +3,8 @@ import { eventTicks, keyAt, measureLength, parseVoiceKey, timeAt } from '../mode
 import { toMidi } from '../pitch';
 import type { StaffRef } from '../selection';
 import { barStarts, noteName } from '../rules/context';
-import { chordSymbol, identifyChord, pcName, romanNumeral, tonicOf } from './chords';
+import { bestChordPath, DEFAULT_PATH_WEIGHTS, type PathWeights } from './chord-path';
+import { chordCandidates, chordSymbol, pcName, romanNumeral, tonicOf } from './chords';
 import type { ChordMatch } from './chords';
 
 /** One sounding note (ties merged), with where it is. */
@@ -132,16 +133,24 @@ export function beatTicks(score: Score, bar: number): number {
 const MAJOR_DEGREE_NAMES = ['1', 'b2', '2', 'b3', '3', '4', '#4', '5', 'b6', '6', 'b7', '7'];
 const degreeOf = (midi: number, key: KeySignature): string => MAJOR_DEGREE_NAMES[(((midi - tonicOf(key)) % 12) + 12) % 12]!;
 
+/** Weights for choosing chords across beats; the corpus check swaps these to try variants. */
+export const pathSettings: { weights: PathWeights | undefined; divide: number; compoundDivide: number } = { weights: DEFAULT_PATH_WEIGHTS, divide: 2, compoundDivide: 2 };
+
 function harmonyOf(score: Score, notes: SoundingNote[], fromBar: number, toBar: number): HarmonyEvent[] {
   const { starts } = barStarts(score);
   const raw: HarmonyEvent[] = [];
+  const cands: ReturnType<typeof chordCandidates>[] = [];
+  const keyList: KeySignature[] = [];
   for (let bar = fromBar; bar <= toBar; bar++) {
     const bt = beatTicks(score, bar);
     const len = measureLength(score, bar);
     const key = keyAt(score, bar);
-    for (let off = 0, beat = 1; off < len; off += bt, beat++) {
+    const compound = timeAt(score, bar).beatType === 8 && bt === 1440;
+    const step = bt / (compound ? pathSettings.compoundDivide : pathSettings.divide);
+    for (let off = 0; off < len - 1e-9; off += step) {
+      const beat = Math.floor(off / bt + 1e-9) + 1;
       const t0 = starts[bar]! + off;
-      const t1 = Math.min(t0 + bt, starts[bar]! + len);
+      const t1 = Math.min(t0 + step, starts[bar]! + len);
       const weights = new Map<number, number>();
       let bass: SoundingNote | undefined;
       for (const n of notes) {
@@ -152,9 +161,19 @@ function harmonyOf(score: Score, notes: SoundingNote[], fromBar: number, toBar: 
         if (!bass || n.midi < bass.midi) bass = n;
       }
       const bassPc = bass ? ((bass.midi % 12) + 12) % 12 : undefined;
-      const chord = identifyChord(weights, bassPc);
+      const list = chordCandidates(weights, bassPc, 6);
+      cands.push(list);
+      keyList.push(key);
+      const chord = list[0] ? { root: list[0].root, quality: list[0].quality, tones: list[0].tones, inversion: list[0].inversion, confidence: list[0].confidence } : undefined;
       raw.push({ bar, beat, startTick: t0, endTick: t1, key, chord, symbol: undefined, roman: undefined, diatonic: false, bass: bassPc });
     }
+  }
+  if (pathSettings.weights) {
+    const pick = bestChordPath(cands, keyList, pathSettings.weights);
+    pick.forEach((k, i) => {
+      const c = k >= 0 ? cands[i]![k] : undefined;
+      if (c) raw[i]!.chord = { root: c.root, quality: c.quality, tones: c.tones, inversion: c.inversion, confidence: c.confidence };
+    });
   }
   // merge neighbouring beats with the same chord
   const merged: HarmonyEvent[] = [];
