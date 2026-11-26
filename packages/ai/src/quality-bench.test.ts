@@ -51,6 +51,8 @@ const key = (): string => readFileSync(process.env.QUALITY_KEY_FILE!, 'utf8').tr
 const conditions = (process.env.QUALITY_CONDITIONS ?? 'A-hydrogen,A-neon,B-neon,B-carbon').split(',').map((s) => s.trim()).filter(Boolean);
 const only = process.env.QUALITY_ONLY?.split(',').map((s) => s.trim());
 const delay = Number(process.env.QUALITY_DELAY_MS ?? 2000);
+/** QUALITY_OPTION_LIMIT=1 keeps only the first usable option of each run, so there are few enough pieces to listen to. */
+const OPTION_LIMIT = Number(process.env.QUALITY_OPTION_LIMIT ?? 3);
 
 /**
  * Node's built-in fetch gives up if the response headers take more than five minutes, and a thinking model on a big request can take longer: this waits as long
@@ -405,7 +407,7 @@ async function runOne(task: Task, prompt: { id: string; text: string }, fullCond
         note = r.message;
       } else {
         // one direct request about a base score (no checks, nothing dropped): up to `optionLimit` options, each with one retry if the notation did not add up
-        const rawAsk = async (task: string, from: Score, optionLimit = 3): Promise<{ message: string; offered: number; kept: typeof results }> => {
+        const rawAsk = async (task: string, from: Score, optionLimit = OPTION_LIMIT): Promise<{ message: string; offered: number; kept: typeof results }> => {
           const last = from.measures.length - 1;
           const request: ProfRequest = {
             task,
@@ -415,7 +417,8 @@ async function runOne(task: Task, prompt: { id: string; text: string }, fullCond
           };
           const reply = await provider.ask(request);
           const kept: typeof results = [];
-          for (const o of reply.options.slice(0, optionLimit)) {
+          for (const o of reply.options) {
+            if (kept.length >= optionLimit) break;
             let attempt = o;
             let applied = applyNotation(from, attempt.notation, { nextId, range });
             if (applied.errors.length > 0) {
@@ -438,7 +441,7 @@ async function runOne(task: Task, prompt: { id: string; text: string }, fullCond
             const follow = reviseRequest(first.score, range, errs);
             if (!follow) results.push(first);
             else {
-              const revised = await rawAsk(follow, first.score, 3);
+              const revised = await rawAsk(follow, first.score);
               note = `${draft.message} | revised after ${errs.length} rule errors and the texture notes: ${revised.message}`;
               offered = revised.offered;
               results.push(...revised.kept.map((k) => ({ ...k, explanation: `Revised draft. ${k.explanation}` })));

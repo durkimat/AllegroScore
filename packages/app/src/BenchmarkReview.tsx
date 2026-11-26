@@ -3,7 +3,8 @@ import { createSequentialIds, parseMusicXml } from '@allegroscore/core';
 import type { Score } from '@allegroscore/core';
 import { Player, buildPlayback } from '@allegroscore/audio';
 import type { AppModel } from './model';
-import { groupOf, loadBlind, loadRatings, loadSeed, orderPieces, percent, ratedCount, ratingsToCsv, saveBlind, saveRatings } from './benchmark';
+import { groupOf, loadBlind, loadRatings, loadSeed, orderPieces, percent, ratedCount, ratingsToCsv, saveBlind, saveRatings, hasAnchors, withPieceRepeats } from './benchmark';
+import { BenchmarkSetPicker, chosenSet } from './BenchmarkSet';
 import type { BenchEntry, Rating } from './benchmark';
 
 // The benchmark folders are part of the repository. Each file is fetched only when it is first played (every one is its own small chunk).
@@ -36,12 +37,15 @@ export function BenchmarkReview({ model, onClose, onBack }: { model: AppModel; o
   const started = useRef(false);
 
   // The newest benchmark folder in the build.
+  const [setKey, setSetKey] = useState(() => chosenSet(Object.keys(manifestLoaders)));
   useEffect(() => {
-    const key = Object.keys(manifestLoaders).sort().at(-1);
-    if (!key) { setError('This build has no benchmark to review.'); return; }
-    setFolder(key.replace(/manifest\.json$/, ''));
-    void manifestLoaders[key]!().then((raw) => setEntries((JSON.parse(raw) as { entries: BenchEntry[] }).entries), (e: Error) => setError(`Could not load the benchmark: ${e.message}`));
-  }, []);
+    if (!setKey) { setError('This build has no benchmark to review.'); return; }
+    setFolder(setKey.replace(/manifest\.json$/, ''));
+    setEntries(null);
+    started.current = false;
+    scores.current.clear();
+    void manifestLoaders[setKey]!().then((raw) => setEntries((JSON.parse(raw) as { entries: BenchEntry[] }).entries), (e: Error) => setError(`Could not load the benchmark: ${e.message}`));
+  }, [setKey]);
 
   useEffect(() => {
     player.current = new Player();
@@ -50,7 +54,9 @@ export function BenchmarkReview({ model, onClose, onBack }: { model: AppModel; o
     return () => { off(); p.stop(); };
   }, []);
 
-  const all = useMemo(() => (entries ? orderPieces(entries, seed) : []), [entries, seed]);
+  // A set with comparison pieces also has a few hidden repeats.
+  const anchored = useMemo(() => (entries ? hasAnchors(entries) : false), [entries]);
+  const all = useMemo(() => (entries ? (hasAnchors(entries) ? withPieceRepeats(orderPieces(entries, seed), seed) : orderPieces(entries, seed)) : []), [entries, seed]);
   // Start where you left off: at the first piece you have not rated.
   useEffect(() => {
     if (started.current || all.length === 0) return;
@@ -60,7 +66,8 @@ export function BenchmarkReview({ model, onClose, onBack }: { model: AppModel; o
   }, [all]);
   const cur = all[Math.min(index, Math.max(0, all.length - 1))];
   const saved = cur ? ratings[cur.id] : undefined;
-  const revealed = !blind || saved !== undefined;
+  // With hidden repeats, learning what a piece was after rating it would give a repeat away: names then wait until everything is rated.
+  const revealed = !blind || (anchored ? all.length > 0 && all.every((p) => ratings[p.id]) : saved !== undefined);
 
   // A different piece: stop the sound and start from its saved rating (or a blank one). A layout effect, so the old piece's scores never show on the new one.
   useLayoutEffect(() => {
@@ -137,7 +144,7 @@ export function BenchmarkReview({ model, onClose, onBack }: { model: AppModel; o
     onClose();
   };
   const exportCsv = () => {
-    const url = URL.createObjectURL(new Blob([ratingsToCsv(entries ?? [], ratings)], { type: 'text/csv' }));
+    const url = URL.createObjectURL(new Blob([ratingsToCsv(entries ?? [], ratings, all)], { type: 'text/csv' }));
     const a = document.createElement('a');
     a.href = url;
     a.download = 'allegroscore-benchmark-ratings.csv';
@@ -193,6 +200,7 @@ export function BenchmarkReview({ model, onClose, onBack }: { model: AppModel; o
       </div>
 
       <div className="bm-options">
+        <BenchmarkSetPicker keys={Object.keys(manifestLoaders)} value={setKey ?? ''} testId="bm-set" onChange={setSetKey} />
         <label title="Hide which method and model made a piece until you have rated it, so what you hear is not coloured by what you know"><input type="checkbox" data-testid="bm-blind" checked={blind} onChange={(e) => { setBlind(e.target.checked); saveBlind(e.target.checked); }} /> Hide the method until I have rated it</label>
         <label title="Previous and Next pass over pieces you have already rated"><input type="checkbox" data-testid="bm-skip" checked={skipRated} onChange={(e) => setSkipRated(e.target.checked)} /> Skip pieces I have rated</label>
       </div>
@@ -219,7 +227,7 @@ export function BenchmarkReview({ model, onClose, onBack }: { model: AppModel; o
             {cur.brief && <details data-testid="bm-brief"><summary>The brief the model was given</summary><pre className="bm-brief">{cur.brief}</pre></details>}
             <div className="muted">Rule errors {cur.metrics.ruleErrors}, warnings {cur.metrics.ruleWarnings} · sung notes {cur.metrics.sungNotes} ({pct(cur.metrics.sungShortShare)} short) · piano notes {cur.metrics.pianoNotes} ({pct(cur.metrics.pianoShortShare)} short)</div>
           </>
-        ) : <div className="muted">Method and model hidden until you save a rating.</div>}
+        ) : <div className="muted">{anchored ? 'Method and model stay hidden until you have rated every piece in this set.' : 'Method and model hidden until you save a rating.'}</div>}
       </div>
 
       {scale('interest', 'How interesting is it?', 'dull', 'exciting')}
@@ -244,7 +252,7 @@ export function BenchmarkReview({ model, onClose, onBack }: { model: AppModel; o
         <button className="btn small" data-testid="bm-clear" onClick={() => { if (window.confirm('Clear every rating you have given?')) { setRatings({}); saveRatings({}); } }}>Clear ratings</button>
         <button className="btn small" onClick={onBack}>Back</button>
       </div>
-      {showCsv && <textarea className="bm-csv" data-testid="bm-csv" readOnly rows={8} value={ratingsToCsv(entries, ratings)} onFocus={(e) => e.currentTarget.select()} />}
+      {showCsv && <textarea className="bm-csv" data-testid="bm-csv" readOnly rows={8} value={ratingsToCsv(entries, ratings, all)} onFocus={(e) => e.currentTarget.select()} />}
     </div>
   );
 }

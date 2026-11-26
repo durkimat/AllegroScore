@@ -1,0 +1,588 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="3.1">
+<work><work-title>Brahms Lullaby: write the other parts: P1 F1-neon:medium option A</work-title></work>
+<part-list>
+<score-part id="S"><part-name>Soprano</part-name><score-instrument id="S-I1"><instrument-name>Choir (aah)</instrument-name></score-instrument><midi-instrument id="S-I1"><midi-channel>1</midi-channel><midi-program>53</midi-program></midi-instrument></score-part>
+<score-part id="A"><part-name>Alto</part-name><score-instrument id="A-I1"><instrument-name>Choir (aah)</instrument-name></score-instrument><midi-instrument id="A-I1"><midi-channel>2</midi-channel><midi-program>53</midi-program></midi-instrument></score-part>
+<score-part id="T"><part-name>Tenor</part-name><score-instrument id="T-I1"><instrument-name>Choir (aah)</instrument-name></score-instrument><midi-instrument id="T-I1"><midi-channel>3</midi-channel><midi-program>53</midi-program></midi-instrument></score-part>
+<score-part id="B"><part-name>Bass</part-name><score-instrument id="B-I1"><instrument-name>Choir (aah)</instrument-name></score-instrument><midi-instrument id="B-I1"><midi-channel>4</midi-channel><midi-program>53</midi-program></midi-instrument></score-part>
+<score-part id="P"><part-name>Piano</part-name><score-instrument id="P-I1"><instrument-name>Piano</instrument-name></score-instrument><midi-instrument id="P-I1"><midi-channel>5</midi-channel><midi-program>1</midi-program></midi-instrument></score-part>
+</part-list>
+<part id="S">
+<measure number="0" implicit="yes" id="m9000">
+<attributes><divisions>960</divisions><key><fifths>-3</fifths><mode>major</mode></key><time><beats>3</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>
+<note id="r9500"><rest/><duration>480</duration><voice>1</voice><type>eighth</type></note>
+</measure>
+<measure number="1" id="m9001">
+<note id="r9501"><rest/><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="2" id="m9002">
+<note id="r9502"><rest/><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="r9503"><rest/><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9504"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n9505"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+</measure>
+<measure number="3" id="m9003">
+<note id="n9506"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>1440</duration><voice>1</voice><type>quarter</type><dot/></note>
+<note id="n9507"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type></note>
+<note id="n9508"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="4" id="m9004">
+<note id="n9509"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="r9510"><rest/><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9511"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n9512"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+</measure>
+<measure number="5" id="m9005">
+<note id="n9513"><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9514"><pitch><step>D</step><octave>5</octave></pitch><duration>1440</duration><voice>1</voice><type>quarter</type><dot/></note>
+<note id="n9515"><pitch><step>C</step><octave>5</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type></note>
+</measure>
+<measure number="6" id="m9006">
+<note id="n9516"><pitch><step>C</step><octave>5</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9517"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9518"><pitch><step>F</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n9519"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+</measure>
+<measure number="7" id="m9007">
+<note id="n9520"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9521"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9522"><pitch><step>F</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n9523"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+</measure>
+<measure number="8" id="m9008">
+<note id="n9524"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="r9525"><rest/><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9526"><pitch><step>F</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n9527"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+</measure>
+<measure number="9" id="m9009">
+<note id="n9528"><pitch><step>D</step><octave>5</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n9529"><pitch><step>C</step><octave>5</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+<note id="n9530"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9531"><pitch><step>D</step><octave>5</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="10" id="m9010">
+<note id="n9532"><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="r9533"><rest/><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9534"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n9535"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+</measure>
+<measure number="11" id="m9011">
+<note id="n9536"><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n9537"><pitch><step>C</step><octave>5</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n9538"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+</measure>
+<measure number="12" id="m9012">
+<note id="n9539"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n9540"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n9541"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+</measure>
+<measure number="13" id="m9013">
+<note id="n9542"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9543"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9544"><pitch><step>C</step><octave>5</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="14" id="m9014">
+<note id="n9545"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n9546"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n9547"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+</measure>
+<measure number="15" id="m9015">
+<note id="n9548"><pitch><step>E</step><alter>-1</alter><octave>5</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n9549"><pitch><step>C</step><octave>5</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n9550"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+</measure>
+<measure number="16" id="m9016">
+<note id="n9551"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n9552"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n9553"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+</measure>
+<measure number="17" id="m9017">
+<note id="n9554"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9555"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n9556"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="18" implicit="yes" id="m9018">
+<note id="n9557"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="r9558"><rest/><duration>480</duration><voice>1</voice><type>eighth</type></note>
+</measure>
+</part>
+<part id="A">
+<measure number="0" implicit="yes" id="m9000">
+<attributes><divisions>960</divisions><key><fifths>-3</fifths><mode>major</mode></key><time><beats>3</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>
+<note id="r20000"><rest/><duration>480</duration><voice>1</voice><type>eighth</type></note>
+</measure>
+<measure number="1" id="m9001">
+<note id="r20005"><rest/><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="2" id="m9002">
+<note id="r20013"><rest/><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="3" id="m9003">
+<direction placement="below"><direction-type><dynamics><p/></dynamics></direction-type><voice>1</voice></direction>
+<note id="n20021"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20022"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="4" id="m9004">
+<note id="n20030"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20031"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20032"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="5" id="m9005">
+<note id="n20040"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20041"><pitch><step>F</step><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+</measure>
+<measure number="6" id="m9006">
+<note id="n20051"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20052"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20053"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="7" id="m9007">
+<note id="n20064"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20065"><pitch><step>D</step><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+</measure>
+<measure number="8" id="m9008">
+<note id="n20074"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20075"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20076"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="9" id="m9009">
+<note id="n20087"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20088"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<direction placement="below"><direction-type><wedge type="crescendo"/></direction-type><voice>1</voice></direction>
+<note id="n20089"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="10" id="m9010">
+<direction placement="below"><direction-type><wedge type="stop"/></direction-type><voice>1</voice></direction>
+<direction placement="below"><direction-type><dynamics><mp/></dynamics></direction-type><voice>1</voice></direction>
+<note id="n20102"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20103"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n20104"><pitch><step>F</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+<note id="n20105"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="11" id="m9011">
+<note id="n20115"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20116"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="12" id="m9012">
+<note id="n20129"><pitch><step>G</step><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20130"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="13" id="m9013">
+<note id="n20145"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20146"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20147"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="14" id="m9014">
+<direction placement="below"><direction-type><wedge type="crescendo"/></direction-type><voice>1</voice></direction>
+<note id="n20163"><pitch><step>G</step><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20164"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="15" id="m9015">
+<direction placement="below"><direction-type><wedge type="stop"/></direction-type><voice>1</voice></direction>
+<direction placement="below"><direction-type><dynamics><mf/></dynamics></direction-type><voice>1</voice></direction>
+<note id="n20177"><pitch><step>C</step><octave>5</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20178"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="16" id="m9016">
+<direction placement="below"><direction-type><wedge type="diminuendo"/></direction-type><voice>1</voice></direction>
+<note id="n20191"><pitch><step>G</step><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20192"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="17" id="m9017">
+<note id="n20205"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20206"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20207"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="18" implicit="yes" id="m9018">
+<direction placement="below"><direction-type><wedge type="stop"/></direction-type><voice>1</voice></direction>
+<direction placement="below"><direction-type><dynamics><pp/></dynamics></direction-type><voice>1</voice></direction>
+<note id="n20218"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="r20219"><rest/><duration>480</duration><voice>1</voice><type>eighth</type></note>
+</measure>
+</part>
+<part id="T">
+<measure number="0" implicit="yes" id="m9000">
+<attributes><divisions>960</divisions><key><fifths>-3</fifths><mode>major</mode></key><time><beats>3</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line><clef-octave-change>-1</clef-octave-change></clef></attributes>
+<note id="r20001"><rest/><duration>480</duration><voice>1</voice><type>eighth</type></note>
+</measure>
+<measure number="1" id="m9001">
+<note id="r20006"><rest/><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="2" id="m9002">
+<note id="r20014"><rest/><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="3" id="m9003">
+<note id="r20023"><rest/><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="4" id="m9004">
+<note id="r20033"><rest/><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="5" id="m9005">
+<note id="r20042"><rest/><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<direction placement="below"><direction-type><dynamics><p/></dynamics></direction-type><voice>1</voice></direction>
+<note id="n20043"><pitch><step>B</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20044"><pitch><step>A</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="6" id="m9006">
+<note id="n20054"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20055"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20056"><pitch><step>B</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="7" id="m9007">
+<note id="n20066"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20067"><pitch><step>B</step><alter>-1</alter><octave>3</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+</measure>
+<measure number="8" id="m9008">
+<note id="n20077"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20078"><pitch><step>C</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20079"><pitch><step>B</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="9" id="m9009">
+<note id="n20090"><pitch><step>B</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20091"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<direction placement="below"><direction-type><wedge type="crescendo"/></direction-type><voice>1</voice></direction>
+<note id="n20092"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="10" id="m9010">
+<direction placement="below"><direction-type><wedge type="stop"/></direction-type><voice>1</voice></direction>
+<direction placement="below"><direction-type><dynamics><mp/></dynamics></direction-type><voice>1</voice></direction>
+<note id="n20106"><pitch><step>B</step><alter>-1</alter><octave>3</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20107"><pitch><step>B</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="11" id="m9011">
+<note id="n20117"><pitch><step>C</step><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20118"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="12" id="m9012">
+<note id="n20131"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20132"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">begin</beam></note>
+<note id="n20133"><pitch><step>F</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><beam number="1">end</beam></note>
+<note id="n20134"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="13" id="m9013">
+<note id="n20148"><pitch><step>C</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20149"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20150"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="14" id="m9014">
+<direction placement="below"><direction-type><wedge type="crescendo"/></direction-type><voice>1</voice></direction>
+<note id="n20165"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20166"><pitch><step>D</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="15" id="m9015">
+<direction placement="below"><direction-type><wedge type="stop"/></direction-type><voice>1</voice></direction>
+<direction placement="below"><direction-type><dynamics><mf/></dynamics></direction-type><voice>1</voice></direction>
+<note id="n20179"><pitch><step>C</step><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20180"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="16" id="m9016">
+<direction placement="below"><direction-type><wedge type="diminuendo"/></direction-type><voice>1</voice></direction>
+<note id="n20193"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20194"><pitch><step>B</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="17" id="m9017">
+<note id="n20208"><pitch><step>C</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20209"><pitch><step>B</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20210"><pitch><step>A</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="18" implicit="yes" id="m9018">
+<direction placement="below"><direction-type><wedge type="stop"/></direction-type><voice>1</voice></direction>
+<direction placement="below"><direction-type><dynamics><pp/></dynamics></direction-type><voice>1</voice></direction>
+<note id="n20220"><pitch><step>G</step><octave>3</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="r20221"><rest/><duration>480</duration><voice>1</voice><type>eighth</type></note>
+</measure>
+</part>
+<part id="B">
+<measure number="0" implicit="yes" id="m9000">
+<attributes><divisions>960</divisions><key><fifths>-3</fifths><mode>major</mode></key><time><beats>3</beats><beat-type>4</beat-type></time><clef><sign>F</sign><line>4</line></clef></attributes>
+<note id="r20002"><rest/><duration>480</duration><voice>1</voice><type>eighth</type></note>
+</measure>
+<measure number="1" id="m9001">
+<note id="r20007"><rest/><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="2" id="m9002">
+<note id="r20015"><rest/><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="3" id="m9003">
+<note id="r20024"><rest/><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="4" id="m9004">
+<note id="r20034"><rest/><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="5" id="m9005">
+<note id="r20045"><rest/><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="6" id="m9006">
+<note id="r20057"><rest/><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="7" id="m9007">
+<direction placement="below"><direction-type><dynamics><p/></dynamics></direction-type><voice>1</voice></direction>
+<note id="n20068"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>2880</duration><voice>1</voice><type>half</type><dot/></note>
+</measure>
+<measure number="8" id="m9008">
+<note id="n20080"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20081"><pitch><step>F</step><octave>2</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="9" id="m9009">
+<note id="n20093"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20094"><pitch><step>D</step><octave>3</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<direction placement="below"><direction-type><wedge type="crescendo"/></direction-type><voice>1</voice></direction>
+<note id="n20095"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="10" id="m9010">
+<direction placement="below"><direction-type><wedge type="stop"/></direction-type><voice>1</voice></direction>
+<direction placement="below"><direction-type><dynamics><mp/></dynamics></direction-type><voice>1</voice></direction>
+<note id="n20108"><pitch><step>E</step><alter>-1</alter><octave>3</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20109"><pitch><step>G</step><octave>2</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="11" id="m9011">
+<note id="n20119"><pitch><step>A</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20120"><pitch><step>A</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="12" id="m9012">
+<note id="n20135"><pitch><step>G</step><octave>2</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20136"><pitch><step>G</step><octave>2</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="13" id="m9013">
+<note id="n20151"><pitch><step>C</step><octave>3</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20152"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+<note id="n20153"><pitch><step>A</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="14" id="m9014">
+<direction placement="below"><direction-type><wedge type="crescendo"/></direction-type><voice>1</voice></direction>
+<note id="n20167"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20168"><pitch><step>G</step><octave>2</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="15" id="m9015">
+<direction placement="below"><direction-type><wedge type="stop"/></direction-type><voice>1</voice></direction>
+<direction placement="below"><direction-type><dynamics><mf/></dynamics></direction-type><voice>1</voice></direction>
+<note id="n20181"><pitch><step>A</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20182"><pitch><step>A</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="16" id="m9016">
+<direction placement="below"><direction-type><wedge type="diminuendo"/></direction-type><voice>1</voice></direction>
+<note id="n20195"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20196"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="17" id="m9017">
+<note id="n20211"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="n20212"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type></note>
+</measure>
+<measure number="18" implicit="yes" id="m9018">
+<direction placement="below"><direction-type><wedge type="stop"/></direction-type><voice>1</voice></direction>
+<direction placement="below"><direction-type><dynamics><pp/></dynamics></direction-type><voice>1</voice></direction>
+<note id="n20222"><pitch><step>E</step><alter>-1</alter><octave>3</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type></note>
+<note id="r20223"><rest/><duration>480</duration><voice>1</voice><type>eighth</type></note>
+</measure>
+</part>
+<part id="P">
+<measure number="0" implicit="yes" id="m9000">
+<attributes><divisions>960</divisions><key><fifths>-3</fifths><mode>major</mode></key><time><beats>3</beats><beat-type>4</beat-type></time><staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef><clef number="2"><sign>F</sign><line>4</line></clef></attributes>
+<direction placement="below"><direction-type><dynamics><p/></dynamics></direction-type><voice>1</voice><staff>1</staff></direction>
+<note id="n20003"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff></note>
+<backup><duration>480</duration></backup>
+<note id="r20004"><rest/><duration>480</duration><voice>5</voice><type>eighth</type><staff>2</staff></note>
+</measure>
+<measure number="1" id="m9001">
+<note id="n20008"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20009"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20009-c1"><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20010"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<backup><duration>2880</duration></backup>
+<note id="n20011"><pitch><step>E</step><alter>-1</alter><octave>3</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20012"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="2" id="m9002">
+<note id="n20016"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20017"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20017-c1"><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20018"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<backup><duration>2880</duration></backup>
+<note id="n20019"><pitch><step>E</step><alter>-1</alter><octave>3</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20020"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="3" id="m9003">
+<note id="n20025"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20026"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20026-c1"><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20027"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<backup><duration>2880</duration></backup>
+<note id="n20028"><pitch><step>E</step><alter>-1</alter><octave>3</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20029"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="4" id="m9004">
+<note id="n20035"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20036"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20036-c1"><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20037"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<backup><duration>2880</duration></backup>
+<note id="n20038"><pitch><step>E</step><alter>-1</alter><octave>3</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20039"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="5" id="m9005">
+<note id="n20046"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20046-c1"><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20047"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20047-c1"><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20048"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20048-c1"><chord/><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<backup><duration>2880</duration></backup>
+<note id="n20049"><pitch><step>E</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+<note id="n20050"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+</measure>
+<measure number="6" id="m9006">
+<note id="n20058"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20058-c1"><chord/><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20059"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20059-c1"><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20060"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20060-c1"><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<backup><duration>2880</duration></backup>
+<note id="n20061"><pitch><step>A</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+<note id="n20062"><pitch><step>E</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+<note id="n20063"><pitch><step>D</step><octave>3</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="7" id="m9007">
+<note id="n20069"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20069-c1"><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20070"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20070-c1"><chord/><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20071"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20071-c1"><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<backup><duration>2880</duration></backup>
+<note id="n20072"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20073"><pitch><step>F</step><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="8" id="m9008">
+<note id="n20082"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20082-c1"><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20083"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20083-c1"><chord/><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20084"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20084-c1"><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<backup><duration>2880</duration></backup>
+<note id="n20085"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20086"><pitch><step>F</step><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="9" id="m9009">
+<note id="n20096"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20096-c1"><chord/><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20097"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20097-c1"><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20098"><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20098-c1"><chord/><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<backup><duration>2880</duration></backup>
+<note id="n20099"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+<note id="n20100"><pitch><step>F</step><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+<note id="n20101"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="10" id="m9010">
+<note id="n20110"><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20110-c1"><chord/><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20111"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20111-c1"><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20112"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20112-c1"><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<backup><duration>2880</duration></backup>
+<note id="n20113"><pitch><step>E</step><alter>-1</alter><octave>3</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20114"><pitch><step>G</step><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="11" id="m9011">
+<note id="n20121"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20122"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<note id="n20123"><pitch><step>C</step><octave>5</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20124"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<note id="n20125"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20126"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<backup><duration>2880</duration></backup>
+<note id="n20127"><pitch><step>A</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20128"><pitch><step>E</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="12" id="m9012">
+<note id="n20137"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20138"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<note id="n20139"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20140"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<note id="n20141"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20142"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<backup><duration>2880</duration></backup>
+<note id="n20143"><pitch><step>G</step><octave>2</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20144"><pitch><step>E</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="13" id="m9013">
+<note id="n20154"><pitch><step>F</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20155"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<note id="n20156"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20157"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<note id="n20158"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20159"><pitch><step>C</step><octave>5</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<backup><duration>2880</duration></backup>
+<note id="n20160"><pitch><step>C</step><octave>3</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+<note id="n20161"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+<note id="n20162"><pitch><step>A</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="14" id="m9014">
+<note id="n20169"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20170"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<note id="n20171"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20172"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<note id="n20173"><pitch><step>D</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20174"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<backup><duration>2880</duration></backup>
+<note id="n20175"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20176"><pitch><step>G</step><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="15" id="m9015">
+<direction placement="below"><direction-type><dynamics><mf/></dynamics></direction-type><voice>1</voice><staff>1</staff></direction>
+<note id="n20183"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20184"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<note id="n20185"><pitch><step>C</step><octave>5</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20186"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<note id="n20187"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20188"><pitch><step>A</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<backup><duration>2880</duration></backup>
+<direction placement="below"><direction-type><dynamics><mf/></dynamics></direction-type><voice>5</voice><staff>2</staff></direction>
+<note id="n20189"><pitch><step>A</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20190"><pitch><step>C</step><octave>3</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="16" id="m9016">
+<direction placement="below"><direction-type><wedge type="diminuendo"/></direction-type><voice>1</voice><staff>1</staff></direction>
+<note id="n20197"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20198"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<note id="n20199"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20200"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<note id="n20201"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">begin</beam></note>
+<note id="n20202"><pitch><step>G</step><octave>4</octave></pitch><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff><beam number="1">end</beam></note>
+<backup><duration>2880</duration></backup>
+<direction placement="below"><direction-type><wedge type="diminuendo"/></direction-type><voice>5</voice><staff>2</staff></direction>
+<note id="n20203"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20204"><pitch><step>E</step><alter>-1</alter><octave>3</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="17" id="m9017">
+<note id="n20213"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20213-c1"><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20214"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20214-c1"><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20215"><pitch><step>D</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<note id="n20215-c1"><chord/><pitch><step>F</step><octave>4</octave></pitch><duration>960</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+<backup><duration>2880</duration></backup>
+<note id="n20216"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20217"><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>960</duration><voice>5</voice><type>quarter</type><staff>2</staff></note>
+</measure>
+<measure number="18" implicit="yes" id="m9018">
+<direction placement="below"><direction-type><wedge type="stop"/></direction-type><voice>1</voice><staff>1</staff></direction>
+<direction placement="below"><direction-type><dynamics><pp/></dynamics></direction-type><voice>1</voice><staff>1</staff></direction>
+<note id="n20224"><pitch><step>E</step><alter>-1</alter><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type><staff>1</staff></note>
+<note id="n20224-c1"><chord/><pitch><step>G</step><octave>4</octave></pitch><duration>1920</duration><voice>1</voice><type>half</type><staff>1</staff></note>
+<note id="r20225"><rest/><duration>480</duration><voice>1</voice><type>eighth</type><staff>1</staff></note>
+<backup><duration>2400</duration></backup>
+<direction placement="below"><direction-type><wedge type="stop"/></direction-type><voice>5</voice><staff>2</staff></direction>
+<direction placement="below"><direction-type><dynamics><pp/></dynamics></direction-type><voice>5</voice><staff>2</staff></direction>
+<note id="n20226"><pitch><step>E</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="n20226-c1"><chord/><pitch><step>B</step><alter>-1</alter><octave>2</octave></pitch><duration>1920</duration><voice>5</voice><type>half</type><staff>2</staff></note>
+<note id="r20227"><rest/><duration>480</duration><voice>5</voice><type>eighth</type><staff>2</staff></note>
+</measure>
+</part>
+</score-partwise>

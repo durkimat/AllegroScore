@@ -1263,6 +1263,9 @@ await bp.getByTestId('file-listening').click();
 check('the listening test offers the benchmark pieces', await bp.getByTestId('lt-benchmark').isVisible());
 await bp.getByTestId('lt-benchmark').click();
 await bp.waitForSelector('[data-testid="bm"]', { timeout: 20000 });
+// the checks below are written against the first quality run; other sets are chosen from the list
+if ((await bp.getByTestId('bm-set').count()) > 0) await bp.getByTestId('bm-set').selectOption({ label: 'quality-2026-11' });
+await bp.waitForFunction((n) => document.querySelector('[data-testid="bm-progress"]')?.textContent.replace(/\s+/g, ' ') === `0 of ${n} rated`, benchTotal, { timeout: 20000 });
 check('every piece that produced a score is there, none rated yet', (await bp.getByTestId('bm-progress').textContent()).replace(/\s+/g, ' ') === `0 of ${benchTotal} rated`);
 check('the starting point and the exact request are shown, but not the method', (await bp.getByTestId('bm').textContent()).includes('Starting point:') && (await bp.getByTestId('bm').textContent()).includes('What was asked:') && (await bp.getByTestId('bm-method').textContent()).includes('hidden until you save'));
 await bp.getByTestId('bm-play').click();
@@ -1316,6 +1319,32 @@ await bp.getByTestId('bm-open').click();
 await bp.waitForFunction(() => /option/.test(__model.doc.score.title), null, { timeout: 15000 });
 check('Open in the editor puts the piece on the page to look at, and closes the dialog', (await bp.getByTestId('bm').count()) === 0 && (await bp.evaluate(() => __model.doc.score.parts.length > 0)));
 
+// ---------- The pilot set: blind to the end, with comparison pieces and hidden repeats ----------
+const pilotPieces = JSON.parse(readFixture(new URL('../benchmarks/pilot-2026-11/manifest.json', import.meta.url), 'utf8')).entries.filter((e) => e.condition !== 'start' && e.file);
+const pilotPage = await open({ viewport: { width: 1200, height: 900 } });
+await pilotPage.waitForSelector('.sheet svg', { timeout: 30000 });
+await pilotPage.getByTestId('file-listening').click();
+await pilotPage.getByTestId('lt-benchmark').click();
+await pilotPage.waitForSelector('[data-testid="bm"]', { timeout: 20000 });
+check('the pilot is the set offered first, with three hidden repeats added', (await pilotPage.getByTestId('bm-set').locator('option:checked').textContent()) === 'pilot-2026-11' && (await pilotPage.getByTestId('bm-progress').textContent()).replace(/\s+/g, ' ') === `0 of ${pilotPieces.length + 3} rated`);
+await pilotPage.getByTestId('bm-interest-3').check();
+await pilotPage.getByTestId('bm-musicality-3').check();
+await pilotPage.getByTestId('bm-save').click();
+check('in the pilot a saved rating does not reveal the method', (await pilotPage.getByTestId('bm-method').textContent()).includes('until you have rated every piece'));
+await pilotPage.getByTestId('bm-play').click();
+await pilotPage.waitForFunction(() => document.querySelector('[data-testid="bm-play"]').textContent.includes('Stop'), null, { timeout: 20000 });
+check('a pilot piece plays', true);
+await pilotPage.getByTestId('bm-play').click();
+let opened = 0;
+for (let n = 1; n <= pilotPieces.length + 3; n++) {
+  await pilotPage.getByTestId(`bm-jump-${n}`).click();
+  await pilotPage.getByTestId('bm-play').click();
+  await pilotPage.waitForFunction(() => document.querySelector('[data-testid="bm-play"]').textContent.includes('Stop') || document.querySelector('.bm .error'), null, { timeout: 20000 });
+  if ((await pilotPage.locator('.bm .error').count()) === 0) opened += 1;
+  await pilotPage.getByTestId('bm-play').click();
+}
+check('every pilot piece, comparison pieces and repeats included, loads and starts playing', opened === pilotPieces.length + 3, `${opened}`);
+
 // ---------- Short notes are beamed ----------
 const bm = await open({ viewport: { width: 1300, height: 900 } });
 await bm.waitForSelector('.sheet svg', { timeout: 30000 });
@@ -1364,6 +1393,9 @@ await pw.evaluate(() => { try { localStorage.removeItem('allegroscore.benchmark-
 await pw.getByTestId('file-listening').click();
 check('the listening test offers pairwise comparison', await pw.getByTestId('lt-compare').isVisible());
 await pw.getByTestId('lt-compare').click();
+await pw.waitForSelector('[data-testid="bc"]', { timeout: 20000 });
+if ((await pw.getByTestId('bc-set').count()) > 0) await pw.getByTestId('bc-set').selectOption({ label: 'quality-2026-11' });
+await pw.waitForSelector('[data-testid="bc-where"]', { timeout: 20000 });
 await pw.waitForSelector('[data-testid="bc"]', { timeout: 20000 });
 check('it starts at pair 1 with none answered', /Pair 1 of \d+/.test(await pw.getByTestId('bc-where').textContent()) && /^0 of \d+ answered$/.test((await pw.getByTestId('bc-progress').textContent()).replace(/\s+/g, ' ')));
 check('the methods are not shown while choosing', !/neon|hydrogen|carbon|TIDY|^A-|^B-/.test(await pw.getByTestId('bc').textContent()));

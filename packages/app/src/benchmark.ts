@@ -54,7 +54,50 @@ function rng(seed: number): () => number {
 
 /** The key that says which pieces answer the same request (same starting point and prompt) and so belong side by side. */
 /** Pieces made with a structured brief (conditions F0-FA) are their own group, so they are heard side by side and compared with each other. */
-export const groupOf = (e: Pick<BenchEntry, 'task' | 'promptId'> & { condition?: string }): string => `${e.task}-${e.promptId}${e.condition?.startsWith('F') ? ' briefs' : ''}`;
+export const groupOf = (e: Pick<BenchEntry, 'task' | 'promptId'> & { condition?: string }): string => `${e.task}-${e.promptId}${!isPilotTask(e.task) && e.condition?.startsWith('F') ? ' briefs' : ''}`;
+/** In the pilot (tasks L1, L2, ...) every method answers the same request, comparison pieces included, so all of a tune's pieces belong together. */
+const isPilotTask = (task: string): boolean => /^L\d/.test(task);
+
+/** The benchmark folders that can be listened to, newest work first: the pilot before the earlier quality runs, then by name from latest. */
+export function benchmarkSets(keys: string[]): string[] {
+  const rank = (k: string) => (/\/pilot-[^/]*\/manifest\.json$/.test(k) ? 0 : 1);
+  return [...keys].sort((a, b) => rank(a) - rank(b) || b.localeCompare(a));
+}
+export const setLabel = (key: string): string => key.split('/').at(-2) ?? key;
+const SET_KEY = 'allegroscore.benchmark-set.v1';
+export const loadSet = (): string | undefined => { try { return localStorage.getItem(SET_KEY) ?? undefined; } catch { return undefined; } };
+export const saveSet = (key: string): void => { try { localStorage.setItem(SET_KEY, key); } catch { /* the choice just is not remembered */ } };
+
+/** A piece as it appears in the list: a hidden repeat is the same piece a second time, rated again without being told. */
+export type ListedPiece = BenchEntry & { repeatOf?: string };
+
+/** Does this set have comparison pieces? Such a set is meant to be heard blind to the end, with hidden repeats. */
+export const hasAnchors = (entries: BenchEntry[]): boolean => entries.some((e) => e.condition.startsWith('anchor'));
+
+/**
+ * Adds a few hidden repeats to an ordered list: a piece comes back later in the same group, at least `gap` places after it was first heard, so we can see how far
+ * a listener agrees with themselves. Its rating is kept apart (its id ends in "~again").
+ */
+export function withPieceRepeats(pieces: BenchEntry[], seed: number, count = 3, gap = 4): ListedPiece[] {
+  const r = rng(seed ^ 0x5f3759df);
+  const out: ListedPiece[] = [...pieces];
+  const groups = [...new Set(pieces.map(groupOf))];
+  const done = new Set<string>();
+  for (let n = 0; n < count && groups.length > 0; n++) {
+    const group = groups[n % groups.length]!;
+    const members = out.filter((p) => groupOf(p) === group && !p.repeatOf);
+    const candidates = members.slice(0, Math.max(0, members.length - gap)).filter((p) => !done.has(p.id));
+    if (candidates.length === 0) continue;
+    const pick = candidates[Math.floor(r() * candidates.length)]!;
+    done.add(pick.id);
+    const from = out.findIndex((p) => p.id === pick.id);
+    const last = out.reduce((at, p, i) => (groupOf(p) === group ? i : at), from);
+    const earliest = Math.min(last + 1, from + gap + 1);
+    const at = earliest + Math.floor(r() * Math.max(1, last + 2 - earliest));
+    out.splice(at, 0, { ...pick, id: `${pick.id}~again`, repeatOf: pick.id });
+  }
+  return out;
+}
 
 /** Groups stay together (so pieces answering the same request are heard one after another); inside a group the order is shuffled, so no method is always first. */
 export function orderPieces(entries: BenchEntry[], seed: number): BenchEntry[] {
@@ -82,11 +125,11 @@ const csvCell = (v: string | number): string => {
 };
 
 /** Every piece with its rating (blank if not rated yet) and how it measured, as CSV for a spreadsheet or to send back. */
-export function ratingsToCsv(entries: BenchEntry[], ratings: Record<string, Rating>): string {
-  const head = ['file', 'request', 'task', 'method', 'model', 'option', 'title', 'interest_1to5', 'musicality_1to5', 'keep', 'notes', 'rule_errors', 'rule_warnings', 'sung_notes', 'sung_short_share', 'piano_notes', 'piano_short_share'];
-  const rows = rateable(entries).map((e) => {
+export function ratingsToCsv(entries: BenchEntry[], ratings: Record<string, Rating>, listed: ListedPiece[] = rateable(entries)): string {
+  const head = ['file', 'request', 'task', 'method', 'model', 'option', 'title', 'interest_1to5', 'musicality_1to5', 'keep', 'notes', 'rule_errors', 'rule_warnings', 'sung_notes', 'sung_short_share', 'piano_notes', 'piano_short_share', 'hidden_repeat'];
+  const rows = listed.map((e: ListedPiece) => {
     const r = ratings[e.id];
-    return [e.file, groupOf(e), e.taskTitle, e.condition, e.model ?? 'Claude', e.option, e.title, r?.interest ?? '', r?.musicality ?? '', r?.keep ?? '', r?.notes ?? '', e.metrics.ruleErrors, e.metrics.ruleWarnings, e.metrics.sungNotes, e.metrics.sungShortShare, e.metrics.pianoNotes, e.metrics.pianoShortShare].map(csvCell).join(',');
+    return [e.file, groupOf(e), e.taskTitle, e.condition, e.model ?? 'Claude', e.option, e.title, r?.interest ?? '', r?.musicality ?? '', r?.keep ?? '', r?.notes ?? '', e.metrics.ruleErrors, e.metrics.ruleWarnings, e.metrics.sungNotes, e.metrics.sungShortShare, e.metrics.pianoNotes, e.metrics.pianoShortShare, e.repeatOf ? 'yes' : 'no'].map(csvCell).join(',');
   });
   return [head.join(','), ...rows].join('\n') + '\n';
 }

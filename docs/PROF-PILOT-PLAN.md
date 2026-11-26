@@ -35,6 +35,9 @@ A condition counts as better only if it wins on average over at least three runs
 - **Full version:** four tunes, three runs: about three times that. Only if the pilot shows a signal.
 - A per-run cap on requests and tokens is set in the harness (`QUALITY_MAX_REQUESTS`, `QUALITY_MAX_TOTAL_TOKENS`) and the key is never printed.
 
+## Run on 2026-11-26
+Tasks L1 (Brahms lullaby) and L2 (Greensleeves); conditions F0 (bare), F1 (short brief), F5 (tune-aware brief) and R (draft then revise); gemini-4-neon at medium thinking; two runs; the first usable option of each run. **16 pieces, none dropped, the melody unchanged in all 16.** 21 requests, 499,340 tokens (376,997 of them thinking), against the estimate of 1.2 million. Pieces and per-piece figures are in `benchmarks/pilot-2026-11/manifest.json`; figures by method are deliberately not written here until the listening is done, so the listener can read this page. Comparison pieces added: Brahms's own song and a published four-part hymn setting of Greensleeves (strong), and one held chord per bar (weak). The review screen offers this set first, with three hidden repeats and names withheld until everything is rated. Not done: the style comparison, and a second listener. The decision rule asked for at least three runs per tune: with two, treat any winner as a lead to test, not a result.
+
 ## What is ready
 - The harness has the pilot conditions: `F5` (tune-aware brief; `QUALITY_STYLE=0|1|2` picks which suggested style) and `R` (draft then revise), plus a pilot task `L1` (Brahms Lullaby: write alto, tenor, bass and piano under the melody) and a gate that records whether the melody was left exactly as it was (`melodyIntact` in the manifest). Example, when credit is available: `QUALITY_BENCH=1 QUALITY_KEY_FILE=... QUALITY_ONLY=L1-P1 QUALITY_CONDITIONS=F0-neon:medium,F1-neon:medium,F5-neon:medium,R-neon:medium QUALITY_OUT=benchmarks/pilot-2026-11 npx vitest run packages/ai/src/quality-bench.test.ts`.
 - Sound: a General MIDI sound bank (MuseScore General through SpessaSynth) so listening is not held back by the old synthesiser. Not yet heard by the owner.
@@ -44,7 +47,6 @@ A condition counts as better only if it wins on average over at least three runs
 - Brief builder, benchmark harness with blind review and repeat runs, and pairwise "which would you rather hear again?" with a win-share table and CSV export.
 
 ## What is not ready
-- The project owner's check of the four newer melodies by ear (sources in `benchmarks/pilot-2026-11/README.md`; tasks `L1` to `L5`).
-- Anchors and hidden repeats in the review screen (pairwise comparison is built: Listening test, "Which do you prefer? (pairs)"; methods stay hidden until the results table).
+- The project owner's check of the newer melodies by ear (sources in `benchmarks/pilot-2026-11/README.md`); the pilot used Greensleeves before that check.
 - Model-assisted retrieval (the word ranker proposes candidates and the model picks), which should be measured on the fresh set first.
 

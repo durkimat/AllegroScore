@@ -6,6 +6,11 @@ How to get the latest build: restart the docker stack (it rebuilds from the proj
 
 ## Open
 
+### The composing pilot (the most useful thing to do next)
+- [ ] **Rate the pilot pieces.** Listening test, "Compare Prof's pieces", set "pilot-2026-11" (offered first). 23 items: Brahms's lullaby and Greensleeves. Methods stay hidden until you have rated **all** of them; a few pieces come round twice without saying so. Some are comparison pieces that no model wrote. Please use the sampled instruments, and rate in one or two sittings if you can. Then "Download ratings (CSV)" and send it to me. **Do not open `benchmarks/pilot-2026-11/manifest.json` or the file names first:** they say which method made each piece.
+- [ ] **Then the pairs** ("Which do you prefer?", same set): as many as you have patience for; 20 is useful.
+- Note while listening: two of the comparison pieces have no piano (one has no lower voices either, because it is Brahms's own voice-and-piano song), so you may recognise them. That is fine: they are there to show how you score a strong and a very plain setting.
+
 ### Sound
 - [ ] **The new instrument sounds.** Setup: tick "Use sampled instruments", press Play on the demo or any piece. First play downloads about 40 MB (the Setup dialog shows progress). Listen for: choir, strings, organ and winds now come from a General MIDI sound bank, the piano from a real piano recording. Is it clearly better than the old synthesiser? Does the choir sound acceptable, or is it still the weak point? (The choir in this bank is an older sustained "aah", so expect better, not great.) Also check: does playing stop cleanly when you press Stop, with no leftover notes?
 - [ ] **Re-hear your best pieces with the new sound.** In the Listening test, "Compare Prof's pieces", replay the pieces you rated 4-5 (for example the F1 "Staggered Build" ones). Do they come up a level, as you suspected? That tells us whether the sound was holding the ratings down.

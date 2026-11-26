@@ -5,6 +5,7 @@ import { Player, buildPlayback } from '@allegroscore/audio';
 import type { AppModel } from './model';
 import { consistency, groupOf, loadPrefs, loadSeed, pairsFor, percent, prefsToCsv, savePrefs, winTable, withRepeats } from './benchmark';
 import type { BenchEntry, Preference } from './benchmark';
+import { BenchmarkSetPicker, chosenSet } from './BenchmarkSet';
 
 const manifestLoaders = import.meta.glob('../../../benchmarks/*/manifest.json', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 const fileLoaders = import.meta.glob('../../../benchmarks/*/{outputs,starts}/*.musicxml', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
@@ -26,12 +27,15 @@ export function BenchmarkCompare({ model, onBack }: { model: AppModel; onBack: (
   const scores = useRef(new Map<string, Score>());
   const started = useRef(false);
 
+  const [setKey, setSetKey] = useState(() => chosenSet(Object.keys(manifestLoaders)));
   useEffect(() => {
-    const key = Object.keys(manifestLoaders).sort().at(-1);
-    if (!key) { setError('This build has no benchmark to compare.'); return; }
-    setFolder(key.replace(/manifest\.json$/, ''));
-    void manifestLoaders[key]!().then((raw) => setEntries((JSON.parse(raw) as { entries: BenchEntry[] }).entries), (e: Error) => setError(`Could not load the benchmark: ${e.message}`));
-  }, []);
+    if (!setKey) { setError('This build has no benchmark to compare.'); return; }
+    setFolder(setKey.replace(/manifest\.json$/, ''));
+    setEntries(null);
+    started.current = false;
+    scores.current.clear();
+    void manifestLoaders[setKey]!().then((raw) => setEntries((JSON.parse(raw) as { entries: BenchEntry[] }).entries), (e: Error) => setError(`Could not load the benchmark: ${e.message}`));
+  }, [setKey]);
   useEffect(() => {
     player.current = new Player();
     const p = player.current;
@@ -48,6 +52,8 @@ export function BenchmarkCompare({ model, onBack }: { model: AppModel; onBack: (
     const first = pairs.findIndex((_, i) => !answered(i));
     setIndex(first < 0 ? pairs.length : first);
   }, [pairs]);
+  // choices are stored for every set together; the table and counts are for the set on screen
+  const here = useMemo(() => new Set((entries ?? []).map((e) => e.id)), [entries]);
 
   const pair = pairs[index];
   const done = pairs.filter((_, i) => answered(i)).length;
@@ -89,7 +95,7 @@ export function BenchmarkCompare({ model, onBack }: { model: AppModel; onBack: (
     setIndex(index + 1);
   };
   const exportCsv = () => {
-    const url = URL.createObjectURL(new Blob([prefsToCsv(entries ?? [], prefs)], { type: 'text/csv' }));
+    const url = URL.createObjectURL(new Blob([prefsToCsv(entries ?? [], prefs.filter((p) => here.has(p.a) && here.has(p.b)))], { type: 'text/csv' }));
     const a = document.createElement('a');
     a.href = url;
     a.download = 'allegroscore-benchmark-preferences.csv';
@@ -102,8 +108,9 @@ export function BenchmarkCompare({ model, onBack }: { model: AppModel; onBack: (
   if (error && !entries) return <div className="bm"><p className="muted">{error}</p><button className="btn" onClick={onBack}>Back</button></div>;
   if (!entries) return <div className="bm"><p className="muted">Loading the pieces…</p></div>;
   const finished = index >= pairs.length;
-  const table = winTable(entries, prefs.filter((p) => !p.repeat));
-  const self = consistency(prefs);
+  const mine = prefs.filter((p) => here.has(p.a) && here.has(p.b));
+  const table = winTable(entries, mine.filter((p) => !p.repeat));
+  const self = consistency(mine);
   const card = (which: 'a' | 'b', e: BenchEntry) => (
     <div className="bc-card">
       <div className="bm-num">{which === 'a' ? 'Piece 1' : 'Piece 2'}</div>
@@ -123,6 +130,7 @@ export function BenchmarkCompare({ model, onBack }: { model: AppModel; onBack: (
           <div><b data-testid="bc-progress">{done} of {pairs.length} answered</b></div>
         </div>
       </div>
+      <BenchmarkSetPicker keys={Object.keys(manifestLoaders)} value={setKey ?? ''} testId="bc-set" onChange={(k) => { setIndex(0); setSetKey(k); }} />
       {error && <p className="error" role="alert">{error}</p>}
       {pair && !finished && (
         <>
@@ -137,8 +145,8 @@ export function BenchmarkCompare({ model, onBack }: { model: AppModel; onBack: (
       )}
       <div className="bm-nav">
         <button className="btn" data-testid="bc-back-one" disabled={index === 0} onClick={() => setIndex(Math.max(0, index - 1))}>◀ Previous pair</button>
-        <button className="btn" data-testid="bc-results" onClick={() => setShowResults(!showResults)}>{showResults ? 'Hide results' : `Results so far (${prefs.length})`}</button>
-        <button className="btn" data-testid="bc-export" disabled={prefs.length === 0} onClick={exportCsv}>Export choices (CSV)</button>
+        <button className="btn" data-testid="bc-results" onClick={() => setShowResults(!showResults)}>{showResults ? 'Hide results' : `Results so far (${mine.length})`}</button>
+        <button className="btn" data-testid="bc-export" disabled={!prefs.some((p) => here.has(p.a) && here.has(p.b))} onClick={exportCsv}>Export choices (CSV)</button>
         <button className="btn" onClick={onBack}>Back</button>
       </div>
       {showResults && (

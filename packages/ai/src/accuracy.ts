@@ -3,12 +3,12 @@
  * error, write a named cadence or non-chord tone, name a chord in a real song); explanations get a checklist for a person to mark. Every third item of each kind
  * is held out: never use those to improve prompts, entries or the engine.
  */
-import { DEFAULT_RULE_SETTINGS, analyse, applyCommand, beatTicks, checkRules, checkScoreRules, createScore, createSequentialIds, measureLength, pcName, serializeNotation } from '@allegroscore/core';
+import { DEFAULT_RULE_SETTINGS, analyse, applyCommand, beatTicks, checkRules, checkScoreRules, createScore, createSequentialIds, measureLength, pcName, serializeNotation, soundingNotes } from '@allegroscore/core';
 import type { HumanChordLabel, ProposalRange, Score } from '@allegroscore/core';
 import { scoreFor } from '@allegroscore/techniques';
 import type { Technique } from '@allegroscore/techniques';
 
-export type Kind = 'spot-error' | 'use-technique' | 'chord' | 'explain';
+export type Kind = 'spot-error' | 'use-technique' | 'chord' | 'explain' | 'hidden-faults' | 'hard-chord' | 'compose';
 
 export interface Item {
   id: string;
@@ -22,9 +22,11 @@ export interface Item {
   expect: string;
   /** For explanations: the points a good answer covers. */
   checklist?: string[];
+  /** For composing to several demands (version 2). */
+  demands?: { kind: 'cadence' | 'suspension'; name?: string; bar: number }[];
 }
 
-const everything = (s: Score): ProposalRange => ({ fromMeasure: 0, toMeasure: s.measures.length - 1, staves: s.parts.flatMap((p) => p.staves.map((_, i) => ({ part: p.id, staff: i }))) });
+export const everything = (s: Score): ProposalRange => ({ fromMeasure: 0, toMeasure: s.measures.length - 1, staves: s.parts.flatMap((p) => p.staves.map((_, i) => ({ part: p.id, staff: i }))) });
 const held = (n: number): boolean => n % 3 === 2;
 
 /* ---- spot the planted error ---- */
@@ -170,13 +172,20 @@ function placer(song: Song): (l: HumanChordLabel) => { bar: number; tick: number
   return at(best);
 }
 
+/** The pitch classes sounding from a place for a quarter of a beat: a check that a human label points at the right place in our copy. */
+function sounding(score: Score, at: { bar: number; tick: number }): Set<number> {
+  const notes = soundingNotes(score, 0, score.measures.length - 1);
+  return new Set(notes.filter((n) => n.start < at.tick + 240 && n.end > at.tick).map((n) => ((n.midi % 12) + 12) % 12));
+}
+
 /** One chord question per song: a labelled chord on a whole beat, chosen by a fixed rule (not by whether the engine gets it right). */
-export function chordItems(songs: Song[], limit = 10): Item[] {
+export function chordItems(songs: Song[], limit = 10, pool: (song: Song, index: number) => HumanChordLabel[] = (song) => song.labels, anyBeat = false): Item[] {
   const items: Item[] = [];
   for (const [i, song] of songs.entries()) {
     if (items.length >= limit) break;
     const place = placer(song);
-    const usable = song.labels.filter((l) => l.root !== undefined && l.quality && Number.isInteger(l.beat) && place(l) && place(l)!.bar > 0);
+    // the bar alignment is judged on all of the song's labels; the question is picked from the pool, and only where its root is actually sounding
+    const usable = pool(song, i).filter((l) => l.root !== undefined && l.quality && (anyBeat || Number.isInteger(l.beat)) && place(l) && place(l)!.bar > 0 && (!anyBeat || sounding(song.score, place(l)!).has(l.root!)));
     if (usable.length === 0) continue;
     const label = usable[(7 * i + 3) % usable.length]!;
     const { bar } = place(label)!;

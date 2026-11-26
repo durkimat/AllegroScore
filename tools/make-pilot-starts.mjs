@@ -47,8 +47,8 @@ function lilyNotes(source, { relativeTo, shift = 0 } = {}) {
   return notes;
 }
 
-/** Note numbers of the highest-sounding line of a MIDI file, in order of onset: used to check the conversion against Mutopia's own MIDI. */
-function midiTopLine(buf) {
+/** Every note start in a MIDI file (time in quarter notes, note number): used to check the conversions against Mutopia's own MIDI. */
+function midiOnsets(buf) {
   let p = 14;
   const onsets = [];
   const division = buf.readUInt16BE(12);
@@ -73,8 +73,13 @@ function midiTopLine(buf) {
     }
     p = end;
   }
+  return onsets;
+}
+
+/** Note numbers of the highest-sounding line, in order of onset. */
+function midiTopLine(buf) {
   const at = new Map();
-  for (const o of onsets) at.set(o.t, Math.max(at.get(o.t) ?? 0, o.n));
+  for (const o of midiOnsets(buf)) at.set(o.t, Math.max(at.get(o.t) ?? 0, o.n));
   return [...at].sort((a, b) => a[0] - b[0]);
 }
 
@@ -97,7 +102,15 @@ function checkAgainstMidi(label, notes, file) {
 }
 
 const TYPE = { 1: 'whole', 2: 'half', 4: 'quarter', 8: 'eighth', 16: '16th' };
-function write(file, { title, notes, fifths, mode, beats, beatType, pickup = 0 }) {
+const CLEFS = { Soprano: '<sign>G</sign><line>2</line>', Alto: '<sign>G</sign><line>2</line>', Tenor: '<sign>G</sign><line>2</line><clef-octave-change>-1</clef-octave-change>', Bass: '<sign>F</sign><line>4</line>' };
+function write(file, { title, notes, voices, fifths, mode, beats, beatType, pickup = 0, dir: outDir = OUT }) {
+  const parts = (voices ?? [['Soprano', notes]]).map(([voiceName, line], index) => ({ voiceName, id: `P${index + 1}`, body: partBody(file, line, voiceName, { fifths, mode, beats, beatType, pickup }) }));
+  writeFileSync(`${outDir}/${file}.musicxml`, `<?xml version="1.0" encoding="UTF-8"?>\n<score-partwise version="3.1"><work><work-title>${title}</work-title></work><part-list>${parts.map((q) => `<score-part id="${q.id}"><part-name>${q.voiceName}</part-name></score-part>`).join('')}</part-list>\n${parts.map((q) => `<part id="${q.id}">\n${q.body}\n</part>`).join('\n')}\n</score-partwise>\n`);
+  if (!voices) writeFileSync(`${outDir}/${file}.notes.txt`, notes.map((n) => name(n)).join(' ') + '\n');
+  console.log(`${file}: ${parts.length} part(s)`);
+}
+
+function partBody(file, notes, voiceName, { fifths, mode, beats, beatType, pickup }) {
   const barTicks = (DIV * 4 * beats) / beatType;
   const bars = [[]];
   let room = pickup || barTicks;
@@ -116,10 +129,7 @@ function write(file, { title, notes, fifths, mode, beats, beatType, pickup = 0 }
     const pitch = n.step ? `<pitch><step>${n.step}</step>${n.alter ? `<alter>${n.alter}</alter>` : ''}<octave>${n.octave}</octave></pitch>` : '<rest/>';
     return `<note>${pitch}<duration>${Math.round(n.ticks)}</duration><voice>1</voice><type>${TYPE[n.value]}</type>${'<dot/>'.repeat(n.dots)}${tuplet}${notation}</note>`;
   };
-  const body = bars.map((bar, b) => `<measure number="${pickup ? b : b + 1}"${pickup && b === 0 ? ' implicit="yes"' : ''}>${b === 0 ? `<attributes><divisions>${DIV}</divisions><key><fifths>${fifths}</fifths><mode>${mode}</mode></key><time><beats>${beats}</beats><beat-type>${beatType}</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>` : ''}${bar.map(xmlNote).join('')}</measure>`).join('\n');
-  writeFileSync(`${OUT}/${file}.musicxml`, `<?xml version="1.0" encoding="UTF-8"?>\n<score-partwise version="3.1"><work><work-title>${title}</work-title></work><part-list><score-part id="P1"><part-name>Soprano</part-name></score-part></part-list>\n<part id="P1">\n${body}\n</part></score-partwise>\n`);
-  writeFileSync(`${OUT}/${file}.notes.txt`, notes.map((n) => name(n)).join(' ') + '\n');
-  console.log(`${file}: ${bars.length} bars, ${notes.filter((n) => n.step).length} notes`);
+  return bars.map((bar, b) => `<measure number="${pickup ? b : b + 1}"${pickup && b === 0 ? ' implicit="yes"' : ''}>${b === 0 ? `<attributes><divisions>${DIV}</divisions><key><fifths>${fifths}</fifths><mode>${mode}</mode></key><time><beats>${beats}</beats><beat-type>${beatType}</beat-type></time><clef>${CLEFS[voiceName]}</clef></attributes>` : ''}${bar.map(xmlNote).join('')}</measure>`).join('\n');
 }
 
 // Greensleeves: the soprano of Mutopia's public-domain hymn setting
@@ -127,6 +137,28 @@ const green = lilyNotes(/Soprano = \{[^{]*\{ \\key g \\major (.*?)\\bar/s.exec(r
 checkAgainstMidi('Greensleeves', green, 'greensleeves.mid');
 // the final "s8" only fills out the last bar against the pick-up
 write('greensleeves-melody', { title: 'Greensleeves, melody', notes: green.slice(0, -1), fifths: 1, mode: 'minor', beats: 6, beatType: 8, pickup: DIV / 2 });
+
+// The whole four-part hymn setting, used as a comparison piece in the pilot (a human arrangement, not a starting point). Each voice is checked against the MIDI file:
+// at each note's time the file must be sounding that pitch in some track.
+{
+  const ly = readFileSync(`${dir}/greensleeves.ly`, 'utf8');
+  const sounding = midiOnsets(readFileSync(`${dir}/greensleeves.mid`));
+  const voices = ['Soprano', 'Alto', 'Tenor', 'Bass'].map((voice) => {
+    const line = new RegExp(`${voice} = \\{.*?\\\\key g \\\\major (.*?)\\\\bar`, 's').exec(ly)[1].replace(/\}\s*$/, '');
+    const notes = lilyNotes(line);
+    let t = 0;
+    const missing = [];
+    for (const n of notes) {
+      if (n.step && !sounding.some((o) => Math.abs(o.t - t) < 0.02 && o.n === midiOf(n))) missing.push(`${name(n)} at beat ${t}`);
+      t += n.ticks / DIV;
+    }
+    if (missing.length) console.log(`  ${voice}: ${missing.length} notes not found as new notes in the MIDI file: ${missing.slice(0, 6).join(', ')}`);
+    else console.log(`  ${voice}: every note agrees with the MIDI file`);
+    // the closing spacer rest only fills the last bar against the pick-up
+    return [voice, notes.slice(0, -1)];
+  });
+  write('greensleeves-hymn-satb', { title: 'Greensleeves, hymn setting', voices, fifths: 1, mode: 'minor', beats: 6, beatType: 8, pickup: DIV / 2, dir: 'benchmarks/pilot-2026-11/anchors' });
+}
 
 // Ode to Joy: the soprano of Mutopia's public-domain hymn setting (written an octave low inside \transpose c c')
 const ode = lilyNotes(/sop =\s+\\transpose c c'\{\s*\\voiceOne(.*?)\n\}/s.exec(readFileSync(`${dir}/ode.ly`, 'utf8'))[1].replace(/\\bar "\|\|"/g, ' '), { shift: 1 });

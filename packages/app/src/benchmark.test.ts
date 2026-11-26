@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { consistency, groupOf, orderPieces, pairsFor, percent, prefsToCsv, ratedCount, rateable, ratingsToCsv, winTable, withRepeats } from './benchmark';
+import { benchmarkSets, consistency, groupOf, hasAnchors, setLabel, withPieceRepeats, orderPieces, pairsFor, percent, prefsToCsv, ratedCount, rateable, ratingsToCsv, winTable, withRepeats } from './benchmark';
 import type { BenchEntry, Preference, Rating } from './benchmark';
 
 const entry = (over: Partial<BenchEntry>): BenchEntry => ({
@@ -99,3 +99,39 @@ describe('pairwise preferences', () => {
   });
 });
 
+
+describe('the pilot set', () => {
+  const pilot = (): BenchEntry[] => ['L1', 'L2'].flatMap((task) => ['F0-neon:medium', 'F1-neon:medium', 'F5-neon:medium', 'R-neon:medium', 'F0-neon:medium2', 'anchor-strong', 'anchor-plain'].map((condition, i) => entry({ id: `${task}-${i}`, task, condition, file: `outputs/${task}-${i}.musicxml` })));
+
+  it('keeps every method and the comparison pieces of a tune in one group', () => {
+    expect([...new Set(pilot().map(groupOf))]).toEqual(['L1-P1', 'L2-P1']);
+    expect(pairsFor(pilot(), 1, 100).some(([a, b]) => a.condition.startsWith('anchor') !== b.condition.startsWith('anchor'))).toBe(true);
+  });
+
+  it('lists the pilot first and names each set by its folder', () => {
+    const keys = ['../../../benchmarks/quality-2026-11/manifest.json', '../../../benchmarks/pilot-2026-11/manifest.json'];
+    expect(benchmarkSets(keys).map(setLabel)).toEqual(['pilot-2026-11', 'quality-2026-11']);
+  });
+
+  it('adds hidden repeats later in the same group, rated apart and marked only in the export', () => {
+    expect(hasAnchors(pilot())).toBe(true);
+    expect(hasAnchors(set())).toBe(false);
+    for (let seed = 1; seed < 40; seed++) {
+      const listed = withPieceRepeats(orderPieces(pilot(), seed), seed);
+      const repeats = listed.filter((p) => p.repeatOf);
+      expect(repeats).toHaveLength(3);
+      expect(new Set(listed.map((p) => p.id)).size).toBe(listed.length);
+      for (const again of repeats) {
+        const first = listed.findIndex((p) => p.id === again.repeatOf);
+        const later = listed.indexOf(again);
+        expect(later - first).toBeGreaterThan(2);
+        expect(groupOf(listed[first]!)).toBe(groupOf(again));
+      }
+      expect(listed.map(groupOf)).toEqual([...listed.map(groupOf)].sort());
+    }
+    const listed = withPieceRepeats(orderPieces(pilot(), 5), 5);
+    const csv = ratingsToCsv(pilot(), {}, listed).trim().split('\n');
+    expect(csv).toHaveLength(listed.length + 1);
+    expect(csv.filter((l) => l.endsWith(',yes'))).toHaveLength(3);
+  });
+});

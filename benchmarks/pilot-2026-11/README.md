@@ -13,3 +13,8 @@ Starting scores for the pilot benchmark (`docs/PROF-PILOT-PLAN.md`). Each melody
 The four newer starts are built by `node tools/make-pilot-starts.mjs <folder of downloaded sources>`. They are pilot tasks `L2` to `L5` in the harness (`L1` is the lullaby).
 
 Words are not part of the starting scores: the traditional text can be added when a tune is chosen, or the voices sing "ah".
+
+## Comparison pieces (`anchors/`, added to the manifest by `packages/ai/src/pilot-anchors.test.ts`)
+- **Lullaby, strong:** Brahms's own setting for voice and piano, `anchors/brahms-wiegenlied-original.mxl`, OpenScore Lieder Corpus (the file says "OpenScore (CC0)"), https://github.com/OpenScore/Lieder
+- **Greensleeves, strong:** all four voices of Mutopia piece 1247 (public domain), `anchors/greensleeves-hymn-satb.musicxml`. Every note start of each voice was found in the source's MIDI file.
+- **Both, weak:** one held I, IV or V chord under each bar, built by the script. The app's harmoniser could not be used (it does not handle these time signatures with a pick-up).

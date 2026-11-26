@@ -3,6 +3,7 @@ import { DEFAULT_RULE_SETTINGS, applyCommand, createSequentialIds } from '@alleg
 import type { Command } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
 import { itemNotation, markChord, markFault, markWritten, answerLine } from './accuracy';
+import { markComposed, markHidden } from './accuracy-hard';
 import type { Item } from './accuracy';
 import { askProf } from './prof';
 import type { ProfProvider } from './provider';
@@ -20,6 +21,9 @@ export interface Row {
   right?: boolean;
   /** Chords: root and quality both right. */
   alsoQuality?: boolean;
+  /** Composing: how many of the demands were met, out of how many. */
+  met?: number;
+  demands?: number;
   expect: string;
   answer: string;
   reply: string;
@@ -27,15 +31,35 @@ export interface Row {
   error?: string;
 }
 
-export async function runItem(item: Item, condition: Condition, run: number, provider: ProfProvider): Promise<Row> {
+export async function runItem(item: Item, condition: Condition, run: number, provider: ProfProvider, retrieval: 'words' | 'model' = 'words'): Promise<Row> {
   const row: Row = { id: item.id, kind: item.kind, heldOut: item.heldOut, condition, run, expect: item.expect, answer: '', reply: '' };
   try {
-    const r = await askProf({ provider, score: item.score, task: item.task, range: item.range, nextId: createSequentialIds(100_000), settings: DEFAULT_RULE_SETTINGS, library: LIBRARY, quality: 'quick', ambition: 'conservative', grounding: condition === 'prof' });
+    const r = await askProf({ provider, score: item.score, task: item.task, range: item.range, nextId: createSequentialIds(100_000), settings: DEFAULT_RULE_SETTINGS, library: LIBRARY, quality: 'quick', ambition: 'conservative', grounding: condition === 'prof', retrieval });
     row.reply = r.message;
     if (item.kind === 'spot-error') {
       row.answer = answerLine(r.message) ?? '';
       row.right = markFault(item, r.message);
-    } else if (item.kind === 'chord') {
+    } else if (item.kind === 'hidden-faults') {
+      row.answer = answerLine(r.message) ?? '';
+      const m = markHidden(item, r.message);
+      row.right = m.exact;
+      row.detail = `found ${m.found}, missed ${m.missed}, invented ${m.invented}`;
+    } else if (item.kind === 'compose') {
+      // the first option Prof would show; options that broke the app's checks have already been dropped
+      const first = r.proposals[0];
+      if (!first) {
+        row.right = false;
+        row.detail = `no option passed the app's checks (${r.rejected.map((x) => x.errors[0]).join(' | ').slice(0, 300)})`;
+      } else {
+        const written = applyCommand(item.score, { type: 'batch', commands: first.commands as Command[] });
+        const results = markComposed(item, written);
+        row.right = results.every((x) => x.met);
+        row.met = results.filter((x) => x.met).length;
+        row.demands = results.length;
+        row.answer = itemNotation({ ...item, score: written });
+        row.detail = results.filter((x) => !x.met).map((x) => `not met: ${x.demand}`).join('; ');
+      }
+    } else if (item.kind === 'chord' || item.kind === 'hard-chord') {
       row.answer = answerLine(r.message) ?? '';
       const m = markChord(item, r.message);
       row.right = m.root;
@@ -60,7 +84,7 @@ export async function runItem(item: Item, condition: Condition, run: number, pro
   return row;
 }
 
-export interface Tally { asked: number; answered: number; right: number }
+export interface Tally { asked: number; answered: number; right: number; /** Composing: demands met and asked, over all items. */ met?: number; demands?: number }
 
 /** Marks by kind and condition, with held-out items also counted on their own. Failed requests are not counted as wrong. */
 export function tally(rows: Row[]): Record<string, Tally> {
@@ -72,6 +96,7 @@ export function tally(rows: Row[]): Record<string, Tally> {
       t.asked++;
       if (!r.error) t.answered++;
       if (r.right) t.right++;
+      if (r.demands !== undefined) { t.met = (t.met ?? 0) + r.met!; t.demands = (t.demands ?? 0) + r.demands; }
     }
   }
   return out;
