@@ -21,7 +21,7 @@ export interface ProfRequest {
   scope?: string;
   /** One line per editable bar: its time signature and exactly how long every voice must be. */
   bars?: string[];
-  /** Facts about the passage worked out by the music engine (key, chords, cadences, non-chord tones, lines), as lines of text. */
+  /** The music engine's reading of the passage (key, chords with doubtful ones marked, cadences, non-chord tones, lines), as lines of text. */
   analysis?: string[];
   /** A rule-checked draft written by the engine's harmoniser (notation), to improve on or replace. */
   draft?: string;

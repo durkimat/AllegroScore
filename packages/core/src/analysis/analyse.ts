@@ -4,7 +4,7 @@ import { toMidi } from '../pitch';
 import type { StaffRef } from '../selection';
 import { barStarts, noteName } from '../rules/context';
 import { bestChordPath, DEFAULT_PATH_WEIGHTS, type PathWeights } from './chord-path';
-import { chordCandidates, chordSymbol, pcName, romanNumeral, tonicOf } from './chords';
+import { type ChordCandidate, chordCandidates, chordSymbol, pcName, romanNumeral, tonicOf } from './chords';
 import type { ChordMatch } from './chords';
 
 /** One sounding note (ties merged), with where it is. */
@@ -33,6 +33,10 @@ export interface HarmonyEvent {
   diatonic: boolean;
   /** Pitch class of the lowest sounding note. */
   bass: number | undefined;
+  /** How far the chosen reading leads the best reading on a different root, as a share of the sounding notes. Small or negative means the notes could be read either way. */
+  margin?: number;
+  /** The best reading on a different root, if there is one. */
+  rival?: ChordCandidate | undefined;
 }
 
 export type NonChordKind = 'passing' | 'neighbour' | 'suspension' | 'appoggiatura' | 'other';
@@ -175,12 +179,27 @@ function harmonyOf(score: Score, notes: SoundingNote[], fromBar: number, toBar: 
       if (c) raw[i]!.chord = { root: c.root, quality: c.quality, tones: c.tones, inversion: c.inversion, confidence: c.confidence };
     });
   }
+  // how clearly the notes pick this chord: its fit, and its lead over the best reading on a different root
+  raw.forEach((h, i) => {
+    if (!h.chord) return;
+    const chosen = cands[i]!.find((c) => c.root === h.chord!.root && c.quality === h.chord!.quality);
+    const rival = cands[i]!.find((c) => c.root !== h.chord!.root);
+    h.margin = chosen ? chosen.score - (rival?.score ?? 0) : 0;
+    if (rival) h.rival = rival;
+  });
   // merge neighbouring beats with the same chord
   const merged: HarmonyEvent[] = [];
   for (const h of raw) {
     const prev = merged.at(-1);
     const same = prev && prev.chord && h.chord && prev.chord.root === h.chord.root && prev.chord.quality === h.chord.quality && prev.chord.inversion === h.chord.inversion && prev.bar === h.bar;
-    if (same) prev!.endTick = h.endTick;
+    if (same) {
+      prev!.endTick = h.endTick;
+      // a chord held over several steps is as clear as its clearest step
+      if ((h.margin ?? 0) > (prev!.margin ?? 0)) {
+        prev!.margin = h.margin!;
+        prev!.rival = h.rival;
+      }
+    }
     else merged.push({ ...h });
   }
   merged.forEach((h, i) => {
@@ -304,17 +323,41 @@ export function analyse(score: Score, range: AnalyseRange): Analysis {
 
 const keyName = (k: KeySignature): string => `${pcName(tonicOf(k))} ${k.mode}`;
 
-/** The analysis as compact text for a model: facts to compose against, labelled as computed by the engine. */
+/** Chord types the engine often gets wrong (right about 30 to 55% of the time against human analysts, docs/coverage/detector-check.md). */
+const WEAK_QUALITIES = new Set(['diminished', 'diminished7', 'augmented', 'major7', 'minor7', 'half-diminished7']);
+
+/**
+ * Is this chord label one to doubt? True when another reading fits the notes nearly as well, when it is a chord type the engine is weak on, or when the lowest note does not fit the usual
+ * way (not a chord note, or the seventh). Measured against human analyses: labels that pass are right about 86% of the time, the others about half the time.
+ */
+export function doubtfulChord(h: HarmonyEvent): boolean {
+  if (!h.chord) return false;
+  return (h.margin ?? 1) < 0.3 || WEAK_QUALITIES.has(h.chord.quality) || h.chord.inversion === -1 || h.chord.inversion === 3;
+}
+
+/** The analysis as compact text for a model: what comes straight from the score, and the engine's reading of the harmony, with the doubtful labels marked. */
 export function analysisToPrompt(a: Analysis, partName: (id: string) => string = (id) => id): string[] {
   const where = (bar: number, beat: number) => `m${bar + 1} beat ${beat}`;
-  const lines: string[] = [`Analysis of bars ${a.fromMeasure + 1}-${a.toMeasure + 1}, worked out by the music engine from the notes (treat it as fact):`];
-  lines.push(`Key: ${a.keys.map((k) => `${keyName(k.key)}${a.keys.length > 1 ? ` from bar ${k.bar + 1}` : ''}`).join(', ')}.`);
+  const lines: string[] = [
+    `Analysis of bars ${a.fromMeasure + 1}-${a.toMeasure + 1}, worked out by the music engine. Ranges, degrees and leaps are exact. Chords, cadences and non-chord tones are its reading: in tests an unmarked chord had the right root about 6 times in 7, one marked "?" about half the time. Where the notes disagree, trust the notes.`,
+  ];
+  lines.push(`Key (from the key signature; other changes of key are not detected): ${a.keys.map((k) => `${keyName(k.key)}${a.keys.length > 1 ? ` from bar ${k.bar + 1}` : ''}`).join(', ')}.`);
   const chords = a.harmony.filter((h) => h.symbol);
-  if (chords.length > 0) lines.push(`Harmony: ${chords.map((h) => `${where(h.bar, h.beat)} ${h.symbol} (${h.roman}${h.diatonic ? '' : ', chromatic'})`).join('; ')}.`);
-  if (a.cadences.length > 0) lines.push(`Cadences: ${a.cadences.map((c) => `${c.kind} at ${where(c.bar, c.beat)} (${c.chords})`).join('; ')}.`);
+  const label = (h: HarmonyEvent) => {
+    const doubt = doubtfulChord(h);
+    const rival = doubt && h.rival ? `, or ${chordSymbol(h.rival, h.bass)}` : '';
+    return `${where(h.bar, h.beat)} ${h.symbol}${doubt ? '?' : ''} (${h.roman}${h.diatonic ? '' : ', chromatic'}${rival})`;
+  };
+  if (chords.length > 0) lines.push(`Harmony: ${chords.map(label).join('; ')}.`);
+  const chordAt = (bar: number, beat: number) => [...chords].reverse().find((h) => h.bar === bar && h.beat <= beat);
+  const mark = (bar: number, beat: number) => {
+    const h = chordAt(bar, beat);
+    return h && doubtfulChord(h) ? ' (?)' : '';
+  };
+  if (a.cadences.length > 0) lines.push(`Cadences: ${a.cadences.map((c) => `${c.kind} at ${where(c.bar, c.beat)} (${c.chords})${mark(c.bar, c.beat)}`).join('; ')}.`);
   const nct = a.nonChordTones.slice(0, 8);
   if (nct.length > 0) {
-    lines.push(`Non-chord tones: ${nct.map((n) => `${partName(n.part)} ${noteName(n.midi)} at ${where(n.bar, n.beat)} is ${n.kind === 'suspension' ? `a suspension${n.prepared ? '' : ' (unprepared)'}${n.resolvedDown === false ? ', not resolved down by step' : ''}` : n.kind === 'other' ? 'an unclassified non-chord tone' : `a ${n.kind} tone`}`).join('; ')}.`);
+    lines.push(`Non-chord tones: ${nct.map((n) => `${partName(n.part)} ${noteName(n.midi)} at ${where(n.bar, n.beat)} is ${n.kind === 'suspension' ? `a suspension${n.prepared ? '' : ' (unprepared)'}${n.resolvedDown === false ? ', not resolved down by step' : ''}` : n.kind === 'other' ? 'an unclassified non-chord tone' : `a ${n.kind} tone`}${mark(n.bar, n.beat)}`).join('; ')}.`);
   }
   for (const l of a.lines.slice(0, 4)) {
     const leaps = l.leaps.slice(0, 3).map((x) => `${noteName(x.from)} to ${noteName(x.to)} (${x.semitones} semitones, m${x.bar + 1})`);

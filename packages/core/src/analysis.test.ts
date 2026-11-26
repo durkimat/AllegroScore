@@ -108,13 +108,13 @@ describe('line facts and the prompt text', () => {
     expect(a.lines[0]).toMatchObject({ part: 'S', low: 72, high: 79, degrees: ['1', '5', '4', '3', '1'] });
     expect(a.lines[0]!.leaps).toEqual([{ bar: 0, from: 72, to: 79, semitones: 7 }]);
   });
-  it('is described compactly and says the facts came from the engine', () => {
+  it('is described compactly and says which parts are exact and which are the engine\'s reading', () => {
     const text = analysisToPrompt(analyse(s, { fromMeasure: 0, toMeasure: 1, staves: [{ part: 'S', staff: 0 }] }), () => 'Soprano').join('\n');
     expect(text).toContain('worked out by the music engine');
-    expect(text).toContain('Key: C major.');
+    expect(text).toContain('other changes of key are not detected): C major.');
     expect(text).toContain('Harmony: m1 beat 1 C (I)');
     expect(text).toContain('Soprano: range C5-G5; scale degrees 1 5 4 3 1; leaps: C5 to G5 (7 semitones, m1)');
-    expect(text.length).toBeLessThan(900);
+    expect(text.length).toBeLessThan(1000);
   });
   it('merges ties into one sounding note', () => {
     const t = choir('m1\nS: C5h~ C5h\nA: Rw\nT: Rw\nB: Rw', 1);

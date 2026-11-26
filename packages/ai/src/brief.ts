@@ -69,7 +69,7 @@ export function texturePlan(score: Score, range: ProposalRange): string[] {
   return lines;
 }
 
-/** What the engine found in the music, as facts. */
+/** What the engine found in the music (measured rhythm figures are exact; chord labels can be wrong and say so). */
 export function scoreFacts(score: Score, range: ProposalRange): string[] {
   const names = (id: string) => score.parts.find((p) => p.id === id)?.name ?? id;
   const lines = analysisToPrompt(analyse(score, { fromMeasure: range.fromMeasure, toMeasure: range.toMeasure, staves: range.staves }), names).slice(0, 8);
