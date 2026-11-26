@@ -206,7 +206,7 @@ function SetupDialog({ model }: { model: AppModel }) {
       {model.useSamples && model.sampleStatus.length > 0 && <div className="muted" data-testid="sample-credit">{model.samples.packFor('piano')?.licence.credit} Licence: {model.samples.packFor('piano')?.licence.name}.</div>}
       {model.useSamples && model.soundfontAvailable && (
         <div className="muted" data-testid="soundfont-status">
-          Choir, strings, winds and the rest: {model.soundfont.status === 'ready' ? 'sampled (MuseScore General)' : model.soundfont.status === 'loading' ? `loading ${Math.round(model.soundfont.progress * 100)}% of about 38 MB` : model.soundfont.status === 'failed' ? 'could not load, using the built-in sound' : 'downloads the first time you press play'}.
+          Choir, strings, winds and the rest: {model.soundfont.status === 'ready' ? 'sampled (MuseScore General)' : model.soundfont.status === 'loading' ? `loading ${Math.round(model.soundfont.progress * 100)}% of about 38 MB` : model.soundfont.status === 'failed' ? `could not load (${model.soundfont.error ?? 'no reason given'}), using the built-in sound` : 'downloads the first time you press play'}.
           {' '}MuseScore General, MIT licence, © S. Christian Collins, Frank Wen and contributors (see the credits file); played with SpessaSynth, Apache-2.0.
         </div>
       )}

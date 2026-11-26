@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SOUNDS } from '@allegroscore/core';
-import { MELODIC_CHANNELS, SoundfontEngine, soundSlot } from './soundfont';
+import { NEEDS_SECURE_PAGE, MELODIC_CHANNELS, SoundfontEngine, soundSlot } from './soundfont';
 import type { SynthLike } from './soundfont';
 
 function fakeSynth() {
@@ -67,5 +67,16 @@ describe('SoundfontEngine', () => {
     const html = (async () => new Response('<html>', { status: 200, headers: { 'content-type': 'text/html' } })) as unknown as typeof fetch;
     expect(await new SoundfontEngine({ url: '/b', processorUrl: '/p', fetch: html }).available()).toBe(false);
     expect(await new SoundfontEngine({ url: '/b', processorUrl: '/p', fetch: okFetch() }).available()).toBe(true);
+  });
+});
+
+describe('a page that is not secure', () => {
+  it('says why the bank cannot play, without downloading it', async () => {
+    let fetched = 0;
+    const engine = new SoundfontEngine({ url: 'bank.sf3', processorUrl: 'p.js', fetch: (async () => { fetched++; return new Response(new ArrayBuffer(4)); }) as unknown as typeof fetch });
+    await engine.attach({} as AudioContext, {} as AudioNode);
+    expect(engine.status).toBe('failed');
+    expect(engine.error).toBe(NEEDS_SECURE_PAGE);
+    expect(fetched).toBe(0);
   });
 });

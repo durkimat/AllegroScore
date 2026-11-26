@@ -18,7 +18,7 @@ export function SoundStatus({ model }: { model: AppModel }) {
   if (!model.useSamples) text = 'Sounds: the basic synthesiser. For better instruments, tick "Use sampled instruments" in Setup.';
   else if (!model.soundfontAvailable) text = 'Sounds: this copy of the app has no sound bank, so the choir uses the basic synthesiser.';
   else if (model.soundfont.status === 'ready') { text = 'Sounds: sampled instruments (the choir is a simple sustained "aah", without words).'; warn = false; }
-  else if (model.soundfont.status === 'failed') text = 'Sounds: the sound bank could not be loaded, so the choir uses the basic synthesiser.';
+  else if (model.soundfont.status === 'failed') text = `Sounds: the sound bank could not be loaded (${model.soundfont.error ?? 'no reason given'}), so the choir uses the basic synthesiser.`;
   else if (model.soundfont.status === 'loading') text = `Sounds: still downloading the sound bank (${Math.round(model.soundfont.progress * 100)}%). Wait for it before rating, then play again.`;
   else text = 'Sounds: sampled instruments will download the first time you press Play (about 40 MB). Wait for this line to say they are ready, then play again before rating.';
   return <p className={warn ? 'bm-sounds warn' : 'bm-sounds muted'} data-testid="bm-sounds">{text}</p>;

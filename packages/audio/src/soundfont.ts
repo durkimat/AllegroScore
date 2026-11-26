@@ -10,6 +10,9 @@ import type { Instrument, VoiceParams } from './synth';
 
 export type SoundfontStatus = 'none' | 'loading' | 'ready' | 'failed';
 
+/** Browsers offer AudioWorklet only to secure pages: https, or localhost. A page opened at a plain http network address does not have it. */
+export const NEEDS_SECURE_PAGE = 'the browser only allows it on an https address or on localhost, and this page was opened over plain http';
+
 /** The slice of SpessaSynth's synthesiser this file uses (so tests can stand in for it). */
 export interface SynthLike {
   isReady: Promise<unknown>;
@@ -109,6 +112,8 @@ export class SoundfontEngine {
     this.progress = 0;
     this.#emit();
     try {
+      // said before downloading 40 MB that could not be played
+      if (!this.#opts.createSynth && !ctx.audioWorklet) throw new Error(NEEDS_SECURE_PAGE);
       const bank = await this.#download();
       const synth = await (this.#opts.createSynth ?? ((c) => this.#defaultSynth(c)))(ctx);
       await synth.isReady;
