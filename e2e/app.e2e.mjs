@@ -1438,6 +1438,7 @@ await tx.reload();
 await tx.waitForSelector('.sheet svg', { timeout: 30000 });
 check('the demo\'s block chords are pointed out as texture notes (engine only, no model)', /Texture: \d+ notes?/.test(await tx.getByTestId('texture-summary').textContent()));
 await tx.getByTestId('texture-summary').click();
+check('the Texture section says how independent the parts are, with the Bach chorale figures, and offers to ask for flow when the parts only move with the tune', (await tx.getByTestId('independence-line').count()) >= 2 && /Bach chorales/.test(await tx.getByTestId('independence').textContent()) && /little counterpoint/.test(await tx.getByTestId('independence').textContent()) && (await tx.getByTestId('independence-ask').count()) === 1);
 check('each note says what was seen and offers ideas from the library', (await tx.getByTestId('texture-item').count()) > 0 && /block chords/.test(await tx.getByTestId('texture-item').first().textContent()) && /Ideas:/.test(await tx.getByTestId('texture-item').first().textContent()));
 await tx.getByTestId('texture-map-toggle').check();
 check('the rhythm map shows every part, with the moments where the voices start together shaded', (await tx.locator('.rhythm-map .rm-note').count()) > 20 && (await tx.locator('.rhythm-map .rm-together').count()) > 3);

@@ -1,5 +1,5 @@
-import { DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, askProf, gloriaDemoProvider } from '@allegroscore/ai';
-import type { Ambition, HistoryTurn, Quality } from '@allegroscore/ai';
+import { AssistantLink, DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, askProf, gloriaDemoProvider, prepareOption } from '@allegroscore/ai';
+import type { Ambition, DecisionInfo, HistoryTurn, LinkRequest, ProposeReply, Quality, SelectionInfo } from '@allegroscore/ai';
 import { Player, SampleLibrary, SoundfontEngine, buildPlayback, exportMidi } from '@allegroscore/audio';
 import soundfontProcessorUrl from 'spessasynth_lib/dist/spessasynth_processor.min.js?url';
 import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
@@ -8,9 +8,9 @@ import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseMusicXmlFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
-  setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
+  setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
-import type { Problem, TextureNote, StyleSuggestion, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch } from '@allegroscore/core';
+import type { Problem, TextureNote, StyleSuggestion, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch, IndependenceFacts } from '@allegroscore/core';
 import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
 import type { AccidentalChoice, Articulation, Clip, ClefSign, Command, Dots, Dynamic, DurationBase, IntervalName, MeasurePatch, Score, ScoreEvent, Selection } from '@allegroscore/core';
 import { ScoreRenderer, WorkerBackend, wrapWorker } from '@allegroscore/render';
@@ -464,6 +464,75 @@ export class AppModel {
     this.#problemCache = { key, problems };
     return problems;
   }
+  /* ---------- the link to an assistant's tool server (docs/MCP.md): it reads the score and selection, and sends options that appear as A, B, C ---------- */
+  readonly assistant: AssistantLink = new AssistantLink({ appName: 'AllegroScore', handler: (r) => this.#answerAssistant(r), onChange: () => this.#bump() });
+  /** Options an assistant has sent, and what the composer did with each; a missing status means it is still waiting, or was replaced. */
+  #assistantOptions: { id: string; title: string; sentAt: string; status?: 'accepted' | 'rejected' }[] = [];
+
+  async #answerAssistant(req: LinkRequest): Promise<unknown> {
+    const score = this.doc.score;
+    switch (req.op) {
+      case 'get_selection': {
+        const selected = !this.deselected && this.regions.length > 0 ? this.regions : [];
+        const info: SelectionInfo = {
+          title: score.title, bars: score.measures.length, ...(score.style ? { style: score.style } : {}),
+          parts: score.parts.map((p) => ({ id: p.id, name: p.name, staves: p.staves.length })),
+          ...(selected.length > 0 ? { selection: { fromBar: Math.min(...selected.map((r) => r.fromMeasure)) + 1, toBar: Math.max(...selected.map((r) => r.toMeasure)) + 1, parts: [...new Set(selected.flatMap((r) => r.staves.map((s) => s.part)))] } } : {}),
+        };
+        return info;
+      }
+      case 'get_score':
+        return { musicxml: writeMusicXml(score, { extended: true }) };
+      case 'get_decisions': {
+        const out: DecisionInfo[] = this.#assistantOptions.map((o) => {
+          const waiting = this.proposals.proposals.some((p) => p.id === o.id && p.source === 'assistant' && p.title === o.title);
+          return { id: o.id, title: o.title, sentAt: o.sentAt, status: o.status ?? (waiting ? 'pending' : 'superseded') };
+        });
+        return out;
+      }
+      case 'propose':
+        return this.#proposeFromAssistant(req);
+    }
+  }
+
+  #proposeFromAssistant(req: Extract<LinkRequest, { op: 'propose' }>): ProposeReply {
+    const score = this.doc.score;
+    const last = score.measures.length;
+    const written = [...req.notation.matchAll(/^[ \t]*m(\d+)\b/gim)].map((m) => Number(m[1]));
+    const from = req.fromBar ?? (written.length ? Math.min(...written) : undefined);
+    const to = req.toBar ?? (written.length ? Math.max(...written) : undefined);
+    if (from === undefined || to === undefined) throw new Error('The notation has no bars: each bar starts with a line like "m5".');
+    if (from < 1 || to > last || from > to) throw new Error(`The score has ${last} bars; bars ${from}-${to} are not valid.`);
+    const all = staffList(score);
+    const known = new Set(score.parts.map((p) => p.id));
+    const bad = (req.parts ?? []).filter((p) => !known.has(p));
+    if (bad.length > 0) throw new Error(`Unknown part id${bad.length > 1 ? 's' : ''}: ${bad.join(', ')}. The parts are ${[...known].join(', ')}.`);
+    const staves = req.parts && req.parts.length > 0 ? all.filter((s) => req.parts!.includes(s.part)) : all;
+    const range = { fromMeasure: from - 1, toMeasure: to - 1, staves };
+    const prepared = prepareOption({ score, notation: req.notation, range, nextId: this.nextId, settings: this.ruleSettings });
+    if (!prepared.ok) {
+      const labels = score.parts.flatMap((p) => (p.staves.length > 1 ? p.staves.map((_, i) => `${p.id}@${i + 1}`) : [p.id])).join(', ');
+      throw new Error(['Not applied. The notation has problems:', ...prepared.errors.slice(0, 12).map((e) => `- ${e}`), `Staff labels in this score: ${labels}.`, 'Nothing was added to the Prof panel.'].join('\n'));
+    }
+    const used = new Set(this.proposals.proposals.map((p) => p.id));
+    const id = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').find((l) => !used.has(l));
+    if (!id) throw new Error('There are already 26 options waiting: the composer needs to accept or reject some first.');
+    const title = req.title.slice(0, 80);
+    const techniques = (req.techniques ?? []).filter((t, i, a) => a.indexOf(t) === i && LIBRARY.some((x) => x.id === t)).map((t) => ({ id: t, applied: '' }));
+    this.proposals.add({ id, title, explanation: (req.explanation ?? '').slice(0, 1500) + (prepared.note ? ` (${prepared.note})` : ''), techniques, source: 'assistant', range, commands: prepared.commands, checks: prepared.report });
+    this.#assistantOptions.push({ id, title, sentAt: new Date().toISOString() });
+    if (this.#assistantOptions.length > 200) this.#assistantOptions.splice(0, this.#assistantOptions.length - 200);
+    this.proposals.showOnly(id);
+    this.#flash(`Your assistant sent option ${id}: ${title}.`);
+    this.#bump();
+    return { optionId: id, errors: prepared.added.filter((p) => p.severity === 'error').length, warnings: prepared.added.filter((p) => p.severity === 'warning').length, lines: prepared.added.map((p) => `${p.severity}: ${p.message}`), ...(prepared.note ? { note: prepared.note } : {}) };
+  }
+
+  #settleAssistant(id: string, status: 'accepted' | 'rejected'): void {
+    const rec = [...this.#assistantOptions].reverse().find((o) => o.id === id && !o.status);
+    if (rec) rec.status = status;
+  }
+
   /* ---------- texture notes: advice about rhythm and texture, from the engine alone (no AI) ---------- */
 
   /** Texture notes the composer has marked "I meant this", by id (kind and bars). Kept in this browser. */
@@ -494,6 +563,24 @@ export class AppModel {
   }
   get textureHiddenCount(): number {
     return this.allTextureNotes.length - this.textureNotes.length;
+  }
+  #independenceCache: { key: unknown[]; facts: IndependenceFacts } | null = null;
+  /** How independent the parts are over the chosen bars (lower parts against the tune, repeated bar rhythms), for the Texture section. */
+  get independence(): IndependenceFacts {
+    const score = this.displayed;
+    const r = this.textureRange;
+    const key = [score, r.fromMeasure, r.toMeasure];
+    const c = this.#independenceCache;
+    if (c && c.key.every((k, i) => k === key[i])) return c.facts;
+    const facts = independenceFacts(score, r);
+    this.#independenceCache = { key, facts };
+    return facts;
+  }
+  /** Puts a request for more independent parts into the prompt box (the composer sends it). */
+  askForFlow(): void {
+    const r = this.textureRange;
+    this.promptSeed = { text: `Make the parts in bars ${r.fromMeasure + 1}-${r.toMeasure + 1} flow more: let the lower voices move while the tune holds its notes (counterpoint, passing notes, ties and suspensions), vary the rhythm from bar to bar, and change the piano figure at phrase ends. Keep the tune as it is. `, seq: this.promptSeed.seq + 1 };
+    this.#bump();
   }
   markTextureIntended(id: string): void {
     this.textureIntended.add(id);
@@ -1746,6 +1833,7 @@ export class AppModel {
     const others = this.proposals.proposals.map((x) => ({ id: x.id, title: x.title, techniques: x.techniques.map((t) => ({ id: t.id })) }));
     try {
       this.proposals.accept(id);
+      if (p?.source === 'assistant') this.#settleAssistant(id, 'accepted');
       this.error = null;
       this.#decide(id, 'accepted');
       if (p) this.#recordProposal('accepted', p, before, others);
@@ -1762,6 +1850,7 @@ export class AppModel {
       const others = this.proposals.proposals.map((x) => ({ id: x.id, title: x.title, techniques: x.techniques.map((t) => ({ id: t.id })) }));
       this.#recordProposal('rejected', p, '', others, false);
     }
+    if (p?.source === 'assistant') this.#settleAssistant(id, 'rejected');
     this.proposals.reject(id);
     this.#decide(id, 'rejected');
     this.#bump();

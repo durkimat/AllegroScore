@@ -20,7 +20,17 @@ Resources: `allegro://notation-guide` (the notation format), `allegro://catalogu
 ## How you use it with the app
 1. In AllegroScore, **Export > MusicXML**, and put the file in the workspace folder (default `~/AllegroScore-workspace`, or set `ALLEGROSCORE_WORKSPACE`).
 2. Ask the assistant, for example: "Open greensleeves.musicxml and give me two versions of bars 5 to 8 where the lower parts flow more, using counterpoint techniques from the library."
-3. It saves options as files in the workspace (`greensleeves-bars5-8-a.musicxml`). In AllegroScore, **Open** the one you want to hear. (The app and the server are linked through files; a live link that puts options straight into the Prof panel is not built yet.)
+3. It saves options as files in the workspace (`greensleeves-bars5-8-a.musicxml`). In AllegroScore, **Open** the one you want to hear. (This file route always works. The live link below is quicker.)
+
+## The live link (options straight into the Prof panel)
+1. Ask the assistant to "link to AllegroScore". It calls `link_to_app` and gives you a code like `47321-2B5CD6BE`.
+2. In AllegroScore, open the Prof panel, then **Assistant**. Paste the code, press **Connect**. The panel says "Linked".
+3. Now the assistant can see what you have selected (`get_live_selection`), take the score as it is on screen (`pull_live_score`), and send options with `propose_to_app`. Each arrives as a card (A, B, ...) marked "Sent by your assistant", with the same checks, Hear and Accept/Reject as Prof's own options. Nothing changes in your score until you press Accept. `get_decisions` tells the assistant what you accepted or rejected.
+4. **Disconnect** ends it. Closing the browser tab or the assistant also ends it.
+
+How it is kept safe: the tool server listens only on your own computer (127.0.0.1, ports 47321-47340). The code is used once to pair; 5 wrong tries lock it for a minute. One app at a time. To allow only your app's address, set `ALLEGROSCORE_APP_ORIGINS` (comma-separated, for example `http://192.168.1.50:4173`). A broken option is refused with the reason and never reaches the panel.
+
+Needs: your browser and the assistant run on the same computer (the browser connects to `ws://127.0.0.1`). If the app lives on a home server, that still works, because the connection is made by your browser. It was tested in headless Chromium from `localhost` and from a plain-http network address; your own Chrome may differ, so tell me if the panel says "failed".
 The server also keeps `_autosave.musicxml` in the workspace after every committed change.
 
 ## Set up
@@ -67,7 +77,7 @@ If AllegroScore runs on a home server and the assistant on your desktop, the ser
 Ask for 4 to 8 bars at a time and keep `analyse` ranges small. The tools return short replies on purpose. Previews do not change the score, so options cost one notation each.
 
 ## Not built yet
-A live link into the Prof panel; a web address so claude.ai on the web could use it (it needs a public https address and a login, and is not reachable from a phone app on your home network); rhythm and counterpoint feedback in the app's own screens (the measure exists in the engine: `independenceFacts`).
+A web address so claude.ai on the web could use it (it needs a public https address and a login, and is not reachable from a phone app on your home network).
 
 ## Dependencies (licences)
 `@modelcontextprotocol/sdk` (MIT), `zod` (MIT) and, for building only, `esbuild` (MIT) and `@types/node` (MIT). The server bundles the project's own packages and nothing with a share-alike licence. Library entries and their sources keep their own citations; see `docs/PROF-SOURCES-SURVEY.md`.

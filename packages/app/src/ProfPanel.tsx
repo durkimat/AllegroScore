@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { selectionEvents } from '@allegroscore/core';
-import { CERTAINTY_LEVELS, styleAt, styleInfo } from '@allegroscore/core';
+import { CERTAINTY_LEVELS, INDEPENDENCE_REFERENCE, independenceNotes, styleAt, styleInfo } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
 import type { AppModel } from './model';
 import { PassageSection } from './Passages';
@@ -95,6 +95,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
         </div>
         <ProblemsSection model={model} />
         <TextureSection model={model} />
+        <AssistantSection model={model} />
         <StyleIdeasSection model={model} />
         <PassageSection model={model} />
         <div className="actions">
@@ -163,7 +164,8 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
                 </div>
                 {level === 'learn' && <p className="why">{p.explanation}</p>}
                 {p.source === 'library' && <div className="muted lib-source" data-testid={`library-${p.id}`}>Built by the library's own engine, no AI model used</div>}
-                {p.techniques.length === 0 && p.source !== 'library' && <div className="muted own-idea" data-testid={`own-${p.id}`}>Prof's own idea, not from the library</div>}
+                {p.source === 'assistant' && <div className="muted" data-testid={`assistant-${p.id}`}>Sent by your assistant{p.techniques.length === 0 ? ' (its own idea, not from the library)' : ''}</div>}
+                {p.techniques.length === 0 && p.source !== 'library' && p.source !== 'assistant' && <div className="muted own-idea" data-testid={`own-${p.id}`}>Prof's own idea, not from the library</div>}
                 {level === 'learn' && p.techniques.map((t) => {
                   const entry = TECHNIQUE_BY_ID.get(t.id);
                   return entry ? <div key={t.id} className="muted lib-note" data-testid={`lib-${p.id}-${t.id}`}>From the library: <b>{entry.name}</b> ({entry.status === 'draft' ? 'draft, not yet reviewed' : entry.status}). {entry.summary}{entry.effect ? <> <i>Effect ({entry.effect.basis === 'draft' || entry.effect.basis === 'practice' ? 'not yet backed by listener evidence' : entry.effect.basis}):</i> {entry.effect.emotions.map((m) => m.emotion).join(', ')}. {entry.effect.reason}</> : null}</div> : null;
@@ -326,6 +328,47 @@ function RhythmMapView({ model }: { model: AppModel }) {
 }
 
 /** Advice about rhythm and texture from the engine alone: voices moving together, everything busy, everything static, a piano that only doubles. */
+/** The link to an assistant's tool server: paste its link code, and its options arrive in this panel. */
+function AssistantSection({ model }: { model: AppModel }) {
+  const [open, setOpen] = useState(false);
+  const [code, setCode] = useState('');
+  const a = model.assistant;
+  return (
+    <div className="assistant" data-testid="assistant">
+      <button className={`chip link ${a.state === 'linked' ? 'info' : ''}`} data-testid="assistant-summary" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {a.state === 'linked' ? 'Assistant: linked' : 'Assistant link'} {open ? '▾' : '▸'}
+      </button>
+      {open && (
+        <div className="assistant-body">
+          <p className="muted">Connect an assistant (Claude, Codex, Gemini) that is running AllegroScore's tool server on this computer: ask it for a link code and paste it here. Its options then appear below as A, B, C, with the same checks as Prof's, for you to hear, accept or reject. See docs/MCP.md.</p>
+          <div className="row">
+            <input data-testid="assistant-code" value={code} placeholder="47321-ABCD2345" aria-label="Link code" onChange={(e) => setCode(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && code.trim()) a.connect(code); }} />
+            <button className="btn small primary" data-testid="assistant-connect" disabled={!code.trim() || a.state === 'connecting'} onClick={() => a.connect(code)}>Connect</button>
+            {a.state !== 'off' && <button className="btn small" data-testid="assistant-disconnect" onClick={() => a.disconnect()}>Disconnect</button>}
+          </div>
+          <div className={a.state === 'failed' ? 'error' : 'muted'} data-testid="assistant-status" role="status">{a.message}</div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** How independent the parts are, in plain words with the Bach chorale figures beside them, and a button that asks Prof for more flow when the parts mostly move with the tune. */
+function IndependenceBlock({ model }: { model: AppModel }) {
+  const facts = model.independence;
+  const lines = independenceNotes(facts);
+  const plodding = facts.movesUnderHeldTune !== undefined && facts.movesUnderHeldTune < INDEPENDENCE_REFERENCE.bachMovesUnderHeldTune[0] / 2;
+  const r = model.textureRange;
+  return (
+    <div className="independence" data-testid="independence">
+      <div><b>How independent the parts are</b> <span className="muted">(bars {r.fromMeasure + 1}-{r.toMeasure + 1})</span></div>
+      <ul className="texture-list">{lines.map((l) => <li key={l} data-testid="independence-line">{l}</li>)}</ul>
+      <div className="muted">Bach chorales are one style: read these as a direction, not a target. Block chords are right for a hymn.</div>
+      {plodding && <div className="row"><button className="btn small" data-testid="independence-ask" onClick={() => model.askForFlow()}>Ask Prof for more flow</button></div>}
+    </div>
+  );
+}
+
 function TextureSection({ model }: { model: AppModel }) {
   const [open, setOpen] = useState(false);
   const [map, setMap] = useState(false);
@@ -340,6 +383,7 @@ function TextureSection({ model }: { model: AppModel }) {
       {open && (
         <div className="texture-body">
           <p className="muted">Observations about rhythm and texture, not errors. Block chords are right for a chorale; mark a note "I meant this" and it stays quiet.</p>
+          <IndependenceBlock model={model} />
           <label><input type="checkbox" data-testid="texture-map-toggle" checked={map} onChange={(e) => setMap(e.target.checked)} /> Show the rhythm map</label>
           {map && <RhythmMapView model={model} />}
           {notes.length === 0 && <p className="muted">Nothing to point out{hidden > 0 ? ` (${hidden} marked as intended)` : ''}.</p>}

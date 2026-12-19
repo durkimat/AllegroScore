@@ -5,18 +5,23 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { LIBRARY } from '@allegroscore/techniques';
-import { Session, createServer } from './index';
+import { writeMusicXml } from '@allegroscore/core';
+import { AssistantLink } from '@allegroscore/ai';
+import type { DecisionInfo, LinkRequest, SelectionInfo } from '@allegroscore/ai';
+import { Bridge, Session, createServer } from './index';
 
 let dir: string;
 let client: Client;
+let bridge: Bridge;
 beforeEach(async () => {
   dir = mkdtempSync(join(tmpdir(), 'allegro-mcp-'));
-  const { server } = createServer(new Session(dir));
+  bridge = new Bridge({ ports: { first: 47700, last: 47705 } });
+  const { server } = createServer(new Session(dir), bridge);
   const [a, b] = InMemoryTransport.createLinkedPair();
   client = new Client({ name: 'test', version: '1' });
   await Promise.all([server.connect(a), client.connect(b)]);
 });
-afterEach(() => rmSync(dir, { recursive: true, force: true }));
+afterEach(() => { bridge.close(); rmSync(dir, { recursive: true, force: true }); });
 
 async function call(name: string, args: Record<string, unknown> = {}) {
   const r = (await client.callTool({ name, arguments: args })) as { content: { type: string; text: string }[]; isError?: boolean };
@@ -165,3 +170,73 @@ describe('the tool server', () => {
     expect((await call('commit_preview', { preview_id: 'p99' })).text).toContain('no preview');
   });
 });
+
+describe('the live link, as an assistant uses it', () => {
+  const waitFor = async (ok: () => boolean) => { const t0 = Date.now(); while (!ok()) { if (Date.now() - t0 > 3000) throw new Error('timed out'); await new Promise((r) => setTimeout(r, 10)); } };
+  /** A stand-in for the app: it answers the way the real one does, with a small score of its own. */
+  function fakeApp() {
+    const requests: LinkRequest[] = [];
+    const decisions: DecisionInfo[] = [];
+    const seed = new Session(mkdtempSync(join(tmpdir(), 'allegro-app-')));
+    seed.create({ parts: ['soprano', 'alto'], bars: 4, key: 'D major', title: 'Live score' });
+    const link = new AssistantLink({
+      appName: 'AllegroScore',
+      onChange: () => undefined,
+      handler: async (r) => {
+        requests.push(r);
+        if (r.op === 'get_selection') return { title: 'Live score', bars: 4, parts: [{ id: 'S', name: 'Soprano', staves: 1 }, { id: 'A', name: 'Alto', staves: 1 }], selection: { fromBar: 2, toBar: 3, parts: ['A'] } } satisfies SelectionInfo;
+        if (r.op === 'get_score') return { musicxml: writeMusicXml(seed.need(), { extended: true }) };
+        if (r.op === 'get_decisions') return decisions;
+        if (!r.notation.includes('m2')) throw new Error('Not applied. The notation has problems:\n- m1: outside the allowed bars');
+        decisions.push({ id: 'A', title: r.title, sentAt: 'now', status: 'pending' });
+        return { optionId: 'A', errors: 0, warnings: 1, lines: ['warning: m3 S/A: example'] };
+      },
+    });
+    return { link, requests, decisions };
+  }
+
+  it('gives a code, links, reads the selection and the live score, and sends options', async () => {
+    const before = await call('get_live_selection');
+    expect(before.error).toBe(true);
+    expect(before.text).toContain('link_to_app');
+    const first = await call('link_to_app');
+    const code = /Link code: (\d+-[A-Z2-9]{8})/.exec(first.text)![1]!;
+    expect(first.text).toContain('Assistant link');
+    const app = fakeApp();
+    app.link.connect(code);
+    await waitFor(() => app.link.state === 'linked');
+    expect((await call('link_to_app')).text).toContain('Linked to AllegroScore');
+    const selected = await call('get_live_selection');
+    expect(selected.text).toContain('Live score');
+    expect(selected.text).toContain('Selected: bars 2-3, parts A.');
+    const pulled = await call('pull_live_score');
+    expect(pulled.text).toContain('4 bars');
+    expect(pulled.text).toContain('From file: live from AllegroScore');
+    expect((await call('get_notation', { from_bar: 1, to_bar: 1 })).error).toBe(false); // the pulled score is the working score now
+    const sent = await call('propose_to_app', { notation: '#allegro 0.2\nm2\nA: D4w', title: 'Held alto', explanation: 'A pedal.', technique_ids: ['harmony.pedal-point', 'nonsense.id'], parts: ['A'] });
+    expect(sent.error).toBe(false);
+    expect(sent.text).toContain('option A');
+    expect(sent.text).toContain('Nothing in the score has changed');
+    const req = app.requests.find((r) => r.op === 'propose') as Extract<LinkRequest, { op: 'propose' }>;
+    expect(req).toMatchObject({ fromBar: 2, toBar: 2, parts: ['A'], title: 'Held alto' });
+    expect(req.techniques).toEqual(['harmony.pedal-point', 'nonsense.id']); // the app, which knows the library, decides which ids to show
+    const refused = await call('propose_to_app', { notation: '#allegro 0.2\nm1\nS: C5w', title: 'x' });
+    expect(refused.error).toBe(true);
+    expect(refused.text).toContain('outside the allowed bars');
+    expect((await call('get_decisions')).text).toContain('A: Held alto (pending)');
+    expect((await call('propose_to_app', { notation: 'no bars', title: 'x' })).error).toBe(true);
+  });
+
+  it('tells the assistant when the app has gone', async () => {
+    const code = /Link code: (\S+)/.exec((await call('link_to_app')).text)![1]!;
+    const app = fakeApp();
+    app.link.connect(code);
+    await waitFor(() => app.link.state === 'linked');
+    app.link.disconnect();
+    await waitFor(() => !bridge.linked);
+    const r = await call('get_live_selection');
+    expect(r.error).toBe(true);
+    expect(r.text).toContain('not linked');
+  });
+});
+
