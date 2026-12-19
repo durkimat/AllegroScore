@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AssistantLink, CODE_LENGTH, newLinkCode, parseLinkCode } from './link';
+import { AssistantLink, CODE_LENGTH, LINK_PORTS, linkPortOrder, newLinkCode, parseLinkCode } from './link';
 import type { LinkRequest, ServerMessage } from './link';
 
 /** A stand-in for the browser's WebSocket that lets a test play the server. */
@@ -95,5 +95,80 @@ describe('the app side of the link', () => {
     s.say({ t: 'welcome', server: 'x' });
     s.onmessage?.({ data: '{"t":"request","id":1}' });
     expect(link.state).toBe('linked');
+  });
+});
+
+describe('waiting for a server to pick up a code the app made', () => {
+  /** Plays a set of tool servers: those in `waiting` answer a ping with ready/true; the rest are not listening. */
+  class ProbeSocket extends FakeSocket {
+    static answers = new Map<number, boolean>();
+    static all: ProbeSocket[] = [];
+    constructor(url: string) {
+      super(url);
+      ProbeSocket.all.push(this);
+      const port = Number(/:(\d+)$/.exec(url)![1]);
+      queueMicrotask(() => {
+        if (!ProbeSocket.answers.has(port)) { this.onerror?.(); return; }
+        this.open();
+      });
+    }
+    override send(data: string): void {
+      super.send(data);
+      const m = JSON.parse(data) as { t: string };
+      const port = Number(/:(\d+)$/.exec(this.url)![1]);
+      if (m.t === 'ping') queueMicrotask(() => this.say({ t: 'ready', waiting: ProbeSocket.answers.get(port)! }));
+      if (m.t === 'hello') queueMicrotask(() => this.say({ t: 'welcome', server: 'AllegroScore tool server' }));
+    }
+  }
+  const makeWaiting = () => new AssistantLink({ appName: 'AllegroScore', handler: async () => 'ok', onChange: () => undefined, WebSocketImpl: ProbeSocket as unknown as typeof WebSocket });
+
+  it('walks the ports in the order of the code, passes servers that are busy with something else, and sends the code only to the one that is waiting', async () => {
+    const order = linkPortOrder('ABCD2345');
+    expect(new Set(order).size).toBe(LINK_PORTS.last - LINK_PORTS.first + 1);
+    expect(linkPortOrder('abcd2345')).toEqual(order);
+    expect(linkPortOrder('ZZZZZZZZ')).not.toEqual(order);
+    ProbeSocket.answers = new Map([[order[0]!, false], [order[1]!, false], [order[2]!, true]]); // two other servers, then ours
+    ProbeSocket.all = [];
+    const link = makeWaiting();
+    link.waitFor('abcd2345', { intervalMs: 5 });
+    expect(link.state).toBe('waiting');
+    for (let i = 0; i < 100 && link.state !== 'linked'; i++) await tick();
+    expect(link.state).toBe('linked');
+    const hellos = ProbeSocket.all.flatMap((s) => s.sent.map((m) => ({ port: s.url, m }))).filter((x) => (x.m as { t: string }).t === 'hello');
+    expect(hellos).toEqual([{ port: `ws://127.0.0.1:${order[2]}`, m: { t: 'hello', code: 'ABCD2345', app: 'AllegroScore' } }]);
+    // it never tried a port past the first one that was closed, and none beyond ours
+    expect(ProbeSocket.all.some((s) => order.slice(3).some((p) => s.url.endsWith(`:${p}`)))).toBe(false);
+  });
+
+  it('keeps trying the first closed port until a server appears there, and gives up with advice after the time limit', async () => {
+    const order = linkPortOrder('ABCD2345');
+    ProbeSocket.answers = new Map();
+    ProbeSocket.all = [];
+    const link = makeWaiting();
+    link.waitFor('ABCD2345', { intervalMs: 5, timeoutMs: 400 });
+    await new Promise((r) => setTimeout(r, 30));
+    expect(link.state).toBe('waiting');
+    expect(new Set(ProbeSocket.all.map((s) => s.url))).toEqual(new Set([`ws://127.0.0.1:${order[0]}`])); // only ever failed on one port
+    ProbeSocket.answers.set(order[0]!, true);
+    for (let i = 0; i < 200 && link.state === 'waiting'; i++) await tick();
+    expect(link.state).toBe('linked');
+
+    ProbeSocket.answers = new Map();
+    const quiet = makeWaiting();
+    quiet.waitFor('ABCD2345', { intervalMs: 5, timeoutMs: 40 });
+    await new Promise((r) => setTimeout(r, 120));
+    expect(quiet.state).toBe('failed');
+    expect(quiet.message).toMatch(/Ask Claude again/);
+  });
+
+  it('stops looking when told to disconnect', async () => {
+    ProbeSocket.answers = new Map();
+    const link = makeWaiting();
+    link.waitFor('ABCD2345', { intervalMs: 5 });
+    link.disconnect();
+    expect(link.state).toBe('off');
+    ProbeSocket.answers.set(47325, true);
+    await new Promise((r) => setTimeout(r, 40));
+    expect(link.state).toBe('off');
   });
 });

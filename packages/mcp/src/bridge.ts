@@ -1,7 +1,7 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { WebSocketServer } from 'ws';
 import type { RawData, WebSocket } from 'ws';
-import { LINK_PORTS, newLinkCode } from '@allegroscore/ai';
+import { LINK_PORTS, linkPortOrder, newLinkCode } from '@allegroscore/ai';
 import type { ClientMessage, LinkRequest, ServerMessage } from '@allegroscore/ai';
 
 const HELLO_WITHIN_MS = 5000;
@@ -23,6 +23,9 @@ export class Bridge {
   #nextId = 1;
   #failures: number[] = [];
   #lockedUntil = 0;
+  /** True from the moment the app gave us its own code until an app links with it. */
+  #waiting = false;
+  #linkWaiters: (() => void)[] = [];
   #origins: Set<string> | undefined;
   /** Name the app gave when it linked. */
   appName = '';
@@ -36,12 +39,25 @@ export class Bridge {
     return this.#peer !== undefined && this.#peer.readyState === 1;
   }
 
-  /** Starts listening (once) and returns the code to give the composer: `port-CODE`. */
-  async start(): Promise<string> {
+  /**
+   * Starts listening (once) and returns the code to give the composer: `port-CODE`. With `appCode` (made by the app and passed on by the composer's assistant) that
+   * code is the one the app must show, and the app is expected to find this server by itself.
+   */
+  async start(appCode?: string): Promise<string> {
+    if (appCode !== undefined) {
+      const code = appCode.trim().toUpperCase();
+      if (!/^[A-HJKMNP-Z2-9]{8,16}$/.test(code)) throw new Error('That is not a code the AllegroScore app made. Use exactly the code from the message the app gave the composer.');
+      this.#code = code;
+      this.#waiting = true;
+      // a server that already listens somewhere else is moved to where the app will look (unless an app is linked to it already)
+      if (this.#wss && !this.linked) { this.#wss.close(); this.#wss = undefined; }
+    }
     if (this.#wss) return `${this.#port}-${this.#code}`;
     const { first, last } = this.options.ports ?? LINK_PORTS;
-    this.#code = newLinkCode((n) => randomBytes(n));
-    for (let port = first; port <= last; port++) {
+    if (appCode === undefined) this.#code = newLinkCode((n) => randomBytes(n));
+    // a code the app made fixes where to start looking for a free port, so the app can find this server without trying them all
+    const order = appCode !== undefined ? linkPortOrder(this.#code, { first, last }) : Array.from({ length: last - first + 1 }, (_, i) => first + i);
+    for (const port of order) {
       try {
         this.#wss = await listen(port, (socket, origin) => this.#accept(socket, origin));
         this.#port = port;
@@ -64,6 +80,12 @@ export class Bridge {
     socket.once('message', (raw) => {
       clearTimeout(timer);
       const hello = parse(raw);
+      if (hello?.t === 'ping') {
+        // lets the app ask "are you the one I am waiting for?" without sending a code, so a wrong server is never shown (or locked by) a wrong one
+        send(socket, { t: 'ready', waiting: this.#waiting });
+        socket.close(1000, 'ready');
+        return;
+      }
       if (!hello || hello.t !== 'hello' || typeof hello.code !== 'string' || !sameCode(hello.code, this.#code)) {
         const now = Date.now();
         this.#failures = [...this.#failures.filter((t) => now - t < LOCK_MS), now];
@@ -72,6 +94,8 @@ export class Bridge {
       }
       this.#peer?.close(1000, 'replaced by a newer link');
       this.#peer = socket;
+      this.#waiting = false;
+      for (const w of this.#linkWaiters.splice(0)) w();
       this.appName = String(hello.app ?? 'AllegroScore').slice(0, 60);
       send(socket, { t: 'welcome', server: 'AllegroScore tool server' });
       socket.on('message', (data) => this.#answer(data));
@@ -96,6 +120,16 @@ export class Bridge {
 
   #failAll(e: Error): void {
     for (const [id, p] of this.#pending) { clearTimeout(p.timer); p.reject(e); this.#pending.delete(id); }
+  }
+
+  /** Resolves true as soon as an app is linked, or false after `ms`. */
+  waitForLink(ms: number): Promise<boolean> {
+    if (this.linked) return Promise.resolve(true);
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => { this.#linkWaiters = this.#linkWaiters.filter((w) => w !== done); resolve(false); }, ms);
+      const done = () => { clearTimeout(timer); resolve(true); };
+      this.#linkWaiters.push(done);
+    });
   }
 
   /** Asks the linked app something and waits for its answer. */

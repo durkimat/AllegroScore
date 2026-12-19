@@ -4,13 +4,13 @@ The AllegroScore **tool server** lets an AI assistant you already use (Claude De
 
 Aimed at a computer or tablet with the assistant's app open beside AllegroScore. Phones are not supported: the server runs on your computer, and the web and phone Claude apps cannot reach a local server.
 
-## Easiest setup: the wizard in the app
-Open the Prof panel, then **Assistant link**. It shows three steps for Claude Desktop or Claude Code:
-1. **Desktop:** download the connector (`allegroscore.mcpb`) and open it on the computer where Claude Desktop is installed; press Install and accept the folder it suggests. **Claude Code:** copy the one-line command (it downloads the server from your app and runs `claude mcp add`).
-2. Start a new chat and say "Link to AllegroScore".
-3. Paste the code it gives you into the panel and press Connect.
+## Easiest setup: the steps are in the app
+In AllegroScore, open the Prof panel and choose **Your Claude** in "Prof is using" at the top (the other choice, **Model service**, is Prof as before; switch at any time). The panel then shows its own three steps, so you should not need this page:
+1. **Install the connector (once).** Claude Desktop: download it from the panel and open the file on the computer where Claude Desktop is installed, then press Install. Claude Code: copy the one-line command from the panel into a terminal.
+2. **Ask Claude from the app.** Select some bars, type what you want and press **Ask Claude**. The app writes a message for Claude and copies it.
+3. **Paste it into a new Claude chat.** Claude passes the code in the message to AllegroScore's tool, the app finds it by itself and shows "connected". Claude's options then arrive as cards A, B, C.
 
-No API key or extra account is needed: it uses the Claude you are already signed in to, and the connector sends nothing over the internet. After an AllegroScore update, download and install the connector again. The `.mcpb` file passes the official `mcpb validate` check and its server runs from the unpacked folder; I have not been able to try the double-click install in Claude Desktop itself.
+In "Your Claude" mode nothing is sent to the model service. No API key or extra account is needed: it uses the Claude you are already signed in to, and the connector sends nothing over the internet. After an AllegroScore update, download and install the connector again. The `.mcpb` file passes the official `mcpb validate` check and its server runs from the unpacked folder; the double-click install in Claude Desktop itself has not been tried.
 
 ## What it can do
 | Tool | What for |
@@ -32,7 +32,7 @@ Resources: `allegro://notation-guide` (the notation format), `allegro://catalogu
 
 ## The live link (options straight into the Prof panel)
 1. Ask the assistant to "link to AllegroScore". It calls `link_to_app` and gives you a code like `47321-2B5CD6BE`.
-2. In AllegroScore, open the Prof panel, then **Assistant**. Paste the code, press **Connect**. The panel says "Linked".
+2. In AllegroScore, open the Prof panel, then **Claude connection > Paste a code instead**. Paste the code, press **Connect**. The panel says "Linked". (The **Ask Claude** button above does this step for you.)
 3. Now the assistant can see what you have selected (`get_live_selection`), take the score as it is on screen (`pull_live_score`), and send options with `propose_to_app`. Each arrives as a card (A, B, ...) marked "Sent by your assistant", with the same checks, Hear and Accept/Reject as Prof's own options. Nothing changes in your score until you press Accept. `get_decisions` tells the assistant what you accepted or rejected.
 4. **Disconnect** ends it. Closing the browser tab or the assistant also ends it.
 

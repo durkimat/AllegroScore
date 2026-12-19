@@ -124,4 +124,40 @@ describe('the live link bridge', () => {
     const lan = Object.values(networkInterfaces()).flat().find((i) => i && i.family === 'IPv4' && !i.internal)?.address;
     if (lan) expect(await reachable(lan)).toBe(false);
   });
+
+  it('uses a code the app made, answers a ping with whether it is waiting (never counting it as a wrong code), and links the app that has the code', async () => {
+    const b = newBridge();
+    const mine = 'KQ7M2XWD';
+    const where = await b.start(mine);
+    expect(where.endsWith(`-${mine}`)).toBe(true);
+    const port = Number(where.split('-')[0]);
+    const ping = () => new Promise<unknown>((resolve) => {
+      const ws = new Ws(`ws://127.0.0.1:${port}`);
+      ws.on('open', () => ws.send(JSON.stringify({ t: 'ping' })));
+      ws.on('message', (d) => resolve(JSON.parse(d.toString())));
+    });
+    for (let i = 0; i < 8; i++) expect(await ping()).toEqual({ t: 'ready', waiting: true }); // more than the wrong-code limit
+    const link = newLink();
+    link.waitFor(mine, { intervalMs: 20 });
+    // the app scans the default range; this bridge is on the test range, so link it directly as the app would once it found the port
+    link.disconnect();
+    link.connect(where);
+    await wait(() => link.state === 'linked');
+    expect(await ping()).toEqual({ t: 'ready', waiting: false });
+  });
+
+  it('refuses a code that the app could not have made', async () => {
+    const b = newBridge();
+    for (const bad of ['short', 'lowercase-not-ok!!', 'AAAAAAAA0', 'IIIIIIII']) await expect(b.start(bad), bad).rejects.toThrow(/not a code the AllegroScore app made/);
+  });
+
+  it('waits for a link, and says when nobody linked', async () => {
+    const b = newBridge();
+    const where = await b.start('KQ7M2XWD');
+    expect(await b.waitForLink(50)).toBe(false);
+    const link = newLink();
+    const pending = b.waitForLink(2000);
+    link.connect(where);
+    expect(await pending).toBe(true);
+  });
 });

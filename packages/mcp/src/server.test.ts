@@ -6,7 +6,7 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { LIBRARY } from '@allegroscore/techniques';
 import { writeMusicXml } from '@allegroscore/core';
-import { AssistantLink } from '@allegroscore/ai';
+import { AssistantLink, linkPortOrder } from '@allegroscore/ai';
 import type { DecisionInfo, LinkRequest, SelectionInfo } from '@allegroscore/ai';
 import { Bridge, Session, createServer } from './index';
 
@@ -195,13 +195,29 @@ describe('the live link, as an assistant uses it', () => {
     return { link, requests, decisions };
   }
 
+  it('takes the code the app made and links without anything being pasted', async () => {
+    const mine = 'KQ7M2XWD';
+    const app = fakeApp();
+    // the app finds the waiting server by itself and says hello with its own code
+    const linking = call('link_to_app', { code: mine });
+    // (the app retries until the server is listening, as its search does)
+    for (let i = 0; i < 40 && app.link.state !== 'linked'; i++) { app.link.connect(`${linkPortOrder(mine, { first: 47700, last: 47705 })[0]}-${mine}`); await new Promise((r) => setTimeout(r, 75)); }
+    const r = await linking;
+    expect(r.error).toBeFalsy();
+    expect(r.text).toContain('Linked to AllegroScore');
+    expect(bridge.linked).toBe(true);
+    const bad = await call('link_to_app', { code: 'nope' });
+    expect(bad.error).toBe(true);
+    expect(bad.text).toContain('not a code the AllegroScore app made');
+  });
+
   it('gives a code, links, reads the selection and the live score, and sends options', async () => {
     const before = await call('get_live_selection');
     expect(before.error).toBe(true);
     expect(before.text).toContain('link_to_app');
     const first = await call('link_to_app');
     const code = /Link code: (\d+-[A-Z2-9]{8})/.exec(first.text)![1]!;
-    expect(first.text).toContain('Assistant link');
+    expect(first.text).toContain('Claude connection');
     const app = fakeApp();
     app.link.connect(code);
     await waitFor(() => app.link.state === 'linked');

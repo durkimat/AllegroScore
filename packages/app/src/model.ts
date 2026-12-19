@@ -1,4 +1,4 @@
-import { AssistantLink, DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, askProf, gloriaDemoProvider, prepareOption } from '@allegroscore/ai';
+import { AssistantLink, DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, askProf, claudePrompt, gloriaDemoProvider, newLinkCode, prepareOption } from '@allegroscore/ai';
 import type { Ambition, DecisionInfo, HistoryTurn, LinkRequest, ProposeReply, Quality, SelectionInfo } from '@allegroscore/ai';
 import { Player, SampleLibrary, SoundfontEngine, buildPlayback, exportMidi } from '@allegroscore/audio';
 import soundfontProcessorUrl from 'spessasynth_lib/dist/spessasynth_processor.min.js?url';
@@ -465,9 +465,58 @@ export class AppModel {
     return problems;
   }
   /* ---------- the link to an assistant's tool server (docs/MCP.md): it reads the score and selection, and sends options that appear as A, B, C ---------- */
-  readonly assistant: AssistantLink = new AssistantLink({ appName: 'AllegroScore', handler: (r) => this.#answerAssistant(r), onChange: () => this.#bump() });
+  readonly assistant: AssistantLink = new AssistantLink({ appName: 'AllegroScore', handler: (r) => this.#answerAssistant(r), onChange: () => { if (this.assistant.state === 'linked') { try { localStorage.setItem('allegroscore:claude-setup-done', '1'); } catch { /* the setup steps just show again */ } } this.#bump(); } });
   /** Options an assistant has sent, and what the composer did with each; a missing status means it is still waiting, or was replaced. */
   #assistantOptions: { id: string; title: string; sentAt: string; status?: 'accepted' | 'rejected' }[] = [];
+
+  /** Who answers the composer's requests: the model service behind Prof, or the composer's own Claude (Desktop or Code) through the link. */
+  profSource: 'model' | 'claude' = ((): 'model' | 'claude' => { try { return localStorage.getItem('allegroscore:prof-source') === 'claude' ? 'claude' : 'model'; } catch { return 'model'; } })();
+  /** Whether the Claude connection panel (with the setup steps) is open; the app opens it for first-time setup. */
+  assistantPanelOpen = false;
+  /** The latest message made for the composer to paste into Claude, and whether it reached the clipboard. */
+  claudeMessage: { text: string; copied: boolean; seq: number } | undefined;
+  #claudeCode = '';
+
+  setProfSource(source: 'model' | 'claude'): void {
+    this.profSource = source;
+    try { localStorage.setItem('allegroscore:prof-source', source); } catch { /* the choice just is not remembered */ }
+    // the first time someone picks their own Claude, show them how to set it up
+    let done = false;
+    try { done = localStorage.getItem('allegroscore:claude-setup-done') === '1'; } catch { /* treated as not done */ }
+    if (source === 'claude' && !done && this.assistant.state !== 'linked') this.assistantPanelOpen = true;
+    this.#bump();
+  }
+
+  setAssistantPanelOpen(open: boolean): void {
+    this.assistantPanelOpen = open;
+    this.#bump();
+  }
+
+  /**
+   * "Ask Claude": makes the message to paste into the composer's Claude, copies it, and (when the app is not linked yet) starts waiting for Claude's tool server to pick up
+   * the code in it. Nothing is sent to any model service.
+   */
+  async askClaude(task: string): Promise<void> {
+    if (this.deselected) {
+      this.error = 'Nothing is selected. Click a bar, or drag a box around what you want help with.';
+      this.#bump();
+      return;
+    }
+    this.error = null;
+    const linked = this.assistant.state === 'linked';
+    if (this.assistant.state === 'off' || this.assistant.state === 'failed') {
+      this.#claudeCode = newLinkCode((n) => crypto.getRandomValues(new Uint8Array(n)));
+      this.assistant.waitFor(this.#claudeCode);
+    }
+    const sel = this.selection;
+    const names = sel.staves.map((st) => this.doc.score.parts.find((p) => p.id === st.part)?.name).filter((n): n is string => !!n);
+    const selection = `bars ${sel.fromMeasure + 1}${sel.toMeasure > sel.fromMeasure ? `-${sel.toMeasure + 1}` : ''}${names.length ? `, ${[...new Set(names)].join(', ')}` : ''}`;
+    const text = claudePrompt({ task, ...(linked ? {} : { code: this.#claudeCode }), ambition: this.ambition, selection });
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch { /* the browser would not allow it here: the message is shown to copy by hand */ }
+    this.claudeMessage = { text, copied, seq: (this.claudeMessage?.seq ?? 0) + 1 };
+    this.#bump();
+  }
 
   async #answerAssistant(req: LinkRequest): Promise<unknown> {
     const score = this.doc.score;
@@ -1691,6 +1740,7 @@ export class AppModel {
   }
 
   async ask(task: string, quality: Quality = this.quality, replaceLast = false): Promise<void> {
+    if (this.profSource === 'claude') return this.askClaude(task);
     if (this.deselected) {
       this.error = 'Nothing is selected. Click a bar, or drag a box around what you want help with.';
       this.#bump();

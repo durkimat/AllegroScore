@@ -365,12 +365,17 @@ export function registerTools(server: McpServer, session: Session, bridge: Bridg
 
   server.registerTool('link_to_app', {
     title: 'Link to the open AllegroScore app',
-    description: 'Starts the live link (on this computer only) and returns a one-time code. Tell the composer: in AllegroScore open the Prof panel, find "Assistant link", paste the code and press Connect. Once linked, you can read what is selected in the app, pull its score, and send options straight to its Prof panel where the composer can hear, accept or reject them. Call again to see whether it is linked.',
-    inputSchema: {},
+    description: 'Links this session to the AllegroScore app the composer has open in their browser (on this computer only). If the composer\'s message gave you a code (for example "call link_to_app with code ABCD2345"), pass it as `code`: the app is waiting for it and connects by itself, so there is nothing more for the composer to do. Without a code this returns a one-time code to paste into the app (Prof panel > Claude connection > "Paste a code instead"). Once linked you can read what is selected, pull the score, and send options straight to the Prof panel for the composer to hear, accept or reject. Call again to see whether it is linked.',
+    inputSchema: { code: z.string().max(40).optional().describe('The link code from the composer\'s message, exactly as given.') },
     annotations: WRITE,
-  }, guard(async () => {
+  }, guard(async ({ code: given }) => {
+    if (given) {
+      await bridge.start(given);
+      if (await bridge.waitForLink(20_000)) return ok(`Linked to ${bridge.appName || 'AllegroScore'}. Now call get_live_selection and pull_live_score.`);
+      throw new Error('The app has not picked up the code yet. Ask the composer to check that AllegroScore is open in their browser, that the Prof panel says "Your Claude", and to press "Ask Claude" again for a fresh message; then call link_to_app with the new code.');
+    }
     const code = await bridge.start();
-    return ok(bridge.linked ? `Linked to ${bridge.appName || 'AllegroScore'}. (Code for another connection: ${code}.)` : `Link code: ${code}\nTell the composer: in AllegroScore, open the Prof panel, find "Assistant link", paste this code and press Connect. Then call link_to_app again to confirm. The code works for this tool server session only.`);
+    return ok(bridge.linked ? `Linked to ${bridge.appName || 'AllegroScore'}. (Code for another connection: ${code}.)` : `Link code: ${code}\nTell the composer: in AllegroScore, open the Prof panel, find "Claude connection", open "Paste a code instead", paste this code and press Connect. Then call link_to_app again to confirm. The code works for this tool server session only.`);
   }));
 
   server.registerTool('get_live_selection', {
