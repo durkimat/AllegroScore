@@ -25,6 +25,8 @@ export const SOUNDS: readonly SoundInfo[] = [
   { key: 'trumpet', name: 'Trumpet', program: 57 },
   { key: 'trombone', name: 'Trombone', program: 58 },
   { key: 'guitar', name: 'Guitar', program: 25 },
+  { key: 'sax', name: 'Saxophone', program: 66 },
+  { key: 'tuba', name: 'Tuba', program: 59 },
 ];
 
 export const soundInfo = (key: string): SoundInfo | undefined => SOUNDS.find((s) => s.key === key);
@@ -48,7 +50,7 @@ const NAME_HINTS: [RegExp, string][] = [
   [/organ/i, 'organ'],
   [/violin/i, 'violin'], [/viola/i, 'viola'], [/cello/i, 'cello'], [/double bass|contrabass/i, 'bass'], [/string/i, 'strings'],
   [/flute|piccolo/i, 'flute'], [/oboe/i, 'oboe'], [/clarinet/i, 'clarinet'], [/bassoon/i, 'bassoon'],
-  [/horn/i, 'horn'], [/trumpet/i, 'trumpet'], [/trombone/i, 'trombone'], [/guitar/i, 'guitar'], [/piano|keyboard/i, 'piano'],
+  [/horn/i, 'horn'], [/trumpet/i, 'trumpet'], [/trombone/i, 'trombone'], [/sax/i, 'sax'], [/tuba|euphonium|sousaphone/i, 'tuba'], [/guitar/i, 'guitar'], [/piano|keyboard/i, 'piano'],
 ];
 
 /** The sound a part plays: its own choice, else a guess from its name, else piano. */

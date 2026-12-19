@@ -106,9 +106,23 @@ export interface Staff {
   clef: ClefSign;
 }
 
+/**
+ * How a part is written compared with how it sounds, as an interval: sounding = written + this (MusicXML's `<transpose>`).
+ * A B-flat clarinet is {steps: -1, semitones: -2} (it sounds a major second below its written notes).
+ * The score itself always holds sounding (concert) pitches; a transposing part is shown and exported in written pitch.
+ */
+export interface PartTransposition {
+  steps: number;
+  semitones: number;
+}
+
 export interface Part {
   id: string;
   name: string;
+  /** The instrument preset this part was made from (a key of `PART_PRESETS`): where its range and transposition come from. */
+  instrument?: string;
+  /** Set for transposing instruments (B-flat clarinet, alto saxophone, horn in F, double bass...). Omitted = written as it sounds. */
+  transpose?: PartTransposition;
   /** Playback sound (a key from `SOUNDS`). Omitted = guessed from the name. */
   sound?: string;
   /** One staff for most parts, two for piano. */

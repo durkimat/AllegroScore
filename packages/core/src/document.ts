@@ -1,4 +1,4 @@
-import { applyCommand, isMetadataCommand } from './commands';
+import { CommandError, applyCommand, isMetadataCommand } from './commands';
 import type { Command } from './commands';
 import type { Score } from './model';
 
@@ -21,9 +21,18 @@ export class ScoreDocument {
   #redo: HistoryEntry[] = [];
   #listeners = new Set<DocumentListener>();
   #revision = 0;
+  #locked = false;
 
   constructor(initial: Score) {
     this.#score = initial;
+  }
+
+  /** A locked document refuses every change (a source score open for reference). */
+  get locked(): boolean {
+    return this.#locked;
+  }
+  lock(locked: boolean): void {
+    this.#locked = locked;
   }
 
   get score(): Score {
@@ -52,6 +61,7 @@ export class ScoreDocument {
    * the composer's notes or the decision log.
    */
   execute(command: Command, label?: string): void {
+    if (this.#locked) throw new CommandError('This score is a locked source. Switch to another score to edit, or unlock it first.');
     const before = this.#score;
     const after = applyCommand(before, command);
     if (!isMetadataCommand(command)) {
@@ -64,6 +74,7 @@ export class ScoreDocument {
   }
 
   undo(): boolean {
+    if (this.#locked) return false;
     const entry = this.#undo.pop();
     if (!entry) return false;
     this.#redo.push(entry);
@@ -74,6 +85,7 @@ export class ScoreDocument {
   }
 
   redo(): boolean {
+    if (this.#locked) return false;
     const entry = this.#redo.pop();
     if (!entry) return false;
     this.#undo.push(entry);

@@ -2,8 +2,9 @@ import { beamBeatTicks, beamPlan } from './beams';
 import { multiRestRuns } from '../parts';
 import { TICKS_PER_QUARTER } from '../duration';
 import type { Duration } from '../duration';
-import { clefAt, eventTicks, measureLength, parseVoiceKey, findPart, staffKey, timeAt } from '../model';
+import { clefAt, eventTicks, keyAt, measureLength, parseVoiceKey, findPart, staffKey, timeAt } from '../model';
 import { soundInfo } from '../sounds';
+import { isTransposing, writtenEvent, writtenKey } from '../written';
 import type { ClefSign, Score, ScoreEvent } from '../model';
 import { escapeXml } from './xml';
 
@@ -87,7 +88,13 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
       else if (measure.systemBreak && mi > 0) out.push('<print new-system="yes"/>');
       const attrs: string[] = [];
       if (mi === 0) attrs.push(`<divisions>${TICKS_PER_QUARTER}</divisions>`);
-      if (measure.key) attrs.push(`<key><fifths>${measure.key.fifths}</fifths><mode>${measure.key.mode}</mode></key>`);
+      // A transposing part states its key as it writes it; the score itself holds the sounding key.
+      const transposing = isTransposing(part);
+      const keyToWrite = measure.key ?? (transposing && mi === 0 ? keyAt(score, 0) : undefined);
+      if (keyToWrite) {
+        const k = writtenKey(keyToWrite, part);
+        attrs.push(`<key><fifths>${k.fifths}</fifths><mode>${k.mode}</mode></key>`);
+      }
       if (measure.time) attrs.push(`<time><beats>${measure.time.beats}</beats><beat-type>${measure.time.beatType}</beat-type></time>`);
       if (mi === 0 && part.staves.length > 1) attrs.push(`<staves>${part.staves.length}</staves>`);
       part.staves.forEach((_, si) => {
@@ -97,6 +104,11 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
         const number = part.staves.length > 1 ? ` number="${si + 1}"` : '';
         attrs.push(`<clef${number}><sign>${c.sign}</sign><line>${c.line}</line>${c.octave ? `<clef-octave-change>${c.octave}</clef-octave-change>` : ''}</clef>`);
       });
+      if (mi === 0 && transposing && part.transpose) {
+        const { steps, semitones } = part.transpose;
+        const oc = Math.trunc(steps / 7);
+        attrs.push(`<transpose><diatonic>${steps - 7 * oc}</diatonic><chromatic>${semitones - 12 * oc}</chromatic>${oc ? `<octave-change>${oc}</octave-change>` : ''}</transpose>`);
+      }
       const run = options.multiRests ? runsByPart.get(part.id)?.find((r) => r.from === mi) : undefined;
       if (run) attrs.push(`<measure-style><multiple-rest>${run.to - run.from + 1}</multiple-rest></measure-style>`);
       if (attrs.length) out.push(`<attributes>${attrs.join('')}</attributes>`);
@@ -135,7 +147,7 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
           return;
         }
         const beams = beamPlan(v.events, beamBeatTicks(timeAt(score, mi)));
-        v.events.forEach((e, k) => out.push(...writeEvent(e, voiceNo, staffTag, beams[k]!)));
+        v.events.forEach((e, k) => out.push(...writeEvent(writtenEvent(e, part), voiceNo, staffTag, beams[k]!)));
       });
       const rightStyle = measure.repeatEnd ? 'light-heavy' : measure.barline === 'double' ? 'light-light' : measure.barline === 'final' ? 'light-heavy' : '';
       const rightBar = [

@@ -343,3 +343,15 @@ header.compact .title { display: none; }
 .claude-card.wait { border-color: #b26a00; }
 .claude-message { white-space: pre-wrap; user-select: all; max-height: 110px; overflow: auto; background: rgba(127,127,127,.12); padding: 6px; border-radius: 6px; font-size: 12px; }
 .setup-steps li.done { opacity: .8; }
+
+/* open scores (tabs) */
+.tabs { flex: none; display: flex; gap: 2px; padding: 4px 8px 0; background: var(--panel, #f4f1ea); border-bottom: 1px solid var(--line, #d8d2c4); overflow-x: auto; }
+.tab { display: flex; align-items: center; gap: 2px; padding: 2px 4px 2px 8px; border: 1px solid var(--line, #d8d2c4); border-bottom: none; border-radius: 6px 6px 0 0; background: transparent; white-space: nowrap; }
+.tab.active { background: var(--paper, #fff); font-weight: 600; }
+.tab.source .tab-name { font-style: italic; }
+.tab button { background: none; border: none; cursor: pointer; font: inherit; color: inherit; padding: 2px 4px; }
+.tab .tab-role { font-size: 11px; opacity: 0.7; border: 1px solid var(--line, #d8d2c4); border-radius: 8px; }
+.tab .tab-close { opacity: 0.6; }
+.arrange-lines { display: flex; flex-direction: column; gap: 6px; max-height: 40vh; overflow: auto; }
+.arrange-line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.arrange-report li { margin: 4px 0; }

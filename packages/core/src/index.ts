@@ -15,6 +15,8 @@ export * from './entry';
 export * from './edit';
 export * from './clipboard';
 export * from './transpose';
+export * from './written';
+export * from './arrange';
 export * from './presets';
 export * from './sounds';
 export * from './rules';

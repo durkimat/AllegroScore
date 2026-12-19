@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Dialogs } from './Dialogs';
 import { Palette } from './Palette';
 import { PartMenu } from './PartMenu';
+import { Tabs } from './Tabs';
 import { ProfPanel } from './ProfPanel';
 import { ScoreView } from './ScoreView';
 import { TopBar } from './TopBar';
@@ -80,6 +81,7 @@ export function App({ model }: { model: AppModel }) {
     <>
     <div className="app" data-sheet={sheetOpen ? 'open' : 'closed'}>
       <TopBar model={model} />
+      <Tabs model={model} />
       <main ref={mainRef} style={{ '--palette-w': `${panes.palette}px`, '--prof-w': `${panes.prof}px` } as React.CSSProperties}>
         <Palette model={model} />
         <Splitter pane="palette" container={mainRef} widths={panes} onChange={setPanes} onAuto={fitPalette} />

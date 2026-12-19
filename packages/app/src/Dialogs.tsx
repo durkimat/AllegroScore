@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { CERTAINTY_LEVELS, DEFAULT_STYLE, INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, SOUNDS, STYLES, soundOf, staffKey, textToKey } from '@allegroscore/core';
+import { CERTAINTY_LEVELS, parseVoiceKey, staffList, DEFAULT_STYLE, INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, SOUNDS, STYLES, soundOf, staffKey, textToKey } from '@allegroscore/core';
 import type { CertaintyLevel, Severity } from '@allegroscore/core';
 import type { ClefSign, IntervalName, MeasurePatch } from '@allegroscore/core';
+import type { ArrangeLine } from '@allegroscore/core';
 import { PAPER_MM } from './model';
 import type { AppModel, ModelSettings, PrintSettings } from './model';
 import { ListeningTest } from './ListeningTest';
@@ -138,6 +139,82 @@ function TextDialog({ model }: { model: AppModel }) {
     <Modal title="Text above the note" onClose={close} onOk={ok}>
       <input data-testid="text-input" autoFocus className="wide" value={text} placeholder="dolce, rit., a tempo…" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && ok()} />
       <p className="muted">Leave empty to remove the text.</p>
+    </Modal>
+  );
+}
+
+/** "Arrange for instruments": copy a line of the open score, as it sounds, to other instruments in a new score. Octaves are fitted to each instrument's range. */
+function ArrangeDialog({ model }: { model: AppModel }) {
+  const score = model.doc.score;
+  const used = new Set(score.measures.flatMap((m) => Object.entries(m.voices).filter(([, ev]) => ev.some((e) => e.pitches.length > 0)).map(([k]) => { const r = parseVoiceKey(k); return `${r.part}:${r.staff}`; })));
+  const staves = staffList(score).filter((r) => used.has(`${r.part}:${r.staff}`));
+  const label = (part: string, staff: number) => {
+    const p = score.parts.find((x) => x.id === part)!;
+    return p.staves.length > 1 ? `${p.name}, staff ${staff + 1}` : p.name;
+  };
+  const sel = model.selection;
+  const [from, setFrom] = useState(sel.fromMeasure + 1);
+  const [to, setTo] = useState(sel.toMeasure + 1);
+  const [title, setTitle] = useState(`${score.title} (arranged)`);
+  const first = staves[0] ?? staffList(score)[0]!;
+  const [lines, setLines] = useState<{ source: string; instrument: string }[]>([{ source: `${first.part}:${first.staff}`, instrument: 'clarinet' }]);
+  const close = () => model.openDialog(null);
+  const n = score.measures.length;
+  const ok = () => {
+    const out: ArrangeLine[] = lines.map((l) => {
+      const [part, staff] = l.source.split(':');
+      return { instrument: l.instrument, from: { part: part!, staff: Number(staff) } };
+    });
+    close();
+    model.arrangeSelection(out, title.trim() || 'Arrangement', { fromMeasure: Math.max(1, Math.min(n, from)) - 1, toMeasure: Math.max(1, Math.min(n, Math.max(from, to))) - 1 });
+  };
+  return (
+    <Modal title="Arrange for instruments" onClose={close} onOk={ok} okLabel="Create score">
+      <label>New score title <input className="wide" data-testid="arrange-title" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+      <div className="row">
+        <label>From bar <input className="narrow" type="number" min={1} max={n} data-testid="arrange-from" value={from} onChange={(e) => setFrom(Number(e.target.value))} /></label>
+        <label>to bar <input className="narrow" type="number" min={1} max={n} data-testid="arrange-to" value={to} onChange={(e) => setTo(Number(e.target.value))} /></label>
+      </div>
+      <div className="arrange-lines">
+        {lines.map((l, i) => (
+          <div key={i} className="arrange-line" data-testid={`arrange-line-${i}`}>
+            <select data-testid={`arrange-source-${i}`} value={l.source} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, source: e.target.value } : x)))}>
+              {(staves.length ? staves : staffList(score)).map((r) => <option key={`${r.part}:${r.staff}`} value={`${r.part}:${r.staff}`}>{label(r.part, r.staff)}</option>)}
+            </select>
+            <span>for</span>
+            <select data-testid={`arrange-instrument-${i}`} value={l.instrument} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, instrument: e.target.value } : x)))}>
+              {PART_PRESETS.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}
+            </select>
+            {lines.length > 1 && <button className="btn small" aria-label="Remove this line" onClick={() => setLines(lines.filter((_, j) => j !== i))}>Remove</button>}
+          </div>
+        ))}
+      </div>
+      <div><button className="btn small" data-testid="arrange-add-line" onClick={() => setLines([...lines, { source: lines.at(-1)!.source, instrument: 'flute' }])}>Add another instrument</button></div>
+      <p className="muted">The notes are copied as they sound, moved by whole octaves to sit in each instrument's range. Transposing instruments (clarinet, horn, saxophone...) are written in their own pitch automatically. The score you copy from is not changed. Check the result: this does the mechanical part, not the musical choices (key, rhythm, what to leave out).</p>
+    </Modal>
+  );
+}
+
+function ArrangedDialog({ model }: { model: AppModel }) {
+  const a = model.arrangement;
+  const close = () => model.openDialog(null);
+  const score = model.doc.score;
+  if (!a) return null;
+  return (
+    <Modal title="Arrangement created" onClose={close} onOk={close} okLabel="Close">
+      <p data-testid="arranged-title">"{a.title}" is open in a new tab; the original is still there.</p>
+      <ul className="arrange-report" data-testid="arrange-report">
+        {a.lines.map((r) => {
+          const part = score.parts.find((p) => p.id === r.partId);
+          return (
+            <li key={r.partId} data-testid={`arrange-result-${r.partId}`}>
+              <strong>{part?.name ?? r.partId}</strong>: {r.notes} notes.{' '}
+              {r.remarks.length > 0 ? r.remarks.join(' ') : 'It fits the range.'}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="muted">Instrument ranges are typical textbook values and have not been checked against a cited source yet.</p>
     </Modal>
   );
 }
@@ -353,6 +430,8 @@ function ListeningDialog({ model }: { model: AppModel }) {
 }
 
 export function Dialogs({ model }: { model: AppModel }) {
+  if (model.dialog === 'arrange') return <ArrangeDialog model={model} />;
+  if (model.dialog === 'arranged') return <ArrangedDialog model={model} />;
   if (model.dialog === 'listening') return <ListeningDialog model={model} />;
   if (model.dialog === 'print') return <PrintDialog model={model} />;
   if (model.dialog === 'model') return <ModelDialog model={model} />;

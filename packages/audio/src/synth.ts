@@ -217,6 +217,10 @@ export function createInstrument(sound: string): Instrument {
     case 'oboe':
     case 'bassoon':
       return { play: (c, o, p) => reed(c, o, p, sound) };
+    case 'sax':
+      return { play: (c, o, p) => reed(c, o, p, 'clarinet') };
+    case 'tuba':
+      return { play: (c, o, p) => brass(c, o, p, 3) };
     case 'trumpet':
       return { play: (c, o, p) => brass(c, o, p, 7) };
     case 'horn':

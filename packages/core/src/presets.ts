@@ -1,6 +1,6 @@
 import type { Command } from './commands';
 import type { IdGenerator } from './ids';
-import type { ClefSign, KeySignature, Part, Score, TimeSignature } from './model';
+import type { ClefSign, KeySignature, Part, PartTransposition, Score, TimeSignature } from './model';
 import { createScore } from './score';
 
 /** Common instruments: a name, an ID stem and one clef per staff. */
@@ -10,27 +10,43 @@ export interface PartPreset {
   idStem: string;
   clefs: ClefSign[];
   sound: string;
+  /** Written-to-sounding interval of a transposing instrument. */
+  transpose?: PartTransposition;
+  /**
+   * Sounding (concert-pitch) range in scientific pitch names: the extreme notes a good player reaches, and the comfortable range an average player is happy in.
+   * Typical textbook values, not yet checked against a cited source.
+   */
+  range?: { low: string; high: string; comfortLow: string; comfortHigh: string };
 }
 
 export const PART_PRESETS: readonly PartPreset[] = [
-  { key: 'soprano', name: 'Soprano', idStem: 'S', clefs: ['treble'], sound: 'choir' },
-  { key: 'alto', name: 'Alto', idStem: 'A', clefs: ['treble'], sound: 'choir' },
-  { key: 'tenor', name: 'Tenor', idStem: 'T', clefs: ['treble8vb'], sound: 'choir' },
-  { key: 'bass', name: 'Bass', idStem: 'B', clefs: ['bass'], sound: 'choir' },
-  { key: 'piano', name: 'Piano', idStem: 'Pno', clefs: ['treble', 'bass'], sound: 'piano' },
-  { key: 'organ', name: 'Organ', idStem: 'Org', clefs: ['treble', 'bass'], sound: 'organ' },
-  { key: 'violin', name: 'Violin', idStem: 'Vln', clefs: ['treble'], sound: 'violin' },
-  { key: 'viola', name: 'Viola', idStem: 'Vla', clefs: ['alto'], sound: 'viola' },
-  { key: 'cello', name: 'Cello', idStem: 'Vc', clefs: ['bass'], sound: 'cello' },
-  { key: 'double-bass', name: 'Double bass', idStem: 'Cb', clefs: ['bass'], sound: 'bass' },
-  { key: 'flute', name: 'Flute', idStem: 'Fl', clefs: ['treble'], sound: 'flute' },
-  { key: 'oboe', name: 'Oboe', idStem: 'Ob', clefs: ['treble'], sound: 'oboe' },
-  { key: 'clarinet', name: 'Clarinet', idStem: 'Cl', clefs: ['treble'], sound: 'clarinet' },
-  { key: 'bassoon', name: 'Bassoon', idStem: 'Bn', clefs: ['bass'], sound: 'bassoon' },
-  { key: 'horn', name: 'Horn', idStem: 'Hn', clefs: ['treble'], sound: 'horn' },
-  { key: 'trumpet', name: 'Trumpet', idStem: 'Tpt', clefs: ['treble'], sound: 'trumpet' },
-  { key: 'trombone', name: 'Trombone', idStem: 'Tbn', clefs: ['bass'], sound: 'trombone' },
-  { key: 'guitar', name: 'Guitar', idStem: 'Gtr', clefs: ['treble8vb'], sound: 'guitar' },
+  { key: 'soprano', name: 'Soprano', idStem: 'S', clefs: ['treble'], sound: 'choir', range: { low: 'A3', high: 'B5', comfortLow: 'C4', comfortHigh: 'G5' } },
+  { key: 'alto', name: 'Alto', idStem: 'A', clefs: ['treble'], sound: 'choir', range: { low: 'F3', high: 'E5', comfortLow: 'G3', comfortHigh: 'D5' } },
+  { key: 'tenor', name: 'Tenor', idStem: 'T', clefs: ['treble8vb'], sound: 'choir', range: { low: 'A2', high: 'A4', comfortLow: 'C3', comfortHigh: 'G4' } },
+  { key: 'bass', name: 'Bass', idStem: 'B', clefs: ['bass'], sound: 'choir', range: { low: 'D2', high: 'E4', comfortLow: 'E2', comfortHigh: 'D4' } },
+  { key: 'piano', name: 'Piano', idStem: 'Pno', clefs: ['treble', 'bass'], sound: 'piano', range: { low: 'A0', high: 'C8', comfortLow: 'A0', comfortHigh: 'C8' } },
+  { key: 'organ', name: 'Organ', idStem: 'Org', clefs: ['treble', 'bass'], sound: 'organ', range: { low: 'C2', high: 'C7', comfortLow: 'C2', comfortHigh: 'C7' } },
+  { key: 'violin', name: 'Violin', idStem: 'Vln', clefs: ['treble'], sound: 'violin', range: { low: 'G3', high: 'E7', comfortLow: 'G3', comfortHigh: 'A6' } },
+  { key: 'viola', name: 'Viola', idStem: 'Vla', clefs: ['alto'], sound: 'viola', range: { low: 'C3', high: 'E6', comfortLow: 'C3', comfortHigh: 'A5' } },
+  { key: 'cello', name: 'Cello', idStem: 'Vc', clefs: ['bass'], sound: 'cello', range: { low: 'C2', high: 'A5', comfortLow: 'C2', comfortHigh: 'E5' } },
+  { key: 'double-bass', name: 'Double bass', idStem: 'Cb', clefs: ['bass'], sound: 'bass', transpose: { steps: -7, semitones: -12 }, range: { low: 'E1', high: 'G3', comfortLow: 'E1', comfortHigh: 'D3' } },
+  { key: 'piccolo', name: 'Piccolo', idStem: 'Picc', clefs: ['treble'], sound: 'flute', transpose: { steps: 7, semitones: 12 }, range: { low: 'D5', high: 'C8', comfortLow: 'E5', comfortHigh: 'A7' } },
+  { key: 'flute', name: 'Flute', idStem: 'Fl', clefs: ['treble'], sound: 'flute', range: { low: 'C4', high: 'C7', comfortLow: 'D4', comfortHigh: 'A6' } },
+  { key: 'oboe', name: 'Oboe', idStem: 'Ob', clefs: ['treble'], sound: 'oboe', range: { low: 'Bb3', high: 'A6', comfortLow: 'C4', comfortHigh: 'D6' } },
+  { key: 'clarinet', name: 'Clarinet in B\u266d', idStem: 'Cl', clefs: ['treble'], sound: 'clarinet', transpose: { steps: -1, semitones: -2 }, range: { low: 'D3', high: 'Bb6', comfortLow: 'D3', comfortHigh: 'Bb5' } },
+  { key: 'clarinet-a', name: 'Clarinet in A', idStem: 'ClA', clefs: ['treble'], sound: 'clarinet', transpose: { steps: -2, semitones: -3 }, range: { low: 'C#3', high: 'A6', comfortLow: 'C#3', comfortHigh: 'A5' } },
+  { key: 'bass-clarinet', name: 'Bass clarinet in B\u266d', idStem: 'BCl', clefs: ['treble'], sound: 'clarinet', transpose: { steps: -8, semitones: -14 }, range: { low: 'D2', high: 'F5', comfortLow: 'D2', comfortHigh: 'Bb4' } },
+  { key: 'bassoon', name: 'Bassoon', idStem: 'Bn', clefs: ['bass'], sound: 'bassoon', range: { low: 'Bb1', high: 'E5', comfortLow: 'C2', comfortHigh: 'C5' } },
+  { key: 'soprano-sax', name: 'Soprano saxophone in B\u266d', idStem: 'SSx', clefs: ['treble'], sound: 'sax', transpose: { steps: -1, semitones: -2 }, range: { low: 'Ab3', high: 'Eb6', comfortLow: 'Bb3', comfortHigh: 'C6' } },
+  { key: 'alto-sax', name: 'Alto saxophone in E\u266d', idStem: 'ASx', clefs: ['treble'], sound: 'sax', transpose: { steps: -5, semitones: -9 }, range: { low: 'Db3', high: 'Ab5', comfortLow: 'Eb3', comfortHigh: 'F5' } },
+  { key: 'tenor-sax', name: 'Tenor saxophone in B\u266d', idStem: 'TSx', clefs: ['treble'], sound: 'sax', transpose: { steps: -8, semitones: -14 }, range: { low: 'Ab2', high: 'Eb5', comfortLow: 'Bb2', comfortHigh: 'C5' } },
+  { key: 'baritone-sax', name: 'Baritone saxophone in E\u266d', idStem: 'BSx', clefs: ['treble'], sound: 'sax', transpose: { steps: -12, semitones: -21 }, range: { low: 'Db2', high: 'Ab4', comfortLow: 'Eb2', comfortHigh: 'F4' } },
+  { key: 'horn', name: 'Horn in F', idStem: 'Hn', clefs: ['treble'], sound: 'horn', transpose: { steps: -4, semitones: -7 }, range: { low: 'F2', high: 'F5', comfortLow: 'C3', comfortHigh: 'C5' } },
+  { key: 'trumpet', name: 'Trumpet in B\u266d', idStem: 'Tpt', clefs: ['treble'], sound: 'trumpet', transpose: { steps: -1, semitones: -2 }, range: { low: 'E3', high: 'Bb5', comfortLow: 'Bb3', comfortHigh: 'F5' } },
+  { key: 'trumpet-c', name: 'Trumpet in C', idStem: 'TptC', clefs: ['treble'], sound: 'trumpet', range: { low: 'F#3', high: 'C6', comfortLow: 'C4', comfortHigh: 'G5' } },
+  { key: 'trombone', name: 'Trombone', idStem: 'Tbn', clefs: ['bass'], sound: 'trombone', range: { low: 'E2', high: 'F5', comfortLow: 'F2', comfortHigh: 'Bb4' } },
+  { key: 'tuba', name: 'Tuba', idStem: 'Tba', clefs: ['bass'], sound: 'tuba', range: { low: 'D1', high: 'F4', comfortLow: 'F1', comfortHigh: 'D4' } },
+  { key: 'guitar', name: 'Guitar', idStem: 'Gtr', clefs: ['treble8vb'], sound: 'guitar', range: { low: 'E2', high: 'E6', comfortLow: 'E2', comfortHigh: 'E5' } },
   { key: 'melody', name: 'Melody', idStem: 'Mel', clefs: ['treble'], sound: 'piano' },
 ];
 
@@ -56,6 +72,8 @@ export function addPartFromPreset(score: Score, key: string, name?: string): Com
     id,
     name: name ?? (number > 1 ? `${preset.name} ${number}` : preset.name),
     sound: preset.sound,
+    instrument: preset.key,
+    ...(preset.transpose ? { transpose: preset.transpose } : {}),
     staves: preset.clefs.map((clef, i) => ({ id: `${id}.${i}`, clef })),
   };
   return { type: 'addPart', part };
@@ -101,7 +119,7 @@ export function createScoreFromTemplate(templateKey: string, options: NewFromTem
     let id = n === 1 ? preset.idStem : `${preset.idStem}${n}`;
     while (used.has(id)) id += '_';
     used.add(id);
-    return { id, name: (counts.get(k) ?? 1) > 1 ? `${preset.name} ${n}` : preset.name, clefs: preset.clefs, sound: preset.sound };
+    return { id, name: (counts.get(k) ?? 1) > 1 ? `${preset.name} ${n}` : preset.name, clefs: preset.clefs, sound: preset.sound, instrument: preset.key, ...(preset.transpose ? { transpose: preset.transpose } : {}) };
   });
   return createScore(
     {

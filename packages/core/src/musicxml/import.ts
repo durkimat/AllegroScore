@@ -2,10 +2,11 @@ import { TICKS_PER_QUARTER, durationTicks } from '../duration';
 import type { Dots, Duration, DurationBase } from '../duration';
 import type { IdGenerator } from '../ids';
 import { isValidId } from '../ids';
-import type { ClefSign, KeySignature, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature } from '../model';
+import type { ClefSign, KeySignature, LyricSyllable, Measure, Part, PartTransposition, Score, ScoreEvent, TimeSignature } from '../model';
 import { ARTICULATIONS, eventTicks, isDynamic, isSupportedTuplet, measureLength, staffKey, voiceKey } from '../model';
 import type { Articulation, Dynamic, Hairpin, Ornament, TupletRatio } from '../model';
 import { isStep } from '../pitch';
+import { soundingKey, soundingPitch } from '../written';
 import { soundForProgram } from '../sounds';
 import { styleInfo } from '../knowledge';
 import { sanitizePassages } from '../passages';
@@ -144,9 +145,21 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
       }
       if (clefs.size > 0) break;
     }
+    // A transposing instrument: the file holds written pitch; the score holds sounding pitch (sounding = written + transpose).
+    let transposeEl: El | undefined;
+    for (const m of xmlMeasures) {
+      for (const attr of childrenNamed(m, 'attributes')) transposeEl ??= child(attr, 'transpose');
+      if (transposeEl) break;
+    }
+    const oc = transposeEl ? Number(childText(transposeEl, 'octave-change') ?? 0) : 0;
+    const transpose: PartTransposition | undefined = transposeEl
+      ? { steps: Number(childText(transposeEl, 'diatonic') ?? 0) + 7 * oc, semitones: Number(childText(transposeEl, 'chromatic') ?? 0) + 12 * oc }
+      : undefined;
+    const partTranspose = transpose && (transpose.steps !== 0 || transpose.semitones !== 0) ? { transpose } : {};
     parts.push({
       id: partId,
       name: partNames.get(partId)!,
+      ...partTranspose,
       ...(partSounds.has(partId) ? { sound: partSounds.get(partId)! } : {}),
       staves: Array.from({ length: staffCount }, (_, i) => ({ id: `${partId}.${i}`, clef: clefs.get(i) ?? 'treble' })),
     });
@@ -172,7 +185,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           if (key && partIndex === 0) {
             const fifths = Number(childText(key, 'fifths') ?? 0);
             const mode = childText(key, 'mode') === 'minor' ? 'minor' : 'major';
-            target.key = { fifths, mode } satisfies KeySignature;
+            target.key = soundingKey({ fifths, mode } satisfies KeySignature, partTranspose);
           }
           if (mi > 0) {
             for (const c of childrenNamed(el, 'clef')) {
@@ -294,7 +307,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
 
         const isChord = Boolean(child(el, 'chord'));
         const pitchEl = child(el, 'pitch');
-        const pitch = pitchEl ? readPitch(pitchEl, partId, measureNo) : undefined;
+        const pitch = pitchEl ? soundingPitch(readPitch(pitchEl, partId, measureNo), partTranspose) : undefined;
         const tieStart = childrenNamed(el, 'tie').some((t) => t.attrs.type === 'start');
 
         if (isChord) {

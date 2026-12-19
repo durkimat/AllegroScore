@@ -10,6 +10,8 @@ import {
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
+import { arrangeForInstruments, soundingPitch, writtenKeyAt } from '@allegroscore/core';
+import type { ArrangeLine, ArrangeLineReport } from '@allegroscore/core';
 import type { Problem, TextureNote, StyleSuggestion, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch, IndependenceFacts } from '@allegroscore/core';
 import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
 import type { AccidentalChoice, Articulation, Clip, ClefSign, Command, Dots, Dynamic, DurationBase, IntervalName, MeasurePatch, Score, ScoreEvent, Selection } from '@allegroscore/core';
@@ -22,7 +24,7 @@ export type Level = 'learn' | 'compose';
 export type AuditionScope = 'single' | 'selected' | 'all';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
-export type DialogName = 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | null;
+export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | null;
 
 export const PAPER_MM = { A4: [210, 297], A3: [297, 420], Letter: [215.9, 279.4] } as const;
 export interface PrintSettings {
@@ -63,6 +65,22 @@ const MODEL_SETTINGS_KEY = 'allegroscore:model-settings';
 const MAX_HISTORY_SENT = 4;
 const DEFAULT_MODEL_SETTINGS: ModelSettings = { kind: 'demo', baseUrl: '/llm/v1', apiKey: '', model: 'auto', strongModel: '', maxTokens: DEFAULT_MAX_TOKENS, reasoningEffort: '' };
 
+export type TabRole = 'target' | 'source';
+export interface WorkspaceTab {
+  role: TabRole;
+  doc: ScoreDocument;
+  proposals: ProposalStore;
+  selection: Selection;
+  extraRegions: Selection[];
+  deselected: boolean;
+  selectedEventId: string | null;
+  rangeEndId: string | null;
+  lyricEditId: string | null;
+  log: ProfLog | null;
+  error: string | null;
+  conversation: AppModel['conversation'];
+}
+
 const AUTOSAVE_KEY = 'allegroscore:autosave';
 const AUTOSAVE_PREV_KEY = 'allegroscore:autosave:previous';
 const RULE_SETTINGS_KEY = 'allegroscore:rule-settings';
@@ -94,6 +112,11 @@ export interface ProfLog {
 export class AppModel {
   doc!: ScoreDocument;
   proposals!: ProposalStore;
+  /** Scores open side by side. The fields below (doc, proposals, selection, ...) always belong to the tab at `activeTab`; the others are parked in `tabs`. */
+  tabs: WorkspaceTab[] = [];
+  activeTab = 0;
+  /** What the last "arrange for instruments" did, for the report dialog. */
+  arrangement: { title: string; lines: ArrangeLineReport[] } | null = null;
   zoom = 1;
   /** How much a rule must be trusted to be used, and per-rule choices. Saved in this browser. */
   ruleSettings: RuleSettings = DEFAULT_RULE_SETTINGS;
@@ -271,21 +294,16 @@ export class AppModel {
     }
   }
 
-  /** Makes `score` the current document: fresh undo history, no proposals, selection at the top-left bar. */
-  #attach(score: Score): void {
+  /**
+   * Makes `score` the current document: fresh undo history, no proposals, selection at the top-left bar.
+   * By default it replaces the score in the active tab (New, Open); with `newTab` it opens beside the others.
+   */
+  #attach(score: Score, newTab?: { role: TabRole }): void {
     this.player.stop();
-    for (const off of this.#unsubscribe) off();
+    if (newTab && this.tabs.length > 0) this.#parkActive();
     this.doc = new ScoreDocument(score);
     this.proposals = new ProposalStore(this.doc);
-    this.#unsubscribe = [
-      this.doc.subscribe(() => {
-        if (this.loopEdit) this.#refreshLoop(); // live loop: the next notes come from the edited score
-        else this.player.stop(); // the score changed under the music: stop rather than play something out of date
-        this.#scheduleAutosave();
-        this.#bump();
-      }),
-      this.proposals.subscribe(() => this.#bump()),
-    ];
+    this.#wire();
     this.selection = { staves: [staffList(score)[0]!], fromMeasure: 0, toMeasure: 0 };
     this.extraRegions = [];
     this.deselected = false;
@@ -295,6 +313,85 @@ export class AppModel {
     this.log = null;
     this.error = null;
     this.conversation = { key: '', turns: [] };
+    const role = newTab?.role ?? 'target';
+    this.doc.lock(role === 'source');
+    if (newTab || this.tabs.length === 0) {
+      this.tabs.push(this.#snapshot(role));
+      this.activeTab = this.tabs.length - 1;
+    } else this.tabs[this.activeTab] = this.#snapshot(role);
+  }
+
+  #wire(): void {
+    for (const off of this.#unsubscribe) off();
+    this.#unsubscribe = [
+      this.doc.subscribe(() => {
+        if (this.loopEdit) this.#refreshLoop(); // live loop: the next notes come from the edited score
+        else this.player.stop(); // the score changed under the music: stop rather than play something out of date
+        this.#scheduleAutosave();
+        this.#bump();
+      }),
+      this.proposals.subscribe(() => this.#bump()),
+    ];
+  }
+
+  #snapshot(role: TabRole): WorkspaceTab {
+    return {
+      role, doc: this.doc, proposals: this.proposals, selection: this.selection, extraRegions: this.extraRegions, deselected: this.deselected,
+      selectedEventId: this.selectedEventId, rangeEndId: this.rangeEndId, lyricEditId: this.lyricEditId, log: this.log, error: this.error, conversation: this.conversation,
+    };
+  }
+  #parkActive(): void {
+    this.tabs[this.activeTab] = this.#snapshot(this.tabs[this.activeTab]!.role);
+  }
+
+  /** Brings another open score to the front. Each keeps its own selection, undo history, proposals and conversation. */
+  switchTab(index: number): void {
+    if (index === this.activeTab || index < 0 || index >= this.tabs.length) return;
+    this.player.stop();
+    this.#parkActive();
+    const t = this.tabs[index]!;
+    this.activeTab = index;
+    this.doc = t.doc;
+    this.proposals = t.proposals;
+    this.selection = t.selection;
+    this.extraRegions = t.extraRegions;
+    this.deselected = t.deselected;
+    this.selectedEventId = t.selectedEventId;
+    this.rangeEndId = t.rangeEndId;
+    this.lyricEditId = t.lyricEditId;
+    this.log = t.log;
+    this.error = t.error;
+    this.conversation = t.conversation;
+    this.partMenu = null;
+    this.#wire();
+    this.#bump();
+  }
+
+  /** Closes an open score. The last one cannot be closed (use New to start again). */
+  closeTab(index: number): void {
+    if (this.tabs.length < 2 || index < 0 || index >= this.tabs.length) return;
+    if (index === this.activeTab) {
+      this.switchTab(index === 0 ? 1 : index - 1);
+      this.tabs.splice(index, 1);
+      if (this.activeTab > index) this.activeTab--;
+    } else {
+      this.#parkActive();
+      this.tabs.splice(index, 1);
+      if (this.activeTab > index) this.activeTab--;
+    }
+    this.#bump();
+  }
+
+  /** A source is locked: it is there to read, play and copy from, and refuses edits. */
+  setTabRole(index: number, role: TabRole): void {
+    const t = this.tabs[index];
+    if (!t) return;
+    t.role = role;
+    t.doc.lock(role === 'source');
+    this.#bump();
+  }
+  get role(): TabRole {
+    return this.tabs[this.activeTab]?.role ?? 'target';
   }
 
   #restore(): Score | undefined {
@@ -308,7 +405,7 @@ export class AppModel {
   }
 
   #scheduleAutosave(): void {
-    if (!this.#autosave) return;
+    if (!this.#autosave || this.doc.locked) return;
     clearTimeout(this.#autosaveTimer);
     this.#autosaveTimer = setTimeout(() => this.#saveNow(), 600);
   }
@@ -920,6 +1017,10 @@ export class AppModel {
     else this.soloed.add(partId);
     this.#bump();
   }
+  /** Gives a part an instrument from the table: its sound, its transposition (the notes keep sounding as they were) and its clef. */
+  setInstrument(partId: string, instrument: string): void {
+    this.#edit(() => this.doc.execute({ type: 'setPartInstrument', partId, instrument }, 'Change instrument'));
+  }
   setSound(partId: string, sound: string): void {
     if (!SOUNDS.some((s) => s.key === sound)) return;
     const score = this.doc.score;
@@ -979,6 +1080,42 @@ export class AppModel {
       this.#flash(e instanceof MusicXmlImportError ? `Could not open ${file.name}: ${e.message}` : `Could not open ${file.name}: ${(e as Error).message}`);
     }
     this.#bump();
+  }
+
+  /** Opens a MusicXML file in a new tab as a locked source to arrange from. It is not autosaved; open the file again after a reload. */
+  async openFileAsSource(file: File): Promise<void> {
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const { score, warnings } = parseMusicXmlFile(bytes, this.nextId);
+      this.#attach(score, { role: 'source' });
+      this.importReport = { file: file.name, warnings };
+      if (warnings.length > 0) this.dialog = 'import';
+      else this.#flash(`Opened ${file.name} as a locked source.`);
+    } catch (e) {
+      this.#flash(`Could not open ${file.name}: ${(e as Error).message}`);
+    }
+    this.#bump();
+  }
+
+  /**
+   * Writes some bars of this score for other instruments into a new score (a new tab). The source is untouched.
+   * The notes keep their pitch except for whole-octave moves that fit each line to its instrument; the report lists what did not fit.
+   */
+  arrangeSelection(lines: ArrangeLine[], title: string, range?: { fromMeasure: number; toMeasure: number }): boolean {
+    try {
+      const r = range ?? { fromMeasure: this.selection.fromMeasure, toMeasure: this.selection.toMeasure };
+      const { score, report } = arrangeForInstruments(this.doc.score, { title, fromMeasure: r.fromMeasure, toMeasure: r.toMeasure, lines }, this.nextId);
+      this.#attach(score, { role: 'target' });
+      this.arrangement = { title, lines: report };
+      this.dialog = 'arranged';
+      this.#scheduleAutosave();
+      this.#bump();
+      return true;
+    } catch (e) {
+      this.#flash((e as Error).message);
+      this.#bump();
+      return false;
+    }
   }
 
   #download(name: string, data: BlobPart, type: string): void {
@@ -1458,7 +1595,8 @@ export class AppModel {
       const score = this.doc.score;
       const part = score.parts.find((p) => p.id === t.part)!;
       const clef = part.staves[t.staff]!.clef;
-      const pitch = this.tool === 'rest' ? undefined : pitchAtStaffPosition(clef, t.halfSpaces, keyAt(score, t.measure), this.entryAccidental);
+      // What is clicked is the written pitch; the score holds what sounds.
+      const pitch = this.tool === 'rest' ? undefined : soundingPitch(pitchAtStaffPosition(clef, t.halfSpaces, writtenKeyAt(score, part, t.measure), this.entryAccidental), part);
       const measureId = score.measures[t.measure]!.id;
       const voice = { part: t.part, staff: t.staff, voice: this.voice };
       const key = voiceKey(voice);
@@ -2100,10 +2238,12 @@ export class AppModel {
     });
   }
   undo(): void {
+    if (this.doc.locked) return this.#flash('This score is a locked source.');
     this.doc.undo();
     this.#dropMissingSelection();
   }
   redo(): void {
+    if (this.doc.locked) return this.#flash('This score is a locked source.');
     this.doc.redo();
     this.#dropMissingSelection();
   }

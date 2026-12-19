@@ -6,6 +6,12 @@ How to get the latest build: restart the docker stack (it rebuilds from the proj
 
 ## Open
 
+### Several scores and transposing instruments (new)
+Read `docs/ARRANGING.md` for what exists and what does not.
+- [ ] **A real MuseScore file with transposing instruments.** Export one from MuseScore (a band or orchestral piece with clarinet, horn or saxophone) as MusicXML and open it with *Open*. Do the clarinet and horn staves read as written (the clarinet a tone above what sounds), and does Play sound the right notes with the other parts? Export it again and open that in MuseScore: same notes and instruments? If anything is a tone or octave out, tell me which instrument.
+- [ ] **Source and arrange.** *Source* opens a file in a locked tab. Select bars (or type them) in *Arrange*, choose an instrument for a line and press *Create score*. Is the result playable, in a sensible octave, and is the report understandable? Try a high soprano line for tuba and a low bass line for flute: does the report say they do not fit?
+- [ ] **Ranges.** Do the playable and comfortable ranges for the instruments you know match what a player would tell you? I took them from standard textbook values and have not cited a source.
+
 ### Claude (or another assistant) working on your scores
 - [ ] Follow `docs/MCP.md` to connect Claude Desktop (or Claude Code). Then try: export a score from AllegroScore into the workspace folder and ask Claude for two versions of four bars with the lower parts moving more. Did it find sensible techniques? Did the options open in AllegroScore and sound like what it said? Did it tell you about problems honestly? Note anything confusing in the setup, and roughly how much of your Claude allowance a session used.
 

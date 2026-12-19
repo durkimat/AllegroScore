@@ -5,6 +5,8 @@ const I = (d: string) => <svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 const ICONS = {
   new: I('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 11v6M9 14h6"/>'),
   open: I('<path d="M3 7h6l2 2h10v10H3z"/>'),
+  source: I('<path d="M3 7h6l2 2h10v10H3z"/><path d="M10 14h5M13 12l2 2-2 2"/>'),
+  arrange: I('<path d="M4 6h9M4 12h16M4 18h12"/><path d="M16 4l4 2-4 2"/>'),
   save: I('<path d="M5 3h12l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>'),
   export: I('<path d="M12 3v12M7 8l5-5 5 5M4 15v6h16v-6"/>'),
   print: I('<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>'),
@@ -91,6 +93,7 @@ export function TopBar({ model }: { model: AppModel }) {
   const { doc } = model;
   const [exportOpen, setExportOpen] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
+  const sourceInput = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!exportOpen) return;
@@ -106,6 +109,8 @@ export function TopBar({ model }: { model: AppModel }) {
       <div className="tb-group full-only" role="group" aria-label="Project">
         <Tb id="file-new" icon="new" label="New" title="New score…" onClick={() => model.openDialog('new')} />
         <Tb id="file-open" icon="open" label="Open" title="Open a MusicXML file…" onClick={() => fileInput.current?.click()} />
+        <Tb id="file-open-source" icon="source" label="Source" title="Open a MusicXML file as a locked source to arrange from, in a new tab" onClick={() => sourceInput.current?.click()} />
+        <Tb id="file-arrange" icon="arrange" label="Arrange" title="Write these bars for other instruments, as a new score" onClick={() => model.openDialog('arrange')} />
         <Tb id="file-save" icon="save" label="Save" title="Save the project (keeps passages, style and the decision log)" disabled={!model.exportPolicy.full} onClick={() => model.saveProject()} />
         <div className="tb-menu" ref={menuRef}>
           <button className={`tb${exportOpen ? ' on' : ''}`} data-testid="export-menu" aria-haspopup="menu" aria-expanded={exportOpen} title="Export, share or print" onClick={() => setExportOpen(!exportOpen)}>
@@ -124,6 +129,7 @@ export function TopBar({ model }: { model: AppModel }) {
         </div>
         <Tb id="file-print" icon="print" label="Print" title="Print and parts…" onClick={() => model.openDialog('print')} />
         <Tb id="file-setup" icon="setup" label="Setup" title="Score setup: title, parts, sounds, style…" onClick={() => model.openDialog('setup')} />
+        <input ref={sourceInput} type="file" accept=".musicxml,.xml,.mxl" hidden data-testid="source-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFileAsSource(f); e.target.value = ''; }} />
         <input ref={fileInput} type="file" accept=".musicxml,.xml,.mxl" hidden data-testid="file-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFile(f); e.target.value = ''; }} />
       </div>
       <div className="tb-group full-only" role="group" aria-label="History">

@@ -1,6 +1,7 @@
 import type { Barline, ClefSign, Ending, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature, KeySignature, VoiceRef } from './model';
 import { parseVoiceKey } from './model';
 import { styleInfo } from './knowledge';
+import { PART_PRESETS } from './presets';
 import type { Decision, Passage, PassageRange, PassageStatus } from './passages';
 import { PASSAGE_STATUSES } from './passages';
 import { findPart, locateEvent, measureIndexById, voiceKey } from './model';
@@ -55,6 +56,8 @@ export type Command =
   | { type: 'removePart'; partId: string }
   | { type: 'renamePart'; partId: string; name: string }
   | { type: 'setPartSound'; partId: string; sound: string }
+  /** Gives a part an instrument from the preset table: its sound, its transposition and (when the staves match) its clef. The notes keep sounding as they were. */
+  | { type: 'setPartInstrument'; partId: string; instrument: string; name?: string }
   | { type: 'setTitle'; title: string }
   | { type: 'setStyle'; style: string | null }
   | { type: 'addPassage'; passage: Passage }
@@ -186,6 +189,28 @@ export function applyCommand(score: Score, command: Command): Score {
     case 'setPartSound': {
       findPart(score, command.partId);
       return { ...score, parts: score.parts.map((p) => (p.id === command.partId ? { ...p, sound: command.sound } : p)) };
+    }
+    case 'setPartInstrument': {
+      findPart(score, command.partId);
+      const preset = PART_PRESETS.find((p) => p.key === command.instrument);
+      if (!preset) throw new CommandError(`Unknown instrument '${command.instrument}'`);
+      const name = command.name?.trim();
+      return {
+        ...score,
+        parts: score.parts.map((p) => {
+          if (p.id !== command.partId) return p;
+          const rest: Part = { ...p };
+          delete rest.transpose;
+          return {
+            ...rest,
+            ...(name ? { name } : {}),
+            sound: preset.sound,
+            instrument: preset.key,
+            ...(preset.transpose ? { transpose: preset.transpose } : {}),
+            staves: p.staves.length === preset.clefs.length ? p.staves.map((st, i) => ({ ...st, clef: preset.clefs[i]! })) : p.staves,
+          };
+        }),
+      };
     }
     case 'addPassage': {
       if ((score.passages ?? []).some((p) => p.id === command.passage.id)) throw new CommandError(`Passage '${command.passage.id}' already exists`);

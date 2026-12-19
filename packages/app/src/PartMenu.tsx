@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { SOUNDS, soundOf } from '@allegroscore/core';
+import { PART_PRESETS, SOUNDS, soundOf } from '@allegroscore/core';
 import type { AppModel } from './model';
 
 /** The small panel that opens from a part's name on the score: instrument, volume, mute and solo for that part. */
@@ -24,6 +24,12 @@ export function PartMenu({ model }: { model: AppModel }) {
     <div className="popover part-menu" ref={ref} role="dialog" aria-label={`${part.name} sound`} data-testid="part-menu" style={{ left, top, right: 'auto' }}>
       <h4>{part.name}</h4>
       <label className="field">Instrument
+        <select data-testid="part-menu-instrument" value={part.instrument ?? ''} disabled={model.doc.locked} onChange={(e) => e.target.value && model.setInstrument(part.id, e.target.value)}>
+          {!part.instrument && <option value="">(not chosen)</option>}
+          {PART_PRESETS.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}
+        </select>
+      </label>
+      <label className="field">Sound
         <select data-testid="part-menu-sound" value={soundOf(part)} onChange={(e) => model.setSound(part.id, e.target.value)}>
           {SOUNDS.map((s) => <option key={s.key} value={s.key}>{s.name}</option>)}
         </select>

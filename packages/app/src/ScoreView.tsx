@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { writtenKeyAt } from '@allegroscore/core';
 import { durationTicks, eventTicks, eventsBetween, keyAt, lyricToInput, locateEvent, measureLength, moveStep, parseVoiceKey, pitchAtStaffPosition, pitchToString, resolvePassage, sliceScore, stepPitch, styleInfo } from '@allegroscore/core';
 import type { Score, Selection, StaffRef } from '@allegroscore/core';
 import { DEFAULT_RENDER_OPTIONS, FOCUS_RENDER_OPTIONS } from '@allegroscore/render';
@@ -388,8 +389,10 @@ export function ScoreView({ model }: { model: AppModel }) {
     const ev = cell.events.find((x) => x.start === t.startTicks);
     const cx = ev ? ev.cx : cell.x + cell.w * 0.3;
     const cy = cell.bottomLine - (t.halfSpaces * cell.spacing) / 2;
-    const clef = model.doc.score.parts.find((p) => p.id === t.part)!.staves[t.staff]!.clef;
-    const pitch = pitchAtStaffPosition(clef, t.halfSpaces, keyAt(model.doc.score, t.measure), model.entryAccidental);
+    const entryPart = model.doc.score.parts.find((p) => p.id === t.part)!;
+    const clef = entryPart.staves[t.staff]!.clef;
+    // The ghost shows the pitch as it is written on this staff (a clarinet's staff reads a tone above what sounds).
+    const pitch = pitchAtStaffPosition(clef, t.halfSpaces, writtenKeyAt(model.doc.score, entryPart, t.measure), model.entryAccidental);
     const g = document.createElementNS(NS, 'g');
     g.setAttribute('id', 'ghost-layer');
     g.setAttribute('pointer-events', 'none');
