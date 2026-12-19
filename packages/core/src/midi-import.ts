@@ -1,0 +1,363 @@
+import { durationTicks } from './duration';
+import type { Duration } from './duration';
+import { beatTicksFor, restDurationsFor } from './entry';
+import type { IdGenerator } from './ids';
+import type { ClefSign, KeySignature, Measure, Part, Score, ScoreEvent, TimeSignature } from './model';
+import { voiceKey } from './model';
+import { parseMusicXmlFile } from './musicxml/mxl';
+import type { ImportResult, ImportWarning } from './musicxml/import';
+import type { Pitch } from './pitch';
+import { SOUNDS, soundForProgram } from './sounds';
+
+/**
+ * Reads a Standard MIDI File as a score. MIDI records sounding notes with no spelling, bars, voices or note values, so this makes careful, plain choices
+ * and says what it did: notes are snapped to a grid (16ths by default), spelled from the key signature, grouped into chords, spread over up to four voices where
+ * they overlap, and a line that spans both sides of middle C with chords goes on a treble and bass staff. Triplets and other free timing are rounded to the grid.
+ * Drum tracks (channel 10) are left out. The result is a starting point to tidy, not a finished score.
+ */
+
+export class MidiImportError extends Error {}
+
+export interface MidiImportOptions {
+  /** The shortest note value kept (default 16th). */
+  grid?: 'eighth' | '16th' | '32nd';
+  title?: string;
+}
+export interface MidiImportResult {
+  score: Score;
+  warnings: string[];
+}
+
+interface RawEvent {
+  tick: number;
+  kind: 'on' | 'off' | 'program' | 'tempo' | 'time' | 'key' | 'name' | 'other';
+  channel?: number;
+  a?: number;
+  b?: number;
+  text?: string;
+}
+
+const MAX_BYTES = 8 * 1024 * 1024;
+const MAX_BARS = 2000;
+const MAX_VOICES = 4;
+
+function readSmf(bytes: Uint8Array): { division: number; tracks: RawEvent[][] } {
+  if (bytes.length > MAX_BYTES) throw new MidiImportError('That MIDI file is too large to import');
+  let p = 0;
+  const need = (n: number) => { if (p + n > bytes.length) throw new MidiImportError('The MIDI file is cut short or damaged'); };
+  const u8 = () => { need(1); return bytes[p++]!; };
+  const u16 = () => (u8() << 8) | u8();
+  const u32 = () => ((u8() << 24) | (u8() << 16) | (u8() << 8) | u8()) >>> 0;
+  const str = (n: number) => { need(n); const s = String.fromCharCode(...bytes.subarray(p, p + n)); p += n; return s; };
+  const vl = () => { let v = 0; for (let i = 0; i < 4; i++) { const b = u8(); v = (v << 7) | (b & 0x7f); if (!(b & 0x80)) return v; } throw new MidiImportError('The MIDI file has a damaged time value'); };
+  if (str(4) !== 'MThd') throw new MidiImportError('This is not a MIDI file (no MThd header)');
+  const headerLen = u32();
+  const format = u16();
+  const ntracks = u16();
+  const division = u16();
+  p += Math.max(0, headerLen - 6);
+  if (format > 2) throw new MidiImportError(`MIDI format ${format} is not supported`);
+  if (division & 0x8000) throw new MidiImportError('MIDI files timed in frames (SMPTE) are not supported');
+  if (division === 0) throw new MidiImportError('The MIDI file has no time resolution');
+  const tracks: RawEvent[][] = [];
+  for (let t = 0; t < ntracks && p < bytes.length; t++) {
+    const id = str(4);
+    const len = u32();
+    if (id !== 'MTrk') { need(len); p += len; t--; continue; }
+    need(len);
+    const end = p + len;
+    const events: RawEvent[] = [];
+    let tick = 0;
+    let running = 0;
+    while (p < end) {
+      tick += vl();
+      let status = u8();
+      if (status < 0x80) { p--; status = running; if (!status) throw new MidiImportError('The MIDI file has data with no status byte'); } else if (status < 0xf0) running = status;
+      if (status === 0xff) {
+        const type = u8();
+        const l = vl();
+        need(l);
+        const data = bytes.subarray(p, p + l);
+        p += l;
+        if (type === 0x51 && l === 3) events.push({ tick, kind: 'tempo', a: (data[0]! << 16) | (data[1]! << 8) | data[2]! });
+        else if (type === 0x58 && l >= 2) events.push({ tick, kind: 'time', a: data[0]!, b: 2 ** data[1]! });
+        else if (type === 0x59 && l >= 2) events.push({ tick, kind: 'key', a: (data[0]! << 24) >> 24, b: data[1]! });
+        else if (type === 0x03) events.push({ tick, kind: 'name', text: String.fromCharCode(...data).replace(/\0/g, '').trim() });
+        else if (type === 0x2f) break;
+      } else if (status === 0xf0 || status === 0xf7) {
+        const l = vl();
+        need(l);
+        p += l;
+      } else {
+        const hi = status & 0xf0;
+        const channel = status & 0x0f;
+        const n = hi === 0xc0 || hi === 0xd0 ? 1 : 2;
+        const d1 = u8();
+        const d2 = n === 2 ? u8() : 0;
+        if (hi === 0x90) events.push(d2 === 0 ? { tick, kind: 'off', channel, a: d1 } : { tick, kind: 'on', channel, a: d1, b: d2 });
+        else if (hi === 0x80) events.push({ tick, kind: 'off', channel, a: d1 });
+        else if (hi === 0xc0) events.push({ tick, kind: 'program', channel, a: d1 });
+      }
+    }
+    p = end;
+    tracks.push(events);
+  }
+  if (tracks.length === 0) throw new MidiImportError('The MIDI file has no tracks');
+  return { division, tracks };
+}
+
+const SHARP_NAMES: [Pitch['step'], number][] = [['C', 0], ['C', 1], ['D', 0], ['D', 1], ['E', 0], ['F', 0], ['F', 1], ['G', 0], ['G', 1], ['A', 0], ['A', 1], ['B', 0]];
+const FLAT_NAMES: [Pitch['step'], number][] = [['C', 0], ['D', -1], ['D', 0], ['E', -1], ['E', 0], ['F', 0], ['G', -1], ['G', 0], ['A', -1], ['A', 0], ['B', -1], ['B', 0]];
+
+/** A MIDI note number spelled for a key: sharps in sharp keys, flats in flat keys. */
+export function spellMidi(midi: number, fifths: number): Pitch {
+  const [step, alter] = (fifths >= 0 ? SHARP_NAMES : FLAT_NAMES)[((midi % 12) + 12) % 12]!;
+  return { step, alter, octave: Math.floor((midi - alter) / 12) - 1 };
+}
+
+interface Note { start: number; end: number; midi: number }
+interface Chord { start: number; end: number; midis: number[] }
+interface Bar { start: number; len: number; time: TimeSignature }
+
+export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiImportOptions = {}): MidiImportResult {
+  const { division, tracks } = readSmf(bytes);
+  const warnings: string[] = [];
+  const unit = 960 / division;
+  const toScore = (t: number) => Math.round(t * unit);
+  const grid = options.grid === 'eighth' ? 480 : options.grid === '32nd' ? 120 : 240;
+  const snap = (t: number) => Math.round(t / grid) * grid;
+
+  // Lines: one per track and channel that plays notes.
+  interface Line { name: string; program: number; channel: number; notes: Note[]; trackName: string }
+  const lines: Line[] = [];
+  const tempos: { tick: number; bpm: number }[] = [];
+  const timeSigs: { tick: number; time: TimeSignature }[] = [];
+  const keySigs: { tick: number; key: KeySignature }[] = [];
+  let firstName = '';
+  let drumNotes = 0;
+  let unsupportedTime = false;
+  tracks.forEach((events, ti) => {
+    const byChannel = new Map<number, Line>();
+    const open = new Map<string, { start: number; line: Line }[]>();
+    const programs = new Map<number, number>();
+    let trackName = '';
+    let last = 0;
+    for (const e of [...events].sort((x, y) => x.tick - y.tick)) {
+      last = Math.max(last, e.tick);
+      if (e.kind === 'name') { trackName ||= e.text ?? ''; firstName ||= ti === 0 ? e.text ?? '' : ''; }
+      else if (e.kind === 'tempo') tempos.push({ tick: toScore(e.tick), bpm: 60_000_000 / e.a! });
+      else if (e.kind === 'time') {
+        if ([1, 2, 4, 8, 16, 32].includes(e.b!) && e.a! >= 1 && e.a! <= 32) timeSigs.push({ tick: toScore(e.tick), time: { beats: e.a!, beatType: e.b! } });
+        else unsupportedTime = true;
+      } else if (e.kind === 'key') keySigs.push({ tick: toScore(e.tick), key: { fifths: Math.max(-7, Math.min(7, e.a!)), mode: e.b === 1 ? 'minor' : 'major' } });
+      else if (e.kind === 'program') programs.set(e.channel!, e.a!);
+      else if (e.kind === 'on') {
+        if (e.channel === 9) { drumNotes++; continue; }
+        let line = byChannel.get(e.channel!);
+        if (!line) {
+          line = { name: '', program: programs.get(e.channel!) ?? 0, channel: e.channel!, notes: [], trackName };
+          byChannel.set(e.channel!, line);
+          lines.push(line);
+        }
+        const k = `${e.channel}:${e.a}`;
+        if (!open.has(k)) open.set(k, []);
+        open.get(k)!.push({ start: e.tick, line });
+      } else if (e.kind === 'off' && e.channel !== 9) {
+        const stack = open.get(`${e.channel}:${e.a}`);
+        const on = stack?.shift();
+        if (on) on.line.notes.push({ start: toScore(on.start), end: toScore(e.tick), midi: e.a! });
+      }
+    }
+    for (const [k, stack] of open) for (const on of stack) on.line.notes.push({ start: toScore(on.start), end: toScore(last), midi: Number(k.split(':')[1]) });
+    for (const l of byChannel.values()) l.trackName = trackName;
+  });
+  if (unsupportedTime) warnings.push('A time signature that cannot be written (such as 5/16) was ignored.');
+  if (drumNotes > 0) warnings.push(`Drum notes on channel 10 (${drumNotes}) were left out: there is no percussion staff yet.`);
+  const playing = lines.filter((l) => l.notes.length > 0);
+  if (playing.length === 0) throw new MidiImportError('The MIDI file has no notes to import');
+
+  // Snap every note to the grid.
+  let moved = 0;
+  let total = 0;
+  for (const l of playing) {
+    l.notes = l.notes.map((n) => {
+      const s = snap(n.start);
+      let e = snap(n.end);
+      if (e <= s) e = s + grid;
+      total++;
+      if (Math.abs(n.start - s) > grid / 4) moved++;
+      return { start: s, end: e, midi: n.midi };
+    });
+  }
+  if (total > 0 && moved / total > 0.1) warnings.push(`${Math.round((moved / total) * 100)}% of the notes were not close to the ${grid === 480 ? 'eighth' : grid === 120 ? '32nd' : '16th'}-note grid and were moved onto it (played-in or triplet timing is rounded). Try a finer grid if rhythms look wrong.`);
+
+  // Bars.
+  const endAll = Math.max(...playing.flatMap((l) => l.notes.map((n) => n.end)));
+  const sigs = [...timeSigs].sort((a, b) => a.tick - b.tick);
+  const bars: Bar[] = [];
+  let time: TimeSignature = sigs.find((s) => s.tick === 0)?.time ?? { beats: 4, beatType: 4 };
+  if (sigs.length > 0 && sigs[0]!.tick > 0) time = sigs[0]!.tick <= 0 ? sigs[0]!.time : time;
+  let at = 0;
+  let si = sigs.findIndex((s) => s.tick > 0);
+  if (si < 0) si = sigs.length;
+  while (at < endAll) {
+    while (si < sigs.length && sigs[si]!.tick <= at) { time = sigs[si]!.time; si++; }
+    const len = (3840 * time.beats) / time.beatType;
+    bars.push({ start: at, len, time });
+    at += len;
+    if (bars.length > MAX_BARS) throw new MidiImportError(`The piece is longer than ${MAX_BARS} bars, which is more than can be imported`);
+  }
+  const barIndex = (tick: number) => {
+    let lo = 0;
+    let hi = bars.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (bars[mid]!.start <= tick) lo = mid; else hi = mid - 1; }
+    return lo;
+  };
+
+  const first = bars[0]!;
+  const measures: Measure[] = bars.map((b, i) => {
+    const m: Measure = { id: nextId('measure'), voices: {} };
+    if (i === 0 || b.time !== bars[i - 1]!.time && (b.time.beats !== bars[i - 1]!.time.beats || b.time.beatType !== bars[i - 1]!.time.beatType)) m.time = b.time;
+    return m;
+  });
+  measures[0]!.time = first.time;
+  const keys = [...keySigs].sort((a, b) => a.tick - b.tick);
+  let startKey: KeySignature = keys.find((k) => k.tick === 0)?.key ?? { fifths: 0, mode: 'major' };
+  if (keys.length === 0) warnings.push('The file has no key signature, so C major was assumed and notes are spelled with sharps.');
+  measures[0]!.key = startKey;
+  let currentKey = startKey;
+  const keyByBar: KeySignature[] = bars.map(() => startKey);
+  for (const k of keys) {
+    if (k.tick === 0) continue;
+    const bi = barIndex(k.tick);
+    const when = bars[bi]!.start === k.tick ? bi : bi + 1;
+    if (when < bars.length) {
+      for (let j = when; j < bars.length; j++) keyByBar[j] = k.key;
+      if (k.key.fifths !== currentKey.fifths || k.key.mode !== currentKey.mode) { measures[when]!.key = k.key; currentKey = k.key; }
+    }
+  }
+  startKey = measures[0]!.key!;
+  const tempoSorted = [...tempos].sort((a, b) => a.tick - b.tick);
+  let lastBpm = 0;
+  let tempoMidBar = false;
+  for (const t of tempoSorted) {
+    const bi = barIndex(t.tick);
+    if (bars[bi]!.start !== t.tick && t.tick > 0) tempoMidBar = true;
+    const bpm = Math.max(20, Math.min(300, Math.round(t.bpm)));
+    if (bpm !== lastBpm && (bars[bi]!.start === t.tick || t.tick === 0 || bi === 0 || !measures[bi]!.tempo)) {
+      measures[bi]!.tempo = { bpm, beatUnit: 'quarter' };
+      lastBpm = bpm;
+    }
+  }
+  if (tempoMidBar) warnings.push('A tempo change that falls inside a bar was moved to the start of that bar.');
+
+  // Parts.
+  const parts: Part[] = [];
+  const usedNames = new Map<string, number>();
+  playing.forEach((line, li) => {
+    const sound = soundForProgram(line.program + 1) ?? 'piano';
+    const soundName = SOUNDS.find((s) => s.key === sound)?.name ?? 'Piano';
+    let name = line.trackName || soundName;
+    const count = (usedNames.get(name) ?? 0) + 1;
+    usedNames.set(name, count);
+    if (count > 1) name = `${name} ${count}`;
+    const id = `P${li + 1}`;
+
+    // Chords: notes that start and end together.
+    const byKey = new Map<string, Chord>();
+    for (const n of line.notes) {
+      const k = `${n.start}:${n.end}`;
+      const c = byKey.get(k) ?? { start: n.start, end: n.end, midis: [] };
+      if (!c.midis.includes(n.midi)) c.midis.push(n.midi);
+      byKey.set(k, c);
+    }
+    const chords = [...byKey.values()].map((c) => ({ ...c, midis: c.midis.sort((a, b) => a - b) }));
+    // One staff, or a treble and a bass staff when the line sits on both sides of middle C and has chords.
+    const all = line.notes.map((n) => n.midi).sort((a, b) => a - b);
+    const below = all.filter((m) => m < 60).length;
+    const above = all.length - below;
+    const hasChords = chords.some((c) => c.midis.length > 1) || chords.some((c, i) => chords.some((d, j) => i !== j && d.start < c.end && c.start < d.end));
+    const twoStaves = hasChords && below >= all.length * 0.2 && above >= all.length * 0.2 && all[all.length - 1]! - all[0]! > 24;
+    const median = all[Math.floor(all.length / 2)]!;
+    const clefs: ClefSign[] = twoStaves ? ['treble', 'bass'] : [median < 55 ? 'bass' : 'treble'];
+    parts.push({ id, name, sound, staves: clefs.map((clef, i) => ({ id: `${id}.${i}`, clef })) });
+
+    const staffChords: Chord[][] = twoStaves ? [[], []] : [[]];
+    for (const c of chords) {
+      if (!twoStaves) { staffChords[0]!.push(c); continue; }
+      const hi = c.midis.filter((m) => m >= 60);
+      const lo = c.midis.filter((m) => m < 60);
+      if (hi.length) staffChords[0]!.push({ ...c, midis: hi });
+      if (lo.length) staffChords[1]!.push({ ...c, midis: lo });
+    }
+    let dropped = 0;
+    staffChords.forEach((list, staff) => {
+      list.sort((a, b) => a.start - b.start || b.end - a.end);
+      const voices: Chord[][] = [];
+      const ends: number[] = [];
+      for (const c of list) {
+        let v = ends.findIndex((e) => e <= c.start);
+        if (v < 0 && voices.length < MAX_VOICES) { v = voices.length; voices.push([]); ends.push(0); }
+        if (v < 0) { dropped += c.midis.length; continue; }
+        voices[v]!.push(c);
+        ends[v] = c.end;
+      }
+      voices.forEach((vc, vi) => {
+        const key = voiceKey({ part: id, staff, voice: vi + 1 });
+        const put = (from: number, to: number, midis: number[] | null) => {
+          let pos = from;
+          while (pos < to) {
+            const b = barIndex(pos);
+            const bar = bars[b]!;
+            const segEnd = Math.min(to, bar.start + bar.len);
+            const pieces: Duration[] = restDurationsFor(segEnd - pos, pos - bar.start, beatTicksFor(bar.time), bar.len);
+            let cursor = pos;
+            for (const d of pieces) {
+              cursor += durationTicks(d);
+              const last = cursor >= to;
+              const ev: ScoreEvent = midis
+                ? { id: nextId('note'), duration: d, pitches: midis.map((m) => spellMidi(m, keyByBar[b]!.fifths)), tieToNext: !last, lyrics: {} }
+                : { id: nextId('rest'), duration: d, pitches: [], tieToNext: false, lyrics: {} };
+              (measures[b]!.voices[key] ??= []).push(ev);
+            }
+            pos = segEnd;
+          }
+        };
+        const gap = (from: number, to: number) => {
+          if (to <= from) return;
+          const bf = barIndex(from);
+          const bt = barIndex(to);
+          if (bf === bt) { put(from, to, null); return; }
+          if (from > bars[bf]!.start) put(from, bars[bf]!.start + bars[bf]!.len, null);
+          if (to > bars[bt]!.start) put(bars[bt]!.start, to, null);
+        };
+        let pos = 0;
+        for (const c of vc) {
+          gap(pos, c.start);
+          put(c.start, c.end, c.midis);
+          pos = c.end;
+        }
+        const lastBar = bars[barIndex(Math.max(0, pos - 1))]!;
+        const barEnd = lastBar.start + lastBar.len;
+        if (pos < barEnd) put(pos, barEnd, null);
+      });
+    });
+    if (dropped > 0) warnings.push(`${name}: ${dropped} note${dropped === 1 ? '' : 's'} overlapped more than four voices allow and ${dropped === 1 ? 'was' : 'were'} left out.`);
+    if (twoStaves) warnings.push(`${name}: split over a treble and a bass staff at middle C.`);
+  });
+
+  const title = options.title ?? (firstName || 'Imported MIDI');
+  warnings.push('MIDI holds no note spelling, voices or bar structure: check the spelling, the voices and the bars before relying on this score.');
+  return { score: { id: nextId('part'), title, parts, measures }, warnings };
+}
+
+export const isMidiFile = (b: Uint8Array): boolean => b.length >= 4 && b[0] === 0x4d && b[1] === 0x54 && b[2] === 0x68 && b[3] === 0x64;
+
+/** Opens a MusicXML (.musicxml, .xml, .mxl) or MIDI (.mid, .midi) file, whichever the bytes are. */
+export function parseScoreFile(input: string | Uint8Array, nextId: IdGenerator, options: MidiImportOptions = {}): ImportResult {
+  if (typeof input !== 'string' && isMidiFile(input)) {
+    const r = parseMidi(input, nextId, options);
+    return { score: r.score, warnings: r.warnings.map((message): ImportWarning => ({ code: 'midi', message })) };
+  }
+  return parseMusicXmlFile(input, nextId);
+}

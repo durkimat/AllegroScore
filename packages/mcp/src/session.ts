@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve, sep } from 'node:path';
-import { applyCommand, createScore, createSequentialIds, parseMusicXmlFile, writeMusicXml, PART_PRESETS, textToKey, uniquePartId } from '@allegroscore/core';
+import { applyCommand, createScore, createSequentialIds, parseScoreFile, writeMusicXml, PART_PRESETS, textToKey, uniquePartId } from '@allegroscore/core';
 import type { Part, Score } from '@allegroscore/core';
 
 /** One score being worked on, its undo history and the options (previews) not yet taken: the state a tool conversation shares. */
@@ -17,7 +17,7 @@ export interface Preview {
 const MAX_HISTORY = 50;
 const MAX_PREVIEWS = 20;
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
-const SCORE_FILES = new Set(['.musicxml', '.xml', '.mxl']);
+const SCORE_FILES = new Set(['.musicxml', '.xml', '.mxl', '.mid', '.midi']);
 
 export class Session {
   score: Score | undefined;
@@ -49,7 +49,7 @@ export class Session {
     if (!name || name.includes('\0')) throw new Error('A file name is needed.');
     const full = resolve(this.workspace, name);
     if (full !== this.workspace && !full.startsWith(this.workspace + sep)) throw new Error(`"${name}" is outside the workspace (${this.workspace}); give a name relative to it.`);
-    if (kind === 'score' && !SCORE_FILES.has(extname(full).toLowerCase())) throw new Error(`"${basename(full)}" is not a MusicXML file (.musicxml, .xml or .mxl).`);
+    if (kind === 'score' && !SCORE_FILES.has(extname(full).toLowerCase())) throw new Error(`"${basename(full)}" is not a score file (.musicxml, .xml, .mxl, .mid or .midi).`);
     // a shortcut (symbolic link) inside the workspace must not lead out of it: judge the real location of the nearest part that exists
     let real = full;
     while (!existsSync(real) && real !== dirname(real)) real = dirname(real);
@@ -80,7 +80,7 @@ export class Session {
     const full = this.path(name, 'score');
     if (!existsSync(full)) throw new Error(`There is no file "${name}" in the workspace. list_workspace shows what is there.`);
     if (statSync(full).size > MAX_FILE_BYTES) throw new Error(`"${name}" is larger than ${MAX_FILE_BYTES / 1024 / 1024} MB.`);
-    const r = parseMusicXmlFile(new Uint8Array(readFileSync(full)), createSequentialIds(1));
+    const r = parseScoreFile(new Uint8Array(readFileSync(full)), createSequentialIds(1));
     this.replace(r.score);
     this.file = name;
     return { score: r.score, warnings: r.warnings.map((w) => `${w.code}${w.measure ? ` (bar ${w.measure})` : ''}: ${w.message}`) };

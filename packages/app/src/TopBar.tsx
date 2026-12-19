@@ -108,8 +108,8 @@ export function TopBar({ model }: { model: AppModel }) {
       <button className="title btn-link" title="Score setup" onClick={() => model.openDialog('setup')} data-testid="score-title">{doc.score.title}</button>
       <div className="tb-group full-only" role="group" aria-label="Project">
         <Tb id="file-new" icon="new" label="New" title="New score…" onClick={() => model.openDialog('new')} />
-        <Tb id="file-open" icon="open" label="Open" title="Open a MusicXML file…" onClick={() => fileInput.current?.click()} />
-        <Tb id="file-open-source" icon="source" label="Source" title="Open a MusicXML file as a locked source to arrange from, in a new tab" onClick={() => sourceInput.current?.click()} />
+        <Tb id="file-open" icon="open" label="Open" title="Open a MusicXML or MIDI file…" onClick={() => fileInput.current?.click()} />
+        <Tb id="file-open-source" icon="source" label="Source" title="Open a MusicXML or MIDI file as a locked source to arrange from, in a new tab" onClick={() => sourceInput.current?.click()} />
         <Tb id="file-arrange" icon="arrange" label="Arrange" title="Write these bars for other instruments, as a new score" onClick={() => model.openDialog('arrange')} />
         <Tb id="file-save" icon="save" label="Save" title="Save the project (keeps passages, style and the decision log)" disabled={!model.exportPolicy.full} onClick={() => model.saveProject()} />
         <div className="tb-menu" ref={menuRef}>
@@ -129,8 +129,8 @@ export function TopBar({ model }: { model: AppModel }) {
         </div>
         <Tb id="file-print" icon="print" label="Print" title="Print and parts…" onClick={() => model.openDialog('print')} />
         <Tb id="file-setup" icon="setup" label="Setup" title="Score setup: title, parts, sounds, style…" onClick={() => model.openDialog('setup')} />
-        <input ref={sourceInput} type="file" accept=".musicxml,.xml,.mxl" hidden data-testid="source-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFileAsSource(f); e.target.value = ''; }} />
-        <input ref={fileInput} type="file" accept=".musicxml,.xml,.mxl" hidden data-testid="file-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFile(f); e.target.value = ''; }} />
+        <input ref={sourceInput} type="file" accept=".musicxml,.xml,.mxl,.mid,.midi" hidden data-testid="source-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFileAsSource(f); e.target.value = ''; }} />
+        <input ref={fileInput} type="file" accept=".musicxml,.xml,.mxl,.mid,.midi" hidden data-testid="file-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFile(f); e.target.value = ''; }} />
       </div>
       <div className="tb-group full-only" role="group" aria-label="History">
         <button className="tb" disabled={!doc.canUndo} title={doc.undoLabel ? `Undo: ${doc.undoLabel}` : 'Undo'} onClick={() => model.undo()} data-testid="undo">{ICONS.undo}<span className="lb lb-wide">Undo</span></button>

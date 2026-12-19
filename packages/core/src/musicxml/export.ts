@@ -115,7 +115,7 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
       if (measure.rehearsal && part === score.parts[0]) {
         out.push(`<direction placement="above"><direction-type><rehearsal>${escapeXml(measure.rehearsal)}</rehearsal></direction-type></direction>`);
       }
-      if (measure.tempo) {
+      if (measure.tempo && part === score.parts[0]) {
         const words = measure.tempo.text ? `<direction-type><words>${escapeXml(measure.tempo.text)}</words></direction-type>` : '';
         out.push(`<direction placement="above">${words}<direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${measure.tempo.bpm}</per-minute></metronome></direction-type><sound tempo="${measure.tempo.bpm}"/></direction>`);
       }

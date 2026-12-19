@@ -8,12 +8,18 @@
 - **MusicXML from MuseScore** is read the same way: a part's `<transpose>` (including `<octave-change>`) makes it a transposing part, its notes are converted to concert pitch, and, if the first part is transposing, the global key is converted too.
 - The part menu (click a part's name) has an **Instrument** list. Changing it sets the sound, the transposition and the clef; the music keeps sounding as it was.
 
+## MIDI files
+
+- **Export** (Export menu > MIDI): a format-1 file with a conductor track (title, tempo, time and key signatures) and one track per part, repeats played out. It is always sounding pitch, so transposing instruments need no special handling. Muted parts are left out.
+- **Import** (Open or Source, `.mid` / `.midi`; the assistant's `open_score` reads them too): one part per track and channel that plays notes, named from the track name, with the sound taken from the General MIDI program. Notes are snapped to a **16th-note grid**, spelled with sharps or flats from the file's key signature (C major, sharps, when there is none), grouped into chords, spread over up to four voices where they overlap, and tied across barlines. A line that spans both sides of middle C and has chords (a piano part) goes on a treble and a bass staff. Time and key signatures and tempo changes are kept (changes inside a bar move to the bar start). Drums (channel 10) are left out.
+- The import dialog lists what was done. **MIDI carries no spelling, voices or bar structure, so treat the result as a draft to tidy.** Triplets and played-in rubato are rounded to the grid; the importer says so when more than a tenth of the notes were moved. There is no grid choice in the app yet (the function supports eighth and 32nd).
+- Not read: lyrics, dynamics from velocities, pedal, pitch bend, files timed in SMPTE frames, files over 8 MB or longer than 2000 bars.
+
 ## Not done yet (in order of what I would do next)
 
-1. MIDI file import and export (you asked for this soon; export exists in the app already, import does not).
-2. Showing the source to Prof and to Claude while writing into a target (and multi-score tools in the assistant link).
-3. Choir recipes: instrumental to choir (lyrics or vocalise, SATB layout), pop/lead sheet to choir.
-4. Orchestration technique entries in the library, with real sources.
+1. Showing the source to Prof and to Claude while writing into a target (and multi-score tools in the assistant link).
+2. Choir recipes: instrumental to choir (lyrics or vocalise, SATB layout), pop/lead sheet to choir.
+3. Orchestration technique entries in the library, with real sources.
 
 ## Honest limits
 

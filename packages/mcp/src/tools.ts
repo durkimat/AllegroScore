@@ -170,7 +170,7 @@ export function registerTools(server: McpServer, session: Session, bridge: Bridg
 
   server.registerTool('open_score', {
     title: 'Open a score from the workspace',
-    description: 'Opens a MusicXML file (.musicxml, .xml or .mxl) from the workspace as the working score. Replaces any score already open (save first if needed). Returns its parts, key, time and any import warnings.',
+    description: 'Opens a MusicXML file (.musicxml, .xml or .mxl) or a MIDI file (.mid, .midi; notes are snapped to a 16th-note grid and spelled from the key, so check the result) from the workspace as the working score. Replaces any score already open (save first if needed). Returns its parts, key, time and any import warnings.',
     inputSchema: { file: z.string().describe('File name in the workspace, such as "greensleeves.musicxml".') },
     annotations: WRITE,
   }, guard(({ file }) => {

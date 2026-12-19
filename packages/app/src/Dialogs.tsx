@@ -301,7 +301,7 @@ function ImportDialog({ model }: { model: AppModel }) {
   const close = () => model.openDialog(null);
   return (
     <Modal title={`Opened ${r?.file ?? 'file'}`} onClose={close} onOk={close} okLabel="OK">
-      <p>Some things in this file are not supported yet and were left out:</p>
+      <p>Things to know about this file:</p>
       <ul className="warnings" data-testid="import-warnings">
         {(r?.warnings ?? []).map((w, i) => <li key={i}>{w.message}{w.part ? ` (${w.part}${w.measure ? `, bar ${w.measure}` : ''})` : ''}</li>)}
       </ul>

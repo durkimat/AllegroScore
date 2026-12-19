@@ -17,6 +17,7 @@ export * from './clipboard';
 export * from './transpose';
 export * from './written';
 export * from './arrange';
+export * from './midi-import';
 export * from './presets';
 export * from './sounds';
 export * from './rules';
