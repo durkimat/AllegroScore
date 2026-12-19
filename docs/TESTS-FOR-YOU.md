@@ -6,6 +6,9 @@ How to get the latest build: restart the docker stack (it rebuilds from the proj
 
 ## Open
 
+### Claude (or another assistant) working on your scores
+- [ ] Follow `docs/MCP.md` to connect Claude Desktop (or Claude Code). Then try: export a score from AllegroScore into the workspace folder and ask Claude for two versions of four bars with the lower parts moving more. Did it find sensible techniques? Did the options open in AllegroScore and sound like what it said? Did it tell you about problems honestly? Note anything confusing in the setup, and roughly how much of your Claude allowance a session used.
+
 ### The composing pilot
 - [x] **Rate the pilot pieces** (done 2026-11-26; results in `docs/PROF-PILOT-PLAN.md`).
 - [ ] **If you can, share your Greensleeves example with a second flowing melody** (a score, or a recording or MIDI). It would show what you mean by free-flowing. It would be used to understand the techniques, not copied.

@@ -1,0 +1,167 @@
+import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { LIBRARY } from '@allegroscore/techniques';
+import { Session, createServer } from './index';
+
+let dir: string;
+let client: Client;
+beforeEach(async () => {
+  dir = mkdtempSync(join(tmpdir(), 'allegro-mcp-'));
+  const { server } = createServer(new Session(dir));
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  client = new Client({ name: 'test', version: '1' });
+  await Promise.all([server.connect(a), client.connect(b)]);
+});
+afterEach(() => rmSync(dir, { recursive: true, force: true }));
+
+async function call(name: string, args: Record<string, unknown> = {}) {
+  const r = (await client.callTool({ name, arguments: args })) as { content: { type: string; text: string }[]; isError?: boolean };
+  return { text: r.content.map((c) => c.text).join('\n'), error: r.isError === true };
+}
+
+const SATB = ['soprano', 'alto', 'tenor', 'bass'];
+const TUNE = '#allegro 0.2\nm1\nS: C5q D5q E5q C5q\nm2\nS: E5q F5q G5h\nm3\nS: G5q E5q D5q B4q\nm4\nS: C5w';
+const lower = (bars: string[]) => `#allegro 0.2\n${bars.map((b, i) => `m${i + 1}\n${b}`).join('\n')}`;
+
+describe('the tool server', () => {
+  it('offers the tools and resources, and tells a client how to work', async () => {
+    const tools = (await client.listTools()).tools.map((t) => t.name);
+    expect(tools).toEqual(expect.arrayContaining(['search_techniques', 'get_technique', 'open_score', 'analyse', 'check_rules', 'apply_notation', 'commit_preview', 'save_score', 'tidy_voice_leading', 'harmonise']));
+    expect((await client.listTools()).tools.find((t) => t.name === 'apply_notation')?.description).toContain('WITHOUT changing the score');
+    expect((await client.listResources()).resources.map((r) => r.uri)).toEqual(expect.arrayContaining(['allegro://notation-guide', 'allegro://catalogue']));
+    expect(client.getInstructions()).toContain('trust the notes over them');
+    const guide = await client.readResource({ uri: 'allegro://notation-guide' });
+    expect(JSON.stringify(guide.contents)).toContain('EVERY voice line in a bar must add up');
+  });
+
+  it('reads the library: search, categories, full entries, and honest status', async () => {
+    const search = await call('search_techniques', { query: 'suspension that resolves down by step' });
+    expect(search.text).toContain('suspension');
+    expect(search.text).toMatch(/\[(draft|reviewed|approved)/);
+    const cats = await call('list_techniques');
+    expect(cats.text).toContain('harmony:');
+    expect((await call('list_techniques', { category: 'form' })).text.split('\n').length).toBeGreaterThan(5);
+    expect((await call('list_techniques', { category: 'nonsense' })).error).toBe(true);
+    const entry = await call('get_technique', { id: LIBRARY.find((t) => t.sources.some((s) => s.kind !== 'original'))!.id });
+    expect(entry.text).toContain('Status: draft');
+    expect(entry.text).toContain('Outside sources:');
+    expect(entry.text).toContain('How: 1.');
+    const missing = await call('get_technique', { id: 'suspension.43' });
+    expect(missing.error).toBe(true);
+    expect(missing.text).toContain('Did you mean');
+    expect(JSON.stringify(await client.readResource({ uri: 'allegro://technique/suspension.4-3' }))).toContain('suspension');
+  });
+
+  it('works through a whole piece: new score, preview, problems, commit, save, reopen', async () => {
+    expect((await call('get_score_info')).error).toBe(true); // nothing open yet, and it says what to do
+    const made = await call('new_score', { parts: [...SATB], bars: 4, key: 'C major', title: 'Test tune' });
+    expect(made.text).toContain('4 bars');
+    expect(made.text).toContain('S = Soprano');
+    // the tune goes in and is taken at once
+    const tune = await call('apply_notation', { notation: TUNE, commit: true, parts: ['S'] });
+    expect(tune.error).toBe(false);
+    expect(tune.text).toContain('Committed');
+    // a bass that runs in parallel fifths below the tune is reported, and nothing changes until it is committed
+    const bad = await call('apply_notation', { notation: lower(['B: F3q G3q A3q F3q', 'B: A3q B3q C4h']), parts: ['B'] });
+    expect(bad.error).toBe(false);
+    expect(bad.text).toMatch(/Problems this adds: [1-9]\d* errors/);
+    expect(bad.text).toContain('parallel fifths');
+    const id = /Preview (p\d+)/.exec(bad.text)![1]!;
+    expect((await call('get_notation', { from_bar: 1, to_bar: 1, parts: ['B'] })).text).not.toContain('F3q'); // still the old score
+    // a good option is saved as a file without being taken
+    const good = await call('apply_notation', { notation: lower(['A: G4h G4h\nT: E4h E4h\nB: C3h C3h', 'A: G4h B4h\nT: C4h D4h\nB: C3h G2h']), parts: ['A', 'T', 'B'] });
+    expect(good.text).toContain('Problems this adds: 0 errors');
+    const goodId = /Preview (p\d+)/.exec(good.text)![1]!;
+    const saved = await call('save_score', { file: 'option-a.musicxml', preview_id: goodId });
+    expect(saved.text).toContain('not yet part of the score');
+    expect(existsSync(join(dir, 'option-a.musicxml'))).toBe(true);
+    expect((await call('save_score', { file: 'option-a.musicxml', preview_id: goodId })).text).toContain('already exists');
+    expect((await call('save_score', { file: 'option-a.musicxml', preview_id: goodId, overwrite: true })).error).toBe(false);
+    // taking the good one makes the other stale
+    expect((await call('commit_preview', { preview_id: goodId })).error).toBe(false);
+    const stale = await call('commit_preview', { preview_id: id });
+    expect(stale.error).toBe(true);
+    expect(stale.text).toContain('no longer fits');
+    // undo, then midi and notation exports
+    expect((await call('undo')).text).toContain('Undid 1 change');
+    expect((await call('save_score', { file: 'tune.mid' })).text).toContain('midi');
+    expect(readFileSync(join(dir, 'tune.mid')).subarray(0, 4).toString('latin1')).toBe('MThd');
+    expect((await call('save_score', { file: 'tune.txt' })).text).toContain('notation');
+    // reopen what was saved
+    const reopened = await call('open_score', { file: 'option-a.musicxml' });
+    expect(reopened.text).toContain('4 bars');
+    expect((await call('list_workspace')).text).toContain('option-a.musicxml');
+    expect(existsSync(join(dir, '_autosave.musicxml'))).toBe(true);
+  });
+
+  it('says exactly what is wrong with notation, completes a short bar, and refuses bars it may not change', async () => {
+    await call('new_score', { parts: ['soprano'], bars: 4 });
+    const long = await call('apply_notation', { notation: '#allegro 0.2\nm1\nS: C5q D5q E5q F5q G5q' });
+    expect(long.error).toBe(true);
+    expect(long.text).toContain('Not applied');
+    expect(long.text).toContain('Running total');
+    expect(long.text).toContain('The score has not changed');
+    expect(long.text).toContain('Staff labels in this score: S');
+    await call('new_score', { parts: ['soprano', 'piano'], bars: 1 });
+    const label = await call('apply_notation', { notation: '#allegro 0.2\nm1\nPNO: C4w' });
+    expect(label.text).toContain('Staff labels in this score: S, Pno@1, Pno@2');
+    await call('new_score', { parts: ['soprano'], bars: 4 });
+    const short = await call('apply_notation', { notation: '#allegro 0.2\nm1\nS: C5q D5q E5q' });
+    expect(short.error).toBe(false);
+    expect(short.text).toContain('were short, so rests were added');
+    const outside = await call('apply_notation', { notation: '#allegro 0.2\nm3\nS: C5w', from_bar: 1, to_bar: 2 });
+    expect(outside.error).toBe(true);
+    expect(outside.text).toContain('outside the selected range');
+    expect((await call('apply_notation', { notation: '#allegro 0.2\nm9\nS: C5w' })).text).toContain('do not exist');
+    expect((await call('apply_notation', { notation: 'no bars here' })).text).toContain('no bars');
+  });
+
+  it('analyses with honest uncertainty and measures how independent the parts are', async () => {
+    await call('new_score', { parts: [...SATB], bars: 4 });
+    const block = Array.from({ length: 4 }, (_, i) => `m${i + 1}\nS: C5q D5q E5q D5q\nA: G4q G4q G4q G4q\nT: E4q E4q E4q E4q\nB: C3q C3q C3q C3q`).join('\n');
+    expect((await call('apply_notation', { notation: `#allegro 0.2\n${block}`, commit: true })).error).toBe(false);
+    const a = await call('analyse');
+    expect(a.text).toContain('Key (from the key signature');
+    expect(a.text).toContain('Independence:');
+    expect(a.text).toContain('little counterpoint');
+    expect((await call('analyse', { include: ['harmony'], from_bar: 1, to_bar: 2 })).text).not.toContain('Independence:');
+    const rules = await call('check_rules', { overrides: { 'parallel-perfects': 'off' } });
+    expect(rules.text).toMatch(/Bars 1-4: \d+ errors/);
+    expect((await call('suggest_styles')).text).toMatch(/1\. /);
+  });
+
+  it('keeps files inside the workspace', async () => {
+    writeFileSync(join(dir, '..', 'outside.musicxml'), '<x/>');
+    for (const name of ['../outside.musicxml', '/etc/passwd', '..\\x.musicxml']) {
+      const r = await call('open_score', { file: name });
+      expect(r.error, name).toBe(true);
+      expect(r.text).toMatch(/outside the workspace|is not a MusicXML file|no file/);
+    }
+    await call('new_score', { parts: ['soprano'], bars: 1 });
+    expect((await call('save_score', { file: '../escape.musicxml' })).error).toBe(true);
+    expect(existsSync(join(dir, '..', 'escape.musicxml'))).toBe(false);
+    // a shortcut inside the workspace that points outside it is refused for reading and for writing
+    const elsewhere = mkdtempSync(join(tmpdir(), 'allegro-elsewhere-'));
+    writeFileSync(join(elsewhere, 'secret.musicxml'), '<x/>');
+    symlinkSync(elsewhere, join(dir, 'link'));
+    const read = await call('open_score', { file: 'link/secret.musicxml' });
+    expect(read.error).toBe(true);
+    expect(read.text).toContain('leads outside the workspace');
+    expect((await call('save_score', { file: 'link/new.musicxml' })).error).toBe(true);
+    expect(existsSync(join(elsewhere, 'new.musicxml'))).toBe(false);
+    rmSync(elsewhere, { recursive: true, force: true });
+    rmSync(join(dir, '..', 'outside.musicxml'), { force: true });
+  });
+
+  it('refuses unusual requests with a reason a model can act on', async () => {
+    await call('new_score', { parts: ['soprano', 'unicorn'], bars: 2 }).then((r) => { expect(r.error).toBe(true); expect(r.text).toContain('Unknown part "unicorn"'); });
+    expect((await call('new_score', { parts: ['soprano'], bars: 2, key: 'H major' })).text).toContain('Unknown key');
+    await call('new_score', { parts: ['soprano'], bars: 2 });
+    expect((await call('get_notation', { parts: ['x'] })).text).toContain('Unknown part id');
+    expect((await call('commit_preview', { preview_id: 'p99' })).text).toContain('no preview');
+  });
+});

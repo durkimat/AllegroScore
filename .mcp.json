@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "allegroscore": {
+      "command": "node",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/packages/mcp/dist/server.mjs"]
+    }
+  }
+}

@@ -1,0 +1,73 @@
+# Using AllegroScore from Claude, Codex or Gemini (tool server and skills)
+
+The AllegroScore **tool server** lets an AI assistant you already use (Claude Desktop, Claude Code, Codex, Gemini CLI) work on your scores with the technique library and the engine's checks. You sign in to that assistant yourself with your own plan; AllegroScore never sees your login and is not a "sign in with Claude" feature. (Anthropic's terms do not allow an app to take a subscription login or route requests through it: see https://code.claude.com/docs/en/legal-and-compliance.) The assistant does the musical thinking; the server does the exact work: reading and writing notation, rule checks, analysis, the library.
+
+Aimed at a computer or tablet with the assistant's app open beside AllegroScore. Phones are not supported: the server runs on your computer, and the web and phone Claude apps cannot reach a local server.
+
+## What it can do
+| Tool | What for |
+|---|---|
+| `search_techniques`, `list_techniques`, `get_technique` | Find and read library entries (with their status, trust level and sources). |
+| `list_workspace`, `open_score`, `new_score`, `get_score_info`, `get_notation` | Work on a MusicXML file from the workspace folder, or start a new score. |
+| `analyse` | Key, chords (doubtful labels marked `?`), cadences, texture advice, and how independent the parts are compared with Bach chorales. |
+| `check_rules` | Voice-leading and writing rules over some bars, and what could not be checked. |
+| `apply_notation` | Test replacement notation **without changing the score**: reports exactly what is wrong and what problems it adds. |
+| `commit_preview`, `undo`, `tidy_voice_leading`, `harmonise`, `suggest_styles` | Take a preview, step back, let the engine tidy or harmonise (as previews), suggest styles for a melody. |
+| `save_score` | Save the score or a preview as MusicXML, MIDI or text, so you can open it in the app. Never overwrites unless asked. |
+
+Resources: `allegro://notation-guide` (the notation format), `allegro://catalogue` (every technique, one line) and `allegro://technique/<id>`.
+
+## How you use it with the app
+1. In AllegroScore, **Export > MusicXML**, and put the file in the workspace folder (default `~/AllegroScore-workspace`, or set `ALLEGROSCORE_WORKSPACE`).
+2. Ask the assistant, for example: "Open greensleeves.musicxml and give me two versions of bars 5 to 8 where the lower parts flow more, using counterpoint techniques from the library."
+3. It saves options as files in the workspace (`greensleeves-bars5-8-a.musicxml`). In AllegroScore, **Open** the one you want to hear. (The app and the server are linked through files; a live link that puts options straight into the Prof panel is not built yet.)
+The server also keeps `_autosave.musicxml` in the workspace after every committed change.
+
+## Set up
+You need Node.js 22 or newer and a built copy of the project on the computer where the assistant runs:
+```
+npm ci
+npm run build          # builds everything, including packages/mcp/dist/server.mjs
+node tools/mcp-smoke.mjs   # optional: starts the built server and plays a short session
+```
+Use the **absolute** path of that file below (`/path/to/AllegroScore/packages/mcp/dist/server.mjs`) and, for desktop apps, the absolute path of `node` (`which node`), because they do not read your shell's PATH.
+
+### Claude Code
+The project already has `.mcp.json`; start `claude` in the project folder and approve the `allegroscore` server when asked (Anthropic asks before using project-scoped servers). The project skills `allegro-composer` and `allegro-library-curator` in `.claude/skills/` load automatically. Or add it by hand anywhere: `claude mcp add --transport stdio allegroscore -- node /path/to/AllegroScore/packages/mcp/dist/server.mjs`.
+
+### Claude Desktop
+Settings > Developer > Edit Config opens `claude_desktop_config.json` (macOS `~/Library/Application Support/Claude/`, Windows `%APPDATA%\Claude\`, Linux `~/.config/Claude/`). Add:
+```json
+{
+  "mcpServers": {
+    "allegroscore": {
+      "command": "/absolute/path/to/node",
+      "args": ["/absolute/path/to/AllegroScore/packages/mcp/dist/server.mjs"],
+      "env": { "ALLEGROSCORE_WORKSPACE": "/absolute/path/to/your/workspace" }
+    }
+  }
+}
+```
+Quit Claude Desktop completely and restart it. Logs are in `Claude/logs/mcp-server-allegroscore.log` beside the config if it does not appear. The server speaks over standard input and output, so it must not print anything else there (it does not).
+
+**The composer skill** (`.claude/skills/allegro-composer/SKILL.md`) is a plain-text instruction file. `node tools/pack-skill.mjs` makes `dist/allegro-composer-skill.zip` for uploading on Claude's Skills page (Anthropic's page gives claude.ai/customize/skills; **not yet tried here**). Without the skill the server still tells the assistant the main workflow in its built-in instructions, but the skill adds the lessons about counterpoint, honest reporting and small steps.
+
+### Codex and Gemini CLI (from their documentation; not tried here)
+Both read MCP servers from a configuration file: Codex `~/.codex/config.toml` (https://developers.openai.com/codex/mcp), Gemini CLI `~/.gemini/settings.json` under `mcpServers` (https://www.geminicli.com/docs/tools/mcp-server). Use the same command and argument as above. The repository's `AGENTS.md` is already read by Codex. Check each provider's current plan and sign-in terms yourself before relying on a subscription there.
+
+### Server on another machine
+If AllegroScore runs on a home server and the assistant on your desktop, the server can be started over `ssh` instead (`"command": "ssh", "args": ["you@server", "node", "/path/to/server.mjs"]`), with keys set up so it does not ask for a password. **Not tried.** The workspace folder is then on the server, so share it (a network folder) to get files to your browser.
+
+## Safety and privacy
+- The server runs as you, reads and writes **only inside the workspace folder** (links that lead outside it are refused), makes no network requests and holds no keys.
+- Whatever the assistant reads from tools (notation of the bars you ask about, library text) goes to that assistant's provider under your account's terms. Text inside scores is passed as data.
+- Claude Code asks permission before tools that change things, according to your settings.
+
+## Using fewer tokens
+Ask for 4 to 8 bars at a time and keep `analyse` ranges small. The tools return short replies on purpose. Previews do not change the score, so options cost one notation each.
+
+## Not built yet
+A live link into the Prof panel; a web address so claude.ai on the web could use it (it needs a public https address and a login, and is not reachable from a phone app on your home network); rhythm and counterpoint feedback in the app's own screens (the measure exists in the engine: `independenceFacts`).
+
+## Dependencies (licences)
+`@modelcontextprotocol/sdk` (MIT), `zod` (MIT) and, for building only, `esbuild` (MIT) and `@types/node` (MIT). The server bundles the project's own packages and nothing with a share-alike licence. Library entries and their sources keep their own citations; see `docs/PROF-SOURCES-SURVEY.md`.
