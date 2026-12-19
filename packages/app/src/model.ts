@@ -250,6 +250,7 @@ export class AppModel {
     const backend =
       options.backend ?? new WorkerBackend(wrapWorker(new Worker(new URL('../../render/src/worker.ts', import.meta.url), { type: 'module' })));
     this.renderer = new ScoreRenderer(backend);
+    queueMicrotask(() => this.#keepWatching()); // a composer who last chose "Your Claude" gets it looking for Claude again
     this.player.subscribe(() => {
       if (this.loopEdit && this.player.state === 'stopped') this.#endLoopEdit();
       this.#bump();
@@ -465,7 +466,7 @@ export class AppModel {
     return problems;
   }
   /* ---------- the link to an assistant's tool server (docs/MCP.md): it reads the score and selection, and sends options that appear as A, B, C ---------- */
-  readonly assistant: AssistantLink = new AssistantLink({ appName: 'AllegroScore', handler: (r) => this.#answerAssistant(r), onChange: () => { if (this.assistant.state === 'linked') { try { localStorage.setItem('allegroscore:claude-setup-done', '1'); } catch { /* the setup steps just show again */ } } this.#bump(); } });
+  readonly assistant: AssistantLink = new AssistantLink({ appName: 'AllegroScore', handler: (r) => this.#answerAssistant(r), onChange: () => { if (this.assistant.state === 'linked') { try { localStorage.setItem('allegroscore:claude-setup-done', '1'); } catch { /* the setup steps just show again */ } } this.#bump(); queueMicrotask(() => this.#keepWatching()); } });
   /** Options an assistant has sent, and what the composer did with each; a missing status means it is still waiting, or was replaced. */
   #assistantOptions: { id: string; title: string; sentAt: string; status?: 'accepted' | 'rejected' }[] = [];
 
@@ -476,6 +477,28 @@ export class AppModel {
   /** The latest message made for the composer to paste into Claude, and whether it reached the clipboard. */
   claudeMessage: { text: string; copied: boolean; seq: number } | undefined;
   #claudeCode = '';
+  /** The composer pressed Disconnect or Stop: do not look for Claude again until they ask. */
+  claudePaused = false;
+
+  /** In "Your Claude" mode the app looks for a running Claude with the connector by itself, and again whenever the link drops. */
+  #keepWatching(): void {
+    if (this.profSource !== 'claude' || this.claudePaused || this.assistant.state !== 'off' || typeof WebSocket === 'undefined') return;
+    this.assistant.watch();
+  }
+
+  /** Stops looking for Claude (and ends the link) until the composer asks again. */
+  pauseClaude(): void {
+    this.claudePaused = true;
+    this.assistant.disconnect();
+    this.#bump();
+  }
+
+  resumeClaude(): void {
+    this.claudePaused = false;
+    if (this.assistant.state === 'failed') this.assistant.disconnect();
+    this.#keepWatching();
+    this.#bump();
+  }
 
   setProfSource(source: 'model' | 'claude'): void {
     this.profSource = source;
@@ -484,6 +507,8 @@ export class AppModel {
     let done = false;
     try { done = localStorage.getItem('allegroscore:claude-setup-done') === '1'; } catch { /* treated as not done */ }
     if (source === 'claude' && !done && this.assistant.state !== 'linked') this.assistantPanelOpen = true;
+    if (source === 'claude') { this.claudePaused = false; if (this.assistant.state === 'failed') this.assistant.disconnect(); this.#keepWatching(); }
+    else if (this.assistant.state !== 'linked') this.assistant.disconnect(); // stop looking; an existing link stays
     this.#bump();
   }
 
@@ -504,6 +529,7 @@ export class AppModel {
     }
     this.error = null;
     const linked = this.assistant.state === 'linked';
+    const searching = this.assistant.state === 'watching' || this.assistant.state === 'pending';
     if (this.assistant.state === 'off' || this.assistant.state === 'failed') {
       this.#claudeCode = newLinkCode((n) => crypto.getRandomValues(new Uint8Array(n)));
       this.assistant.waitFor(this.#claudeCode);
@@ -511,7 +537,7 @@ export class AppModel {
     const sel = this.selection;
     const names = sel.staves.map((st) => this.doc.score.parts.find((p) => p.id === st.part)?.name).filter((n): n is string => !!n);
     const selection = `bars ${sel.fromMeasure + 1}${sel.toMeasure > sel.fromMeasure ? `-${sel.toMeasure + 1}` : ''}${names.length ? `, ${[...new Set(names)].join(', ')}` : ''}`;
-    const text = claudePrompt({ task, ...(linked ? {} : { code: this.#claudeCode }), ambition: this.ambition, selection });
+    const text = claudePrompt({ task, ...(linked || searching ? {} : { code: this.#claudeCode }), ...(searching ? { pairing: true } : {}), ambition: this.ambition, selection });
     let copied = false;
     try { await navigator.clipboard.writeText(text); copied = true; } catch { /* the browser would not allow it here: the message is shown to copy by hand */ }
     this.claudeMessage = { text, copied, seq: (this.claudeMessage?.seq ?? 0) + 1 };

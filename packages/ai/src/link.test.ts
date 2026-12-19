@@ -172,3 +172,54 @@ describe('waiting for a server to pick up a code the app made', () => {
     expect(link.state).toBe('off');
   });
 });
+
+describe('looking for an assistant by itself', () => {
+  class WatchSocket extends FakeSocket {
+    /** port -> what a tool server there says to a ping; absent means nothing is listening. After a pair: `welcome` or `pending`. */
+    static servers = new Map<number, { linked: boolean; onPair: 'welcome' | 'pending' }>();
+    static all: WatchSocket[] = [];
+    constructor(url: string) {
+      super(url);
+      WatchSocket.all.push(this);
+      const port = Number(/:(\d+)$/.exec(url)![1]);
+      queueMicrotask(() => { if (!WatchSocket.servers.has(port)) this.onerror?.(); else this.open(); });
+    }
+    override send(data: string): void {
+      super.send(data);
+      const m = JSON.parse(data) as { t: string };
+      const server = WatchSocket.servers.get(Number(/:(\d+)$/.exec(this.url)![1]))!;
+      if (m.t === 'ping') queueMicrotask(() => this.say({ t: 'ready', waiting: false, linked: server.linked }));
+      if (m.t === 'pair') queueMicrotask(() => (server.onPair === 'welcome' ? this.say({ t: 'welcome', server: 'AllegroScore tool server' }) : this.say({ t: 'pending', origin: 'http://192.168.1.50:4173' })));
+    }
+  }
+  const makeWatcher = () => new AssistantLink({ appName: 'AllegroScore', handler: async () => 'ok', onChange: () => undefined, WebSocketImpl: WatchSocket as unknown as typeof WebSocket });
+
+  it('skips servers that already have an app, pairs with the first free one, and is linked when it trusts this address', async () => {
+    WatchSocket.servers = new Map([[47321, { linked: true, onPair: 'welcome' }], [47322, { linked: false, onPair: 'welcome' }]]);
+    WatchSocket.all = [];
+    const link = makeWatcher();
+    link.watch({ intervalMs: 5 });
+    expect(link.state).toBe('watching');
+    for (let i = 0; i < 100 && link.state !== 'linked'; i++) await tick();
+    expect(link.state).toBe('linked');
+    const pairs = WatchSocket.all.flatMap((s) => s.sent.map((m) => ({ url: s.url, m }))).filter((x) => (x.m as { t: string }).t === 'pair');
+    expect(pairs).toEqual([{ url: 'ws://127.0.0.1:47322', m: { t: 'pair', app: 'AllegroScore' } }]);
+    expect(WatchSocket.all.some((s) => s.url.endsWith(':47323'))).toBe(false); // it stopped at the first free server
+  });
+
+  it('shows that it is waiting for the composer to confirm, and keeps quiet when nothing is running', async () => {
+    WatchSocket.servers = new Map();
+    WatchSocket.all = [];
+    const link = makeWatcher();
+    link.watch({ intervalMs: 5 });
+    await new Promise((r) => setTimeout(r, 30));
+    expect(link.state).toBe('watching');
+    expect(new Set(WatchSocket.all.map((s) => s.url))).toEqual(new Set(['ws://127.0.0.1:47321'])); // only ever tried one port
+    WatchSocket.servers.set(47321, { linked: false, onPair: 'pending' });
+    for (let i = 0; i < 100 && link.state !== 'pending'; i++) await tick();
+    expect(link.state).toBe('pending');
+    expect(link.message).toContain('http://192.168.1.50:4173');
+    link.disconnect();
+    expect(link.state).toBe('off');
+  });
+});

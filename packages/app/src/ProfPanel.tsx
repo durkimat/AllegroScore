@@ -13,6 +13,7 @@ const ACTIONS = ['Rework this', 'Harmonise', 'Fill empty bars', 'Explain', 'Chec
 export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () => void }) {
   const [text, setText] = useState('');
   const box = useRef<HTMLTextAreaElement>(null);
+  const [writeHere, setWriteHere] = useState(false);
   // Seconds since the question was sent, ticking while Prof works.
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -217,7 +218,10 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
         </div>
       )}
       {model.profSource === 'claude' && <ClaudeCard model={model} />}
-      <div className="compose">
+      {model.profSource === 'claude' && model.assistant.state === 'linked' && !writeHere && (
+        <div className="muted write-here">Type your request in the Claude chat. <button className="btn-link" data-testid="claude-write-here" onClick={() => setWriteHere(true)}>Write a request here instead</button></div>
+      )}
+      {!(model.profSource === 'claude' && model.assistant.state === 'linked' && !writeHere) && <div className="compose">
         <textarea
           ref={box}
           rows={1}
@@ -233,7 +237,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           }}
         />
         <button className="btn primary" data-testid={model.profSource === 'claude' ? 'ask-claude' : 'ask-prof'} onClick={submit}>{model.profSource === 'claude' ? 'Ask Claude' : 'Ask'}</button>
-      </div>
+      </div>}
     </aside>
   );
 }
@@ -348,11 +352,13 @@ function ClaudeCard({ model }: { model: AppModel }) {
     try { await navigator.clipboard.writeText(m!.text); setNote('Copied.'); } catch { setNote('This address does not allow copying: select the message and copy it by hand.'); }
   };
   const status = {
-    linked: { text: 'Claude is connected. Its options appear in this panel as A, B, C for you to hear, accept or reject.', cls: 'ok' },
+    watching: { text: 'Looking for a running Claude with the AllegroScore connector. Start a chat in Claude Code or Claude Desktop and this connects by itself.', cls: 'wait' },
+    pending: { text: a.message, cls: 'wait' },
+    linked: { text: 'Claude is connected. Type your request in the Claude chat: it can see the bars you have selected here, and its options appear in this panel as A, B, C for you to hear, accept or reject.', cls: 'ok' },
     waiting: { text: 'Now paste the message into a Claude chat. This turns green by itself when Claude picks it up.', cls: 'wait' },
     connecting: { text: 'Claude has picked it up. Connecting…', cls: 'wait' },
     failed: { text: a.message, cls: 'bad' },
-    off: { text: 'Type what you want below and press Ask Claude. The app writes the message for Claude and copies it for you.', cls: 'idle' },
+    off: { text: model.claudePaused ? 'Not looking for Claude (you stopped it).' : 'Not connected.', cls: 'idle' },
   }[a.state];
   return (
     <div className={`claude-card ${status.cls}`} data-testid="claude-card">
@@ -367,8 +373,9 @@ function ClaudeCard({ model }: { model: AppModel }) {
       )}
       <div className="row">
         {a.state === 'failed' && <button className="btn small" data-testid="claude-help" onClick={() => model.setAssistantPanelOpen(true)}>Help me fix this</button>}
-        {(a.state === 'off' || a.state === 'waiting') && <button className="btn-link" data-testid="claude-setup-open" onClick={() => model.setAssistantPanelOpen(true)}>First time? Show me how to set up</button>}
-        {(a.state === 'waiting' || a.state === 'linked') && <button className="btn small" data-testid="claude-stop" onClick={() => a.disconnect()}>{a.state === 'linked' ? 'Disconnect' : 'Stop waiting'}</button>}
+        {a.state !== 'linked' && <button className="btn-link" data-testid="claude-setup-open" onClick={() => model.setAssistantPanelOpen(true)}>First time? Show me how to set up</button>}
+        {(a.state === 'off' || a.state === 'failed') && <button className="btn small" data-testid="claude-resume" onClick={() => model.resumeClaude()}>Look for Claude</button>}
+        {(a.state === 'watching' || a.state === 'pending' || a.state === 'waiting' || a.state === 'linked') && <button className="btn small" data-testid="claude-stop" onClick={() => model.pauseClaude()}>{a.state === 'linked' ? 'Disconnect' : 'Stop looking'}</button>}
       </div>
     </div>
   );
@@ -397,12 +404,12 @@ function CopyLine({ text, id }: { text: string; id: string }) {
 /** Connecting your own Claude, start to finish, with the app showing where you are: install the connector once, ask from the app, paste the message into Claude. */
 function AssistantSection({ model }: { model: AppModel }) {
   const open = model.assistantPanelOpen;
-  const [tool, setTool] = useState<'desktop' | 'code'>('desktop');
+  // Anthropic's installable desktop extensions are for Mac and Windows: on Linux the terminal route is the one that works
+  const [tool, setTool] = useState<'desktop' | 'code'>(/Linux/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent) ? 'code' : 'desktop');
   const [code, setCode] = useState('');
   const a = model.assistant;
   const url = (name: string) => new URL(`downloads/${name}`, document.baseURI).href;
   const command = `curl -fsSL -o ~/allegroscore-mcp.mjs ${url('allegroscore-mcp.mjs')} && claude mcp add allegroscore -- node ~/allegroscore-mcp.mjs`;
-  const asked = model.claudeMessage !== undefined;
   const linked = a.state === 'linked';
   const mark = (done: boolean) => (done ? '✓' : '•');
   return (
@@ -433,29 +440,28 @@ function AssistantSection({ model }: { model: AppModel }) {
                   </>
                 )}
               </li>
-              <li data-testid="step-ask" className={asked ? 'done' : ''}>
-                {mark(asked)} <b>Ask Claude from here.</b>{' '}
-                {model.profSource === 'claude' ? 'Type what you want in the box at the bottom of this panel and press Ask Claude. The app writes a message for Claude and copies it for you.' : 'First tell the app to use your Claude:'}
+              <li data-testid="step-choose" className={model.profSource === 'claude' ? 'done' : ''}>
+                {mark(model.profSource === 'claude')} <b>Tell the app to use your Claude.</b>{' '}
+                {model.profSource === 'claude' ? 'Done: "Prof is using: Your Claude" is switched on at the top of this panel. You can switch back at any time.' : 'Switch Prof over to your Claude (you can switch back at any time):'}
                 {model.profSource !== 'claude' && <div className="row"><button className="btn small primary" data-testid="setup-use-claude" onClick={() => model.setProfSource('claude')}>Use my Claude for Prof</button></div>}
               </li>
-              <li data-testid="step-paste" className={linked ? 'done' : ''}>
-                {mark(linked)} <b>Paste the message into a new Claude chat.</b>{' '}
-                <span data-testid="step-paste-status">{linked ? 'Connected. Claude can now see your selection and send options here.' : a.state === 'waiting' ? 'Waiting for Claude… this ticks by itself once Claude picks it up.' : a.state === 'failed' ? a.message : 'This ticks by itself once Claude picks it up.'}</span>
+              <li data-testid="step-chat" className={linked ? 'done' : ''}>
+                {mark(linked)} <b>Start a chat in Claude and talk about your score.</b>{' '}
+                <span data-testid="step-chat-status">{linked ? 'Connected. Claude can now see your selection and send options here.' : a.state === 'pending' ? a.message : a.state === 'failed' ? a.message : a.state === 'waiting' ? 'Waiting for Claude to pick up the message…' : 'Open a new chat in Claude Code or Claude Desktop and say, for example: "Look at the bars I have selected in AllegroScore and make the alto more flowing." The first time, Claude asks you to confirm this app\'s address: answer yes. After that, this app connects by itself every time.'}</span>
               </li>
             </ol>
             {a.state === 'failed' && (
               <ul className="muted" data-testid="setup-help">
                 <li>Did Claude say it has no AllegroScore tools? Step 1 is not done, or Claude needs restarting after installing the connector.</li>
                 <li>Is AllegroScore open in your browser on the same computer as Claude?</li>
-                <li>Then press Ask Claude again: each press makes a fresh message, so paste the new one.</li>
-                <li>Still stuck? Use "Paste a code instead" below.</li>
+                <li>Still stuck? Use "Prefer a ready-made message?" below.</li>
               </ul>
             )}
             <p className="muted">The connector runs only on your computer, reads and writes only its one folder, and sends nothing over the internet. You can switch between Prof's model service and your Claude at any time with the switch at the top of this panel.</p>
           </div>
           <details data-testid="assistant-manual">
-            <summary>Paste a code instead</summary>
-            <p className="muted">If the automatic link does not work: in Claude say <b>Link to AllegroScore</b>, then paste the code it gives you here.</p>
+            <summary>Prefer a ready-made message, or a code? (if the automatic link does not work)</summary>
+            <p className="muted">Type a request in the box at the bottom of this panel and press <b>Ask Claude</b>: the app writes a message for Claude and copies it. Paste it into a Claude chat and the link is made from it. Or, in Claude say <b>Link to AllegroScore</b> and paste the code it gives you here:</p>
             <div className="row">
               <input data-testid="assistant-code" value={code} placeholder="47321-ABCD2345" aria-label="Link code" onChange={(e) => setCode(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && code.trim()) a.connect(code); }} />
               <button className="btn small primary" data-testid="assistant-connect" disabled={!code.trim() || a.state === 'connecting'} onClick={() => a.connect(code)}>Connect</button>

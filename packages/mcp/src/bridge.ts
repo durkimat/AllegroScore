@@ -1,4 +1,7 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { WebSocketServer } from 'ws';
 import type { RawData, WebSocket } from 'ws';
 import { LINK_PORTS, linkPortOrder, newLinkCode } from '@allegroscore/ai';
@@ -27,10 +30,18 @@ export class Bridge {
   #waiting = false;
   #linkWaiters: (() => void)[] = [];
   #origins: Set<string> | undefined;
+  readonly #trustFile: string;
+  /** App addresses the composer has confirmed (kept in a small file, so each is asked only once). */
+  #trusted: Set<string>;
+  /** An app that asked to link by its address and is waiting for the composer to confirm it in their assistant's chat. */
+  #pendingApp: { socket: WebSocket; origin: string; app: string; timer: NodeJS.Timeout } | undefined;
+  #changeWaiters: (() => void)[] = [];
   /** Name the app gave when it linked. */
   appName = '';
 
-  constructor(private readonly options: { origins?: string[]; ports?: { first: number; last: number } } = {}) {
+  constructor(private readonly options: { origins?: string[]; ports?: { first: number; last: number }; trustFile?: string; /** How long link_to_app waits for an app to turn up before it answers (milliseconds). */ patienceMs?: number } = {}) {
+    this.#trustFile = options.trustFile ?? join(process.env.ALLEGROSCORE_CONFIG_DIR ?? join(homedir(), '.config', 'allegroscore'), 'trusted-apps.json');
+    this.#trusted = new Set(readTrusted(this.#trustFile));
     const list = options.origins ?? (process.env.ALLEGROSCORE_APP_ORIGINS ? process.env.ALLEGROSCORE_APP_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean) : []);
     this.#origins = list.length > 0 ? new Set(list) : undefined;
   }
@@ -82,8 +93,15 @@ export class Bridge {
       const hello = parse(raw);
       if (hello?.t === 'ping') {
         // lets the app ask "are you the one I am waiting for?" without sending a code, so a wrong server is never shown (or locked by) a wrong one
-        send(socket, { t: 'ready', waiting: this.#waiting });
+        send(socket, { t: 'ready', waiting: this.#waiting, linked: this.linked, trusted: this.#isTrusted(origin) });
         socket.close(1000, 'ready');
+        return;
+      }
+      if (hello?.t === 'pair') {
+        const app = String(hello.app ?? 'AllegroScore').slice(0, 60);
+        if (this.#isTrusted(origin)) return this.#link(socket, app);
+        if (!origin || !isLocalOrigin(origin)) return deny('pairing by address is only offered to an app on this computer or your home network (set ALLEGROSCORE_APP_ORIGINS to allow another address)');
+        this.#holdPending(socket, origin, app);
         return;
       }
       if (!hello || hello.t !== 'hello' || typeof hello.code !== 'string' || !sameCode(hello.code, this.#code)) {
@@ -92,18 +110,73 @@ export class Bridge {
         if (this.#failures.length >= MAX_FAILURES) this.#lockedUntil = now + LOCK_MS;
         return deny('wrong code');
       }
-      this.#peer?.close(1000, 'replaced by a newer link');
-      this.#peer = socket;
+      this.#link(socket, String(hello.app ?? 'AllegroScore').slice(0, 60));
       this.#waiting = false;
-      for (const w of this.#linkWaiters.splice(0)) w();
-      this.appName = String(hello.app ?? 'AllegroScore').slice(0, 60);
-      send(socket, { t: 'welcome', server: 'AllegroScore tool server' });
-      socket.on('message', (data) => this.#answer(data));
-      socket.on('close', () => {
-        if (this.#peer !== socket) return;
-        this.#peer = undefined;
-        this.#failAll(new Error('AllegroScore disconnected from the link.'));
-      });
+    });
+  }
+
+  /** Makes `socket` the linked app: tells it so, and starts answering its replies. */
+  #link(socket: WebSocket, app: string): void {
+    this.#peer?.close(1000, 'replaced by a newer link');
+    this.#peer = socket;
+    this.appName = app;
+    send(socket, { t: 'welcome', server: 'AllegroScore tool server' });
+    socket.on('message', (data) => this.#answer(data));
+    socket.on('close', () => {
+      if (this.#peer !== socket) return;
+      this.#peer = undefined;
+      this.#failAll(new Error('AllegroScore disconnected from the link.'));
+    });
+    this.#changed();
+  }
+
+  #holdPending(socket: WebSocket, origin: string, app: string): void {
+    if (this.#pendingApp) { clearTimeout(this.#pendingApp.timer); this.#pendingApp.socket.close(1000, 'replaced by a newer request'); }
+    const timer = setTimeout(() => { if (this.#pendingApp?.socket === socket) { this.#pendingApp = undefined; socket.close(1000, 'not confirmed in time'); } }, 15 * 60_000);
+    this.#pendingApp = { socket, origin, app, timer };
+    socket.on('close', () => { if (this.#pendingApp?.socket === socket) { clearTimeout(timer); this.#pendingApp = undefined; } });
+    send(socket, { t: 'pending', origin });
+    this.#changed();
+  }
+
+  #isTrusted(origin: string | undefined): boolean {
+    return origin !== undefined && (this.#trusted.has(origin) || (this.#origins?.has(origin) ?? false));
+  }
+
+  /** The address of an app that is waiting for the composer's confirmation, if any. */
+  get pendingOrigin(): string | undefined {
+    return this.#pendingApp?.origin;
+  }
+
+  /** The composer has confirmed (in their assistant's chat) that the waiting app is theirs: remember its address and link it. Returns the address. */
+  confirmPending(): string | undefined {
+    const p = this.#pendingApp;
+    if (!p) return undefined;
+    clearTimeout(p.timer);
+    this.#pendingApp = undefined;
+    this.#trusted.add(p.origin);
+    writeTrusted(this.#trustFile, [...this.#trusted]);
+    this.#waiting = false;
+    this.#link(p.socket, p.app);
+    return p.origin;
+  }
+
+  #changed(): void {
+    for (const w of this.#changeWaiters.splice(0)) w();
+    if (this.linked) for (const w of this.#linkWaiters.splice(0)) w();
+  }
+
+  get patienceMs(): number {
+    return this.options.patienceMs ?? 6000;
+  }
+
+  /** Resolves when an app links or asks to link (true), or after `ms` (false). */
+  waitForActivity(ms: number): Promise<boolean> {
+    if (this.linked || this.#pendingApp) return Promise.resolve(true);
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => { this.#changeWaiters = this.#changeWaiters.filter((w) => w !== done); resolve(false); }, ms);
+      const done = () => { clearTimeout(timer); resolve(true); };
+      this.#changeWaiters.push(done);
     });
   }
 
@@ -135,7 +208,7 @@ export class Bridge {
   /** Asks the linked app something and waits for its answer. */
   request<T>(request: LinkRequest, timeoutMs = 30_000): Promise<T> {
     const peer = this.#peer;
-    if (!peer || peer.readyState !== 1) return Promise.reject(new Error('AllegroScore is not linked. Call link_to_app, then paste the code into the app (Prof panel > Assistant link).'));
+    if (!peer || peer.readyState !== 1) return Promise.reject(new Error(this.#pendingApp ? `AllegroScore (the app at ${this.#pendingApp.origin}) is asking to connect. Ask the composer: "Is ${this.#pendingApp.origin} your AllegroScore app?" If they say yes, call link_to_app with confirm true, then try again.` : 'AllegroScore is not linked. Ask the composer to open AllegroScore in their browser and choose "Your Claude" in the Prof panel: it connects by itself. Call link_to_app to check, or to get a code they can paste (Prof panel > Claude connection > Paste a code instead).'));
     const id = this.#nextId++;
     return new Promise<T>((resolve, reject) => {
       const timer = setTimeout(() => { this.#pending.delete(id); reject(new Error('AllegroScore did not answer in time.')); }, timeoutMs);
@@ -181,4 +254,37 @@ function sameCode(given: string, expected: string): boolean {
   const a = Buffer.from(given.toUpperCase());
   const b = Buffer.from(expected);
   return a.length === b.length && timingSafeEqual(a, b);
+}
+
+function readTrusted(file: string): string[] {
+  try {
+    if (!existsSync(file)) return [];
+    const list = JSON.parse(readFileSync(file, 'utf8')) as unknown;
+    return Array.isArray(list) ? list.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeTrusted(file: string, origins: string[]): void {
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${JSON.stringify(origins, null, 2)}\n`, { mode: 0o600 });
+}
+
+/** An address on this computer or a home or office network (not the public internet): the only kind a composer can confirm by saying "yes, that is my app". */
+export function isLocalOrigin(origin: string): boolean {
+  let host: string;
+  try {
+    host = new URL(origin).hostname.toLowerCase().replace(/^\[|\]$/g, '');
+  } catch {
+    return false;
+  }
+  if (host === 'localhost' || host === '::1' || host.endsWith('.localhost')) return true;
+  const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host);
+  if (v4) {
+    const [a, b] = [Number(v4[1]), Number(v4[2])];
+    return a === 127 || a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 169 && b === 254) || (a === 100 && b >= 64 && b <= 127);
+  }
+  if (/^(fe80|fc|fd)/.test(host) && host.includes(':')) return true;
+  return !host.includes('.') || /\.(local|lan|home\.arpa|internal|ts\.net)$/.test(host);
 }

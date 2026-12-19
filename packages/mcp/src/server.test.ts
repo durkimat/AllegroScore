@@ -8,6 +8,7 @@ import { LIBRARY } from '@allegroscore/techniques';
 import { writeMusicXml } from '@allegroscore/core';
 import { AssistantLink, linkPortOrder } from '@allegroscore/ai';
 import type { DecisionInfo, LinkRequest, SelectionInfo } from '@allegroscore/ai';
+import { WebSocket } from 'ws';
 import { Bridge, Session, createServer } from './index';
 
 let dir: string;
@@ -15,7 +16,7 @@ let client: Client;
 let bridge: Bridge;
 beforeEach(async () => {
   dir = mkdtempSync(join(tmpdir(), 'allegro-mcp-'));
-  bridge = new Bridge({ ports: { first: 47700, last: 47705 } });
+  bridge = new Bridge({ ports: { first: 47700, last: 47705 }, trustFile: join(dir, 'trusted.json'), patienceMs: 50 });
   const { server } = createServer(new Session(dir), bridge);
   const [a, b] = InMemoryTransport.createLinkedPair();
   client = new Client({ name: 'test', version: '1' });
@@ -194,6 +195,35 @@ describe('the live link, as an assistant uses it', () => {
     });
     return { link, requests, decisions };
   }
+
+  it('links an app that finds the server by itself once the composer has confirmed its address in the chat, and links it without asking afterwards', async () => {
+    const where = await bridge.start();
+    const port = Number(where.split('-')[0]);
+    const origin = 'http://192.168.1.50:4173';
+    const pair = (p: number) => new Promise<{ ws: WebSocket; got: { t: string }[] }>((resolve) => {
+      const ws = new WebSocket(`ws://127.0.0.1:${p}`, { origin });
+      const got: { t: string }[] = [];
+      ws.on('message', (d) => got.push(JSON.parse(d.toString()) as { t: string }));
+      ws.on('open', () => { ws.send(JSON.stringify({ t: 'pair', app: 'AllegroScore' })); resolve({ ws, got }); });
+    });
+    const { ws, got } = await pair(port);
+    await waitFor(() => got.some((m) => m.t === 'pending'));
+    // the assistant's first tool call tells it exactly what to ask the composer
+    const asked = await call('get_live_selection');
+    expect(asked.error).toBe(true);
+    expect(asked.text).toContain(`Is ${origin} your AllegroScore app?`);
+    const status = await call('link_to_app');
+    expect(status.text).toContain(`${origin} is asking to connect`);
+    expect(status.text).toContain('confirm true');
+    const done = await call('link_to_app', { confirm: true });
+    expect(done.error).toBeFalsy();
+    expect(done.text).toContain(`linked to the AllegroScore app at ${origin}`);
+    await waitFor(() => got.some((m) => m.t === 'welcome'));
+    expect(bridge.linked).toBe(true);
+    const nothing = await call('link_to_app', { confirm: true });
+    expect(nothing.text).not.toContain('Confirmed');
+    ws.close();
+  });
 
   it('takes the code the app made and links without anything being pasted', async () => {
     const mine = 'KQ7M2XWD';

@@ -5,12 +5,16 @@ The AllegroScore **tool server** lets an AI assistant you already use (Claude De
 Aimed at a computer or tablet with the assistant's app open beside AllegroScore. Phones are not supported: the server runs on your computer, and the web and phone Claude apps cannot reach a local server.
 
 ## Easiest setup: the steps are in the app
-In AllegroScore, open the Prof panel and choose **Your Claude** in "Prof is using" at the top (the other choice, **Model service**, is Prof as before; switch at any time). The panel then shows its own three steps, so you should not need this page:
-1. **Install the connector (once).** Claude Desktop: download it from the panel and open the file on the computer where Claude Desktop is installed, then press Install. Claude Code: copy the one-line command from the panel into a terminal.
-2. **Ask Claude from the app.** Select some bars, type what you want and press **Ask Claude**. The app writes a message for Claude and copies it.
-3. **Paste it into a new Claude chat.** Claude passes the code in the message to AllegroScore's tool, the app finds it by itself and shows "connected". Claude's options then arrive as cards A, B, C.
+In AllegroScore, open the Prof panel and choose **Your Claude** in "Prof is using" at the top (the other choice, **Model service**, is Prof as before; switch at any time). The panel shows its own steps, so you should not need this page:
+1. **Install the connector (once).** On Linux (and for Claude Code anywhere) copy the one-line command from the panel into a terminal. On Mac or Windows with Claude Desktop, download the `.mcpb` file from the panel and open it. Start a new Claude chat afterwards.
+2. **Choose Your Claude** (the panel does it for you from its button). The app now looks, quietly, for a running Claude with the connector.
+3. **Talk to Claude about your score**, in its chat: for example "Look at the bars I have selected in AllegroScore and make the alto more flowing." The first time, Claude asks you to confirm that the app's address is yours: answer yes. That address is remembered (in `~/.config/allegroscore/trusted-apps.json`), and every later Claude chat links by itself.
 
-In "Your Claude" mode nothing is sent to the model service. No API key or extra account is needed: it uses the Claude you are already signed in to, and the connector sends nothing over the internet. After an AllegroScore update, download and install the connector again. The `.mcpb` file passes the official `mcpb validate` check and its server runs from the unpacked folder; the double-click install in Claude Desktop itself has not been tried.
+Claude can see the bars you have selected, and its options arrive in the Prof panel as cards A, B, C to hear and accept. The panel shows the state ("Looking for Claude", "Found Claude", "connected") and a Disconnect / Look for Claude button.
+
+Only an app on this computer or your home network can be confirmed (an address on the public internet is refused unless you list it in `ALLEGROSCORE_APP_ORIGINS`). If the automatic way does not work, the panel has a fallback: type a request in its box and press **Ask Claude** (it copies a message to paste into Claude), or paste a link code.
+
+In "Your Claude" mode nothing is sent to the model service. No API key or extra account is needed: it uses the Claude you are already signed in to, and the connector sends nothing over the internet. The `.mcpb` file passes the official `mcpb validate` check; the Claude Desktop double-click install has not been tried (it is for Mac and Windows).
 
 ## What it can do
 | Tool | What for |

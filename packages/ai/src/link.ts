@@ -16,11 +16,13 @@ export type LinkRequest =
 export type ClientMessage =
   | { t: 'ping' }
   | { t: 'hello'; code: string; app: string }
+  /** Ask to be linked by the page's own address (no code): accepted at once if the server already trusts that address, otherwise held until the composer confirms in their assistant's chat. */
+  | { t: 'pair'; app: string }
   | { t: 'reply'; id: number; ok: true; data: unknown }
   | { t: 'reply'; id: number; ok: false; error: string };
 
 /** `ready` answers a ping: whether this server is waiting for an app to pick up a code the composer's assistant was given. */
-export type ServerMessage = { t: 'welcome'; server: string } | { t: 'ready'; waiting: boolean } | { t: 'denied'; reason: string } | { t: 'request'; id: number; request: LinkRequest };
+export type ServerMessage = { t: 'welcome'; server: string } | { t: 'ready'; waiting: boolean; linked?: boolean; trusted?: boolean } | { t: 'pending'; origin: string } | { t: 'denied'; reason: string } | { t: 'request'; id: number; request: LinkRequest };
 
 export interface SelectionInfo {
   title: string;
@@ -77,7 +79,8 @@ export function newLinkCode(random: (n: number) => Uint8Array): string {
   return [...bytes].map((b) => ALPHABET[b % ALPHABET.length]).join('');
 }
 
-export type LinkState = 'off' | 'waiting' | 'connecting' | 'linked' | 'failed';
+/** off: nothing; watching: looking for a running assistant; pending: found one, waiting for the composer to confirm in its chat; waiting: waiting for a code made here to be picked up; connecting; linked; failed. */
+export type LinkState = 'off' | 'watching' | 'pending' | 'waiting' | 'connecting' | 'linked' | 'failed';
 
 export interface AssistantLinkOptions {
   appName: string;
@@ -110,7 +113,7 @@ export class AssistantLink {
     this.disconnect();
     const parsed = parseLinkCode(linkCode);
     if ('error' in parsed) return this.#set('failed', parsed.error);
-    this.#open(parsed.host, parsed.port, parsed.code);
+    this.#open(parsed.host, parsed.port, { code: parsed.code });
   }
 
   /**
@@ -119,24 +122,12 @@ export class AssistantLink {
    */
   waitFor(code: string, options: { timeoutMs?: number; intervalMs?: number } = {}): void {
     this.disconnect();
-    const Impl = this.#o.WebSocketImpl ?? globalThis.WebSocket;
-    if (!Impl) return this.#set('failed', 'This browser cannot open the link.');
+    if (!(this.#o.WebSocketImpl ?? globalThis.WebSocket)) return this.#set('failed', 'This browser cannot open the link.');
     const norm = code.trim().toUpperCase();
     const give = Date.now() + (options.timeoutMs ?? 15 * 60_000);
     const token = {};
     this.#waiting = token;
     this.#set('waiting', 'Waiting for Claude to pick up the message…');
-    /** 'ours': a server waiting for this app; 'other': a server answered but is not waiting; 'closed': nothing answered. */
-    const probe = (port: number): Promise<'ours' | 'other' | 'closed'> => new Promise((resolve) => {
-      let socket: WebSocket;
-      try { socket = new Impl(`ws://127.0.0.1:${port}`); } catch { return resolve('closed'); }
-      const done = (r: 'ours' | 'other' | 'closed') => { clearTimeout(timer); socket.onopen = socket.onmessage = socket.onerror = socket.onclose = null; try { socket.close(); } catch { /* already closed */ } resolve(r); };
-      const timer = setTimeout(() => done('closed'), 1500);
-      socket.onopen = () => socket.send(JSON.stringify({ t: 'ping' } satisfies ClientMessage));
-      socket.onmessage = (ev) => { try { const m = JSON.parse(String(ev.data)) as { t?: string; waiting?: boolean }; done(m.t === 'ready' ? (m.waiting === true ? 'ours' : 'other') : 'other'); } catch { done('other'); } };
-      socket.onerror = () => done('closed');
-      socket.onclose = () => done('closed');
-    });
     const order = linkPortOrder(norm);
     const scan = async (): Promise<void> => {
       if (this.#waiting !== token) return;
@@ -147,21 +138,74 @@ export class AssistantLink {
       let port = 0;
       for (const p of order) {
         if (this.#waiting !== token) return;
-        const r = await probe(p);
-        if (r === 'ours') { port = p; break; }
-        if (r === 'closed') break; // our server takes the first free port in this order, so it is not past here
+        const r = await this.#probe(p);
+        if (r.open && r.waiting) { port = p; break; }
+        if (!r.open) break; // our server takes the first free port in this order, so it is not past here
       }
       if (this.#waiting !== token) return;
       if (port) {
         this.#waiting = undefined;
-        return this.#open('127.0.0.1', port, norm);
+        return this.#open('127.0.0.1', port, { code: norm });
       }
       this.#waitTimer = setTimeout(() => void scan(), options.intervalMs ?? 1500);
     };
     void scan();
   }
 
-  #open(host: string, port: number, code: string): void {
+  /**
+   * Looks (quietly, until it finds one) for a running assistant tool server on this computer that has no app linked yet, and asks it to link by this page's address.
+   * A server that already trusts this address links at once; otherwise the assistant asks the composer to confirm, once, in its chat.
+   */
+  watch(options: { intervalMs?: number } = {}): void {
+    this.disconnect();
+    if (!(this.#o.WebSocketImpl ?? globalThis.WebSocket)) return this.#set('failed', 'This browser cannot open the link.');
+    const token = {};
+    this.#waiting = token;
+    this.#set('watching', 'Looking for a running Claude with the AllegroScore connector…');
+    const scan = async (): Promise<void> => {
+      if (this.#waiting !== token) return;
+      let port = 0;
+      // not while the tab is in the background: no need to knock on local ports for a page nobody is looking at
+      if (typeof document === 'undefined' || !document.hidden) {
+        // servers take the first free port, so they sit side by side from the first: stop at the first closed one (failed connections to one address are slowed by browsers)
+        for (let p: number = LINK_PORTS.first; p <= LINK_PORTS.last; p++) {
+          if (this.#waiting !== token) return;
+          const r = await this.#probe(p);
+          if (!r.open) break;
+          if (!r.linked) { port = p; break; }
+        }
+      }
+      if (this.#waiting !== token) return;
+      if (port) {
+        this.#waiting = undefined;
+        return this.#open('127.0.0.1', port, { pair: true });
+      }
+      this.#waitTimer = setTimeout(() => void scan(), options.intervalMs ?? 2500);
+    };
+    void scan();
+  }
+
+  /** Asks whatever listens on this port, with a ping that never counts as a wrong code, whether it is a tool server and what state it is in. */
+  #probe(port: number): Promise<{ open: false } | { open: true; waiting: boolean; linked: boolean }> {
+    const Impl = this.#o.WebSocketImpl ?? globalThis.WebSocket;
+    return new Promise((resolve) => {
+      let socket: WebSocket;
+      try { socket = new Impl(`ws://127.0.0.1:${port}`); } catch { return resolve({ open: false }); }
+      const done = (r: { open: false } | { open: true; waiting: boolean; linked: boolean }) => { clearTimeout(timer); socket.onopen = socket.onmessage = socket.onerror = socket.onclose = null; try { socket.close(); } catch { /* already closed */ } resolve(r); };
+      const timer = setTimeout(() => done({ open: false }), 1500);
+      socket.onopen = () => socket.send(JSON.stringify({ t: 'ping' } satisfies ClientMessage));
+      socket.onmessage = (ev) => {
+        try {
+          const m = JSON.parse(String(ev.data)) as { t?: string; waiting?: boolean; linked?: boolean };
+          done({ open: true, waiting: m.t === 'ready' && m.waiting === true, linked: m.t !== 'ready' || m.linked === true });
+        } catch { done({ open: true, waiting: false, linked: true }); }
+      };
+      socket.onerror = () => done({ open: false });
+      socket.onclose = () => done({ open: false });
+    });
+  }
+
+  #open(host: string, port: number, auth: { code: string } | { pair: true }): void {
     const Impl = this.#o.WebSocketImpl ?? globalThis.WebSocket;
     if (!Impl) return this.#set('failed', 'This browser cannot open the link.');
     this.#set('connecting', `Connecting to ${host}:${port}…`);
@@ -174,7 +218,7 @@ export class AssistantLink {
     this.#socket = socket;
     const where = `${host}:${port}`;
     const timer = setTimeout(() => { if (this.#socket === socket && this.state === 'connecting') { this.#set('failed', `No answer from ${where}. Is the assistant's tool server running, and is the code from this session? (If this page is on another computer, the server must be reachable from it.)`); socket.close(); } }, this.#o.connectTimeoutMs ?? 6000);
-    socket.onopen = () => socket.send(JSON.stringify({ t: 'hello', code, app: this.#o.appName } satisfies ClientMessage));
+    socket.onopen = () => socket.send(JSON.stringify(('code' in auth ? { t: 'hello', code: auth.code, app: this.#o.appName } : { t: 'pair', app: this.#o.appName }) satisfies ClientMessage));
     socket.onmessage = (ev) => void this.#receive(socket, String(ev.data));
     socket.onerror = () => { if (this.#socket === socket && this.state === 'connecting') this.#set('failed', `Could not reach ${where}. Is the assistant's tool server running, and does the browser allow this page to connect to the local computer?`); };
     socket.onclose = () => {
@@ -182,6 +226,7 @@ export class AssistantLink {
       if (this.#socket !== socket) return;
       this.#socket = undefined;
       if (this.state === 'linked') this.#set('off', 'The assistant disconnected.');
+      else if (this.state === 'pending') this.#set('off', 'The assistant went away before it confirmed.');
       else if (this.state === 'connecting') this.#set('failed', 'The link closed before it was ready.');
     };
   }
@@ -208,7 +253,9 @@ export class AssistantLink {
     } catch {
       return;
     }
-    if (m.t === 'welcome') {
+    if (m.t === 'pending') {
+      this.#set('pending', `Found Claude. Tell it what you want to do with your score: it will ask you, once, to confirm that this app (${m.origin}) is yours.`);
+    } else if (m.t === 'welcome') {
       this.server = m.server;
       this.#set('linked', `Linked to ${m.server}.`);
     } else if (m.t === 'denied') {
