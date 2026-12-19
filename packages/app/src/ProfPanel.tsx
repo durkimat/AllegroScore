@@ -328,6 +328,62 @@ function RhythmMapView({ model }: { model: AppModel }) {
 }
 
 /** Advice about rhythm and texture from the engine alone: voices moving together, everything busy, everything static, a piano that only doubles. */
+/** A command or phrase to copy: always shown as text, and copied with one click where the browser allows it (it does not on a plain-http network address). */
+function CopyLine({ text, id }: { text: string; id: string }) {
+  const [note, setNote] = useState('');
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setNote('Copied.');
+    } catch {
+      setNote('This address cannot use the clipboard: select the text and copy it.');
+    }
+  };
+  return (
+    <div className="copy-line">
+      <code data-testid={`${id}-text`}>{text}</code>
+      <button className="btn small" data-testid={`${id}-copy`} onClick={() => void copy()}>Copy</button>
+      {note && <span className="muted" role="status">{note}</span>}
+    </div>
+  );
+}
+
+/** First-time setup: three steps for Claude Desktop or Claude Code, ending in the link code. The app cannot install anything itself, so it offers the files and the exact words. */
+function AssistantSetup() {
+  const [tool, setTool] = useState<'desktop' | 'code'>('desktop');
+  const url = (name: string) => new URL(`downloads/${name}`, document.baseURI).href;
+  const command = `curl -fsSL -o ~/allegroscore-mcp.mjs ${url('allegroscore-mcp.mjs')} && claude mcp add allegroscore -- node ~/allegroscore-mcp.mjs`;
+  return (
+    <div className="assistant-setup" data-testid="assistant-setup">
+      <div className="row" role="tablist" aria-label="Which Claude">
+        <button className={`chip link ${tool === 'desktop' ? 'info' : ''}`} role="tab" aria-selected={tool === 'desktop'} data-testid="setup-desktop" onClick={() => setTool('desktop')}>Claude Desktop</button>
+        <button className={`chip link ${tool === 'code' ? 'info' : ''}`} role="tab" aria-selected={tool === 'code'} data-testid="setup-code" onClick={() => setTool('code')}>Claude Code</button>
+      </div>
+      <ol className="setup-steps">
+        <li>
+          {tool === 'desktop' ? (
+            <>
+              <b>Install the connector once.</b> Download it, then open the downloaded file on the computer where Claude Desktop is installed (double-click it) and press Install. It asks for a folder to share: the default is fine.
+              <div className="row"><a className="btn small primary" data-testid="setup-download" href={url('allegroscore.mcpb')} download>Download the connector</a></div>
+            </>
+          ) : (
+            <>
+              <b>Add the connector once.</b> Paste this into a terminal on the computer where Claude Code runs. (To update it later, run it again.)
+              <CopyLine text={command} id="setup-command" />
+            </>
+          )}
+        </li>
+        <li>
+          <b>Ask Claude for a link code.</b> Start a new chat (or restart Claude Code) and say:
+          <CopyLine text="Link to AllegroScore" id="setup-phrase" />
+        </li>
+        <li><b>Paste the code below</b> and press Connect.</li>
+      </ol>
+      <p className="muted">It uses your own signed-in Claude, so no API key or extra account is needed. The connector runs only on your computer, reads and writes only its one folder, and sends nothing over the internet.</p>
+    </div>
+  );
+}
+
 /** The link to an assistant's tool server: paste its link code, and its options arrive in this panel. */
 function AssistantSection({ model }: { model: AppModel }) {
   const [open, setOpen] = useState(false);
@@ -340,7 +396,8 @@ function AssistantSection({ model }: { model: AppModel }) {
       </button>
       {open && (
         <div className="assistant-body">
-          <p className="muted">Connect an assistant (Claude, Codex, Gemini) that is running AllegroScore's tool server on this computer: ask it for a link code and paste it here. Its options then appear below as A, B, C, with the same checks as Prof's, for you to hear, accept or reject. See docs/MCP.md.</p>
+          {a.state !== 'linked' && <AssistantSetup />}
+          <p className="muted">Once linked, your assistant's options appear below as A, B, C, with the same checks as Prof's, for you to hear, accept or reject. More in docs/MCP.md.</p>
           <div className="row">
             <input data-testid="assistant-code" value={code} placeholder="47321-ABCD2345" aria-label="Link code" onChange={(e) => setCode(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && code.trim()) a.connect(code); }} />
             <button className="btn small primary" data-testid="assistant-connect" disabled={!code.trim() || a.state === 'connecting'} onClick={() => a.connect(code)}>Connect</button>

@@ -4,6 +4,14 @@ The AllegroScore **tool server** lets an AI assistant you already use (Claude De
 
 Aimed at a computer or tablet with the assistant's app open beside AllegroScore. Phones are not supported: the server runs on your computer, and the web and phone Claude apps cannot reach a local server.
 
+## Easiest setup: the wizard in the app
+Open the Prof panel, then **Assistant link**. It shows three steps for Claude Desktop or Claude Code:
+1. **Desktop:** download the connector (`allegroscore.mcpb`) and open it on the computer where Claude Desktop is installed; press Install and accept the folder it suggests. **Claude Code:** copy the one-line command (it downloads the server from your app and runs `claude mcp add`).
+2. Start a new chat and say "Link to AllegroScore".
+3. Paste the code it gives you into the panel and press Connect.
+
+No API key or extra account is needed: it uses the Claude you are already signed in to, and the connector sends nothing over the internet. After an AllegroScore update, download and install the connector again. The `.mcpb` file passes the official `mcpb validate` check and its server runs from the unpacked folder; I have not been able to try the double-click install in Claude Desktop itself.
+
 ## What it can do
 | Tool | What for |
 |---|---|

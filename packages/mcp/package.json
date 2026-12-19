@@ -9,7 +9,7 @@
     "allegroscore-mcp": "./dist/server.mjs"
   },
   "scripts": {
-    "build": "tsc -b && node build.mjs"
+    "build": "tsc -b && node build.mjs && node ../../tools/pack-mcpb.mjs"
   },
   "dependencies": {
     "@allegroscore/ai": "*",

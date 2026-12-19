@@ -7,7 +7,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
 const dir = mkdtempSync(join(tmpdir(), 'allegro-smoke-'));
-const transport = new StdioClientTransport({ command: process.execPath, args: ['packages/mcp/dist/server.mjs'], env: { ...process.env, ALLEGROSCORE_WORKSPACE: dir }, stderr: 'pipe' });
+const transport = new StdioClientTransport({ command: process.execPath, args: [process.env.SERVER ?? 'packages/mcp/dist/server.mjs'], env: { ...process.env, ALLEGROSCORE_WORKSPACE: dir }, stderr: 'pipe' });
 const client = new Client({ name: 'smoke', version: '1' });
 let failed = 0;
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) failed++; };

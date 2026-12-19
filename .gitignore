@@ -30,3 +30,6 @@ logs/
 # Sound bank fetched at build time (see packages/app/public/packs/musescore-general/CREDITS.md)
 packages/app/public/packs/musescore-general/*.sf3
 packages/app/public/packs/musescore-general/*.part
+
+# Generated downloads offered by the app (extension and tool server)
+packages/app/public/downloads/

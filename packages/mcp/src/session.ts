@@ -33,7 +33,9 @@ export class Session {
   file: string | undefined;
 
   constructor(workspace?: string) {
-    this.workspace = resolve(workspace ?? process.env.ALLEGROSCORE_WORKSPACE ?? join(homedir(), 'AllegroScore-workspace'));
+    // an extension host that could not fill in the folder setting leaves its placeholder text behind: that means "not set"
+    const fromEnv = process.env.ALLEGROSCORE_WORKSPACE?.trim();
+    this.workspace = resolve(workspace ?? (fromEnv && !fromEnv.includes('${') ? fromEnv : undefined) ?? join(homedir(), 'AllegroScore-workspace'));
     mkdirSync(this.workspace, { recursive: true });
   }
 
