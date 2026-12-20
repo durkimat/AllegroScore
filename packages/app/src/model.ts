@@ -1104,6 +1104,11 @@ export class AppModel {
   setPartGrade(partId: string, grade: number | null): void {
     this.#edit(() => this.doc.execute({ type: 'setPartGrade', partId, grade }, grade === null ? 'Remove part grade' : `Set part grade ${grade}`));
   }
+  /** Gives every part the same grade (or clears them all), as one undoable step. */
+  setAllPartGrades(grade: number | null): void {
+    const ids = this.doc.score.parts.map((p) => p.id);
+    this.#edit(() => this.doc.execute({ type: 'batch', commands: ids.map((partId) => ({ type: 'setPartGrade' as const, partId, grade })) }, grade === null ? 'Remove all part grades' : `Set every part to grade ${grade}`));
+  }
   /** The task Prof is given to make graded parts easier: what is too hard, where, and what to keep. */
   get gradeTask(): string | null {
     const score = this.displayed;

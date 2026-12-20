@@ -39,5 +39,11 @@ await p.getByTestId('part-menu-grade').selectOption('');
 check('clearing the grade removes it', await p.evaluate(() => __model.doc.score.parts[0].grade === undefined));
 await p.evaluate(() => __model.undo?.());
 check('undo brings the grade back', await p.evaluate(() => __model.doc.score.parts[0].grade === 8));
+// the whole ensemble at one grade, from Score setup
+await p.evaluate(() => { __model.newScore('satb', { title: 'Choir', bars: 4, time: { beats: 4, beatType: 4 }, key: { fifths: 0, mode: 'major' } }); __model.openDialog('setup'); });
+await p.getByTestId('setup-grade-all').selectOption('2');
+check('every part gets the grade', await p.evaluate(() => __model.doc.score.parts.length === 4 && __model.doc.score.parts.every((x) => x.grade === 2)));
+await p.getByTestId(`part-grade-${await p.evaluate(() => __model.doc.score.parts[1].id)}`).selectOption('5');
+check('one part can differ, and the box then says Mixed', await p.evaluate(() => __model.doc.score.parts[1].grade === 5) && (await p.getByTestId('setup-grade-all').inputValue()) === 'mixed');
 check('no page errors', errs.length === 0, errs.join(' | '));
 await b.close();

@@ -1,4 +1,4 @@
-import { eventTicks, keyAt, parseVoiceKey, timeAt } from './model';
+import { eventTicks, keyAt, measureLength, parseVoiceKey, timeAt } from './model';
 import type { KeySignature, Part, Score } from './model';
 import { parsePitch, toMidi } from './pitch';
 import { PART_PRESETS } from './presets';
@@ -19,7 +19,7 @@ import { TICKS_PER_QUARTER } from './duration';
 export type Grade = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 export const GRADES: readonly Grade[] = [1, 2, 3, 4, 5, 6, 7, 8];
 
-export type Family = 'strings' | 'woodwind' | 'brass' | 'voice' | 'other';
+export type Family = 'strings' | 'woodwind' | 'brass' | 'voice' | 'keyboard' | 'guitar' | 'other';
 
 export interface GradeProfile {
   /** Most sharps or flats in the key signature. */
@@ -65,7 +65,7 @@ export const GRADE_PROFILES: Record<Grade, GradeProfile> = {
  * boards only publish the range of their SIGHT-READING test, which both boards set below the exam grade (Trinity: about two grades), so we use the next grade's figure
  * (our judgement). Grade 8 and "full" mean the instrument's whole comfortable range.
  */
-const RANGE_SPANS: Record<Exclude<Family, 'other'>, readonly number[]> = {
+const RANGE_SPANS: Partial<Record<Family, readonly number[]>> = {
   strings: [19, 26, 28, 31, 33, 33, 36, 99],
   woodwind: [12, 19, 19, 24, 24, 99, 99, 99],
   brass: [9, 12, 16, 19, 21, 24, 99, 99],
@@ -75,7 +75,7 @@ const RANGE_SPANS: Record<Exclude<Family, 'other'>, readonly number[]> = {
 /** The bands for a grade, with the range width for this kind of instrument. */
 export function profileFor(grade: Grade, family: Family): GradeProfile {
   const base = GRADE_PROFILES[grade];
-  const spans = family === 'other' ? undefined : RANGE_SPANS[family];
+  const spans = RANGE_SPANS[family];
   return spans ? { ...base, rangeSpan: spans[grade - 1]! } : base;
 }
 
@@ -97,8 +97,22 @@ export function familyOf(part: Part): Family {
   if (['flute', 'oboe', 'clarinet', 'bassoon', 'sax', 'recorder'].includes(sound)) return 'woodwind';
   if (['horn', 'trumpet', 'trombone', 'tuba'].includes(sound)) return 'brass';
   if (['choir', 'voice'].includes(sound)) return 'voice';
+  if (['piano', 'organ'].includes(sound)) return 'keyboard';
+  if (sound === 'guitar') return 'guitar';
   return 'other';
 }
+
+/**
+ * Most notes sounding at one time in a keyboard or guitar part, by grade. From the "part writing" columns of the LCME piano (2026) and classical guitar (2022) sight-reading
+ * parameters (single line and hands separately at grade 1, two parts at 2 and 3, three or four parts from 4 to 6, up to six at 8) and, for guitar, from the positions: the
+ * boards set sight-reading below the exam grade, so each grade here uses the next grade's figure (our judgement, as for the range widths).
+ */
+const MAX_AT_ONCE: Partial<Record<Family, readonly number[]>> = {
+  keyboard: [2, 2, 3, 4, 4, 5, 6, 6],
+  guitar: [2, 2, 3, 3, 4, 4, 4, 6],
+};
+/** Highest sounding note on a guitar by grade, from the highest position in the sight-reading parameters (first position at grade 1, up to the tenth at grade 8; one grade on, as above). */
+const GUITAR_HIGHEST: readonly number[] = [68, 69, 69, 70, 74, 75, 77, 88];
 
 const rangeOf = (part: Part): { low: number; high: number } | undefined => {
   const preset = PART_PRESETS.find((p) => p.key === part.instrument);
@@ -201,7 +215,7 @@ export function gradeProblems(score: Score, grades: Record<string, number> = par
     const shift = part.transpose?.semitones ?? 0;
     const breathes = family === 'woodwind' || family === 'brass' || family === 'voice';
     let span: { low: number; high: number } | undefined;
-    if (range) {
+    if (range && family !== 'keyboard' && family !== 'guitar') {
       const mid = (range.low + range.high) / 2;
       const half = Math.min(profile.rangeSpan, range.high - range.low) / 2;
       span = profile.rangeSpan >= range.high - range.low ? range : { low: Math.round(mid - half), high: Math.round(mid + half) };
@@ -235,13 +249,14 @@ export function gradeProblems(score: Score, grades: Record<string, number> = par
           if (e.tuplet && !profile.tuplets) add(bar, key, 'grade-tuplet', 'triplets and other tuplets are harder than this grade allows', [e.id]);
           if (len > 0 && len < profile.shortestNote && !e.tuplet) add(bar, key, 'grade-rhythm', 'a note this short is harder than this grade allows', [e.id]);
           const midis = e.pitches.map(toMidi);
-          if (midis.length > profile.maxChordNotes && (family === 'strings' || family === 'other')) add(bar, key, 'grade-chord', `${midis.length}-note chords are harder than this grade allows (at most ${profile.maxChordNotes})`, [e.id]);
-          if (midis.length > 1 && family !== 'strings' && family !== 'other') add(bar, key, 'grade-chord', 'this instrument plays one note at a time', [e.id]);
+          if (midis.length > profile.maxChordNotes && family === 'strings') add(bar, key, 'grade-chord', `${midis.length}-note chords are harder than this grade allows (at most ${profile.maxChordNotes})`, [e.id]);
+          if (midis.length > 1 && (family === 'woodwind' || family === 'brass' || family === 'voice')) add(bar, key, 'grade-chord', 'this instrument plays one note at a time', [e.id]);
           const top = Math.max(...midis);
           const bottom = Math.min(...midis);
           if (span && (top > span.high || bottom < span.low)) add(bar, key, 'grade-range', 'a note outside the range this grade is given', [e.id]);
+          if (family === 'guitar' && top > GUITAR_HIGHEST[g - 1]!) add(bar, key, 'grade-range', 'a note higher than the positions this grade uses on the guitar', [e.id]);
           if (midis.some((x) => !allowedInKey(x, keySig, profile.chromatic))) add(bar, key, 'grade-chromatic', profile.chromatic === 'none' ? 'a note outside the key is harder than this grade allows' : 'a note outside the key and its usual minor extras is harder than this grade allows', [e.id]);
-          if (prevMidi !== undefined && Math.abs(midis[0]! - prevMidi) > profile.maxLeap) add(bar, key, 'grade-leap', `a jump of ${Math.abs(midis[0]! - prevMidi)} semitones is wider than this grade allows (${profile.maxLeap})`, [e.id]);
+          if (family !== 'keyboard' && prevMidi !== undefined && Math.abs(midis[0]! - prevMidi) > profile.maxLeap) add(bar, key, 'grade-leap', `a jump of ${Math.abs(midis[0]! - prevMidi)} semitones is wider than this grade allows (${profile.maxLeap})`, [e.id]);
           if (hazards.length > 0) {
             const written = midis.map((x) => x - shift);
             const ctx: HazardCtx = { written, trill: e.ornament === 'trill', grade: g, ...(prevWritten !== undefined ? { prev: { written: prevWritten, slurred: slurOpen } } : {}) };
@@ -260,6 +275,30 @@ export function gradeProblems(score: Score, grades: Record<string, number> = par
               sinceRest = 0;
             }
           }
+        }
+      }
+    }
+    const most = MAX_AT_ONCE[family]?.[g - 1];
+    if (most !== undefined) {
+      // how many notes sound together at the start of each note, across all the voices of this part
+      const spans: { start: number; end: number; n: number; bar: number; id: string; voice: string }[] = [];
+      let barStart = 0;
+      for (let bar = 0; bar < score.measures.length; bar++) {
+        for (const key of keys) {
+          let at = barStart;
+          for (const e of score.measures[bar]!.voices[key] ?? []) {
+            const len = eventTicks(e);
+            if (!e.grace && e.pitches.length > 0) spans.push({ start: at, end: at + len, n: e.pitches.length, bar, id: e.id, voice: key });
+            at += len;
+          }
+        }
+        barStart += measureLength(score, bar);
+      }
+      for (const sp of spans) {
+        const together = spans.filter((o) => o.start <= sp.start && o.end > sp.start).reduce((a, o) => a + o.n, 0);
+        if (together > most && !problems.some((p) => p.code === 'grade-texture' && p.eventIds?.[0] === sp.id)) {
+          const m = score.measures[sp.bar]!;
+          problems.push({ severity: 'warning', code: 'grade-texture', measureId: m.id, measureNumber: sp.bar + 1, voice: sp.voice, message: `${part.name}, ${GRADE_LABEL(g)}: ${together} notes sounding together is more than this grade allows (${most})`, eventIds: [sp.id] });
         }
       }
     }

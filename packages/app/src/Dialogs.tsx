@@ -337,12 +337,23 @@ function SetupDialog({ model }: { model: AppModel }) {
     <Modal title="Score setup" onClose={close} onOk={() => { if (title !== score.title) model.setTitle(title); close(); }} okLabel="Done">
       <label>Title <input data-testid="setup-title" className="wide" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
       <label>Style <select data-testid="setup-style" value={score.style ?? DEFAULT_STYLE} onChange={(e) => model.setStyle(e.target.value)}>{STYLES.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+      <label title="Gives every part the same difficulty grade, then you can change single parts. 1 is the easiest.">All parts grade
+        <select data-testid="setup-grade-all" value={score.parts.every((p) => p.grade === score.parts[0]!.grade) ? (score.parts[0]!.grade ?? '') : 'mixed'} onChange={(e) => e.target.value !== 'mixed' && model.setAllPartGrades(e.target.value === '' ? null : Number(e.target.value))}>
+          {!score.parts.every((p) => p.grade === score.parts[0]!.grade) && <option value="mixed">Mixed</option>}
+          <option value="">Not graded</option>
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((g) => <option key={g} value={g}>Grade {g}</option>)}
+        </select>
+      </label>
       <div className="parts-list">
         {score.parts.map((p) => (
           <div className="row" key={p.id}>
             <input data-testid={`part-name-${p.id}`} className="wide" defaultValue={p.name} aria-label={`Name of ${p.name}`} onBlur={(e) => e.target.value.trim() && e.target.value !== p.name && model.renameInstrument(p.id, e.target.value)} />
             <select data-testid={`part-sound-${p.id}`} aria-label={`Sound of ${p.name}`} value={soundOf(p)} onChange={(e) => model.setSound(p.id, e.target.value)}>
               {SOUNDS.map((s) => <option key={s.key} value={s.key}>{s.name}</option>)}
+            </select>
+            <select data-testid={`part-grade-${p.id}`} aria-label={`Grade of ${p.name}`} value={p.grade ?? ''} onChange={(e) => model.setPartGrade(p.id, e.target.value === '' ? null : Number(e.target.value))}>
+              <option value="">No grade</option>
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((g) => <option key={g} value={g}>Grade {g}</option>)}
             </select>
             <button className={`btn small ${model.muted.has(p.id) ? 'primary' : ''}`} data-testid={`part-mute-${p.id}`} aria-pressed={model.muted.has(p.id)} title="Mute" onClick={() => model.toggleMute(p.id)}>M</button>
             <button className={`btn small ${model.soloed.has(p.id) ? 'primary' : ''}`} data-testid={`part-solo-${p.id}`} aria-pressed={model.soloed.has(p.id)} title="Solo" onClick={() => model.toggleSolo(p.id)}>S</button>

@@ -110,6 +110,24 @@ describe('grades', () => {
     expect(gradeProblems(f, { [f.parts[0]!.id]: 8 }).some((p) => /perfect fifth/.test(p.message))).toBe(false);
   });
 
+  it('limits how many notes sound together in a piano part, and the high notes of a guitar part', () => {
+    let s = flute(0, '#allegro 0.2\nm1\nMel: C4q C4q C4q C4q');
+    const v = Object.keys(s.measures[0]!.voices)[0]!;
+    s = { ...s, parts: s.parts.map((p) => ({ ...p, name: 'Piano', instrument: 'piano', sound: 'piano' })) };
+    const first = s.measures[0]!.voices[v]![0]!;
+    first.pitches = [{ step: 'C', alter: 0, octave: 4 }, { step: 'E', alter: 0, octave: 4 }, { step: 'G', alter: 0, octave: 4 }, { step: 'C', alter: 0, octave: 5 }];
+    const id = s.parts[0]!.id;
+    expect(gradeProblems(s, { [id]: 1 }).some((p) => p.code === 'grade-texture' && /4 notes sounding together/.test(p.message))).toBe(true);
+    expect(gradeProblems(s, { [id]: 6 }).some((p) => p.code === 'grade-texture')).toBe(false);
+    expect(familyOf(s.parts[0]!)).toBe('keyboard');
+    // a guitar part: a high note is too high for grade 1, fine at grade 8
+    let g = flute(0, '#allegro 0.2\nm1\nMel: C4q C4q C4q C4q');
+    g = { ...g, parts: g.parts.map((p) => ({ ...p, name: 'Guitar', instrument: 'guitar', sound: 'guitar' })) };
+    g.measures[0]!.voices[v]![0]!.pitches = [{ step: 'C', alter: 0, octave: 6 }];
+    expect(gradeProblems(g, { [g.parts[0]!.id]: 1 }).some((p) => p.code === 'grade-range')).toBe(true);
+    expect(gradeProblems(g, { [g.parts[0]!.id]: 8 }).some((p) => p.code === 'grade-range')).toBe(false);
+  });
+
   it('rejects a grade that is not 1 to 8', () => {
     const s = flute(0, '#allegro 0.2\nm1\nMel: C5w');
     expect(() => gradeProblems(s, { [s.parts[0]!.id]: 9 })).toThrow(/1 to 8/);
@@ -120,6 +138,6 @@ describe('grades', () => {
     expect(familyOf(s.parts[0]!)).toBe('woodwind');
     expect(familyOf({ ...s.parts[0]!, name: 'Violin', sound: 'violin' })).toBe('strings');
     expect(familyOf({ ...s.parts[0]!, name: 'Soprano', sound: 'choir' })).toBe('voice');
-    expect(familyOf({ ...s.parts[0]!, name: 'Piano', sound: 'piano' })).toBe('other');
+    expect(familyOf({ ...s.parts[0]!, name: 'Piano', sound: 'piano' })).toBe('keyboard');
   });
 });
