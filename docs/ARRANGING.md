@@ -8,6 +8,14 @@
 - **MusicXML from MuseScore** is read the same way: a part's `<transpose>` (including `<octave-change>`) makes it a transposing part, its notes are converted to concert pitch, and, if the first part is transposing, the global key is converted too.
 - The part menu (click a part's name) has an **Instrument** list. Changing it sets the sound, the transposition and the clef; the music keeps sounding as it was.
 
+## Writing from a source with Prof or Claude
+
+- With two or more scores open, the Prof panel shows **Write from**: pick the open score to work from (a newly opened source is picked for you). Select bars and staves in the source tab and the chip under the picker says what will be sent, for example *bars 2-3 of "Gloria", Soprano 1*. Then ask as normal in the score you are writing ("write this for clarinet and horn", "make a choir version of the melody").
+- **Prof** gets those bars as read-only notation (sounding pitch, at most 16 bars, from the start of your selection) with an instruction to keep the melody, harmony, rhythm and form recognisable and not to copy bars into a part where they do not fit. It also gets one line per instrument it is writing for: the sounding range, the comfortable range, and that transposing instruments are still written in sounding pitch in the notation.
+- **Your Claude** is told in the message it is handed, and through the link: `get_live_selection` lists the other open scores and instruments, and the new `get_live_source` tool reads source bars (chosen ones by default, or any bars and parts asked for, 16 bars at a time). Claude answers with `propose_to_app` for the main score as before.
+- The source is never changed by any of this, and nothing is sent when "nothing (just this score)" is chosen. If the score you are in is itself a locked source, no source is sent.
+- Combine with **Arrange** when you want the mechanical copy first (octave fitting and a range report) and Prof or Claude to refine it.
+
 ## MIDI files
 
 - **Export** (Export menu > MIDI): a format-1 file with a conductor track (title, tempo, time and key signatures) and one track per part, repeats played out. It is always sounding pitch, so transposing instruments need no special handling. Muted parts are left out.
@@ -17,9 +25,8 @@
 
 ## Not done yet (in order of what I would do next)
 
-1. Showing the source to Prof and to Claude while writing into a target (and multi-score tools in the assistant link).
-2. Choir recipes: instrumental to choir (lyrics or vocalise, SATB layout), pop/lead sheet to choir.
-3. Orchestration technique entries in the library, with real sources.
+1. Choir recipes: instrumental to choir (lyrics or vocalise, SATB layout), pop/lead sheet to choir.
+2. Orchestration technique entries in the library, with real sources.
 
 ## Honest limits
 

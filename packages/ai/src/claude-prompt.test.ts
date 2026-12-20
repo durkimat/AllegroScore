@@ -17,4 +17,10 @@ describe('the message for Claude', () => {
     expect(t).toContain('1. Call get_live_selection');
     expect(t).toContain('Be balanced');
   });
+  it('tells Claude about an open source score only when there is one', () => {
+    expect(claudePrompt({ task: 'x' })).not.toContain('get_live_source');
+    const t = claudePrompt({ task: 'Make a clarinet version', source: 'bars 2-3 of "Gloria", Soprano 1' });
+    expect(t).toContain('Call get_live_source');
+    expect(t).toContain('bars 2-3 of "Gloria", Soprano 1');
+  });
 });

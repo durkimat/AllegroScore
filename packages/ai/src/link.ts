@@ -11,6 +11,8 @@ export type LinkRequest =
   | { op: 'get_selection' }
   | { op: 'get_score' }
   | { op: 'get_decisions' }
+  /** Music from another open score (a source): the bars and parts the composer chose there, or the ones asked for. */
+  | { op: 'get_source'; tab?: number; fromBar?: number; toBar?: number; parts?: string[] }
   | { op: 'propose'; notation: string; title: string; explanation?: string; techniques?: string[]; fromBar?: number; toBar?: number; parts?: string[] };
 
 export type ClientMessage =
@@ -31,6 +33,21 @@ export interface SelectionInfo {
   parts: { id: string; name: string; staves: number }[];
   /** 1-based bars and the part ids selected, or undefined when nothing is selected. */
   selection?: { fromBar: number; toBar: number; parts: string[] };
+  /** What the parts being worked on can play, one line per part with a known instrument. */
+  instruments?: string[];
+  /** The other scores open in the app (sources to work from). `tab` is the number to pass to get_source. */
+  sources?: { tab: number; title: string; locked: boolean; bars: number; parts: { id: string; name: string; staves: number }[]; selection?: { fromBar: number; toBar: number; parts: string[] }; chosen: boolean }[];
+}
+
+export interface SourceInfo {
+  title: string;
+  fromBar: number;
+  toBar: number;
+  /** Notation of the bars, in sounding pitch, in the same notation apply_notation reads. */
+  notation: string;
+  /** Set when the bars asked for were cut short. */
+  truncated?: string;
+  instruments?: string[];
 }
 
 export interface DecisionInfo {

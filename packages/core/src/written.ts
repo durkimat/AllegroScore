@@ -105,3 +105,14 @@ export function presetRange(preset: PartPreset): InstrumentRangeMidi | undefined
   const r = preset.range;
   return r ? { low: toMidi(parsePitch(r.low)), high: toMidi(parsePitch(r.high)), comfortLow: toMidi(parsePitch(r.comfortLow)), comfortHigh: toMidi(parsePitch(r.comfortHigh)) } : undefined;
 }
+
+/** The instrument facts a writer needs, in a line of words: sounding range and how the part is written. Empty when the part has no known instrument. */
+export function instrumentFacts(part: Part): string | undefined {
+  const preset = presetOf(part);
+  const r = preset?.range;
+  if (!preset || !r) return undefined;
+  const written = part.transpose && isTransposing(part)
+    ? `; its music is written ${Math.abs(part.transpose.semitones)} semitone${Math.abs(part.transpose.semitones) === 1 ? '' : 's'} ${part.transpose.semitones < 0 ? 'higher' : 'lower'} than it sounds (the notation you read and write is always the SOUNDING pitch)`
+    : '';
+  return `${part.name}${part.name === preset.name ? '' : ` (${preset.name})`}: sounding range ${r.low}-${r.high}, comfortable ${r.comfortLow}-${r.comfortHigh}${written}`;
+}

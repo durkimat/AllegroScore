@@ -1,5 +1,5 @@
-import { DEFAULT_REGISTRY, ProposalStore, applyCommand, applyNotation, checkRules, checkScoreRules, describeRulesForPrompt, describeSegmentsForPrompt, passagesAt, pinnedTechniques, reportRules, reportSegments, analyse, analysisToPrompt, harmonisationFor, harmonise, measureLength, selectionEvents, serializeNotation, timeAt } from '@allegroscore/core';
-import type { Command, IdGenerator, NewProposal, Problem, ProposalRange, ResolvedRules, RuleSet, RuleSettings, Score, ValidationOptions } from '@allegroscore/core';
+import { DEFAULT_REGISTRY, ProposalStore, applyCommand, applyNotation, checkRules, checkScoreRules, describeRulesForPrompt, describeSegmentsForPrompt, passagesAt, pinnedTechniques, reportRules, reportSegments, analyse, analysisToPrompt, harmonisationFor, harmonise, instrumentFacts, measureLength, selectionEvents, serializeNotation, timeAt } from '@allegroscore/core';
+import type { Command, IdGenerator, NewProposal, Problem, ProposalRange, ResolvedRules, StaffRef, RuleSet, RuleSettings, Score, ValidationOptions } from '@allegroscore/core';
 import type { Technique } from '@allegroscore/techniques';
 import { constraintsOf, renderForPrompt, selectTechniques } from '@allegroscore/techniques';
 import { annotateDurationErrors, padShortBars } from './durations';
@@ -9,7 +9,7 @@ import { chooseTier } from './router';
 import type { Quality, Tier } from './router';
 import { repairErrors } from './repair';
 import type { Judgement } from './repair';
-import type { Ambition, HistoryTurn, ProfOption, ProfProvider, ProfReply } from './provider';
+import type { Ambition, HistoryTurn, ProfOption, ProfProvider, ProfReply, ProfRequest } from './provider';
 
 export interface AskProfOptions {
   provider: ProfProvider;
@@ -29,6 +29,10 @@ export interface AskProfOptions {
   history?: HistoryTurn[];
   /** How far from the existing music the options should go. */
   ambition?: Ambition;
+  /**
+   * Music from another open score to work from. Only the notation is sent; it is never changed. At most `SOURCE_BAR_LIMIT` bars are sent, from the start of the range.
+   */
+  source?: { score: Score; title: string; fromMeasure: number; toMeasure: number; staves?: StaffRef[] };
   /** Bars of read-only context to include before and after the selection. */
   contextBars?: number;
   nextId: IdGenerator;
@@ -105,6 +109,9 @@ const regionText = (score: Score, r: ProposalRange): string => {
   return `${who}, ${r.fromMeasure === r.toMeasure ? `bar ${r.fromMeasure + 1}` : `bars ${r.fromMeasure + 1}-${r.toMeasure + 1}`}`;
 };
 
+/** The most source bars sent in one question (the rest would swamp the model and the checks). */
+export const SOURCE_BAR_LIMIT = 16;
+
 export async function askProf(input: AskProfOptions): Promise<AskProfResult> {
   const multi = input.regions !== undefined && input.regions.length > 1;
   const opts: AskProfOptions = multi ? { ...input, range: boundingRange(input.score, input.regions!) } : input;
@@ -176,6 +183,18 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
     ? passagesAt(score, range.fromMeasure, range.staves).concat(passagesAt(score, range.toMeasure, range.staves)).filter((p, i, a) => a.indexOf(p) === i && p.notes.trim()).map((p) => `${p.title}: ${p.notes.trim()}`)
     : [];
   const styleText = scored && scored.segments.length > 1 ? scored.segments.map((x) => x.style).join(' / ') : style;
+  const instruments = grounded ? [...new Set(range.staves.map((st) => st.part))].map((id) => score.parts.find((p) => p.id === id)).flatMap((p) => (p ? [instrumentFacts(p)] : [])).filter((l): l is string => !!l) : [];
+  let source: ProfRequest['source'];
+  if (opts.source) {
+    const sc = opts.source.score;
+    const last = Math.min(opts.source.toMeasure, sc.measures.length - 1, opts.source.fromMeasure + SOURCE_BAR_LIMIT - 1);
+    const cut = last < Math.min(opts.source.toMeasure, sc.measures.length - 1);
+    source = {
+      title: opts.source.title,
+      where: `bars ${opts.source.fromMeasure + 1}-${last + 1}${cut ? ` (the first ${SOURCE_BAR_LIMIT} of the ${opts.source.toMeasure - opts.source.fromMeasure + 1} bars chosen)` : ''}`,
+      notation: serializeNotation(sc, { fromMeasure: opts.source.fromMeasure, toMeasure: last, ...(opts.source.staves ? { staves: opts.source.staves } : {}) }),
+    };
+  }
   const base = {
     task: opts.task,
     notation,
@@ -197,6 +216,8 @@ async function askProfWith(opts: AskProfOptions, tier: Tier, tierReason: string)
     ...(techniques ? { techniques } : {}),
     ...(checks && checks.length > 0 ? { checks } : {}),
     ...(notes.length > 0 ? { notes } : {}),
+    ...(instruments.length > 0 ? { instruments } : {}),
+    ...(source ? { source } : {}),
   };
 
   // The engine's own harmonisation (no AI): offered as an option and also given to the model as a draft to improve on.

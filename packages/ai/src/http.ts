@@ -123,6 +123,8 @@ export function buildUserPrompt(r: ProfRequest): string {
   if (r.notes?.length) parts.push(`THE COMPOSER'S NOTES ON THIS PASSAGE:\n${r.notes.join('\n')}`);
   if (r.techniques) parts.push(`TECHNIQUES YOU MAY CITE (by id):\n${r.techniques}`);
   if (r.checks?.length) parts.push(`CHECKS YOUR OPTIONS WILL BE RUN THROUGH:\n${r.checks.join('\n')}`);
+  if (r.instruments?.length) parts.push(`THE INSTRUMENTS YOU ARE WRITING FOR (keep every note inside the comfortable range where you can, and never outside the sounding range):\n${r.instruments.join('\n')}`);
+  if (r.source) parts.push(`SOURCE MUSIC from another score ("${r.source.title}", ${r.source.where}). It is READ-ONLY reference: the composer wants the SCORE below written from it (for example for different instruments, a different texture or a different voice count). Keep its melody, harmony, rhythm and form recognisable unless the TASK says otherwise, and do not copy it note for note into a part where it does not fit. Pitches here are the sounding pitches, as in the SCORE. Never write bars of the source back out as your own change.\n${r.source.notation}`);
   if (r.analysis?.length) parts.push(`ANALYSIS (worked out by the music engine from the notes; chords marked "?" are uncertain):\n${r.analysis.join('\n')}`);
   if (r.draft) parts.push(`A DRAFT worked out by the library's harmoniser (every rule in force already holds). Improve it musically while keeping the rules, or write something different:\n${r.draft}`);
   if (r.scope) parts.push(`SCOPE: ${r.scope}`);

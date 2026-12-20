@@ -21,6 +21,10 @@ export interface ProfRequest {
   scope?: string;
   /** One line per editable bar: its time signature and exactly how long every voice must be. */
   bars?: string[];
+  /** What the instruments being written for can play (sounding range, how they are written), one line per part. */
+  instruments?: string[];
+  /** Music from another open score, there to be read and worked from, never changed. `notation` is in the same notation as the SCORE, in sounding pitch. */
+  source?: { title: string; where: string; notation: string };
   /** The music engine's reading of the passage (key, chords with doubtful ones marked, cadences, non-chord tones, lines), as lines of text. */
   analysis?: string[];
   /** A rule-checked draft written by the engine's harmoniser (notation), to improve on or replace. */

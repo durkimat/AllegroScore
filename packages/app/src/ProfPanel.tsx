@@ -86,6 +86,19 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           ))}
           <span className="muted" data-testid="selection-note">{regions.length === 0 ? 'Nothing selected. Click a bar, or drag a box around what you want help with.' : regions.length > 1 ? `${regions.length} regions: Prof works on all of them` : empty ? 'empty bars' : 'existing music'}</span>
         </div>
+        {model.tabs.length > 1 && model.role === 'target' && (
+          <div data-testid="source-picker" className="source-picker">
+            <label className="muted">Write from
+              <select data-testid="source-select" value={model.profSourceTab ? String(model.tabs.indexOf(model.profSourceTab)) : ''} onChange={(e) => model.chooseProfSource(e.target.value === '' ? null : Number(e.target.value))}>
+                <option value="">nothing (just this score)</option>
+                {model.tabs.map((t, i) => (i === model.activeTab ? null : <option key={i} value={i}>{t.doc.score.title || 'Untitled'}</option>))}
+              </select>
+            </label>{' '}
+            {model.sourceSummary
+              ? <span className="chip" data-testid="source-chip" title="Select bars in that score to change what is sent. It is only read; Prof and your Claude never change it.">{model.sourceSummary}</span>
+              : <span className="muted">Pick a score to work from, then select the bars you want in it.</span>}
+          </div>
+        )}
         <div>
           <button className="chip link" data-testid="style-chip" title="Change the style or which theory checks are used" onClick={() => model.openDialog('checks')}>Style: {styleInfo(styleAt(model.doc.score, sel.fromMeasure, sel.staves).style)?.name} · Checks…</button>
         </div>

@@ -1,5 +1,5 @@
-import { AssistantLink, DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, askProf, claudePrompt, gloriaDemoProvider, newLinkCode, prepareOption } from '@allegroscore/ai';
-import type { Ambition, DecisionInfo, HistoryTurn, LinkRequest, ProposeReply, Quality, SelectionInfo } from '@allegroscore/ai';
+import { AssistantLink, DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, SOURCE_BAR_LIMIT, askProf, claudePrompt, gloriaDemoProvider, newLinkCode, prepareOption } from '@allegroscore/ai';
+import type { Ambition, DecisionInfo, HistoryTurn, LinkRequest, ProposeReply, Quality, SelectionInfo, SourceInfo } from '@allegroscore/ai';
 import { Player, SampleLibrary, SoundfontEngine, buildPlayback, exportMidi } from '@allegroscore/audio';
 import soundfontProcessorUrl from 'spessasynth_lib/dist/spessasynth_processor.min.js?url';
 import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
@@ -10,11 +10,11 @@ import {
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
-import { arrangeForInstruments, soundingPitch, writtenKeyAt } from '@allegroscore/core';
+import { arrangeForInstruments, instrumentFacts, soundingPitch, writtenKeyAt } from '@allegroscore/core';
 import type { ArrangeLine, ArrangeLineReport } from '@allegroscore/core';
 import type { Problem, TextureNote, StyleSuggestion, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch, IndependenceFacts } from '@allegroscore/core';
 import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
-import type { AccidentalChoice, Articulation, Clip, ClefSign, Command, Dots, Dynamic, DurationBase, IntervalName, MeasurePatch, Score, ScoreEvent, Selection } from '@allegroscore/core';
+import type { AccidentalChoice, Articulation, Clip, ClefSign, Command, Dots, Dynamic, DurationBase, IntervalName, MeasurePatch, Score, ScoreEvent, Selection, StaffRef } from '@allegroscore/core';
 import { ScoreRenderer, WorkerBackend, wrapWorker } from '@allegroscore/render';
 import choirXml from '../../core/fixtures/choir-gloria.musicxml?raw';
 
@@ -115,6 +115,8 @@ export class AppModel {
   /** Scores open side by side. The fields below (doc, proposals, selection, ...) always belong to the tab at `activeTab`; the others are parked in `tabs`. */
   tabs: WorkspaceTab[] = [];
   activeTab = 0;
+  /** The other open score Prof and the connected assistant read from while the composer writes in this one (see `activeSource`). Chosen in the Prof panel; a newly opened source is chosen automatically. */
+  profSourceTab: WorkspaceTab | null = null;
   /** What the last "arrange for instruments" did, for the report dialog. */
   arrangement: { title: string; lines: ArrangeLineReport[] } | null = null;
   zoom = 1;
@@ -318,7 +320,12 @@ export class AppModel {
     if (newTab || this.tabs.length === 0) {
       this.tabs.push(this.#snapshot(role));
       this.activeTab = this.tabs.length - 1;
-    } else this.tabs[this.activeTab] = this.#snapshot(role);
+      if (role === 'source') this.profSourceTab = this.tabs[this.activeTab]!;
+    } else {
+      const keep = this.tabs[this.activeTab]!;
+      if (this.profSourceTab === keep && role !== 'source') this.profSourceTab = null;
+      Object.assign(keep, this.#snapshot(role));
+    }
   }
 
   #wire(): void {
@@ -341,7 +348,8 @@ export class AppModel {
     };
   }
   #parkActive(): void {
-    this.tabs[this.activeTab] = this.#snapshot(this.tabs[this.activeTab]!.role);
+    // Updated in place: other things (the chosen source) hold on to the tab object.
+    Object.assign(this.tabs[this.activeTab]!, this.#snapshot(this.tabs[this.activeTab]!.role));
   }
 
   /** Brings another open score to the front. Each keeps its own selection, undo history, proposals and conversation. */
@@ -370,6 +378,7 @@ export class AppModel {
   /** Closes an open score. The last one cannot be closed (use New to start again). */
   closeTab(index: number): void {
     if (this.tabs.length < 2 || index < 0 || index >= this.tabs.length) return;
+    if (this.profSourceTab === this.tabs[index]) this.profSourceTab = null;
     if (index === this.activeTab) {
       this.switchTab(index === 0 ? 1 : index - 1);
       this.tabs.splice(index, 1);
@@ -388,7 +397,29 @@ export class AppModel {
     if (!t) return;
     t.role = role;
     t.doc.lock(role === 'source');
+    if (role === 'source' && !this.profSourceTab && index !== this.activeTab) this.profSourceTab = t;
     this.#bump();
+  }
+  /** The source Prof and the assistant read from: another open score and the bars and staves selected in it. Undefined when none is chosen or it is the score being edited. */
+  get activeSource(): { tab: WorkspaceTab; number: number; score: Score; fromMeasure: number; toMeasure: number; staves: StaffRef[] } | undefined {
+    const tab = this.profSourceTab;
+    if (!tab) return undefined;
+    const index = this.tabs.indexOf(tab);
+    if (index < 0 || index === this.activeTab) return undefined;
+    const sel = tab.selection;
+    const score = tab.doc.score;
+    return { tab, number: index + 1, score, fromMeasure: Math.min(sel.fromMeasure, score.measures.length - 1), toMeasure: Math.min(sel.toMeasure, score.measures.length - 1), staves: sel.staves };
+  }
+  chooseProfSource(index: number | null): void {
+    this.profSourceTab = index === null ? null : (this.tabs[index] ?? null);
+    this.#bump();
+  }
+  /** "bars 1-4 of Gloria" for the Prof panel and the message handed to Claude. */
+  get sourceSummary(): string | undefined {
+    const a = this.activeSource;
+    if (!a) return undefined;
+    const names = [...new Set(a.staves.map((st) => a.score.parts.find((p) => p.id === st.part)?.name).filter((n): n is string => !!n))];
+    return `bars ${a.fromMeasure + 1}${a.toMeasure > a.fromMeasure ? `-${a.toMeasure + 1}` : ''} of "${a.score.title}"${names.length ? `, ${names.join(', ')}` : ''}`;
   }
   get role(): TabRole {
     return this.tabs[this.activeTab]?.role ?? 'target';
@@ -634,7 +665,8 @@ export class AppModel {
     const sel = this.selection;
     const names = sel.staves.map((st) => this.doc.score.parts.find((p) => p.id === st.part)?.name).filter((n): n is string => !!n);
     const selection = `bars ${sel.fromMeasure + 1}${sel.toMeasure > sel.fromMeasure ? `-${sel.toMeasure + 1}` : ''}${names.length ? `, ${[...new Set(names)].join(', ')}` : ''}`;
-    const text = claudePrompt({ task, ...(linked || searching ? {} : { code: this.#claudeCode }), ...(searching ? { pairing: true } : {}), ambition: this.ambition, selection });
+    const sourceText = this.role === 'target' ? this.sourceSummary : undefined;
+    const text = claudePrompt({ task, ...(sourceText ? { source: sourceText } : {}), ...(linked || searching ? {} : { code: this.#claudeCode }), ...(searching ? { pairing: true } : {}), ambition: this.ambition, selection });
     let copied = false;
     try { await navigator.clipboard.writeText(text); copied = true; } catch { /* the browser would not allow it here: the message is shown to copy by hand */ }
     this.claudeMessage = { text, copied, seq: (this.claudeMessage?.seq ?? 0) + 1 };
@@ -649,12 +681,25 @@ export class AppModel {
         const info: SelectionInfo = {
           title: score.title, bars: score.measures.length, ...(score.style ? { style: score.style } : {}),
           parts: score.parts.map((p) => ({ id: p.id, name: p.name, staves: p.staves.length })),
+          ...(() => {
+            const instruments = [...new Set(staffList(score).map((r) => r.part))].map((id) => score.parts.find((p) => p.id === id)).flatMap((p) => (p ? [instrumentFacts(p)] : [])).filter((l): l is string => !!l);
+            return instruments.length > 0 ? { instruments } : {};
+          })(),
+          ...(() => {
+            const chosen = this.profSourceTab;
+            const others = this.tabs.map((t, i) => ({ t, i })).filter(({ i }) => i !== this.activeTab);
+            return others.length > 0
+              ? { sources: others.map(({ t, i }) => ({ tab: i + 1, title: t.doc.score.title, locked: t.doc.locked, bars: t.doc.score.measures.length, parts: t.doc.score.parts.map((p) => ({ id: p.id, name: p.name, staves: p.staves.length })), chosen: t === chosen, selection: { fromBar: t.selection.fromMeasure + 1, toBar: t.selection.toMeasure + 1, parts: [...new Set(t.selection.staves.map((st) => st.part))] } })) }
+              : {};
+          })(),
           ...(selected.length > 0 ? { selection: { fromBar: Math.min(...selected.map((r) => r.fromMeasure)) + 1, toBar: Math.max(...selected.map((r) => r.toMeasure)) + 1, parts: [...new Set(selected.flatMap((r) => r.staves.map((s) => s.part)))] } } : {}),
         };
         return info;
       }
       case 'get_score':
         return { musicxml: writeMusicXml(score, { extended: true }) };
+      case 'get_source':
+        return this.#sourceFor(req);
       case 'get_decisions': {
         const out: DecisionInfo[] = this.#assistantOptions.map((o) => {
           const waiting = this.proposals.proposals.some((p) => p.id === o.id && p.source === 'assistant' && p.title === o.title);
@@ -665,6 +710,30 @@ export class AppModel {
       case 'propose':
         return this.#proposeFromAssistant(req);
     }
+  }
+
+  #sourceFor(req: Extract<LinkRequest, { op: 'get_source' }>): SourceInfo {
+    const index = req.tab !== undefined ? req.tab - 1 : this.profSourceTab ? this.tabs.indexOf(this.profSourceTab) : this.tabs.length === 2 ? 1 - this.activeTab : -1;
+    const tab = this.tabs[index];
+    if (!tab || index === this.activeTab) throw new Error(this.tabs.length < 2 ? 'Only one score is open in the app, so there is no source. The composer can open one with the Source button.' : 'Say which open score to read: pass tab (the numbers get_live_selection lists).');
+    const sc = tab.doc.score;
+    const last = sc.measures.length;
+    const sel = tab.selection;
+    const from = req.fromBar ?? sel.fromMeasure + 1;
+    const toWanted = req.toBar ?? (req.fromBar !== undefined ? req.fromBar : sel.toMeasure + 1);
+    if (from < 1 || toWanted > last || from > toWanted) throw new Error(`"${sc.title}" has ${last} bars; bars ${from}-${toWanted} are not valid.`);
+    const to = Math.min(toWanted, from + SOURCE_BAR_LIMIT - 1);
+    const known = new Set(sc.parts.map((p) => p.id));
+    const bad = (req.parts ?? []).filter((p) => !known.has(p));
+    if (bad.length > 0) throw new Error(`Unknown part id${bad.length > 1 ? 's' : ''} in "${sc.title}": ${bad.join(', ')}. Its parts are ${[...known].join(', ')}.`);
+    const staves = req.parts && req.parts.length > 0 ? staffList(sc).filter((r) => req.parts!.includes(r.part)) : sel.staves;
+    const instruments = [...new Set(staffList(this.doc.score).map((r) => r.part))].map((id) => this.doc.score.parts.find((p) => p.id === id)).flatMap((p) => (p ? [instrumentFacts(p)] : [])).filter((l): l is string => !!l);
+    return {
+      title: sc.title, fromBar: from, toBar: to,
+      notation: serializeNotation(sc, { fromMeasure: from - 1, toMeasure: to - 1, staves }),
+      ...(to < toWanted ? { truncated: `the first ${SOURCE_BAR_LIMIT} of the ${toWanted - from + 1} bars asked for; ask again from bar ${to + 1}` } : {}),
+      ...(instruments.length > 0 ? { instruments } : {}),
+    };
   }
 
   #proposeFromAssistant(req: Extract<LinkRequest, { op: 'propose' }>): ProposeReply {
@@ -1935,6 +2004,7 @@ export class AppModel {
         task,
         range: { fromMeasure: sel.fromMeasure, toMeasure: sel.toMeasure, staves: sel.staves },
         ...(this.regions.length > 1 ? { regions: this.regions.map((r) => ({ fromMeasure: r.fromMeasure, toMeasure: r.toMeasure, staves: r.staves })) } : {}),
+        ...(() => { const a = this.activeSource; return a && this.role === 'target' ? { source: { score: a.score, title: a.score.title, fromMeasure: a.fromMeasure, toMeasure: a.toMeasure, staves: a.staves } } : {}; })(),
         nextId: this.nextId,
         // The checks that apply to this score's style, at the trust level the user has chosen.
         settings: this.ruleSettings,

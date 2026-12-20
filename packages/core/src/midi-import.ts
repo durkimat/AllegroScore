@@ -6,7 +6,7 @@ import type { ClefSign, KeySignature, Measure, Part, Score, ScoreEvent, TimeSign
 import { voiceKey } from './model';
 import { parseMusicXmlFile } from './musicxml/mxl';
 import type { ImportResult, ImportWarning } from './musicxml/import';
-import type { Pitch } from './pitch';
+import { spellMidi } from './pitch';
 import { SOUNDS, soundForProgram } from './sounds';
 
 /**
@@ -104,15 +104,6 @@ function readSmf(bytes: Uint8Array): { division: number; tracks: RawEvent[][] } 
   }
   if (tracks.length === 0) throw new MidiImportError('The MIDI file has no tracks');
   return { division, tracks };
-}
-
-const SHARP_NAMES: [Pitch['step'], number][] = [['C', 0], ['C', 1], ['D', 0], ['D', 1], ['E', 0], ['F', 0], ['F', 1], ['G', 0], ['G', 1], ['A', 0], ['A', 1], ['B', 0]];
-const FLAT_NAMES: [Pitch['step'], number][] = [['C', 0], ['D', -1], ['D', 0], ['E', -1], ['E', 0], ['F', 0], ['G', -1], ['G', 0], ['A', -1], ['A', 0], ['B', -1], ['B', 0]];
-
-/** A MIDI note number spelled for a key: sharps in sharp keys, flats in flat keys. */
-export function spellMidi(midi: number, fifths: number): Pitch {
-  const [step, alter] = (fifths >= 0 ? SHARP_NAMES : FLAT_NAMES)[((midi % 12) + 12) % 12]!;
-  return { step, alter, octave: Math.floor((midi - alter) / 12) - 1 };
 }
 
 interface Note { start: number; end: number; midi: number }

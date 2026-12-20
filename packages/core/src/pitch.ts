@@ -32,3 +32,13 @@ export function parsePitch(text: string): Pitch {
   const alter = acc === '##' ? 2 : acc === '#' ? 1 : acc === 'bb' ? -2 : acc === 'b' ? -1 : 0;
   return { step: m[1] as Step, alter, octave: Number(m[3]) };
 }
+
+const SHARP_NAMES: [Step, number][] = [['C', 0], ['C', 1], ['D', 0], ['D', 1], ['E', 0], ['F', 0], ['F', 1], ['G', 0], ['G', 1], ['A', 0], ['A', 1], ['B', 0]];
+const FLAT_NAMES: [Step, number][] = [['C', 0], ['D', -1], ['D', 0], ['E', -1], ['E', 0], ['F', 0], ['G', -1], ['G', 0], ['A', -1], ['A', 0], ['B', -1], ['B', 0]];
+
+/** A MIDI note number spelled for a key: sharps in sharp keys, flats in flat keys. */
+export function spellMidi(midi: number, fifths: number): Pitch {
+  const [step, alter] = (fifths >= 0 ? SHARP_NAMES : FLAT_NAMES)[((midi % 12) + 12) % 12]!;
+  return { step, alter, octave: Math.floor((midi - alter) / 12) - 1 };
+}
+

@@ -1,5 +1,5 @@
 export type { Ambition, HistoryTurn, ProfOption, ProfProvider, ProfReply, ProfRequest } from './provider';
-export { askProf, addProposals, boundingRange } from './prof';
+export { askProf, SOURCE_BAR_LIMIT, addProposals, boundingRange } from './prof';
 export type { AskProfOptions, AskProfResult, RejectedOption } from './prof';
 export { ScriptedProvider, gloriaDemoProvider } from './scripted';
 export { HttpProvider, UsageMeter, DEFAULT_MAX_TOKENS, MAX_TOKENS_CEILING, PROF_SYSTEM_PROMPT, NOTATION_GUIDE, buildUserPrompt, historyMessages, AMBITION_TEXT, extractJson, toReply } from './http';
@@ -12,7 +12,7 @@ export { claudePrompt } from './claude-prompt';
 export { prepareOption, addedProblems } from './option';
 export type { PrepareOptionInput, PreparedOption } from './option';
 export { AssistantLink, LINK_PORTS, linkPortOrder, CODE_LENGTH, parseLinkCode, newLinkCode } from './link';
-export type { AssistantLinkOptions, ClientMessage, DecisionInfo, LinkRequest, LinkState, ProposeReply, SelectionInfo, ServerMessage } from './link';
+export type { AssistantLinkOptions, ClientMessage, DecisionInfo, LinkRequest, LinkState, ProposeReply, SelectionInfo, ServerMessage, SourceInfo } from './link';
 export { pickTechniques, pickMessage, parsePick, SHORTLIST } from './pick';
 export type { Complete, Picked } from './pick';
 export { composeBrief, composeTuneAwareBrief, reviseRequest, briefRequestMessage, texturePlan, scoreFacts, DEFAULT_BRIEF_TECHNIQUES } from './brief';
