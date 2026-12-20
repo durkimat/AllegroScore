@@ -1,0 +1,70 @@
+{
+  "id": "choral.instrumental-to-choir",
+  "version": 1,
+  "name": "Arranging an instrumental piece for choir",
+  "category": "orchestration",
+  "summary": "Turn music written for instruments into music singers can perform: choose which lines go to which voices, fit every line to a singable range, make room to breathe, and decide what the words (or neutral vowels) will be.",
+  "description": "Instruments can play fast repeated notes, wide leaps, long unbroken runs and extreme registers that singers cannot. An instrumental piece therefore needs translating, not just copying. The lines that carry the tune and the harmony usually transfer well; the figuration that fills the gaps (running arpeggios, tremolos, rapid repeated chords) usually does not, and is better turned into sustained chord notes, a simple rhythmic syllable pattern, or left out. The choir has no sustaining pedal and every singer needs air, so phrases must be shaped around breath. Without words the choir is an instrument itself and sings neutral syllables; with words, the text decides where syllables fall.",
+  "whenToUse": "Use when a piece written for strings, winds, piano or an ensemble is to be sung, or when you want a choir to take over lines of an instrumental texture.",
+  "howToApply": [
+    "Decide the job first: the choir sings the words of a song, or the choir is an extra instrument singing vowels (see choral.vocalise).",
+    "List the lines that matter (tune, bass, one or two inner lines) and give them to voices from the top down: highest line to soprano, lowest to bass, the rest between. With three lines use soprano, tenor and bass; with two use soprano and bass.",
+    "Move each line by whole octaves so most of its notes sit in the comfortable range of its voice. If no octave fits, change the key of the whole piece rather than bending one line.",
+    "Reduce chords on a single line to one note, and replace fast repeated notes, wide leaps and running figuration with held notes or a simple pattern the voices can articulate.",
+    "Find a breathing place about every four to eight beats of a slow line (shorten a note to leave a gap), staggering the breaths between voices so the sound does not stop.",
+    "Put open vowels on the high and loud notes and keep the tessitura of each line sitting in the middle of its range for long stretches.",
+    "Check the result with the range and voice-leading checks, then listen: the arrangement should still sound like the original piece, only sung."
+  ],
+  "impact": "A faithful instrumental piece becomes something a real choir can sing and want to sing, instead of a transcription that strains every voice.",
+  "constraints": [
+    {
+      "rule": "voice-range",
+      "severity": "warning"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "choral.word-setting",
+    "choral.vowels-and-high-notes"
+  ],
+  "related": [
+    "choral.register-and-colour",
+    "choral.breath-and-phrasing",
+    "choral.divisi-and-doubling",
+    "choral.vocalise",
+    "choral.pop-to-choir"
+  ],
+  "tags": [
+    "instrumental",
+    "transcription",
+    "strings",
+    "orchestral",
+    "breath"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from general arranging practice, in our own words. Not cross-checked against published sources or reviewed by a music theorist or choral director.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

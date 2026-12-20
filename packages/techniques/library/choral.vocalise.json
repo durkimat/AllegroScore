@@ -1,0 +1,80 @@
+{
+  "id": "choral.vocalise",
+  "version": 1,
+  "name": "Singing on neutral syllables (vocalise)",
+  "category": "orchestration",
+  "summary": "Give singers a vowel or a short syllable instead of words, so the choir acts as an instrument: one syllable held across tied and slurred notes, the syllable chosen for sound and for how easy it is to sing.",
+  "description": "When music has no words, or the words would get in the way of the sound, the choir sings a neutral syllable. Open vowels such as ah are bright and carry well at any volume, especially on high notes. Rounder vowels such as oo and oh are darker and softer and suit gentle pads. Humming on mm is the quietest and is only for soft passages and short stretches, because the sound is covered. A short consonant at the start of a note (doo, la, dah) gives each note a clear beginning when the rhythm must be crisp, and a smooth vowel with no new consonant suits a flowing line. The syllable is held over tied and slurred notes just as a word syllable would be, and changes only when there is a reason to.",
+  "whenToUse": "Use when a choir takes over an instrumental line, sings a background pad, or needs a repeated rhythmic figure that has no text.",
+  "howToApply": [
+    "Pick the syllable for the sound wanted: ah for bright and open, oo or oh for dark and soft, mm for very soft, a consonant plus vowel (doo, la) for crisp notes.",
+    "Write one syllable on each note, and hold it over ties and slurs; do not restart it on the held notes.",
+    "Keep the same syllable across a phrase and change it only at a clear change in mood, section or dynamic.",
+    "Use open vowels on the highest notes and avoid mm on loud or high notes.",
+    "State the syllable on the first note of each phrase in the score, and add a note about it for the singers."
+  ],
+  "impact": "The choir blends as a single instrument, and the notes sound clear and easy to produce instead of being awkward words.",
+  "constraints": [
+    {
+      "rule": "voice-range",
+      "severity": "warning"
+    },
+    {
+      "rule": "voice-crossing",
+      "severity": "error"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Sustained oo pad under a tune",
+      "kind": "good",
+      "notation": "S: E5h{ah} G5h{ah} E5w{ah}\nA: C5w{oo} B4w{oo}\nT: G4w{oo} G4w{oo}\nB: C3w{oo} G2w{oo}",
+      "commentary": "The soprano carries the tune on an open vowel while the lower voices hold chord notes on a dark, soft vowel. All lines move by step or hold, inside comfortable ranges.",
+      "key": "C major",
+      "detects": [
+        "chord:I"
+      ]
+    }
+  ],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "choral.vowels-and-high-notes"
+  ],
+  "related": [
+    "choral.instrumental-to-choir",
+    "choral.pop-to-choir",
+    "choral.melisma"
+  ],
+  "tags": [
+    "neutral syllable",
+    "vocalise",
+    "pad",
+    "ah",
+    "oo"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from general arranging practice, in our own words. Not cross-checked against published sources or reviewed by a music theorist or choral director.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

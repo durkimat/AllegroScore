@@ -355,3 +355,4 @@ header.compact .title { display: none; }
 .arrange-lines { display: flex; flex-direction: column; gap: 6px; max-height: 40vh; overflow: auto; }
 .arrange-line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .arrange-report li { margin: 4px 0; }
+.modal [hidden] { display: none !important; }

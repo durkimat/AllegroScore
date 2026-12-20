@@ -158,9 +158,25 @@ function ArrangeDialog({ model }: { model: AppModel }) {
   const [title, setTitle] = useState(`${score.title} (arranged)`);
   const first = staves[0] ?? staffList(score)[0]!;
   const [lines, setLines] = useState<{ source: string; instrument: string }[]>([{ source: `${first.part}:${first.staff}`, instrument: 'clarinet' }]);
+  const [mode, setMode] = useState<'instruments' | 'choir'>('instruments');
+  const [syllable, setSyllable] = useState('ah');
+  const [tune, setTune] = useState('');
   const close = () => model.openDialog(null);
   const n = score.measures.length;
+  const lo = Math.max(1, Math.min(n, from)) - 1;
+  const hi = Math.max(1, Math.min(n, Math.max(from, to))) - 1;
+  const suggestion = mode === 'choir' ? model.suggestChoir(lo, hi) : undefined;
+  const tuneChoice = suggestion?.recipe === 'melody' ? (tune || `${suggestion.lines[0]!.from.part}:${suggestion.lines[0]!.from.staff}`) : '';
+  const okChoir = () => {
+    if (!suggestion || suggestion.lines.length === 0) return;
+    close();
+    if (suggestion.recipe === 'melody') {
+      const [part, staff] = tuneChoice.split(':');
+      model.arrangeForChoir({ title: title.trim() || 'Choir version', fromMeasure: lo, toMeasure: hi, recipe: 'melody', melody: { part: part!, staff: Number(staff) }, syllable });
+    } else model.arrangeForChoir({ title: title.trim() || 'Choir version', fromMeasure: lo, toMeasure: hi, recipe: 'lines', lines: suggestion.lines, syllable });
+  };
   const ok = () => {
+    if (mode === 'choir') return okChoir();
     const out: ArrangeLine[] = lines.map((l) => {
       const [part, staff] = l.source.split(':');
       return { instrument: l.instrument, from: { part: part!, staff: Number(staff) } };
@@ -169,13 +185,45 @@ function ArrangeDialog({ model }: { model: AppModel }) {
     model.arrangeSelection(out, title.trim() || 'Arrangement', { fromMeasure: Math.max(1, Math.min(n, from)) - 1, toMeasure: Math.max(1, Math.min(n, Math.max(from, to))) - 1 });
   };
   return (
-    <Modal title="Arrange for instruments" onClose={close} onOk={ok} okLabel="Create score">
+    <Modal title="Arrange" onClose={close} onOk={ok} okLabel="Create score">
+      <div className="row" role="group" aria-label="What to arrange for">
+        <span className="seg">
+          <button data-testid="arrange-mode-instruments" className={mode === 'instruments' ? 'on' : ''} aria-pressed={mode === 'instruments'} onClick={() => setMode('instruments')}>For instruments</button>
+          <button data-testid="arrange-mode-choir" className={mode === 'choir' ? 'on' : ''} aria-pressed={mode === 'choir'} onClick={() => { setMode('choir'); setTitle(`${score.title} (choir)`); }}>For choir</button>
+        </span>
+      </div>
       <label>New score title <input className="wide" data-testid="arrange-title" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
       <div className="row">
         <label>From bar <input className="narrow" type="number" min={1} max={n} data-testid="arrange-from" value={from} onChange={(e) => setFrom(Number(e.target.value))} /></label>
         <label>to bar <input className="narrow" type="number" min={1} max={n} data-testid="arrange-to" value={to} onChange={(e) => setTo(Number(e.target.value))} /></label>
       </div>
-      <div className="arrange-lines">
+      {mode === 'choir' && suggestion && (
+        <div data-testid="choir-plan" className="arrange-plan">
+          {suggestion.lines.length === 0
+            ? <p>{suggestion.notes.join(' ')}</p>
+            : suggestion.recipe === 'melody'
+              ? (
+                <>
+                  <label>The tune is
+                    <select data-testid="choir-tune" value={tuneChoice} onChange={(e) => setTune(e.target.value)}>
+                      {staves.map((r) => <option key={`${r.part}:${r.staff}`} value={`${r.part}:${r.staff}`}>{label(r.part, r.staff)}</option>)}
+                    </select>
+                  </label>
+                  <p data-testid="choir-recipe">The tune goes to the soprano and the library's harmoniser writes alto, tenor and bass under it (a hymn-style four-part setting, checked against the theory rules).</p>
+                </>
+              )
+              : (
+                <p data-testid="choir-recipe">{suggestion.lines.map((l) => `${label(l.from.part, l.from.staff)} → ${PART_PRESETS.find((p) => p.key === l.instrument)?.name}`).join(', ')}. {suggestion.notes.join(' ')}</p>
+              )}
+          <label>If there are no words, sing
+            <select data-testid="choir-syllable" value={syllable} onChange={(e) => setSyllable(e.target.value)}>
+              {['ah', 'oo', 'oh', 'mm', 'la', 'doo'].map((x) => <option key={x}>{x}</option>)}
+            </select>
+          </label>
+          <p className="muted">Nothing changes key, rhythm or register beyond whole-octave moves into each voice's range: check the singers can manage it, and write the real words in.</p>
+        </div>
+      )}
+      <div className="arrange-lines" hidden={mode === 'choir'}>
         {lines.map((l, i) => (
           <div key={i} className="arrange-line" data-testid={`arrange-line-${i}`}>
             <select data-testid={`arrange-source-${i}`} value={l.source} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, source: e.target.value } : x)))}>
@@ -189,8 +237,8 @@ function ArrangeDialog({ model }: { model: AppModel }) {
           </div>
         ))}
       </div>
-      <div><button className="btn small" data-testid="arrange-add-line" onClick={() => setLines([...lines, { source: lines.at(-1)!.source, instrument: 'flute' }])}>Add another instrument</button></div>
-      <p className="muted">The notes are copied as they sound, moved by whole octaves to sit in each instrument's range. Transposing instruments (clarinet, horn, saxophone...) are written in their own pitch automatically. The score you copy from is not changed. Check the result: this does the mechanical part, not the musical choices (key, rhythm, what to leave out).</p>
+      <div hidden={mode === 'choir'}><button className="btn small" data-testid="arrange-add-line" onClick={() => setLines([...lines, { source: lines.at(-1)!.source, instrument: 'flute' }])}>Add another instrument</button></div>
+      <p className="muted" hidden={mode === 'choir'}>The notes are copied as they sound, moved by whole octaves to sit in each instrument's range. Transposing instruments (clarinet, horn, saxophone...) are written in their own pitch automatically. The score you copy from is not changed. Check the result: this does the mechanical part, not the musical choices (key, rhythm, what to leave out).</p>
     </Modal>
   );
 }
@@ -214,6 +262,8 @@ function ArrangedDialog({ model }: { model: AppModel }) {
           );
         })}
       </ul>
+      {a.notes && a.notes.length > 0 && <ul className="arrange-report" data-testid="arrange-notes">{a.notes.map((x, i) => <li key={i}>{x}</li>)}</ul>}
+      {a.problems && a.problems.length > 0 && <ul className="arrange-report" data-testid="arrange-problems">{a.problems.map((x, i) => <li key={i}>{x}</li>)}</ul>}
       <p className="muted">Instrument ranges are typical textbook values and have not been checked against a cited source yet.</p>
     </Modal>
   );

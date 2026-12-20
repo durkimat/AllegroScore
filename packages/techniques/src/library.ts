@@ -5,10 +5,13 @@ import e_choralDivisiAndDoubling from '../library/choral.divisi-and-doubling.jso
 import e_choralEightPartWriting from '../library/choral.eight-part-writing.json';
 import e_choralEnglishProsody from '../library/choral.english-prosody.json';
 import e_choralHomophonicChoraleTexture from '../library/choral.homophonic-chorale-texture.json';
+import e_choralInstrumentalToChoir from '../library/choral.instrumental-to-choir.json';
 import e_choralLatinProsody from '../library/choral.latin-prosody.json';
 import e_choralMelisma from '../library/choral.melisma.json';
+import e_choralPopToChoir from '../library/choral.pop-to-choir.json';
 import e_choralRegisterAndColour from '../library/choral.register-and-colour.json';
 import e_choralTextPainting from '../library/choral.text-painting.json';
+import e_choralVocalise from '../library/choral.vocalise.json';
 import e_choralVowelsAndHighNotes from '../library/choral.vowels-and-high-notes.json';
 import e_choralWordSetting from '../library/choral.word-setting.json';
 import e_counterpointCanon from '../library/counterpoint.canon.json';
@@ -217,10 +220,13 @@ export const LIBRARY: Technique[] = [
   e_choralEightPartWriting,
   e_choralEnglishProsody,
   e_choralHomophonicChoraleTexture,
+  e_choralInstrumentalToChoir,
   e_choralLatinProsody,
   e_choralMelisma,
+  e_choralPopToChoir,
   e_choralRegisterAndColour,
   e_choralTextPainting,
+  e_choralVocalise,
   e_choralVowelsAndHighNotes,
   e_choralWordSetting,
   e_counterpointCanon,

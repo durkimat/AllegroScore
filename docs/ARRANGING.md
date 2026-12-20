@@ -8,6 +8,17 @@
 - **MusicXML from MuseScore** is read the same way: a part's `<transpose>` (including `<octave-change>`) makes it a transposing part, its notes are converted to concert pitch, and, if the first part is transposing, the global key is converted too.
 - The part menu (click a part's name) has an **Instrument** list. Changing it sets the sound, the transposition and the clef; the music keeps sounding as it was.
 
+## Choir recipes (Arrange > For choir)
+
+Choose bars of the open score; the dialog works out which recipe fits:
+- **One line: melody to four voices.** The tune goes to the soprano (whole-octave move into its range) and the library's harmoniser writes alto, tenor and bass (one chord per beat, rule-checked, the same engine Prof's "Harmonise" uses). The soprano keeps the tune's words, or sings a neutral syllable (ah by default; oo, oh, mm, la, doo are offered); the lower voices share the syllables where they move with the tune. The report lists the chords chosen, the octave move, and any theory-check findings.
+- **Two to four lines: lines to voices.** Lines go from the top down: two lines to soprano and bass, three to soprano, tenor and bass, four to SATB. More than four are thinned to the highest, the lowest and two between, and the report names what was left out. Only the top voice of each staff is used. A line with chords on a one-note-at-a-time voice keeps one note of each chord (the top; the bottom for a bass). Instrumental lines have no words, so they sing the chosen syllable, held over ties and slurs.
+- Three library entries describe the thinking behind this in words, for Prof and your Claude to use: `choral.instrumental-to-choir`, `choral.pop-to-choir` and `choral.vocalise`.
+
+**Pop songs.** A lead sheet has chord symbols, which AllegroScore scores cannot hold yet, so the recipe works from the tune (the harmoniser chooses the chords itself, usually plain ones) rather than the song's own chords. For a real pop arrangement (verse pads, rhythmic backing syllables, call and answer) use the recipe as the skeleton and ask Prof or Claude, who are given `choral.pop-to-choir`, to build the textures on top. Chord symbols and a pad texture would be the next things to build.
+
+Limits: no key change (move the key by hand if the singers need it), the harmoniser handles only simple and compound time with whole beats, and the result is a starting point to listen to and edit. The three library entries are unreviewed drafts, written from general arranging practice with no published source cited.
+
 ## Writing from a source with Prof or Claude
 
 - With two or more scores open, the Prof panel shows **Write from**: pick the open score to work from (a newly opened source is picked for you). Select bars and staves in the source tab and the chip under the picker says what will be sent, for example *bars 2-3 of "Gloria", Soprano 1*. Then ask as normal in the score you are writing ("write this for clarinet and horn", "make a choir version of the melody").
@@ -25,7 +36,7 @@
 
 ## Not done yet (in order of what I would do next)
 
-1. Choir recipes: instrumental to choir (lyrics or vocalise, SATB layout), pop/lead sheet to choir.
+1. Chord symbols and a vocal pad texture for pop arrangements.
 2. Orchestration technique entries in the library, with real sources.
 
 ## Honest limits

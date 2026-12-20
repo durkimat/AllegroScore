@@ -92,6 +92,9 @@ export const NATURAL_SET: NaturalQuery[] = [
   { text: 'what does the second inversion chord do here', expect: ['harmony.cadential-six-four', 'harmony.six-four-chords'] },
   { text: 'borrow a chord from the parallel minor', expect: ['harmony.borrowed-chord'] },
   { text: 'tonicise another chord with its own dominant', expect: ['harmony.secondary-dominant'] },
+  { text: 'turn this string quartet piece into something a choir can sing', expect: ['choral.instrumental-to-choir'] },
+  { text: 'make a choir arrangement of a pop song with backing vocals', expect: ['choral.pop-to-choir'] },
+  { text: 'there are no words so what should the singers sing', expect: ['choral.vocalise'] },
 ];
 
 /**

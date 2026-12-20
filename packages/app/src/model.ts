@@ -10,7 +10,7 @@ import {
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
-import { arrangeForInstruments, instrumentFacts, soundingPitch, writtenKeyAt } from '@allegroscore/core';
+import { arrangeForInstruments, melodyToChoir, suggestChoirLines, instrumentFacts, soundingPitch, writtenKeyAt } from '@allegroscore/core';
 import type { ArrangeLine, ArrangeLineReport } from '@allegroscore/core';
 import type { Problem, TextureNote, StyleSuggestion, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch, IndependenceFacts } from '@allegroscore/core';
 import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
@@ -118,7 +118,7 @@ export class AppModel {
   /** The other open score Prof and the connected assistant read from while the composer writes in this one (see `activeSource`). Chosen in the Prof panel; a newly opened source is chosen automatically. */
   profSourceTab: WorkspaceTab | null = null;
   /** What the last "arrange for instruments" did, for the report dialog. */
-  arrangement: { title: string; lines: ArrangeLineReport[] } | null = null;
+  arrangement: { title: string; lines: ArrangeLineReport[]; notes?: string[]; problems?: string[] } | null = null;
   zoom = 1;
   /** How much a rule must be trusted to be used, and per-rule choices. Saved in this browser. */
   ruleSettings: RuleSettings = DEFAULT_RULE_SETTINGS;
@@ -1176,6 +1176,38 @@ export class AppModel {
       const { score, report } = arrangeForInstruments(this.doc.score, { title, fromMeasure: r.fromMeasure, toMeasure: r.toMeasure, lines }, this.nextId);
       this.#attach(score, { role: 'target' });
       this.arrangement = { title, lines: report };
+      this.dialog = 'arranged';
+      this.#scheduleAutosave();
+      this.#bump();
+      return true;
+    } catch (e) {
+      this.#flash((e as Error).message);
+      this.#bump();
+      return false;
+    }
+  }
+
+  /** What a choir version of some bars of this score would be: one melody to harmonise, or several lines going to voices. */
+  suggestChoir(fromMeasure: number, toMeasure: number): ReturnType<typeof suggestChoirLines> {
+    return suggestChoirLines(this.doc.score, fromMeasure, toMeasure);
+  }
+
+  /** Makes a choir version of some bars into a new tab: a melody harmonised for four voices, or lines placed on voices. The source score is untouched. */
+  arrangeForChoir(options: { title: string; fromMeasure: number; toMeasure: number; recipe: 'melody' | 'lines'; melody?: StaffRef; lines?: ArrangeLine[]; syllable?: string }): boolean {
+    try {
+      const { title, fromMeasure, toMeasure } = options;
+      const syllable = options.syllable ? { syllable: options.syllable } : {};
+      if (options.recipe === 'melody') {
+        if (!options.melody) throw new Error('Choose the line that is the tune.');
+        const r = melodyToChoir(this.doc.score, { title, fromMeasure, toMeasure, melody: options.melody, ...syllable }, this.nextId);
+        this.#attach(r.score, { role: 'target' });
+        this.arrangement = { title, lines: [r.melody], notes: r.notes, problems: r.problems };
+      } else {
+        const lines = (options.lines ?? []).map((l) => ({ ...l, ...syllable }));
+        const { score, report } = arrangeForInstruments(this.doc.score, { title, fromMeasure, toMeasure, lines }, this.nextId);
+        this.#attach(score, { role: 'target' });
+        this.arrangement = { title, lines: report };
+      }
       this.dialog = 'arranged';
       this.#scheduleAutosave();
       this.#bump();

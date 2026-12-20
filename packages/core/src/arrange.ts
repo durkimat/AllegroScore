@@ -21,6 +21,13 @@ export interface ArrangeLine {
   octave?: 'auto' | number;
   /** Part name; defaults to the preset's name. */
   name?: string;
+  /**
+   * What happens to the words, for a singing instrument. `keep` copies the source's words, `vocalise` sings a neutral syllable (an instrumental line has no words), `none` writes none.
+   * Default: keep when the source line has words, otherwise vocalise. An instrument that does not sing never gets words.
+   */
+  words?: 'keep' | 'vocalise' | 'none';
+  /** The syllable sung when vocalising. Default "ah", the most open vowel. */
+  syllable?: string;
 }
 
 export interface ArrangeOptions {
@@ -46,6 +53,8 @@ export interface ArrangeLineReport {
   lineWiderThanRange: boolean;
   /** Lyrics are dropped for an instrument that does not sing. */
   lyricsDropped: boolean;
+  /** Chords reduced to one note because the instrument plays one note at a time. */
+  chordsReduced: number;
   /** Plain-language notes for the person or assistant. */
   remarks: string[];
 }
@@ -75,6 +84,23 @@ export function bestOctaveShift(midis: number[], range: { low: number; high: num
     }
   }
   return best;
+}
+
+const SINGLE_LINE = new Set(['choir', 'voice', 'flute', 'oboe', 'clarinet', 'bassoon', 'horn', 'trumpet', 'trombone', 'tuba', 'sax']);
+
+/** Gives a line a neutral syllable: one per note or per tied/slurred group (held over the rest of the group), none on rests. */
+export function vocaliseEvents(events: ScoreEvent[], syllable: string): void {
+  let inSlur = false;
+  let tiedFrom = false;
+  for (const e of events) {
+    if (e.pitches.length === 0) { tiedFrom = false; continue; }
+    const continuation = tiedFrom || (inSlur && !e.slurStart);
+    if (!continuation) e.lyrics = { 1: { text: syllable, syllabic: 'single', ...(e.tieToNext || e.slurStart ? { melisma: true } : {}) } };
+    else e.lyrics = {};
+    if (e.slurStart) inSlur = true;
+    if (e.slurStop) inSlur = false;
+    tiedFrom = e.tieToNext;
+  }
 }
 
 export function arrangeForInstruments(source: Score, options: ArrangeOptions, ids: IdGenerator): ArrangeResult {
@@ -116,9 +142,24 @@ export function arrangeForInstruments(source: Score, options: ArrangeOptions, id
     const targetKey = voiceKey({ part: id, staff: 0, voice: 1 });
 
     const sourceBars: ScoreEvent[][] = region.measures.map((m) => m.voices[srcKey] ?? []);
+    // A line for a one-note-at-a-time instrument keeps one note of each chord: the top, or the bottom for a bass line.
+    let chordsReduced = 0;
+    if (SINGLE_LINE.has(preset.sound) || preset.key === 'double-bass' || preset.key === 'cello') {
+      const lowest = preset.key === 'bass' || preset.key === 'tuba' || preset.key === 'double-bass';
+      for (let i = 0; i < sourceBars.length; i++) {
+        sourceBars[i] = sourceBars[i]!.map((e) => {
+          if (e.pitches.length < 2) return e;
+          chordsReduced++;
+          const sorted = [...e.pitches].sort((a, b) => toMidi(a) - toMidi(b));
+          return { ...e, pitches: [lowest ? sorted[0]! : sorted[sorted.length - 1]!] };
+        });
+      }
+    }
     const allMidis = sourceBars.flat().flatMap((e) => e.pitches.map(toMidi));
     const range = presetRange(preset);
-    const lyricsDropped = !isVoice(preset.sound) && sourceBars.flat().some((e) => Object.keys(e.lyrics).length > 0);
+    const sourceHasWords = sourceBars.flat().some((e) => Object.keys(e.lyrics).length > 0);
+    const lyricsDropped = !isVoice(preset.sound) && sourceHasWords;
+    const words = !isVoice(preset.sound) ? 'none' : (line.words ?? (sourceHasWords ? 'keep' : 'vocalise'));
 
     let shift = 0;
     const notes: string[] = [];
@@ -132,7 +173,7 @@ export function arrangeForInstruments(source: Score, options: ArrangeOptions, id
           ...e,
           id: ids(e.pitches.length === 0 ? 'rest' : 'note'),
           pitches: e.pitches.map((p) => ({ ...p, octave: p.octave + shift })),
-          lyrics: isVoice(preset.sound) ? { ...e.lyrics } : {},
+          lyrics: words === 'keep' ? { ...e.lyrics } : {},
         };
         // Dynamics, hairpins and slurs travel with the line; cross-staff and pedal marks belong to the source instrument.
         delete c.crossStaff;
@@ -141,6 +182,11 @@ export function arrangeForInstruments(source: Score, options: ArrangeOptions, id
       });
       measures[bi]!.voices[targetKey] = copied;
     });
+    if (words === 'vocalise') {
+      const all = measures.flatMap((m) => m.voices[targetKey] ?? []);
+      vocaliseEvents(all, line.syllable ?? 'ah');
+      notes.push(`There are no words, so the line sings "${line.syllable ?? 'ah'}" (held over tied and slurred notes). Replace it with the real words or another vowel.`);
+    }
     // A tie that runs out of the region has nothing to tie to.
     const lastBar = measures[barCount - 1]!.voices[targetKey];
     const last = lastBar?.[lastBar.length - 1];
@@ -157,10 +203,11 @@ export function arrangeForInstruments(source: Score, options: ArrangeOptions, id
     if (outsideRange > 0) notes.push(`${outsideRange} note${outsideRange === 1 ? ' is' : 's are'} outside what the instrument can play. They need re-writing.`);
     else if (outsideComfortable > 0) notes.push(`${outsideComfortable} note${outsideComfortable === 1 ? ' is' : 's are'} in the extremes of the range (bars ${barsOutsideComfortable.join(', ')}).`);
     if (lineWiderThanRange) notes.push('The line is wider than this instrument can play, so no octave placement fits all of it.');
+    if (chordsReduced > 0) notes.push(`${chordsReduced} chord${chordsReduced === 1 ? '' : 's'} in the source line had to be reduced to one note (${preset.key === 'bass' || preset.key === 'tuba' || preset.key === 'double-bass' ? 'the lowest' : 'the top'}) because this instrument plays one note at a time.`);
     if (lyricsDropped) notes.push('Words were left out because this instrument does not sing.');
     if (!range) notes.push('No range is known for this instrument, so no fit was checked.');
     report.push({
-      partId: id, instrument: preset.key, octaveShift: shift, notes: allMidis.length, outsideComfortable, outsideRange, barsOutsideComfortable, lineWiderThanRange, lyricsDropped, remarks: notes,
+      partId: id, instrument: preset.key, octaveShift: shift, chordsReduced, notes: allMidis.length, outsideComfortable, outsideRange, barsOutsideComfortable, lineWiderThanRange, lyricsDropped, remarks: notes,
     });
   }
 

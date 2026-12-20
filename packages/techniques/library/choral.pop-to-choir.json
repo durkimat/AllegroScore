@@ -1,0 +1,69 @@
+{
+  "id": "choral.pop-to-choir",
+  "version": 1,
+  "name": "Arranging a pop song or lead sheet for choir",
+  "category": "orchestration",
+  "summary": "Keep the tune and the hook, write the chords as four voices, and make the backing parts supportive vocal textures (pads, rhythmic syllables, echoes) instead of copying band parts.",
+  "description": "A pop song is built from a tune with words, a chord sequence, a bass line and a rhythmic groove. A choir has no drums or guitar, so the groove has to come from the voices. The tune stays recognisable (the same notes, the same hook), carried by the sopranos or by a soloist or section. The chords are written as voices: the bass line gives the root, inner voices share the third, the fifth and any seventh or added note. Backing voices can sustain chords on a vowel (a pad), sing short rhythmic syllables, or echo the hook, and sections can swap who carries the tune. Pop keys and ranges are often chosen for a solo singer and need adjusting to suit the singers you have. Syncopation can stay if it is part of the style and the singers can feel it, with a clear syllable to articulate it.",
+  "whenToUse": "Use when turning a song, a lead sheet or a band arrangement into a choir piece: the tune and chords are given and the voices, texture and backing have to be designed.",
+  "howToApply": [
+    "Find the tune and the hook. Keep both exactly, and decide who sings them: sopranos, a soloist, or sections taking turns.",
+    "Fix the key so the tune and bass sit comfortably for the singers you have; transpose the whole song if needed.",
+    "Write the chords for four voices: the bass line holds the roots, the inner voices fill in the chord notes with as little movement as possible between chords, and the tune stays on top. The library harmoniser gives a rule-checked starting point.",
+    "Give each section a texture: for example a verse with a soft sustained pad under the tune, a chorus with all voices in rhythm with the tune, a bridge with call and answer between sections.",
+    "Turn the band's groove into a few short syllables the voices repeat (such as doo, bm or dat) in one or two voices, kept simple so the words stay clear.",
+    "Keep the words with the tune and use a few of the hook's words, or a vowel, for the backing voices.",
+    "Mark dynamics so the tune stays in front, and keep the lower parts softer than the tune unless it is a full chorus."
+  ],
+  "impact": "The song stays recognisable and sounds like a choir arrangement, with a clear tune, full harmony and a groove made from the voices.",
+  "constraints": [
+    {
+      "rule": "voice-range",
+      "severity": "warning"
+    }
+  ],
+  "examples": [],
+  "styles": [
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [
+    "choral.homophonic-chorale-texture",
+    "choral.word-setting"
+  ],
+  "related": [
+    "choral.instrumental-to-choir",
+    "choral.vocalise",
+    "choral.divisi-and-doubling",
+    "harmony.harmonise-chorale-melody"
+  ],
+  "tags": [
+    "pop",
+    "lead sheet",
+    "backing vocals",
+    "band song",
+    "groove"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft: written by a language model from general arranging practice, in our own words. Not cross-checked against published sources or reviewed by a music theorist or choral director.",
+      "licence": "original",
+      "use": "content"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}
