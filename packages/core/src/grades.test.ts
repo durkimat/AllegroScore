@@ -110,6 +110,24 @@ describe('grades', () => {
     expect(gradeProblems(f, { [f.parts[0]!.id]: 8 }).some((p) => /perfect fifth/.test(p.message))).toBe(false);
   });
 
+  it('warns about brass limits from the textbook, using written pitch', () => {
+    const make = (instrument: string, shift: number, note: { step: string; alter: number; octave: number }) => {
+      let s = flute(0, '#allegro 0.2\nm1\nMel: C4q C4q C4q C4q');
+      const v = Object.keys(s.measures[0]!.voices)[0]!;
+      s = { ...s, parts: s.parts.map((p) => ({ ...p, name: instrument, instrument, sound: instrument, ...(shift ? { transpose: { steps: 0, semitones: shift } } : {}) })) };
+      for (const e of s.measures[0]!.voices[v]!) e.pitches = [note as never];
+      return gradeProblems(s, { [s.parts[0]!.id]: 8 }).filter((p) => p.code === 'grade-hazard').map((p) => p.message).join(' | ');
+    };
+    // Bb trumpet: sounding C6 is written D6 (a tone up), not yet past D6
+    expect(make('trumpet', -2, { step: 'C', alter: 0, octave: 6 })).toBe('');
+    expect(make('trumpet', -2, { step: 'D', alter: 0, octave: 6 })).toMatch(/above D6/);
+    expect(make('horn', -7, { step: 'F', alter: 0, octave: 5 })).toBe('');
+    expect(make('horn', -7, { step: 'G', alter: 0, octave: 5 })).toMatch(/written C6/);
+    expect(make('trombone', 0, { step: 'D', alter: 0, octave: 2 })).toMatch(/bass trombone/);
+    expect(make('tuba', 0, { step: 'C', alter: 0, octave: 4 })).toMatch(/tuba is tenuous/);
+    expect(make('tuba', 0, { step: 'C', alter: 0, octave: 3 })).toBe('');
+  });
+
   it('limits how many notes sound together in a piano part, and the high notes of a guitar part', () => {
     let s = flute(0, '#allegro 0.2\nm1\nMel: C4q C4q C4q C4q');
     const v = Object.keys(s.measures[0]!.voices)[0]!;

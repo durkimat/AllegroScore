@@ -172,12 +172,31 @@ const HAZARDS: Record<string, Hazard[]> = {
     (c) => (c.trill && (c.written[0]! < B('G2') || c.written[0]! > B('A4') || [1, 3, 6].includes(c.written[0]! % 12)) ? 'this trill is a risk on the bassoon (avoid below G2, above A4 and on D♭, E♭ or G♭)' : undefined),
     (c) => (c.grade <= 5 && c.written.some((x) => x > B('G4')) ? 'fingerings get cumbersome above G4 on the bassoon' : undefined),
   ],
+  trumpet: [
+    (c) => (c.written.some((x) => x > B('D6')) ? 'most orchestral trumpeters are not comfortable above D6' : c.grade <= 7 && c.written.some((x) => x > B('C6')) ? 'the trumpet tone loses its roundness above C6' : undefined),
+    (c) => (c.trill && c.written[0]! < B('C4') ? 'trills and fast passages in the bottom of the trumpet have no alternate fingerings' : undefined),
+    (c) => (c.grade <= 6 && c.prev && Math.abs(c.prev.written - c.written[0]!) >= 14 ? 'a leap of a ninth or more is risky on the trumpet' : undefined),
+  ],
+  horn: [
+    (c) => (c.written.some((x) => x > B('C6')) ? 'above written C6 the horn is weak and hard to control' : c.grade <= 6 && c.written.some((x) => x > B('A5')) ? 'above written A5 the horn is bright and hard to play quietly' : undefined),
+    (c) => (c.written.some((x) => x < B('F#2')) ? 'below about written F♯2 the horn is muddy and slow to respond' : undefined),
+    (c) => (c.grade <= 6 && c.prev && Math.abs(c.prev.written - c.written[0]!) >= 14 ? 'a leap of a ninth or more is risky on the horn' : undefined),
+  ],
+  trombone: [
+    (c) => (c.grade <= 6 && c.written.some((x) => x > B('D5')) ? 'above D5 the trombone is cautious and at the edge of what most players do' : undefined),
+    (c) => (c.written.some((x) => x < B('E2')) ? 'pedal notes below E2 are reliable only on a bass trombone' : undefined),
+  ],
+  tuba: [
+    (c) => (c.written.some((x) => x >= B('C4')) ? 'this high the tuba is tenuous and awkward in sound' : undefined),
+    (c) => (c.written.some((x) => x < B('D1')) ? 'below D1 the tuba needs care and responds slowly' : undefined),
+  ],
   violin: [(c) => stringStops(c)],
   viola: [(c) => stringStops(c)],
   cello: [(c) => stringStops(c)],
   'double-bass': [(c) => (c.written.length > 1 ? 'chords are not practical on the double bass' : undefined)],
 };
 HAZARDS['clarinet-a'] = HAZARDS.clarinet!;
+HAZARDS['trumpet-c'] = HAZARDS.trumpet!;
 HAZARDS['bass-clarinet'] = HAZARDS.clarinet!;
 
 function stringStops(c: HazardCtx): string | undefined {
