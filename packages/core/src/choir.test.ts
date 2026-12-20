@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { applyCommand, applyNotation, arrangeForInstruments, createScoreFromTemplate, createSequentialIds, linesIn, melodyToChoir, parseMusicXml, suggestChoirLines, validateScore, vocaliseEvents, dur, makeEvent, parsePitch } from './index';
+import { applyCommand, applyNotation, arrangeForInstruments, createScoreFromTemplate, createSequentialIds, linesIn, melodyToChoir, parseMusicXml, suggestChoirLines, validateScore, vocaliseEvents, dur, makeEvent, parsePitch, toMidi } from './index';
 import type { Score } from './index';
 
 /** A made-up four-bar tune (ours, not from a piece) for flute in C major. */
@@ -130,5 +130,43 @@ describe('chord symbols and the pad texture', () => {
     const bar1 = r.score.measures[0]!.voices[`${a!.id}:0:1`]!;
     expect(bar1).toHaveLength(1);
     expect(r.notes.join(' ')).toMatch(/Pad texture/);
+  });
+  const textOf = (r: ReturnType<typeof run>, i: number) => r.score.measures.flatMap((m) => m.voices[`${r.score.parts[i]!.id}:0:1`] ?? []);
+  it('doo-wap pad re-sounds the chord every beat and alternates the two syllables', () => {
+    const r = run(withChords(), { texture: 'pad', padStyle: 'doo-wap' });
+    expect(validateScore(r.score)).toEqual([]);
+    const alto = textOf(r, 1).filter((e) => e.pitches.length);
+    expect(alto.some((e) => e.tieToNext)).toBe(false);
+    expect(alto.length).toBe(16);
+    const bar1 = r.score.measures[0]!.voices[`${r.score.parts[1]!.id}:0:1`]!.map((e) => e.lyrics[1]?.text);
+    expect(bar1).toEqual(['doo', 'wap', 'doo', 'wap']);
+    expect(r.notes.join(' ')).toMatch(/alternating "doo" and "wap"/);
+  });
+  it('open voicing drops the tenor an octave where it can, and keeps the others the same', () => {
+    const close = run(withChords(), { texture: 'pad' });
+    const open = run(withChords(), { texture: 'pad', padVoicing: 'open' });
+    expect(validateScore(open.score)).toEqual([]);
+    const midi = (r: ReturnType<typeof run>, i: number) => textOf(r, i).filter((e) => e.pitches.length).map((e) => toMidi(e.pitches[0]!));
+    expect(midi(open, 1)).toEqual(midi(close, 1));
+    const lowered = midi(open, 2).filter((m, i) => m === midi(close, 2)[i]! - 12).length;
+    expect(lowered).toBeGreaterThan(0);
+    expect(Math.min(...midi(open, 2))).toBeGreaterThanOrEqual(48);
+    expect(open.notes.join(' ')).toMatch(/Open voicing/);
+  });
+  it('answers in the rests of the tune on "wap" when asked, and stays silent otherwise', () => {
+    const ids = createSequentialIds(1);
+    let src = createScoreFromTemplate('melody', { title: 'Gap', bars: 2, key: { fifths: 0, mode: 'major' } }, ids);
+    const rr = applyNotation(src, '#allegro 0.2\nm1\nMel: E5q G5q E5q C5q\nm2\nMel: D5q G5q Rq Rq', { nextId: createSequentialIds(100), range: { fromMeasure: 0, toMeasure: 1, staves: [{ part: src.parts[0]!.id, staff: 0 }] } });
+    expect(rr.errors).toEqual([]);
+    src = applyCommand(src, { type: 'batch', commands: rr.commands });
+    const go = (extra: Record<string, unknown>) => melodyToChoir(src, { title: 'T', fromMeasure: 0, toMeasure: 1, melody: { part: src.parts[0]!.id, staff: 0 }, texture: 'pad', ...extra }, createSequentialIds(4000));
+    const plain = go({});
+    const answered = go({ padAnswer: true });
+    expect(validateScore(answered.score)).toEqual([]);
+    const bar2 = (r: ReturnType<typeof go>) => r.score.measures[1]!.voices[`${r.score.parts[1]!.id}:0:1`]!;
+    expect(bar2(plain).slice(-1)[0]!.pitches).toEqual([]);
+    const tail = bar2(answered).filter((e) => e.pitches.length && e.lyrics[1]?.text === 'wap');
+    expect(tail.length).toBe(1);
+    expect(answered.notes.join(' ')).toMatch(/answer on "wap"/);
   });
 });

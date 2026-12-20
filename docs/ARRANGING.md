@@ -44,7 +44,7 @@ Limits: no key change (move the key by hand if the singers need it), the harmoni
 ## Not done yet (in order of what I would do next)
 
 1. A modern orchestration source (the 82 entries written so far, in `orchestration.*` and `choral.*`, all come from one treatise: Rimsky-Korsakov's *Principles of Orchestration*, 1912, public domain, every chapter and the preface; it describes a late-Romantic Russian orchestra, the entries have no notated examples because I read the text only, and nothing comes from a modern text).
-2. Pad refinements: rhythmic backing syllables ("doo-wap"), call-and-answer between voices, and a choice of pad voicing (open or close).
+2. Pad refinements done: three choices once *Pad* is picked in the choir dialog. *Pulse* re-sounds the chord on every beat, alternating "doo" and "wap". *Open voicing* drops the tenor an octave where its range and the bass allow. *Answer in the tune's rests* gives alto and tenor short "wap" notes on the chord that was playing, from the second beat of a rest on. Not done: the answer is the chord, not an echo of the tune's last phrase; syllable choices are fixed ("oo", "doo", "wap").
 
 ## Honest limits
 

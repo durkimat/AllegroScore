@@ -176,6 +176,9 @@ function ArrangeDialog({ model }: { model: AppModel }) {
   const [syllable, setSyllable] = useState('ah');
   const [tune, setTune] = useState('');
   const [texture, setTexture] = useState<'chorale' | 'pad'>('chorale');
+  const [padStyle, setPadStyle] = useState<'held' | 'doo-wap'>('held');
+  const [padVoicing, setPadVoicing] = useState<'close' | 'open'>('close');
+  const [padAnswer, setPadAnswer] = useState(false);
   const close = () => model.openDialog(null);
   const n = score.measures.length;
   const lo = Math.max(1, Math.min(n, from)) - 1;
@@ -187,7 +190,7 @@ function ArrangeDialog({ model }: { model: AppModel }) {
     close();
     if (suggestion.recipe === 'melody') {
       const [part, staff] = tuneChoice.split(':');
-      model.arrangeForChoir({ title: title.trim() || 'Choir version', fromMeasure: lo, toMeasure: hi, recipe: 'melody', melody: { part: part!, staff: Number(staff) }, syllable, texture });
+      model.arrangeForChoir({ title: title.trim() || 'Choir version', fromMeasure: lo, toMeasure: hi, recipe: 'melody', melody: { part: part!, staff: Number(staff) }, syllable, texture, padStyle, padVoicing, padAnswer });
     } else model.arrangeForChoir({ title: title.trim() || 'Choir version', fromMeasure: lo, toMeasure: hi, recipe: 'lines', lines: suggestion.lines, syllable });
   };
   const ok = () => {
@@ -230,6 +233,23 @@ function ArrangeDialog({ model }: { model: AppModel }) {
                       <option value="pad">Pad: alto and tenor hold each chord on "oo", bass moves on "doo"</option>
                     </select>
                   </label>
+                  {texture === 'pad' && (
+                    <>
+                      <label>Pad rhythm
+                        <select data-testid="pad-style" value={padStyle} onChange={(e) => setPadStyle(e.target.value as 'held' | 'doo-wap')}>
+                          <option value="held">Held: one long "oo" per chord</option>
+                          <option value="doo-wap">Pulse: "doo" and "wap" on alternate beats</option>
+                        </select>
+                      </label>
+                      <label>Pad voicing
+                        <select data-testid="pad-voicing" value={padVoicing} onChange={(e) => setPadVoicing(e.target.value as 'close' | 'open')}>
+                          <option value="close">Close: alto and tenor sit together</option>
+                          <option value="open">Open: tenor an octave lower where it can go</option>
+                        </select>
+                      </label>
+                      <label><input type="checkbox" data-testid="pad-answer" checked={padAnswer} onChange={(e) => setPadAnswer(e.target.checked)} /> Answer in the tune's rests (short "wap" notes on the chord that was playing)</label>
+                    </>
+                  )}
                   <p data-testid="choir-recipe">The tune goes to the soprano and the library's harmoniser writes alto, tenor and bass under it, checked against the theory rules. If the bars have chord symbols (Arrange tab, Chords…) it follows them where they fit the tune.</p>
                 </>
               )

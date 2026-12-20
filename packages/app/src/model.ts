@@ -1221,13 +1221,13 @@ export class AppModel {
   }
 
   /** Makes a choir version of some bars into a new tab: a melody harmonised for four voices, or lines placed on voices. The source score is untouched. */
-  arrangeForChoir(options: { title: string; fromMeasure: number; toMeasure: number; recipe: 'melody' | 'lines'; melody?: StaffRef; lines?: ArrangeLine[]; syllable?: string; texture?: 'chorale' | 'pad' }): boolean {
+  arrangeForChoir(options: { title: string; fromMeasure: number; toMeasure: number; recipe: 'melody' | 'lines'; melody?: StaffRef; lines?: ArrangeLine[]; syllable?: string; texture?: 'chorale' | 'pad'; padStyle?: 'held' | 'doo-wap'; padVoicing?: 'close' | 'open'; padAnswer?: boolean }): boolean {
     try {
       const { title, fromMeasure, toMeasure } = options;
       const syllable = options.syllable ? { syllable: options.syllable } : {};
       if (options.recipe === 'melody') {
         if (!options.melody) throw new Error('Choose the line that is the tune.');
-        const r = melodyToChoir(this.doc.score, { title, fromMeasure, toMeasure, melody: options.melody, ...syllable, ...(options.texture ? { texture: options.texture } : {}) }, this.nextId);
+        const r = melodyToChoir(this.doc.score, { title, fromMeasure, toMeasure, melody: options.melody, ...syllable, ...(options.texture ? { texture: options.texture } : {}), ...(options.texture === 'pad' ? { ...(options.padStyle ? { padStyle: options.padStyle } : {}), ...(options.padVoicing ? { padVoicing: options.padVoicing } : {}), ...(options.padAnswer ? { padAnswer: true } : {}) } : {}) }, this.nextId);
         this.#attach(r.score, { role: 'target' });
         this.arrangement = { title, lines: [r.melody], notes: r.notes, problems: r.problems };
       } else {
