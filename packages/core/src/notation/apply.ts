@@ -1,7 +1,9 @@
 import { applyCommand } from '../commands';
 import type { Command } from '../commands';
 import type { IdGenerator } from '../ids';
-import { voiceKey } from '../model';
+import { timeAt, voiceKey } from '../model';
+import { parseChordsText } from '../chords';
+import { beatTicksFor } from '../entry';
 import type { Score, ScoreEvent } from '../model';
 import type { StaffRef } from '../selection';
 import { validateScore } from '../validate';
@@ -89,6 +91,14 @@ export function applyNotation(score: Score, text: string, options: ApplyNotation
       errors.push(`m${nm.number}: key, time, tempo, clef, repeat, barline, ending, rehearsal and bar length changes are not allowed in a replacement`);
     }
     const measure = score.measures[mi]!;
+    if (nm.chords !== undefined) {
+      const parsed = parseChordsText(nm.chords, beatTicksFor(timeAt(score, mi)));
+      if ('error' in parsed) errors.push(`m${nm.number}: ${parsed.error}`);
+      else if (JSON.stringify(parsed.marks) !== JSON.stringify(measure.harmony ?? [])) {
+        commands.push({ type: 'setChords', measureId: measure.id, chords: parsed.marks });
+        touched.add(mi);
+      }
+    }
 
     for (const nv of nm.voices) {
       const resolved = resolveLabel(score, nv.label);

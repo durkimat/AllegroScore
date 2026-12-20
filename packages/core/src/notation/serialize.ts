@@ -1,3 +1,5 @@
+import { beatTicksFor } from '../entry';
+import { chordsText } from '../chords';
 import { ARTICULATION_MARK, ORNAMENT_MARK, clefAt, eventTicks, keyAt, staffKey, tempoAt, timeAt, voiceKey } from '../model';
 import type { LyricSyllable, Score, ScoreEvent } from '../model';
 import { pitchToString } from '../pitch';
@@ -94,6 +96,7 @@ export function serializeNotation(score: Score, options: SerializeOptions): stri
     if (m.tempo?.text && mi >= fromMeasure) changes.push(`tempo-text="${m.tempo.text}"`);
     if (m.length !== undefined) changes.push(`length=${m.length / 960}`);
     if (m.rehearsal) changes.push(`rehearsal="${m.rehearsal}"`);
+    if (m.harmony?.length) changes.push(`chords="${chordsText(m.harmony, beatTicksFor(timeAt(score, mi)))}"`);
     if (m.repeatStart) changes.push('repeat-start');
     if (m.repeatEnd) changes.push('repeat-end');
     if (m.barline) changes.push(`barline=${m.barline}`);

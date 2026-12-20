@@ -7,6 +7,7 @@ import { soundInfo } from '../sounds';
 import { isTransposing, writtenEvent, writtenKey } from '../written';
 import type { ClefSign, Score, ScoreEvent } from '../model';
 import { escapeXml } from './xml';
+import { chordXmlKind, parseChordSymbol } from '../chords';
 
 const CLEF: Record<ClefSign, { sign: string; line: number; octave?: number }> = {
   treble: { sign: 'G', line: 2 },
@@ -119,6 +120,12 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
         const words = measure.tempo.text ? `<direction-type><words>${escapeXml(measure.tempo.text)}</words></direction-type>` : '';
         out.push(`<direction placement="above">${words}<direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${measure.tempo.bpm}</per-minute></metronome></direction-type><sound tempo="${measure.tempo.bpm}"/></direction>`);
       }
+      if (measure.harmony && part === score.parts[0]) {
+        for (const h of measure.harmony) {
+          const xml = harmonyXml(h.symbol, h.at);
+          if (xml) out.push(xml);
+        }
+      }
       const leftBar = [
         measure.repeatStart ? '<bar-style>heavy-light</bar-style>' : '',
         measure.ending && measure.ending.role !== 'stop' ? `<ending number="${escapeXml(measure.ending.numbers)}" type="start"/>` : '',
@@ -217,4 +224,19 @@ function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = 
         : '';
     return `<note id="${escapeXml(id)}">${i === 0 ? graceTag : ''}${i > 0 ? '<chord/>' : ''}<pitch><step>${p.step}</step>${alter}<octave>${p.octave}</octave></pitch>${common()}${tie}<voice>${voiceNo}</voice>${typeAndDots}${staffTag}${i === 0 ? beamXml : ''}${notations}${lyrics}</note>`;
   });
+}
+
+/**
+ * A chord symbol as a MusicXML `<harmony>`. It is written at the start of the bar with an `<offset>` (in divisions, which are ticks here)
+ * so it lands on the right beat whatever the voices do. A symbol we cannot read is skipped; `setChords` never stores one.
+ */
+function harmonyXml(symbol: string, at: number): string {
+  const chord = parseChordSymbol(symbol);
+  if (!chord) return '';
+  const name = chordXmlKind(chord.kind);
+  const degrees = chord.kind === 'add9' ? [9] : [];
+  const root = `<root><root-step>${chord.root.step}</root-step>${chord.root.alter ? `<root-alter>${chord.root.alter}</root-alter>` : ''}</root>`;
+  const bass = chord.bass ? `<bass><bass-step>${chord.bass.step}</bass-step>${chord.bass.alter ? `<bass-alter>${chord.bass.alter}</bass-alter>` : ''}</bass>` : '';
+  const deg = degrees.map((d) => `<degree><degree-value>${d}</degree-value><degree-alter>0</degree-alter><degree-type>add</degree-type></degree>`).join('');
+  return `<harmony placement="above">${root}<kind text="${escapeXml(symbol)}">${name}</kind>${bass}${deg}${at ? `<offset>${at}</offset>` : ''}</harmony>`;
 }

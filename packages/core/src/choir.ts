@@ -1,10 +1,14 @@
-import { arrangeForInstruments } from './arrange';
+import { arrangeForInstruments, vocaliseEvents } from './arrange';
 import type { ArrangeLine, ArrangeLineReport } from './arrange';
 import { applyCommand } from './commands';
 import type { IdGenerator } from './ids';
 import { harmonise } from './harmonise';
 import type { ChosenChord } from './harmonise';
-import { eventTicks, parseVoiceKey } from './model';
+import { eventTicks, measureLength, parseVoiceKey } from './model';
+import { beatTicks } from './analysis/analyse';
+import { restDurationsFor } from './entry';
+import { makeEvent } from './score';
+import type { HarmonyMark } from './model';
 import type { Part, Score, ScoreEvent } from './model';
 import { applyNotation } from './notation/apply';
 import { toMidi } from './pitch';
@@ -83,6 +87,13 @@ export interface MelodyToChoirOptions {
   melody: StaffRef;
   /** The syllable to sing if the tune has no words. Default "ah". */
   syllable?: string;
+  /**
+   * `chorale` (default): alto, tenor and bass move beat by beat with the tune (shared words where they move together).
+   * `pad`: alto and tenor hold each chord on "oo" while the bass keeps its moving line on "doo" and the soprano keeps the tune: the usual backing for a pop song.
+   */
+  texture?: 'chorale' | 'pad';
+  /** Follow the chord symbols written in the source bars when there are any (default true). */
+  followSymbols?: boolean;
 }
 
 export interface MelodyToChoirResult {
@@ -121,6 +132,108 @@ function shareWords(score: Score, from: StaffRef, to: StaffRef[]): { score: Scor
   return { score: { ...score, measures }, copied };
 }
 
+
+/**
+ * The pad texture: alto and tenor hold the voicing chosen where each chord begins (a run of beats with the same chord) on "oo", tied across beats and bars,
+ * and the bass keeps its moving line on "doo". Beats where the tune rests (so no chord was chosen) stay silent. Rewrites the notes of the three staves in place.
+ */
+function padTexture(score: Score, chords: ChosenChord[], alto: StaffRef, tenor: StaffRef, bass: StaffRef, ids: IdGenerator): Score {
+  // A chord is listed only where it (or its voicing) changes, so it holds on until the next one, or until the singers rest.
+  const keyOf = (c: ChosenChord) => c.symbol.split('/')[0]!;
+  const at = new Map(chords.map((c) => [`${c.bar}:${c.beat}`, keyOf(c)]));
+  const singing = (bar: number, off: number): boolean => {
+    const m = score.measures[bar]!;
+    const key = Object.keys(m.voices).find((k) => { const v = parseVoiceKey(k); return v.part === bass.part && v.staff === bass.staff && v.voice === 1; });
+    let t = 0;
+    for (const e of key ? m.voices[key]! : []) {
+      const end = t + eventTicks(e);
+      if (t <= off && off < end) return e.pitches.length > 0;
+      t = end;
+    }
+    return false;
+  };
+  interface Beat { bar: number; off: number; len: number; region: number }
+  const beats: Beat[] = [];
+  let region = -1;
+  let prev: string | undefined;
+  for (let bar = 0; bar < score.measures.length; bar++) {
+    const bt = beatTicks(score, bar);
+    const barLen = measureLength(score, bar);
+    for (let off = 0, beat = 1; off < barLen; off += bt, beat++) {
+      if (!singing(bar, off)) { beats.push({ bar, off, len: bt, region: -1 }); prev = undefined; continue; }
+      const k = at.get(`${bar}:${beat}`) ?? prev;
+      if (k === undefined) { region++; prev = undefined; beats.push({ bar, off, len: bt, region }); continue; }
+      if (k !== prev) region++;
+      prev = k;
+      beats.push({ bar, off, len: bt, region });
+    }
+  }
+  const voiceOf = (m: Score['measures'][number], ref: StaffRef) => Object.keys(m.voices).find((k) => { const v = parseVoiceKey(k); return v.part === ref.part && v.staff === ref.staff && v.voice === 1; });
+  const measures = score.measures.map((m) => ({ ...m, voices: { ...m.voices } }));
+
+  for (const ref of [alto, tenor]) {
+    // the pitch each region holds: what the chorale voice sang where the region begins
+    const held = new Map<number, ScoreEvent['pitches'][number]>();
+    for (const b of beats) {
+      if (b.region < 0 || held.has(b.region)) continue;
+      const key = voiceOf(score.measures[b.bar]!, ref);
+      let t = 0;
+      for (const e of key ? score.measures[b.bar]!.voices[key]! : []) {
+        if (t === b.off && e.pitches.length) held.set(b.region, e.pitches[0]!);
+        t += eventTicks(e);
+      }
+    }
+    const pieces: { bar: number; event: ScoreEvent; region: number }[] = [];
+    for (let i = 0; i < beats.length;) {
+      let j = i;
+      while (j + 1 < beats.length && beats[j + 1]!.bar === beats[i]!.bar && beats[j + 1]!.region === beats[i]!.region) j++;
+      const first = beats[i]!;
+      const pitch = first.region >= 0 ? held.get(first.region) : undefined;
+      const ticks = beats[j]!.off + beats[j]!.len - first.off;
+      const bt = beatTicks(score, first.bar);
+      for (const d of restDurationsFor(ticks, first.off, bt, measureLength(score, first.bar))) {
+        pieces.push({ bar: first.bar, event: makeEvent(ids, d, pitch ? [pitch] : []), region: pitch ? first.region : -1 });
+      }
+      i = j + 1;
+    }
+    pieces.forEach((p, i) => { const next = pieces[i + 1]; if (p.region >= 0 && next && next.region === p.region) p.event.tieToNext = true; });
+    vocaliseEvents(pieces.map((p) => p.event), 'oo');
+    for (let bar = 0; bar < measures.length; bar++) {
+      const key = voiceOf(score.measures[bar]!, ref);
+      if (key) measures[bar]!.voices[key] = pieces.filter((p) => p.bar === bar).map((p) => p.event);
+    }
+  }
+
+  // the bass keeps its line, now sung on "doo"
+  const bassEvents: ScoreEvent[] = [];
+  const bassBars: { bar: number; key: string; from: number; to: number }[] = [];
+  score.measures.forEach((m, bar) => {
+    const key = voiceOf(m, bass);
+    if (!key) return;
+    const copy = m.voices[key]!.map((e) => ({ ...e, lyrics: {} }));
+    bassBars.push({ bar, key, from: bassEvents.length, to: bassEvents.length + copy.length });
+    bassEvents.push(...copy);
+  });
+  vocaliseEvents(bassEvents, 'doo');
+  for (const b of bassBars) measures[b.bar]!.voices[b.key] = bassEvents.slice(b.from, b.to);
+  return { ...score, measures };
+}
+
+/** The chords the harmoniser used, as symbols placed in their bars (a chord is only written where it changes). */
+function chordMarks(score: Score, chords: ChosenChord[], plain: boolean): Map<number, HarmonyMark[]> {
+  const out = new Map<number, HarmonyMark[]>();
+  let last: string | undefined;
+  for (const c0 of chords) {
+    const c = plain ? { ...c0, symbol: c0.symbol.split('/')[0]! } : c0;
+    if (c.symbol === last) continue;
+    last = c.symbol;
+    const marks = out.get(c.bar) ?? [];
+    marks.push({ at: (c.beat - 1) * beatTicks(score, c.bar), symbol: c.symbol });
+    out.set(c.bar, marks);
+  }
+  return out;
+}
+
 /**
  * Melody to four-part choir: the tune goes to the soprano (moved by whole octaves into its range), and the library's harmoniser writes alto, tenor and bass under it
  * (rule-checked, one chord per beat). The soprano keeps the tune's words, or sings a neutral syllable if there are none; the lower voices share the words where they move with the tune.
@@ -136,20 +249,31 @@ export function melodyToChoir(source: Score, options: MelodyToChoirOptions, ids:
   for (const key of ['alto', 'tenor', 'bass'] as const) score = applyCommand(score, addPartFromPreset(score, key));
   const [a, t, b] = score.parts.slice(1) as [Part, Part, Part];
   const bars = score.measures.length;
-  const h = harmonise(score, { melody: { part: top.id, staff: 0 }, targets: [{ part: a.id, staff: 0 }, { part: t.id, staff: 0 }, { part: b.id, staff: 0 }], fromMeasure: 0, toMeasure: bars - 1 });
+  const hasSymbols = score.measures.some((m) => m.harmony?.length);
+  const follow = (options.followSymbols ?? true) && hasSymbols;
+  const h = harmonise(score, { melody: { part: top.id, staff: 0 }, targets: [{ part: a.id, staff: 0 }, { part: t.id, staff: 0 }, { part: b.id, staff: 0 }], fromMeasure: 0, toMeasure: bars - 1, followSymbols: follow });
   if ('error' in h) throw new Error(h.error);
   const staves = [a, t, b].map((p) => ({ part: p.id, staff: 0 }));
   const applied = applyNotation(score, h.notation, { nextId: ids, range: { fromMeasure: 0, toMeasure: bars - 1, staves } });
   if (applied.errors.length > 0) throw new Error(`The harmony could not be written into the score: ${applied.errors[0]}`);
   score = applyCommand(score, { type: 'batch', commands: applied.commands });
-  const shared = shareWords(score, { part: top.id, staff: 0 }, staves);
-  score = shared.score;
+  const pad = options.texture === 'pad';
+  const shared = pad ? { score, copied: 0 } : shareWords(score, { part: top.id, staff: 0 }, staves);
+  score = pad ? padTexture(score, h.chords, staves[0]!, staves[1]!, staves[2]!, ids) : shared.score;
+  // The result carries chord symbols: the source's own where it had them, otherwise the chords chosen.
+  const generated = chordMarks(score, h.chords, pad);
+  for (const [bar, marks] of generated) {
+    const m = score.measures[bar]!;
+    if (!m.harmony?.length) score = applyCommand(score, { type: 'setChords', measureId: m.id, chords: marks });
+  }
   const check = checkScoreRules(score, { fromMeasure: 0, toMeasure: bars - 1 }, DEFAULT_RULE_SETTINGS);
   const found = [...check.problems].sort((x, y) => (x.severity === y.severity ? 0 : x.severity === 'error' ? -1 : 1));
   const notes = [
     ...arranged.report[0]!.remarks,
     `Alto, tenor and bass were harmonised from the tune with these chords: ${[...new Set(h.chords.map((c) => c.bar))].map((bar) => `bar ${bar + 1} ${h.chords.filter((c) => c.bar === bar).map((c) => c.symbol).join(' ')}`).join('; ')}.`,
-    shared.copied > 0 ? `The words are shared with the lower voices on ${shared.copied} notes that move with the tune; check the others by hand.` : 'The lower voices have no words yet.',
+    ...(h.symbols ? [h.symbols.written === 0 ? 'The source has chord symbols, but none fall in these bars.' : `The source's chord symbols were followed on ${h.symbols.followed} of ${h.symbols.written} beats; on the others the chord did not fit the tune note (or is not one this harmoniser writes), so the usual choice was made.`] : hasSymbols ? [] : ['The source has no chord symbols, so the chords were chosen from the tune; the chosen chords are written above the staff.']),
+    ...(pad ? ['Pad texture: alto and tenor hold each chord on "oo", the bass keeps its moving line on "doo", the soprano keeps the tune.'] : []),
+    ...(pad ? [] : [shared.copied > 0 ? `The words are shared with the lower voices on ${shared.copied} notes that move with the tune; check the others by hand.` : 'The lower voices have no words yet.']),
     found.length === 0 ? 'The theory checks found no problems.' : `The theory checks found ${found.filter((p) => p.severity === 'error').length} errors and ${found.filter((p) => p.severity !== 'error').length} warnings (listed below).`,
   ];
   return { score, melody: arranged.report[0]!, chords: h.chords, problems: found.slice(0, 20).map((p) => `${p.severity}: ${p.message}`), notes };

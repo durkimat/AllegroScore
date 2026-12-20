@@ -334,10 +334,10 @@ await p.waitForSelector('.sheet svg'); await waitIdle();
 check('the opened score is rendered', (await p.locator('.sheet g.measure').count()) > 0);
 
 // Open a file with unsupported content: the app says what was left out
-const odd = '<?xml version="1.0"?><score-partwise version="3.1"><part-list><score-part id="P1"><part-name>Solo</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>1</divisions></attributes><harmony><root><root-step>C</root-step></root></harmony><note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>whole</type></note></measure></part></score-partwise>';
+const odd = '<?xml version="1.0"?><score-partwise version="3.1"><part-list><score-part id="P1"><part-name>Solo</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>1</divisions></attributes><figured-bass><figure><figure-number>6</figure-number></figure></figured-bass><note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>whole</type></note></measure></part></score-partwise>';
 await p.getByTestId('file-input').setInputFiles({ name: 'odd.xml', mimeType: 'application/xml', buffer: Buffer.from(odd) });
 await p.waitForSelector('[data-testid="import-warnings"]');
-check('opening a file with unsupported content lists what was left out', (await p.getByTestId('import-warnings').textContent()).includes('<harmony> is not imported yet'));
+check('opening a file with unsupported content lists what was left out', (await p.getByTestId('import-warnings').textContent()).includes('<figured-bass> is not imported yet'));
 await p.getByTestId('dialog-ok').click();
 // A broken file is refused with a reason and the current score stays
 await p.getByTestId('file-input').setInputFiles({ name: 'broken.xml', mimeType: 'application/xml', buffer: Buffer.from('<score-timewise/>') });

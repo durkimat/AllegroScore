@@ -28,6 +28,8 @@ export interface NotationMeasure {
   barline?: 'double' | 'final';
   ending?: { numbers: string; role: 'start' | 'stop' | 'both' };
   rehearsal?: string;
+  /** The `chords="C Am@3"` text of the bar, unparsed (beats are 1-based; no @ means beat 1). */
+  chords?: string;
   /** Bar length in ticks when it differs from the time signature (pick-up bars). */
   length?: number;
   voices: NotationVoice[];
@@ -174,6 +176,8 @@ export function parseNotation(text: string): ParseResult {
       }
       const rh = /rehearsal="([^"]*)"/.exec(changes);
       if (rh) current.rehearsal = rh[1]!;
+      const ch = /chords="([^"]*)"/.exec(changes);
+      if (ch) current.chords = ch[1]!;
       if (/(^|\s)break=system(\s|$)/.test(changes)) current.systemBreak = true;
       if (/(^|\s)repeat-start(\s|$)/.test(changes)) current.repeatStart = true;
       if (/(^|\s)repeat-end(\s|$)/.test(changes)) current.repeatEnd = true;
@@ -186,7 +190,7 @@ export function parseNotation(text: string): ParseResult {
         else errors.push(`m${current.number}: bad clef '${cm[2]}'`);
       }
       const rest = changes
-        .replace(/key=[A-G][#b]? (?:major|minor)|time=\d+\/\d+|tempo=q=\d+|tempo-text="[^"]*"|length=\d+(?:\.\d+)?|rehearsal="[^"]*"|break=system|repeat-start|repeat-end|barline=(?:double|final)|ending=[\w,.]+:(?:start|stop|both)|clef\.[A-Za-z][A-Za-z0-9_@-]*=\w+/g, '')
+        .replace(/key=[A-G][#b]? (?:major|minor)|time=\d+\/\d+|tempo=q=\d+|tempo-text="[^"]*"|length=\d+(?:\.\d+)?|rehearsal="[^"]*"|chords="[^"]*"|break=system|repeat-start|repeat-end|barline=(?:double|final)|ending=[\w,.]+:(?:start|stop|both)|clef\.[A-Za-z][A-Za-z0-9_@-]*=\w+/g, '')
         .trim();
       if (rest) errors.push(`m${current.number}: unexpected '${rest}'`);
     } else if (current && (m = /^([A-Za-z][A-Za-z0-9_@.-]*):\s*(.*)$/.exec(line))) {

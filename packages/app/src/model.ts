@@ -10,7 +10,7 @@ import {
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
-import { arrangeForInstruments, melodyToChoir, suggestChoirLines, instrumentFacts, soundingPitch, writtenKeyAt } from '@allegroscore/core';
+import { arrangeForInstruments, beatTicksFor, chordBarsText, measureLength, parseChordBars, melodyToChoir, suggestChoirLines, instrumentFacts, soundingPitch, writtenKeyAt } from '@allegroscore/core';
 import type { ArrangeLine, ArrangeLineReport } from '@allegroscore/core';
 import type { Problem, TextureNote, StyleSuggestion, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch, IndependenceFacts } from '@allegroscore/core';
 import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
@@ -24,7 +24,7 @@ export type Level = 'learn' | 'compose';
 export type AuditionScope = 'single' | 'selected' | 'all';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
-export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | null;
+export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | 'chords' | null;
 
 export const PAPER_MM = { A4: [210, 297], A3: [297, 420], Letter: [215.9, 279.4] } as const;
 export interface PrintSettings {
@@ -1193,13 +1193,13 @@ export class AppModel {
   }
 
   /** Makes a choir version of some bars into a new tab: a melody harmonised for four voices, or lines placed on voices. The source score is untouched. */
-  arrangeForChoir(options: { title: string; fromMeasure: number; toMeasure: number; recipe: 'melody' | 'lines'; melody?: StaffRef; lines?: ArrangeLine[]; syllable?: string }): boolean {
+  arrangeForChoir(options: { title: string; fromMeasure: number; toMeasure: number; recipe: 'melody' | 'lines'; melody?: StaffRef; lines?: ArrangeLine[]; syllable?: string; texture?: 'chorale' | 'pad' }): boolean {
     try {
       const { title, fromMeasure, toMeasure } = options;
       const syllable = options.syllable ? { syllable: options.syllable } : {};
       if (options.recipe === 'melody') {
         if (!options.melody) throw new Error('Choose the line that is the tune.');
-        const r = melodyToChoir(this.doc.score, { title, fromMeasure, toMeasure, melody: options.melody, ...syllable }, this.nextId);
+        const r = melodyToChoir(this.doc.score, { title, fromMeasure, toMeasure, melody: options.melody, ...syllable, ...(options.texture ? { texture: options.texture } : {}) }, this.nextId);
         this.#attach(r.score, { role: 'target' });
         this.arrangement = { title, lines: [r.melody], notes: r.notes, problems: r.problems };
       } else {
@@ -1893,6 +1893,33 @@ export class AppModel {
   }
 
   /** Transposes the selection or the whole score by an interval (named, up or down). */
+  #chordShapes(): { shapes: { length: number; beat: number }[]; from: number } {
+    const score = this.doc.score;
+    const from = Math.max(0, this.selection.fromMeasure);
+    const to = Math.min(score.measures.length - 1, this.selection.toMeasure);
+    const shapes = [];
+    for (let i = from; i <= to; i++) shapes.push({ length: measureLength(score, i), beat: beatTicksFor(timeAt(score, i)) });
+    return { shapes, from };
+  }
+
+  /** The selected bars' chord symbols as one line of text (bars separated by |), for the Chords dialog. */
+  chordsText(): { text: string; from: number; to: number } {
+    const { shapes, from } = this.#chordShapes();
+    const bars = shapes.map((_, i) => this.doc.score.measures[from + i]!.harmony ?? []);
+    return { text: chordBarsText(bars, shapes), from, to: from + shapes.length - 1 };
+  }
+
+  /** Replaces the chord symbols of the selected bars from the Chords dialog text. Returns false (with a notice) if the text cannot be read. */
+  setChordsText(text: string): boolean {
+    const { shapes, from } = this.#chordShapes();
+    const parsed = parseChordBars(text, shapes);
+    if ('error' in parsed) { this.notice = parsed.error; this.noticeSeq++; this.#bump(); return false; }
+    return this.#edit(() => {
+      this.#guardPreview();
+      this.doc.execute({ type: 'batch', label: 'Chord symbols', commands: parsed.bars.map((chords, i) => ({ type: 'setChords' as const, measureId: this.doc.score.measures[from + i]!.id, chords })) });
+    });
+  }
+
   transpose(name: IntervalName, direction: 1 | -1, scope: 'selection' | 'score', changeKeys: boolean): void {
     this.#edit(() => {
       this.#guardPreview();

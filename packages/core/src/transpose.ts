@@ -1,4 +1,5 @@
 import { CommandError } from './commands';
+import { transposeChordSymbol } from './chords';
 import type { Command } from './commands';
 import { keyToText, textToKey } from './notation/shared';
 import { nextEventInVoice } from './entry';
@@ -93,5 +94,7 @@ export function transposeScore(score: Score, interval: Interval, options: { keys
   if (options.keys ?? true) {
     for (const m of score.measures) if (m.key) commands.push({ type: 'setKey', measureId: m.id, key: transposeKey(m.key, interval) });
   }
+  // Chord symbols sound with the notes, so they always move with them.
+  for (const m of score.measures) if (m.harmony?.length) commands.push({ type: 'setChords', measureId: m.id, chords: m.harmony.map((h) => ({ at: h.at, symbol: transposeChordSymbol(h.symbol, interval) })) });
   return { type: 'batch', label: 'Transpose score', commands };
 }

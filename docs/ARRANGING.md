@@ -34,10 +34,17 @@ Limits: no key change (move the key by hand if the singers need it), the harmoni
 - The import dialog lists what was done. **MIDI carries no spelling, voices or bar structure, so treat the result as a draft to tidy.** Triplets and played-in rubato are rounded to the grid; the importer says so when more than a tenth of the notes were moved. There is no grid choice in the app yet (the function supports eighth and 32nd).
 - Not read: lyrics, dynamics from velocities, pedal, pitch bend, files timed in SMPTE frames, files over 8 MB or longer than 2000 bars.
 
+## Chord symbols and the pad texture
+
+- **Chord symbols** live on the bars (Arrange tab, **Chord**): write `C | G7 C | C Am | G C`, one group per bar, bars separated by `|`. Chords in a bar share it evenly; `C Am@3` puts Am on beat 3; `-` is a bar with none. Spellings like `Am`, `A-`, `Amin`, `Cmaj7`, `Bb7`, `F/A`, `Gsus4`, `Ddim`, `Bm7b5` are all read and written back in one tidy form. They draw above the staff, play nothing, move with a whole-score transposition, and are saved in MusicXML as `<harmony>` (so MuseScore shows them) and read back from it.
+- Prof and the connected assistant see them as `chords="C Am7@3"` on the bar line of the notation, and can set them the same way in a replacement.
+- **For choir, from a melody:** if the bars have chord symbols the harmoniser follows them where they fit the tune note and are chords it writes (the diatonic triads and V7; a seventh or sixth counts as its triad). Where a symbol does not fit, it falls back to its own choice, and the report says how many beats followed the symbols. With no symbols it chooses the chords, and writes them above the staff so you can correct them.
+- **Backing** in the choir dialog: *Hymn style* (every voice moves with the tune) or *Pad* (alto and tenor hold each chord on "oo", tied across bars; the bass keeps its moving line on "doo"; the soprano keeps the tune). The pad holds the voicing chosen where each chord begins, so it keeps the rule-checked spacing at that moment but the bass moving under it is not re-checked against the held notes beyond what the usual checks report.
+
 ## Not done yet (in order of what I would do next)
 
-1. Chord symbols and a vocal pad texture for pop arrangements.
-2. Orchestration technique entries in the library, with real sources.
+1. Orchestration technique entries in the library, with real sources.
+2. Pad refinements: rhythmic backing syllables ("doo-wap"), call-and-answer between voices, and a choice of pad voicing (open or close).
 
 ## Honest limits
 

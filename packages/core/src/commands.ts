@@ -1,10 +1,11 @@
-import type { Barline, ClefSign, Ending, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature, KeySignature, VoiceRef } from './model';
+import type { HarmonyMark, Barline, ClefSign, Ending, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature, KeySignature, VoiceRef } from './model';
 import { parseVoiceKey } from './model';
 import { styleInfo } from './knowledge';
+import { normaliseChordSymbol } from './chords';
 import { PART_PRESETS } from './presets';
 import type { Decision, Passage, PassageRange, PassageStatus } from './passages';
 import { PASSAGE_STATUSES } from './passages';
-import { findPart, locateEvent, measureIndexById, voiceKey } from './model';
+import { findPart, locateEvent, measureIndexById, measureLength, voiceKey } from './model';
 import type { Pitch } from './pitch';
 
 /**
@@ -51,6 +52,8 @@ export type Command =
   | { type: 'setKey'; measureId: string; key: KeySignature | null }
   | { type: 'insertMeasures'; measures: Measure[]; atIndex?: number }
   | { type: 'setMeasure'; measureId: string; patch: MeasurePatch }
+  /** Replaces the chord symbols of a bar (an empty list removes them). Symbols are tidied; one that is not a chord, or lies outside the bar, is refused. */
+  | { type: 'setChords'; measureId: string; chords: HarmonyMark[] }
   | { type: 'deleteMeasures'; measureIds: string[] }
   | { type: 'addPart'; part: Part; atIndex?: number }
   | { type: 'removePart'; partId: string }
@@ -266,6 +269,23 @@ export function applyCommand(score: Score, command: Command): Score {
     }
     case 'setTitle':
       return { ...score, title: command.title.trim() || 'Untitled' };
+    case 'setChords': {
+      const mi = measureIndexById(score, command.measureId);
+      const len = measureLength(score, mi);
+      const marks: HarmonyMark[] = command.chords.map((c) => {
+        const symbol = normaliseChordSymbol(c.symbol);
+        if (!symbol) throw new CommandError(`"${c.symbol}" is not a chord symbol I know (examples: C, Am7, F/A, Bbmaj7, G7sus4)`);
+        if (!Number.isInteger(c.at) || c.at < 0 || c.at >= len) throw new CommandError(`Chord ${symbol} starts outside bar ${mi + 1}`);
+        return { at: c.at, symbol };
+      }).sort((a, b) => a.at - b.at);
+      for (let i = 1; i < marks.length; i++) if (marks[i]!.at === marks[i - 1]!.at) throw new CommandError(`Two chords start at the same place in bar ${mi + 1}`);
+      return withMeasure(score, mi, (m) => {
+        const next: Measure = { ...m };
+        if (marks.length > 0) next.harmony = marks;
+        else delete next.harmony;
+        return next;
+      });
+    }
     case 'setMeasure': {
       const mi = measureIndexById(score, command.measureId);
       return withMeasure(score, mi, (m) => {

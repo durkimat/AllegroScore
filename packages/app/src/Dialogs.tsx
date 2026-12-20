@@ -27,6 +27,20 @@ function Modal({ title, onClose, children, onOk, okLabel = 'Apply' }: { title: s
   );
 }
 
+function ChordsDialog({ model }: { model: AppModel }) {
+  const current = model.chordsText();
+  const [text, setText] = useState(current.text);
+  const close = () => model.openDialog(null);
+  return (
+    <Modal title={`Chord symbols, bar${current.to > current.from ? `s ${current.from + 1} to ${current.to + 1}` : ` ${current.from + 1}`}`} onClose={close} onOk={() => { if (model.setChordsText(text)) close(); }}>
+      <label>Chords, one group per bar, bars separated by |
+        <textarea data-testid="chords-text" rows={3} className="wide" value={text} placeholder="C | Am | F G | G7" onChange={(e) => setText(e.target.value)} />
+      </label>
+      <p className="muted">Chords in a bar share it evenly: <code>F G</code> gives F the first half. To place one exactly, write the beat after @: <code>C Am@3</code>. A bar with no chord is written <code>-</code>. Spellings like Am, A-, Amin, Cmaj7, Bb7, F/A, Gsus4, Ddim are all fine. They show above the staff, are saved in MusicXML (so MuseScore sees them), and follow the music when you transpose.</p>
+    </Modal>
+  );
+}
+
 function TransposeDialog({ model }: { model: AppModel }) {
   const [name, setName] = useState<IntervalName>('major 2nd');
   const [dir, setDir] = useState<1 | -1>(1);
@@ -161,6 +175,7 @@ function ArrangeDialog({ model }: { model: AppModel }) {
   const [mode, setMode] = useState<'instruments' | 'choir'>('instruments');
   const [syllable, setSyllable] = useState('ah');
   const [tune, setTune] = useState('');
+  const [texture, setTexture] = useState<'chorale' | 'pad'>('chorale');
   const close = () => model.openDialog(null);
   const n = score.measures.length;
   const lo = Math.max(1, Math.min(n, from)) - 1;
@@ -172,7 +187,7 @@ function ArrangeDialog({ model }: { model: AppModel }) {
     close();
     if (suggestion.recipe === 'melody') {
       const [part, staff] = tuneChoice.split(':');
-      model.arrangeForChoir({ title: title.trim() || 'Choir version', fromMeasure: lo, toMeasure: hi, recipe: 'melody', melody: { part: part!, staff: Number(staff) }, syllable });
+      model.arrangeForChoir({ title: title.trim() || 'Choir version', fromMeasure: lo, toMeasure: hi, recipe: 'melody', melody: { part: part!, staff: Number(staff) }, syllable, texture });
     } else model.arrangeForChoir({ title: title.trim() || 'Choir version', fromMeasure: lo, toMeasure: hi, recipe: 'lines', lines: suggestion.lines, syllable });
   };
   const ok = () => {
@@ -209,7 +224,13 @@ function ArrangeDialog({ model }: { model: AppModel }) {
                       {staves.map((r) => <option key={`${r.part}:${r.staff}`} value={`${r.part}:${r.staff}`}>{label(r.part, r.staff)}</option>)}
                     </select>
                   </label>
-                  <p data-testid="choir-recipe">The tune goes to the soprano and the library's harmoniser writes alto, tenor and bass under it (a hymn-style four-part setting, checked against the theory rules).</p>
+                  <label>Backing
+                    <select data-testid="choir-texture" value={texture} onChange={(e) => setTexture(e.target.value as 'chorale' | 'pad')}>
+                      <option value="chorale">Hymn style: every voice moves with the tune</option>
+                      <option value="pad">Pad: alto and tenor hold each chord on "oo", bass moves on "doo"</option>
+                    </select>
+                  </label>
+                  <p data-testid="choir-recipe">The tune goes to the soprano and the library's harmoniser writes alto, tenor and bass under it, checked against the theory rules. If the bars have chord symbols (Arrange tab, Chords…) it follows them where they fit the tune.</p>
                 </>
               )
               : (
@@ -489,6 +510,7 @@ export function Dialogs({ model }: { model: AppModel }) {
   if (model.dialog === 'new') return <NewDialog model={model} />;
   if (model.dialog === 'setup') return <SetupDialog model={model} />;
   if (model.dialog === 'import') return <ImportDialog model={model} />;
+  if (model.dialog === 'chords') return <ChordsDialog model={model} />;
   if (model.dialog === 'transpose') return <TransposeDialog model={model} />;
   if (model.dialog === 'bar') return <BarDialog model={model} />;
   if (model.dialog === 'text') return <TextDialog model={model} />;

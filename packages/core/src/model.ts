@@ -147,6 +147,8 @@ export interface Ending {
 /** Key for per-staff data such as clef changes: `S1:0`. */
 export const staffKey = (part: string, staff: number): string => `${part}:${staff}`;
 
+export interface HarmonyMark { at: number; symbol: string }
+
 export interface Measure {
   id: string;
   /** Changes take effect from this measure; omitted means "same as before". */
@@ -167,6 +169,8 @@ export interface Measure {
   /** Special barline at the end of this bar (a repeat end draws its own). */
   barline?: Barline;
   ending?: Ending;
+  /** Chord symbols for this bar, in order: where each starts (ticks into the bar) and how it is written ("Am7", "F/A"). The chord in force continues until the next one, into later bars. */
+  harmony?: HarmonyMark[];
   /** Rehearsal mark shown above the bar ("A", "B", "12"). */
   rehearsal?: string;
   /** Events per voice, keyed by `voiceKey()`. Missing voice = empty. */

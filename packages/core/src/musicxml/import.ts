@@ -9,6 +9,8 @@ import { isStep } from '../pitch';
 import { soundingKey, soundingPitch } from '../written';
 import { soundForProgram } from '../sounds';
 import { styleInfo } from '../knowledge';
+import { chordKindFromXml, formatChordSymbol } from '../chords';
+import type { ChordRoot } from '../chords';
 import { sanitizePassages } from '../passages';
 import type { Passage } from '../passages';
 import type { Pitch } from '../pitch';
@@ -54,7 +56,7 @@ const TICKS_TO_DURATION = new Map<number, Duration>();
 for (const base of BASES) for (const dots of DOTS) TICKS_TO_DURATION.set(durationTicks({ base, dots }), { base, dots });
 
 /** Measure-level elements we knowingly do not import yet; each kind produces one warning per part. */
-const IGNORED_MEASURE_ELEMENTS = new Set(['harmony', 'figured-bass', 'grouping', 'link', 'bookmark']);
+const IGNORED_MEASURE_ELEMENTS = new Set(['figured-bass', 'grouping', 'link', 'bookmark']);
 
 function clefFrom(el: El | undefined): ClefSign {
   if (!el) return 'treble';
@@ -200,6 +202,12 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           const time = child(el, 'time');
           if (time && partIndex === 0) {
             target.time = { beats: Number(childText(time, 'beats')), beatType: Number(childText(time, 'beat-type')) } satisfies TimeSignature;
+          }
+        } else if (el.name === 'harmony') {
+          if (partIndex === 0) {
+            const mark = readHarmony(el, positionOf(xm, el), divisions);
+            if (mark === 'unreadable') warnOnce('ignored-element', 'A chord symbol that is not a standard kind was not imported', partId, measureNo);
+            else if (mark) (target.harmony ??= []).push(mark);
           }
         } else if (el.name === 'direction') {
           const bpm = tempo(child(el, 'sound'));
@@ -530,4 +538,38 @@ function crossStaffHomes(measure: El): Map<El, number> {
     for (const n of list) if (n.staff !== home) out.set(n.el, home);
   }
   return out;
+}
+
+/** Where an element sits in its bar, in divisions: the notes and moves before it (chord and grace notes take no time). */
+function positionOf(measure: El, target: El): number {
+  let cursor = 0;
+  for (const el of measure.children) {
+    if (el === target) return cursor;
+    if (el.name === 'backup') cursor -= Number(childText(el, 'duration') ?? 0);
+    else if (el.name === 'forward') cursor += Number(childText(el, 'duration') ?? 0);
+    else if (el.name === 'note' && !child(el, 'chord') && !child(el, 'grace')) cursor += Number(childText(el, 'duration') ?? 0);
+  }
+  return cursor;
+}
+
+/** A `<harmony>` as a chord mark, or 'unreadable' when it uses a kind or root we do not model, or undefined when it holds no chord. */
+function readHarmony(el: El, position: number, divisions: number): { at: number; symbol: string } | 'unreadable' | undefined {
+  const rootEl = child(el, 'root');
+  if (!rootEl) return child(el, 'function') ? 'unreadable' : undefined;
+  const pitchOf = (e: El, prefix: string): ChordRoot | undefined => {
+    const step = childText(e, `${prefix}-step`);
+    if (!step || !isStep(step)) return undefined;
+    return { step, alter: Number(childText(e, `${prefix}-alter`) ?? 0) };
+  };
+  const root = pitchOf(rootEl, 'root');
+  const kindEl = child(el, 'kind');
+  if (!root || !kindEl) return 'unreadable';
+  const added = childrenNamed(el, 'degree').some((d) => childText(d, 'degree-value') === '9' && childText(d, 'degree-type') === 'add');
+  const kind = chordKindFromXml((kindEl.text ?? '').trim(), added);
+  if (!kind || Math.abs(root.alter) > 2) return 'unreadable';
+  const bassEl = child(el, 'bass');
+  const bass = bassEl ? pitchOf(bassEl, 'bass') : undefined;
+  if (!divisions) return 'unreadable';
+  const at = Math.round(((position + Number(childText(el, 'offset') ?? 0)) * TICKS_PER_QUARTER) / divisions);
+  return { at: Math.max(0, at), symbol: formatChordSymbol({ root, kind, ...(bass ? { bass } : {}) }) };
 }

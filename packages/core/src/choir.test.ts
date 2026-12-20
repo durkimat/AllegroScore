@@ -84,3 +84,51 @@ describe('suggestChoirLines', () => {
     expect(s.lines[0]!.from).toEqual(top.from);
   });
 });
+
+describe('chord symbols and the pad texture', () => {
+  const withChords = () => {
+    let s = tune();
+    // C | C | F G7 | C  — the tune's notes fit these (E G E C / D F E / G A G E / D B C)
+    const set = (i: number, chords: { at: number; symbol: string }[]) => { s = applyCommand(s, { type: 'setChords', measureId: s.measures[i]!.id, chords }); };
+    set(0, [{ at: 0, symbol: 'C' }]);
+    set(1, [{ at: 0, symbol: 'G7' }, { at: 1920, symbol: 'C' }]);
+    set(2, [{ at: 0, symbol: 'C' }, { at: 1920, symbol: 'Am' }]);
+    set(3, [{ at: 0, symbol: 'G' }, { at: 1920, symbol: 'C' }]);
+    return s;
+  };
+  const run = (src: Score, extra: Record<string, unknown> = {}) => melodyToChoir(src, { title: 'T', fromMeasure: 0, toMeasure: 3, melody: { part: src.parts[0]!.id, staff: 0 }, ...extra }, createSequentialIds(3000));
+
+  it('follows the symbols written in the source where they fit the tune', () => {
+    const r = run(withChords());
+    expect(r.notes.join(' ')).toMatch(/chord symbols were followed on \d+ of \d+ beats/);
+    // bar 1 is C throughout (the tune's E G E C all fit it)
+    expect(r.chords.filter((c) => c.bar === 0).every((c) => c.symbol.startsWith('C'))).toBe(true);
+    // the result keeps the source's own chord symbols
+    expect(r.score.measures[1]!.harmony!.map((h) => h.symbol)).toEqual(['G7', 'C']);
+    expect(validateScore(r.score)).toEqual([]);
+  });
+  it('writes the chosen chords into the score when the source had none', () => {
+    const r = run(tune());
+    expect(r.score.measures[0]!.harmony?.length).toBeGreaterThan(0);
+    expect(r.notes.join(' ')).toMatch(/no chord symbols/);
+  });
+  it('pad texture holds alto and tenor on "oo", ties them over barlines, and keeps the bass moving on "doo"', () => {
+    const r = run(withChords(), { texture: 'pad' });
+    expect(validateScore(r.score)).toEqual([]);
+    const [, a, t, b] = r.score.parts;
+    const events = (partId: string) => r.score.measures.flatMap((m) => m.voices[`${partId}:0:1`] ?? []);
+    const alto = events(a!.id);
+    const tenor = events(t!.id);
+    const bass = events(b!.id);
+    // fewer, longer notes than the chorale (one per beat), and the held ones are tied
+    expect(alto.length).toBeLessThan(events(r.score.parts[0]!.id).length);
+    expect(alto.some((e) => e.tieToNext)).toBe(true);
+    expect(new Set(alto.flatMap((e) => Object.values(e.lyrics).map((l) => l.text)))).toEqual(new Set(['oo']));
+    expect(new Set(tenor.flatMap((e) => Object.values(e.lyrics).map((l) => l.text)))).toEqual(new Set(['oo']));
+    expect(new Set(bass.flatMap((e) => Object.values(e.lyrics).map((l) => l.text)))).toEqual(new Set(['doo']));
+    // bar 1 is one chord: alto and tenor hold a single pitch across it (the first bar's four beats, one note)
+    const bar1 = r.score.measures[0]!.voices[`${a!.id}:0:1`]!;
+    expect(bar1).toHaveLength(1);
+    expect(r.notes.join(' ')).toMatch(/Pad texture/);
+  });
+});

@@ -4,6 +4,8 @@ import { beatTicks, soundingNotes } from './analysis/analyse';
 import type { SoundingNote } from './analysis/analyse';
 import type { KeySignature, Score } from './model';
 import { keyAt, measureLength, parseVoiceKey } from './model';
+import { chordRootPc, parseChordSymbol } from './chords';
+import type { ChordKind } from './chords';
 import { staffLabel } from './notation/shared';
 import { VOICE_RANGES, barStarts } from './rules/context';
 import type { StaffRef } from './selection';
@@ -28,6 +30,12 @@ export interface HarmoniseRequest {
    * Used to build listening-test stimuli that differ only in the chords.
    */
   forceChords?: string[];
+  /**
+   * Follow the chord symbols written in the score (`Measure.harmony`). The chord in force at each beat is used when it fits the melody note
+   * and is one this harmoniser knows (diatonic triads and V7; sevenths and sixths count as their triad); otherwise the usual choice is made.
+   * `forceChords`, where given, wins.
+   */
+  followSymbols?: boolean;
 }
 
 export interface ChosenChord {
@@ -43,12 +51,16 @@ export interface HarmoniseResult {
   chords: ChosenChord[];
   /** Total search cost (lower is smoother); for tests and comparisons. */
   cost: number;
+  /** With `followSymbols`: how many beats carried a written chord symbol, and how many of them the result used. */
+  symbols?: { written: number; followed: number };
 }
 
 interface Slot {
   bar: number;
   beat: number;
   start: number;
+  /** Ticks from the start of the bar. */
+  off: number;
   end: number;
   /** MIDI of the melody note sounding at the start, or undefined for a rest. */
   melody: number | undefined;
@@ -92,6 +104,36 @@ function defLabel(d: ChordDef, minor: boolean): string {
   const n = names[d.degree] ?? '?';
   const lower = d.quality === 'minor' || d.quality === 'diminished';
   return `${lower ? n.toLowerCase() : n}${d.quality === 'diminished' ? '°' : ''}${d.quality === 'dominant7' ? '7' : ''}`;
+}
+
+const QUALITY_OF_KIND: Partial<Record<ChordKind, ChordQuality>> = {
+  major: 'major', six: 'major', major7: 'major', major9: 'major', add9: 'major', sus4: 'major', sus2: 'major', power: 'major', augmented: 'major',
+  minor: 'minor', minor6: 'minor', minor7: 'minor', minor9: 'minor',
+  diminished: 'diminished', 'half-diminished': 'diminished', diminished7: 'diminished',
+  dominant7: 'dominant7', dominant9: 'dominant7',
+};
+
+/** The Roman numeral label (as `forceChords` spells it) of a chord symbol in a key, or undefined when the harmoniser has no such chord. */
+function symbolLabel(symbol: string, key: KeySignature): string | undefined {
+  const c = parseChordSymbol(symbol);
+  const quality = c ? QUALITY_OF_KIND[c.kind] : undefined;
+  if (!c || !quality) return undefined;
+  const minor = key.mode === 'minor';
+  const degree = (((chordRootPc(c) - tonicOf(key)) % 12) + 12) % 12;
+  const defs = minor ? MINOR_CHORDS : MAJOR_CHORDS;
+  let def = defs.find((d) => d.degree === degree && d.quality === quality);
+  // A seventh chord off the dominant is just its triad here; a plain major chord on the dominant of a minor key stays V.
+  if (!def && quality === 'dominant7') def = defs.find((d) => d.degree === degree && d.quality === 'major');
+  return def ? defLabel(def, minor) : undefined;
+}
+
+/** The written chord symbol in force at a beat (the latest one at or before it, carried over from earlier bars). */
+function symbolAt(score: Score, bar: number, off: number): string | undefined {
+  for (let b = bar; b >= 0; b--) {
+    const marks = score.measures[b]?.harmony ?? [];
+    for (let i = marks.length - 1; i >= 0; i--) if (b < bar || marks[i]!.at <= off) return marks[i]!.symbol;
+  }
+  return undefined;
 }
 
 const FN_COST: Record<string, Record<string, number>> = {
@@ -139,7 +181,7 @@ function slotsOf(score: Score, melody: SoundingNote[], from: number, to: number)
     for (let off = 0, beat = 1; off < len; off += bt, beat++) {
       const t0 = starts[bar]! + off;
       const m = melody.find((n) => n.start <= t0 && t0 < n.end);
-      slots.push({ bar, beat, start: t0, end: t0 + bt, melody: m?.midi, key: keyAt(score, bar) });
+      slots.push({ bar, beat, start: t0, off, end: t0 + bt, melody: m?.midi, key: keyAt(score, bar) });
     }
   }
   return slots;
@@ -177,7 +219,8 @@ export function harmonise(score: Score, req: HarmoniseRequest): HarmoniseResult 
     const s = slot.melody;
     const idx = states.length;
     const defs = (minor ? MINOR_CHORDS : MAJOR_CHORDS).map((d) => ({ def: d, root: (tonic + d.degree) % 12, tones: d.tones.map((x) => (tonic + d.degree + x) % 12) }));
-    const forced = req.forceChords?.[sounding.findIndex((x) => x.i === idx)];
+    const written = req.followSymbols ? symbolAt(score, slot.bar, slot.off) : undefined;
+    const forced = req.forceChords?.[sounding.findIndex((x) => x.i === idx)] ?? (written ? symbolLabel(written, key) : undefined);
     let candidates = defs.filter((c) => c.tones.includes(pc(s)) && (forced === undefined || defLabel(c.def, minor) === forced));
     if (candidates.length === 0 && forced !== undefined) candidates = defs.filter((c) => c.tones.includes(pc(s)));
     const chromatic = candidates.length === 0;
@@ -265,7 +308,18 @@ export function harmonise(score: Score, req: HarmoniseRequest): HarmoniseResult 
     }
     i = k - 1;
   }
-  return { ...render(score, req, slots, chosen), cost: totalCost };
+  const result = { ...render(score, req, slots, chosen), cost: totalCost };
+  if (!req.followSymbols) return result;
+  let written = 0;
+  let followed = 0;
+  slots.forEach((slot, k) => {
+    const st = chosen[k];
+    const sym = symbolAt(score, slot.bar, slot.off);
+    if (!st || !sym) return;
+    written++;
+    if (symbolLabel(sym, slot.key) === defLabel(st.chord.def, slot.key.mode === 'minor')) followed++;
+  });
+  return { ...result, symbols: { written, followed } };
 }
 
 function transition(p: State, n: State, sPrev: number, sNext: number, tonic: number, lt: number, fp: string, fn: string, key: KeySignature): number {

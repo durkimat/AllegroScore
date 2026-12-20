@@ -16,6 +16,7 @@ export * from './edit';
 export * from './clipboard';
 export * from './transpose';
 export * from './written';
+export * from './chords';
 export * from './arrange';
 export * from './choir';
 export * from './midi-import';

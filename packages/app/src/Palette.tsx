@@ -111,6 +111,7 @@ export function Palette({ model }: { model: AppModel }) {
       {btn('clear', 'Clear the selected bars', false, () => model.clear(), text('Clear'))}
       {grp('Change')}
       {btn('transpose', 'Transpose…', false, () => model.openDialog('transpose'), text('Trans'))}
+      {btn('chords', 'Chord symbols for the selected bars (C | Am | F G): shown above the staff, used when arranging for choir', false, () => model.openDialog('chords'), text('Chord'))}
       {btn('barprops', 'Bar properties: time, key, clef, repeats, endings…', false, () => model.openDialog('bar'), text('Bar…'))}
       {grp('Bars')}
       {btn('insbar-before', 'Insert a bar before the selection', false, () => model.insertBar('before'), text('+ ◂'))}
