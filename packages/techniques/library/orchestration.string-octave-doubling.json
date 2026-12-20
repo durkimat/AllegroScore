@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.string-octave-doubling",
+  "version": 1,
+  "name": "Strings in octaves",
+  "category": "orchestration",
+  "summary": "Doubling a string melody at the octave adds fullness and keeps very high or very low lines from being isolated; match the sections by register and do not divide each section the same way.",
+  "description": "Violins I and II in octaves is a very common way to give melodic figures in the very high register expression, fullness and firmness, since the E string loses fullness as it rises beyond the soprano range and an undoubled line becomes isolated. One or two desks of first violins can take the top octave while all the others play the lower, which tames the piercing quality of the highest notes and strengthens the expressive lower octave. Dividing the firsts and seconds into two octaves halves the players and takes away resonance, so use it only when winds double or the register is high enough. Violins with violas in octaves are common, especially when the lower octave would go below the violin's open G string. Violins I and II with violas gives brilliance at the top, and violins I with II and violas the other way gives a fuller lower part. Violas with cellos work when violins are busy; violins with cellos is very expressive when the cellos play on the A or D strings and gives a more resonant tone. Cellos and double basses in octaves make the usual bass line, sometimes with a simplified bass part. A pair of sections each doubled in unison (violins I and II in octaves with violas and cellos) in the middle range gives a beautiful, rather severe tone. Melodies above the middle of the fifth octave are doubled an octave below, and those below the middle of the first octave an octave higher. Avoid dividing violas, cellos and basses by the same pattern in octaves (violas I/cellos I/basses I against violas II/cellos II/basses II), because the strings do not correspond; this does not apply to violins. Doubling in two octaves (violins I at the top octave, violins II with violas below) gives a full, tense forte; in the lower register violas/cellos/basses in octaves suit rough, severe phrases. Three or four octaves across all the strings is seldom used without wind support.",
+  "whenToUse": "When a string tune needs more weight, a wider range or support at the extremes.",
+  "howToApply": [
+    "Double very high violin lines an octave below, and very low lines an octave above.",
+    "Use one or two violin desks for the top octave and the rest for the lower.",
+    "Pick violins plus violas, violas plus cellos, or violins plus cellos depending on what is free and what colour is wanted.",
+    "Do not divide violas, cellos and basses by the same pattern in octaves.",
+    "Reserve three- and four-octave doubling for supported, loud passages."
+  ],
+  "impact": "A strong string melody that holds together across a wide range.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.string-unison-combinations",
+    "orchestration.melody-in-strings"
+  ],
+  "tags": [
+    "string octaves",
+    "violins in octaves",
+    "octave doubling strings",
+    "high violin melody"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter II, \"Melody\", \"Stringed instruments doubling in octaves\"; \"Melody in double octaves\"; \"Doubling in three and four octaves\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the octave pairings, the extreme-register rule and the cautions about dividing.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "orchestration.group-balance-and-resonance",
+  "version": 1,
+  "name": "How loud each group is: balancing strings, winds, brass and percussion",
+  "category": "orchestration",
+  "summary": "As a guide, one trumpet = one trombone = one tuba = two horns = four woodwinds when loud; in soft passages one section of strings equals about one wind, in loud ones two.",
+  "description": "In loud passages the brass trumpets, trombones and tuba are about equal, and each equals two horns; each horn equals two clarinets, oboes, flutes or bassoons. In soft passages all winds, wood or brass, are roughly equal. Against strings, in a medium orchestra, the whole of one string section (all first violins, say) balances one wind instrument when soft and two when loud, depending on numbers: violins I = a flute, or in forte, two flutes or an oboe and a clarinet. Plucked strings, col legno, a soft piano or a celesta are easily covered by sustained groups, whereas glockenspiel, bells and xylophone, kettle-drums and the other percussion will easily dominate in combination.",
+  "whenToUse": "When checking balance, especially a melody against a loud accompaniment.",
+  "howToApply": [
+    "Use the ratios to decide how many of each instrument a passage needs.",
+    "Lower the horns' dynamic less than other brass, or double them.",
+    "Give quiet colour instruments (pizzicato, harp, celesta) a clear space.",
+    "Reduce percussion or accompany it with a lower dynamic so that it does not blanket the rest."
+  ],
+  "impact": "A balanced orchestral sound where the intended line is heard.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.brass-technique-and-balance",
+    "orchestration.string-section-balance"
+  ],
+  "tags": [
+    "orchestral balance",
+    "group strength",
+    "how many horns for a trumpet"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"Comparison of resonance in orchestral groups\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the strength equivalences.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

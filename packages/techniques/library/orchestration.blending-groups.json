@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.blending-groups",
+  "version": 1,
+  "name": "How orchestral groups blend",
+  "category": "orchestration",
+  "summary": "Winds thicken strings and soften brass; strings and brass sit side by side without blending; one wind added to many strings only thickens, but strings added to several winds sweeten them.",
+  "description": "The wind group allies with both neighbours: it thickens the strings and softens the brass, while strings and brass do not blend well and are heard separately when placed side by side. All three groups in unison give a rich, mellow and coherent tone. A set of winds such as two flutes and two oboes will absorb one string section (violins I), and two oboes and two clarinets absorb the violas, two clarinets and two bassoons the cellos. One string department added to winds in unison makes a sweet coherent sound with the wind colour still on top; but a single wind added to the whole string body or to many string departments only thickens the strings and the wind colour is lost. Muted strings do not blend with woodwind; the two colours stay apart. Winds strengthen and clarify plucked strings, harp, timpani and percussion, which in turn add relief to the wind colour; plucked strings and percussion together blend perfectly, but plucked strings and percussion with bowed strings do not. Links: string harmonics with flute and piccolo at the top; viola with the middle bassoon and low clarinet; bassoon and horn between woodwind and brass (flute's lowest notes recall a soft trumpet); stopped or muted horn and trumpet with oboe and English horn.",
+  "whenToUse": "When designing a blended colour or deciding which groups to combine.",
+  "howToApply": [
+    "To soften brass, add woodwind; to thicken strings, add a wind in unison.",
+    "To keep the woodwind colour while adding strings, use several winds against one string section.",
+    "Keep muted strings and woodwind apart rather than blended.",
+    "Pair plucked strings with percussion for a special blend.",
+    "Use bridging instruments (horn and bassoon, flute and harmonics) to link groups."
+  ],
+  "impact": "Blends that sound deliberate: mellow, thick, bright or sweet, as required.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.strings-with-winds",
+    "orchestration.group-balance-and-resonance"
+  ],
+  "tags": [
+    "blend",
+    "timbre combination",
+    "unison doubling groups",
+    "link between groups"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"Comparison of resonance in orchestral groups and combination of different tone qualities\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the blend rules and the links between groups.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

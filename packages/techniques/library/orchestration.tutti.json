@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.tutti",
+  "version": 1,
+  "name": "The tutti: full, partial, and in one, two or three parts",
+  "category": "orchestration",
+  "summary": "A tutti is loud and uses every melodic group (full) or only brass-based groups (partial); it need not include every instrument, and a tutti playing one or two lines uses simple, doubled scoring.",
+  "description": "The word tutti does not mean literally every instrument. A full tutti combines all the melodic groups (strings, winds, brass); a partial tutti uses the brass group in part (two horns, two trumpets, two horns plus trombones without tuba, and so on) with the rest. In either, the woodwind may be full or not depending on register and context: in the extreme high range the piccolo may be essential, while in the low range flutes are unnecessary and the passage is still a tutti. Timpani, harp and percussion are left out of the definition. A tutti is essentially forte or fortissimo, rarely piano or pianissimo. A moderately full ensemble often plays one or two harmonic parts in unison or octaves; such lines need simple scoring with the usual doublings, or in decorative writing, a contrast of colours, sometimes with added sustained notes.",
+  "whenToUse": "Planning the full orchestra at a climax or in a loud unison passage.",
+  "howToApply": [
+    "Decide whether the tutti is full (all groups) or partial (brass reduced).",
+    "Add the piccolo for very high music; drop the flutes for very low music; the passage remains a tutti.",
+    "Keep tutti for forte and fortissimo.",
+    "For a tutti line in unison or octaves, use simple doublings, or contrast the colour in decorative passages and add sustained notes."
+  ],
+  "impact": "A tutti that is loud, clear and not cluttered with unnecessary parts.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.wind-tutti-and-pizzicato-tutti",
+    "orchestration.economy-of-colour"
+  ],
+  "tags": [
+    "tutti",
+    "full orchestra",
+    "partial tutti",
+    "loud passage"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Full tutti\"; \"Tutti in one, two and three parts\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the definitions of full and partial tutti and for the one-, two- and three-part tutti.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

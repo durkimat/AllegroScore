@@ -1,0 +1,59 @@
+{
+  "id": "choral.vocal-agility",
+  "version": 1,
+  "name": "How agile a voice is",
+  "category": "orchestration",
+  "summary": "Voices are most agile in their normal octave, women more than men, higher types more than lower; scales and thirds are easy, big skips and chromatic runs are hard.",
+  "description": "Voices are most flexible in their normal octave. Women are more supple than men, and within each group the higher voice is the more agile: the soprano among women, the tenor among men. Still, the voice is far less flexible than an instrument. In quick passages diatonic scales and arpeggios in thirds are easiest; intervals larger than a fourth in quick succession and chromatic scales are extremely difficult. Avoid jumps of an octave or more that begin from a short note. Prepare a very high note by approaching it gradually or with a clear leap of a fourth, fifth or octave, though a singer may sometimes attack it unprepared.",
+  "whenToUse": "When writing quick or ornamental passages for voice.",
+  "howToApply": [
+    "Keep fast passages within the normal octave.",
+    "Use scales and thirds for speed.",
+    "Avoid fast big leaps and chromatic runs.",
+    "Do not start an octave leap on a short note.",
+    "Prepare very high notes by a stepwise approach or a clear leap."
+  ],
+  "impact": "Fast writing that singers can perform cleanly.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.melisma",
+    "choral.vocal-melody-writing"
+  ],
+  "tags": [
+    "fast singing",
+    "coloratura",
+    "agile voice",
+    "runs and leaps"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Soloists\": \"Flexibility\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the agility ranking, easy and hard fast figures and the preparation of high notes.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

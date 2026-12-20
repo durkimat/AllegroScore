@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.brass-harmony-larger-chords",
+  "version": 1,
+  "name": "Three-part and larger brass harmony, and brass duplication",
+  "category": "orchestration",
+  "summary": "Use brass in threes of one kind, double the horns when mixing, split discords between colours, and juxtapose horns with trumpets or trombones to soften them.",
+  "description": "Three-part writing is best given to three trombones, three horns or three trumpets; when the instruments are mixed, double the number of horns. For full brass in many parts, again double the horns, and in five-, six- or seven-part harmony certain instruments must be left out. Give discords (sevenths, seconds) to instruments of different colour. If there are only two trumpets and horns cannot go in pairs, mark the horns one degree louder than the others to balance. When a wide chord is spread through several registers, the horns' register need not be doubled, and the arrangement resembles a chorale for double or triple choir. Duplication in the brass most often places a horn chord next to the same chord for trumpets or trombones: the soft round horns intensify the tone and moderate the penetrating trumpets and trombones. Trumpets and trombones side by side is less common since both are the most powerful. Brass often hold sustained notes in two or three octaves: the tenuto is given to two trumpets or two or four horns in the octave, or trumpets and horns together; the trombone, with its ponderous tone, rarely takes part. The imbalance from doubling the middle note in double octaves is made up by the mixture of colours.",
+  "whenToUse": "Scoring bigger brass chords or holding long notes in the brass.",
+  "howToApply": [
+    "Use three of one kind for three-part chords, and double the horns if mixing.",
+    "Give discords to different colours.",
+    "Mark horns one degree louder if horns cannot go in pairs.",
+    "Place horn chords alongside trumpets or trombones to soften and thicken them.",
+    "Use trumpets and horns for sustained notes in octaves; keep trombones out of them."
+  ],
+  "impact": "Brass chords that are full yet balanced, with a mellower colour.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.brass-harmony-four-part",
+    "orchestration.wind-and-brass-harmony"
+  ],
+  "tags": [
+    "brass harmony",
+    "horns with trumpets",
+    "brass sustained notes",
+    "brass doubling"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter III, \"Harmony\", \"Harmony in the brass\": \"Three-part writing\", \"Writing in several parts\", \"Duplication in the brass\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the three-part and larger settings and horn juxtaposition.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

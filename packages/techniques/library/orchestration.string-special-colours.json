@@ -1,0 +1,60 @@
+{
+  "id": "orchestration.string-special-colours",
+  "version": 1,
+  "name": "Harmonics, mutes and bow position",
+  "category": "orchestration",
+  "summary": "Harmonics, mutes, playing near the bridge or over the fingerboard, and col legno change the string sound completely; use them as ornament and colour, not as the main material.",
+  "description": "Harmonics are cold and transparent when soft, cold and brilliant when loud, and not very expressive, so they are ornament rather than a basis for writing. They are best on sustained notes, tremolo or for a brilliant touch, rarely in simple melodies, and should never be covered by other instruments. Their kinship with the flute makes them a link between strings and woodwind. Mutes make the singing tone dull when soft, a slight hiss or whistle when loud, and always much quieter. Playing near the bridge (sul ponticello, mostly in tremolo) gives a metallic sound; playing over the fingerboard (sul tasto, flautando) gives a dull, veiled one. Col legno, with the wood of the bow, sounds like a xylophone or a hollow pizzicato, and improves as the number of players increases.",
+  "whenToUse": "To give a string line a special colour or to add a touch of glitter, ghostliness or hollowness.",
+  "howToApply": [
+    "Use harmonics sparingly, on long notes or tremolo, and keep the rest of the orchestra soft.",
+    "Use mutes for reduced, veiled sound, and remember they are quiet.",
+    "Ask for sul ponticello (usually tremolo) for a metallic, tense colour and sul tasto for a veiled one.",
+    "Use col legno for a dry, percussive effect and give it to several players.",
+    "Mark every change back to normal (senza sordini, arco, ord.)."
+  ],
+  "impact": "Colour changes inside the string group without changing instruments.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.string-range-and-agility",
+    "orchestration.pizzicato"
+  ],
+  "tags": [
+    "harmonics",
+    "muted strings",
+    "sul ponticello",
+    "sul tasto",
+    "col legno"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"A. Stringed instruments\"; \"C. Instruments of little sustaining power\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the effects of harmonics, mutes, bow position and col legno.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

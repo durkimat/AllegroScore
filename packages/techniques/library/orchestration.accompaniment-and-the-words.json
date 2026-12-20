@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.accompaniment-and-the-words",
+  "version": 1,
+  "name": "Balancing the orchestra against the words",
+  "category": "orchestration",
+  "summary": "In vocal music the orchestra must never cover the voice: put heavy outbursts in the singer's pauses, score lighter for fewer singers or a distant chorus, and reduce tone sparingly rather than artificially.",
+  "description": "A solo singer is heard apart from the orchestra, so the accompaniment must always leave the words clear. Strong orchestral statements go where the voice pauses. Scoring should be adapted to the singer, not the other way round, and a chorus off-stage needs as light an accompaniment as a soloist on stage. An fortissimo from a large wind-and-brass orchestra can swamp even a big mixed chorus. The number of singers should be noted in the score, since the stage may force fewer. Artificial tone reduction (muting everything) is a poor remedy; the best remedy is good, clear writing, since only what is well written can be well orchestrated.",
+  "whenToUse": "When balancing a singer or choir against a large accompaniment.",
+  "howToApply": [
+    "Put orchestral outbursts in the voice's rests.",
+    "Score lighter for a solo voice, a women's chorus or a chorus at a distance.",
+    "Note the expected number of singers and orchestrate for it.",
+    "Do not use artificial tone reduction to fix a poorly written passage.",
+    "Check the whole-orchestra fortissimo against the largest chorus."
+  ],
+  "impact": "A text the audience can follow and an orchestra that still has impact.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.accompanying-recitative",
+    "orchestration.accompanying-a-chorus"
+  ],
+  "tags": [
+    "drowning the singer",
+    "balance voice and orchestra",
+    "words audible",
+    "off-stage chorus"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter V, \"Combination of the human voice with orchestra\", \"General remarks on accompaniment\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the voice-pause rule, the light-scoring cases and the advice on artificial reduction.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

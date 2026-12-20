@@ -1,0 +1,57 @@
+{
+  "id": "choral.mixed-chorus-harmonic-divisi",
+  "version": 1,
+  "name": "Dividing a mixed chorus for forte chords",
+  "category": "orchestration",
+  "summary": "For a balanced loud chord, divide so tone is spread evenly: wide four-part writing, or the high parts doubled an octave lower by tenors and first basses with second basses on the bass.",
+  "description": "Purely chordal four-part mixed chorus writing sounds more natural and resonant when the harmony is widely divided so that tone is evenly spread. For a balanced forte in close writing, divide soprano, alto, tenor and bass into seven or eight parts: three high harmonic parts (two sopranos and altos) doubled an octave lower by two tenors and first basses, with the second basses taking the lowest line. If one part carries a melody, the rest forming an accompaniment, divide the parts depending on the melody's range. A phrase repeated in another key may need the division changed; for example, a tune a third higher can go to sopranos alone while the altos join the harmony. For more than four parts, divide voices up to three-fold. In a fugato with cumulative entries, plan the final chord, and cross parts only to emphasise a discord.",
+  "whenToUse": "When writing a loud chord, a repeated phrase in another key or a thick-textured choral climax.",
+  "howToApply": [
+    "Spread the chord widely so all voices are in good registers.",
+    "Split the voices that carry the harmony, not the melody.",
+    "Re-divide a repeated phrase when the key or register changes.",
+    "Divide a part into two or three when more than four parts are needed.",
+    "Plan the final chord at a fugal climax and cross parts only briefly."
+  ],
+  "impact": "Loud choral chords that are full and balanced.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.divisi-and-doubling",
+    "choral.eight-part-writing"
+  ],
+  "tags": [
+    "mixed chorus chord",
+    "balanced forte choir"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Chorus\": \"A. Mixed chorus\": \"Voices (divisi); harmonic use of the mixed chorus\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the forte spacing, melody-driven division and the fugato final chord.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "orchestration.stage-and-wing-instruments",
+  "version": 1,
+  "name": "Instruments on the stage and in the wings",
+  "category": "orchestration",
+  "summary": "Use stage and offstage instruments only when the scene calls for them, choose real or replica instruments to suit the period, and adjust the orchestra's power to the offstage instrument.",
+  "description": "Instruments played away from the main orchestra, on stage or hidden in the wings, go back a long way (strings in Mozart's Don Giovanni finale). Mid-nineteenth-century opera put whole brass bands on stage, a practice later composers dropped as clumsy and spoiling the setting. Use only what suits the scene. Instruments in the wings are not seen, so are chosen for how they sound; visible stage instruments are ornament and may be period replicas (such as the sacred horns of Rimsky-Korsakov's Mlada). The book lists trumpets, hunting horns, trombones leaving the pit to go on stage, cornets, sacred horns, small clarinets and piccolos, pipes of Pan, a harp imitating the aeolian harp, lyres for glissando chords, piano, a gong imitating a church bell, a bass drum for cannon, small timpani, bells in various keys and organ. The orchestral accompaniment varies in power according to the offstage instrument.",
+  "whenToUse": "When a scene needs distant music, a procession, bells, a hunt or a ceremonial sound.",
+  "howToApply": [
+    "Use offstage instruments only where the scene needs them.",
+    "Pick instruments that suit the period and place.",
+    "Use a gong for church bells, bass drum for cannon, harp for an aeolian effect.",
+    "Keep the pit orchestra lighter than the offstage instrument.",
+    "Use strings and woodwinds offstage only sparingly."
+  ],
+  "impact": "A believable sense of distance and place that does not clash with the main orchestra.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.accompaniment-and-the-words",
+    "orchestration.unpitched-percussion"
+  ],
+  "tags": [
+    "offstage",
+    "banda",
+    "distant band",
+    "stage instruments",
+    "bells in the distance"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter V, \"Combination of the human voice with orchestra\", \"Instruments on the stage and in the wings\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the history, the list of stage and wing instruments and the power-balance advice.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.diverging-and-converging-progressions",
+  "version": 1,
+  "name": "Diverging and converging progressions",
+  "category": "orchestration",
+  "summary": "As the bass falls and upper parts rise, fill the widening gap with new parts (doubling and tripling) for a crescendo; thin the filling as they converge for a diminuendo, keeping the middle group or a held note.",
+  "description": "Diverging progressions usually have the three upper parts rising while the bass descends: the gap is small to start and grows. Converging progressions run the other way, with the upper parts approaching the bass. Often the volume rises or falls with them. As the gap widens, new parts fill the intermediate intervals, so the upper parts become doubled or tripled; in converging progressions the doubling instruments stop one by one. If the harmony allows, keep the group in the middle region that stays still, or a sustained note that keeps unity. A diverging crescendo can have the strings divide into more parts as winds enter; a diminuendo has the winds stop while the strings divide more. A sustained note between diverging parts does not always allow the gap to be filled completely. Both are delicate and need great care. The effects can be weird and fanciful as well as grand.",
+  "whenToUse": "Writing a long expanding or contracting chord progression, especially with a crescendo or diminuendo.",
+  "howToApply": [
+    "Move the outer parts apart (or together) in contrary motion.",
+    "Add middle parts as the gap grows; remove them as it narrows.",
+    "Keep a stationary group or a held note in the middle for unity.",
+    "Pair the progression with a crescendo (diverging) or diminuendo (converging).",
+    "Take care with sustained notes that leave gaps."
+  ],
+  "impact": "A smooth, dramatic opening or closing of the sound.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.chord-spacing",
+    "orchestration.long-crescendo-and-diminuendo"
+  ],
+  "tags": [
+    "diverging",
+    "converging",
+    "expanding chord",
+    "contrary motion build"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Diverging and converging progressions\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the method of filling and thinning the middle and the dynamic link.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

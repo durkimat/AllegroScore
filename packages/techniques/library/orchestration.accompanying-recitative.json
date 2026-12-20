@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.accompanying-recitative",
+  "version": 1,
+  "name": "Accompanying recitative and declamation",
+  "category": "orchestration",
+  "summary": "Keep recitative accompaniment light so the words come through: sustained chords or tremolo with the singer free in rhythm, or short string chords with winds, changing position only while the voice is silent.",
+  "description": "The accompaniment of recitative and declamatory phrases should let the voice come through without strain and the words be clearly heard. The easiest method is sustained chords or tremolo in strings or woodwinds, which leaves the singer rhythmically free (a piacere). Another good way is short string chords combined with woodwinds in various ways. Chords that last, and chords that change position, belong where the voice is silent, so that conductor and orchestra can watch the singer's irregular rhythm. If the accompaniment is more elaborate (melodic, polyphonic or ornamental), the recitative has to be sung in strict tempo. A phrase that the sense of the words stresses becomes more song-like and should be supported by the orchestra.",
+  "whenToUse": "When setting a spoken-style or free-rhythm vocal line over an accompaniment.",
+  "howToApply": [
+    "Use sustained chords or tremolo under a free-rhythm voice.",
+    "Or use short string chords with woodwind touches.",
+    "Move chords or change position only in the voice's rests.",
+    "If the accompaniment has a tune or counterpoint, write the voice in strict tempo.",
+    "Strengthen the orchestra under any phrase the text makes more melodic."
+  ],
+  "impact": "Words that are heard and a singer who is not forced to fight the orchestra.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.accompanying-a-solo-voice",
+    "orchestration.accompaniment-and-the-words"
+  ],
+  "tags": [
+    "recitative",
+    "declamation",
+    "free rhythm accompaniment",
+    "a piacere"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter V, \"Combination of the human voice with orchestra\", \"Orchestral accompaniment of solo voices\": \"Recitative and declamation\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the light accompaniment of free recitative and the link between texture and tempo.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

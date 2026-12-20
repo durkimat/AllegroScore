@@ -1,0 +1,60 @@
+{
+  "id": "orchestration.tuned-percussion-and-keyboards",
+  "version": 1,
+  "name": "Piano, celesta, glockenspiel, bells and xylophone in the orchestra",
+  "category": "orchestration",
+  "summary": "Celesta and glockenspiel give a bell-like sparkle, the orchestral piano imitates bells or folk instruments, and the xylophone is a clattering, piercing colour; none should be overused.",
+  "description": "In the orchestra (not as a soloist) the piano is used to imitate a folk instrument or a soft peal of bells, alone or with the harp, and an upright is preferred to a grand. Today the piano is gradually replaced by the celesta, whose steel plates give a delightful sound like the glockenspiel. A celesta part should go to an upright piano, never to a glockenspiel, if no celesta is available. The glockenspiel (steel bars, or with keyboard) is similar in use but more brilliant and penetrating; big bells, real church bells and tubes are more properties than orchestral instruments. The xylophone, wooden strips struck with two hammers, has a clattering, powerful and piercing sound. Strings played col legno sound like a xylophone and improve as more players are added. Their emphatic tone easily dominates other groups, so they should be used sparingly.",
+  "whenToUse": "For sparkle, bell effects, colour on top of the orchestra, and dry percussive effects.",
+  "howToApply": [
+    "Use celesta or glockenspiel for a delicate bell-like glitter on melodic or harmonic notes.",
+    "Use the xylophone, or col legno strings, for a dry clattering effect.",
+    "Substitute an upright piano for a missing celesta, not a glockenspiel.",
+    "Use the orchestral piano alone or with harp to imitate folk instruments or bells.",
+    "Keep these instruments to the occasional moment."
+  ],
+  "impact": "A bright new colour that stands out because it is rare.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.timpani",
+    "orchestration.economy-of-colour"
+  ],
+  "tags": [
+    "celesta",
+    "glockenspiel",
+    "xylophone",
+    "orchestral piano",
+    "bells"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"D. Percussion instruments of determinate sounds\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the characters and substitutions of the keyboard and keyed percussion instruments.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

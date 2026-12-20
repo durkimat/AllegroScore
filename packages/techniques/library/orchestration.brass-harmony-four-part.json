@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.brass-harmony-four-part",
+  "version": 1,
+  "name": "Four-part brass harmony",
+  "category": "orchestration",
+  "summary": "Brass harmony is written close; four horns balance perfectly, and mixed brass chords use trombones with a tuba bass or trumpets on top with horns or trombones below.",
+  "description": "As with woodwinds, brass part-writing should be close, with no empty intervals. A quartet of horns gives perfectly balanced four-part harmony without doubling the bass in octaves. If the bass must be doubled in octaves, the too-resonant trombone and tuba are seldom used and the bassoon does it. A quartet of trombones and tuba is rarely used in close four-part harmony: the third trombone and tuba make the bass in octaves, and the upper three parts go to the other two trombones reinforced by a trumpet or two horns in unison for balance. A setting the author finds very satisfactory is two horns and tuba as the bass in octaves with three trombones on the other parts. In the higher register, put the top two parts in trumpets and complete the chord with two trombones or four horns in pairs; with three trumpets the fourth part goes to one trombone or two horns in unison. Enclosure of parts may be used in single chords or progressions.",
+  "whenToUse": "Writing a brass chorale or sustained chords for the brass.",
+  "howToApply": [
+    "Write close, with no large gaps.",
+    "Use four horns for a smooth, balanced four-part chord.",
+    "For a heavy sound, make a tuba-plus-horns bass under three trombones.",
+    "Put the top two parts in trumpets, and finish with two trombones or four horns.",
+    "Reinforce the inner trombones with trumpet or horns if the balance is thin."
+  ],
+  "impact": "Brass chords that are balanced and well-weighted.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.brass-harmony-larger-chords",
+    "orchestration.brass-technique-and-balance"
+  ],
+  "tags": [
+    "brass chorale",
+    "brass chords",
+    "four horns",
+    "trombone tuba bass"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter III, \"Harmony\", \"Harmony in the brass\": \"Four-part writing\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the standard four-part brass settings.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

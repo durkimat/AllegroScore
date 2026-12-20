@@ -1,0 +1,57 @@
+{
+  "id": "orchestration.sforzando-piano-chords",
+  "version": 1,
+  "name": "Sforzando-piano and piano-sforzando built by orchestration",
+  "category": "orchestration",
+  "summary": "A chord can be given its accent by a second group: strings attack as the winds begin a soft chord for sf-p or sf-dim, or strike at the end for a swell-sf.",
+  "description": "Besides the dynamic shaping done by players, an sf-p or p-sf can be produced by orchestration. When the woodwinds begin a piano chord, the strings attack it sforzando (a compound chord, arco or pizzicato); that is the sforzando-piano or sf-diminuendo. For a crescendo-sforzando the strings' sf comes at the end of the woodwind chord. It is less effective, and less common, to give the sustained notes to the strings and the short chords to the woodwinds; then the tenuto chord is played tremolo on the strings.",
+  "whenToUse": "When a chord needs a sharp attack followed by softness, or a swell with an accent.",
+  "howToApply": [
+    "Give the soft sustained chord to the winds.",
+    "Have the strings play an accented chord, arco or pizzicato, at the start for sf-p.",
+    "Place the string accent at the end of the wind chord for crescendo-sf.",
+    "Use a string tremolo for the sustained part if the winds have the short chord."
+  ],
+  "impact": "Crisp accents with a controlled decay or swell.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.emphasising-notes-and-chords",
+    "orchestration.crescendo-by-adding-timbres"
+  ],
+  "tags": [
+    "sforzando piano",
+    "accent and decay",
+    "orchestrated accent"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Sforzando-piano and piano-sforzando chords\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the two orchestration methods.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

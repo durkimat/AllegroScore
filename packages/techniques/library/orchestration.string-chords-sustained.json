@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.string-chords-sustained",
+  "version": 1,
+  "name": "Sustained and tremolo chords in the strings",
+  "category": "orchestration",
+  "summary": "For held or tremolo harmony keep every part equally strong: use double stops to fill the middle, or divide all the parts alike, and ease the cellos and basses.",
+  "description": "Sustained chords, and tremolando as a substitute for them, need perfect balance of tone. If the string sections are equal in power and the parts follow the normal order of register, close four-part harmony with the bass in octaves will be uniformly resonant. To fill an empty middle register when the upper parts are far from the bass, use double stops on the violins or violas (or both). Do not divide some sections and not others, as some parts of the chord would be divided and others not; but when six or seven parts are written with all the strings divided in the same way, the balance is perfect (violins I divided, violins II divided, violas divided). With divided upper parts the undivided cellos and basses will be a little heavy, so mark them down or reduce the players. In sustained or forte tremolando chords on two strings the part-leading may bend the rules in favour of whatever intervals are easiest to play. In a forte or sforzando-piano chord where an upper note is held, balance must still be kept.",
+  "whenToUse": "Writing held chords, string pads or tremolo harmony.",
+  "howToApply": [
+    "Use close four-part harmony with the bass in octaves for an even sound.",
+    "Fill gaps in the middle with double stops, not by dividing only some sections.",
+    "If you divide, divide all the upper sections the same way.",
+    "Reduce the cello and bass dynamic or numbers when the upper parts are divided.",
+    "Choose the easiest intervals for tremolo chords."
+  ],
+  "impact": "A string pad that is even in tone from top to bottom.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.string-chords-short",
+    "orchestration.string-divisi"
+  ],
+  "tags": [
+    "string pad",
+    "tremolo chords",
+    "sustained strings",
+    "string balance"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter III, \"Harmony\", \"String harmony\": \"B. Sustained and tremolando chords\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for balance, filling the middle, matching divisi and easing the bass.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

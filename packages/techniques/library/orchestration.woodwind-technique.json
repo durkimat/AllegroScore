@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.woodwind-technique",
+  "version": 1,
+  "name": "Woodwind technique: tonguing, leaps, arpeggios and breath",
+  "category": "orchestration",
+  "summary": "Choose the woodwind to suit the figure: flutes and clarinets for smooth legato and arpeggios, oboes and bassoons for crisp staccato; the clarinet dislikes octave leaps; players need breath.",
+  "description": "Flutes and clarinets are the most flexible, the flute especially, but the clarinet is the most subtle in dynamics and can fade to a breath. Oboes and bassoons are less mobile because of the double reed, and are more cantabile and peaceful; in very quick passages they often double flutes, clarinets or strings. All four play legato and staccato, but sharp, penetrating staccato suits oboes and bassoons, and sustained legato phrases suit flutes and clarinets; the orchestrator may reverse this deliberately. Single tonguing for rapid repeated notes works on all, but double tonguing only on the flute. The clarinet is not well suited to sudden jumps from one octave to another; flutes, oboes and bassoons manage them more easily. Arpeggios and rapid legato alternation of two notes suit flutes and clarinets, not oboes and bassoons. Wind players must breathe, so very long sustained passages need rests or players taking turns.",
+  "whenToUse": "When writing fast figures, repeated notes or long held notes for woodwind.",
+  "howToApply": [
+    "Give smooth runs and arpeggios to flutes and clarinets.",
+    "Give crisp, detached figures to oboes and bassoons.",
+    "Ask for fast repeated notes on the flute if double tonguing is needed.",
+    "Avoid wide octave jumps on the clarinet.",
+    "Plan rests or staggered breaths in long held notes; have a second player take over."
+  ],
+  "impact": "Playable, idiomatic woodwind parts.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.woodwind-families-and-registers",
+    "orchestration.brass-technique-and-balance"
+  ],
+  "tags": [
+    "woodwind technique",
+    "tonguing",
+    "clarinet leaps",
+    "wind breathing"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"B. Wind instruments: wood-wind\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the technical differences among woodwinds and the breathing remark.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.winds-with-brass",
+  "version": 1,
+  "name": "Winds doubling the brass",
+  "category": "orchestration",
+  "summary": "A wind added to a brass line makes it sweeter and smoother but the brass stays dominant; use several winds in the octave above, trumpets rather than winds above a trombone.",
+  "description": "A woodwind added in unison with a brass instrument produces a complex sound in which the brass dominates, a little sweeter than the brass alone and more powerful than either, and with a finer legato. The trumpet is most often doubled (trumpet with clarinet, oboe or flute, or all three), the horn less often (with clarinet or bassoon), and trombones and tuba with bassoon. The English horn, bass clarinet and double bassoon do the same in their registers. In octaves, doubling horns with clarinets, oboes or flutes in the upper octave can replace trumpet plus horn when a rich top is wanted that the trumpet cannot provide. One horn needs two clarinets, oboes or flutes above; two horns need three or four winds, especially at forte. To double a trumpet in the octave above takes three or four winds, though two flutes suffice at the very top. Do not double a trombone an octave above with woodwinds; trumpets are better. Spreading a melody over three or four octaves of mixed brass and winds makes the balance hard.",
+  "whenToUse": "When a brass tune needs sweetening or extending upward.",
+  "howToApply": [
+    "Double a trumpet with clarinet, oboe or flute in unison for a smoother sound.",
+    "Double horns in the upper octave with two or more winds.",
+    "Use trumpets, not winds, above a trombone.",
+    "Allow three or four winds for each trumpet doubled above.",
+    "Be careful with large spreads across many octaves."
+  ],
+  "impact": "Brass melody with a smoother line and added sweetness.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.melody-in-the-brass",
+    "orchestration.blending-groups"
+  ],
+  "tags": [
+    "brass doubling",
+    "wind and brass",
+    "clarinet with trumpet"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter II, \"Melody\", \"Melody in different groups of instruments combined together: A and B\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the wind and brass doubling rules.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

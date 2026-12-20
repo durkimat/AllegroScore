@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.melody-in-strings",
+  "version": 1,
+  "name": "Which string section for a melody",
+  "category": "orchestration",
+  "summary": "First violins take high tunes, violas short characterful ones, cellos passionate cantabile (best on the top string), and double basses only with cellos or bassoons.",
+  "description": "Violins carry melody in the soprano-alto register and above, usually the first violins, sometimes the seconds, or both in unison for fuller resonance without a change of quality. Violas take the alto-tenor register and higher; they are less often given cantabile melody, partly because the tone is a little nasal and better suited to short characteristic phrases, partly because there are fewer players, so their melodies are usually doubled by other strings or woodwinds. Cellos, in the tenor-bass range and higher, are more often given tense, passionate cantabile than distinctive figures or quick phrases, preferably laid out on the top string with its rich chest quality. Double basses, dull and not nimble, cannot sing broad cantabile phrases and are used only in unison or octaves with the cellos; in the author's own work no important phrase goes to the double bass without cellos or bassoons.",
+  "whenToUse": "Deciding who plays a string melody.",
+  "howToApply": [
+    "Give high, broad tunes to the first violins, alone or with the seconds in unison.",
+    "Give short, characteristic phrases to violas, doubled by other strings or winds.",
+    "Give passionate, singing tunes to the cellos on the top string.",
+    "Give a low tune to the basses only with cellos or bassoons.",
+    "Consider the English horn or clarinet to double the violas."
+  ],
+  "impact": "A melody on the string section whose colour and range suit it.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.string-unison-combinations",
+    "orchestration.string-range-and-agility"
+  ],
+  "tags": [
+    "violin melody",
+    "viola melody",
+    "cello melody",
+    "double bass melody"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter II, \"Melody\", \"Melody in stringed instruments\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the roles of each string section in carrying melody.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

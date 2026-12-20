@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.woodwind-unison-combinations",
+  "version": 1,
+  "name": "Combining woodwinds in unison",
+  "category": "orchestration",
+  "summary": "Mixed woodwinds in unison get fuller and sweeter but lose character; each instrument predominates in the register where it is strongest.",
+  "description": "Flute plus oboe is fuller than the flute and sweeter than the oboe; played softly the flute predominates low and the oboe high. Flute plus clarinet is fuller than the flute, duller than the clarinet; the flute predominates low and the clarinet high. Oboe plus clarinet is fuller than either, with the oboe's dark nasal tone ruling the low register and the clarinet's bright chest quality the high. Flute, oboe and clarinet together are very full, with the flute ruling low, the oboe the middle and the clarinet high. Bassoon plus clarinet is very full: the clarinet's gloomy quality prevails low, the bassoon's sickly quality high. Bassoon with oboe or flute, or the bassoon with clarinet and oboe or flute, is rare except in tuttis, where it adds resonance without a new atmosphere. All four together is rare and rich in colour and hard to describe. Combining timbres adds resonance, sweetness and power but reduces variety and expression: individual colours lose their character. Melodies that need varied expression should go to solo instruments of simple timbre. Two of the same instrument (two flutes, two oboes and so on) gain power but lose expressiveness, and doubling is more common in loud passages and in broad rather than intimate colour. The author dislikes doubling all the woodwinds to balance an inflated string group and thinks halls and orchestras should be kept in proportion.",
+  "whenToUse": "When a woodwind tune needs more power or a mixed colour.",
+  "howToApply": [
+    "Choose the pair by the register: flute and oboe for sweetness, oboe and clarinet for fullness.",
+    "Remember which instrument leads where.",
+    "Use solo winds for a melody that needs subtle expression.",
+    "Reserve large doublings for loud passages and broad effects.",
+    "Do not double all the winds just to balance a very big string section."
+  ],
+  "impact": "A woodwind colour that is blended on purpose and not by habit.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.woodwind-octave-doubling",
+    "orchestration.blending-groups"
+  ],
+  "tags": [
+    "woodwind unison",
+    "flute and oboe",
+    "oboe and clarinet",
+    "blend woodwinds"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter II, \"Melody\", \"Melody in the wood-wind: combination in unison\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for each combination's colour and the cost of doubling.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

@@ -1,19 +1,34 @@
 import type { Technique } from './schema';
 import e_accompanimentAlbertiBass from '../library/accompaniment.alberti-bass.json';
 import e_choralBreathAndPhrasing from '../library/choral.breath-and-phrasing.json';
+import e_choralChoraleEnsembleSpacing from '../library/choral.chorale-ensemble-spacing.json';
+import e_choralChorusMelody from '../library/choral.chorus-melody.json';
+import e_choralChorusRangeAndSize from '../library/choral.chorus-range-and-size.json';
+import e_choralChorusWritingMethods from '../library/choral.chorus-writing-methods.json';
 import e_choralDivisiAndDoubling from '../library/choral.divisi-and-doubling.json';
 import e_choralEightPartWriting from '../library/choral.eight-part-writing.json';
 import e_choralEnglishProsody from '../library/choral.english-prosody.json';
 import e_choralHomophonicChoraleTexture from '../library/choral.homophonic-chorale-texture.json';
 import e_choralInstrumentalToChoir from '../library/choral.instrumental-to-choir.json';
 import e_choralLatinProsody from '../library/choral.latin-prosody.json';
+import e_choralLyricAndDramaticVoices from '../library/choral.lyric-and-dramatic-voices.json';
 import e_choralMelisma from '../library/choral.melisma.json';
+import e_choralMixedChorusHarmonicDivisi from '../library/choral.mixed-chorus-harmonic-divisi.json';
+import e_choralMixedChorusUnisonAndOctaves from '../library/choral.mixed-chorus-unison-and-octaves.json';
 import e_choralPopToChoir from '../library/choral.pop-to-choir.json';
 import e_choralRegisterAndColour from '../library/choral.register-and-colour.json';
+import e_choralSoloVoiceEnsembles from '../library/choral.solo-voice-ensembles.json';
+import e_choralSoloistRangeAndRegister from '../library/choral.soloist-range-and-register.json';
 import e_choralTextPainting from '../library/choral.text-painting.json';
+import e_choralVocalAgility from '../library/choral.vocal-agility.json';
+import e_choralVocalMelodyWriting from '../library/choral.vocal-melody-writing.json';
 import e_choralVocalise from '../library/choral.vocalise.json';
+import e_choralVoiceTypesAndTerms from '../library/choral.voice-types-and-terms.json';
+import e_choralVowelChoiceForSoloVoice from '../library/choral.vowel-choice-for-solo-voice.json';
 import e_choralVowelsAndHighNotes from '../library/choral.vowels-and-high-notes.json';
+import e_choralWomenAndMenChorus from '../library/choral.women-and-men-chorus.json';
 import e_choralWordSetting from '../library/choral.word-setting.json';
+import e_choralWritingForTheSingers from '../library/choral.writing-for-the-singers.json';
 import e_counterpointCanon from '../library/counterpoint.canon.json';
 import e_counterpointFifthSpecies from '../library/counterpoint.fifth-species.json';
 import e_counterpointFirstSpecies from '../library/counterpoint.first-species.json';
@@ -141,18 +156,73 @@ import e_melodySequence from '../library/melody.sequence.json';
 import e_melodyStepwiseContour from '../library/melody.stepwise-contour.json';
 import e_melodySyntheticScales from '../library/melody.synthetic-scales.json';
 import e_melodyWholeTone from '../library/melody.whole-tone.json';
+import e_orchestrationAccompanimentAndTheWords from '../library/orchestration.accompaniment-and-the-words.json';
 import e_orchestrationAccompanyingAChorus from '../library/orchestration.accompanying-a-chorus.json';
 import e_orchestrationAccompanyingASoloVoice from '../library/orchestration.accompanying-a-solo-voice.json';
+import e_orchestrationAccompanyingRecitative from '../library/orchestration.accompanying-recitative.json';
 import e_orchestrationAlternatingChordColours from '../library/orchestration.alternating-chord-colours.json';
+import e_orchestrationArtificialEffects from '../library/orchestration.artificial-effects.json';
+import e_orchestrationBlendingGroups from '../library/orchestration.blending-groups.json';
+import e_orchestrationBrassHarmonyFourPart from '../library/orchestration.brass-harmony-four-part.json';
+import e_orchestrationBrassHarmonyLargerChords from '../library/orchestration.brass-harmony-larger-chords.json';
+import e_orchestrationBrassInstruments from '../library/orchestration.brass-instruments.json';
+import e_orchestrationBrassTechniqueAndBalance from '../library/orchestration.brass-technique-and-balance.json';
 import e_orchestrationChordSpacing from '../library/orchestration.chord-spacing.json';
 import e_orchestrationCrescendoByAddingTimbres from '../library/orchestration.crescendo-by-adding-timbres.json';
+import e_orchestrationDivergingAndConvergingProgressions from '../library/orchestration.diverging-and-converging-progressions.json';
 import e_orchestrationDoublingVoicesWithInstruments from '../library/orchestration.doubling-voices-with-instruments.json';
 import e_orchestrationEchoAndImitation from '../library/orchestration.echo-and-imitation.json';
 import e_orchestrationEconomyOfColour from '../library/orchestration.economy-of-colour.json';
+import e_orchestrationEmphasisingNotesAndChords from '../library/orchestration.emphasising-notes-and-chords.json';
+import e_orchestrationFirstPrinciples from '../library/orchestration.first-principles.json';
+import e_orchestrationGroupBalanceAndResonance from '../library/orchestration.group-balance-and-resonance.json';
+import e_orchestrationHarmonicBasisAndTimbre from '../library/orchestration.harmonic-basis-and-timbre.json';
+import e_orchestrationHarp from '../library/orchestration.harp.json';
+import e_orchestrationLimitsOfOrchestralRange from '../library/orchestration.limits-of-orchestral-range.json';
+import e_orchestrationLongCrescendoAndDiminuendo from '../library/orchestration.long-crescendo-and-diminuendo.json';
 import e_orchestrationMelodyAndHarmonyColours from '../library/orchestration.melody-and-harmony-colours.json';
+import e_orchestrationMelodyInStrings from '../library/orchestration.melody-in-strings.json';
+import e_orchestrationMelodyInTheBrass from '../library/orchestration.melody-in-the-brass.json';
+import e_orchestrationMelodyStandsOut from '../library/orchestration.melody-stands-out.json';
+import e_orchestrationMutingWindsAndBrass from '../library/orchestration.muting-winds-and-brass.json';
 import e_orchestrationOctaveDoublingOfHarmony from '../library/orchestration.octave-doubling-of-harmony.json';
+import e_orchestrationParallelThirdsAndSixths from '../library/orchestration.parallel-thirds-and-sixths.json';
 import e_orchestrationPassingAPhraseBetweenInstruments from '../library/orchestration.passing-a-phrase-between-instruments.json';
+import e_orchestrationPercussionWithRhythmAndColour from '../library/orchestration.percussion-with-rhythm-and-colour.json';
+import e_orchestrationPizzicato from '../library/orchestration.pizzicato.json';
+import e_orchestrationScoringTheSameIdeaDifferently from '../library/orchestration.scoring-the-same-idea-differently.json';
+import e_orchestrationSforzandoPianoChords from '../library/orchestration.sforzando-piano-chords.json';
+import e_orchestrationSimpleVersusCompoundTimbres from '../library/orchestration.simple-versus-compound-timbres.json';
+import e_orchestrationSoloStrings from '../library/orchestration.solo-strings.json';
+import e_orchestrationSoloVoiceWithChorus from '../library/orchestration.solo-voice-with-chorus.json';
+import e_orchestrationSpecialWoodwinds from '../library/orchestration.special-woodwinds.json';
+import e_orchestrationStageAndWingInstruments from '../library/orchestration.stage-and-wing-instruments.json';
+import e_orchestrationStringChordsShort from '../library/orchestration.string-chords-short.json';
+import e_orchestrationStringChordsSustained from '../library/orchestration.string-chords-sustained.json';
+import e_orchestrationStringDivisi from '../library/orchestration.string-divisi.json';
+import e_orchestrationStringOctaveDoubling from '../library/orchestration.string-octave-doubling.json';
+import e_orchestrationStringRangeAndAgility from '../library/orchestration.string-range-and-agility.json';
+import e_orchestrationStringSectionBalance from '../library/orchestration.string-section-balance.json';
+import e_orchestrationStringSpecialColours from '../library/orchestration.string-special-colours.json';
+import e_orchestrationStringUnisonCombinations from '../library/orchestration.string-unison-combinations.json';
+import e_orchestrationStringsBrassAndAllThreeGroups from '../library/orchestration.strings-brass-and-all-three-groups.json';
+import e_orchestrationStringsWindBrassHarmony from '../library/orchestration.strings-wind-brass-harmony.json';
 import e_orchestrationStringsWithWinds from '../library/orchestration.strings-with-winds.json';
+import e_orchestrationTimpani from '../library/orchestration.timpani.json';
+import e_orchestrationTunedPercussionAndKeyboards from '../library/orchestration.tuned-percussion-and-keyboards.json';
+import e_orchestrationTutti from '../library/orchestration.tutti.json';
+import e_orchestrationUnpitchedPercussion from '../library/orchestration.unpitched-percussion.json';
+import e_orchestrationWindAndBrassHarmony from '../library/orchestration.wind-and-brass-harmony.json';
+import e_orchestrationWindTuttiAndPizzicatoTutti from '../library/orchestration.wind-tutti-and-pizzicato-tutti.json';
+import e_orchestrationWindsWithBrass from '../library/orchestration.winds-with-brass.json';
+import e_orchestrationWoodwindCharacter from '../library/orchestration.woodwind-character.json';
+import e_orchestrationWoodwindFamiliesAndRegisters from '../library/orchestration.woodwind-families-and-registers.json';
+import e_orchestrationWoodwindHarmonyLayouts from '../library/orchestration.woodwind-harmony-layouts.json';
+import e_orchestrationWoodwindHarmonyPrinciples from '../library/orchestration.woodwind-harmony-principles.json';
+import e_orchestrationWoodwindHarmonySeveralParts from '../library/orchestration.woodwind-harmony-several-parts.json';
+import e_orchestrationWoodwindOctaveDoubling from '../library/orchestration.woodwind-octave-doubling.json';
+import e_orchestrationWoodwindTechnique from '../library/orchestration.woodwind-technique.json';
+import e_orchestrationWoodwindUnisonCombinations from '../library/orchestration.woodwind-unison-combinations.json';
 import e_popFragileAndAbsentTonic from '../library/pop.fragile-and-absent-tonic.json';
 import e_popMelodyAndPhrasing from '../library/pop.melody-and-phrasing.json';
 import e_popRhythmBackbeatTresillo from '../library/pop.rhythm-backbeat-tresillo.json';
@@ -228,19 +298,34 @@ import e_voiceLeadingSpacingAndRange from '../library/voice-leading.spacing-and-
 export const LIBRARY: Technique[] = [
   e_accompanimentAlbertiBass,
   e_choralBreathAndPhrasing,
+  e_choralChoraleEnsembleSpacing,
+  e_choralChorusMelody,
+  e_choralChorusRangeAndSize,
+  e_choralChorusWritingMethods,
   e_choralDivisiAndDoubling,
   e_choralEightPartWriting,
   e_choralEnglishProsody,
   e_choralHomophonicChoraleTexture,
   e_choralInstrumentalToChoir,
   e_choralLatinProsody,
+  e_choralLyricAndDramaticVoices,
   e_choralMelisma,
+  e_choralMixedChorusHarmonicDivisi,
+  e_choralMixedChorusUnisonAndOctaves,
   e_choralPopToChoir,
   e_choralRegisterAndColour,
+  e_choralSoloVoiceEnsembles,
+  e_choralSoloistRangeAndRegister,
   e_choralTextPainting,
+  e_choralVocalAgility,
+  e_choralVocalMelodyWriting,
   e_choralVocalise,
+  e_choralVoiceTypesAndTerms,
+  e_choralVowelChoiceForSoloVoice,
   e_choralVowelsAndHighNotes,
+  e_choralWomenAndMenChorus,
   e_choralWordSetting,
+  e_choralWritingForTheSingers,
   e_counterpointCanon,
   e_counterpointFifthSpecies,
   e_counterpointFirstSpecies,
@@ -368,18 +453,73 @@ export const LIBRARY: Technique[] = [
   e_melodyStepwiseContour,
   e_melodySyntheticScales,
   e_melodyWholeTone,
+  e_orchestrationAccompanimentAndTheWords,
   e_orchestrationAccompanyingAChorus,
   e_orchestrationAccompanyingASoloVoice,
+  e_orchestrationAccompanyingRecitative,
   e_orchestrationAlternatingChordColours,
+  e_orchestrationArtificialEffects,
+  e_orchestrationBlendingGroups,
+  e_orchestrationBrassHarmonyFourPart,
+  e_orchestrationBrassHarmonyLargerChords,
+  e_orchestrationBrassInstruments,
+  e_orchestrationBrassTechniqueAndBalance,
   e_orchestrationChordSpacing,
   e_orchestrationCrescendoByAddingTimbres,
+  e_orchestrationDivergingAndConvergingProgressions,
   e_orchestrationDoublingVoicesWithInstruments,
   e_orchestrationEchoAndImitation,
   e_orchestrationEconomyOfColour,
+  e_orchestrationEmphasisingNotesAndChords,
+  e_orchestrationFirstPrinciples,
+  e_orchestrationGroupBalanceAndResonance,
+  e_orchestrationHarmonicBasisAndTimbre,
+  e_orchestrationHarp,
+  e_orchestrationLimitsOfOrchestralRange,
+  e_orchestrationLongCrescendoAndDiminuendo,
   e_orchestrationMelodyAndHarmonyColours,
+  e_orchestrationMelodyInStrings,
+  e_orchestrationMelodyInTheBrass,
+  e_orchestrationMelodyStandsOut,
+  e_orchestrationMutingWindsAndBrass,
   e_orchestrationOctaveDoublingOfHarmony,
+  e_orchestrationParallelThirdsAndSixths,
   e_orchestrationPassingAPhraseBetweenInstruments,
+  e_orchestrationPercussionWithRhythmAndColour,
+  e_orchestrationPizzicato,
+  e_orchestrationScoringTheSameIdeaDifferently,
+  e_orchestrationSforzandoPianoChords,
+  e_orchestrationSimpleVersusCompoundTimbres,
+  e_orchestrationSoloStrings,
+  e_orchestrationSoloVoiceWithChorus,
+  e_orchestrationSpecialWoodwinds,
+  e_orchestrationStageAndWingInstruments,
+  e_orchestrationStringChordsShort,
+  e_orchestrationStringChordsSustained,
+  e_orchestrationStringDivisi,
+  e_orchestrationStringOctaveDoubling,
+  e_orchestrationStringRangeAndAgility,
+  e_orchestrationStringSectionBalance,
+  e_orchestrationStringSpecialColours,
+  e_orchestrationStringUnisonCombinations,
+  e_orchestrationStringsBrassAndAllThreeGroups,
+  e_orchestrationStringsWindBrassHarmony,
   e_orchestrationStringsWithWinds,
+  e_orchestrationTimpani,
+  e_orchestrationTunedPercussionAndKeyboards,
+  e_orchestrationTutti,
+  e_orchestrationUnpitchedPercussion,
+  e_orchestrationWindAndBrassHarmony,
+  e_orchestrationWindTuttiAndPizzicatoTutti,
+  e_orchestrationWindsWithBrass,
+  e_orchestrationWoodwindCharacter,
+  e_orchestrationWoodwindFamiliesAndRegisters,
+  e_orchestrationWoodwindHarmonyLayouts,
+  e_orchestrationWoodwindHarmonyPrinciples,
+  e_orchestrationWoodwindHarmonySeveralParts,
+  e_orchestrationWoodwindOctaveDoubling,
+  e_orchestrationWoodwindTechnique,
+  e_orchestrationWoodwindUnisonCombinations,
   e_popFragileAndAbsentTonic,
   e_popMelodyAndPhrasing,
   e_popRhythmBackbeatTresillo,

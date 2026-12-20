@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.woodwind-harmony-layouts",
+  "version": 1,
+  "name": "Laying out a woodwind chord",
+  "category": "orchestration",
+  "summary": "Stack the instruments in register order, swap neighbours, or put one colour between two others, watching the register of each note.",
+  "description": "For woodwinds in pairs there are three ways to distribute a chord: overlaying (strictly following the register order), crossing and enclosure, the last two disturbing the natural order. Choose by checking the register of the isolated chord (do not couple a soft, weak register with a loud, piercing one: oboes too piercing in overlaying, the low flute too weak in crossing, the bassoon too prominent in enclosure) and by looking at the progression of the chords (give one colour to the stationary parts and another to the moving ones). In widely spaced four-part harmony, give the notes in pairs to two different colours in the register order. If one colour is enclosed it must lie between two different colours. Four different colours in one wide four-part chord is possible but lacks uniformity, more acceptable the higher the registers; four different colours in close four-part harmony should be avoided. Three-part harmony, the commonest form for a harmonic basis whose lowest register belongs to another group, is generally written for two instruments of one colour and a third of another, never for three different colours; overlaying is best. Woodwinds in threes: any three of the same colour in close three-part harmony sound good; close four-part harmony uses three instruments of one colour and a fourth of another, preferably overlaid. Three of the same colour in wide three-part harmony is inferior unless the third is a low instrument (bass flute, English horn, bass clarinet, double bassoon).",
+  "whenToUse": "Choosing the layout for a woodwind chord or progression.",
+  "howToApply": [
+    "Overlay (register order) by default.",
+    "Use crossing or enclosure when the progression of the parts demands it, checking weak and piercing notes.",
+    "Give stationary notes to one colour and moving notes to another.",
+    "For three-part chords use two instruments of one colour and one of another.",
+    "Prefer close position; avoid three of one colour in wide position unless the third is a low instrument."
+  ],
+  "impact": "Woodwind chords with a clean, intentional colour distribution.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.woodwind-harmony-principles",
+    "orchestration.woodwind-harmony-several-parts"
+  ],
+  "tags": [
+    "woodwind chord layout",
+    "overlaying",
+    "enclosure of a colour"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter III, \"Harmony\", \"Wood-wind harmony\": \"Four-part and three-part harmony\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the three layouts, register cautions and three-part and four-part rules.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

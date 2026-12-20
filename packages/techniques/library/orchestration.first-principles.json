@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.first-principles",
+  "version": 1,
+  "name": "Three first principles of orchestration",
+  "category": "orchestration",
+  "summary": "No instrument has an ugly sound, parts should be easy to play, and you should write for the ensemble you will actually have; orchestration is part of the idea, not a coat of paint.",
+  "description": "The author's starting points are: there is no such thing as an ugly tone in the orchestra; orchestral parts should be easy to play, since a piece does best when the parts are well written; and a work should be written for the size and instruments of the orchestra that will play it, not an imaginary one. He adds that orchestration is part of the music itself: the colour belongs to the idea from the start rather than being added afterwards, and arranging music never meant for orchestra is the lowest form of the craft. The preface also warns learners about phases: putting all their trust in percussion, then the harp, then winds and muted or plucked effects, before discovering that the string group is the richest and most expressive. Learn by studying scores while listening.",
+  "whenToUse": "When planning any arrangement, or deciding how elaborate a scoring should be.",
+  "howToApply": [
+    "Do not call any instrument's tone unusable; ask where it fits.",
+    "Write parts that are comfortable to play and sound well after few rehearsals.",
+    "Write for the actual forces, not an imagined ensemble.",
+    "Build colour into the idea at the sketch stage.",
+    "Avoid showy percussion and harp effects; rely on the strings for the core."
+  ],
+  "impact": "Scoring that is practical, honest and well-founded.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.economy-of-colour",
+    "orchestration.string-section-balance"
+  ],
+  "tags": [
+    "orchestration principles",
+    "write for the available players",
+    "easy to play",
+    "orchestration philosophy"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Author's Preface (1891) and \"Extract from the Preface to the last edition\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the three axioms, the point that colour belongs to the idea and the phases a student passes through.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

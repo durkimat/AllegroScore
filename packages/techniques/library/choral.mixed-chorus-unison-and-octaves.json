@@ -1,0 +1,57 @@
+{
+  "id": "choral.mixed-chorus-unison-and-octaves",
+  "version": 1,
+  "name": "Mixed chorus in unison and octaves",
+  "category": "orchestration",
+  "summary": "Sopranos with altos and tenors with basses make a rich unison; sopranos with tenors and altos with basses in octaves are the most brilliant combinations; men and women in octaves make a round tone.",
+  "description": "For a melody in unison the simplest and most natural pairs are sopranos with altos or tenors with basses; the mixed colours bring out a tune in the top or bass part, and the other voices are often divided to thicken the harmony. Altos with tenors give an odd, seldom-used colour. In octaves the best combinations are sopranos with tenors and altos with basses, giving a brilliant, powerful tone. Soprano with alto or tenor with bass in octaves is rare (only in short tunes for women's or men's choir alone), because their registers differ too much. Dividing like voices into octaves (sopranos I and II) is seldom done, except basses I and II for an octave bass. Doubling women and men in octaves gives a very round tone; sopranos and altos in thirds doubled in octaves by tenors and basses give brilliance and vigour. A double-octave tutti usually puts sopranos and altos over tenors and basses.",
+  "whenToUse": "When the choir sings one line together.",
+  "howToApply": [
+    "Use soprano with alto or tenor with bass for a unison tune.",
+    "Use soprano with tenor and alto with bass for octave doubling.",
+    "Double men and women in octaves for fullness.",
+    "Double thirds in sopranos and altos with tenors and basses for brilliance."
+  ],
+  "impact": "A choral line with the brightness or roundness you want.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.divisi-and-doubling",
+    "orchestration.octave-doubling-of-harmony"
+  ],
+  "tags": [
+    "choir in unison",
+    "choir in octaves",
+    "men and women octave doubling"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Chorus\": \"A. Mixed chorus\": \"Chorus in unison\"; \"Progression in octaves\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the unison, octave and double-octave pairings.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

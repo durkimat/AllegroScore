@@ -1,0 +1,59 @@
+{
+  "id": "choral.lyric-and-dramatic-voices",
+  "version": 1,
+  "name": "Lyric and dramatic voices, and casting",
+  "category": "orchestration",
+  "summary": "Voices divide into lyric (supple, expressive) and dramatic (powerful, wide); when two singers share a type, write one a little higher, and give minor parts a medium range with light technique.",
+  "description": "The colour of a voice (bright, dull, dark, ringing) belongs to the singer and is a matter of casting. Voices fall into two broad classes: lyric (supple, flexible and expressive) and dramatic (more powerful and of wider range). Intermediate voices exist (mezzo-carattere). When two roles of the same type appear in one work, put one a little higher than the other so they are distinct. Minor roles should have a middle range and light demands. The author warns against demanding great power and compass at both ends, which strains singers (as in heavy Wagner roles), and recommends moderate demands, careful use of the high and low registers, true song-like writing and an orchestra that never covers the voice.",
+  "whenToUse": "When deciding what to ask of a singer, or when writing two parts for the same voice type.",
+  "howToApply": [
+    "Decide whether the role needs lyric agility or dramatic power.",
+    "If two singers have the same type, separate their ranges.",
+    "Keep minor roles in a medium range with simple technique.",
+    "Do not ask for power at both extremes of the range.",
+    "Keep the orchestra under the voice."
+  ],
+  "impact": "Roles that singers can actually perform without strain.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.voice-types-and-terms",
+    "orchestration.accompaniment-and-the-words"
+  ],
+  "tags": [
+    "lyric voice",
+    "dramatic voice",
+    "casting roles",
+    "vocal demands"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Soloists\": \"Colour and character of voices\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the lyric and dramatic division, the casting advice and the warning about over-demanding writing.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

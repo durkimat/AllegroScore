@@ -1,0 +1,59 @@
+{
+  "id": "choral.vocal-melody-writing",
+  "version": 1,
+  "name": "Writing a vocal melody",
+  "category": "orchestration",
+  "summary": "A singable melody mixes at least three note lengths, puts syllable changes where a held note ends, leaves room to breathe, and does not dwell on unimportant words.",
+  "description": "A good vocal melody uses at least three different note values (for example half notes, quarters and eighths); one repeated rhythm suits instruments better. A lyrical melody needs a fair number of long notes, and syllables should change as the voice leaves a long note. Short single notes that change with every syllable sound natural. Long legato runs on one syllable demand real technique and need care. The singer must be able to breathe, and cannot breathe inside a word or often inside a phrase, so leave rests. Do not hold notes on words such as pronouns, prepositions or conjunctions; save them for words with poetic weight.",
+  "whenToUse": "When writing a tune for voice or checking an instrumental tune before giving it to a singer.",
+  "howToApply": [
+    "Use at least three note values in the line.",
+    "Change the syllable as a long note ends.",
+    "Leave rests where the singer must breathe.",
+    "Do not hold notes on small function words.",
+    "Use long legato runs on one syllable sparingly."
+  ],
+  "impact": "A tune that is natural to sing and clear in its words.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.breath-and-phrasing",
+    "choral.word-setting"
+  ],
+  "tags": [
+    "vocal melody",
+    "vocalisation",
+    "singable tune",
+    "breath marks"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Soloists\": \"Vocalisation\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the three note values rule, syllable change, breathing and the note about unimportant words.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

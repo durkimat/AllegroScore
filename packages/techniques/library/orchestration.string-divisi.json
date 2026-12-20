@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.string-divisi",
+  "version": 1,
+  "name": "Dividing the strings (divisi)",
+  "category": "orchestration",
+  "summary": "When string writing needs more than five parts, split a section by desks or by sides; two is easy, three is harder, four or more is quiet and best kept for soft passages.",
+  "description": "Whenever strings are written in more than five parts (not counting double stops), a section can be divided into two, three, four or more. Usually one or more of the main sections is split: first or second violins, violas or cellos. Players divide by desk (odd desks take the upper line, even desks the lower) or by side (outside player upper, inside player lower). Division into three is harder because the players do not always divide evenly, so balance is left to the conductor, but it is worth doing when the music needs it. Division into four or more is rare and mostly for soft passages, since it greatly reduces the volume of the group. In a small orchestra, passages split into many parts are very hard to realise and rarely sound as intended. Second violins and violas make the most balanced pair to divide together because their numbers and roles are close and they usually sit next to each other. Always mark in the score how the section divides (for example 'Vn I, desks 1-3' or 'cellos div. a 3').",
+  "whenToUse": "When string harmony needs more than five parts or a chord needs to be held in many notes.",
+  "howToApply": [
+    "Count the parts; only divide when there are more than five or when the chord needs it.",
+    "Choose which sections to split, preferably neighbours of similar size such as second violins and violas.",
+    "Write the divided lines on the same staff or separate staves and mark the division clearly (by desks, by sides, or by number).",
+    "Prefer two-way divisions; use three with care and four or more only in soft passages.",
+    "In a small orchestra keep the number of divisions low."
+  ],
+  "impact": "Rich string chords with a controlled loss of volume as the divisions increase.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.string-section-balance",
+    "choral.divisi-and-doubling"
+  ],
+  "tags": [
+    "string desks",
+    "orchestral string divisi",
+    "violins violas cellos split by desk"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"A. Stringed instruments\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for how to divide, the limits for three and four-way divisions, and the marking advice.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

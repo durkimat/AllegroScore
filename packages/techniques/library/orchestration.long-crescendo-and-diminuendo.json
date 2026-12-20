@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.long-crescendo-and-diminuendo",
+  "version": 1,
+  "name": "The order of a long orchestral crescendo or diminuendo",
+  "category": "orchestration",
+  "summary": "Short swells come from the players; long ones add groups in the order strings, woodwinds, brass, and diminuendo removes them in reverse; brass swell best and clarinets fade to nothing.",
+  "description": "Short crescendi and diminuendi come from the players' dynamics; prolonged ones combine this with other orchestral devices. After the strings, the brass is the group that produces dynamic shades most easily, turning crescendo chords into the most brilliant sforzando climaxes. Clarinets are specialists in diminuendo and can fade to a breath (morendo). A long crescendo adds instruments gradually in the order strings, woodwind, brass; a diminuendo removes them in reverse order (brass, woodwind, strings).",
+  "whenToUse": "Planning a long build-up or fade.",
+  "howToApply": [
+    "Begin a long crescendo with the strings and add woodwinds, then brass.",
+    "Remove groups in the reverse order for a diminuendo: brass first, then winds, strings last.",
+    "Use brass for the biggest swell to a climax.",
+    "End a fade with a clarinet morendo."
+  ],
+  "impact": "A build-up or fade that sounds natural and powerful.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.crescendo-by-adding-timbres",
+    "orchestration.diverging-and-converging-progressions"
+  ],
+  "tags": [
+    "long crescendo",
+    "long diminuendo",
+    "order of entry",
+    "morendo clarinet"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Crescendo and diminuendo\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the group order and the roles of brass and clarinet.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

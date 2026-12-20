@@ -1,0 +1,57 @@
+{
+  "id": "choral.writing-for-the-singers",
+  "version": 1,
+  "name": "Why choral parts must be correct and workable",
+  "category": "orchestration",
+  "summary": "Good voice-leading makes a choir sound well-prepared; dividing parts weakens tone, yet the chorus master can balance by adjusting the number of singers per part, so correctness matters more than extra effects.",
+  "description": "Dividing voices weakens their resonance, but unlike the orchestra, which plays from notes, an operatic chorus sings from memory and a chorus master can balance divided and undivided parts by adjusting the number of singers on each line and how loud they sing, so the composer has more licence here than in the orchestra. With three-part single-sex choruses, doubled middle parts help. Correct progressions and prepared discords make even surprising modulations manageable, and a composer's care is better than a useless struggle for the performer.",
+  "whenToUse": "When deciding whether a dense or harsh choral passage is practical.",
+  "howToApply": [
+    "Prepare discords and move parts correctly.",
+    "Divide freely where needed, expecting the chorus master to balance numbers.",
+    "Strengthen middle parts in three-part writing.",
+    "Prefer care in the writing to hard-to-sing effects."
+  ],
+  "impact": "Choral writing that rehearses easily and performs well.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.divisi-and-doubling",
+    "voice-leading.avoid-parallel-perfects"
+  ],
+  "tags": [
+    "singable choir",
+    "hard to rehearse",
+    "choir modulation"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Chorus\": closing observations. Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the points about dividing, balancing by numbers and correct voice-leading.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

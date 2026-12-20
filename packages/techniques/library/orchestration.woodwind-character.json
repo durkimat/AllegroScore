@@ -1,0 +1,57 @@
+{
+  "id": "orchestration.woodwind-character",
+  "version": 1,
+  "name": "Woodwind character and mood",
+  "category": "orchestration",
+  "summary": "Each woodwind has a typical mood in major and minor, and the match between the tune's character and the instrument matters more than any rule.",
+  "description": "In the middle and upper registers: the flute is cold, best for light, graceful tunes in major and slight touches of fleeting sorrow in minor. The oboe is artless and gay in major, pathetic and sad in minor. The clarinet is pliable and expressive: joyful or contemplative in major, sad and reflective or passionate in minor. The bassoon is mocking in major and sad and ailing in minor. In the extremes the low flute is dull and cold, the high flute brilliant; the low oboe wild, the high one hard and dry; the low clarinet ringing and threatening, the high piercing; the low bassoon sinister, the high tense. No mood comes from a timbre alone; the melodic line, harmony, rhythm and dynamics decide, and register comes first (a light tune in the tenor range does not belong in the flute, a plaintive high one does not belong in the bassoon). A melody whose character matches the instrument is almost always successful; a mismatch can also be used for grotesque or eccentric effect.",
+  "whenToUse": "When picking which instrument should play a particular melody.",
+  "howToApply": [
+    "Check the register of the tune first: it must lie where the instrument works.",
+    "Match mood to instrument: light graceful tune to flute, artless or sad to oboe, expressive or reflective to clarinet, humorous or mournful to bassoon.",
+    "Use the extreme registers for their particular colours (sinister low bassoon, brilliant high flute).",
+    "Break the match on purpose only when a strange or ironic effect is wanted."
+  ],
+  "impact": "Melodies that sound natural and characterful on the instruments chosen.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.woodwind-families-and-registers",
+    "orchestration.special-woodwinds"
+  ],
+  "tags": [
+    "woodwind mood",
+    "instrument character",
+    "flute oboe clarinet bassoon colour"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"B. Wind instruments: wood-wind\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the per-instrument moods and the note that register and the line decide the effect.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

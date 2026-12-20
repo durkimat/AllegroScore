@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.string-unison-combinations",
+  "version": 1,
+  "name": "Combining string sections in unison",
+  "category": "orchestration",
+  "summary": "Two string sections in unison gain power; with cellos the cello colour dominates, with violins the violins do; three sections give a tense, rich sound only in the alto-tenor range.",
+  "description": "First and second violins in unison give no change of colour, only more power and richness; with so many players the woodwinds do not take over, and the string-quartet quality stays, enriched. Violins plus violas make no special characteristic either: the violins remain predominant, the sound is rich and full. Violas plus cellos sound rich and full with the cello colour dominant. Violins plus cellos are similar, the cello tone prevails, and the combination is fuller. Violins, violas and cellos together are possible only in the alto-tenor register and give a complex, very tense and powerful sound at forte, extremely full and rich at piano. Cellos plus basses give a rich, full sound occasionally used in phrases in the very low register. Adding an English horn to a cello melody makes no essential difference, as it is absorbed into the string colour.",
+  "whenToUse": "When a string melody needs more weight or a different mixture of string colours.",
+  "howToApply": [
+    "Use both violin sections for power with no change of colour.",
+    "Add cellos to violas for a fuller, cello-coloured tune.",
+    "Use violins with cellos when the cello colour should prevail.",
+    "Take violins, violas and cellos together only in the alto-tenor register.",
+    "Use cellos and basses together for low, heavy tunes."
+  ],
+  "impact": "A string tune with the weight and colour you want.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.string-octave-doubling",
+    "orchestration.melody-in-strings"
+  ],
+  "tags": [
+    "string unison",
+    "violins and cellos together",
+    "violas and cellos"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter II, \"Melody\", \"Grouping in unison\" (strings). Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the effects of each string unison combination.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.melody-in-the-brass",
+  "version": 1,
+  "name": "Melody for the brass",
+  "category": "orchestration",
+  "summary": "Give brass fanfare figures, simple diatonic themes (triumphant major, gloomy minor) and the horn's poetic soft melodies; avoid passion, geniality and heavy chromaticism.",
+  "description": "Before valves, brass had only the natural scale, whose notes with rhythm gave rise to fanfares, trumpet calls and flourishes, best adapted to brass character; valves have made these possible in all keys and added a few notes. They fall mainly to trumpets and horns, also trombones, and the full, clear, ringing middle and upper notes suit them best. After fanfares, the melodies that suit brass best are unmodulated and diatonic, rousing and triumphant in major, dark and gloomy in minor. The horn's genial, poetic soft tone allows a wider choice of melody. Melodies with chromatic or enharmonic writing suit brass much less, though vigorous fanfare-like phrases with chromatic notes sound beautiful. Generally, brass cannot express passion or geniality; such phrases turn sickly and insipid. Their strengths are energetic power, free or restrained, simplicity and eloquence. Like instruments can be used solo or in unison: three trombones or four horns in unison is common and enormously powerful; brass of the same kind in octaves, thirds or sixths always work, as do mixed instruments in normal register order (trumpets above trombones above tuba, horns above trombones), whether doubled or not.",
+  "whenToUse": "When giving the brass a theme, a fanfare or a chorale.",
+  "howToApply": [
+    "Use fanfare figures and diatonic tunes for trumpets, horns and trombones.",
+    "Keep chromatic or passionate melody for strings and woodwinds, not brass.",
+    "Use solo horn for gentle, poetic phrases.",
+    "Play brass of one kind in unison for power, or in octaves, thirds or sixths for texture.",
+    "Mix brass in normal register order."
+  ],
+  "impact": "Brass themes that sound noble, rousing or dark and stay in character.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.brass-instruments",
+    "orchestration.winds-with-brass"
+  ],
+  "tags": [
+    "brass melody",
+    "fanfare",
+    "brass theme",
+    "brass in octaves"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter II, \"Melody\", \"Melody in the brass\"; \"Brass in unison, in octaves, thirds and sixths\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the fanfare tradition, melodies that suit brass and the group combinations.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

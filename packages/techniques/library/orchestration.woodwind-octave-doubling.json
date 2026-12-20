@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.woodwind-octave-doubling",
+  "version": 1,
+  "name": "Woodwinds in octaves and several octaves",
+  "category": "orchestration",
+  "summary": "Keep the natural order (flute over oboe over clarinet over bassoon), double extreme high lines below and extreme low lines above, and avoid pairs of the same instrument unless strings support them.",
+  "description": "In octaves the order that gives natural resonance is flute, oboe or clarinet above and oboe, clarinet or bassoon below (flute/oboe, flute/clarinet, flute/bassoon is rare because the registers are far apart, oboe/clarinet, oboe/bassoon, clarinet/bassoon). Putting the bassoon above the clarinet or oboe, or the clarinet above the oboe or flute, makes an unnatural sound because each plays outside its natural register. Two instruments of the same colour in octaves (two flutes, two clarinets) is not recommended as they sit in different registers and do not correspond, but it can be safe if strings double them, especially in the middle range and for repeated or sustained notes. Instruments of the same family in octaves (bassoon with contrabassoon, clarinet with bass clarinet, oboe with English horn, small clarinet with clarinet, flute with alto flute, piccolo with flute) always sound good. As with strings, a melody in the very high register should be doubled an octave lower (piccolo with flute, oboe or clarinet) and one in the very low register an octave higher (double bassoon with bassoon, clarinet or bass clarinet). For two, three or four octaves keep the natural order (flutes top, then oboes, clarinets, bassoons) and mixed timbres are allowed. Five octaves is extremely rare and brings in the strings.",
+  "whenToUse": "When a woodwind tune needs doubling at the octave, or spans a wide range.",
+  "howToApply": [
+    "Put the higher-registered instrument on top: flutes, then oboes, clarinets, bassoons.",
+    "Pair family members (clarinet with bass clarinet, oboe with English horn).",
+    "Add an octave below the piccolo and above the double bassoon.",
+    "Avoid same-instrument octave pairs unless strings double them.",
+    "Use mixed timbres in each octave if you want a richer blend."
+  ],
+  "impact": "Woodwind octaves that sound natural rather than strained.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.woodwind-unison-combinations",
+    "orchestration.string-octave-doubling"
+  ],
+  "tags": [
+    "woodwind octaves",
+    "piccolo doubling",
+    "bassoon above clarinet",
+    "multi-octave woodwind"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter II, \"Melody\", \"Melody in the wood-wind: combination in octaves; doubling in two, three and four octaves\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the natural order, same-family octaves and extreme-register doubling.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

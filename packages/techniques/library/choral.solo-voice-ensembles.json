@@ -1,0 +1,59 @@
+{
+  "id": "choral.solo-voice-ensembles",
+  "version": 1,
+  "name": "Writing for solo voices together",
+  "category": "orchestration",
+  "summary": "Combine solo voices in a mix of harmony and counterpoint, in the order of their natural registers; a part rarely goes above its neighbour, and only to lift a rising line, and thirds, sixths and tenths blend best.",
+  "description": "The best way to keep solo voices individual in an ensemble is a mix of harmonic and polyphonic writing; wholly harmonic writing flattens the voices into chordal blocks while wholly polyphonic writing tires the ear. Voices are normally ordered by natural register. A voice rarely rises above its neighbour and only intended to bring a rising voice (a tenor above a contralto, say) into prominence. In a duet, voices an octave apart (soprano and tenor) move easily in tenths, sixths and thirds; voices a fifth or fourth apart come closer and move in sixths, thirds or unison, and may briefly swap places; voices a third apart swap places freely; a twelfth apart, avoid unison and thirds and use sixths, tenths and thirteenths; two similar voices use unison and thirds and must swap places. Avoid empty fourths, fifths and twelfths on strong beats unless one voice is melodic and the other declaims. Prepare dissonances. Vocal parts must stand on their own: the orchestra cannot repair faults in the voice writing.",
+  "whenToUse": "When writing a duet, trio, quartet or other ensemble for solo voices.",
+  "howToApply": [
+    "Mix harmonic motion with some independent lines.",
+    "Arrange voices in natural register order.",
+    "Let a voice rise above its neighbour only briefly.",
+    "Use sixths, thirds and tenths between voices; avoid empty intervals on strong beats.",
+    "Prepare dissonances and resolve them.",
+    "Do not rely on the orchestra to fix the voice leading."
+  ],
+  "impact": "Ensembles where each voice is individual and the harmony is clean.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "voice-leading.spacing-and-range",
+    "choral.eight-part-writing"
+  ],
+  "tags": [
+    "duet",
+    "trio",
+    "quartet of soloists"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Voices in combination\"; \"Duet\"; \"Trios, quartets etc.\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the mixed texture, duet spacing by interval and the standalone rule.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

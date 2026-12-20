@@ -1,0 +1,57 @@
+{
+  "id": "orchestration.string-section-balance",
+  "version": 1,
+  "name": "Balance of the string sections",
+  "category": "orchestration",
+  "summary": "Strings balance best in a medium-sized orchestra with the first violins slightly strongest; a very large or very small string body spoils the balance with the winds.",
+  "description": "In a full orchestra the string sections run to about 16 first violins, 14 second violins, 12 violas, 10 cellos and 8-10 basses; medium and small orchestras use proportionally fewer. Too many strings overpower the normal woodwind section, and fewer than about eight first violins destroys the balance between strings and winds. The advice for a composer is to count on a medium-sized body of strings: a large orchestra will show the work at its best, and a small one will do the least harm. If any section has a surplus it should be the first violins, who carry the harmonic scheme and are the most powerful. Seconds and violas play a more secondary role, and the cellos and basses are heard clearly and usually form the bass in octaves.",
+  "whenToUse": "When planning how many strings a piece needs and which section should lead.",
+  "howToApply": [
+    "Assume a medium orchestra when writing: roughly 12, 10, 8, 6 and 4-6 players.",
+    "Let the first violins be the strongest section and put the main melody there.",
+    "Keep the seconds and violas as the secondary voices.",
+    "Write cellos and basses mostly in octaves for the bass line."
+  ],
+  "impact": "String parts that balance with each other and with the winds.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.string-divisi",
+    "orchestration.group-balance-and-resonance"
+  ],
+  "tags": [
+    "string section sizes",
+    "first violins strongest",
+    "orchestral balance"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"A. Stringed instruments\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the standard section sizes, the balance with the winds and the roles of each section.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

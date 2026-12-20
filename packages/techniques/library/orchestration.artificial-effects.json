@@ -1,0 +1,56 @@
+{
+  "id": "orchestration.artificial-effects",
+  "version": 1,
+  "name": "Artificial effects: glissandi that do not match the harmony",
+  "category": "orchestration",
+  "summary": "Harp glissandi and string glissandi can run through notes that do not agree with the chords because the ear takes the effect, not the notes; long ones are more resonant and brilliant than short ones.",
+  "description": "The author calls some orchestral operations artificial because they rely on the limits of hearing and perception. An example is a glissando scale or arpeggio on the harp whose notes do not match what the other instruments are playing; they are used because long glissandi are more resonant and brilliant than short ones. Enharmonic glissando in the strings is another example.",
+  "whenToUse": "When you want shimmer or a rush of sound and exact agreement with the harmony is not required.",
+  "howToApply": [
+    "Use a long harp glissando for brilliance even if the scale is not exactly the harmony.",
+    "Use enharmonic string glissando for a slippery effect.",
+    "Keep such effects short and rare."
+  ],
+  "impact": "A bright sweep of sound that blends into the texture.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.harp",
+    "orchestration.string-special-colours"
+  ],
+  "tags": [
+    "glissando effect",
+    "harp glissando",
+    "enharmonic glissando"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Artificial effects\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the harp and string glissando examples; the chapter gives only a brief account.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

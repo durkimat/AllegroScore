@@ -1,0 +1,61 @@
+{
+  "id": "choral.voice-types-and-terms",
+  "version": 1,
+  "name": "Voice types and the words used for them",
+  "category": "orchestration",
+  "summary": "Four basic voices (soprano, alto, tenor, bass) plus mezzo and baritone; the other labels describe agility, colour or power, and in a chorus the in-between voices join the neighbouring part.",
+  "description": "Soprano, alto or contralto, tenor and bass are the four basic voice types. They name the parts of a chorus, subdivided into firsts and seconds, and the higher-voiced singers go to the firsts. Unlike an instrument, a voice has no fixed compass; it depends on the singer. Mezzo-soprano and baritone are the in-between voices; in a chorus mezzos join the second sopranos or first altos and baritones join second tenors or first basses. Other labels (light, lyric or dramatic soprano, basso cantante, basso profondo, and so on) describe agility, power or depth rather than range. Teaching the singer registers and breath is the singing teacher's job; the composer can rely on flexible, even voices.",
+  "whenToUse": "When choosing which voice type to write for or which part to give a singer.",
+  "howToApply": [
+    "Write for the four basic types plus mezzo and baritone.",
+    "Assign mid-range singers to the adjacent part by their tone.",
+    "Do not treat the ranges as fixed limits; they vary with the singer.",
+    "Use the descriptive labels to cast roles, not to set ranges."
+  ],
+  "impact": "Parts that fit singers in practice.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.register-and-colour",
+    "choral.soloist-range-and-register"
+  ],
+  "tags": [
+    "soprano",
+    "alto",
+    "tenor",
+    "bass",
+    "mezzo-soprano",
+    "baritone",
+    "voice type"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Technical terms\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the voice names, the chorus classification and the descriptive labels.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

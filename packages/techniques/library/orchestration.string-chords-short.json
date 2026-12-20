@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.string-chords-short",
+  "version": 1,
+  "name": "Short chords on the strings",
+  "category": "orchestration",
+  "summary": "Short string chords are played forte or sforzando, backed by winds, with the notes shared by ease of playing; cellos take the bottom note with the basses.",
+  "description": "A harmonic part has to be balanced in resonance, but this is less noticeable in short sharp chords than in sustained ones. To get more parts into a short chord each string instrument can play double stops or chords of three and four notes. These can be played quickly only as short chords; arco chords of this kind sound good only at forte or sforzando, and when supported by winds. Ease of playing and the resonance of the chord itself matter more than perfect balance or strict part-leading; chords that use the gut strings are the most powerful. Chords across several strings are normally given to the violins and violas, and the notes are shared out by what is easiest and most resonant. The cello, being low, rarely plays three- or four-note chords and normally takes the lowest note with the double bass; basses seldom play chords, though they can add an octave on an open string. Isolated sforzando chords can be added under a melodic line in the upper part to accent rhythmic moments.",
+  "whenToUse": "Writing short, accented chords for the strings.",
+  "howToApply": [
+    "Use short arco chords at forte or sforzando and back them with winds.",
+    "Give multi-string chords to the violins and violas, divided by what is easiest to play.",
+    "Let the cellos play the bottom note, doubled by the basses.",
+    "Do not worry about perfect balance; make sure the chord is playable and rings.",
+    "Add isolated accented chords under a tune to mark rhythm."
+  ],
+  "impact": "Strong, accented string chords that actually sound.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.string-chords-sustained",
+    "orchestration.string-divisi"
+  ],
+  "tags": [
+    "string chords",
+    "double stops",
+    "sforzando chords",
+    "short chords"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter III, \"Harmony\", \"String harmony\": \"A. Short chords\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the playing constraints and distribution of short chords.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

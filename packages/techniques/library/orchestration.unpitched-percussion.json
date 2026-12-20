@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.unpitched-percussion",
+  "version": 1,
+  "name": "Unpitched percussion",
+  "category": "orchestration",
+  "summary": "Triangle, tambourine, cymbals, drums and gong have no melody or harmony of their own; they are ornament and rhythm, grouped as high, medium and low.",
+  "description": "Triangle, castanets, little bells, tambourine, the rod, side drum, cymbals, bass drum and gong take no part in melody or harmony, and have no musical meaning in themselves; they are ornamental or rhythmic. The triangle, castanets and little bells are high instruments; the tambourine, rod, side drum and cymbals medium; the bass drum and gong low. This grouping is a guide for combining them with pitched percussion in the corresponding register. They are used only at reasonable intervals, usually one or two or three at a time, rarely all together; national dances and ballad-style music allow freer use.",
+  "whenToUse": "To add rhythmic emphasis, accent or local colour.",
+  "howToApply": [
+    "Pick the instrument by its register class (high, medium or low).",
+    "Combine it with pitched percussion in the matching register.",
+    "Use one to three at a time, almost never all together.",
+    "Free them up in dances or folk-style music."
+  ],
+  "impact": "Rhythmic punch and colour without cluttering the texture.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.timpani",
+    "orchestration.economy-of-colour"
+  ],
+  "tags": [
+    "triangle",
+    "cymbals",
+    "bass drum",
+    "tambourine",
+    "gong"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"D. Percussion instruments of indefinite sounds\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the classification, purely rhythmic function and the restraint on their use.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

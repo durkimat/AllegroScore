@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.wind-tutti-and-pizzicato-tutti",
+  "version": 1,
+  "name": "Wind tutti and pizzicato tutti",
+  "category": "orchestration",
+  "summary": "The winds can make a tutti on their own, usually with horns and often with timpani and percussion; a brass tutti is far louder than woodwind with horns; pizzicato strings form a lighter tutti that needs wind support to be strong.",
+  "description": "Woodwinds and brass sometimes make a tutti alone, either woodwinds with horns' help, horns without woodwinds, or instruments from each group in varying numbers. Adding timpani and other percussion gives what the Germans call Janissary music. Cellos and basses playing pizzicato notes, and sometimes the other strings and harps, are often added to the woodwind tutti to make its sustained notes clearer. Woodwind and horn tutti is not very powerful at forte, but a tutti in the brass alone can reach extraordinary volume. Pedal notes in strings or woodwinds do not alter the character of the tutti. The pizzicato string quartet, sometimes reinforced by harp and piano, can form a special tutti, but only with woodwind support does it become strong; without it, it is of medium power though fairly brilliant in quality.",
+  "whenToUse": "When the full orchestra is not needed or when a lighter tutti is wanted.",
+  "howToApply": [
+    "Use woodwinds with horns for a gentle tutti and brass for a really powerful one.",
+    "Add pizzicato cellos and basses to clarify woodwind sustained notes.",
+    "Add timpani and percussion for a bright, military colour.",
+    "Give a pizzicato tutti woodwind support if it must be loud."
+  ],
+  "impact": "A tutti with the weight and colour you actually need.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.tutti",
+    "orchestration.pizzicato"
+  ],
+  "tags": [
+    "wind tutti",
+    "pizzicato tutti",
+    "brass tutti",
+    "janissary"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Tutti in the wind\"; \"Tutti pizzicato\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the wind tutti, brass tutti strength and the pizzicato tutti.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

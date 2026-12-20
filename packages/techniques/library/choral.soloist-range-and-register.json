@@ -1,0 +1,58 @@
+{
+  "id": "choral.soloist-range-and-register",
+  "version": 1,
+  "name": "Soloist range and register",
+  "category": "orchestration",
+  "summary": "Write most of a solo line in the voice's normal octave, use the notes above for peaks and the notes below for the fall of a line, and visit extreme registers only briefly.",
+  "description": "Each of the six solo voices has an approximate range, with a normal octave in which it is generally used. Within this octave the voice can sing freely without hardening or tiring. The same octave applies to declamation and recitative. Notes above are exceptional and best kept for the climax of a passage; notes below suit the fall or the end of a melody. Holding a voice in an unusual register for long tires both singer and audience, though brief visits keep the line from being tied to one octave.",
+  "whenToUse": "When setting a vocal line or checking whether it sits well.",
+  "howToApply": [
+    "Keep the bulk of the line in the voice's normal octave.",
+    "Reserve the top notes for climaxes.",
+    "Use the lower notes for the close of a phrase.",
+    "Visit unusual registers only briefly."
+  ],
+  "impact": "A vocal line that stays comfortable and lets the climax count.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.register-and-colour",
+    "choral.voice-types-and-terms"
+  ],
+  "tags": [
+    "vocal range",
+    "comfortable range",
+    "normal octave",
+    "tessitura"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Soloists\": \"Range and register\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the normal octave rule and the use of the notes above and below. I did not copy the book's range table.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.harp",
+  "version": 1,
+  "name": "Writing for the harp",
+  "category": "orchestration",
+  "summary": "The harp is a chord-and-figure instrument: keep chords within the hands' reach, break them, avoid quick chromatic changes, and use glissandi softly and high.",
+  "description": "In the orchestra the harp is almost entirely an accompanying, harmonic instrument. Its special job is chords and the florid figures that spring from them. Each hand plays at most four notes, so write the chords close together with a small gap between the hands; chords are always arpeggiated unless marked otherwise. In the middle and low octaves the strings ring on, and on a change of harmony the player has to stop them by hand, so quick figures are clear only in the upper register where the strings are shorter. The harp is essentially diatonic, because chromatic notes depend on the pedals, so rapid modulations are awkward; two harps used alternately can help, and some modulations are only possible through an enharmonic change because there are no double sharps or flats. A glissando scale is a blur of ringing sound, so as a purely musical effect it is used only in the upper octaves, very softly; loud glissandi on the low and middle strings are only decoration. Glissandi on seventh or ninth chords spelled enharmonically are common and can be loud. Harmonics are charming but quiet and limited to three notes close together. The harp is never powerful: three or four in unison are needed to be heard against a loud full orchestra, and it is mainly a colour instrument.",
+  "whenToUse": "For arpeggiated chords, gentle figuration, glissandi and a delicate shimmer in the orchestra.",
+  "howToApply": [
+    "Write chords with no more than four notes per hand and a small gap between the hands.",
+    "Keep fast figures in the upper register; keep changing harmony slow in the low register.",
+    "Plan pedal changes: avoid abrupt chromatic or distant modulations, or pass them between two harps.",
+    "Use glissandi softly and in the upper octaves, or on seventh and ninth chords for bigger effects.",
+    "Do not expect the harp to compete with a loud orchestra."
+  ],
+  "impact": "A harp part that is playable and clear, and adds light colour without being buried.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.pizzicato",
+    "orchestration.tuned-percussion-and-keyboards"
+  ],
+  "tags": [
+    "harp",
+    "arpeggiated chord",
+    "glissando",
+    "pedal harp"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"C. Instruments of little sustaining power: the harp\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the chord and hand limits, pedal and glissando cautions, and the balance remarks.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

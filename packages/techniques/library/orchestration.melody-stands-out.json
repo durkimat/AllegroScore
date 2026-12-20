@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.melody-stands-out",
+  "version": 1,
+  "name": "Making the melody stand out",
+  "category": "orchestration",
+  "summary": "Lift a melody out of its accompaniment by dynamics, by contrasting or doubled colour, by crossing parts above the others, or by putting it in the top or bottom of the range.",
+  "description": "A melody, short or long, should stand clear of the accompaniment. This can be done artificially, with strongly marked dynamics when colour is not a consideration, or naturally, by choosing and contrasting timbres, strengthening the tone by doubling, tripling and so on, or crossing the parts (cellos above violas and violins, clarinets or oboes above flutes, bassoons above clarinets). A melody in the upper register stands out simply from its position, and one in the low register does so to a lesser degree; in the middle of the orchestral range it is less prominent and the other methods are needed. The same ways apply to two-part melody in thirds and sixths and to polyphony.",
+  "whenToUse": "When a tune is getting lost in the texture, especially in the middle of the range.",
+  "howToApply": [
+    "Put the tune in the highest or lowest instruments if the music allows.",
+    "Give it a different colour from the accompaniment.",
+    "Double it in unison or octaves for strength.",
+    "Cross the parts so the melody instrument lies above the others of its group.",
+    "If colour cannot change, mark the melody louder than the accompaniment."
+  ],
+  "impact": "The melody is clearly heard without raising the whole orchestra's volume.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.melody-and-harmony-colours",
+    "orchestration.group-balance-and-resonance"
+  ],
+  "tags": [
+    "melody prominence",
+    "bring out the tune",
+    "crossing parts"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter II, \"Melody\", opening. Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the artificial and natural methods and the effect of register.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

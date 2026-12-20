@@ -1,0 +1,55 @@
+{
+  "id": "choral.chorale-ensemble-spacing",
+  "version": 1,
+  "name": "Wide spacing for a harmonic vocal ensemble",
+  "category": "orchestration",
+  "summary": "In a chordal ensemble of solo voices, use wide (open) spacing so each voice stays in its own register, especially at forte, but mix with close spacing so successive chords stay balanced.",
+  "description": "When solo voices blend into a plain harmonic whole without a leading part (as in a hymn, prayer or traditional song), wide part-writing is the natural form for soprano, alto, tenor and bass, especially in forte passages, since each voice then sings in its own register (low, middle and high). In close writing the voices can fall into registers foreign to them. Use both methods, otherwise chords in even a short run would not be equally balanced. A six-part example shows one upper voice standing out with the others as accompaniment.",
+  "whenToUse": "When setting a hymn-like chord progression for solo voices.",
+  "howToApply": [
+    "Use wide spacing for forte chorale writing.",
+    "Mix close and wide spacing so each chord is balanced.",
+    "Let one voice lead and the rest accompany if you want a melody."
+  ],
+  "impact": "Chordal vocal writing that sounds natural and even.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.homophonic-chorale-texture",
+    "orchestration.chord-spacing"
+  ],
+  "tags": [
+    "open spacing for singers",
+    "solo vocal quartet chords"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Voices in combination\": \"Trios, quartets etc.\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the wide against close spacing advice.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

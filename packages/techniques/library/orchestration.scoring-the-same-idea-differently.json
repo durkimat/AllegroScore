@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.scoring-the-same-idea-differently",
+  "version": 1,
+  "name": "Scoring the same idea in different ways",
+  "category": "orchestration",
+  "summary": "Simple ideas can be scored many ways, complex ones only a few; vary a repeat by moving octaves, key, range, detail or dynamic, and let the tone, context and purpose decide the scoring.",
+  "description": "Sometimes the character of a passage points to one way of scoring only: a fanfare over a tremolo goes to a trumpet over strings, never the reverse. Even then there are choices: if the fanfare is too low for trumpets give it to horns; if too high, to oboes and clarinets in unison (the closest to trumpet tone and power). One trumpet or several depends on the power needed; for a big sound double, treble or even quadruple, otherwise a solo brass or an oboe plus a clarinet. Whether to add woodwind harmony under string tremolo depends on intent: leave it out for a sharp contrast between harmony and melody and balance with dynamics, or add it for a rounder harmonic basis; the harmony should differ in colour from the melody (brass fanfare with woodwind harmony, woodwind tune with horn harmony). The simplest musical ideas (unison phrases, octaves, chords with no melodic part) can be scored many ways according to register, dynamic and colour, and one idea may be scored differently every time it returns. More complex ideas have fewer good scorings, perhaps only two, and the most complicated often just one. The same idea can be varied by: moving it into other octaves, wholly or partly; repeating it in another key; widening the range by adding octaves above and below; changing details (the most common method); and changing the dynamic scheme, such as repeating at piano what was forte. The composer's aim depends on form: whether the passage complements or contrasts with what comes before and after, or is a climax or a step. Daring effects are not the same as caprice: the will to achieve is not enough, and some things should not be attempted.",
+  "whenToUse": "When an idea returns and needs a new orchestral dress, or when you cannot decide how to score a passage.",
+  "howToApply": [
+    "Decide the passage's purpose in the form: complement, contrast, climax or link.",
+    "For a repeat, vary the scoring by octave placement, key, range, detail or dynamic.",
+    "Pick the instrument for the register (horns for low fanfares, oboe plus clarinet for high ones) and the number of players for the power.",
+    "Make the harmony differ in colour from the melody, or omit it to sharpen the contrast.",
+    "Reject combinations that clearly sound heavy, clumsy or comic."
+  ],
+  "impact": "A repeat that feels fresh and fits its place in the whole piece.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.melody-and-harmony-colours",
+    "orchestration.tutti"
+  ],
+  "tags": [
+    "re-orchestrate",
+    "vary the scoring",
+    "repeat with new colours",
+    "orchestral variation"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Different ways of orchestrating the same music\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the fanfare example, the five variation operations and the role of form.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

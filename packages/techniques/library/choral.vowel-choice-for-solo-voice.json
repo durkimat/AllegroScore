@@ -1,0 +1,59 @@
+{
+  "id": "choral.vowel-choice-for-solo-voice",
+  "version": 1,
+  "name": "Choosing vowels for high and sustained notes",
+  "category": "orchestration",
+  "summary": "Open vowels carry high and held notes best, with 'ah' easiest for sopranos and 'oh' for men; 'ee' softens a bass's top, and long runs are often written on 'ah'.",
+  "description": "For vocalisation on one syllable, long held notes and the high register, the vowel makes a difference, because the mouth position differs between an open vowel such as 'ah' and a closed one such as 'oo'. The book ranks vowels from open to closed as a, i, o, e, u. For women the easiest vowel on high notes is a, for men it is o. The vowel i softens the penetrating top of a bass voice and a eases the very low notes. Long florid passages are often written on 'ah'. The needs of the text and drama limit how far the composer can follow these rules.",
+  "whenToUse": "When a high or sustained note falls on a word whose vowel could be changed.",
+  "howToApply": [
+    "Place open vowels on high and sustained notes.",
+    "Give women 'ah' and men 'oh' at the top.",
+    "Soften a bass's top note with 'ee'.",
+    "Write long runs on 'ah' (a vocalise).",
+    "Give way to the text when sense requires."
+  ],
+  "impact": "High notes that are easier to sing and sound better.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.vowels-and-high-notes",
+    "choral.vocalise"
+  ],
+  "tags": [
+    "vowel on high note",
+    "vocalise",
+    "ah vowel",
+    "open vowel"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Soloists\": \"Vowels\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the vowel order and the preferred vowels for women, men and basses.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

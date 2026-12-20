@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.woodwind-harmony-several-parts",
+  "version": 1,
+  "name": "Woodwind harmony in five or more parts, mixed timbres and the harmonic basis",
+  "category": "orchestration",
+  "summary": "Larger woodwind chords are four-part harmony with octave doubling; keep the writing close, mix doubled colours, double a part briefly where the progression needs it, and share the bass with other groups.",
+  "description": "Chords of five to eight parts follow the octave-doubling rules for woodwinds, since the extra notes just double the real four parts in octaves; choose instruments that make good octaves, and crossing or enclosure may be used. Close position in pairs works; widely spread chords of several parts are to be avoided, as they mix close and extended writing. For threes, overlaying works best for close three-part harmony; crossing is less favourable as it makes octaves against the natural order. With pairs, mix the doubled timbres as much as possible; the two outer parts are the thinnest and weakest, the inner the fullest. Threes allow well-balanced mixed colours in three-part chords, even by threefold doubling. Modern orchestrators do not leave gaps in the middle of close harmony; wide spacing sounds bad at forte, so it is used rarely and only at piano. A chord of wide range is laid out like the overtone series: wide intervals (octaves, sixths) at the bottom, fifths and fourths in the middle, thirds or seconds at the top. Sometimes a part should be doubled in unison briefly to keep progression correct; the ear accepts the brief imbalance for the sake of logic. The harmonic basis is essentially four parts and does not rest on the woodwinds alone: strings, arco or pizzicato, often take the bass or the top, leaving the winds the sustained inner parts. When the winds have three parts with no bass, make them an independent whole so open fourths and fifths are avoided; when the bass is supplied by others, give the middle parts a moderately full tone with seconds, sevenths, thirds or sixths. Study full scores to learn the rest.",
+  "whenToUse": "Scoring sustained woodwind harmony, especially as an accompaniment.",
+  "howToApply": [
+    "Treat larger chords as four-part harmony plus octave doubling.",
+    "Keep spacing close; use wide spacing only at piano.",
+    "Mix the doubled colours and put the weak instruments inside, not outside.",
+    "Double a part briefly in unison if the voice-leading needs it.",
+    "Share the bass and top parts with strings; give the winds the sustained inner parts."
+  ],
+  "impact": "Full, even woodwind harmony that blends with the other groups.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.woodwind-harmony-layouts",
+    "orchestration.chord-spacing"
+  ],
+  "tags": [
+    "woodwind harmony",
+    "harmonic basis",
+    "close spacing winds",
+    "mixed timbres"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter III, \"Harmony\", \"Wood-wind harmony\": \"Harmony in several parts\", \"Duplication of timbres\", \"Remarks\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for large chords, mixed colour, close spacing and the roles in the harmonic basis.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

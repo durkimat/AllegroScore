@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.timpani",
+  "version": 1,
+  "name": "Writing for the timpani",
+  "category": "orchestration",
+  "summary": "Timpani are the most important percussion: use two to four tuned to the harmony, allow time to retune, and use rolls for smooth crescendos and diminuendos.",
+  "description": "Timpani were once a pair tuned to tonic and dominant, but from the mid-19th century three or four drums became usual, either throughout or in part of a work. Chromatic pedal drums are rare, but three screw drums are common, and a good player with three drums can retune at least one during a rest of some length. The compass depends on the size of the smallest drum; the classical limits were about F-C for the big drum and B-flat-F for the small one, and the author advises choosing the actual range of three or four drums. Timpani play every dynamic from thunder to the faintest pianissimo, and in a roll they can make the most gradual crescendo and diminuendo, sforzando-piano and morendo. A cloth on the skin gives a muffled sound (coperti). The black-note (untunable) positions of the range are dry and without resonance and should be used only when doubled by woodwind.",
+  "whenToUse": "For rhythmic support, tuned bass notes, rolls under crescendos and dramatic punctuation.",
+  "howToApply": [
+    "Write for two to four drums and tune them to the important notes of the harmony.",
+    "Give the player a rest long enough to retune.",
+    "Use rolls for crescendo and diminuendo effects.",
+    "Ask for coperti for a muffled sound.",
+    "Double the dry, untuned-sounding notes with woodwinds."
+  ],
+  "impact": "A tuned bass that adds weight and drama without muddying the harmony.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.tuned-percussion-and-keyboards",
+    "orchestration.unpitched-percussion"
+  ],
+  "tags": [
+    "timpani",
+    "kettle drums",
+    "drum roll",
+    "tuned percussion"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"D. Percussion instruments of determinate sounds: kettle-drums\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the number of drums, retuning, dynamic range and muffling.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

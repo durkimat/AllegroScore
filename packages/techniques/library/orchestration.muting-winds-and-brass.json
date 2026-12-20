@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.muting-winds-and-brass",
+  "version": 1,
+  "name": "Mutes and stopped notes in winds and brass",
+  "category": "orchestration",
+  "summary": "Mutes deaden woodwind and brass and make brass sound far away; stopped horn notes and muted trumpet are similar, and muted brass approaches the oboe and English horn.",
+  "description": "Muting woodwinds means putting a pad or cloth in the bell. It deadens oboes, English horns and bassoons so far that they can play the very softest pianissimo, but it is unnecessary for clarinets (they can already play very softly) and does nothing for flutes; the lowest bassoon notes are impossible when muted, and mutes do nothing in the extreme high register. For brass, mutes apply to all instruments, though tubas rarely have them, while hand-stopped notes work only on trumpets, cornets and horns. Stopped and muted notes are alike in quality; on the trumpet a mute gives a better tone than stopping. On the horn single stopped notes are used in short phrases and mutes in long ones. Either way the tone is deadened: wild and crackling when loud, tender and dull when soft, the silvery tone lost and a colour approaching the oboe and English horn gained. Muted brass produces an effect of distance. Mark the change with 'con sordino' and 'senza sordini'.",
+  "whenToUse": "To get a veiled, distant or very quiet colour from winds and brass.",
+  "howToApply": [
+    "Use mutes on oboes, English horn and bassoon for extreme pianissimo; do not bother muting clarinets.",
+    "Use stopped notes on horns for short phrases and mutes for longer ones.",
+    "Use muted brass to suggest distance or as an echo.",
+    "Avoid low bassoon notes and the very high register when muted.",
+    "Mark con sordino and senza sordini clearly."
+  ],
+  "impact": "Distance, hush or a darker, oboe-like colour from the brass.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.echo-and-imitation",
+    "orchestration.brass-technique-and-balance"
+  ],
+  "tags": [
+    "wind mutes",
+    "stopped horn",
+    "muted trumpet",
+    "con sordino"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"B. Wind instruments: wood-wind and brass\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the effects and limits of woodwind mutes, brass mutes and stopped notes.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

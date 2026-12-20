@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.brass-technique-and-balance",
+  "version": 1,
+  "name": "Brass balance, dynamics and technique",
+  "category": "orchestration",
+  "summary": "One trumpet, trombone or tuba equals about two horns when loud, so mark horns a dynamic stronger; brass swells beautifully and brightens as it rises.",
+  "description": "Trumpets, trombones and tubas are about equal in strength, cornets a little less, and horns in forte are about half as strong, though in piano all brass is of similar weight. To balance, mark the horns one dynamic degree stronger than the other brass (horns p when trumpets and trombones are pp), and in forte use two horns to one trumpet or trombone. Brass instruments are so similar in range and timbre that register matters less than for woodwinds; the sound brightens as it rises and darkens as it falls; soft it is sweet, loud it is hard and crackling. Brass swells superbly from pianissimo to fortissimo, and the sforzando followed by piano is excellent. Brass are less flexible than woodwinds and less suited to expressive playing, though the middle registers can be expressive; the small trumpet and tuba are not expressive. Single tonguing for rapid repeated notes works on all, double tonguing only on instruments with small mouthpieces (trumpets and cornets), which also manage rapid tremolo. Brass players need to breathe like woodwind players.",
+  "whenToUse": "When balancing brass against itself, or planning brass dynamics and fast figures.",
+  "howToApply": [
+    "Mark horns one dynamic higher than trumpets and trombones for equal sound.",
+    "Use two horns per trumpet or trombone in loud tutti brass.",
+    "Plan swells and sforzando-piano gestures to show off the brass.",
+    "Use double tonguing and tremolo only on trumpets and cornets.",
+    "Give brass players rests to breathe."
+  ],
+  "impact": "A brass section that sounds balanced and shapes dynamics well.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.brass-instruments",
+    "orchestration.group-balance-and-resonance"
+  ],
+  "tags": [
+    "brass balance",
+    "horn dynamics",
+    "brass swell",
+    "double tonguing"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"B. Wind instruments: brass\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the strength ratios, dynamic marking advice and tonguing remarks.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

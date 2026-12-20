@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.parallel-thirds-and-sixths",
+  "version": 1,
+  "name": "Melody in parallel thirds and sixths",
+  "category": "orchestration",
+  "summary": "Use two instruments of the same colour for thirds, mixed colours for sixths, and keep the natural order of register so the upper part really sounds above the lower.",
+  "description": "For strings, thirds are best with the same tone quality in both parts; first and second violins make good thirds despite the unequal numbers, and the same holds for violas and cellos, but sixths can use different colours. For woodwinds, thirds and sixths need either two instruments of the same colour (two flutes, oboes, clarinets or bassoons) or different instruments in the normal register order (flutes above oboes above clarinets above bassoons). Inverting that order gives a strained, forced sound. For thirds, pairs of the same instrument give the most even tone; for sixths, different instruments are more suitable, though both work, and mixed thirds, fifths and sixths are possible. When doubling the parts, combine flute and oboe, or flute and clarinet, in both parts; triple them with flute, oboe and clarinet in each part. Thirds and sixths together can use the plain order (flute / oboe / clarinet / bassoon), or doubling combinations such as oboe plus flute above, flute plus clarinet in the middle, oboe plus clarinet below. Breaking the register order is allowed for special effect, for example cellos above and violins on the G string below in sixths for an unusual colour.",
+  "whenToUse": "Writing a tune in two parallel parts for strings or winds.",
+  "howToApply": [
+    "For thirds, take two instruments of the same kind.",
+    "For sixths, use two different instruments in normal register order.",
+    "Keep flute over oboe over clarinet over bassoon.",
+    "Double each part with another colour for fuller sound.",
+    "Break the order only to get a deliberate odd colour."
+  ],
+  "impact": "Parallel lines that are even in tone and well balanced.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.woodwind-unison-combinations",
+    "orchestration.string-octave-doubling"
+  ],
+  "tags": [
+    "thirds",
+    "sixths",
+    "parallel melody",
+    "two-part melody"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter II, \"Melody\", \"Melody in thirds and sixths\" (strings and wood-wind). Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the pairing rules and the register-order caution.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

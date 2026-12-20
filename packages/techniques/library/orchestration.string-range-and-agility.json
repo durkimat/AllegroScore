@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.string-range-and-agility",
+  "version": 1,
+  "name": "Range, agility and character of the strings",
+  "category": "orchestration",
+  "summary": "Strings play almost anything, but keep the extreme high notes short or tremolo, give fast chromatic runs to the winds, and use the character of each string on purpose.",
+  "description": "The violin is the most active and flexible string instrument, then the viola, cello and double bass. Notes above the practical limit should be rare and used only when long, in tremolo, in slow flowing melody, in passages of repeated notes or in not-too-quick scales, never with skips. Long fast chromatic figures are difficult and sound muddy on strings; give them to the woodwinds. A high note on one of the three lower strings of a violin, viola or cello should not go beyond about the fourth position. Each string has its own colour: the top violin string is brilliant, the viola's top string biting and a little nasal, the cello's top string bright with a chest voice; the middle strings are sweeter and weaker, and the covered lowest strings rather harsh. The double bass seldom plays independently, usually doubling the cellos or bassoons or sitting on pedal notes. Beyond the range of the human voice the strings lose some warmth and expression, and open strings are clearer and louder but less expressive than stopped ones. Compared with the voice: violin = soprano and alto and above, viola = alto and tenor, cello = tenor and bass, double bass = bass and below.",
+  "whenToUse": "When writing string lines, especially at the edges of their range or at speed.",
+  "howToApply": [
+    "Check each part against the practical range, and keep notes above it long, soft or in tremolo.",
+    "Give long chromatic runs to winds, not strings.",
+    "Choose the string for its colour when a particular colour is wanted (the brilliant top string, the sweeter middle strings).",
+    "Remember the double bass mostly doubles the cellos at the octave, and plan its role accordingly.",
+    "Use stopped strings where expression matters more than ring."
+  ],
+  "impact": "String writing that is playable and sounds fluent, expressive and clear.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.string-special-colours",
+    "orchestration.string-section-balance"
+  ],
+  "tags": [
+    "string range",
+    "violin register",
+    "fast chromatic passage",
+    "string timbre"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"A. Stringed instruments\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the range cautions, fast chromatic advice, string colours and voice comparisons.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

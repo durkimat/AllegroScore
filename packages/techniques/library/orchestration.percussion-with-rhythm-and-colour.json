@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.percussion-with-rhythm-and-colour",
+  "version": 1,
+  "name": "Using percussion with rhythm and colour",
+  "category": "orchestration",
+  "summary": "Whenever part of the orchestra plays a rhythm, add percussion on the strong beats and accents; triangles go with high harmony, big drum and gong with low; a loud percussion roll can overpower any tutti.",
+  "description": "Whenever part of the orchestra plays a rhythmic figure, percussion should usually be used with it. A small, playful rhythm suits triangle, tambourine, castanets and side drum; a vigorous, straightforward rhythm suits bass drum, cymbals and gong. The strokes usually fall on strong beats, highly accented syncopations or disconnected sforzandi. Triangle, side drum and tambourine can play varied rhythmic figures, and percussion can also stand alone. The groups that combine best in colour with percussion are brass and woodwind: triangle, side drum and tambourine go with harmony in the upper register, cymbals, bass drum and gong with harmony in the lower. Common combinations: triangle or tambourine tremolo with woodwind and violin trills; side-drum tremolo, or cymbals struck with sticks, with sustained trumpet and horn chords; bass drum or gong tremolo with trombone chords or low sustained cello and bass notes. The bass drum, cymbals, gong and a fortissimo side-drum tremolo can overpower an orchestral tutti.",
+  "whenToUse": "Adding rhythmic colour or punch to a passage.",
+  "howToApply": [
+    "Give percussion the strong beats, accents and sforzandi of the rhythm.",
+    "Choose light instruments for playful rhythms and heavy ones for vigorous rhythms.",
+    "Pair triangle, side drum and tambourine with high harmony; bass drum, cymbals and gong with low.",
+    "Combine side-drum tremolo or cymbals with sustained brass chords.",
+    "Watch the level: a fortissimo roll can cover the orchestra."
+  ],
+  "impact": "Rhythm that is backed with colour and impact.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.unpitched-percussion",
+    "orchestration.timpani"
+  ],
+  "tags": [
+    "percussion rhythm",
+    "cymbals and brass",
+    "tambourine trills",
+    "bass drum"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Use of percussion instruments for rhythm and colour\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the matching of rhythms and registers, the combinations and the warning about volume.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

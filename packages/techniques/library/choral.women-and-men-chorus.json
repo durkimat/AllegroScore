@@ -1,0 +1,58 @@
+{
+  "id": "choral.women-and-men-chorus",
+  "version": 1,
+  "name": "Men's and women's choruses on their own",
+  "category": "orchestration",
+  "summary": "Three-part single-sex choruses divide one part in two, in close harmony; a women's chorus keeps the real bass out, harmony in the three upper parts, and the middle part is strengthened for balance.",
+  "description": "A three-part chorus of women divides as soprano I, soprano II and alto, or soprano, alto I and alto II; the same for men. The choice depends on which voice leads or where the group sits. In three-part harmony with the melody in the middle, double the middle part (for example Sopr. I with Sopr. II plus Alto I, and Alto II). If the tune is on top, the harmony can be open or close. In four-part writing for one sex, close harmony is better, or the top is too high and the bottom too low. In a purely chordal single-sex chorus, close writing keeps the chords balanced, three-part chords being more common than four, sometimes only two parts. A fugato for three parts gives the subject to two parts and the counter-subject to one. A women's chorus normally avoids the true bass when low, so as not to form octaves with it; harmony goes in the upper three parts with the lowest as a bass line. Chorus masters should not give the top part to the firsts and the two lower parts to the seconds, because the middle parts are then weak.",
+  "whenToUse": "When writing for only women or only men, or when giving a single-sex group a part in a mixed work.",
+  "howToApply": [
+    "Choose the division by which line leads.",
+    "Double the middle voice when the tune is there.",
+    "Use close harmony in all-male or all-female choruses.",
+    "Keep a women's chorus off the real low bass.",
+    "Strengthen the middle parts; do not just reinforce the top."
+  ],
+  "impact": "Single-sex choral writing that is balanced and easy to sing.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.divisi-and-doubling",
+    "choral.register-and-colour"
+  ],
+  "tags": [
+    "women's choir",
+    "men's choir",
+    "three-part women's chorus"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Chorus\": \"B. Men's chorus and women's chorus\"; closing observations. Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the three- and four-part divisions, bass avoidance and middle-part balance.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

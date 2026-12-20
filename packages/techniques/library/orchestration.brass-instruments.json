@@ -1,0 +1,60 @@
+{
+  "id": "orchestration.brass-instruments",
+  "version": 1,
+  "name": "Trumpet, horn, trombone and tuba: character and use",
+  "category": "orchestration",
+  "summary": "Each brass instrument has its own colour: bright trumpet, soft poetic horn that links brass and winds, dark-to-triumphant trombone, and thick tuba that doubles the bass an octave down.",
+  "description": "The trumpet is clear and penetrating, rousing when loud, full and silvery in its high soft notes and troubled in its low ones. An alto trumpet in F, in the author's own design, gives a fuller, finer sound in the low register and makes two trumpets plus an alto trumpet smoother than three trumpets; a small trumpet in E-flat or D reaches very high notes without difficulty. Cornets are like trumpets but softer and weaker. The horn is soft, poetical and full of beauty, dark and brilliant in the low register and round and full in the upper; its middle notes resemble the bassoon, so it links brass and woodwind, though it is not nimble. The trombone is dark and threatening low and brilliant and triumphant high, full but somewhat heavy at piano and powerful at forte; slide trombones are nobler and more even than valve trombones, and are rarely asked for quick passages. The tuba is thick and rough, less characteristic than the trombone but valuable for the strength and beauty of its low notes and, like the double bass and double bassoon, excellent for doubling the bass of its group an octave lower; it is fairly flexible thanks to valves.",
+  "whenToUse": "When choosing brass for a fanfare, a chorale, a bass line or a soft background.",
+  "howToApply": [
+    "Pick trumpets for clarity and fanfare, horns for warmth and as a bridge to the woodwinds, trombones for solemn or triumphant weight, and tuba for the bass.",
+    "Double the brass bass an octave lower with the tuba.",
+    "Avoid asking trombones for fast figures.",
+    "Consider an alto trumpet or a small trumpet for awkward low or very high trumpet parts.",
+    "Use horns to join brass and woodwind textures."
+  ],
+  "impact": "Brass parts that use each instrument's strongest qualities.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.brass-technique-and-balance",
+    "orchestration.blending-groups"
+  ],
+  "tags": [
+    "trumpet",
+    "horn",
+    "trombone",
+    "tuba",
+    "brass colour"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"B. Wind instruments: brass\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the character of each brass instrument and the tuba's doubling role.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

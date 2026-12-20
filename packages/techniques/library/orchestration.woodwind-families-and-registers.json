@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.woodwind-families-and-registers",
+  "version": 1,
+  "name": "The woodwind families and their registers",
+  "category": "orchestration",
+  "summary": "Flutes and clarinets are bright and chest-voiced, oboes and bassoons nasal and dark; each instrument has registers whose colour changes sharply when you jump between them.",
+  "description": "Flutes, oboes, clarinets and bassoons are roughly equal in power. They fall into two kinds of colour: oboes and bassoons (with the English horn and double bassoon) are nasal and dark, flutes and clarinets (with piccolo, bass flute, small and bass clarinet) bright with a chest voice. The lower oboe and bassoon are thick and rough though still nasal, their very high notes shrill, hard and dry; flutes and clarinets pick up something nasal and dark in the low compass and become piercing at the top. Each instrument has about four registers (low, middle, high, very high), which blend at the edges but jump audibly in power and colour if the line leaps across. Each instrument also has a range of greatest expression, in which it can make every degree of loud, soft, swell and fade; outside it the instrument gives more colour than expression. Piccolo and double bassoon, at the extremes, have no such range and are coloured but not expressive. The number of winds can be chosen in pairs, threes or fours; the first players of each family should not be asked to change instruments.",
+  "whenToUse": "When choosing which woodwind should play a line, and in what register.",
+  "howToApply": [
+    "Decide whether the line wants a bright, chest-voice colour (flute, clarinet) or a nasal, darker one (oboe, bassoon).",
+    "Place the line in the instrument's range of greatest expression when it must be expressive.",
+    "Be aware of the register jump when the line leaps between low, middle and high parts of one instrument.",
+    "Use piccolo and double bassoon for colour rather than for expressive lines.",
+    "Keep first players on their main instruments; give special instruments (piccolo, English horn, bass clarinet) to the second and third players."
+  ],
+  "impact": "Woodwind lines that sit where each instrument is most expressive and have the colour you intended.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.woodwind-technique",
+    "orchestration.woodwind-character"
+  ],
+  "tags": [
+    "woodwind colour",
+    "woodwind register",
+    "scope of greatest expression",
+    "flute oboe clarinet bassoon"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"B. Wind instruments: wood-wind\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the two colour classes, registers, scope of greatest expression and player assignments.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

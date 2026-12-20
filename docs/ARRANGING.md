@@ -43,7 +43,7 @@ Limits: no key change (move the key by hand if the singers need it), the harmoni
 
 ## Not done yet (in order of what I would do next)
 
-1. More orchestration entries from other sources (the twelve written so far, `orchestration.*`, all come from one treatise: Rimsky-Korsakov's *Principles of Orchestration*, 1912, public domain; what it says about melody in brass and winds, percussion and the individual instruments is not covered yet, and nothing from a modern text).
+1. A modern orchestration source (the 82 entries written so far, in `orchestration.*` and `choral.*`, all come from one treatise: Rimsky-Korsakov's *Principles of Orchestration*, 1912, public domain, every chapter and the preface; it describes a late-Romantic Russian orchestra, the entries have no notated examples because I read the text only, and nothing comes from a modern text).
 2. Pad refinements: rhythmic backing syllables ("doo-wap"), call-and-answer between voices, and a choice of pad voicing (open or close).
 
 ## Honest limits

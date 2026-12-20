@@ -1,0 +1,57 @@
+{
+  "id": "choral.chorus-writing-methods",
+  "version": 1,
+  "name": "Ways of writing for a chorus",
+  "category": "orchestration",
+  "summary": "Use chords, separate entries, unison and octaves, a repeated note or chord, one leading melody, short shouts to the whole or part of the chorus, or pure chords with the tune in the orchestra; also split the chorus into groups.",
+  "description": "The book lists many ways to handle an operatic chorus: the basic harmonic-polyphonic texture; separate entries of declaimed phrases; unison or octaves; a part repeating a note or the whole chorus repeating a chord; one melodic part (usually the top) over harmony; isolated cries given to everyone or to a section; and a purely chordal chorus with the melody given to the orchestra. Beyond that, divide the chorus into groups: most naturally men and women, less often altos, tenors and basses or sopranos, altos and tenors; and split each part into twos and threes. Men's and women's choruses can alternate with each other or with the full chorus.",
+  "whenToUse": "When planning how the choir behaves across a section.",
+  "howToApply": [
+    "Pick one of the textures listed for each section.",
+    "Alternate groups (men, women, full) for variety.",
+    "Subdivide parts when more voices or more parts are needed.",
+    "Give the tune to the orchestra when the chorus is chordal."
+  ],
+  "impact": "A choir part with variety and clear purpose.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.homophonic-chorale-texture",
+    "choral.divisi-and-doubling"
+  ],
+  "tags": [
+    "choral texture",
+    "types of choral writing",
+    "alternating men and women"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Chorus\": \"Range and register\" (the list of choral methods) and \"Mixed chorus\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the catalogue of choral methods and the idea of splitting into groups.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

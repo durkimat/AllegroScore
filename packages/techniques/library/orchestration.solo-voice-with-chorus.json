@@ -1,0 +1,57 @@
+{
+  "id": "orchestration.solo-voice-with-chorus",
+  "version": 1,
+  "name": "A soloist against a choir",
+  "category": "orchestration",
+  "summary": "Contrast of timbre keeps a soloist clear (a woman against men, a man against women); with same-timbre voices put the soloist higher and full voice against a quiet chorus, and orchestrate for the soloist.",
+  "description": "A woman soloist stands out against a men's chorus and a man against a women's chorus because the colours differ. A soloist against a mixed chorus, or a chorus of the same type, is harder. In such cases the soloist should sing higher than the chorus, at full voice, while the chorus stays quiet. On stage the soloist should stand nearer the audience and the chorus further back. Orchestrate for the soloist, not the chorus. When the chorus is out of sight, the soloist is always clearly audible.",
+  "whenToUse": "When a solo line sits on top of a choir texture.",
+  "howToApply": [
+    "Choose a soloist whose colour differs from the chorus where you can.",
+    "Otherwise write the soloist above the chorus.",
+    "Mark the soloist loud and the chorus soft.",
+    "Orchestrate to the soloist's needs.",
+    "Put the chorus at a distance if you want the soloist to dominate."
+  ],
+  "impact": "A soloist who is heard clearly over a chorus without extra volume.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.accompaniment-and-the-words",
+    "choral.register-and-colour"
+  ],
+  "tags": [
+    "soloist and choir",
+    "women's solo against men's choir"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter V, \"Combination of the human voice with orchestra\", \"Solo voice with chorus\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the timbre contrast rule and the placement and dynamic advice.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

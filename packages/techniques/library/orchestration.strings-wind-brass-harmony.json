@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.strings-wind-brass-harmony",
+  "version": 1,
+  "name": "Chords for strings with winds and brass",
+  "category": "orchestration",
+  "summary": "Strings and winds blend naturally in sustained or tremolo chords; strings and brass seldom do, except for tremolo with sustained brass, short sforzando chords, or horns on divided violas and cellos; all three give a full, firm tone.",
+  "description": "Strings and woodwind are often combined by comparison of timbres, either in long notes or in string tremolo; besides doubling the quartet fully or partly, the most natural arrangement is flute or oboe (clarinet) with divided violins, clarinet or bassoon with cellos and violas divided. Because strings and brass have no affinity in tone, they are rarely set in juxtaposition, crossing or enclosure; exceptions are tremolo strings with sustained brass chords, short sforzando disconnected string chords with brass, and the splendid combination of horns with divided violas or cellos. Strings, winds and brass set side by side give a full, round and firm tone. Balance and correct distribution matter most for long sustained chords or rhythmic designs; for short disconnected chords resonance counts less but should not be neglected. The author's final advice is to study full scores with care to learn distribution and doubling.",
+  "whenToUse": "Planning chords across all three groups.",
+  "howToApply": [
+    "Pair flute or oboe with divided violins, and clarinet or bassoon with divided cellos or violas, for blended sustained harmony.",
+    "Keep strings and brass in separate layers unless tremolo strings sit under sustained brass.",
+    "Use horns doubling divided violas or cellos for a rich colour.",
+    "Set the three groups side by side for a full, round sound.",
+    "Spend more care on sustained chords than on short ones."
+  ],
+  "impact": "Chords that sound full, round and firm across the orchestra.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.wind-and-brass-harmony",
+    "orchestration.blending-groups"
+  ],
+  "tags": [
+    "string and wind chords",
+    "full orchestra chord",
+    "tremolo strings with brass",
+    "horns with violas"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter III, \"Harmony\", \"Harmony in combined groups\": \"B. Combination of strings and wind\"; \"C. Combination of the three groups\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the string-wind and string-brass chord pairings and the full-orchestra chord.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

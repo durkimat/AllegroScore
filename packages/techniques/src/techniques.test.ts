@@ -93,7 +93,7 @@ describe('retrieval', () => {
     expect(selectTechniques(LIBRARY, { text: 'smooth the melody, the leap is awkward' })[0]!.technique.id).toBe('melody.stepwise-contour');
   });
   it('returns nothing for an unrelated request, honours limits, categories and drafts', () => {
-    expect(selectTechniques(LIBRARY, { text: 'xylophone quokka' })).toEqual([]);
+    expect(selectTechniques(LIBRARY, { text: 'zeppelin quokka' })).toEqual([]);
     expect(selectTechniques(LIBRARY, { text: 'melody', category: 'melody' }, 2)).toHaveLength(2);
     const harmonyOnly = selectTechniques(LIBRARY, { text: 'cadence', category: 'harmony' }, 10);
     expect(harmonyOnly.length).toBeGreaterThan(0);

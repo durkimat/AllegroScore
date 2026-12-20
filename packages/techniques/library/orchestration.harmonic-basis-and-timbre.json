@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.harmonic-basis-and-timbre",
+  "version": 1,
+  "name": "Colour as a harmonic force: tolerating non-chord notes",
+  "category": "orchestration",
+  "summary": "Strongly different colours between melody and its harmonic basis make non-chord notes less harsh; the more alike the timbres, the more the clash is heard, so keep the basis an octave away and softer.",
+  "description": "A melody with passing notes, appoggiaturas and other notes foreign to the harmony cannot be put against a basis reduced to the essential notes without clashes; shifting the upper part an octave lower reduces the clash, and the quicker the passage the less harsh. No fixed rule fits the allowed length of such notes. The more different the colour of the harmonic basis from the melody, the less discordant the foreign notes sound. The best contrast is between the human voice and the orchestra, then between strings, woodwind, plucked strings and percussion; wood versus brass differs less, so there the basis normally stays an octave away from the melody and weaker in dynamics. The harmonic basis can be ornamental, moving independently of the melody, and very different chords can float over a simple stationary basis such as a tonic or diminished seventh. Alternation of harmony between two figures, or augmentation and diminution at the same time, becomes comprehensible when the fundamental sustained harmony is different. The author warns that relying only on difference of timbre can lead to painful discords, and that the idea that what is good separately must be good together is false.",
+  "whenToUse": "When a melody and its accompaniment clash and colour contrast is being used to excuse it.",
+  "howToApply": [
+    "Use a strongly different colour for the basis than for the melody (voice with orchestra, strings with winds).",
+    "Keep the basis an octave away and softer when the colours are close (wood and brass).",
+    "Use a simple stationary harmony under free-flowing melodic figures.",
+    "Do not rely on colour alone to justify real clashes."
+  ],
+  "impact": "Layered lines that clash less because their colours keep them apart.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "advanced",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.melody-and-harmony-colours",
+    "orchestration.accompanying-a-solo-voice"
+  ],
+  "tags": [
+    "harmonic basis",
+    "non-chord notes",
+    "polytonal layers",
+    "timbre contrast"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Tone quality as a harmonic force. Harmonic basis\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for how timbre difference affects the tolerance for non-chord notes.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.woodwind-harmony-principles",
+  "version": 1,
+  "name": "Four principles for woodwind chords",
+  "category": "orchestration",
+  "summary": "Keep the instruments of a chord treated alike (all doubled or none), in normal register order, in matching registers, with concords and not discords on same-colour instruments.",
+  "description": "A harmonic texture, plain chords or ornamental designs, must have an evenly distributed resonance. Four principles help. First, the instruments forming the chords must be used the same way throughout a passage, doubled or not, except where one part is meant to stand out. Second, follow the normal order of register (flutes top, then oboes, clarinets, bassoons) except when deliberately crossing or enclosing parts. Third, make corresponding or adjacent registers coincide, except for colour effects; otherwise the second flute is too weak and the oboes too piercing. Fourth, give concords (octaves, thirds, sixths) rather than discords (fifths, fourths, seconds, sevenths) to instruments of the same colour, except to stress a discord; this is especially important for the oboe with its penetrating tone.",
+  "whenToUse": "Voicing chords for woodwind groups.",
+  "howToApply": [
+    "Decide whether each chord part is doubled or not and keep it consistent through the passage.",
+    "Keep flutes above oboes above clarinets above bassoons unless crossing on purpose.",
+    "Match registers so no instrument is too weak or too piercing in its note.",
+    "Give thirds and sixths, not seconds or sevenths, to two oboes (or other like pairs)."
+  ],
+  "impact": "Woodwind chords that sound even and blended.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.woodwind-harmony-layouts",
+    "orchestration.woodwind-harmony-several-parts"
+  ],
+  "tags": [
+    "woodwind chords",
+    "wind harmony",
+    "even resonance",
+    "oboe discords"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter III, \"Harmony\", \"Wood-wind harmony\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the four principles of woodwind chord writing.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

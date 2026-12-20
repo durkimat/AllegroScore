@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.simple-versus-compound-timbres",
+  "version": 1,
+  "name": "Simple versus compound colours",
+  "category": "orchestration",
+  "summary": "Strings tire the ear least and add lustre to winds; winds, plucked strings and percussion tire quickly, and compound combinations wear away character, so vary and keep colours pure.",
+  "description": "The groups of sustaining instruments carry melody, harmony and rhythm; plucked strings and keyed percussion are chiefly for ornament and colour; unpitched percussion is rhythm only. In order of expressive capacity and of how long the ear can bear them the groups run: strings, woodwind, brass, plucked strings, pitched percussion, unpitched percussion. Strings can be listened to almost endlessly, and adding a string group adds lustre to a wind passage; wind quality soon becomes tiring, and the same is true of plucked strings and all percussion, which should be used at reasonable intervals. Constantly using compound timbres, in pairs or threes, wears away the characteristic tone and yields a dull, neutral sound, while simple, elementary combinations give far more variety.",
+  "whenToUse": "When an orchestral texture feels grey or tiring.",
+  "howToApply": [
+    "Alternate groups rather than using all of them together.",
+    "Use pure, single-family colours often, with compound blends for particular moments.",
+    "Add a string group to winds when they need lustre.",
+    "Keep winds, plucked strings and percussion in reasonable doses."
+  ],
+  "impact": "A fresher, more varied orchestral sound.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.economy-of-colour",
+    "orchestration.blending-groups"
+  ],
+  "tags": [
+    "pure colour",
+    "compound timbre",
+    "orchestral variety",
+    "tiring wind sound"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", closing remarks. Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the ordering of the groups by expressiveness and the warning against constant compound timbres.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

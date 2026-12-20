@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.emphasising-notes-and-chords",
+  "version": 1,
+  "name": "Emphasising a note or chord",
+  "category": "orchestration",
+  "summary": "Besides dynamics, stress a note by adding string chords (each player one note), short woodwind notes, or a chain of small grace notes gliding up to it, never leading into a three- or four-note string chord.",
+  "description": "To stress a certain note or chord, apart from hairpins and sforzando, chords of two, three or four notes can be inserted into the melodic progression by the string quartet, each instrument playing one note. Short woodwind notes can be added, or a chain of three or four grace notes in the form of a scale, in strings or woodwinds. These unstressed notes (written small) form a kind of upward glide, which is more usual than the downward one, and are normally slurred to the main note. In the strings they should not lead up to a chord of three or four notes, because the bow cannot do it comfortably.",
+  "whenToUse": "When a melodic peak or a harmonic arrival needs more weight.",
+  "howToApply": [
+    "Add a chord spread across the string sections on the stressed note.",
+    "Add short woodwind notes on the stressed beat.",
+    "Lead into the note with three or four small grace notes sliding upward.",
+    "Do not lead into a three- or four-note string chord with grace notes."
+  ],
+  "impact": "Clear accents at the important points of a phrase.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.sforzando-piano-chords",
+    "orchestration.string-chords-short"
+  ],
+  "tags": [
+    "accent",
+    "stress a note",
+    "grace note glide",
+    "emphasis"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Method of emphasising certain notes and chords\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the string chords, woodwind notes and glide of small notes.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

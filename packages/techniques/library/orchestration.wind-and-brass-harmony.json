@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.wind-and-brass-harmony",
+  "version": 1,
+  "name": "Chords for wind and brass together",
+  "category": "orchestration",
+  "summary": "Put the same chord in woodwind beside the brass for a magnificent, unified tone; use horns with bassoons, stopped horns with oboes, and give stationary notes to brass and moving ones to winds.",
+  "description": "Wind and brass can be combined by placing a chord in one colour beside the same chord in another (juxtaposition), or by overlaying, crossing or enclosure. In unison the woodwinds reinforce the brass, soften it and reduce its character: two trumpets with two flutes, oboes or clarinets; three trumpets with three; two or three horns with bassoons or clarinets; rarely three trombones with bassoons or clarinets. A full-brass chord doubled by the same chord in full woodwinds (in pairs) gives a magnificent uniform tone. Stopped or muted trumpets and horns resemble the oboe and English horn and make a magnificent tone together; stopped middle notes in the horns with deep clarinet notes make a beautiful dark tone, which loses character if bassoons replace clarinets. Bassoon and horn best bridge the groups: two bassoons and two horns in four parts, especially soft, give a finely balanced sound like a horn quartet but more transparent; at forte horns overwhelm bassoons, so use four horns, and in the soft case cross parts, giving concords to horns and discords to bassoons. Bassoons may be placed inside the horns but not the reverse. The same insetting works for sustained trumpet octaves; soft thirds in the low flutes, sometimes with clarinets, between trumpet octaves are beautifully mysterious. In a chain of chords give the stationary parts to the brass and the moving parts to the woodwind. Clarinets rarely sit inside the horns, but in the upper register four soft horns can be completed with clarinets, oboes or flutes, with the bassoon doubling the bass an octave below. At forte, horns are stronger than winds, so double the upper parts or mark the winds one degree louder. With trumpets and trombones in the chord, put flutes, oboes and clarinets in the harmonic part above the trumpets. In a quick succession of chords, correct part-leading outranks balance, and the octaves among the parts reinforce one another.",
+  "whenToUse": "Scoring chords for the full wind and brass sections.",
+  "howToApply": [
+    "Double brass chords with matching woodwinds to soften and unify.",
+    "Use bassoons and horns as the bridge between groups, giving horns concords and bassoons discords when crossing.",
+    "Use stopped horns or muted trumpets with oboes or English horn for a muted colour.",
+    "Give the brass the sustained notes and the woodwinds the moving ones.",
+    "At forte, double the winds or mark them one degree louder than the brass."
+  ],
+  "impact": "A blended brass-and-wind chord with a clear and well-balanced sound.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.brass-harmony-larger-chords",
+    "orchestration.strings-wind-brass-harmony"
+  ],
+  "tags": [
+    "wind and brass chords",
+    "stopped horns oboe",
+    "horns and bassoons",
+    "juxtaposed chords"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter III, \"Harmony\", \"Harmony in combined groups\": \"A. Combination of wind and brass\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the doubling combinations, crossing rules and balance remarks.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

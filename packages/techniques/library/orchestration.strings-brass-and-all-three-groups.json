@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.strings-brass-and-all-three-groups",
+  "version": 1,
+  "name": "Strings with brass, and all three groups in unison",
+  "category": "orchestration",
+  "summary": "Strings and brass never blend perfectly and are heard apart; with woodwinds added all three blend into a full, even tone whose dominant group depends on numbers.",
+  "description": "Brass and strings in unison cannot blend as perfectly as strings and woodwind; each remains audible separately. The best pairings are by register: violin with trumpet, viola with horn, cellos and basses with trombones and tuba for heavy, massive effects. Horns and cellos blend especially well, giving a soft, beautifully blended tone. Combining all three groups in unison is more common, because the woodwind makes the whole fuller and more evenly blended. Which group predominates depends on the number of instruments. Natural combinations: violins with oboe (flute, clarinet) and trumpet; violas or cellos with clarinet (English horn) and horn; cellos and basses with two bassoons, three trombones and tuba. They are used for preference in loud passages or for a heavy piano effect.",
+  "whenToUse": "When a tune needs the weight of all the orchestral groups, or a blend of strings and brass.",
+  "howToApply": [
+    "Pair instruments of the nearest register across groups.",
+    "Use horn and cello for a soft, blended sound.",
+    "Add woodwinds to strings and brass to blend them.",
+    "Reserve the full three-group unison for loud passages or heavy soft ones.",
+    "Mind the numbers: the larger group wins."
+  ],
+  "impact": "A weighty, blended tune across the orchestra.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.blending-groups",
+    "orchestration.winds-with-brass"
+  ],
+  "tags": [
+    "strings and brass",
+    "three groups unison",
+    "tutti melody",
+    "horn and cello"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter II, \"Melody\", \"D. Combination of strings and brass\"; \"E. Combination of the three groups\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the string-brass blend and three-group unison pairings.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

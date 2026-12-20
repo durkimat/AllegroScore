@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.pizzicato",
+  "version": 1,
+  "name": "Writing pizzicato strings",
+  "category": "orchestration",
+  "summary": "Plucked strings are a colour, not a melody engine: they are slower than bowed notes, slowest on the big strings, and best in chords without open strings.",
+  "description": "Plucked strings, played alone or with the harp, form their own group with a quality of its own. They can be loud or soft, but the range of expression is small, so they are chiefly colour. Open strings are resonant and heavy, stopped strings shorter and duller, and very high positions dry. Pizzicato can be used on single notes or on double notes and chords. The fingers are less agile than the bow, so pizzicato passages can never be as fast as arco ones, and the heavier the string the slower it can go: double basses are much slower than violins. In pizzicato chords avoid open strings, which are brighter than the covered ones; four-note chords give more freedom and vigour since there is less risk of touching the wrong string. Natural harmonics played pizzicato are charming but weak, and work best on the cello. A group of strings plucked, with harp, makes a very friendly background for a voice.",
+  "whenToUse": "For light accompaniment, rhythmic punctuation and effects in which strings need a lighter, shorter sound.",
+  "howToApply": [
+    "Keep the speed modest, and slower still for cellos and basses.",
+    "Use pizzicato chords on closed voicings without open strings if even tone matters.",
+    "Use four-note chords for strong, secure attacks.",
+    "Add the harp for a clearer, longer blend; use winds to clarify and strengthen the attacks.",
+    "Mark the return to bowed playing (arco)."
+  ],
+  "impact": "A light, crisp accompaniment or colour that does not cover a soloist.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.harp",
+    "orchestration.accompanying-a-solo-voice"
+  ],
+  "tags": [
+    "pizzicato",
+    "plucked strings",
+    "pizz chords"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"C. Instruments of little sustaining power: plucked strings\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the speed limits, chord advice and combination with the harp.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

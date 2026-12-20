@@ -1,0 +1,58 @@
+{
+  "id": "choral.chorus-range-and-size",
+  "version": 1,
+  "name": "Chorus range and size",
+  "category": "orchestration",
+  "summary": "A chorus has a slightly narrower range than soloists: add two notes above and below the normal octave as exceptional, give the lower register to the seconds and the higher to the firsts, and size the choir to the stage.",
+  "description": "The range of choral voices is a little narrower than that of soloists. The exceptional register is about two notes above and below the normal octave, and the dotted limits beyond are for rare use because every full chorus has a few unusually wide voices. Some choruses have basses who can go below the limit; such notes must be soft and well sustained, suitable for unaccompanied chorus only. The seconds of each type take the normal octave and the lower exceptional notes; the firsts take the same octave and the higher exceptional notes. A full chorus has about 32 singers per part, a medium one 16-20 and a small one 8-10, with sopranos usually outnumbering altos and firsts outnumbering seconds. A chorus split into two or three groups on stage makes each singer more like a soloist.",
+  "whenToUse": "When setting vocal ranges or sizing a choir in a piece.",
+  "howToApply": [
+    "Stay within the normal octave and two notes beyond.",
+    "Give the lower exceptional notes to the seconds and the higher to the firsts.",
+    "Use extra-low bass notes only softly and in unaccompanied writing.",
+    "Plan the number of singers; fewer singers per part means more exposed lines."
+  ],
+  "impact": "A choral part that fits the singers and the size of the choir.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.register-and-colour",
+    "choral.divisi-and-doubling"
+  ],
+  "tags": [
+    "choir size",
+    "chorus range",
+    "how many singers",
+    "choral range"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Chorus\": \"Range and register\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the exceptional range rule, firsts and seconds and the typical chorus sizes.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

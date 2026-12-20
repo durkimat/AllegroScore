@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.special-woodwinds",
+  "version": 1,
+  "name": "Piccolo, English horn, bass clarinet, small clarinet, bass flute and double bassoon",
+  "category": "orchestration",
+  "summary": "The six special woodwinds extend the range of their families and each has its own colour; they are often exposed as solos, and the extremes (piccolo, double bassoon) are for colour only.",
+  "description": "The piccolo and small clarinet extend the high register of the flute and clarinet; the piccolo's highest notes are whistling and piercing and very powerful but have no gradations, and the small clarinet is more penetrating than the ordinary one. Their low and middle registers are weak and little use. The double bassoon extends the bassoon downward; its deepest notes are thick, dense and surprisingly powerful when soft, though its middle and upper registers are not much use. The English horn (alto oboe) is like the oboe but listless, dreamy and sweet, and penetrating in the low register. The bass clarinet resembles the clarinet but is darker in the low register, lacks the silvery top, and cannot express joy. The bass flute is cold and crystalline in the middle and upper registers. The last three often appear as exposed solo instruments with their own characters. Piccolo and double bassoon are now indispensable parts of the wind group; the small clarinet is rare and for colour only.",
+  "whenToUse": "When extending the range of a woodwind line or picking a solo colour from the unusual woodwinds.",
+  "howToApply": [
+    "Use the piccolo for the very top of the woodwind compass and the double bassoon for the very bottom, in loud or very soft passages as appropriate.",
+    "Use the English horn for a dreamy, sad solo; the bass clarinet for a dark low line; the bass flute for a cold, glassy colour.",
+    "Do not expect gradation of expression from the piccolo or double bassoon.",
+    "Assign these parts to the second or third players of each family."
+  ],
+  "impact": "Extra range and distinctive solo colours without changing the basic wind balance.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.woodwind-character",
+    "orchestration.muting-winds-and-brass"
+  ],
+  "tags": [
+    "piccolo",
+    "english horn",
+    "bass clarinet",
+    "double bassoon",
+    "bass flute"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter I, \"General review of orchestral groups\", \"B. Wind instruments: wood-wind\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the characteristic descriptions and uses of the six special woodwinds.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

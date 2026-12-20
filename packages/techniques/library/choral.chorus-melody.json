@@ -1,0 +1,56 @@
+{
+  "id": "choral.chorus-melody",
+  "version": 1,
+  "name": "Melody for a chorus",
+  "category": "orchestration",
+  "summary": "Choral melody is narrower and simpler than solo melody, close to instrumental melody; singers can stagger breaths, but keep to two or three notes per syllable at most.",
+  "description": "Melody for a chorus is more limited than for a soloist in range and mobility, because choristers are less highly trained. Often it consists of short repeated phrases, closer to instrumental melody, while a solo voice wants wider outlines and freer rhythm. The breathing rule is relaxed because singers do not all breathe at once and each can slip out for a moment, so no total silence is needed. Choice of vowel matters less. Do not set more than two or three notes to one syllable, except for fanciful effect.",
+  "whenToUse": "When writing a tune for the whole choir.",
+  "howToApply": [
+    "Keep choral melody narrower and simpler than solo melody.",
+    "Do not worry as much about breath rests, but keep phrases reasonable.",
+    "Limit notes per syllable to two or three.",
+    "Use shorter repeated phrases."
+  ],
+  "impact": "Choral melodies that sound confident and are easy to learn.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "choral.vocal-melody-writing",
+    "choral.melisma"
+  ],
+  "tags": [
+    "notes per syllable",
+    "tune for the whole choir"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter VI (Supplementary), \"Voices\", \"Chorus\": \"Melody\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the differences between solo and choral melody.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

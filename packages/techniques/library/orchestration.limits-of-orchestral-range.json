@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.limits-of-orchestral-range",
+  "version": 1,
+  "name": "Using the top and bottom of the orchestra",
+  "category": "orchestration",
+  "summary": "Music centred on the highest octaves uses piccolo, flutes and divided high violins for brilliance, music on the lowest uses double bassoon, bass winds and low brass for gloom; wide gaps need a link.",
+  "description": "It is rare for a whole orchestral conception to be in the upper register (the fifth and sixth octaves) and rarer still for it to sit in the lowest octaves, where closely spaced harmonic intervals sound bad. For high music use flutes and piccolo with the upper notes of violins, solo or divided; for low music call on the double bassoon and the low notes of bassoons, bass clarinet, horns, trombones and tuba. The first gives brilliant colour, the second dark and gloomy colour. Upper and lower parts of a passage can seldom be widely separated without the middle octaves being filled in, as that contradicts the basic principle of chord distribution; but the strange resonance this gives suits strange and grotesque effects. In one example a piccolo figure doubled by harp and glockenspiel sits about four octaves above a bass of a single double bass and tuba, and augmented fourths and diminished fifths in two flutes in the third octave link the two and make a fanciful effect.",
+  "whenToUse": "When writing music at the extremes or for an uncanny, wide-spaced effect.",
+  "howToApply": [
+    "For brilliance, put the music in the top octaves with piccolo, flutes and high violins.",
+    "For gloom, use double bassoon, low winds, low brass and tuba.",
+    "Avoid close low intervals in the lowest octaves.",
+    "If you separate the extremes for an odd effect, put a linking part in the middle register."
+  ],
+  "impact": "Colour from the extreme registers, with the weirdness of a wide gap only when intended.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.special-woodwinds",
+    "orchestration.chord-spacing"
+  ],
+  "tags": [
+    "extreme register",
+    "piccolo and double bassoon",
+    "wide spacing",
+    "orchestral range"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Limits of orchestral range\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the bright and dark extremes and the gap effect.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

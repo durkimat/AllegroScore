@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.solo-strings",
+  "version": 1,
+  "name": "Solo strings in the orchestra",
+  "category": "orchestration",
+  "summary": "Solo strings are rare and deliberate: use the leader of a section for individual expression or difficult figures, with a light accompaniment, or for the special colour of a solo against the massed strings.",
+  "description": "Solo wind instruments (usually the first of each group) are common in an orchestral piece, but solos for strings are rare. The first violin and first cello are used fairly often, the solo viola seldom, and the solo double bass practically never. Phrases needing a particular individuality of expression go to solo instruments, as do passages needing a technique beyond the ordinary players. The relatively weak tone of a solo string needs a light, transparent accompaniment. Do not write difficult virtuoso solos as they draw too much attention to one instrument. Solo strings are also used without needing vigour or technique, simply for the singular difference in colour between a soloist and a section in unison. Two solo instruments can be paired (two solo violins), and very rarely a solo quartet. A solo string doubled in unison by woodwinds gives great purity and abundance of tone without spoiling the solo timbre, especially in the highest and lowest registers; two solo violins or a solo violin with a flute or piccolo is often enough to double a high melody.",
+  "whenToUse": "When one string line needs an intimate, individual voice.",
+  "howToApply": [
+    "Give the part to the principal of the section.",
+    "Keep the accompaniment light and transparent.",
+    "Avoid showy virtuoso solos unless that is the intent.",
+    "Use a pair of soloists, or a wind doubling, for a stronger or purer sound at the extremes.",
+    "Use solo strings for colour contrast against the section."
+  ],
+  "impact": "A personal, intimate sound within the orchestral texture.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.melody-in-strings",
+    "orchestration.accompanying-a-solo-voice"
+  ],
+  "tags": [
+    "solo violin",
+    "solo cello",
+    "solo strings",
+    "soli"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Soli in the strings\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for how and when solo strings are used and accompanied.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}
