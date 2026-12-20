@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GRADE_PROFILES, GRADES, applyCommand, applyNotation, createScoreFromTemplate, createSequentialIds, familyOf, gradeProblems, isGrade } from './index';
+import { GRADE_PROFILES, GRADES, profileFor, parseMusicXml, writeMusicXml, applyCommand, applyNotation, createScoreFromTemplate, createSequentialIds, familyOf, gradeProblems, isGrade } from './index';
 import type { Score } from './index';
 
 /** A made-up melody part (ours) in the given key, from notation text; the part is a flute so it has a range and has to breathe. */
@@ -23,6 +23,10 @@ describe('grades', () => {
       expect(b.maxLeap).toBeGreaterThanOrEqual(a.maxLeap);
       expect(b.maxBreathBeats).toBeGreaterThanOrEqual(a.maxBreathBeats);
       expect(b.timeSignatures.length).toBeGreaterThanOrEqual(a.timeSignatures.length);
+    }
+    for (const fam of ['strings', 'woodwind', 'brass', 'voice'] as const) {
+      for (let i = 1; i < GRADES.length; i++) expect(profileFor(GRADES[i]!, fam).rangeSpan, fam).toBeGreaterThanOrEqual(profileFor(GRADES[i - 1]!, fam).rangeSpan);
+      expect(profileFor(8, fam).rangeSpan).toBeGreaterThanOrEqual(36);
     }
     expect(isGrade(0)).toBe(false);
     expect(isGrade(9)).toBe(false);
@@ -58,6 +62,52 @@ describe('grades', () => {
     expect(codes(s, 8)).not.toContain('grade-breath');
     const msg = gradeProblems(s, { [s.parts[0]!.id]: 1 }).find((p) => p.code === 'grade-breath')!.message;
     expect(msg).toContain('our own estimate');
+  });
+
+  it('reads the grade set on a part, and the command sets and clears it', () => {
+    let s = flute(0, '#allegro 0.2\nm1\nMel: C5e D5e E5e F5e G5e A5e B5e C6e');
+    expect(gradeProblems(s)).toEqual([]);
+    const id = s.parts[0]!.id;
+    s = applyCommand(s, { type: 'setPartGrade', partId: id, grade: 1 });
+    expect(s.parts[0]!.grade).toBe(1);
+    expect(gradeProblems(s).map((p) => p.code)).toContain('grade-rhythm');
+    expect(() => applyCommand(s, { type: 'setPartGrade', partId: id, grade: 9 })).toThrow(/1 to 8/);
+    expect(() => applyCommand(s, { type: 'setPartGrade', partId: id, grade: 2.5 })).toThrow(/1 to 8/);
+    s = applyCommand(s, { type: 'setPartGrade', partId: id, grade: null });
+    expect(s.parts[0]!.grade).toBeUndefined();
+    expect(gradeProblems(s)).toEqual([]);
+  });
+
+  it('keeps the grades in the file when saved with our own data, and leaves them out otherwise', () => {
+    let s = flute(0, '#allegro 0.2\nm1\nMel: C5w');
+    s = applyCommand(s, { type: 'setPartGrade', partId: s.parts[0]!.id, grade: 4 });
+    const kept = parseMusicXml(writeMusicXml(s, { extended: true }), createSequentialIds(1));
+    expect(kept.score.parts[0]!.grade).toBe(4);
+    const plain = parseMusicXml(writeMusicXml(s), createSequentialIds(1));
+    expect(plain.score.parts[0]!.grade).toBeUndefined();
+  });
+
+  it('warns about known awkward spots on named instruments, as draft guidance', () => {
+    // clarinet in B-flat: written pitch is a tone above the sounding pitch; a slurred drop of a tenth (written A5 to D4) is almost impossible
+    let s = flute(0, '#allegro 0.2\nm1\nMel: G5q C4q C5q C5q');
+    const id = s.parts[0]!.id;
+    s = { ...s, parts: s.parts.map((p) => ({ ...p, name: 'Clarinet', instrument: 'clarinet', sound: 'clarinet', transpose: { steps: -1, semitones: -2 } })) };
+    const voice = Object.keys(s.measures[0]!.voices)[0]!;
+    s.measures[0]!.voices[voice]![0]!.slurStart = true;
+    s.measures[0]!.voices[voice]![1]!.slurStop = true;
+    const found = gradeProblems(s, { [id]: 8 }).filter((p) => p.code === 'grade-hazard');
+    expect(found.map((p) => p.message).join(' ')).toMatch(/tenth or more is almost impossible on the clarinet/);
+    expect(found[0]!.message).toContain('not yet checked by a player');
+    // a trill high on the flute
+    let f = flute(0, '#allegro 0.2\nm1\nMel: C5q C5q C5q C5q');
+    const fv = Object.keys(f.measures[0]!.voices)[0]!;
+    f.measures[0]!.voices[fv]![0]!.pitches = [{ step: 'A', alter: 0, octave: 6 }];
+    f.measures[0]!.voices[fv]![0]!.ornament = 'trill';
+    expect(gradeProblems(f, { [f.parts[0]!.id]: 8 }).some((p) => /trill above G6/.test(p.message))).toBe(true);
+    f = { ...f, parts: f.parts.map((p) => ({ ...p, instrument: 'violin', name: 'Violin', sound: 'violin' })) };
+    f.measures[0]!.voices[fv]![1]!.pitches = [{ step: 'D', alter: 0, octave: 5 }, { step: 'A', alter: 0, octave: 5 }];
+    expect(gradeProblems(f, { [f.parts[0]!.id]: 4 }).some((p) => /perfect fifth is the hardest double stop/.test(p.message))).toBe(true);
+    expect(gradeProblems(f, { [f.parts[0]!.id]: 8 }).some((p) => /perfect fifth/.test(p.message))).toBe(false);
   });
 
   it('rejects a grade that is not 1 to 8', () => {

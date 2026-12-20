@@ -5,7 +5,7 @@ import soundfontProcessorUrl from 'spessasynth_lib/dist/spessasynth_processor.mi
 import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
-  DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseScoreFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
+  DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, gradeProblems, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseScoreFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
@@ -588,6 +588,16 @@ export class AppModel {
         if (!seen.has(k)) { seen.add(k); problems.push(p); }
       }
     }
+    // Parts given a difficulty grade: what is harder than that grade (same bars and staves as the rules above).
+    for (const r of ranges) {
+      for (const p of gradeProblems(score)) {
+        const v = parseVoiceKey(p.voice);
+        const inBars = p.measureNumber - 1 >= r.fromMeasure && p.measureNumber - 1 <= r.toMeasure;
+        if (!inBars || !r.staves.some((st) => st.part === v.part && st.staff === v.staff)) continue;
+        const k = `${p.code}|${p.measureNumber}|${p.message}`;
+        if (!seen.has(k)) { seen.add(k); problems.push(p); }
+      }
+    }
     const rank = { error: 0, warning: 1, info: 2 } as const;
     problems.sort((a, b) => a.measureNumber - b.measureNumber || rank[a.severity] - rank[b.severity] || a.message.localeCompare(b.message));
     this.#problemCache = { key, problems };
@@ -1089,6 +1099,19 @@ export class AppModel {
   /** Gives a part an instrument from the table: its sound, its transposition (the notes keep sounding as they were) and its clef. */
   setInstrument(partId: string, instrument: string): void {
     this.#edit(() => this.doc.execute({ type: 'setPartInstrument', partId, instrument }, 'Change instrument'));
+  }
+  /** Sets how hard a part may be (1 to 8), or clears it. Anything harder than that shows up as a problem. */
+  setPartGrade(partId: string, grade: number | null): void {
+    this.#edit(() => this.doc.execute({ type: 'setPartGrade', partId, grade }, grade === null ? 'Remove part grade' : `Set part grade ${grade}`));
+  }
+  /** The task Prof is given to make graded parts easier: what is too hard, where, and what to keep. */
+  get gradeTask(): string | null {
+    const score = this.displayed;
+    const found = gradeProblems(score);
+    if (found.length === 0) return null;
+    const shown = found.slice(0, 12).map((p) => `bar ${p.measureNumber}: ${p.message}`);
+    const more = found.length > shown.length ? ` (and ${found.length - shown.length} more)` : '';
+    return `Simplify the selected bars so that each part stays within its difficulty grade, keeping the tune, the harmony and the feel as far as you can. Do not change a part that has no problem listed. Problems found${more}:\n${shown.join('\n')}`;
   }
   setSound(partId: string, sound: string): void {
     if (!SOUNDS.some((s) => s.key === sound)) return;

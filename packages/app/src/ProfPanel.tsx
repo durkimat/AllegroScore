@@ -125,6 +125,9 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           {ACTIONS.map((a) => (
             <button key={a} disabled={thinking || regions.length === 0} onClick={() => void model.ask(a)}>{a}</button>
           ))}
+          {model.gradeTask && (
+            <button data-testid="simplify-for-grade" disabled={thinking || regions.length === 0} title="Asks Prof to make the parts that are harder than their grade easier" onClick={() => void model.ask(model.gradeTask!)}>Simplify for grade</button>
+          )}
         </div>
 
         {thinking && (

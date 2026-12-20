@@ -34,6 +34,12 @@ export function PartMenu({ model }: { model: AppModel }) {
           {SOUNDS.map((s) => <option key={s.key} value={s.key}>{s.name}</option>)}
         </select>
       </label>
+      <label className="field" title="How hard this part may be. Anything harder is listed under Problems. 1 is the easiest.">Grade
+        <select data-testid="part-menu-grade" value={part.grade ?? ''} disabled={model.doc.locked} onChange={(e) => model.setPartGrade(part.id, e.target.value === '' ? null : Number(e.target.value))}>
+          <option value="">Not graded</option>
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((g) => <option key={g} value={g}>Grade {g}</option>)}
+        </select>
+      </label>
       <label className="slider" title="How loud this part is when you play or hear edits">
         <span>Volume</span>
         <input type="range" min={0} max={150} step={5} data-testid="part-menu-volume" value={Math.round(volume * 100)} onChange={(e) => model.setPartVolume(part.id, Number(e.target.value) / 100)} />

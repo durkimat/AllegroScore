@@ -59,6 +59,8 @@ export type Command =
   | { type: 'removePart'; partId: string }
   | { type: 'renamePart'; partId: string; name: string }
   | { type: 'setPartSound'; partId: string; sound: string }
+  /** Sets how hard a part may be (a whole number 1 to 8), or removes the grade with null. */
+  | { type: 'setPartGrade'; partId: string; grade: number | null }
   /** Gives a part an instrument from the preset table: its sound, its transposition and (when the staves match) its clef. The notes keep sounding as they were. */
   | { type: 'setPartInstrument'; partId: string; instrument: string; name?: string }
   | { type: 'setTitle'; title: string }
@@ -192,6 +194,20 @@ export function applyCommand(score: Score, command: Command): Score {
     case 'setPartSound': {
       findPart(score, command.partId);
       return { ...score, parts: score.parts.map((p) => (p.id === command.partId ? { ...p, sound: command.sound } : p)) };
+    }
+    case 'setPartGrade': {
+      findPart(score, command.partId);
+      const g = command.grade;
+      if (g !== null && !(Number.isInteger(g) && g >= 1 && g <= 8)) throw new CommandError('A grade is a whole number from 1 to 8');
+      return {
+        ...score,
+        parts: score.parts.map((p) => {
+          if (p.id !== command.partId) return p;
+          const rest: Part = { ...p };
+          delete rest.grade;
+          return g === null ? rest : { ...rest, grade: g };
+        }),
+      };
     }
     case 'setPartInstrument': {
       findPart(score, command.partId);

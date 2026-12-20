@@ -125,6 +125,8 @@ export interface Part {
   transpose?: PartTransposition;
   /** Playback sound (a key from `SOUNDS`). Omitted = guessed from the name. */
   sound?: string;
+  /** How hard this part may be, 1 (easiest) to 8 (see `grades.ts`). Omitted = not graded: nothing is checked. */
+  grade?: number;
   /** One staff for most parts, two for piano. */
   staves: Staff[];
 }
