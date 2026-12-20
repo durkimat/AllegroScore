@@ -1,0 +1,58 @@
+{
+  "id": "playability.bassoon",
+  "version": 1,
+  "name": "Writing for the bassoon: intricate fingering, trills and register",
+  "category": "orchestration",
+  "summary": "On bassoon, fingering becomes awkward above G4, flat keys are friendlier than sharp ones, trills are the most restricted of the woodwinds, and the top is hard to project.",
+  "description": "The bassoon has the most intricate fingering system of the woodwinds. Fingerings become cumbersome above G4; flat keys are easier than sharp keys; the lowest fifth is less agile and wants firm attacks. There are more limits on trills and tremolos than on other winds; a safe rule is to avoid trills below G2 and above A4 and any trill involving D flat, E flat or G flat. Notes above C sharp 4 are very difficult to project and forceful writing above A4 may disappoint. Fast single-tonguing is clear and some players can double or triple tongue. The contrabassoon's practical top is written F4, and a large leap up to a high B flat is treacherous. Two bassoons plus a contrabassoon is about the largest sensible section.",
+  "whenToUse": "When writing quick or high bassoon lines, trills or long melodies.",
+  "howToApply": [
+    "Keep fast figures below G4 where you can.",
+    "Prefer flat keys for quick passages.",
+    "Avoid trills below G2, above A4 or involving D flat, E flat or G flat.",
+    "Do not rely on the top register for power.",
+    "Give the lowest notes firm, clear attacks."
+  ],
+  "impact": "Bassoon parts that are playable and that the player can project.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.woodwind-fingering-and-tone"
+  ],
+  "tags": [
+    "bassoon fingering",
+    "bassoon trill",
+    "bassoon high register",
+    "contrabassoon"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Woodwinds\", \"The Bassoon Family\". Read online 2026-12-20. Used for the fingering and key advice, trill avoidance rule, register limits and section size.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

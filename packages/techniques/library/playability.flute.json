@@ -1,0 +1,59 @@
+{
+  "id": "playability.flute",
+  "version": 1,
+  "name": "Writing for the flute: fingering, trills, breath and range",
+  "category": "orchestration",
+  "summary": "On flute, take care with fast figures near the low right-hand-little-finger notes, trills above G6, and the very top; and plan breaths because the flute uses a lot of air.",
+  "description": "Passagework that goes down from D sharp in the fourth octave needs care, because the right-hand little finger has to change keys for B3, C4, C sharp 4 and D sharp 4; quick trills or tremolos there are only easy when they alternate with D4. Trills and tremolos up to a perfect fourth are generally trouble-free, but trills above G6 are awkward. From A6 up the tone gets shrill, and D7 is extremely demanding. The flute needs more air than other woodwinds and so more breaths: write natural breaths, overlap two flutes, or expect to break a long passage every two or three bars in dense writing. Some fast double-tongued passages simply cannot be played on one breath. The flute is the usual choice for fast, showy passagework.",
+  "whenToUse": "When writing quick flute figures, trills or long phrases.",
+  "howToApply": [
+    "Avoid quick trills or tremolos in the lowest notes unless they alternate with D4.",
+    "Keep trills below G6 and at most a fourth wide.",
+    "Avoid sustained notes above A6 and anything near D7.",
+    "Mark or allow a breath every few bars in dense passages.",
+    "Overlap two flutes if a line must sound continuous."
+  ],
+  "impact": "Flute parts that are playable and that sound confident.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.wind-breathing",
+    "playability.woodwind-fingering-and-tone"
+  ],
+  "tags": [
+    "flute fingering",
+    "flute breath",
+    "flute trill",
+    "flute range"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Woodwinds\", \"The Flute Family\". Read online 2026-12-20. Used for the fingering warning, trill limits, register limits and breath advice.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

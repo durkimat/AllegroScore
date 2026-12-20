@@ -1,0 +1,58 @@
+{
+  "id": "playability.string-shifts-and-positions",
+  "version": 1,
+  "name": "String positions, shifts and intonation",
+  "category": "orchestration",
+  "summary": "Plan string writing around the hand: in first position the hand spans about a fourth, higher positions get harder to tune, and bad shift planning is a big pitfall.",
+  "description": "On the violin, the first position spans about a fourth from first to fourth finger; higher positions bring the notes closer and allow wider reaches but are harder to play in tune and less flexible for fast passages. The cello and bass use thumb position to reach wider intervals. Poor shift planning is one of the biggest pitfalls in string writing, and consecutive shifts in the same direction are easiest. Open strings project more and help with multiple stops, but orchestral players tend to avoid them in exposed passages because they cannot be given vibrato.",
+  "whenToUse": "When writing quick or high string passages or checking how hard they are.",
+  "howToApply": [
+    "Keep fast passages in lower positions where you can.",
+    "Plan shifts, preferring successive shifts in one direction.",
+    "Give the player time to move the hand.",
+    "Use open strings for stops, but avoid them in exposed lyrical lines."
+  ],
+  "impact": "String parts that are in tune and comfortable.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.string-double-stops",
+    "orchestration.string-range-and-agility"
+  ],
+  "tags": [
+    "string shifts",
+    "violin position",
+    "string intonation",
+    "high position difficulty"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Bowed Strings\": \"Left Hand Techniques\". Read online 2026-12-20. Used for the position span, shift planning, intonation and open string advice.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

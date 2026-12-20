@@ -1,0 +1,59 @@
+{
+  "id": "playability.oboe",
+  "version": 1,
+  "name": "Writing for the oboe: low attack, high limit, trills and breath",
+  "category": "orchestration",
+  "summary": "On oboe, the lowest four notes are hard to start gently, notes above A6 should be avoided, a few trills fail, and the player needs rests to expel stale air.",
+  "description": "The lowest four notes are hard to attack smoothly and hard to play softer than mezzo forte. G6 and A6 sound pinched, and anything above A6 is only possible by biting the reed, so avoid it in orchestral writing. Nearly every trill works, but B flat 3 to B3 and C4 to C sharp 4 do not, and trills above F6 are troublesome. Tremolos work up to a fourth but are harder over a register break or high up. Slurs are harder over register breaks, down into the low register or up into the extreme top. The oboe uses less air than normal breathing, so the player has to exhale stale air before breathing in, which makes breathing laborious; fading in or out from nothing is virtually impossible. Single-tongued passagework can rival the flute, but double and triple tonguing is uncommon.",
+  "whenToUse": "When writing oboe passages, especially quiet low entries or long phrases.",
+  "howToApply": [
+    "Do not ask for a very soft entry on the lowest notes.",
+    "Keep the line below A6.",
+    "Avoid the two trills named, and trills above F6.",
+    "Give rests, so the player can empty and refill the lungs.",
+    "Do not ask for a fade from nothing."
+  ],
+  "impact": "Oboe parts that are practical and well supported.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.wind-breathing",
+    "playability.woodwind-fingering-and-tone"
+  ],
+  "tags": [
+    "oboe low notes",
+    "oboe breath",
+    "oboe trill",
+    "oboe range"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Woodwinds\", \"The Oboe Family\". Read online 2026-12-20. Used for the low and high limits, trill exceptions and the breathing notes.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

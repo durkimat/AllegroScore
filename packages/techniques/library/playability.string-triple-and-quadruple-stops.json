@@ -1,0 +1,59 @@
+{
+  "id": "playability.string-triple-and-quadruple-stops",
+  "version": 1,
+  "name": "Triple and quadruple stops",
+  "category": "orchestration",
+  "summary": "Three- and four-note string chords work best with open strings, forte or louder and short; stacked fifths are not feasible, the double bass cannot, and in an orchestra it is usually better to divide the section.",
+  "description": "Triple and quadruple stops are more feasible the more open strings are used. Without open strings, a mix of fifths and sixths is easiest, stacked perfect fifths are not feasible and chords with every string stopped are conceivable but difficult. The notes sound together only at forte or louder and for about half a second, because the bow cannot sound all strings together. The double bass cannot play them and quadruple stops are only possible on violin and viola. In orchestras, multiple stops are commonly turned into divisi, which is usually better unless the roughness of the stop is the effect you want.",
+  "whenToUse": "When writing a big string chord or a solo violin or viola chord.",
+  "howToApply": [
+    "Use open strings wherever you can.",
+    "Write the chord loud and short, not soft and held.",
+    "Avoid stacked fifths.",
+    "Do not write for the bass.",
+    "In an orchestra, use divisi instead."
+  ],
+  "impact": "String chords that sound as intended.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.string-double-stops",
+    "orchestration.string-divisi"
+  ],
+  "tags": [
+    "triple stop",
+    "quadruple stop",
+    "three-note string chord",
+    "string chord arpeggiated"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Bowed Strings\": \"Left Hand Techniques\" (triple and quadruple stops). Read online 2026-12-20. Used for the open-string rule, the loudness and duration limits, and the divisi advice.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

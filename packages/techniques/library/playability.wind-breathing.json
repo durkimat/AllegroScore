@@ -1,0 +1,60 @@
+{
+  "id": "playability.wind-breathing",
+  "version": 1,
+  "name": "Breathing in woodwind lines",
+  "category": "orchestration",
+  "summary": "Winds need to breathe: flutes need the most air and oboes struggle to refill, clarinets and bassoons can sustain longer; plan breaths in long phrases, stagger or overlap players, and never make a phrase depend on one breath it cannot have.",
+  "description": "Breath limits phrase length, and instruments differ. The flute needs more air and more breaths than other woodwinds, so write breaths naturally into the line or overlap two players; a dense double-tongued figure cannot always be played in one breath. The clarinet needs less air and can sustain long notes and extended melodies on one breath. The oboe uses so little air that the player has to expel stale air before breathing in, so taking a breath is laborious and fading in from nothing is virtually impossible. Bassoon breath is not covered in the text I read. Where a long note or phrase must go on, stagger the breaths between two players.",
+  "whenToUse": "When a wind part has a long phrase, a held note or a dense run.",
+  "howToApply": [
+    "Find the natural pause or rest in a long phrase and treat it as the breath.",
+    "Allow more breaths for flute and oboe than for clarinet.",
+    "Overlap or stagger two players to cover a long held note.",
+    "Do not ask for a soft entrance from nothing on oboe.",
+    "Break up long fast passages for flute."
+  ],
+  "impact": "Phrases a wind player can complete.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.flute",
+    "playability.oboe",
+    "choral.breath-and-phrasing"
+  ],
+  "tags": [
+    "wind breathing",
+    "phrase length",
+    "where to breathe",
+    "breath marks winds"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Woodwinds\": flute, clarinet and oboe family pages. Read online 2026-12-20. Used for the air-use differences and the overlapping-player advice. No numerical phrase lengths were given.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

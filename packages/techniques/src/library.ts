@@ -223,6 +223,15 @@ import e_orchestrationWoodwindHarmonySeveralParts from '../library/orchestration
 import e_orchestrationWoodwindOctaveDoubling from '../library/orchestration.woodwind-octave-doubling.json';
 import e_orchestrationWoodwindTechnique from '../library/orchestration.woodwind-technique.json';
 import e_orchestrationWoodwindUnisonCombinations from '../library/orchestration.woodwind-unison-combinations.json';
+import e_playabilityBassoon from '../library/playability.bassoon.json';
+import e_playabilityClarinet from '../library/playability.clarinet.json';
+import e_playabilityFlute from '../library/playability.flute.json';
+import e_playabilityOboe from '../library/playability.oboe.json';
+import e_playabilityStringDoubleStops from '../library/playability.string-double-stops.json';
+import e_playabilityStringShiftsAndPositions from '../library/playability.string-shifts-and-positions.json';
+import e_playabilityStringTripleAndQuadrupleStops from '../library/playability.string-triple-and-quadruple-stops.json';
+import e_playabilityWindBreathing from '../library/playability.wind-breathing.json';
+import e_playabilityWoodwindFingeringAndTone from '../library/playability.woodwind-fingering-and-tone.json';
 import e_popFragileAndAbsentTonic from '../library/pop.fragile-and-absent-tonic.json';
 import e_popMelodyAndPhrasing from '../library/pop.melody-and-phrasing.json';
 import e_popRhythmBackbeatTresillo from '../library/pop.rhythm-backbeat-tresillo.json';
@@ -520,6 +529,15 @@ export const LIBRARY: Technique[] = [
   e_orchestrationWoodwindOctaveDoubling,
   e_orchestrationWoodwindTechnique,
   e_orchestrationWoodwindUnisonCombinations,
+  e_playabilityBassoon,
+  e_playabilityClarinet,
+  e_playabilityFlute,
+  e_playabilityOboe,
+  e_playabilityStringDoubleStops,
+  e_playabilityStringShiftsAndPositions,
+  e_playabilityStringTripleAndQuadrupleStops,
+  e_playabilityWindBreathing,
+  e_playabilityWoodwindFingeringAndTone,
   e_popFragileAndAbsentTonic,
   e_popMelodyAndPhrasing,
   e_popRhythmBackbeatTresillo,

@@ -1,0 +1,59 @@
+{
+  "id": "playability.clarinet",
+  "version": 1,
+  "name": "Writing for the clarinet: the break, leaps and breath",
+  "category": "orchestration",
+  "summary": "On clarinet, the join between the low and middle registers (around B flat 4 to B 4) needs care, downward leaps of a tenth or more are almost impossible to slur, and the instrument needs less air than the flute.",
+  "description": "The register join between about B flat 4 and B 4 (the break) can be treacherous though modern players manage it. The low (chalumeau) register runs from about E3 to F4; the next four or five notes, the throat tones, are the least colourful; the upper (clarion) register starts at C5. Above C sharp 6 the tone is harder to shade, and beyond G6 it is shrill and piercing. Trills and tremolos are very playable except in the extreme high range. Upward skips are no problem but downward leaps of a tenth or more are nearly impossible to slur. The clarinet needs less air than the flute, so long notes and extended melodies can be played in one breath, and fast multi-octave scales and arpeggios sound idiomatic.",
+  "whenToUse": "When writing clarinet passagework, leaps or long phrases.",
+  "howToApply": [
+    "Be careful with fast slurred passages that cross the break.",
+    "Do not slur a downward leap of a tenth or more; detach it.",
+    "Keep trills out of the extreme top.",
+    "Use scales and arpeggios freely; they sit well on the instrument.",
+    "Allow fewer breath marks than for flute."
+  ],
+  "impact": "Clarinet parts that flow and avoid awkward slurred leaps.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.woodwind-fingering-and-tone",
+    "playability.wind-breathing"
+  ],
+  "tags": [
+    "clarinet break",
+    "clarinet leaps",
+    "clarinet register",
+    "clarinet trill"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Woodwinds\", \"The Clarinet Family\". Read online 2026-12-20. Used for the break, registers, leap warning and breath comparison.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

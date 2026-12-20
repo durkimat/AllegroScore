@@ -1,0 +1,60 @@
+{
+  "id": "playability.woodwind-fingering-and-tone",
+  "version": 1,
+  "name": "Woodwind fingering is mechanical, not intuitive",
+  "category": "orchestration",
+  "summary": "A woodwind passage that looks easy on paper can be awkward under the fingers, so check difficult passages against a fingering chart or a player, and do not expect pitch bends or glides beyond a half step down.",
+  "description": "Woodwind fingering is not a smooth line from low to high; it is a system of keys and combinations that is far more mechanical than intuitive. A composer who is not a woodwind player cannot easily tell how hard a passage is from the notes alone, and should look at a fingering chart. Pitch bending is limited to about a half step below the fingered note, and upward glides are easier to imitate than downward ones.",
+  "whenToUse": "Before writing a quick or chromatic woodwind passage, or checking an auto-generated one.",
+  "howToApply": [
+    "Treat any quick passage with awkward note pairs as suspect.",
+    "Check it against a fingering chart or ask a player.",
+    "Do not rely on large pitch bends or downward glides.",
+    "Where a passage is awkward, simplify the figure or change the key or register."
+  ],
+  "impact": "Parts a player can actually perform, with fewer surprises at rehearsal.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.flute",
+    "playability.clarinet",
+    "playability.oboe",
+    "playability.bassoon"
+  ],
+  "tags": [
+    "woodwind fingering",
+    "awkward fingering",
+    "fingering chart",
+    "playable woodwind part"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Woodwinds\", introduction. Read online 2026-12-20. Used for the point that fingering is mechanical and for the limits on bending and gliding.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

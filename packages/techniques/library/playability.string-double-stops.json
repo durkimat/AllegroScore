@@ -1,0 +1,59 @@
+{
+  "id": "playability.string-double-stops",
+  "version": 1,
+  "name": "Double stops on violin, viola and cello",
+  "category": "orchestration",
+  "summary": "Double stops need adjacent strings; stops with open strings are easy, parallel thirds and sixths are feasible, the perfect fifth is the hardest, and in an orchestra many double stops are better divided between players.",
+  "description": "A double stop needs both notes on adjacent strings. Stops using one or two open strings are easy; with one open string almost any interval works so long as the other note is reachable on an adjacent string. Without open strings, the range of possible intervals is limited in low positions; higher positions allow slightly larger intervals but are harder to tune. The perfect fifth is the hardest on violin, viola and cello because one finger stops both strings. Unisons are practical only with an open string. Parallel intervals such as sixths are more feasible than skipping around. On the double bass, double stops without an open string are usually only effective with one. When rehearsal time is limited, players tend to sight-read open-string stops accurately and play only the top note of others, so avoid awkward stops in the orchestra or divide the strings.",
+  "whenToUse": "When writing two-note chords in a string part.",
+  "howToApply": [
+    "Use adjacent strings only.",
+    "Prefer stops with an open string.",
+    "Use parallel thirds, sixths or tenths for runs of stops, not skips.",
+    "Avoid perfect fifths when not on open strings.",
+    "In orchestral parts, divide the section instead of writing awkward stops."
+  ],
+  "impact": "Double stops that sound clean and that players will actually play.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.string-shifts-and-positions",
+    "playability.string-triple-and-quadruple-stops"
+  ],
+  "tags": [
+    "double stops",
+    "violin chords",
+    "parallel sixths strings",
+    "two-note string chords"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Bowed Strings\": \"Left Hand Techniques\" (double stops). Read online 2026-12-20. Used for the adjacent-string rule, open-string ease, fifth difficulty and divisi advice. The book's interval chart is an image and was not read.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

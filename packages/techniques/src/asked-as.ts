@@ -297,4 +297,13 @@ export const ASKED_AS: Record<string, string> = {
   'choral.women-and-men-chorus': 'write for a women\'s chorus | men only choir | SSA harmony | TTB arrangement',
   'choral.writing-for-the-singers': 'will the choir be able to sing this | difficult modulation for chorus | is this choral part workable',
   'orchestration.first-principles': 'what are the basic rules of orchestration | how do I know my arrangement is practical | write only for the players I have | is this too hard for the players',
+  'playability.woodwind-fingering-and-tone': 'is this woodwind passage playable | awkward fingerings for winds | how hard is this run for the clarinet | will a woodwind player struggle with this',
+  'playability.flute': 'how fast can the flute play this | trill on the high flute | flute can\'t breathe in this passage | too high for the flute',
+  'playability.clarinet': 'clarinet leap down a tenth | the clarinet break | how high can the clarinet go | clarinet passage over the break',
+  'playability.oboe': 'oboe soft low entry | how high can the oboe go | oboe long phrase breath | oboe trill that doesn\'t work',
+  'playability.bassoon': 'bassoon trills | bassoon fast passage | how high is safe for the bassoon | contrabassoon range',
+  'playability.wind-breathing': 'can the player breathe in this passage | long phrase for winds | how long can a flute hold a note | where should the wind player take breath',
+  'playability.string-shifts-and-positions': 'is this string passage too hard | violin shifts | too high for the violins to play in tune | open strings in a solo',
+  'playability.string-double-stops': 'can the violin play this two-note chord | double stop on the cello | how wide can a double stop be | parallel sixths on violin',
+  'playability.string-triple-and-quadruple-stops': 'four-note chord on the violin | can the viola play a triple stop | big chord for a solo violin | can the double bass play chords',
 };
