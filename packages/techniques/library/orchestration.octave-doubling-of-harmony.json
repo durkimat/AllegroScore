@@ -1,0 +1,61 @@
+{
+  "id": "orchestration.octave-doubling-of-harmony",
+  "version": 1,
+  "name": "Four-part harmony enlarged by octave doubling",
+  "category": "orchestration",
+  "summary": "Orchestral harmony is usually four parts; larger sounds come from doubling the upper parts at the octave, and the bass only below.",
+  "description": "Chords that look like five, six, seven or eight parts are usually four-part harmony with extra notes doubling the upper three parts in the octave above. The bass is only doubled in the lower octave. In widely spaced harmony, double the top two parts in octaves but not the tenor, which would crowd the middle, and do not double the bass in a way that mixes it with the other parts. Unisons that appear from doubling do no harm. Consecutive octaves between upper parts are still bad, but the fifths that come from doubling three upper parts moving in sixth chords do not matter. Do not double the bass of an inverted dominant or other seventh chord in the upper parts. The usual rules for pedals and passing notes apply, and a held top or inner note is more effective with the variety of orchestral colour than on the piano.",
+  "whenToUse": "When a four-part chord progression has to sound bigger or be shared between sections.",
+  "howToApply": [
+    "Write the harmony in four parts first and check it as ordinary part-writing.",
+    "To make it fuller, copy one, two or all three upper parts an octave higher; leave the bass alone, or double it only in the octave below.",
+    "In wide spacing, double soprano and alto, not the tenor.",
+    "Never double the bass note of an inverted dominant or other seventh chord in an upper part.",
+    "Let unisons that come from doubling stand; do not rewrite good voice-leading to avoid them."
+  ],
+  "impact": "A big sound that is still the same clear four-part progression, with no accidental parallel octaves.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.chord-spacing",
+    "voice-leading.doubling-and-unison"
+  ],
+  "tags": [
+    "harmony",
+    "doubling",
+    "octave",
+    "four-part",
+    "spacing",
+    "orchestration"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter III, \"Harmony\", \"Number of harmonic parts: duplication\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the four-part basis, the octave-doubling rules and the cautions.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "orchestration.economy-of-colour",
+  "version": 1,
+  "name": "Economy of orchestral colour",
+  "category": "orchestration",
+  "summary": "Do not use everything all the time: keep groups back so that their entry is fresh, and bring in a rested brass section at pp or ff, not mf.",
+  "description": "The ear cannot take the whole orchestra at once for long. Strings are the favourite group, then woodwind, brass, timpani, harp, pizzicato effects and finally the percussion, with celesta, glockenspiel, piano and castanets used least because they are so distinctive. A group that has been silent for a while sounds fresh when it returns; trombones, trumpets and tuba may rest for long periods, and percussion is seldom used all together. After a long rest, horns, trombones and tuba should come back at pp or ff rather than p, f, mp or mf, which sound colourless, and for the same reason a piece should not begin or end mf or mp.",
+  "whenToUse": "When a score feels heavy or samey, or when planning when each group first comes in.",
+  "howToApply": [
+    "List which groups are playing in each section and leave some out on purpose.",
+    "Introduce the rarest colours (percussion, celesta, harp) sparingly and in single instruments or small groups.",
+    "Bring a long-resting brass group back at pp or ff.",
+    "Avoid starting or ending a piece at mf or mp."
+  ],
+  "impact": "Fresh entries and a feeling of growth, because the full sound is saved for when it matters.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "beginner",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.crescendo-by-adding-timbres"
+  ],
+  "tags": [
+    "economy of colour",
+    "orchestral variety",
+    "group entry",
+    "save the tutti"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Economy in orchestral colour\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the order of favourite groups, the re-entry dynamics and the opening and closing remark.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "orchestration.accompanying-a-solo-voice",
+  "version": 1,
+  "name": "Accompanying a solo voice",
+  "category": "orchestration",
+  "summary": "Keep the accompaniment light and transparent so the singer is free: strings are the most transparent, then woodwind, then brass, and avoid heavy doubling.",
+  "description": "The accompaniment should be light enough that the singer can use every shade of dynamics, but support a full-voiced lyrical moment well. Strings are the most transparent group, then woodwind, then brass in the order horns, trombones, trumpets. Plucked strings with harp are especially friendly to a voice. Long sustained notes cover a singer more than short detached ones. Strings doubled by woodwind and brass, or brass doubled by woodwind, can drown a voice, as can percussion tremolo, two oboes or clarinets in unison, or long held double-bass notes (which beat against the voice). A singer who is busy with fast or florid music should have a light accompaniment with no doubling. If strings and woodwind do play together, let one group sustain harmony while the other has a melodic figure. Incessant four-part harmony is a burden; thin the number of parts, hold some as pedals, leave pauses and keep the harmony within an octave or two. Women's voices are covered more easily by harmony in their own register than men's.",
+  "whenToUse": "Writing orchestral or band accompaniment for an aria, a song or a solo singer.",
+  "howToApply": [
+    "Start with strings, or plucked strings and harp, for the most transparent support.",
+    "Use short or moving notes rather than long sustained chords under the voice, and avoid sustained double-bass notes.",
+    "Do not stack groups or double instruments in unison under the voice.",
+    "Give one group sustained harmony and the other a figure, if you want both strings and winds.",
+    "Thin the harmony and leave pauses for florid or declamatory singing; fill out and support at climaxes."
+  ],
+  "impact": "The singer can be heard and can shade the voice freely.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.doubling-voices-with-instruments",
+    "orchestration.melody-and-harmony-colours"
+  ],
+  "tags": [
+    "accompaniment",
+    "solo voice",
+    "singer",
+    "transparency",
+    "aria",
+    "orchestration"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter V, \"Combination of the human voice with orchestra\", \"Orchestral accompaniment of solo voices\": \"General remarks\" and \"Transparence of accompaniment. Harmony\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the transparency order, the groups to avoid and the thinning of parts.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

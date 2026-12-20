@@ -1,0 +1,57 @@
+{
+  "id": "orchestration.accompanying-a-chorus",
+  "version": 1,
+  "name": "Accompanying a chorus",
+  "category": "orchestration",
+  "summary": "A chorus is stronger than a soloist, so score it like instrumental music: double its parts with instruments, and keep the orchestra's dynamics in step with the voices.",
+  "description": "A chorus has much more unity and power than a solo voice, so it does not need such careful handling; over-refined orchestration can even hurt its sound. In general, choral works are orchestrated by the rules for purely instrumental music. The dynamics in chorus and orchestra must correspond. Doubling one orchestral group with another, and coupling instruments of one kind in unison (two oboes, two clarinets, four horns, three trombones), are both possible if the music needs them. Doubling the choral parts with instruments is generally a good idea. In singing passages the doubling can be melodic and be more ornamental in the orchestra than in the chorus. For single shouts or recitative, plain harmonic doubling is better than melodic. Do not reproduce in the orchestra the repeated notes of declamation that are not part of the rhythmic basis; double only the melodic or harmonic framework.",
+  "whenToUse": "Scoring a choral piece with orchestra, or turning a keyboard accompaniment into orchestral parts.",
+  "howToApply": [
+    "Write the orchestra as you would for an instrumental piece, with matching dynamics.",
+    "Double each choral part with a suitable instrument group for support.",
+    "Let the orchestra be more decorative than the voices in lyrical passages.",
+    "For short shouts or declamation, double the harmony only, and skip repeated note rhythms."
+  ],
+  "impact": "A choir that is firmly supported and a balanced, full-sounding ensemble.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.doubling-voices-with-instruments",
+    "choral.divisi-and-doubling"
+  ],
+  "tags": [
+    "orchestra with chorus",
+    "choral accompaniment by orchestra",
+    "orchestral doubling of chorus parts"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter V, \"Combination of the human voice with orchestra\", \"Orchestral accompaniment of the chorus\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the general rule, doubling, and the advice on declamation.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

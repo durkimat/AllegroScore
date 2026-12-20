@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.echo-and-imitation",
+  "version": 1,
+  "name": "Echo and imitation between instruments",
+  "category": "orchestration",
+  "summary": "Answer a phrase in an instrument of matching register, and for an echo use a weaker instrument of related colour.",
+  "description": "When a phrase is imitated higher it should go to a higher instrument and vice versa; breaking this gives an unnatural effect, such as a clarinet's high notes replying to an oboe's low ones. For an echo, which is quieter and also sounds far away, the second instrument should be weaker than the first but of related colour: a muted brass instrument echoing the same phrase played open, muted trumpets echoing oboes, or flutes echoing clarinets and oboes. A woodwind cannot echo strings, or the other way round, because the colours are too different. Imitation in octaves with a drop in volume can also sound like an echo.",
+  "whenToUse": "When a phrase is repeated or answered, especially quietly or as if from far away.",
+  "howToApply": [
+    "Give a higher answer to a higher instrument and a lower answer to a lower one.",
+    "For an echo, pick a weaker instrument of related colour (flute after oboe or clarinet, muted brass after open brass).",
+    "Do not echo strings with woodwind or the reverse.",
+    "Lower the dynamic for the answer."
+  ],
+  "impact": "A convincing question-and-answer or distance effect.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.alternating-chord-colours",
+    "texture.antiphonal-writing"
+  ],
+  "tags": [
+    "echo",
+    "imitation",
+    "answer",
+    "muted",
+    "orchestration"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Repetition of phrases, imitation, echo\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the register rule and the echo pairings.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

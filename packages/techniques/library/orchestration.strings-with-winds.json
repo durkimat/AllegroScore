@@ -1,0 +1,60 @@
+{
+  "id": "orchestration.strings-with-winds",
+  "version": 1,
+  "name": "Doubling strings with woodwinds",
+  "category": "orchestration",
+  "summary": "Put a woodwind in unison with a string line to change its colour and strength: the strings stay in front when the two are of equal weight, and the woodwind is softened.",
+  "description": "A woodwind playing the same notes as a string instrument adds resonance to the strings, while the strings take the edge off the woodwind. When the two are of similar power (violins with one oboe, cellos with a bassoon) the strings still lead; stack several winds on one string section and the winds win. The most natural pairings are neighbours in register: violins with flute, oboe or clarinet; violas with oboe, cor anglais, clarinet or bassoon; cellos with clarinet, bass clarinet or bassoon; basses with bass clarinet or bassoon. The reasons to do it are to get a new colour that is not quite either instrument, to give the strings more ring, or to soften the woodwind. The woodwind generally loses more of its own character than the strings do.",
+  "whenToUse": "When a string melody or bass line needs a new colour or a bit more weight without turning it into a woodwind line.",
+  "howToApply": [
+    "Choose the woodwind that lies in the same register as the strings: flute or oboe with violins, clarinet or bassoon with violas and cellos, bassoon or bass clarinet with the basses.",
+    "Start with one wind to a string section so the strings keep the lead; add winds only if you want the winds to take over.",
+    "Decide what the doubling is for (new colour, more ring in the strings, softer winds) and check that it does that.",
+    "Keep the doubling in unison or octaves; do not give the wind a different line."
+  ],
+  "impact": "The line gets a blended colour that neither group makes alone, and the strings gain resonance.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.chord-spacing",
+    "choral.divisi-and-doubling"
+  ],
+  "tags": [
+    "doubling",
+    "woodwind",
+    "strings",
+    "unison",
+    "blend",
+    "orchestration"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter II, \"Melody in different groups of instruments combined together\", section C \"Combination of strings and wind\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the pairings, the balance rule and the three purposes.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

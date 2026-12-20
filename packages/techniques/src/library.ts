@@ -141,6 +141,18 @@ import e_melodySequence from '../library/melody.sequence.json';
 import e_melodyStepwiseContour from '../library/melody.stepwise-contour.json';
 import e_melodySyntheticScales from '../library/melody.synthetic-scales.json';
 import e_melodyWholeTone from '../library/melody.whole-tone.json';
+import e_orchestrationAccompanyingAChorus from '../library/orchestration.accompanying-a-chorus.json';
+import e_orchestrationAccompanyingASoloVoice from '../library/orchestration.accompanying-a-solo-voice.json';
+import e_orchestrationAlternatingChordColours from '../library/orchestration.alternating-chord-colours.json';
+import e_orchestrationChordSpacing from '../library/orchestration.chord-spacing.json';
+import e_orchestrationCrescendoByAddingTimbres from '../library/orchestration.crescendo-by-adding-timbres.json';
+import e_orchestrationDoublingVoicesWithInstruments from '../library/orchestration.doubling-voices-with-instruments.json';
+import e_orchestrationEchoAndImitation from '../library/orchestration.echo-and-imitation.json';
+import e_orchestrationEconomyOfColour from '../library/orchestration.economy-of-colour.json';
+import e_orchestrationMelodyAndHarmonyColours from '../library/orchestration.melody-and-harmony-colours.json';
+import e_orchestrationOctaveDoublingOfHarmony from '../library/orchestration.octave-doubling-of-harmony.json';
+import e_orchestrationPassingAPhraseBetweenInstruments from '../library/orchestration.passing-a-phrase-between-instruments.json';
+import e_orchestrationStringsWithWinds from '../library/orchestration.strings-with-winds.json';
 import e_popFragileAndAbsentTonic from '../library/pop.fragile-and-absent-tonic.json';
 import e_popMelodyAndPhrasing from '../library/pop.melody-and-phrasing.json';
 import e_popRhythmBackbeatTresillo from '../library/pop.rhythm-backbeat-tresillo.json';
@@ -356,6 +368,18 @@ export const LIBRARY: Technique[] = [
   e_melodyStepwiseContour,
   e_melodySyntheticScales,
   e_melodyWholeTone,
+  e_orchestrationAccompanyingAChorus,
+  e_orchestrationAccompanyingASoloVoice,
+  e_orchestrationAlternatingChordColours,
+  e_orchestrationChordSpacing,
+  e_orchestrationCrescendoByAddingTimbres,
+  e_orchestrationDoublingVoicesWithInstruments,
+  e_orchestrationEchoAndImitation,
+  e_orchestrationEconomyOfColour,
+  e_orchestrationMelodyAndHarmonyColours,
+  e_orchestrationOctaveDoublingOfHarmony,
+  e_orchestrationPassingAPhraseBetweenInstruments,
+  e_orchestrationStringsWithWinds,
   e_popFragileAndAbsentTonic,
   e_popMelodyAndPhrasing,
   e_popRhythmBackbeatTresillo,

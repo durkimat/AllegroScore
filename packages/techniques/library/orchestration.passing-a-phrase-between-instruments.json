@@ -1,0 +1,58 @@
+{
+  "id": "orchestration.passing-a-phrase-between-instruments",
+  "version": 1,
+  "name": "Passing a phrase from one instrument to another",
+  "category": "orchestration",
+  "summary": "Hand a melody on by overlapping the last note of one instrument with the first note of the next, to cover a wide range or to split one phrase into two colours.",
+  "description": "A phrase or figure is often passed from one instrument to another. To join the pieces smoothly, the last note of one instrument is made to coincide with the first note of the next. This is used when the range of a passage is too wide for any single instrument, or when you want to split a phrase between two colours. The same method carries a run that spans most of the orchestra's range: each instrument hands over to the next on one or two notes they share, and the division is chosen to keep the whole passage balanced.",
+  "whenToUse": "For a line wider than one instrument can play, or to give one phrase two colours.",
+  "howToApply": [
+    "Choose where the line leaves the first instrument's comfortable range.",
+    "Let the next instrument enter on the last note of the first (one or two notes in common).",
+    "Choose the handover points so the passage keeps an even balance."
+  ],
+  "impact": "A seamless line across instruments with no gap or lurch in volume.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.strings-with-winds",
+    "orchestration.echo-and-imitation"
+  ],
+  "tags": [
+    "handover",
+    "melody",
+    "relay",
+    "range",
+    "orchestration"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Transference of passages and phrases\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the overlap rule and the two purposes.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

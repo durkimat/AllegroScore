@@ -1,0 +1,59 @@
+{
+  "id": "orchestration.melody-and-harmony-colours",
+  "version": 1,
+  "name": "Different colours for melody and harmony",
+  "category": "orchestration",
+  "summary": "Give the harmony a different colour from the melody: harmony in the woodwind under a brass tune, harmony in horns under a woodwind tune.",
+  "description": "The harmonic basis should differ from the melody not only in fullness and loudness but in colour. If a fanfare or tune is given to brass (trumpets or horns), the harmony underneath goes to the woodwind; if the tune is in oboes and clarinets, the harmony goes to the horns. Whether to add woodwind harmony under a string tremolo depends on the aim: leave it out when you want a sharp difference between harmony and melody and set the balance with dynamics, or add it for a fuller, rounder harmonic basis. The choice of scoring also depends on the surrounding passages, whether this one complements or contrasts with them, and whether it is a climax or a step.",
+  "whenToUse": "When a melody gets lost in its accompaniment, or the accompaniment sounds thin or too prominent.",
+  "howToApply": [
+    "Decide whether the harmony should be sharply separate from the tune or a full, rounded background.",
+    "Give tune and harmony different families: brass tune with woodwind harmony, woodwind tune with horn harmony.",
+    "Balance with dynamic marks, not just instrument choice.",
+    "Check how the passage fits the sections before and after."
+  ],
+  "impact": "A tune that stands out clearly over a harmonic bed of a different colour.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.strings-with-winds",
+    "orchestration.accompanying-a-solo-voice"
+  ],
+  "tags": [
+    "melody",
+    "accompaniment",
+    "balance",
+    "colour",
+    "orchestration"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Different ways of orchestrating the same music\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the colour pairings and the choice of harmony or none.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

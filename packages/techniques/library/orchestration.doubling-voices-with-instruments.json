@@ -1,0 +1,60 @@
+{
+  "id": "orchestration.doubling-voices-with-instruments",
+  "version": 1,
+  "name": "Doubling voices with instruments",
+  "category": "orchestration",
+  "summary": "Double a vocal line with an instrument only in short phrases, using violins, violas, clarinets or oboes for women, and violas, cellos, bassoons or horns for men.",
+  "description": "Doubling a vocal melody in unison or octaves with orchestral instruments is common but should not go on for long; it is for isolated phrases. For women's voices the natural unison doublers are violins, violas, clarinets and oboes; for men's voices, violas, cellos, bassoons and horns. Octave doubling is usually done above. Trombones and trumpets cover the voice and should not be used. Constant doubling is a problem because it limits the singer's freedom and replaces the voice's own colour with a mixed one. A few doubled phrases help give the voice support and colour, but only in strict tempo. At a climax, or when the voice is outside its normal range, supporting it in the register where it sings (for example with a brass entry or a rush of strings) lets the voice sound less strained.",
+  "whenToUse": "Giving a singer extra support or colour at a phrase, or at a climax.",
+  "howToApply": [
+    "Pick the doubler from the voice: violins, violas, clarinets, oboes for women; violas, cellos, bassoons, horns for men.",
+    "Double only in short phrases, not continuously, and only when the tempo is steady.",
+    "Place octave doublings above the voice.",
+    "Never use trombones or trumpets as the doubler.",
+    "At a loud climax or an extreme note, add support in the voice's own register."
+  ],
+  "impact": "The voice gets colour and support without losing its own character.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.accompanying-a-solo-voice",
+    "orchestration.accompanying-a-chorus"
+  ],
+  "tags": [
+    "doubling",
+    "voice",
+    "singer",
+    "support",
+    "orchestration"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter V, \"Combination of the human voice with orchestra\", \"Doubling voices in the orchestra\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the voice-to-instrument pairings, the cautions and the climax advice.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

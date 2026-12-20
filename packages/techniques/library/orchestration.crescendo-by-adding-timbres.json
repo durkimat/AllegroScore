@@ -1,0 +1,57 @@
+{
+  "id": "orchestration.crescendo-by-adding-timbres",
+  "version": 1,
+  "name": "Building a crescendo by adding groups",
+  "category": "orchestration",
+  "summary": "For a crescendo, bring a second group in softly while the first grows, so the colour thickens as the sound swells; take a group away to diminuendo.",
+  "description": "Putting two groups, or two timbres of one group, against each other on sustained notes or chords turns a simple colour into a complex one, either at once or gradually. It is used to build a crescendo: the first group crescendos slowly while the second enters piano or pianissimo and rises faster, which makes the whole process more tense as the colour changes. The opposite process, going from a complex colour to a simple one by dropping a group, belongs with the diminuendo.",
+  "whenToUse": "When a sustained crescendo or diminuendo needs more than just louder or softer playing.",
+  "howToApply": [
+    "Start with one group at a gentle crescendo.",
+    "Bring a second group in at piano or pianissimo while the first is still growing.",
+    "Let the second group crescendo faster so it catches up.",
+    "For a diminuendo, drop groups out one at a time instead of only playing softer."
+  ],
+  "impact": "A crescendo that changes colour as well as volume, which feels more tense and more natural.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.economy-of-colour",
+    "orchestration.alternating-chord-colours"
+  ],
+  "tags": [
+    "orchestral crescendo",
+    "second group enters softly",
+    "thicken the colour"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Amplification and elimination of tone qualities\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the crescendo method and its reverse.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

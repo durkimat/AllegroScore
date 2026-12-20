@@ -1,0 +1,60 @@
+{
+  "id": "orchestration.chord-spacing",
+  "version": 1,
+  "name": "Spacing chords across the orchestra",
+  "category": "orchestration",
+  "summary": "Space a chord like the natural harmonic series: wide intervals low, close together high, with no empty gap in the middle.",
+  "description": "The natural series of overtones is a good guide: the widest intervals sit at the bottom and they get closer as you go up. Keep the bass no more than about an octave below the next part (tenor spacing) and make sure the chord's essential notes are not missing from the upper parts. Wide empty gaps between the top and bottom of a chord are worst in loud passages; they can pass in soft ones. A progression where the outer parts diverge can be done by adding middle parts a few at a time, and when they converge, taking the middle parts away one by one. How the inner parts are placed is a question of the greatest importance.",
+  "whenToUse": "When a chord sounds hollow, thin or muddy, or when a crescendo or diminuendo can be built by adding or removing parts.",
+  "howToApply": [
+    "Put the widest interval at the bottom and narrow upward, as in the overtone series.",
+    "Keep the bass within about an octave of the part above it.",
+    "Check each chord has its third (or the notes that identify it) in the upper parts.",
+    "Avoid a large empty gap between the bass and upper parts, especially at forte.",
+    "For outer parts that move apart, bring in middle voices gradually; for ones that move together, drop them one at a time."
+  ],
+  "impact": "Chords that sound full and in tune with themselves at any volume.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "orchestration.octave-doubling-of-harmony",
+    "voice-leading.spacing-and-range"
+  ],
+  "tags": [
+    "spacing",
+    "chord",
+    "voicing",
+    "overtone series",
+    "orchestration"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter III, \"Harmony\", \"Distribution of notes in chords\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for the overtone-series guide, the bass distance and the diverging and converging progressions.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

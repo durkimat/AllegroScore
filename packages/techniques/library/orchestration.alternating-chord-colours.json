@@ -1,0 +1,60 @@
+{
+  "id": "orchestration.alternating-chord-colours",
+  "version": 1,
+  "name": "Alternating chords between groups",
+  "category": "orchestration",
+  "summary": "Pass a chord progression back and forth between instrument groups, or hand the same chord from one group to another, keeping the parts moving smoothly.",
+  "description": "A common method is to give successive chords to different groups. Even though the sound jumps from group to group, each part should move as smoothly as if it did not jump octaves, which matters most in chromatic passages (to avoid false relations). The rule can be broken on purpose when you want a strong contrast of colour between two chords. Another method is to pass the same chord, in the same position, from one group to the other: the first group plays a short chord and the second takes it up straight away, in the same octave or another. The two groups need not have the same dynamic.",
+  "whenToUse": "For question-and-answer between sections, antiphonal effects, or colour changes within a chord progression.",
+  "howToApply": [
+    "Give each chord in turn to a different group (strings, woodwind, brass) and write the voice-leading as if it were one instrument.",
+    "Watch chromatic lines so the move between groups does not create a false relation.",
+    "Or pass one chord, in the same position, from one group to the next, with the second group entering as the first stops.",
+    "The two groups do not need the same dynamic."
+  ],
+  "impact": "Contrast and echo of colour without breaking the harmonic line.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "texture.antiphonal-writing",
+    "orchestration.echo-and-imitation"
+  ],
+  "tags": [
+    "antiphonal",
+    "alternating",
+    "chords",
+    "groups",
+    "call and response",
+    "orchestration"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "N. Rimsky-Korsakov, Principles of Orchestration, ed. M. Steinberg, trans. E. Agate (1912); Chapter IV, \"Composition of the orchestra\", \"Chords of different tone quality used alternately\". Read in the Project Gutenberg text (EBook #33900) via the Internet Archive, 2026-12-20. Used for both methods and the false-relation caution.",
+      "url": "https://www.gutenberg.org/ebooks/33900",
+      "licence": "public-domain",
+      "use": "reference",
+      "note": "Public domain. Written in our own words from what the chapter says; it is a 1912 treatise on a late-Romantic Russian orchestra, so modern practice may differ."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}
