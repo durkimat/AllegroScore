@@ -1,0 +1,60 @@
+{
+  "id": "playability.horn",
+  "version": 1,
+  "name": "Horn range, stopping and fatigue",
+  "category": "orchestration",
+  "summary": "The horn is most agile and secure from written C4 to C5, tires the lips most of all the brass, and is not suited to fast figuration or many skips.",
+  "description": "Horn parts are written in F and sound a fifth lower. The core of the range is written C4 to C5, where it is most agile. Above written A5 the tone brightens and soft playing gets harder; written C6 is playable but weak. Below written D3 the tone is dark, and below about F#2 it is muddy and slow; pedal notes are limited to soft or medium dynamics. Low and middle-low notes respond slowly, so fast or precisely tongued passages belong in the core range. Many skips and delicate high entries are risky. The horn is arguably the most tiring brass: players need roughly 15 to 30 seconds of rest to recover the lips. Hand stopping marked with a plus changes the pitch by a semitone and is fuzzy below written C4; it is a special effect that is easy to overuse. Horns 1 and 3 usually take the higher parts and 2 and 4 the lower.",
+  "whenToUse": "When writing horn parts or checking a horn part that is high, low, fast or skipping.",
+  "howToApply": [
+    "Keep melodic horn writing in the written C4 to C5 core where possible.",
+    "Keep fast tongued passages out of the low register.",
+    "Avoid many skips and exposed high entries.",
+    "Give the horns real rests, 15 to 30 seconds where possible.",
+    "Use stopped notes sparingly and not below written C4."
+  ],
+  "impact": "Horn parts that sound secure and can be played.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.brass-general",
+    "playability.trumpet",
+    "playability.trombone-and-tuba"
+  ],
+  "tags": [
+    "horn range",
+    "horn too fast",
+    "stopped horn",
+    "horn fatigue"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Brass\": Horn page. Read online 2026-12-20. Used for range, agility, fatigue and stopping facts.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/category/Brass",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

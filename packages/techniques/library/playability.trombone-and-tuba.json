@@ -1,0 +1,60 @@
+{
+  "id": "playability.trombone-and-tuba",
+  "version": 1,
+  "name": "Trombone and tuba: slide, air and register",
+  "category": "orchestration",
+  "summary": "Trombone is slower than trumpet in passagework because of the slide, and is strongest from F3 to Bb4; tuba is agile from C2 to G3 and uses the most air of any brass.",
+  "description": "On trombone the slide has seven positions, so fast passagework is limited and the slide movement between notes is usually hidden by tonguing; slurs mark musical intent more than technique. The tenor's showcase register is about F3 to Bb4 for power and singing tone. Pedal notes are more effective than on other brass, especially on bass trombone. The F attachment, worked by the left thumb, lengthens the tube and gives the lowest notes and trills, but cannot be used while the left hand holds a mute. Slide glissandi only work between positions of the same partial. Tuba tone is even across the range; it is agile from about C2 to G3, slower in its lowest octave, and tenuous from about C4 to G#4. It needs more air than any other brass at any dynamic, so long low loud notes must be re-attacked and breaths indicated. Only straight mutes are used, and they take longer to fit.",
+  "whenToUse": "When writing bass-line or low-brass parts or checking them for speed, range and breathing.",
+  "howToApply": [
+    "Keep fast figures for trombone modest and tongued.",
+    "Put trombone melody around F3 to Bb4.",
+    "Keep fast tuba passages between C2 and G3.",
+    "Mark breaths for long low tuba notes.",
+    "Do not rely on a slide gliss between different partials."
+  ],
+  "impact": "Low-brass parts that fit the instruments.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.brass-general",
+    "playability.horn",
+    "playability.trumpet"
+  ],
+  "tags": [
+    "trombone slide speed",
+    "tuba range",
+    "low brass breathing",
+    "trombone F attachment"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Brass\": Trombone and Tuba pages. Read online 2026-12-20. Used for slide, register, air and mute facts.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/category/Brass",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

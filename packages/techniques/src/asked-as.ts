@@ -306,4 +306,8 @@ export const ASKED_AS: Record<string, string> = {
   'playability.string-shifts-and-positions': 'is this string passage too hard | violin shifts | too high for the violins to play in tune | open strings in a solo',
   'playability.string-double-stops': 'can the violin play this two-note chord | double stop on the cello | how wide can a double stop be | parallel sixths on violin',
   'playability.string-triple-and-quadruple-stops': 'four-note chord on the violin | can the viola play a triple stop | big chord for a solo violin | can the double bass play chords',
+  'playability.brass-general': 'can the brass play this | too many leaps for the brass | brass need a rest | time to put in a mute',
+  'playability.trumpet': 'is this too high for the trumpet | how high can a trumpet play | trumpet part wears out the player | trumpet leap too wide',
+  'playability.horn': 'is this horn part playable | how high can the horn go | stopped horn notes | horns get tired',
+  'playability.trombone-and-tuba': 'can the trombone play this fast | how low can the tuba go | tuba needs to breathe | trombone slide too quick',
 };

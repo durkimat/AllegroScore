@@ -1,0 +1,60 @@
+{
+  "id": "playability.trumpet",
+  "version": 1,
+  "name": "Trumpet range, endurance and leaps",
+  "category": "orchestration",
+  "summary": "Write trumpet comfortably from C4 to G5 (written), be careful above C6, and watch endurance and wide leaps more than tonguing speed.",
+  "description": "The written range is about C4 to G5, agile throughout and getting stronger as it rises. Quiet, subtle playing is hard above the staff, the tone loses roundness above C6, and most orchestral players are not comfortable above D6. The lowest tritone lacks body and has no alternate fingerings, so avoid fast passages and trills there. Endurance is the main limit: a passage that is easy for a bar can be nearly impossible if sustained for about fifteen seconds, and high notes tire most. Large or regular leaps are the other main difficulty. Tonguing speeds are otherwise flexible. A single trumpet at forte cuts through a dense texture and several at fortissimo can overwhelm. Piccolo trumpet adds only about a third above the normal range, not an octave.",
+  "whenToUse": "When a trumpet part goes high, stays high, or leaps a lot.",
+  "howToApply": [
+    "Keep most trumpet writing between C4 and G5 written.",
+    "Keep notes above C6 short and rare.",
+    "Avoid fast figures and trills in the bottom tritone.",
+    "Limit how long high or loud passages go on without a rest.",
+    "Avoid regular wide leaps."
+  ],
+  "impact": "Trumpet parts within what players can do.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.brass-general",
+    "playability.horn",
+    "playability.trombone-and-tuba"
+  ],
+  "tags": [
+    "trumpet range",
+    "trumpet too high",
+    "high trumpet endurance",
+    "trumpet leaps"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Brass\": Trumpet page. Read online 2026-12-20. Used for the range, endurance and leap limits.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/category/Brass",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

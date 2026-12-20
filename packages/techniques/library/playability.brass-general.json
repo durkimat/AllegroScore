@@ -1,0 +1,61 @@
+{
+  "id": "playability.brass-general",
+  "version": 1,
+  "name": "Brass agility, endurance and mutes",
+  "category": "orchestration",
+  "summary": "Brass tire quickly, move by leap less easily than winds, and need time to change mutes; write rests, favour repeated notes and small slurred steps over wide fast leaps, and plan mute changes.",
+  "description": "Brass are less agile than woodwinds at changing pitch fast or by leap; rhythmic drive usually comes from repeated notes (single, double or triple tongued) mixed with small slurred steps and the odd skip. Tonguing does not let the lips move faster. A big leap is harder than on other instruments because the player must hear the note and set the lips before entering cold. Lips tire, high notes most, so rests matter more than for other instruments. Low notes use more air than high ones, and loud playing needs about twice the breaths of soft. Putting a mute in can take up to about ten seconds (longer on tuba), so leave a rest and say in advance which mute is coming. A straight mute works for every brass and at any dynamic; sealed mutes such as harmon and practice mutes are much quieter. Hand or plunger muting is marked with a plus for closed and a circle for open.",
+  "whenToUse": "When writing or checking any brass part: fast passages, big leaps, long stretches without rest, or a mute change.",
+  "howToApply": [
+    "Build fast brass lines from repeated notes and small slurred steps, with an occasional skip.",
+    "Avoid fast wide leaps, especially into a high note from silence.",
+    "Give the brass rests, more after high or loud playing.",
+    "Leave a gap of several seconds, and a written warning, before a mute change.",
+    "Allow breaths about twice as often in loud passages as soft ones."
+  ],
+  "impact": "Brass lines that stay playable and do not wear out the players.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.trumpet",
+    "playability.horn",
+    "playability.trombone-and-tuba",
+    "playability.wind-breathing"
+  ],
+  "tags": [
+    "brass endurance",
+    "brass leaps",
+    "mute change time",
+    "brass tonguing"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Brass\": Introduction page. Read online 2026-12-20. Used for agility, endurance, breathing and mute facts.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/category/Brass",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-20",
+  "updatedAt": "2026-12-20"
+}

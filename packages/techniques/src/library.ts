@@ -224,12 +224,16 @@ import e_orchestrationWoodwindOctaveDoubling from '../library/orchestration.wood
 import e_orchestrationWoodwindTechnique from '../library/orchestration.woodwind-technique.json';
 import e_orchestrationWoodwindUnisonCombinations from '../library/orchestration.woodwind-unison-combinations.json';
 import e_playabilityBassoon from '../library/playability.bassoon.json';
+import e_playabilityBrassGeneral from '../library/playability.brass-general.json';
 import e_playabilityClarinet from '../library/playability.clarinet.json';
 import e_playabilityFlute from '../library/playability.flute.json';
+import e_playabilityHorn from '../library/playability.horn.json';
 import e_playabilityOboe from '../library/playability.oboe.json';
 import e_playabilityStringDoubleStops from '../library/playability.string-double-stops.json';
 import e_playabilityStringShiftsAndPositions from '../library/playability.string-shifts-and-positions.json';
 import e_playabilityStringTripleAndQuadrupleStops from '../library/playability.string-triple-and-quadruple-stops.json';
+import e_playabilityTromboneAndTuba from '../library/playability.trombone-and-tuba.json';
+import e_playabilityTrumpet from '../library/playability.trumpet.json';
 import e_playabilityWindBreathing from '../library/playability.wind-breathing.json';
 import e_playabilityWoodwindFingeringAndTone from '../library/playability.woodwind-fingering-and-tone.json';
 import e_popFragileAndAbsentTonic from '../library/pop.fragile-and-absent-tonic.json';
@@ -530,12 +534,16 @@ export const LIBRARY: Technique[] = [
   e_orchestrationWoodwindTechnique,
   e_orchestrationWoodwindUnisonCombinations,
   e_playabilityBassoon,
+  e_playabilityBrassGeneral,
   e_playabilityClarinet,
   e_playabilityFlute,
+  e_playabilityHorn,
   e_playabilityOboe,
   e_playabilityStringDoubleStops,
   e_playabilityStringShiftsAndPositions,
   e_playabilityStringTripleAndQuadrupleStops,
+  e_playabilityTromboneAndTuba,
+  e_playabilityTrumpet,
   e_playabilityWindBreathing,
   e_playabilityWoodwindFingeringAndTone,
   e_popFragileAndAbsentTonic,
