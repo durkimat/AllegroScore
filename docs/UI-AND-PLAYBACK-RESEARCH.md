@@ -9,6 +9,10 @@ Status: the research as first written is below; the figures and gaps in it descr
 - Pizzicato/arco on strings and con sord./senza sord. on trumpet follow the words written above a note.
 - Typing notes on the computer keyboard, a right-click menu, and a Ctrl+K command search.
 - A composer field, printed with the title.
+- Breath marks and caesuras; segno, coda, Fine and D.C./D.S. jumps, followed in playback.
+- Notes can be played in from a MIDI keyboard. The browser only allows this over https or on `localhost`, so not on the home server as it is now.
+
+Still open from the lists below: page view and the new layout (waiting on your view of the mock-up), a properties panel, 8va lines, glissando, beam and stem control, cue notes, better orchestral samples (someone needs to listen), choir vowels from lyrics (same), dark mode, offline install and cloud save (need https or a decision).
 - Clipped palette tabs and "Adventurous" button fixed; the speed control is labelled.
 - **Layout proposal for you to judge:** `docs/mockups/layout-proposal.html` (pictures: `layout-desktop.png`, `layout-tablet.png`, `layout-portrait.png`). Not built.
 
