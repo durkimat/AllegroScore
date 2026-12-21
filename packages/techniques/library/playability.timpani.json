@@ -1,0 +1,58 @@
+{
+  "id": "playability.timpani",
+  "version": 1,
+  "name": "Timpani: drums, retuning and rolls",
+  "category": "orchestration",
+  "summary": "Allow at least five seconds to retune a timpani drum, plan around three to five drums, and do not give the timpanist other instruments.",
+  "description": "A timpani set usually has three to five drums, and a full set of five spans about two octaves. A pedal change needs at least about five seconds to be in tune, for each drum that changes. A roll is written with a tremolo mark, not a trill sign, and can alternate between the pitches of two drums. Downward glissandos without a roll are best avoided. In professional orchestras the timpanist plays only timpani.",
+  "whenToUse": "When writing timpani with changing notes, rolls or other percussion.",
+  "howToApply": [
+    "Keep the notes in use to what three to five drums can hold at once.",
+    "Leave five seconds or more for each retuning.",
+    "Write rolls with tremolo strokes.",
+    "Do not add another instrument to the timpanist."
+  ],
+  "impact": "Timpani parts that stay in tune and can be played.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.percussion",
+    "orchestration.tuned-percussion-and-keyboards"
+  ],
+  "tags": [
+    "timpani retuning",
+    "timpani range",
+    "timpani roll",
+    "kettle drums"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Percussion\": drums. Read online 2026-12-21. Used for drum count, retuning time, rolls and doubling.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/percussion/drums",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

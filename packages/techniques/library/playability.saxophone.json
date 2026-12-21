@@ -1,0 +1,58 @@
+{
+  "id": "playability.saxophone",
+  "version": 1,
+  "name": "Saxophone range and soft low notes",
+  "category": "orchestration",
+  "summary": "Keep saxophone parts up to written F#6 unless writing for a soloist, and do not ask for very soft playing on the bottom few notes.",
+  "description": "All saxophones share the same written fingering range, so a part moves between sizes on the page even though it sounds differently. The conventional top is written F#6; above it is the altissimo register, which solo parts can use from about G6 to C7 with some confidence and less predictably higher. The bottom four notes become progressively harder to play softly, and quiet attacks there are risky. Above written G5 the sound is brighter and clearer. Trills and tremolos work up to the altissimo range. Changing from alto to tenor is a harder double than many composers expect. The source mentions rules for slurring but does not state them in the pages read, and gives nothing on breathing.",
+  "whenToUse": "When writing or checking a saxophone part that is high, very low or quiet.",
+  "howToApply": [
+    "Keep section parts at or below written F#6.",
+    "Keep the lowest four written notes at a comfortable dynamic.",
+    "Save altissimo for a solo player.",
+    "Allow time when one player changes size of saxophone."
+  ],
+  "impact": "Saxophone parts that speak reliably.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.woodwind-fingering-and-tone",
+    "playability.wind-breathing"
+  ],
+  "tags": [
+    "saxophone range",
+    "altissimo",
+    "saxophone too high",
+    "low saxophone soft"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Woodwinds\": the saxophone family. Read online 2026-12-21. Used for the range, altissimo, soft low notes and doubling.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/woodwinds/saxophone-family",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

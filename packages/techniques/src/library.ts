@@ -229,9 +229,12 @@ import e_playabilityClarinet from '../library/playability.clarinet.json';
 import e_playabilityFlute from '../library/playability.flute.json';
 import e_playabilityHorn from '../library/playability.horn.json';
 import e_playabilityOboe from '../library/playability.oboe.json';
+import e_playabilityPercussion from '../library/playability.percussion.json';
+import e_playabilitySaxophone from '../library/playability.saxophone.json';
 import e_playabilityStringDoubleStops from '../library/playability.string-double-stops.json';
 import e_playabilityStringShiftsAndPositions from '../library/playability.string-shifts-and-positions.json';
 import e_playabilityStringTripleAndQuadrupleStops from '../library/playability.string-triple-and-quadruple-stops.json';
+import e_playabilityTimpani from '../library/playability.timpani.json';
 import e_playabilityTromboneAndTuba from '../library/playability.trombone-and-tuba.json';
 import e_playabilityTrumpet from '../library/playability.trumpet.json';
 import e_playabilityWindBreathing from '../library/playability.wind-breathing.json';
@@ -539,9 +542,12 @@ export const LIBRARY: Technique[] = [
   e_playabilityFlute,
   e_playabilityHorn,
   e_playabilityOboe,
+  e_playabilityPercussion,
+  e_playabilitySaxophone,
   e_playabilityStringDoubleStops,
   e_playabilityStringShiftsAndPositions,
   e_playabilityStringTripleAndQuadrupleStops,
+  e_playabilityTimpani,
   e_playabilityTromboneAndTuba,
   e_playabilityTrumpet,
   e_playabilityWindBreathing,

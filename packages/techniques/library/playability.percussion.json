@@ -1,0 +1,75 @@
+{
+  "id": "playability.percussion",
+  "version": 1,
+  "name": "Percussion: players, mallets and rolls",
+  "category": "orchestration",
+  "summary": "Write for few instruments per player, rarely ask for four mallets, and remember that some effects, such as a thumb roll or bowed vibraphone, cannot be kept up or done quickly.",
+  "description": "Players prefer parts that use few instruments, so think twice before adding one for a note or two. Four-mallet writing is rarely needed in orchestral music and frequent changes of interval within one hand are hard. Bowed vibraphone notes cannot follow each other quickly, and moving between the two rows of bars takes longer still. Glissandos on the black keys of the xylophone are awkward. A loud thumb roll on the tambourine lasts only a second or two, a soft one up to about five seconds. A roll is written as a tremolo; drum rolls are closed (buzz) unless marked otherwise.",
+  "whenToUse": "When sharing percussion among players or writing for mallet instruments.",
+  "howToApply": [
+    "Limit the instruments given to each player.",
+    "Write two-mallet lines unless a chord truly needs four.",
+    "Give bowed vibraphone notes time, and use two players for fast changes.",
+    "Keep tambourine thumb rolls short."
+  ],
+  "impact": "Percussion parts that players can set up and execute.",
+  "constraints": [],
+  "examples": [],
+  "styles": [
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "playability.timpani",
+    "orchestration.unpitched-percussion",
+    "orchestration.tuned-percussion-and-keyboards"
+  ],
+  "tags": [
+    "mallet writing",
+    "percussion players",
+    "tambourine roll",
+    "vibraphone bowing"
+  ],
+  "sources": [
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Percussion\": scoring. Read online 2026-12-21. Used for player load and roll notation.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/percussion/scoring",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    },
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Percussion\": mallet percussion. Read online 2026-12-21. Used for mallet, vibraphone and xylophone facts.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/percussion/mallet-percussion",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    },
+    {
+      "kind": "textbook",
+      "citation": "D. Freund and D. Cutler, Extreme Orchestration, in the Timbre and Orchestration Resource (timbreandorchestration.org), published February 2024; Extreme Orchestration, \"Percussion\": drums. Read online 2026-12-21. Used for thumb rolls and roll types.",
+      "url": "https://timbreandorchestration.org/isfee/extreme-orchestration/percussion/drums",
+      "licence": "unknown",
+      "use": "reference",
+      "note": "The site calls itself open-access but states no licence on the pages read, so we treat it as all rights reserved: facts only, in our own words, nothing copied. Check before approving."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft, from the cited source)"
+  ],
+  "reviews": [],
+  "createdAt": "2026-12-21",
+  "updatedAt": "2026-12-21"
+}

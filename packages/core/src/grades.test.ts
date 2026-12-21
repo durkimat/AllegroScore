@@ -128,6 +128,21 @@ describe('grades', () => {
     expect(make('tuba', 0, { step: 'C', alter: 0, octave: 3 })).toBe('');
   });
 
+  it('warns about saxophone extremes in written pitch', () => {
+    const make = (note: { step: string; alter: number; octave: number }, grade: number) => {
+      let s = flute(0, '#allegro 0.2\nm1\nMel: C4q C4q C4q C4q');
+      const v = Object.keys(s.measures[0]!.voices)[0]!;
+      // alto saxophone: sounds a major sixth below what is written
+      s = { ...s, parts: s.parts.map((p) => ({ ...p, name: 'Alto sax', instrument: 'alto-sax', sound: 'sax', transpose: { steps: -5, semitones: -9 } })) };
+      for (const e of s.measures[0]!.voices[v]!) e.pitches = [note as never];
+      return gradeProblems(s, { [s.parts[0]!.id]: grade as never }).filter((p) => p.code === 'grade-hazard').map((p) => p.message).join(' | ');
+    };
+    expect(make({ step: 'B', alter: -1, octave: 5 }, 8)).toMatch(/altissimo/); // written G6
+    expect(make({ step: 'A', alter: 0, octave: 5 }, 8)).toBe(''); // written F#6, the top of the ordinary range
+    expect(make({ step: 'E', alter: -1, octave: 3 }, 4)).toMatch(/play softly/); // written C4
+    expect(make({ step: 'E', alter: -1, octave: 3 }, 8)).toBe('');
+  });
+
   it('limits how many notes sound together in a piano part, and the high notes of a guitar part', () => {
     let s = flute(0, '#allegro 0.2\nm1\nMel: C4q C4q C4q C4q');
     const v = Object.keys(s.measures[0]!.voices)[0]!;

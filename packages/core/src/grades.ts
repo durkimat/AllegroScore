@@ -172,6 +172,10 @@ const HAZARDS: Record<string, Hazard[]> = {
     (c) => (c.trill && (c.written[0]! < B('G2') || c.written[0]! > B('A4') || [1, 3, 6].includes(c.written[0]! % 12)) ? 'this trill is a risk on the bassoon (avoid below G2, above A4 and on D♭, E♭ or G♭)' : undefined),
     (c) => (c.grade <= 5 && c.written.some((x) => x > B('G4')) ? 'fingerings get cumbersome above G4 on the bassoon' : undefined),
   ],
+  'alto-sax': [
+    (c) => (c.written.some((x) => x > B('F#6')) ? 'above written F♯6 is the altissimo register, which is for confident solo players' : undefined),
+    (c) => (c.grade <= 5 && c.written.some((x) => x <= B('C#4')) ? 'the bottom notes of the saxophone are hard to play softly' : undefined),
+  ],
   trumpet: [
     (c) => (c.written.some((x) => x > B('D6')) ? 'most orchestral trumpeters are not comfortable above D6' : c.grade <= 7 && c.written.some((x) => x > B('C6')) ? 'the trumpet tone loses its roundness above C6' : undefined),
     (c) => (c.trill && c.written[0]! < B('C4') ? 'trills and fast passages in the bottom of the trumpet have no alternate fingerings' : undefined),
@@ -196,6 +200,7 @@ const HAZARDS: Record<string, Hazard[]> = {
   'double-bass': [(c) => (c.written.length > 1 ? 'chords are not practical on the double bass' : undefined)],
 };
 HAZARDS['clarinet-a'] = HAZARDS.clarinet!;
+for (const sax of ['soprano-sax', 'tenor-sax', 'baritone-sax']) HAZARDS[sax] = HAZARDS['alto-sax']!;
 HAZARDS['trumpet-c'] = HAZARDS.trumpet!;
 HAZARDS['bass-clarinet'] = HAZARDS.clarinet!;
 
