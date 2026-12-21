@@ -407,6 +407,15 @@ function ImportDialog({ model }: { model: AppModel }) {
       <ul className="warnings" data-testid="import-warnings">
         {(r?.warnings ?? []).map((w, i) => <li key={i}>{w.message}{w.part ? ` (${w.part}${w.measure ? `, bar ${w.measure}` : ''})` : ''}</li>)}
       </ul>
+      {model.canChangeMidiGrid && (
+        <label>If the rhythms look wrong, snap notes to{' '}
+          <select data-testid="midi-grid" value={model.midiImport!.grid} onChange={(e) => model.setMidiGrid(e.target.value as 'eighth' | '16th' | '32nd')}>
+            <option value="eighth">eighth notes (simplest)</option>
+            <option value="16th">sixteenth notes</option>
+            <option value="32nd">32nd notes (finest)</option>
+          </select>
+        </label>
+      )}
     </Modal>
   );
 }

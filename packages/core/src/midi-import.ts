@@ -253,6 +253,8 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   const LENGTHS = [3840, 1920, 960, 480] as const; // biggest first, so quarter-note triplets are not mistaken for eighth ones
   const KINDS: Record<number, number[]> = { 3840: [3], 1920: [3, 5], 960: [3, 5], 480: [3] };
   const NORMAL: Record<number, number> = { 3: 2, 5: 4 };
+  // the plain grid a stretch is compared against: quarter beats, or finer when a finer grid was asked for (so a run of 32nds is not taken for a tuplet)
+  const straight = Math.min(grid, 240);
   const tupletSpans = new Map<Line, Map<number, Span>>(); // by span start; spans of one line never overlap
   let tripletCount = 0;
   let quintupletCount = 0;
@@ -277,7 +279,7 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
     let sumStraight = 0;
     let sumTuplet = 0;
     for (const r of rel) {
-      const dS = Math.abs(r - Math.round(r / 240) * 240);
+      const dS = Math.abs(r - Math.round(r / straight) * straight);
       const dT = Math.abs(r - Math.round(r / slot) * slot);
       sumStraight += dS;
       sumTuplet += dT;

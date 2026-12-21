@@ -5,11 +5,12 @@ import soundfontProcessorUrl from 'spessasynth_lib/dist/spessasynth_processor.mi
 import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
-  DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, gradeProblems, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseScoreFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
+  DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, gradeProblems, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseScoreFile, isMidiFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
+import type { MidiImportOptions } from '@allegroscore/core';
 import { arrangeForInstruments, beatTicksFor, chordBarsText, measureLength, parseChordBars, melodyToChoir, suggestChoirLines, instrumentFacts, soundingPitch, writtenKeyAt } from '@allegroscore/core';
 import type { ArrangeLine, ArrangeLineReport } from '@allegroscore/core';
 import type { Problem, TextureNote, StyleSuggestion, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch, IndependenceFacts } from '@allegroscore/core';
@@ -109,6 +110,8 @@ export interface ProfLog {
  * Everything the UI needs, in one observable object. React reads it through `useSyncExternalStore` (see App.tsx).
  * Core objects (document, proposals) stay UI-free; this class only coordinates them.
  */
+type MidiGrid = NonNullable<MidiImportOptions['grid']>;
+
 export class AppModel {
   doc!: ScoreDocument;
   proposals!: ProposalStore;
@@ -157,6 +160,8 @@ export class AppModel {
   playingBar: number | null = null;
   /** What could not be imported from the last opened file. */
   importReport: { file: string; warnings: ImportWarning[] } | null = null;
+  /** The MIDI file just opened, kept so it can be read again on a finer or coarser grid while the score is still as imported. */
+  midiImport: { file: string; bytes: Uint8Array; grid: MidiGrid; score: Score; title: string } | null = null;
   #unsubscribe: (() => void)[] = [];
   #autosaveTimer: ReturnType<typeof setTimeout> | undefined;
   readonly #autosave: boolean;
@@ -1169,6 +1174,7 @@ export class AppModel {
       const { score, warnings } = parseScoreFile(bytes, this.nextId, { title: this.#stem(file.name) });
       this.#stashCurrent();
       this.#attach(score);
+      this.#rememberMidi(file.name, bytes, score);
       this.#scheduleAutosave();
       this.importReport = { file: file.name, warnings };
       if (warnings.length > 0) this.dialog = 'import';
@@ -1179,12 +1185,38 @@ export class AppModel {
     this.#bump();
   }
 
+  #rememberMidi(name: string, bytes: Uint8Array, score: Score): void {
+    this.midiImport = isMidiFile(bytes) ? { file: name, bytes, grid: '16th', score, title: this.#stem(name) } : null;
+  }
+
+  /** True while the MIDI file can still be read again: it is the score on screen and nothing has been changed. */
+  get canChangeMidiGrid(): boolean {
+    return this.midiImport !== null && this.doc.score === this.midiImport.score;
+  }
+
+  /** Reads the MIDI file again, snapping notes to another grid, in place of the score as imported. */
+  setMidiGrid(grid: MidiGrid): void {
+    const m = this.midiImport;
+    if (!m || !this.canChangeMidiGrid) return;
+    try {
+      const { score, warnings } = parseScoreFile(m.bytes, this.nextId, { title: m.title, grid });
+      this.#attach(score);
+      this.midiImport = { ...m, grid, score };
+      this.importReport = { file: m.file, warnings };
+      this.#scheduleAutosave();
+    } catch (e) {
+      this.#flash(`Could not read ${m.file} again: ${(e as Error).message}`);
+    }
+    this.#bump();
+  }
+
   /** Opens a MusicXML file in a new tab as a locked source to arrange from. It is not autosaved; open the file again after a reload. */
   async openFileAsSource(file: File): Promise<void> {
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const { score, warnings } = parseScoreFile(bytes, this.nextId, { title: this.#stem(file.name) });
       this.#attach(score, { role: 'source' });
+      this.#rememberMidi(file.name, bytes, score);
       this.importReport = { file: file.name, warnings };
       if (warnings.length > 0) this.dialog = 'import';
       else this.#flash(`Opened ${file.name} as a locked source.`);

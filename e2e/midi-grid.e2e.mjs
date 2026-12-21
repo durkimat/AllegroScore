@@ -1,0 +1,30 @@
+// A MIDI file with 32nd notes: the import dialog offers a finer grid and reads the file again.
+import { chromium } from 'playwright';
+import { writeFileSync } from 'node:fs';
+const url = process.env.APP_URL ?? 'http://localhost:4173/';
+const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };
+const vl = (n) => { const o = [n & 0x7f]; while ((n >>= 7) > 0) o.unshift((n & 0x7f) | 0x80); return o; };
+// division 480: eight 32nd notes (60 ticks each), then a half note and a quarter
+const ev = [];
+for (let i = 0; i < 8; i++) ev.push([0, 0x90, 60 + i, 80], [60, 0x80, 60 + i, 0]);
+ev.push([0, 0x90, 72, 80], [960, 0x80, 72, 0], [0, 0x90, 71, 80], [480, 0x80, 71, 0]);
+const body = [...ev.flatMap(([d, ...b]) => [...vl(d), ...b]), 0, 0xff, 0x2f, 0];
+writeFileSync('/tmp/fast.mid', Uint8Array.from([0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 0, 0, 1, 0x01, 0xe0, 0x4d, 0x54, 0x72, 0x6b, 0, 0, body.length >> 8, body.length & 0xff, ...body]));
+const b = await chromium.launch();
+const errs = [];
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+p.on('pageerror', (e) => errs.push('pageerror: ' + e));
+p.on('console', (m) => m.type() === 'error' && errs.push('console: ' + m.text()));
+await p.goto(url);
+await p.waitForSelector('.sheet svg', { timeout: 30000 });
+await p.getByTestId('file-input').setInputFiles('/tmp/fast.mid');
+await p.waitForSelector('[data-testid="midi-grid"]');
+const count = () => p.evaluate(() => __model.doc.score.measures.flatMap((m) => Object.values(m.voices).flat()).filter((e) => e.pitches.length && e.duration.base === '32nd').length);
+check('on the default grid there are no 32nd notes', (await count()) === 0);
+await p.getByTestId('midi-grid').selectOption('32nd');
+check('the 32nd grid reads all eight 32nd notes', (await count()) === 8, `${await count()}`);
+check('the dialog stays open with the choice shown', (await p.getByTestId('midi-grid').inputValue()) === '32nd');
+await p.getByTestId('midi-grid').selectOption('eighth');
+check('and back to a coarser grid', (await count()) === 0);
+check('no page errors', errs.length === 0, errs.join(' | '));
+await b.close();
