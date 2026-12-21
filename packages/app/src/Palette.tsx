@@ -61,6 +61,7 @@ export function Palette({ model }: { model: AppModel }) {
       {tool('note', 'Enter notes', ICON.note)}
       {tool('rest', 'Enter rests', ICON.rest)}
       {tool('lyrics', 'Type lyrics', ICON.lyrics)}
+      {btn('midi-input', 'Use a MIDI keyboard: play notes in', model.midiInputOn, () => void model.setMidiInput(!model.midiInputOn), text('MIDI'))}
       {model.tool === 'lyrics' && [1, 2, 3, 4].map((v) => btn(`verse${v}`, `Verse ${v}`, model.lyricVerse === v, () => model.setVerse(v), text(`V${v}`)))}
       {grp('Note length')}
       {DURATIONS.map((d) => btn(d, `${d} note`, model.entryDuration === d, () => model.setEntryDuration(d), ICON[d]))}

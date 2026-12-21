@@ -10,9 +10,9 @@ import {
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
-import type { Pitch, Step } from '@allegroscore/core';
+import type { Part, Pitch, Step } from '@allegroscore/core';
 import type { MidiImportOptions } from '@allegroscore/core';
-import { arrangeForInstruments, beatTicksFor, chordBarsText, measureLength, parseChordBars, melodyToChoir, suggestChoirLines, instrumentFacts, soundingPitch, writtenKeyAt, writtenPitch, durationTicks } from '@allegroscore/core';
+import { arrangeForInstruments, beatTicksFor, chordBarsText, measureLength, parseChordBars, melodyToChoir, suggestChoirLines, instrumentFacts, soundingPitch, writtenKeyAt, writtenPitch, durationTicks, spellMidi, toMidi } from '@allegroscore/core';
 import type { ArrangeLine, ArrangeLineReport } from '@allegroscore/core';
 import type { Problem, TextureNote, StyleSuggestion, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch, IndependenceFacts } from '@allegroscore/core';
 import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
@@ -1635,6 +1635,73 @@ export class AppModel {
    * note before; an accidental is applied if one is chosen, otherwise the key signature's.
    */
   typeNote(letter: Step | null): void {
+    this.#enterAtCursor(letter);
+  }
+
+  /* ---------- a MIDI keyboard ---------- */
+
+  /** Listening to a MIDI keyboard: notes played are written at the cursor, and keys struck together make a chord. */
+  midiInputOn = false;
+  #midiAccess: MIDIAccess | null = null;
+  #lastMidiAt = -Infinity;
+  #lastMidiEvent: string | null = null;
+  async setMidiInput(on: boolean): Promise<void> {
+    if (!on) {
+      for (const input of this.#midiAccess?.inputs.values() ?? []) input.onmidimessage = null;
+      this.#midiAccess = null;
+      this.midiInputOn = false;
+      this.#bump();
+      return;
+    }
+    if (typeof navigator === 'undefined' || !navigator.requestMIDIAccess) {
+      this.#flash(typeof window !== 'undefined' && !window.isSecureContext ? 'A MIDI keyboard needs the app to be opened over https (or on this computer as localhost).' : 'This browser cannot use a MIDI keyboard.');
+      this.#bump();
+      return;
+    }
+    try {
+      const access = await navigator.requestMIDIAccess();
+      this.#midiAccess = access;
+      const listen = () => {
+        for (const input of access.inputs.values()) input.onmidimessage = (e) => {
+          const [status, note, velocity] = e.data ?? [];
+          if (status !== undefined && (status & 0xf0) === 0x90 && velocity && note !== undefined) this.playedMidi(note, e.timeStamp);
+        };
+      };
+      listen();
+      access.onstatechange = listen;
+      this.midiInputOn = true;
+      const names = [...access.inputs.values()].map((i) => i.name).filter(Boolean);
+      this.#flash(names.length > 0 ? `Listening to ${names.join(', ')}. Play to write notes.` : 'No MIDI keyboard found yet: plug one in and it will be picked up.');
+    } catch (e) {
+      this.#flash(`Could not use a MIDI keyboard: ${(e as Error).message}`);
+    }
+    this.#bump();
+  }
+  /** A key was pressed on the MIDI keyboard (MIDI note number, and when, in milliseconds). */
+  playedMidi(midi: number, at: number): void {
+    if (this.dialog || this.tool === 'lyrics') return;
+    const together = at - this.#lastMidiAt < 60 && this.#lastMidiEvent !== null;
+    this.#lastMidiAt = at;
+    if (together) {
+      const id = this.#lastMidiEvent!;
+      const found = locateEvent(this.doc.score, id);
+      if (!found || found.event.pitches.some((p) => toMidi(p) === midi)) return;
+      const part = this.doc.score.parts.find((p) => p.id === parseVoiceKey(found.voice).part)!;
+      this.#edit(() => this.doc.execute(toggleChordPitch(this.doc.score, id, this.#spell(midi, part, found.measureIndex))));
+      return;
+    }
+    this.#enterAtCursor({ midi });
+    this.#lastMidiEvent = this.selectedEventId;
+  }
+  /** A played key is the sounding pitch; it is spelled as the part's written key would have it. */
+  #spell(midi: number, part: Part, measure: number): Pitch {
+    const shift = part.transpose?.semitones ?? 0;
+    return soundingPitch(spellMidi(midi - shift, writtenKeyAt(this.doc.score, part, measure).fifths), part);
+  }
+
+  #enterAtCursor(input: Step | null | { midi: number }): void {
+    const letter = typeof input === 'string' ? input : null;
+    const played = input && typeof input === 'object' ? input.midi : undefined;
     if (this.tool !== 'note' && this.tool !== 'rest') {
       const from = this.#cursorFromSelection();
       this.setTool('note');
@@ -1655,7 +1722,7 @@ export class AppModel {
       if (clef === 'percussion') throw new Error('Drums are entered by clicking the staff.');
       const voice = { part: at.part, staff: at.staff, voice: this.voice };
       const key = voiceKey(voice);
-      let pitch: Pitch | undefined;
+      let pitch: Pitch | undefined = played !== undefined ? this.#spell(played, part, at.measure) : undefined;
       if (letter) {
         const written = writtenKeyAt(score, part, at.measure);
         // the note before, as this part writes it; with none, the middle of the staff
@@ -1692,7 +1759,7 @@ export class AppModel {
       this.entryCursor = this.#advance(at, length);
       this.revealSeq++;
     });
-    if (letter && this.auditionOn && this.selectedEventId) void this.audition();
+    if (input !== null && this.auditionOn && this.selectedEventId) void this.audition();
   }
 
   setTool(tool: Tool): void {

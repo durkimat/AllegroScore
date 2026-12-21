@@ -52,6 +52,7 @@ export const ACTIONS: readonly Action[] = [
   { id: 'play', label: 'Play or pause', keys: 'Space', words: 'listen', run: (m) => m.togglePlay() },
   { id: 'play-selection', label: 'Play the selected bars', run: (m) => void m.play('selection') },
   { id: 'metronome', label: 'Metronome on or off', words: 'click', run: (m) => m.setMetronome(!m.metronomeOn) },
+  { id: 'midi-input', label: 'Use a MIDI keyboard (on or off)', words: 'connect play in notes piano record input', run: (m) => void m.setMidiInput(!m.midiInputOn) },
   { id: 'mixer', label: 'Mixer…', words: 'volume pan reverb count-in', run: (m) => m.openDialog('mixer') },
   { id: 'zoom-in', label: 'Zoom in', run: (m) => m.setZoom(m.zoom + 0.1) },
   { id: 'zoom-out', label: 'Zoom out', run: (m) => m.setZoom(m.zoom - 0.1) },
