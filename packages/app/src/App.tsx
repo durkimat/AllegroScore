@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Dialogs } from './Dialogs';
 import { Palette } from './Palette';
+import { CommandSearch, ContextMenu } from './CommandMenus';
 import { PartMenu } from './PartMenu';
 import { Tabs } from './Tabs';
 import { ProfPanel } from './ProfPanel';
@@ -11,6 +12,9 @@ import { PAPER_MM } from './model';
 import type { AppModel } from './model';
 
 const ARROWS: Record<string, 'left' | 'right' | 'up' | 'down'> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+
+/** Number keys for note lengths, as in other notation programs: 5 is a quarter. */
+const LENGTH_KEYS: Record<string, 'whole' | 'half' | 'quarter' | 'eighth' | '16th' | '32nd'> = { '2': '32nd', '3': '16th', '4': 'eighth', '5': 'quarter', '6': 'half', '7': 'whole' };
 
 export function App({ model }: { model: AppModel }) {
   useSyncExternalStore(model.subscribe, model.getVersion);
@@ -43,7 +47,12 @@ export function App({ model }: { model: AppModel }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
-      if (model.dialog || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !model.dialog) {
+        model.setCommandSearch(!model.commandSearchOpen);
+        e.preventDefault();
+        return;
+      }
+      if (model.dialog || model.commandSearchOpen || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
       const mod = e.ctrlKey || e.metaKey;
       const k = e.key.toLowerCase();
       if (mod && k === 'c') model.copy();
@@ -68,6 +77,11 @@ export function App({ model }: { model: AppModel }) {
       else if (mod && k === 'v') model.paste();
       else if (mod && k === 'z' && !e.shiftKey) model.undo();
       else if (mod && (k === 'y' || (k === 'z' && e.shiftKey))) model.redo();
+      // Typing notes: A to G (R or 0 for a rest), 2 to 7 for the length (5 is a quarter), "." for a dot.
+      else if (!mod && !e.altKey && /^[a-g]$/.test(k) && (model.tool === 'note' || model.tool === 'rest' || model.selectedEventId)) model.typeNote(k.toUpperCase() as 'C');
+      else if (!mod && !e.altKey && (k === 'r' || k === '0') && (model.tool === 'note' || model.tool === 'rest' || model.selectedEventId)) model.typeNote(null);
+      else if (!mod && !e.altKey && LENGTH_KEYS[k] && model.tool !== 'lyrics') model.setEntryDuration(LENGTH_KEYS[k]!);
+      else if (!mod && !e.altKey && k === '.' && model.tool !== 'lyrics') model.toggleDot();
       else if (e.key === ' ' && !mod) model.togglePlay();
       else if ((e.key === 'Delete' || e.key === 'Backspace') && model.selectedEventId) model.deleteSelected();
       else return;
@@ -87,6 +101,8 @@ export function App({ model }: { model: AppModel }) {
         <Splitter pane="palette" container={mainRef} widths={panes} onChange={setPanes} onAuto={fitPalette} />
         <Dialogs model={model} />
         <PartMenu model={model} />
+        <ContextMenu model={model} />
+        <CommandSearch model={model} />
         <ScoreView model={model} />
         <Splitter pane="prof" container={mainRef} widths={panes} onChange={setPanes} />
         <div className={`prof-wrap ${sheetOpen ? 'open' : ''}`}>

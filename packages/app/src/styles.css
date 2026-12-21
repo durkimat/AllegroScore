@@ -371,3 +371,15 @@ header.compact .title { display: none; }
 .quality .seg { max-width: 100%; }
 .quality .seg button { padding-left: 7px; padding-right: 7px; }
 .speed { display: inline-flex; align-items: center; gap: 4px; }
+
+.context-menu { position: fixed; top: auto; left: auto; min-width: 230px; max-height: calc(100vh - 8px); overflow-y: auto; }
+.context-menu span { display: contents; }
+.context-menu button { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 5px 10px; }
+.context-menu button span { display: inline; }
+.context-menu hr, .context-menu span > hr { border: 0; border-top: 1px solid var(--line); margin: 3px 0; }
+.context-menu kbd, .command-search kbd { font: 11px system-ui, sans-serif; color: var(--muted); }
+.command-search { width: min(520px, 94vw); align-self: flex-start; margin-top: 10vh; padding: 10px; }
+.command-search input { width: 100%; box-sizing: border-box; font-size: 16px; padding: 8px 10px; }
+.command-search ul { list-style: none; margin: 8px 0 0; padding: 0; max-height: 50vh; overflow-y: auto; }
+.command-search li button { width: 100%; display: flex; justify-content: space-between; gap: 12px; text-align: left; border: 0; background: none; padding: 7px 10px; border-radius: 6px; }
+.command-search li button.on { background: #e8edff; }

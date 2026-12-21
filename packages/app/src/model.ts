@@ -10,8 +10,9 @@ import {
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
+import type { Pitch, Step } from '@allegroscore/core';
 import type { MidiImportOptions } from '@allegroscore/core';
-import { arrangeForInstruments, beatTicksFor, chordBarsText, measureLength, parseChordBars, melodyToChoir, suggestChoirLines, instrumentFacts, soundingPitch, writtenKeyAt } from '@allegroscore/core';
+import { arrangeForInstruments, beatTicksFor, chordBarsText, measureLength, parseChordBars, melodyToChoir, suggestChoirLines, instrumentFacts, soundingPitch, writtenKeyAt, writtenPitch, durationTicks } from '@allegroscore/core';
 import type { ArrangeLine, ArrangeLineReport } from '@allegroscore/core';
 import type { Problem, TextureNote, StyleSuggestion, ImportWarning, Decision, DecisionKind, MarkdownContext, Passage, PassagePatch, IndependenceFacts } from '@allegroscore/core';
 import type { CertaintyLevel, GraceKind, Ornament, ResolvedRules, RuleSettings, Severity } from '@allegroscore/core';
@@ -585,6 +586,23 @@ export class AppModel {
     } catch (e) {
       this.#flash(`Could not make the audio file: ${(e as Error).message}`);
     }
+    this.#bump();
+  }
+  /** The command search (Ctrl+K) and the right-click menu on the score. */
+  commandSearchOpen = false;
+  contextMenu: { x: number; y: number } | null = null;
+  setCommandSearch(open: boolean): void {
+    this.commandSearchOpen = open;
+    this.#bump();
+  }
+  openContextMenu(x: number, y: number): void {
+    this.contextMenu = { x, y };
+    this.#bump();
+  }
+  closeContextMenu(): void {
+    if (!this.contextMenu) return;
+    this.noteOverlayClosed();
+    this.contextMenu = null;
     this.#bump();
   }
   /** The part popover that is open (the click position is in window coordinates). */
@@ -1580,9 +1598,104 @@ export class AppModel {
     if (this.proposals.visible.length > 0) throw new Error('Accept or reject the proposal you are previewing before editing.');
   }
 
+  /** Where the next note typed on the keyboard goes: a staff, a bar and the ticks into it. */
+  entryCursor: { part: string; staff: number; measure: number; ticks: number } | null = null;
+  /** The cursor for starting to type here: at the selected note, else at the start of the selected bars. */
+  #cursorFromSelection(): { part: string; staff: number; measure: number; ticks: number } | null {
+    const score = this.doc.score;
+    const at = this.selectedEventId ? locateEvent(score, this.selectedEventId) : undefined;
+    if (at) {
+      const v = parseVoiceKey(at.voice);
+      const events = score.measures[at.measureIndex]!.voices[at.voice] ?? [];
+      let ticks = 0;
+      for (const e of events) {
+        if (e.id === this.selectedEventId) break;
+        ticks += eventTicks(e);
+      }
+      return { part: v.part, staff: v.staff, measure: at.measureIndex, ticks };
+    }
+    const staff = this.selection.staves[0];
+    return staff ? { part: staff.part, staff: staff.staff, measure: this.selection.fromMeasure, ticks: 0 } : null;
+  }
+  #advance(from: { part: string; staff: number; measure: number; ticks: number }, by: number): { part: string; staff: number; measure: number; ticks: number } {
+    let { measure, ticks } = from;
+    ticks += by;
+    while (measure < this.doc.score.measures.length && ticks >= measureLength(this.doc.score, measure)) {
+      ticks -= measureLength(this.doc.score, measure);
+      measure++;
+    }
+    return { ...from, measure, ticks };
+  }
+
+  /**
+   * Types a note (a letter from A to G) or a rest (null) at the cursor, with the chosen length, and moves on. The octave is the one nearest the
+   * note before; an accidental is applied if one is chosen, otherwise the key signature's.
+   */
+  typeNote(letter: Step | null): void {
+    if (this.tool !== 'note' && this.tool !== 'rest') {
+      const from = this.#cursorFromSelection();
+      this.setTool('note');
+      this.entryCursor = from;
+    }
+    const cursor = this.entryCursor ?? this.#cursorFromSelection();
+    if (!cursor) return;
+    this.#edit(() => {
+      this.#guardPreview();
+      let at = cursor;
+      if (at.measure >= this.doc.score.measures.length) {
+        this.doc.execute(appendMeasures(1, this.nextId), 'Add bar');
+        at = { ...at, measure: this.doc.score.measures.length - 1, ticks: 0 };
+      }
+      const score = this.doc.score;
+      const part = score.parts.find((p) => p.id === at.part)!;
+      const clef = part.staves[at.staff]!.clef;
+      if (clef === 'percussion') throw new Error('Drums are entered by clicking the staff.');
+      const voice = { part: at.part, staff: at.staff, voice: this.voice };
+      const key = voiceKey(voice);
+      let pitch: Pitch | undefined;
+      if (letter) {
+        const written = writtenKeyAt(score, part, at.measure);
+        // the note before, as this part writes it; with none, the middle of the staff
+        let previous: Pitch | undefined;
+        for (let m = at.measure; m >= 0 && !previous; m--) {
+          let tick = 0;
+          for (const e of score.measures[m]!.voices[key] ?? []) {
+            if ((m < at.measure || tick < at.ticks) && e.pitches.length > 0) previous = writtenPitch(e.pitches[0]!, part);
+            tick += eventTicks(e);
+          }
+        }
+        const near = previous ?? pitchAtStaffPosition(clef, 4, written, '');
+        const steps = 'CDEFGAB';
+        const target = near.octave * 7 + steps.indexOf(near.step);
+        const octave = [near.octave - 1, near.octave, near.octave + 1].reduce((best, o) => (Math.abs(o * 7 + steps.indexOf(letter) - target) < Math.abs(best * 7 + steps.indexOf(letter) - target) ? o : best), near.octave - 1);
+        pitch = soundingPitch({ step: letter, octave, alter: accidentalAlter(this.entryAccidental) ?? keyAlter(written, letter) }, part);
+      }
+      const measureId = score.measures[at.measure]!.id;
+      const hit = this.#eventAt(score, at.measure, key, at.ticks);
+      const duration = { base: this.entryDuration, dots: this.entryDots };
+      let length = durationTicks(duration);
+      if (hit?.tuplet) {
+        this.doc.execute(setTupletSlot(score, hit.id, pitch ? [pitch] : []));
+        length = eventTicks(hit);
+      } else if (this.tuplet) {
+        this.doc.execute(placeTuplet(score, { measureId, voice, startTicks: at.ticks, written: { base: this.entryDuration, dots: 0 }, ratio: TUPLET_RATIO[this.tuplet], firstPitches: pitch ? [pitch] : [] }, this.nextId));
+        const first = this.#eventAt(this.doc.score, at.measure, key, at.ticks);
+        length = first ? eventTicks(first) : length;
+      } else {
+        this.doc.execute(placeEventAcross(score, { measureId, voice, startTicks: at.ticks, duration, pitches: pitch ? [pitch] : [], extendScore: true }, this.nextId));
+      }
+      this.selectedEventId = this.#eventAt(this.doc.score, at.measure, key, at.ticks)?.id ?? null;
+      this.rangeEndId = null;
+      this.entryCursor = this.#advance(at, length);
+      this.revealSeq++;
+    });
+    if (letter && this.auditionOn && this.selectedEventId) void this.audition();
+  }
+
   setTool(tool: Tool): void {
     this.tool = tool;
     if (tool === 'note' || tool === 'rest') {
+      this.entryCursor = this.#cursorFromSelection();
       this.selectedEventId = null;
       this.rangeEndId = null;
     }
@@ -1865,6 +1978,8 @@ export class AppModel {
       this.doc.execute(cmd);
       this.selectedEventId = this.#eventAt(this.doc.score, t.measure, key, t.startTicks)?.id ?? null;
       this.rangeEndId = null;
+      const placed = this.#eventAt(this.doc.score, t.measure, key, t.startTicks);
+      if (placed) this.entryCursor = this.#advance({ part: t.part, staff: t.staff, measure: t.measure, ticks: t.startTicks }, eventTicks(placed));
     });
   }
 

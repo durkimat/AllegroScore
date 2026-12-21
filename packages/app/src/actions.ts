@@ -1,0 +1,74 @@
+// Everything that can be done by name: the same list feeds the command search (Ctrl+K) and the right-click menu.
+import type { AppModel } from './model';
+
+export interface Action {
+  id: string;
+  label: string;
+  /** Extra words the search matches. */
+  words?: string;
+  /** Shown beside the label. */
+  keys?: string;
+  /** Needs a note or rest to be selected. */
+  note?: boolean;
+  /** Offered in the right-click menu, in this group (groups are separated). */
+  menu?: 1 | 2 | 3;
+  run: (model: AppModel) => void;
+}
+
+export const ACTIONS: readonly Action[] = [
+  { id: 'copy', label: 'Copy', keys: 'Ctrl+C', menu: 1, run: (m) => m.copy() },
+  { id: 'cut', label: 'Cut', keys: 'Ctrl+X', menu: 1, run: (m) => m.cut() },
+  { id: 'paste', label: 'Paste', keys: 'Ctrl+V', menu: 1, run: (m) => m.paste() },
+  { id: 'delete', label: 'Delete note', keys: 'Del', note: true, menu: 1, words: 'remove rest', run: (m) => m.deleteSelected() },
+  { id: 'tie', label: 'Tie to next note', note: true, menu: 2, run: (m) => m.tie() },
+  { id: 'slur', label: 'Slur', words: 'legato phrase', note: true, menu: 2, run: (m) => m.slur(1) },
+  { id: 'staccato', label: 'Staccato', note: true, menu: 2, words: 'short articulation', run: (m) => m.articulate('staccato') },
+  { id: 'accent', label: 'Accent', note: true, menu: 2, words: 'articulation', run: (m) => m.articulate('accent') },
+  { id: 'tenuto', label: 'Tenuto', note: true, words: 'articulation held', run: (m) => m.articulate('tenuto') },
+  { id: 'marcato', label: 'Marcato', note: true, words: 'articulation', run: (m) => m.articulate('marcato') },
+  { id: 'fermata', label: 'Fermata (pause)', note: true, menu: 2, words: 'hold', run: (m) => m.articulate('fermata') },
+  { id: 'pp', label: 'Dynamic pp', note: true, words: 'very soft pianissimo', run: (m) => m.dynamic('pp') },
+  { id: 'p', label: 'Dynamic p', note: true, words: 'soft piano quiet', run: (m) => m.dynamic('p') },
+  { id: 'mp', label: 'Dynamic mp', note: true, words: 'moderately soft', run: (m) => m.dynamic('mp') },
+  { id: 'mf', label: 'Dynamic mf', note: true, words: 'moderately loud', run: (m) => m.dynamic('mf') },
+  { id: 'f', label: 'Dynamic f', note: true, words: 'loud forte', run: (m) => m.dynamic('f') },
+  { id: 'ff', label: 'Dynamic ff', note: true, words: 'very loud fortissimo', run: (m) => m.dynamic('ff') },
+  { id: 'cresc', label: 'Crescendo', note: true, words: 'hairpin louder', run: (m) => m.hairpin('cresc') },
+  { id: 'dim', label: 'Diminuendo', note: true, words: 'hairpin decrescendo softer', run: (m) => m.hairpin('dim') },
+  { id: 'trill', label: 'Trill', note: true, words: 'ornament', run: (m) => m.ornament('trill') },
+  { id: 'text', label: 'Text above the note…', note: true, menu: 2, words: 'pizz arco dolce words expression', run: (m) => m.openDialog('text') },
+  { id: 'bar-before', label: 'Add bar before', menu: 3, words: 'insert measure', run: (m) => m.insertBar('before') },
+  { id: 'bar-after', label: 'Add bar after', menu: 3, words: 'insert measure', run: (m) => m.insertBar('after') },
+  { id: 'bar-delete', label: 'Delete selected bars', menu: 3, words: 'remove measure', run: (m) => m.deleteBars() },
+  { id: 'bar-settings', label: 'Bar settings: key, time, tempo, repeats…', menu: 3, words: 'measure signature clef rehearsal', run: (m) => m.openDialog('bar') },
+  { id: 'transpose', label: 'Transpose…', menu: 3, words: 'move key interval', run: (m) => m.openDialog('transpose') },
+  { id: 'chords', label: 'Chord symbols…', words: 'harmony', run: (m) => m.openDialog('chords') },
+  { id: 'arrange', label: 'Arrange for other instruments or choir…', words: 'orchestrate', run: (m) => m.openDialog('arrange') },
+  { id: 'select-all', label: 'Select everything', keys: 'Ctrl+A', run: (m) => m.selectAll() },
+  { id: 'undo', label: 'Undo', keys: 'Ctrl+Z', run: (m) => m.undo() },
+  { id: 'redo', label: 'Redo', keys: 'Ctrl+Y', run: (m) => m.redo() },
+  { id: 'play', label: 'Play or pause', keys: 'Space', words: 'listen', run: (m) => m.togglePlay() },
+  { id: 'play-selection', label: 'Play the selected bars', run: (m) => void m.play('selection') },
+  { id: 'metronome', label: 'Metronome on or off', words: 'click', run: (m) => m.setMetronome(!m.metronomeOn) },
+  { id: 'mixer', label: 'Mixer…', words: 'volume pan reverb count-in', run: (m) => m.openDialog('mixer') },
+  { id: 'zoom-in', label: 'Zoom in', run: (m) => m.setZoom(m.zoom + 0.1) },
+  { id: 'zoom-out', label: 'Zoom out', run: (m) => m.setZoom(m.zoom - 0.1) },
+  { id: 'focus', label: 'Show only the selected parts (Focus)', words: 'view', run: (m) => m.setView('focus') },
+  { id: 'full', label: 'Show the full score', words: 'view', run: (m) => m.setView('full') },
+  { id: 'new', label: 'New score…', run: (m) => m.openDialog('new') },
+  { id: 'setup', label: 'Score setup: title, parts, sounds, style…', words: 'instruments add part settings', run: (m) => m.openDialog('setup') },
+  { id: 'checks', label: 'Theory checks…', words: 'rules problems', run: (m) => m.openDialog('checks') },
+  { id: 'print', label: 'Print and parts…', words: 'pdf', run: (m) => m.openDialog('print') },
+  { id: 'save', label: 'Save the project', run: (m) => m.saveProject() },
+  { id: 'export-xml', label: 'Export MusicXML', words: 'save share', run: (m) => m.exportMusicXml() },
+  { id: 'export-midi', label: 'Export MIDI', run: (m) => m.exportMidiFile() },
+  { id: 'export-audio', label: 'Export audio (WAV)', words: 'sound recording', run: (m) => void m.exportAudio() },
+];
+
+/** The actions whose label or words contain every word typed, those whose label starts with it first. */
+export function findActions(query: string, hasNote: boolean): Action[] {
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const hay = (a: Action) => `${a.label} ${a.words ?? ''}`.toLowerCase();
+  return ACTIONS.filter((a) => (!a.note || hasNote) && words.every((w) => hay(a).includes(w)))
+    .sort((x, y) => Number(y.label.toLowerCase().startsWith(words[0] ?? ' ')) - Number(x.label.toLowerCase().startsWith(words[0] ?? ' ')));
+}

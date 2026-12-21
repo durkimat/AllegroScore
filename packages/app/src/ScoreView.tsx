@@ -405,6 +405,33 @@ export function ScoreView({ model }: { model: AppModel }) {
     margin.appendChild(g);
   }
 
+  /** Right-click or long-press: select what is under the pointer (unless it is already in the selection), then offer what can be done with it. */
+  function onContextMenu(e: React.MouseEvent) {
+    e.preventDefault();
+    clearGhost();
+    const ids = new Set(cells.current.flatMap((c) => c.events.map((x) => x.id)));
+    let el: Element | null = e.target as Element;
+    while (el && el !== sheetRef.current && !(el.id && ids.has(el.id))) el = el.parentElement;
+    if (el && el !== sheetRef.current && el.id) {
+      if (model.selectedEventId !== el.id) model.selectEvent(el.id);
+    } else {
+      const hit = locate(e);
+      // beside a note head or on its stem still means that note, as with a left click
+      const near = hit?.cell.events.filter((x) => Math.abs(x.cx - hit.p.x) <= x.halfW && hit.p.y >= x.y0 - hit.cell.spacing && hit.p.y <= x.y1 + hit.cell.spacing).sort((a, b) => Math.abs(a.cx - hit.p.x) - Math.abs(b.cx - hit.p.x))[0];
+      if (near) {
+        if (model.selectedEventId !== near.id) model.selectEvent(near.id);
+        model.openContextMenu(e.clientX, e.clientY);
+        return;
+      }
+      const inside = hit && model.regions.some((r) => hit.cell.measure >= r.fromMeasure && hit.cell.measure <= r.toMeasure && r.staves.some((x) => x.part === hit.cell.staff.part && x.staff === hit.cell.staff.staff));
+      if (hit && !inside) {
+        model.selectEvent(null);
+        model.select({ staves: [hit.cell.staff], fromMeasure: hit.cell.measure, toMeasure: hit.cell.measure });
+      }
+    }
+    model.openContextMenu(e.clientX, e.clientY);
+  }
+
   function onClick(e: React.MouseEvent) {
     clearGhost();
     if (justDragged.current) return; // this click is the end of a drag-select
@@ -701,7 +728,7 @@ export function ScoreView({ model }: { model: AppModel }) {
     <div className="score" ref={scoreRef} data-testid="score" data-tool={model.tool}>
       {error && <div className="render-error">Could not render: {error}</div>}
       {!rendered && !error && <div className="loading">Laying out the score…</div>}
-      <div className="sheet" ref={sheetRef} onDragStart={(e) => e.preventDefault()} onClick={onClick} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} style={{ '--zoom': model.zoom } as React.CSSProperties} />
+      <div className="sheet" ref={sheetRef} onDragStart={(e) => e.preventDefault()} onClick={onClick} onContextMenu={onContextMenu} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} style={{ '--zoom': model.zoom } as React.CSSProperties} />
       <div className="marquee" data-testid="marquee" ref={marqueeRef} style={{ display: 'none' }} />
       {lyricBox && (
         <div className="lyric-editor" style={{ left: lyricBox.left, top: lyricBox.top }}>

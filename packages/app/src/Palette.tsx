@@ -54,7 +54,7 @@ export function Palette({ model }: { model: AppModel }) {
         <button role="tab" aria-selected={tab === 'marks'} className={tab === 'marks' ? 'on' : ''} data-testid="pal-tab-marks" onClick={() => setTab('marks')}>Marks</button>
         <button role="tab" aria-selected={tab === 'edit'} className={tab === 'edit' ? 'on' : ''} data-testid="pal-tab-edit" onClick={() => setTab('edit')}>Arrange</button>
       </div>
-      <p className="tabcap">{tab === 'notes' ? 'Select picks and edits what is there; Write enters new notes. Choose a tool, then click the score.' : tab === 'marks' ? 'Added to the selected note. Select a note first.' : 'Acts on the selected bars: copy, paste, transpose, add or remove bars.'}</p>
+      <p className="tabcap">{tab === 'notes' ? 'Select picks and edits what is there; Write enters new notes: click the score, or type A to G (2 to 7 set the length).' : tab === 'marks' ? 'Added to the selected note. Select a note first.' : 'Acts on the selected bars: copy, paste, transpose, add or remove bars.'}</p>
       {tab === 'notes' && <>
       {grp('Tools')}
       {tool('select', 'Select', ICON.select)}
