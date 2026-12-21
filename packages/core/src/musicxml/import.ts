@@ -253,6 +253,19 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
 
       // Notes: track the previous event per voice for chords.
       const lastByVoice = new Map<string, ScoreEvent>();
+      // where we are in the bar (ticks), and how far each voice has been filled: a voice that starts late, or skips with <forward>, is padded with rests
+      let cursor = 0;
+      const filled = new Map<string, number>();
+      const restsFor = (ticks: number): Duration[] => {
+        const sizes = [...TICKS_TO_DURATION.keys()].sort((x, y) => y - x);
+        const out: Duration[] = [];
+        let left = ticks;
+        for (let size = sizes.find((x) => x <= left); size !== undefined; size = sizes.find((x) => x <= left)) {
+          out.push(TICKS_TO_DURATION.get(size)!);
+          left -= size;
+        }
+        return out;
+      };
       for (const el of xm.children) {
         if (el.name === 'direction') {
           const pend: PendingDirection = { staff: Number(childText(el, 'staff') ?? 1) - 1 };
@@ -295,12 +308,16 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           if (!understood && el.children.every((c) => c.name !== 'direction-type')) warnOnce('ignored-element', 'Direction without a known type is not imported', partId, measureNo);
           continue;
         }
-        if (el.name === 'forward') warnOnce('ignored-element', '<forward> (invisible spacing) is not imported', partId, measureNo);
+        if (el.name === 'backup' || el.name === 'forward') {
+          const step = divisions ? (Number(childText(el, 'duration') ?? 0) * TICKS_PER_QUARTER) / divisions : 0;
+          if (Number.isFinite(step)) cursor += el.name === 'forward' ? step : -step;
+          continue;
+        }
         if (el.name !== 'note') continue;
         if (!divisions) throw new MusicXmlImportError(`Missing <divisions> before first note (part ${partId}, measure ${measureNo})`);
         const graceEl = child(el, 'grace');
-        if (graceEl && (!child(el, 'pitch') || child(el, 'chord'))) {
-          warnOnce('ignored-element', 'Grace chords and grace rests are not imported yet', partId, measureNo);
+        if (graceEl && !child(el, 'pitch')) {
+          warnOnce('ignored-element', 'Grace rests are not imported', partId, measureNo);
           continue;
         }
         for (const c of el.children) {
@@ -345,6 +362,15 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           continue;
         }
 
+        const gap = cursor - (filled.get(key) ?? 0);
+        if (gap >= 120) {
+          for (const piece of restsFor(gap)) {
+            const rest: ScoreEvent = { id: takeId(undefined, 'rest'), duration: piece, pitches: [], tieToNext: false, lyrics: {} };
+            (target.voices[key] ??= []).push(rest);
+          }
+          filled.set(key, cursor);
+        }
+
         // A grace note has no <duration>: its written value comes from <type> and <dot/>.
         const graceBase = graceEl ? TYPE_TO_BASE[childText(el, 'type') ?? 'eighth'] : undefined;
         if (graceEl && !graceBase) throw new MusicXmlImportError(`Unsupported grace note type (part ${partId}, measure ${measureNo})`);
@@ -377,6 +403,8 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
             lastByVoice.set(key, rest);
           }
           warnOnce('split-rest', 'A rest that is not one plain note value was split into several rests', partId, measureNo);
+          cursor += ticks;
+          filled.set(key, cursor);
           continue;
         }
         if (!Number.isFinite(ticks) || !duration) {
@@ -425,6 +453,12 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           } else if (n.name === 'ornaments') {
             for (const o of n.children) {
               const trem = o.name === 'tremolo' && (o.attrs.type ?? 'single') === 'single' ? Number(o.text) : 0;
+              const near: Partial<Record<string, Ornament>> = { 'inverted-turn': 'turn', 'delayed-turn': 'turn', shake: 'trill', 'wavy-line': 'trill' };
+              if (near[o.name] && !event.ornament) {
+                event.ornament = near[o.name]!;
+                warnOnce('simplified', `Ornament <${o.name}> is shown as the nearest one (${near[o.name]})`, partId, measureNo);
+                continue;
+              }
               const mapped: Ornament | undefined = trem >= 1 && trem <= 3 ? (`tremolo${trem}` as Ornament) : o.name === 'trill-mark' ? 'trill' : (['mordent', 'inverted-mordent', 'turn'] as const).find((x) => x === o.name);
               if (mapped) event.ornament = mapped;
               else if (o.name !== 'accidental-mark') warnOnce('ignored-element', `Ornament <${o.name}> is not imported yet`, partId, measureNo);
@@ -435,6 +469,12 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
             (event.articulations ??= []).push('fermata');
           } else if (n.name === 'articulations') {
             for (const a of n.children) {
+              const near: Partial<Record<string, Articulation[]>> = { staccatissimo: ['staccato'], spiccato: ['staccato'], 'detached-legato': ['staccato', 'tenuto'] };
+              if (near[a.name]) {
+                for (const x of near[a.name]!) if (!event.articulations?.includes(x)) (event.articulations ??= []).push(x);
+                warnOnce('simplified', `Articulation <${a.name}> is shown as ${near[a.name]!.join(' and ')}`, partId, measureNo);
+                continue;
+              }
               const mapped: Articulation | undefined = a.name === 'strong-accent' ? 'marcato' : (['staccato', 'accent', 'tenuto'] as const).find((x) => x === a.name);
               if (mapped) (event.articulations ??= []).push(mapped);
               else warnOnce('ignored-element', `Articulation <${a.name}> is not imported yet`, partId, measureNo);
@@ -453,6 +493,8 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           pending.splice(i, 1);
         }
         (target.voices[key] ??= []).push(event);
+        cursor += ticks;
+        filled.set(key, cursor);
         lastByVoice.set(key, event);
       }
     });

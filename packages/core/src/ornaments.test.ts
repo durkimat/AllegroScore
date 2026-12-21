@@ -64,8 +64,8 @@ describe('ornaments', () => {
 
   it('warns about ornaments it does not know instead of dropping them silently', () => {
     const xml = `<score-partwise version="3.1"><part-list><score-part id="P1"><part-name>V</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>1</divisions></attributes>
-      <note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>whole</type><notations><ornaments><shake/></ornaments></notations></note></measure></part></score-partwise>`;
-    expect(parseMusicXml(xml, createSequentialIds()).warnings.map((w) => w.message)).toEqual(['Ornament <shake> is not imported yet']);
+      <note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><type>whole</type><notations><ornaments><schleifer/></ornaments></notations></note></measure></part></score-partwise>`;
+    expect(parseMusicXml(xml, createSequentialIds()).warnings.map((w) => w.message)).toEqual(['Ornament <schleifer> is not imported yet']);
   });
 });
 
