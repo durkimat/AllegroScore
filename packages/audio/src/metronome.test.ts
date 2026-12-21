@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyCommand, applyNotation, createScoreFromTemplate, createSequentialIds } from '@allegroscore/core';
+import { applyCommand, applyNotation, createScoreFromTemplate, createSequentialIds, parseMusicXml, writeMusicXml } from '@allegroscore/core';
 import type { Score } from '@allegroscore/core';
 import { addMetronome, buildPlayback, encodeWav, pulses } from './index';
 
@@ -66,5 +66,33 @@ describe('playing instructions', () => {
     expect(texts('Trumpet', 'trumpet', ['con sord.', undefined, 'senza sord.'])).toEqual(['muted-trumpet', 'muted-trumpet', 'trumpet', 'trumpet']);
     expect(texts('Flute', 'flute', ['pizz.'])).toEqual(['flute', 'flute', 'flute', 'flute']);
     expect(texts('Violin', 'violin', ['dolce'])).toEqual(['violin', 'violin', 'violin', 'violin']);
+  });
+});
+
+describe('breath marks and caesuras', () => {
+  const notes = (mark?: 'breath' | 'caesura') => {
+    let s = createScoreFromTemplate('melody', { title: 'B', bars: 1, time: { beats: 4, beatType: 4 }, key: { fifths: 0, mode: 'major' }, tempoBpm: 120 }, createSequentialIds());
+    const part = s.parts[0]!.id;
+    const r = applyNotation(s, `#allegro 0.2\nm1\n${part}: C4q D4q E4q F4q`, { nextId: createSequentialIds(50), range: { fromMeasure: 0, toMeasure: 0, staves: [{ part, staff: 0 }] } });
+    s = applyCommand(s, { type: 'batch', commands: r.commands });
+    if (mark) Object.values(s.measures[0]!.voices)[0]![1]!.articulations = [mark];
+    const pb = buildPlayback(s);
+    return { s, list: pb.notes.map((n) => [n.startSec, n.endSec]), total: pb.totalSeconds };
+  };
+  it('a breath shortens the note before it; a caesura also stops the music for about a beat', () => {
+    const plain = notes().list;
+    const breath = notes('breath').list;
+    expect(breath[1]![1]!).toBeLessThan(plain[1]![1]!);
+    expect(breath[2]![0]).toBeCloseTo(plain[2]![0]!);
+    const stop = notes('caesura');
+    expect(stop.list[2]![0]! - plain[2]![0]!).toBeCloseTo(0.5);
+    expect(stop.list[1]![1]!).toBeLessThan(plain[2]![0]!);
+  });
+  it('are saved in MusicXML and read back', () => {
+    for (const mark of ['breath', 'caesura'] as const) {
+      const xml = writeMusicXml(notes(mark).s);
+      expect(xml).toContain(mark === 'breath' ? '<breath-mark/>' : '<caesura/>');
+      expect(Object.values(parseMusicXml(xml, createSequentialIds()).score.measures[0]!.voices)[0]![1]!.articulations).toEqual([mark]);
+    }
   });
 });

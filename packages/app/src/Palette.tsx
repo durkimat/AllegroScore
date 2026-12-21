@@ -25,7 +25,7 @@ const DURATIONS: DurationBase[] = ['whole', 'half', 'quarter', 'eighth', '16th',
 const ORNAMENT_BUTTONS: [Ornament, string, string][] = [['trill', 'tr', 'Trill'], ['mordent', 'mrd', 'Mordent'], ['inverted-mordent', 'imr', 'Inverted mordent'], ['turn', '∞', 'Turn'], ['arpeggio', '⌇', 'Arpeggio (rolled chord)'], ['tremolo1', '/', 'Tremolo, 1 slash'], ['tremolo2', '//', 'Tremolo, 2 slashes'], ['tremolo3', '///', 'Tremolo, 3 slashes']];
 const DYNAMICS: Dynamic[] = ['pp', 'p', 'mp', 'mf', 'f', 'ff'];
 const ARTICULATION_BUTTONS: [Articulation, string, string][] = [
-  ['staccato', '·', 'Staccato'], ['accent', '>', 'Accent'], ['tenuto', '–', 'Tenuto'], ['marcato', '^', 'Marcato'], ['fermata', '𝄐', 'Fermata'],
+  ['staccato', '·', 'Staccato'], ['accent', '>', 'Accent'], ['tenuto', '–', 'Tenuto'], ['marcato', '^', 'Marcato'], ['fermata', '𝄐', 'Fermata'], ['breath', '’', 'Breath mark (after this note)'], ['caesura', '//', 'Caesura (a break after this note)'],
 ];
 
 /** Note-entry palette: a vertical rail on desktop, a scrolling bar at the bottom on phones (see styles.css). */

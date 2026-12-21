@@ -298,6 +298,8 @@ export function gradeProblems(score: Score, grades: Record<string, number> = par
               add(bar, key, 'grade-breath', `no rest or breathing place for more than ${profile.maxBreathBeats} beats (our own estimate, not an exam-board figure)`, [e.id]);
               sinceRest = 0;
             }
+            // a written breath or break is a place to breathe
+            if (e.articulations?.includes('breath') || e.articulations?.includes('caesura')) sinceRest = 0;
           }
         }
       }

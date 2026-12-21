@@ -228,7 +228,7 @@ function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = 
       ? `<ornaments>${tremolo ? `<tremolo type="single">${tremolo}</tremolo>` : `<${orn === 'trill' ? 'trill-mark' : orn}/>`}</ornaments>`
       : '';
     const arpeggioXml = orn === 'arpeggio' && e.pitches.length > 1 ? '<arpeggiate/>' : '';
-    const artXml = arts.filter((a) => a !== 'fermata').map((a) => `<${a === 'marcato' ? 'strong-accent' : a}/>`).join('');
+    const artXml = arts.filter((a) => a !== 'fermata').map((a) => `<${a === 'marcato' ? 'strong-accent' : a === 'breath' ? 'breath-mark' : a}/>`).join('');
     const articulationXml = `${artXml ? `<articulations>${artXml}</articulations>` : ''}${ornamentXml}${arts.includes('fermata') ? '<fermata/>' : ''}${arpeggioXml}`;
     const marks = [articulationXml, e.tieToNext ? '<tied type="start"/>' : '', i === 0 && e.slurStop ? '<slur type="stop" number="1"/>' : '', i === 0 && e.slur2Stop ? '<slur type="stop" number="2"/>' : '', i === 0 && e.slur2Start ? '<slur type="start" number="2"/>' : '', i === 0 && e.slurStart ? '<slur type="start" number="1"/>' : '', i === 0 ? tupletMarks : ''].join('');
     const notations = marks ? `<notations>${marks}</notations>` : '';

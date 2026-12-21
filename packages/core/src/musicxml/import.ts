@@ -475,7 +475,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
                 warnOnce('simplified', `Articulation <${a.name}> is shown as ${near[a.name]!.join(' and ')}`, partId, measureNo);
                 continue;
               }
-              const mapped: Articulation | undefined = a.name === 'strong-accent' ? 'marcato' : (['staccato', 'accent', 'tenuto'] as const).find((x) => x === a.name);
+              const mapped: Articulation | undefined = a.name === 'strong-accent' ? 'marcato' : a.name === 'breath-mark' ? 'breath' : (['staccato', 'accent', 'tenuto', 'caesura'] as const).find((x) => x === a.name);
               if (mapped) (event.articulations ??= []).push(mapped);
               else warnOnce('ignored-element', `Articulation <${a.name}> is not imported yet`, partId, measureNo);
             }

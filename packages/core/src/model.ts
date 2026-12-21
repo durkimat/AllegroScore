@@ -33,9 +33,10 @@ export const HAIRPINS = ['cresc', 'dim', 'stop'] as const;
 export type Hairpin = (typeof HAIRPINS)[number];
 
 /** Articulations and fermata. Notation marks: `!stacc !acc !ten !marc !ferm`. */
-export const ARTICULATIONS = ['staccato', 'accent', 'tenuto', 'marcato', 'fermata'] as const;
+/** `breath` and `caesura` come after the note they are written on: a short gap for a breath, a longer break for a caesura. */
+export const ARTICULATIONS = ['staccato', 'accent', 'tenuto', 'marcato', 'fermata', 'breath', 'caesura'] as const;
 export type Articulation = (typeof ARTICULATIONS)[number];
-export const ARTICULATION_MARK: Record<Articulation, string> = { staccato: 'stacc', accent: 'acc', tenuto: 'ten', marcato: 'marc', fermata: 'ferm' };
+export const ARTICULATION_MARK: Record<Articulation, string> = { staccato: 'stacc', accent: 'acc', tenuto: 'ten', marcato: 'marc', fermata: 'ferm', breath: 'breath', caesura: 'caes' };
 export const MARK_ARTICULATION: Record<string, Articulation> = Object.fromEntries(Object.entries(ARTICULATION_MARK).map(([a, m]) => [m, a as Articulation]));
 
 /** Ornaments on a note. Notation marks: `!trill !mord !imord !turn !arp !trem1 !trem2 !trem3` (arpeggio = rolled chord; tremolo N = N slashes on a single note). */

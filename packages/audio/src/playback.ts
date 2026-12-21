@@ -265,6 +265,12 @@ export function buildPlayback(score: Score, options: PlaybackOptions = {}): Play
         const extra = 0.9 * (base.baseSec(end) - base.baseSec(it.tick));
         pauses.set(end, Math.max(pauses.get(end) ?? 0, extra));
       }
+      // a caesura stops the music for about a beat after the note
+      if (it.e.articulations?.includes('caesura') && !it.e.grace) {
+        const end = it.tick + eventTicks(it.e);
+        const extra = base.baseSec(end) - base.baseSec(Math.max(0, end - 960));
+        pauses.set(end, Math.max(pauses.get(end) ?? 0, extra));
+      }
     }
   }
   const time = makeTimeMap(tempos, [...pauses].map(([tick, extra]) => ({ tick, extra })));
@@ -367,7 +373,9 @@ export function buildPlayback(score: Score, options: PlaybackOptions = {}): Play
       }
 
       const staccato = e.articulations?.includes('staccato') ?? false;
-      const sounding = staccato ? Math.max(60, Math.floor(len * 0.5)) : len;
+      // a breath mark takes a little off the end of the note it follows (never more than a quarter of it)
+      const breathCut = e.articulations?.includes('breath') || e.articulations?.includes('caesura') ? Math.min(240, Math.floor(len / 4)) : 0;
+      const sounding = staccato ? Math.max(60, Math.floor(len * 0.5)) : len - breathCut;
       const gap = !slurred && !wasSlurred && !last.tieToNext;
       const endTick = startTick + sounding;
 
