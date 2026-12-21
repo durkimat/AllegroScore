@@ -35,9 +35,12 @@ const node = { name: 'out1' } as unknown as AudioNode;
 
 describe('sound slots', () => {
   it('give every sound its own melodic channel and its General MIDI program', () => {
-    const slots = SOUNDS.map((s) => soundSlot(s.key)!);
+    const melodic = SOUNDS.filter((s) => s.key !== 'drums');
+    const slots = melodic.map((s) => soundSlot(s.key)!);
     expect(new Set(slots.map((s) => s.channel)).size).toBe(slots.length);
     expect(slots.every((s) => s.channel !== 9)).toBe(true);
+    // the drum kit is the exception: General MIDI keeps channel 10 (9 counting from 0) for it
+    expect(soundSlot('drums')).toEqual({ channel: 9, program: 0 });
     expect(soundSlot('choir')).toEqual({ channel: MELODIC_CHANNELS[2], program: 52 });
     expect(soundSlot('nonsense')).toBeUndefined();
   });

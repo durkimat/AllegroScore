@@ -5,7 +5,8 @@ import { isValidId } from '../ids';
 import type { ClefSign, KeySignature, LyricSyllable, Measure, Part, PartTransposition, Score, ScoreEvent, TimeSignature } from '../model';
 import { ARTICULATIONS, eventTicks, isDynamic, isSupportedTuplet, measureLength, staffKey, voiceKey } from '../model';
 import type { Articulation, Dynamic, Hairpin, Ornament, TupletRatio } from '../model';
-import { isStep } from '../pitch';
+import { isStep, spellMidi } from '../pitch';
+import { drumAtPosition } from '../drums';
 import { soundingKey, soundingPitch } from '../written';
 import { soundForProgram } from '../sounds';
 import { styleInfo } from '../knowledge';
@@ -95,6 +96,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
 
   const partNames = new Map<string, string>();
   const partSounds = new Map<string, string>();
+  const drumInstruments = new Map<string, Map<string, number>>();
   const partList = child(root, 'part-list');
   if (!partList) throw new MusicXmlImportError('Missing <part-list>');
   for (const sp of childrenNamed(partList, 'score-part')) {
@@ -104,6 +106,13 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
     const program = Number(childText(child(sp, 'midi-instrument') ?? { name: '', attrs: {}, children: [], text: '' }, 'midi-program'));
     const sound = Number.isInteger(program) && program > 0 ? soundForProgram(program) : undefined;
     if (sound) partSounds.set(id, sound);
+    // drums: each instrument names its General MIDI drum (midi-unpitched is 1-based)
+    const byInstrument = new Map<string, number>();
+    for (const mi of childrenNamed(sp, 'midi-instrument')) {
+      const u = Number(childText(mi, 'midi-unpitched'));
+      if (mi.attrs.id && Number.isInteger(u) && u >= 1 && u <= 128) byInstrument.set(mi.attrs.id, u - 1);
+    }
+    if (byInstrument.size > 0) drumInstruments.set(id, byInstrument);
   }
   const xmlParts = childrenNamed(root, 'part');
   if (xmlParts.length === 0) throw new MusicXmlImportError('Score has no <part> elements');
@@ -157,12 +166,13 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
     const transpose: PartTransposition | undefined = transposeEl
       ? { steps: Number(childText(transposeEl, 'diatonic') ?? 0) + 7 * oc, semitones: Number(childText(transposeEl, 'chromatic') ?? 0) + 12 * oc }
       : undefined;
+    const isDrumXml = drumInstruments.has(partId) || xmlMeasures.some((m) => childrenNamed(m, 'note').some((n) => child(n, 'unpitched')));
     const partTranspose = transpose && (transpose.steps !== 0 || transpose.semitones !== 0) ? { transpose } : {};
     parts.push({
       id: partId,
       name: partNames.get(partId)!,
       ...partTranspose,
-      ...(partSounds.has(partId) ? { sound: partSounds.get(partId)! } : {}),
+      ...(isDrumXml ? { sound: 'drums' } : partSounds.has(partId) ? { sound: partSounds.get(partId)! } : {}),
       staves: Array.from({ length: staffCount }, (_, i) => ({ id: `${partId}.${i}`, clef: clefs.get(i) ?? 'treble' })),
     });
 
@@ -315,7 +325,16 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
 
         const isChord = Boolean(child(el, 'chord'));
         const pitchEl = child(el, 'pitch');
-        const pitch = pitchEl ? soundingPitch(readPitch(pitchEl, partId, measureNo), partTranspose) : undefined;
+        const unpitchedEl = child(el, 'unpitched');
+        let pitch = pitchEl ? soundingPitch(readPitch(pitchEl, partId, measureNo), partTranspose) : undefined;
+        if (unpitchedEl) {
+          // a drum hit: the instrument it names, else the drum usually written at that staff position
+          const named = drumInstruments.get(partId)?.get(child(el, 'instrument')?.attrs.id ?? '');
+          const shown = drumAtPosition(childText(unpitchedEl, 'display-step') ?? '', Number(childText(unpitchedEl, 'display-octave')));
+          const number = named ?? shown;
+          if (number === undefined) warnOnce('ignored-element', 'A percussion note with no known drum was imported as a snare drum hit', partId, measureNo);
+          pitch = spellMidi(number ?? 38, 0);
+        }
         const tieStart = childrenNamed(el, 'tie').some((t) => t.attrs.type === 'start');
 
         if (isChord) {

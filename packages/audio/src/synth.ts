@@ -194,6 +194,54 @@ function guitar(ctx: BaseAudioContext, out: AudioNode, p: VoiceParams): void {
   o.connect(lp).connect(env);
 }
 
+const noiseCache = new WeakMap<BaseAudioContext, AudioBuffer>();
+function noiseBuffer(ctx: BaseAudioContext): AudioBuffer {
+  let b = noiseCache.get(ctx);
+  if (!b) {
+    b = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 1.5), ctx.sampleRate);
+    const d = b.getChannelData(0);
+    let seed = 4242; // deterministic so renders are repeatable
+    for (let i = 0; i < d.length; i++) { seed = (seed * 1664525 + 1013904223) >>> 0; d[i] = seed / 2147483648 - 1; }
+    noiseCache.set(ctx, b);
+  }
+  return b;
+}
+
+/** A plain stand-in for the General MIDI drum kit: bass drum and toms are falling tones, the rest are filtered noise. Only used when no sound bank is loaded. */
+function drumHit(ctx: BaseAudioContext, out: AudioNode, p: VoiceParams): void {
+  const level = amp(p.velocity) * 2.2;
+  const n = p.midi;
+  const tom = (n >= 41 && n <= 50 && n !== 42 && n !== 44 && n !== 46 && n !== 49) || n === 35 || n === 36;
+  const g = ctx.createGain();
+  g.connect(out);
+  if (tom) {
+    const kick = n === 35 || n === 36;
+    const f0 = kick ? 120 : 90 + (n - 41) * 22;
+    const len = kick ? 0.28 : 0.35;
+    const o = ctx.createOscillator();
+    o.frequency.setValueAtTime(f0 * 1.8, p.start);
+    o.frequency.exponentialRampToValueAtTime(f0, p.start + 0.06);
+    g.gain.setValueAtTime(level * (kick ? 1.4 : 1), p.start);
+    g.gain.exponentialRampToValueAtTime(0.0001, p.start + len);
+    o.connect(g);
+    o.start(p.start);
+    o.stop(p.start + len + 0.02);
+    return;
+  }
+  const metal = n === 42 || n === 44 || n === 46 || (n >= 49 && n !== 56 && n !== 54 && n <= 59);
+  const len = n === 46 ? 0.35 : n === 42 || n === 44 ? 0.07 : n >= 49 && n <= 59 && n !== 51 && n !== 53 ? 1.1 : metal ? 0.6 : 0.2;
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuffer(ctx);
+  const f = ctx.createBiquadFilter();
+  f.type = metal ? 'highpass' : 'bandpass';
+  f.frequency.value = metal ? 6500 : n === 38 || n === 40 ? 1800 : 3000;
+  g.gain.setValueAtTime(level * (metal ? 0.5 : 0.9), p.start);
+  g.gain.exponentialRampToValueAtTime(0.0001, p.start + len);
+  src.connect(f).connect(g);
+  src.start(p.start, 0);
+  src.stop(p.start + len + 0.02);
+}
+
 /** Creates the voice for a sound key (see `SOUNDS` in core). Unknown keys play as piano. */
 export function createInstrument(sound: string): Instrument {
   switch (sound) {
@@ -228,6 +276,8 @@ export function createInstrument(sound: string): Instrument {
       return { play: (c, o, p) => brass(c, o, p, 4.5) };
     case 'guitar':
       return { play: guitar };
+    case 'drums':
+      return { play: drumHit };
     default: {
       // Piano: a few decaying partials; low notes ring longer than high ones.
       return { play: (c, o, p) => additive(c, o, p, [1, 0.55, 0.28, 0.14, 0.07, 0.03], amp(p.velocity) * 1.1, 0.004, 0.25, Math.max(0.25, Math.min(2.4, 2.6 - (p.midi - 36) * 0.03))) };

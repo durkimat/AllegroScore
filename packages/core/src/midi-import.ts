@@ -7,6 +7,7 @@ import { voiceKey } from './model';
 import { parseMusicXmlFile } from './musicxml/mxl';
 import type { ImportResult, ImportWarning } from './musicxml/import';
 import { spellMidi } from './pitch';
+import { DRUMS } from './drums';
 import { SOUNDS, soundForProgram } from './sounds';
 
 /**
@@ -119,13 +120,14 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   const snap = (t: number) => Math.round(t / grid) * grid;
 
   // Lines: one per track and channel that plays notes.
-  interface Line { name: string; program: number; channel: number; notes: Note[]; trackName: string }
+  interface Line { name: string; program: number; channel: number; notes: Note[]; trackName: string; drums?: boolean }
   const lines: Line[] = [];
   const tempos: { tick: number; bpm: number }[] = [];
   const timeSigs: { tick: number; time: TimeSignature }[] = [];
   const keySigs: { tick: number; key: KeySignature }[] = [];
   let firstName = '';
   let drumNotes = 0;
+  let unknownDrums = 0;
   let unsupportedTime = false;
   tracks.forEach((events, ti) => {
     const byChannel = new Map<number, Line>();
@@ -143,7 +145,15 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
       } else if (e.kind === 'key') keySigs.push({ tick: toScore(e.tick), key: { fifths: Math.max(-7, Math.min(7, e.a!)), mode: e.b === 1 ? 'minor' : 'major' } });
       else if (e.kind === 'program') programs.set(e.channel!, e.a!);
       else if (e.kind === 'on') {
-        if (e.channel === 9) { drumNotes++; continue; }
+        if (e.channel === 9) {
+          // every hit on the drum channel goes to one drum part for this track; each note number is a drum, kept as it is
+          drumNotes++;
+          if (!(e.a! in DRUMS)) unknownDrums++;
+          let dl = byChannel.get(9);
+          if (!dl) { dl = { name: '', program: 0, channel: 9, notes: [], trackName, drums: true }; byChannel.set(9, dl); lines.push(dl); }
+          dl.notes.push({ start: toScore(e.tick), end: toScore(e.tick), midi: e.a! });
+          continue;
+        }
         let line = byChannel.get(e.channel!);
         if (!line) {
           line = { name: '', program: programs.get(e.channel!) ?? 0, channel: e.channel!, notes: [], trackName };
@@ -160,10 +170,10 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
       }
     }
     for (const [k, stack] of open) for (const on of stack) on.line.notes.push({ start: toScore(on.start), end: toScore(last), midi: Number(k.split(':')[1]) });
-    for (const l of byChannel.values()) l.trackName = trackName;
+    for (const l of byChannel.values()) l.trackName = byChannel.size > 1 ? '' : trackName;
   });
   if (unsupportedTime) warnings.push('A time signature that cannot be written (such as 5/16) was ignored.');
-  if (drumNotes > 0) warnings.push(`Drum notes on channel 10 (${drumNotes}) were left out: there is no percussion staff yet.`);
+  if (drumNotes > 0) warnings.push(`${drumNotes} drum hit${drumNotes === 1 ? '' : 's'} on channel 10 became a drum part: each hit is one General MIDI drum, written short (an eighth at most) on a percussion staff.${unknownDrums > 0 ? ` ${unknownDrums} used drum numbers outside the standard kit and are drawn on a default line.` : ''}`);
   const playing = lines.filter((l) => l.notes.length > 0);
   if (playing.length === 0) throw new MidiImportError('The MIDI file has no notes to import');
 
@@ -171,6 +181,18 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   let moved = 0;
   let total = 0;
   for (const l of playing) {
+    if (l.drums) {
+      // a hit has no length in MIDI: write each as an eighth, or up to the next hit when that comes sooner
+      const starts = [...new Set(l.notes.map((n) => snap(n.start)))].sort((a, b) => a - b);
+      l.notes = l.notes.map((n) => {
+        const s = snap(n.start);
+        const next = starts.find((x) => x > s);
+        total++;
+        if (Math.abs(n.start - s) > grid / 4) moved++;
+        return { start: s, end: s + Math.max(grid, Math.min(480, next === undefined ? 480 : next - s)), midi: n.midi };
+      });
+      continue;
+    }
     l.notes = l.notes.map((n) => {
       const s = snap(n.start);
       let e = snap(n.end);
@@ -214,7 +236,13 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   measures[0]!.time = first.time;
   const keys = [...keySigs].sort((a, b) => a.tick - b.tick);
   let startKey: KeySignature = keys.find((k) => k.tick === 0)?.key ?? { fifths: 0, mode: 'major' };
-  if (keys.length === 0) warnings.push('The file has no key signature, so C major was assumed and notes are spelled with sharps.');
+  if (keys.length === 0) {
+    const guess = estimateKey(playing.filter((l) => !l.drums).flatMap((l) => l.notes));
+    if (guess) {
+      startKey = guess;
+      warnings.push(`The file has no key signature, so the key was estimated from the notes as ${keyName(guess)}. Check it: a wrong guess spells some notes with the wrong sharps or flats.`);
+    } else if (playing.some((l) => !l.drums)) warnings.push('The file has no key signature, so C major was assumed and notes are spelled with sharps.');
+  }
   measures[0]!.key = startKey;
   let currentKey = startKey;
   const keyByBar: KeySignature[] = bars.map(() => startKey);
@@ -246,7 +274,7 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   const parts: Part[] = [];
   const usedNames = new Map<string, number>();
   playing.forEach((line, li) => {
-    const sound = soundForProgram(line.program + 1) ?? 'piano';
+    const sound = line.drums ? 'drums' : soundForProgram(line.program + 1) ?? 'piano';
     const soundName = SOUNDS.find((s) => s.key === sound)?.name ?? 'Piano';
     let name = line.trackName || soundName;
     const count = (usedNames.get(name) ?? 0) + 1;
@@ -262,15 +290,15 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
       if (!c.midis.includes(n.midi)) c.midis.push(n.midi);
       byKey.set(k, c);
     }
-    const chords = [...byKey.values()].map((c) => ({ ...c, midis: c.midis.sort((a, b) => a - b) }));
+    const chords = [...byKey.values()].map((c) => ({ ...c, ...(line.drums ? { end: Math.min(c.end, bars[barIndex(c.start)]!.start + bars[barIndex(c.start)]!.len) } : {}), midis: c.midis.sort((a, b) => a - b) }));
     // One staff, or a treble and a bass staff when the line sits on both sides of middle C and has chords.
     const all = line.notes.map((n) => n.midi).sort((a, b) => a - b);
     const below = all.filter((m) => m < 60).length;
     const above = all.length - below;
     const hasChords = chords.some((c) => c.midis.length > 1) || chords.some((c, i) => chords.some((d, j) => i !== j && d.start < c.end && c.start < d.end));
-    const twoStaves = hasChords && below >= all.length * 0.2 && above >= all.length * 0.2 && all[all.length - 1]! - all[0]! > 24;
+    const twoStaves = !line.drums && hasChords && below >= all.length * 0.2 && above >= all.length * 0.2 && all[all.length - 1]! - all[0]! > 24;
     const median = all[Math.floor(all.length / 2)]!;
-    const clefs: ClefSign[] = twoStaves ? ['treble', 'bass'] : [median < 55 ? 'bass' : 'treble'];
+    const clefs: ClefSign[] = line.drums ? ['percussion'] : twoStaves ? ['treble', 'bass'] : [median < 55 ? 'bass' : 'treble'];
     parts.push({ id, name, sound, staves: clefs.map((clef, i) => ({ id: `${id}.${i}`, clef })) });
 
     const staffChords: Chord[][] = twoStaves ? [[], []] : [[]];
@@ -340,6 +368,47 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   const title = options.title ?? (firstName || 'Imported MIDI');
   warnings.push('MIDI holds no note spelling, voices or bar structure: check the spelling, the voices and the bars before relying on this score.');
   return { score: { id: nextId('part'), title, parts, measures }, warnings };
+}
+
+const KEY_NAMES_MAJOR = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'];
+const keyName = (k: KeySignature): string => {
+  const major = KEY_NAMES_MAJOR[((k.fifths % 12) + 12) % 12]!;
+  if (k.mode === 'major') return `${major} major`;
+  const minor = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'B♭', 'F', 'C', 'G', 'D'][((k.fifths % 12) + 12) % 12]!;
+  return `${minor} minor`;
+};
+
+/**
+ * Guesses a key from which pitch classes the notes use, weighted by length, by comparing with the usual major and minor profiles
+ * (Krumhansl and Kessler's probe-tone ratings, the standard method). Returns nothing when there are too few notes to say.
+ */
+function estimateKey(notes: Note[]): KeySignature | undefined {
+  if (notes.length < 8) return undefined;
+  const weight = new Array<number>(12).fill(0);
+  for (const n of notes) weight[n.midi % 12]! += Math.max(1, n.end - n.start);
+  const MAJOR = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88];
+  const MINOR = [6.33, 2.68, 3.52, 5.38, 2.6, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17];
+  const corr = (profile: number[], tonic: number): number => {
+    const xs = weight.map((_, i) => weight[(i + tonic) % 12]!);
+    const mx = xs.reduce((a, b) => a + b, 0) / 12;
+    const my = profile.reduce((a, b) => a + b, 0) / 12;
+    let num = 0;
+    let dx = 0;
+    let dy = 0;
+    for (let i = 0; i < 12; i++) { num += (xs[i]! - mx) * (profile[i]! - my); dx += (xs[i]! - mx) ** 2; dy += (profile[i]! - my) ** 2; }
+    return dx === 0 || dy === 0 ? 0 : num / Math.sqrt(dx * dy);
+  };
+  let best: { score: number; key: KeySignature } | undefined;
+  // pitch class of a major tonic to its number of sharps (positive) or flats (negative)
+  const fifthsOf = (pc: number): number => { const f = (pc * 7) % 12; return f > 6 ? f - 12 : f; };
+  for (let t = 0; t < 12; t++) {
+    for (const mode of ['major', 'minor'] as const) {
+      const score = corr(mode === 'major' ? MAJOR : MINOR, t);
+      const fifths = fifthsOf(mode === 'major' ? t : (t + 3) % 12);
+      if (!best || score > best.score) best = { score, key: { fifths, mode } };
+    }
+  }
+  return best && best.score > 0.3 ? best.key : undefined;
 }
 
 export const isMidiFile = (b: Uint8Array): boolean => b.length >= 4 && b[0] === 0x4d && b[1] === 0x54 && b[2] === 0x68 && b[3] === 0x64;

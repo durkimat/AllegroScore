@@ -48,7 +48,7 @@ describe('MIDI import', () => {
     const empty = Uint8Array.from([0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 0, 0, 1, 0x03, 0xc0, 0x4d, 0x54, 0x72, 0x6b, 0, 0, 0, 4, 0, 0xff, 0x2f, 0]);
     expect(() => parseMidi(empty, createSequentialIds())).toThrow(/no notes/);
   });
-  it('puts a wide line with chords on a treble and a bass staff, and leaves out drums', () => {
+  it('puts a wide line with chords on a treble and a bass staff, and makes the drum channel a drum part', () => {
     // one track, channel 0: C3 + E3 + G4 chord for a bar; channel 9: a kick
     const ev = (d: number, ...b: number[]) => [d, ...b];
     const body = [
@@ -59,9 +59,10 @@ describe('MIDI import', () => {
     ];
     const bytes = Uint8Array.from([0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 0, 0, 1, 0x01, 0xe0, 0x4d, 0x54, 0x72, 0x6b, 0, 0, 0, body.length, ...body]);
     const { score, warnings } = parseMidi(bytes, createSequentialIds());
-    expect(score.parts).toHaveLength(1);
+    expect(score.parts).toHaveLength(2);
     expect(score.parts[0]!.staves.map((s) => s.clef)).toEqual(['treble', 'bass']);
-    expect(warnings.some((w) => /Drum notes/.test(w))).toBe(true);
+    expect(score.parts[1]!.sound).toBe('drums');
+    expect(warnings.some((w) => /drum hit/.test(w))).toBe(true);
     expect(score.measures[0]!.tempo?.bpm).toBe(120);
   });
   it('fills the start of a bar with a rest and ties a note across the barline', () => {

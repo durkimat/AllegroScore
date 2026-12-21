@@ -4,6 +4,8 @@ import { TICKS_PER_QUARTER } from '../duration';
 import type { Duration } from '../duration';
 import { clefAt, eventTicks, keyAt, measureLength, parseVoiceKey, findPart, staffKey, timeAt } from '../model';
 import { soundInfo } from '../sounds';
+import { DRUMS, isDrumPart } from '../drums';
+import { toMidi } from '../pitch';
 import { isTransposing, writtenEvent, writtenKey } from '../written';
 import type { ClefSign, Score, ScoreEvent } from '../model';
 import { escapeXml } from './xml';
@@ -72,6 +74,14 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
   out.push('<part-list>');
   score.parts.forEach((p, pi) => {
     const info = p.sound ? soundInfo(p.sound) : undefined;
+    if (isDrumPart(p)) {
+      // each drum used becomes its own instrument on the drum channel (MIDI channel 10), as MusicXML does it
+      const used = [...new Set(score.measures.flatMap((m) => Object.entries(m.voices).filter(([k]) => parseVoiceKey(k).part === p.id).flatMap(([, ev]) => ev.flatMap((e) => e.pitches.map(toMidi)))))].sort((a, b) => a - b);
+      const insts = used.map((n) => `<score-instrument id="${escapeXml(p.id)}-D${n}"><instrument-name>${escapeXml(DRUMS[n]?.name ?? `Percussion ${n}`)}</instrument-name></score-instrument>`).join('');
+      const midis = used.map((n) => `<midi-instrument id="${escapeXml(p.id)}-D${n}"><midi-channel>10</midi-channel><midi-program>1</midi-program><midi-unpitched>${n + 1}</midi-unpitched></midi-instrument>`).join('');
+      out.push(`<score-part id="${escapeXml(p.id)}"><part-name>${escapeXml(p.name)}</part-name>${insts}${midis}</score-part>`);
+      return;
+    }
     // MIDI channels run 1-16 and channel 10 is percussion, so skip it; parts beyond 15 share channels (fine for playback).
     const channel = ((pi % 15) + 1 >= 10 ? (pi % 15) + 2 : (pi % 15) + 1);
     const instrument = info
@@ -157,7 +167,7 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
           return;
         }
         const beams = beamPlan(v.events, beamBeatTicks(timeAt(score, mi)));
-        v.events.forEach((e, k) => out.push(...writeEvent(writtenEvent(e, part), voiceNo, staffTag, beams[k]!)));
+        v.events.forEach((e, k) => out.push(...writeEvent(writtenEvent(e, part), voiceNo, staffTag, beams[k]!, isDrumPart(part) ? part.id : undefined)));
       });
       const rightStyle = measure.repeatEnd ? 'light-heavy' : measure.barline === 'double' ? 'light-light' : measure.barline === 'final' ? 'light-heavy' : '';
       const rightBar = [
@@ -188,13 +198,13 @@ function writeDirections(e: ScoreEvent, voiceNo: number, staffTag: string): stri
   return out;
 }
 
-function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = ''): string[] {
+function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = '', drum?: string): string[] {
   // A cross-staff note stays in its own staff's voice but is drawn on the other staff; dynamics and the like stay with the home staff.
   const noteTag = e.crossStaff !== undefined && staffTag ? `<staff>${e.crossStaff + 1}</staff>` : staffTag;
-  return [...writeDirections(e, voiceNo, staffTag), ...writeNotes(e, voiceNo, noteTag, beamXml)];
+  return [...writeDirections(e, voiceNo, staffTag), ...writeNotes(e, voiceNo, noteTag, beamXml, drum)];
 }
 
-function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = ''): string[] {
+function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = '', drum?: string): string[] {
   const common = () => (e.grace ? '' : `<duration>${eventTicks(e)}</duration>`);
   const timeMod = e.tuplet ? `<time-modification><actual-notes>${e.tuplet.actual}</actual-notes><normal-notes>${e.tuplet.normal}</normal-notes></time-modification>` : '';
   const typeAndDots = `<type>${TYPE[e.duration.base]}</type>${'<dot/>'.repeat(e.duration.dots)}${timeMod}`;
@@ -225,6 +235,12 @@ function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = 
             .map(([verse, l]) => `<lyric number="${verse}"><syllabic>${l.syllabic}</syllabic><text>${escapeXml(l.text)}</text>${l.melisma ? '<extend/>' : ''}</lyric>`)
             .join('')
         : '';
+    if (drum) {
+      const n = toMidi(p);
+      const d = DRUMS[n];
+      const head = d?.notehead ? `<notehead>${d.notehead}</notehead>` : '';
+      return `<note id="${escapeXml(id)}">${i === 0 ? graceTag : ''}${i > 0 ? '<chord/>' : ''}<unpitched><display-step>${d?.step ?? 'C'}</display-step><display-octave>${d?.octave ?? 5}</display-octave></unpitched>${common()}${tie}<instrument id="${escapeXml(drum)}-D${n}"/><voice>${voiceNo}</voice>${typeAndDots}${head}${staffTag}${i === 0 ? beamXml : ''}${notations}${lyrics}</note>`;
+    }
     return `<note id="${escapeXml(id)}">${i === 0 ? graceTag : ''}${i > 0 ? '<chord/>' : ''}<pitch><step>${p.step}</step>${alter}<octave>${p.octave}</octave></pitch>${common()}${tie}<voice>${voiceNo}</voice>${typeAndDots}${staffTag}${i === 0 ? beamXml : ''}${notations}${lyrics}</note>`;
   });
 }

@@ -32,3 +32,4 @@ export * from './navigate';
 export * from './tidy';
 export * from './corpus';
 export * from './grades';
+export * from './drums';

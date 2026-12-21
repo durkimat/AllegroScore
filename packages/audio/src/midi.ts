@@ -80,12 +80,11 @@ export function exportMidi(score: Score, options: Omit<PlaybackOptions, 'tempoSc
   score.parts.forEach((part, pi) => {
     const notes = pb.notes.filter((n) => n.partId === part.id);
     if (notes.length === 0) return;
-    const ch = channelFor(pi);
+    const drums = soundOf(part) === 'drums';
+    const ch = drums ? 9 : channelFor(pi);
     const info = soundInfo(soundOf(part));
-    const events: MidiEvent[] = [
-      { tick: 0, order: 0, bytes: [0xff, 0x03, ...vlq(text(part.name).length), ...text(part.name)] },
-      { tick: 0, order: 1, bytes: [0xc0 | ch, ((info?.program ?? 1) - 1) & 0x7f] },
-    ];
+    const events: MidiEvent[] = [{ tick: 0, order: 0, bytes: [0xff, 0x03, ...vlq(text(part.name).length), ...text(part.name)] }];
+    if (!drums) events.push({ tick: 0, order: 1, bytes: [0xc0 | ch, ((info?.program ?? 1) - 1) & 0x7f] });
     for (const n of notes) {
       events.push({ tick: n.startTick, order: 3, bytes: [0x90 | ch, n.midi & 0x7f, n.velocity & 0x7f] });
       events.push({ tick: Math.max(n.endTick, n.startTick + 1), order: 2, bytes: [0x80 | ch, n.midi & 0x7f, 0] });

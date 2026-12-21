@@ -5,7 +5,8 @@ import type { Duration } from './duration';
 import type { IdGenerator } from './ids';
 import { eventTicks, keyAt, locateEvent, measureIndexById, measureLength, timeAt, voiceKey } from './model';
 import type { ClefSign, KeySignature, Score, ScoreEvent, VoiceRef } from './model';
-import { STEPS } from './pitch';
+import { STEPS, spellMidi } from './pitch';
+import { drumAtPosition } from './drums';
 import type { Pitch, Step } from './pitch';
 
 /* ------------------------------------------------------------------------------------------------
@@ -243,6 +244,11 @@ function fromDiatonic(index: number): { step: Step; octave: number } {
  */
 export function pitchAtStaffPosition(clef: ClefSign, halfSpaces: number, key: KeySignature, accidental: AccidentalChoice = ''): Pitch {
   const { step, octave } = fromDiatonic(diatonic(BOTTOM_LINE[clef]) + halfSpaces);
+  if (clef === 'percussion') {
+    // on a percussion staff a position is a drum: the one usually written there (a drum part's pitch is the General MIDI drum number)
+    const drum = drumAtPosition(step, octave);
+    if (drum !== undefined) return spellMidi(drum, 0);
+  }
   return { step, octave, alter: ACCIDENTAL_ALTER[accidental] ?? keyAlter(key, step) };
 }
 

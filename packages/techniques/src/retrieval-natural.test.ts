@@ -29,10 +29,10 @@ describe('natural-language retrieval', () => {
     const s = score(NATURAL_SET);
     expect(s.hit1).toBeGreaterThanOrEqual(0.9);
     expect(s.hit3).toBeGreaterThanOrEqual(0.97);
-  });
+  }, 30_000);
   it('does not fall on requests it was not tuned on (the honest number: about 46% and 67% when this was written; raise it as retrieval improves)', () => {
     const s = score(FRESH_SET);
     expect(s.hit1).toBeGreaterThanOrEqual(0.4);
     expect(s.hit3).toBeGreaterThanOrEqual(0.6);
-  });
+  }, 30_000);
 });

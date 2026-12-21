@@ -433,11 +433,22 @@ const audioResult = await p.evaluate(async () => {
     const up = tonePower(buf, f * 1.05946, 2.4, 3.6);
     const down = tonePower(buf, f / 1.05946, 2.4, 3.6);
     const early = tonePower(buf, f, 0.2, 1.8);
+    if (snd.key === 'drums') {
+      // a drum has no pitch: check it sounds in its own bar (energy) and not before it
+      const d = buf.getChannelData(0);
+      const rms = (a, b) => { let t = 0; for (let i = Math.floor(a * buf.sampleRate); i < Math.floor(b * buf.sampleRate); i++) t += d[i] * d[i]; return Math.sqrt(t / (b - a) / buf.sampleRate); };
+      out.push({ sound: 'drums', unpitched: true, loud: rms(2, 3), early: rms(0.2, 1.8), start: pb.notes[0].startSec });
+      continue;
+    }
     out.push({ sound: snd.key, ratioUp: on / (up + 1e-12), ratioDown: on / (down + 1e-12), earlyRatio: early / (on + 1e-12), start: pb.notes[0].startSec });
   }
   return out;
 });
 for (const r of audioResult) {
+  if (r.unpitched) {
+    check('sound "drums": sounds when its hit starts (not pitched, so checked by loudness) and is silent before it', r.loud > 0.005 && r.early < r.loud * 0.02 && Math.abs(r.start - 2) < 1e-6, `loud ${r.loud.toExponential(1)} early ${r.early.toExponential(1)}`);
+    continue;
+  }
   check(`sound "${r.sound}": plays the right pitch (A3) clearly above neighbouring semitones, and stays silent before its note`, r.ratioUp > 4 && r.ratioDown > 4 && r.earlyRatio < 0.02 && Math.abs(r.start - 2) < 1e-6, `up x${r.ratioUp.toFixed(1)} down x${r.ratioDown.toFixed(1)} early ${r.earlyRatio.toExponential(1)}`);
 }
 // A scale: each note's own pitch dominates its time window (checks timing and pitch together)

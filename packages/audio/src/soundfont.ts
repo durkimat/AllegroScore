@@ -43,6 +43,7 @@ export const MELODIC_CHANNELS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 
 
 /** The channel and General MIDI program (0-based) used for a sound key, or undefined if there is no such sound. */
 export function soundSlot(sound: string): { channel: number; program: number } | undefined {
+  if (sound === 'drums') return { channel: 9, program: 0 }; // General MIDI keeps channel 10 for the drum kit
   const i = SOUNDS.findIndex((s) => s.key === sound);
   if (i < 0 || i >= MELODIC_CHANNELS.length) return undefined;
   return { channel: MELODIC_CHANNELS[i]!, program: SOUNDS[i]!.program - 1 };

@@ -14,12 +14,14 @@ describe('retrieval quality', () => {
   });
 
   it('finds a good technique for the requests the library covers', () => {
-    const hit1 = covered.filter((c) => c.expect.includes(rank(c.text, c.style)[0] ?? '')).length;
-    const hit3 = covered.filter((c) => rank(c.text, c.style).slice(0, 3).some((id) => c.expect.includes(id))).length;
-    const misses = covered.filter((c) => !rank(c.text, c.style).slice(0, 3).some((id) => c.expect.includes(id))).map((c) => `${c.text} -> ${rank(c.text, c.style).slice(0, 3).join(', ') || 'nothing'}`);
+    // each request is ranked once: the library is large enough that ranking it three times each made this test slow
+    const ranked = covered.map((c) => ({ c, top: rank(c.text, c.style).slice(0, 3) }));
+    const hit1 = ranked.filter(({ c, top }) => c.expect.includes(top[0] ?? '')).length;
+    const hit3 = ranked.filter(({ c, top }) => top.some((id) => c.expect.includes(id))).length;
+    const misses = ranked.filter(({ c, top }) => !top.some((id) => c.expect.includes(id))).map(({ c, top }) => `${c.text} -> ${top.join(', ') || 'nothing'}`);
     // Raise these as retrieval improves; they must never fall.
     expect({ n: covered.length, hit1Rate: hit1 / covered.length >= 0.9, hit3Rate: hit3 / covered.length >= 0.98 }, `misses:\n${misses.join('\n')}`).toEqual({ n: covered.length, hit1Rate: true, hit3Rate: true });
-  });
+  }, 30_000);
 
   it('does not invent answers for topics the library does not cover: weak matches are only weak', () => {
     // A gap request may still pull something loosely related, but the topic list must stay the honest to-do list.

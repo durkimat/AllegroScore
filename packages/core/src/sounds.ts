@@ -27,6 +27,8 @@ export const SOUNDS: readonly SoundInfo[] = [
   { key: 'guitar', name: 'Guitar', program: 25 },
   { key: 'sax', name: 'Saxophone', program: 66 },
   { key: 'tuba', name: 'Tuba', program: 59 },
+  /** Drums and percussion play on the General MIDI drum channel; each note's pitch number picks the drum (see `drums.ts`). */
+  { key: 'drums', name: 'Drum kit', program: 1 },
 ];
 
 export const soundInfo = (key: string): SoundInfo | undefined => SOUNDS.find((s) => s.key === key);
@@ -46,6 +48,7 @@ export function soundForProgram(program: number): string | undefined {
 }
 
 const NAME_HINTS: [RegExp, string][] = [
+  [/drum|percussion|\bkit\b/i, 'drums'],
   [/soprano|alto|tenor|bass(?!oon)|choir|chorus|sopran|vocal|voice|sing/i, 'choir'],
   [/organ/i, 'organ'],
   [/violin/i, 'violin'], [/viola/i, 'viola'], [/cello/i, 'cello'], [/double bass|contrabass/i, 'bass'], [/string/i, 'strings'],
