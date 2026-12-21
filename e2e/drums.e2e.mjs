@@ -30,7 +30,7 @@ const info = await p.evaluate(() => {
   return { drums: Boolean(part), clef: part?.staves[0].clef, hits: evs.length, notes: __core.writeMusicXml(s) .includes('<unpitched>') };
 });
 check('the drum channel opened as a drum kit part on a percussion staff', info.drums && info.clef === 'percussion');
-check('there is a chord or note for each of the 8 eighths', info.hits === 8, `hits=${info.hits}`);
+check('hands and feet are separate voices: 8 notes for the hands, 2 bass drum notes for the feet', info.hits === 10, `hits=${info.hits}`);
 check('the file saves the hits as unpitched percussion', info.notes);
 check('the page draws the notes of the bar', (await p.locator('.sheet svg .note').count()) >= 8, `${await p.locator('.sheet svg .note').count()} notes drawn`);
 check('no page errors', errs.length === 0, errs.join(' | '));

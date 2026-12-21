@@ -111,7 +111,9 @@ function readSmf(bytes: Uint8Array): { division: number; tracks: RawEvent[][] } 
 }
 
 interface Note { start: number; end: number; midi: number; rawStart?: number; rawEnd?: number; velocity?: number | undefined }
-interface Chord { start: number; end: number; midis: number[] }
+interface Chord { start: number; end: number; midis: number[]; feet?: boolean }
+/** Bass drum and pedal hi-hat are played with the feet. */
+const isFoot = (midi: number): boolean => midi === 35 || midi === 36 || midi === 44;
 interface Bar { start: number; len: number; time: TimeSignature }
 
 export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiImportOptions = {}): MidiImportResult {
@@ -192,10 +194,11 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   for (const l of playing) {
     if (l.drums) {
       // a hit has no length in MIDI: write each as an eighth, or up to the next hit when that comes sooner
-      const starts = [...new Set(l.notes.map((n) => snap(n.start)))].sort((a, b) => a - b);
+      // hands and feet are written as separate voices, so each hit lasts until the next one by the same limbs
+      const startsOf = [false, true].map((feet) => [...new Set(l.notes.filter((n) => isFoot(n.midi) === feet).map((n) => snap(n.start)))].sort((a, b) => a - b));
       l.notes = l.notes.map((n) => {
         const s = snap(n.start);
-        const next = starts.find((x) => x > s);
+        const next = startsOf[isFoot(n.midi) ? 1 : 0]!.find((x) => x > s);
         return { start: s, end: s + Math.max(grid, Math.min(480, next === undefined ? 480 : next - s)), midi: n.midi, rawStart: n.start, velocity: n.velocity };
       });
       continue;
@@ -344,10 +347,10 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
     });
     if (l.drums) {
       // a hit lasts until the next one, an eighth at most, and never runs into (or out of) a tuplet's inside
-      const starts = [...new Set(l.notes.map((n) => n.start))].sort((a, b) => a - b);
+      const startsOf = [false, true].map((feet) => [...new Set(l.notes.filter((n) => isFoot(n.midi) === feet).map((n) => n.start))].sort((a, b) => a - b));
       l.notes = l.notes.map((n) => {
         const sp = spanOf(n.start, set);
-        const next = starts.find((x) => x > n.start);
+        const next = startsOf[isFoot(n.midi) ? 1 : 0]!.find((x) => x > n.start);
         let end = Math.min(n.start + 480, next ?? Infinity);
         if (sp) end = Math.min(end, n.start + sp.len / sp.actual, sp.start + sp.len);
         else {
@@ -443,8 +446,9 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
     // Chords: notes that start and end together.
     const byKey = new Map<string, Chord>();
     for (const n of line.notes) {
-      const k = `${n.start}:${n.end}`;
-      const c = byKey.get(k) ?? { start: n.start, end: n.end, midis: [] };
+      const feet = line.drums && isFoot(n.midi);
+      const k = `${n.start}:${n.end}:${feet ? 'feet' : ''}`;
+      const c: Chord = byKey.get(k) ?? { start: n.start, end: n.end, midis: [], ...(feet ? { feet } : {}) };
       if (!c.midis.includes(n.midi)) c.midis.push(n.midi);
       byKey.set(k, c);
     }
@@ -473,14 +477,17 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
       list.sort((a, b) => a.start - b.start || b.end - a.end);
       const voices: Chord[][] = [];
       const ends: number[] = [];
+      // a drum part has two voices: hands (stems up) and feet (stems down)
+      if (line.drums && list.some((c) => c.feet) && list.some((c) => !c.feet)) for (let i = 0; i < 2; i++) { voices.push([]); ends.push(0); }
       for (const c of list) {
-        let v = ends.findIndex((e) => e <= c.start);
+        let v = line.drums && voices.length === 2 ? (c.feet ? 1 : 0) : ends.findIndex((e) => e <= c.start);
         if (v < 0 && voices.length < MAX_VOICES) { v = voices.length; voices.push([]); ends.push(0); }
         if (v < 0) { dropped += c.midis.length; continue; }
         voices[v]!.push(c);
         ends[v] = c.end;
       }
       voices.forEach((vc, vi) => {
+        if (vc.length === 0) return;
         const key = voiceKey({ part: id, staff, voice: vi + 1 });
         const put = (from: number, to: number, midis: number[] | null) => {
           let pos = from;

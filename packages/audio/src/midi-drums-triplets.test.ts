@@ -39,7 +39,7 @@ describe('drums', () => {
     expect(drums.sound).toBe('drums');
     expect(drums.staves[0]!.clef).toBe('percussion');
     const hits = notes(score, drums.id);
-    expect(hits.map((e) => e.pitches.map(toMidi))).toEqual([[36, 42], [42], [38], [42]]);
+    expect(hits.map((e) => e.pitches.map(toMidi))).toEqual([[42], [42], [38], [42], [36]]);
     expect(hits.every((e) => eventTicks(e) <= 960)).toBe(true);
     expect(warnings.some((w) => /4 drum hits/.test(w) || /drum hit/.test(w))).toBe(true);
     // the tune has F# and C#, so D major is the better guess than C major
@@ -55,7 +55,7 @@ describe('drums', () => {
     const back = parseMusicXml(xml, createSequentialIds(5000)).score;
     const d = back.parts.find((p) => isDrumPart(p))!;
     expect(d.sound).toBe('drums');
-    expect(notes(back, d.id).map((e) => e.pitches.map(toMidi))).toEqual([[36, 42], [42], [38], [42]]);
+    expect(notes(back, d.id).map((e) => e.pitches.map(toMidi))).toEqual([[42], [42], [38], [42], [36]]);
   });
 
   it('reads percussion that only gives a staff position', () => {
@@ -71,7 +71,7 @@ describe('drums', () => {
     expect([...bytes].some((b, i) => b === 0x99 && bytes[i + 1] === 38)).toBe(true);
     const again = parseMidi(bytes, createSequentialIds(900)).score;
     const d = again.parts.find((p) => isDrumPart(p))!;
-    expect(notes(again, d.id).map((e) => e.pitches.map(toMidi))).toEqual([[36, 42], [42], [38], [42]]);
+    expect(notes(again, d.id).map((e) => e.pitches.map(toMidi))).toEqual([[42], [42], [38], [42], [36]]);
     expect(soundSlot('drums')).toEqual({ channel: 9, program: 0 });
   });
 
@@ -181,8 +181,10 @@ describe('triplets in MIDI import', () => {
     expect(validateScore(score)).toEqual([]);
     const shapes = shape(score);
     expect(shapes.slice(0, 3)).toEqual(['42:eighth:3/2', '42:eighth:3/2', '42:eighth:3/2']);
-    expect(shapes.slice(3)).toEqual(['38:eighth:p', '36:eighth:p', '42:eighth:p']);
-    expect(bar1(score).reduce((sum, e) => sum + eventTicks(e), 0)).toBe(3840);
+    expect(shapes.slice(3)).toEqual(['38:eighth:p', '42:eighth:p', '36:eighth:p']);
+    // two voices, hands and feet, each a full bar
+    expect(bar1(score).reduce((sum, e) => sum + eventTicks(e), 0)).toBe(7680);
+    expect(Object.keys(score.measures[0]!.voices)).toHaveLength(2);
   });
 
   it('leaves a steady run of sixteenths alone', () => {
@@ -230,7 +232,7 @@ describe('drum parts and the rest of the app', () => {
     const problems = Object.values(RULE_SETS).flatMap((set) => checkRules(score, set));
     expect(problems.filter((p) => p.message.includes(drums.id))).toEqual([]);
     const moved = applyCommand(score, transposeScore(score, INTERVALS['major 2nd']));
-    expect(notes(moved, drums.id).map((e) => e.pitches.map(toMidi))).toEqual([[36], [38], [36], [42]]);
+    expect(notes(moved, drums.id).map((e) => e.pitches.map(toMidi))).toEqual([[38], [42], [36], [36]]);
     const tune = score.parts.find((p) => !isDrumPart(p))!;
     expect(notes(moved, tune.id)[0]!.pitches.map(toMidi)).not.toEqual(notes(score, tune.id)[0]!.pitches.map(toMidi));
   });
