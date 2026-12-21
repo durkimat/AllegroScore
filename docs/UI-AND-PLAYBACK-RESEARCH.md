@@ -1,6 +1,16 @@
 # UI polish, feature gaps and playback: research notes (2026-12-22)
 
-Status: research only. No code was changed.
+Status: the research as first written is below; the figures and gaps in it describe the app **before** the work listed here.
+
+## Done since (2026-12-22)
+
+- 45 instrument sounds from the bank already shipped (was 20), grouped, each with a part that can be added.
+- Mixer (volume, left/right, room sound), metronome, count-in, and audio export to WAV.
+- Pizzicato/arco on strings and con sord./senza sord. on trumpet follow the words written above a note.
+- Typing notes on the computer keyboard, a right-click menu, and a Ctrl+K command search.
+- A composer field, printed with the title.
+- Clipped palette tabs and "Adventurous" button fixed; the speed control is labelled.
+- **Layout proposal for you to judge:** `docs/mockups/layout-proposal.html` (pictures: `layout-desktop.png`, `layout-tablet.png`, `layout-portrait.png`). Not built.
 
 ## How this was done
 

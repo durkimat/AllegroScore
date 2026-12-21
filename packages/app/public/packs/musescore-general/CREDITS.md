@@ -17,7 +17,7 @@ acknowledgements and copyright notices be included in any derivative work, so th
 
 Full licence text and sample sources: see `MuseScore_General_License.md` and `MuseScore_General_Sample_Sources.csv` with the original download.
 
-Played with **SpessaSynth** (`spessasynth_lib`, Apache-2.0), https://github.com/spessasus/spessasynth_lib.
+Played with **SpessaSynth** (`spessasynth_lib`, Apache-2.0), https://github.com/spessasus/spessasynth_lib, and for audio export with its core, `spessasynth_core` (Apache-2.0), https://github.com/spessasus/spessasynth_core.
 
 Choir sounds (General MIDI "Choir Aahs" and "Voice Oohs") in this bank come from FluidR3. They are a sustained recording, not a modern choir library, so
 expect a clear improvement on the built-in synthesiser but not a real choir.
