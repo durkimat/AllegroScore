@@ -42,6 +42,24 @@ await p.waitForTimeout(4000);
 const peak = await p.evaluate(() => window.__peak);
 check('playing the demo through the sound bank is audible and does not clip', peak > 0.1 && peak < 0.98, `peak ${peak.toFixed(3)}`);
 check('the notes were played by the sound bank, not the built-in synthesiser', (await p.evaluate(() => window.__bankNotes)) > 20, `notes ${await p.evaluate(() => window.__bankNotes)}`);
+// drums: the bank's drum kit on the General MIDI drum channel. A short beat must be heard, played by the bank.
+await p.evaluate(() => {
+  __model.newScore('melody', { title: 'Beat', bars: 2, time: { beats: 4, beatType: 4 }, key: { fifths: 0, mode: 'major' } });
+  const part = __model.doc.score.parts[0].id;
+  __model.doc.execute({ type: 'setPartSound', partId: part, sound: 'drums' });
+  // pitch numbers are drums: C2 = 36 bass drum, D2 = 38 snare, F#2 = 42 closed hi-hat
+  const r = __core.applyNotation(__model.doc.score, `#allegro 0.2\nm1\n${part}: C2q D2q F#2q D2q\nm2\n${part}: C2q D2q F#2q D2q`, { nextId: __model.nextId, range: { fromMeasure: 0, toMeasure: 1, staves: [{ part, staff: 0 }] } });
+  if (r.errors.length) throw new Error(r.errors.join(';'));
+  __model.doc.execute({ type: 'batch', commands: r.commands });
+});
+await p.evaluate(() => { __model.player.stop(); });
+await p.waitForTimeout(800);
+await p.evaluate(() => { window.__peak = 0; window.__bankNotes = 0; __model.player.play(); });
+await p.waitForTimeout(5000);
+const drumPeak = await p.evaluate(() => window.__peak);
+check('a drum beat is heard through the bank and does not clip', drumPeak > 0.05 && drumPeak < 0.98, `peak ${drumPeak.toFixed(3)}`);
+await p.evaluate(() => { __model.player.stop(); });
+await p.waitForTimeout(800);
 // the listening screens have their own players: after the editor has played, a choir-only piece there must still be heard
 await p.evaluate(() => { __model.player.stop(); });
 await p.waitForTimeout(800);
