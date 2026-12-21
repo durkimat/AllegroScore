@@ -511,6 +511,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
   });
   const work = child(root, 'work');
   const title = (work ? childText(work, 'work-title') : undefined) ?? childText(root, 'movement-title') ?? 'Untitled';
+  const composer = childrenNamed(child(root, 'identification') ?? { name: '', attrs: {}, children: [], text: '' }, 'creator').find((c) => c.attrs.type === 'composer')?.text.trim();
   const styleField = childrenNamed(child(child(root, 'identification') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous-field').find((f) => f.attrs.name === 'allegroscore-style');
   const style = styleField && styleInfo(styleField.text) ? styleField.text : undefined;
   const passageField = childrenNamed(child(child(root, 'identification') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous-field').find((f) => f.attrs.name === 'allegroscore-passages');
@@ -535,7 +536,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
       warnings.push({ code: 'grades-dropped', message: 'The saved part grades could not be read and were left out' });
     }
   }
-  const score: Score = { id: takeId(undefined, 'part'), title, ...(style ? { style } : {}), ...(passages ? { passages } : {}), parts, measures };
+  const score: Score = { id: takeId(undefined, 'part'), title, ...(composer ? { composer } : {}), ...(style ? { style } : {}), ...(passages ? { passages } : {}), parts, measures };
   return { score, warnings };
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createSequentialIds, eventTicks, parseMusicXml, toMidi, validateScore } from '../index';
+import { applyCommand, createSequentialIds, eventTicks, parseMusicXml, toMidi, validateScore, writeMusicXml } from '../index';
 
 const doc = (notes: string) => `<?xml version="1.0"?><score-partwise version="3.1"><part-list><score-part id="P1"><part-name>S</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>2</divisions><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>${notes}</measure></part></score-partwise>`;
 const note = (step: string, dur: number, type: string, voice = 1, extra = '') => `<note>${extra.includes('<grace') || extra.includes('<chord') ? extra : ''}<pitch><step>${step}</step><octave>4</octave></pitch>${dur ? `<duration>${dur}</duration>` : ''}<voice>${voice}</voice><type>${type}</type>${extra.includes('<notations') ? extra : ''}</note>`;
@@ -23,5 +23,17 @@ describe('MusicXML gaps', () => {
     expect(e.articulations).toEqual(['staccato']);
     expect(e.ornament).toBe('turn');
     expect(r.warnings.filter((w) => w.code === 'simplified')).toHaveLength(2);
+  });
+});
+
+describe('composer', () => {
+  it('is kept in the file, printed with the title, and read from other programs', () => {
+    const base = read(doc(note('C', 8, 'whole'))).score;
+    expect(base.composer).toBeUndefined();
+    const named = applyCommand(base, { type: 'setComposer', composer: '  A. Person  ' });
+    expect(named.composer).toBe('A. Person');
+    expect(parseMusicXml(writeMusicXml(named), createSequentialIds()).score.composer).toBe('A. Person');
+    expect(writeMusicXml(named, { credits: true })).toContain('<credit-type>composer</credit-type>');
+    expect(applyCommand(named, { type: 'setComposer', composer: '' }).composer).toBeUndefined();
   });
 });

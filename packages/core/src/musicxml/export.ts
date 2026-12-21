@@ -63,6 +63,7 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
   out.push('<score-partwise version="3.1">');
   out.push(`<work><work-title>${escapeXml(score.title)}</work-title></work>`);
   if (options.credits) out.push(`<credit page="1"><credit-type>title</credit-type><credit-words default-x="600" default-y="1500" justify="center" valign="top" font-size="22">${escapeXml(score.title)}</credit-words></credit>`);
+  if (options.credits && score.composer) out.push(`<credit page="1"><credit-type>composer</credit-type><credit-words default-x="1150" default-y="1430" justify="right" valign="top" font-size="12">${escapeXml(score.composer)}</credit-words></credit>`);
   const fields: string[] = [];
   if (options.extended && score.style) fields.push(`<miscellaneous-field name="allegroscore-style">${escapeXml(score.style)}</miscellaneous-field>`);
   // Passages (notes and decision log) are kept in the file as JSON so they travel with the score.
@@ -70,7 +71,9 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
   // Difficulty grades of the parts (1 to 8), by part id.
   const grades = Object.fromEntries(score.parts.filter((p) => p.grade !== undefined).map((p) => [p.id, p.grade]));
   if (options.extended && Object.keys(grades).length > 0) fields.push(`<miscellaneous-field name="allegroscore-grades">${escapeXml(JSON.stringify(grades))}</miscellaneous-field>`);
-  if (fields.length > 0) out.push(`<identification><miscellaneous>${fields.join('')}</miscellaneous></identification>`);
+  const creator = score.composer ? `<creator type="composer">${escapeXml(score.composer)}</creator>` : '';
+  const misc = fields.length > 0 ? `<miscellaneous>${fields.join('')}</miscellaneous>` : '';
+  if (creator || misc) out.push(`<identification>${creator}${misc}</identification>`);
   out.push('<part-list>');
   score.parts.forEach((p, pi) => {
     const info = p.sound ? soundInfo(p.sound) : undefined;

@@ -351,11 +351,13 @@ function NewDialog({ model }: { model: AppModel }) {
 function SetupDialog({ model }: { model: AppModel }) {
   const score = model.doc.score;
   const [title, setTitle] = useState(score.title);
+  const [composer, setComposer] = useState(model.doc.score.composer ?? '');
   const [add, setAdd] = useState('soprano');
   const close = () => model.openDialog(null);
   return (
-    <Modal title="Score setup" onClose={close} onOk={() => { if (title !== score.title) model.setTitle(title); close(); }} okLabel="Done">
+    <Modal title="Score setup" onClose={close} onOk={() => { if (title !== score.title) model.setTitle(title); if (composer !== (score.composer ?? '')) model.setComposer(composer); close(); }} okLabel="Done">
       <label>Title <input data-testid="setup-title" className="wide" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+      <label>Composer <input data-testid="setup-composer" className="wide" placeholder="Printed under the title" value={composer} onChange={(e) => setComposer(e.target.value)} /></label>
       <label>Style <select data-testid="setup-style" value={score.style ?? DEFAULT_STYLE} onChange={(e) => model.setStyle(e.target.value)}>{STYLES.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
       <label title="Gives every part the same difficulty grade, then you can change single parts. 1 is the easiest.">All parts grade
         <select data-testid="setup-grade-all" value={score.parts.every((p) => p.grade === score.parts[0]!.grade) ? (score.parts[0]!.grade ?? '') : 'mixed'} onChange={(e) => e.target.value !== 'mixed' && model.setAllPartGrades(e.target.value === '' ? null : Number(e.target.value))}>

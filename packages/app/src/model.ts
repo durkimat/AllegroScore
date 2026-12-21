@@ -1476,6 +1476,9 @@ export class AppModel {
   setTitle(title: string): void {
     this.#edit(() => this.doc.execute({ type: 'setTitle', title }, 'Rename score'));
   }
+  setComposer(composer: string): void {
+    this.#edit(() => this.doc.execute({ type: 'setComposer', composer }, 'Set composer'));
+  }
   addInstrument(presetKey: string): void {
     this.#edit(() => this.doc.execute(addPartFromPreset(this.doc.score, presetKey), 'Add instrument'));
   }

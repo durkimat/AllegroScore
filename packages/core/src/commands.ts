@@ -64,6 +64,7 @@ export type Command =
   /** Gives a part an instrument from the preset table: its sound, its transposition and (when the staves match) its clef. The notes keep sounding as they were. */
   | { type: 'setPartInstrument'; partId: string; instrument: string; name?: string }
   | { type: 'setTitle'; title: string }
+  | { type: 'setComposer'; composer: string }
   | { type: 'setStyle'; style: string | null }
   | { type: 'addPassage'; passage: Passage }
   | { type: 'updatePassage'; passageId: string; patch: PassagePatch; at: string }
@@ -285,6 +286,12 @@ export function applyCommand(score: Score, command: Command): Score {
     }
     case 'setTitle':
       return { ...score, title: command.title.trim() || 'Untitled' };
+    case 'setComposer': {
+      const { composer: _composer, ...rest } = score;
+      void _composer;
+      const composer = command.composer.trim();
+      return composer ? { ...rest, composer } : rest;
+    }
     case 'setChords': {
       const mi = measureIndexById(score, command.measureId);
       const len = measureLength(score, mi);

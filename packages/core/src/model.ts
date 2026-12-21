@@ -182,6 +182,8 @@ export interface Measure {
 export interface Score {
   id: string;
   title: string;
+  /** Who wrote it, printed under the title. */
+  composer?: string;
   /** The musical style the score is written in (a key from `STYLES`). It decides which theory checks apply. Omitted = common practice. */
   style?: string;
   /** Marked stretches of the score with their own style, notes and decision log. Not part of undo/redo. */
