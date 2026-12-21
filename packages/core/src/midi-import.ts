@@ -107,7 +107,7 @@ function readSmf(bytes: Uint8Array): { division: number; tracks: RawEvent[][] } 
   return { division, tracks };
 }
 
-interface Note { start: number; end: number; midi: number }
+interface Note { start: number; end: number; midi: number; rawStart?: number; rawEnd?: number }
 interface Chord { start: number; end: number; midis: number[] }
 interface Bar { start: number; len: number; time: TimeSignature }
 
@@ -178,8 +178,6 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   if (playing.length === 0) throw new MidiImportError('The MIDI file has no notes to import');
 
   // Snap every note to the grid.
-  let moved = 0;
-  let total = 0;
   for (const l of playing) {
     if (l.drums) {
       // a hit has no length in MIDI: write each as an eighth, or up to the next hit when that comes sooner
@@ -187,9 +185,7 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
       l.notes = l.notes.map((n) => {
         const s = snap(n.start);
         const next = starts.find((x) => x > s);
-        total++;
-        if (Math.abs(n.start - s) > grid / 4) moved++;
-        return { start: s, end: s + Math.max(grid, Math.min(480, next === undefined ? 480 : next - s)), midi: n.midi };
+        return { start: s, end: s + Math.max(grid, Math.min(480, next === undefined ? 480 : next - s)), midi: n.midi, rawStart: n.start };
       });
       continue;
     }
@@ -197,12 +193,9 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
       const s = snap(n.start);
       let e = snap(n.end);
       if (e <= s) e = s + grid;
-      total++;
-      if (Math.abs(n.start - s) > grid / 4) moved++;
-      return { start: s, end: e, midi: n.midi };
+      return { start: s, end: e, midi: n.midi, rawStart: n.start, rawEnd: n.end };
     });
   }
-  if (total > 0 && moved / total > 0.1) warnings.push(`${Math.round((moved / total) * 100)}% of the notes were not close to the ${grid === 480 ? 'eighth' : grid === 120 ? '32nd' : '16th'}-note grid and were moved onto it (played-in or triplet timing is rounded). Try a finer grid if rhythms look wrong.`);
 
   // Bars.
   const endAll = Math.max(...playing.flatMap((l) => l.notes.map((n) => n.end)));
@@ -226,6 +219,83 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
     while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (bars[mid]!.start <= tick) lo = mid; else hi = mid - 1; }
     return lo;
   };
+
+  // Triplets: where the notes of a beat (or of two beats, for quarter-note triplets) sit on thirds of it and not on quarters of it, that stretch uses a triplet grid.
+  const BEAT = 960;
+  const HALF = 1920;
+  const tripletSpans = new Map<Line, Map<number, number>>(); // span start tick -> span length (one beat, or two beats)
+  let tripletCount = 0;
+  const spanStart = (t: number, len: number): number | undefined => {
+    const b = bars[barIndex(t)]!;
+    const start = b.start + Math.floor((t - b.start) / len) * len;
+    return start + len <= b.start + b.len ? start : undefined; // a short last beat (3/8 and the like) is never a triplet
+  };
+  const spanOf = (t: number, spans: Map<number, number> | undefined): { start: number; len: number } | undefined => {
+    if (!spans) return undefined;
+    const h = spanStart(t, HALF);
+    if (h !== undefined && spans.get(h) === HALF) return { start: h, len: HALF };
+    const b = spanStart(t, BEAT);
+    if (b !== undefined && spans.get(b) === BEAT) return { start: b, len: BEAT };
+    return undefined;
+  };
+  /** Whether the times (ticks from the start of the span) sit on thirds of the span more than on quarter-beat steps. */
+  const looksTriplet = (rel: number[], len: number): boolean => {
+    const slot = len / 3;
+    let evidence = 0;
+    let sumStraight = 0;
+    let sumTriplet = 0;
+    for (const r of rel) {
+      const dS = Math.abs(r - Math.round(r / 240) * 240);
+      const dT = Math.abs(r - Math.round(r / slot) * slot);
+      sumStraight += dS;
+      sumTriplet += dT;
+      if (dT + 20 < dS) evidence++;
+    }
+    return evidence >= 2 && sumTriplet < 0.6 * sumStraight;
+  };
+  for (const l of playing) {
+    if (l.drums) continue;
+    const perBeat = new Map<number, number[]>();
+    const perHalf = new Map<number, number[]>();
+    const add = (map: Map<number, number[]>, t: number, start: number) => { const list = map.get(start) ?? []; list.push(t - start); map.set(start, list); };
+    for (const n of l.notes) {
+      for (const t of [n.rawStart!, n.rawEnd!]) {
+        const isEnd = t === n.rawEnd && t !== n.rawStart;
+        for (const [map, len] of [[perBeat, BEAT], [perHalf, HALF]] as const) {
+          const st = spanStart(t, len);
+          if (st !== undefined && (!isEnd || t > st)) add(map, t, st);
+        }
+      }
+    }
+    const set = new Map<number, number>();
+    for (const [h, rel] of perHalf) if (looksTriplet(rel, HALF)) set.set(h, HALF);
+    for (const [beat, rel] of perBeat) {
+      const h = spanStart(beat, HALF);
+      if (h !== undefined && set.get(h) === HALF) continue;
+      if (looksTriplet(rel, BEAT)) set.set(beat, BEAT);
+    }
+    if (set.size > 0) {
+      tripletSpans.set(l, set);
+      tripletCount += set.size;
+      l.notes = l.notes.map((n) => {
+        let start = n.start;
+        let end = n.end;
+        const ss = spanOf(n.rawStart!, set);
+        if (ss) start = ss.start + Math.round((n.rawStart! - ss.start) / (ss.len / 3)) * (ss.len / 3);
+        const es = spanOf(n.rawEnd!, set);
+        if (es && n.rawEnd! > es.start) end = es.start + Math.round((n.rawEnd! - es.start) / (es.len / 3)) * (es.len / 3);
+        if (end <= start) end = start + (ss ? ss.len / 3 : es ? es.len / 3 : grid);
+        return { ...n, start, end };
+      });
+    }
+  }
+  if (tripletCount > 0) warnings.push(`Triplets were found in ${tripletCount} place${tripletCount === 1 ? '' : 's'} (a beat, or two beats for quarter-note triplets) and written as 3-in-2 tuplets; swung eighths count as triplets too. Other tuplets (sixteenth triplets, quintuplets) are still rounded to the grid.`);
+  {
+    let moved = 0;
+    let total = 0;
+    for (const l of playing) for (const n of l.notes) { total++; if (Math.abs(n.rawStart! - n.start) > grid / 4) moved++; }
+    if (total > 0 && moved / total > 0.1) warnings.push(`${Math.round((moved / total) * 100)}% of the notes were not close to the ${grid === 480 ? 'eighth' : grid === 120 ? '32nd' : '16th'}-note grid and were moved onto it (played-in timing and tuplets other than eighth triplets are rounded). Try a finer grid if rhythms look wrong.`);
+  }
 
   const first = bars[0]!;
   const measures: Measure[] = bars.map((b, i) => {
@@ -282,6 +352,7 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
     if (count > 1) name = `${name} ${count}`;
     const id = `P${li + 1}`;
 
+    const tb = tripletSpans.get(line);
     // Chords: notes that start and end together.
     const byKey = new Map<string, Chord>();
     for (const n of line.notes) {
@@ -329,14 +400,39 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
             const b = barIndex(pos);
             const bar = bars[b]!;
             const segEnd = Math.min(to, bar.start + bar.len);
-            const pieces: Duration[] = restDurationsFor(segEnd - pos, pos - bar.start, beatTicksFor(bar.time), bar.len);
+            // the pieces of this stretch: plain values, and eighth or quarter members of a triplet in triplet beats
+            const pieces: { d: Duration; ticks: number; tuplet?: boolean; start?: boolean; stop?: boolean }[] = [];
+            let q = pos;
+            const plain = (from: number, upTo: number) => { for (const d of restDurationsFor(upTo - from, from - bar.start, beatTicksFor(bar.time), bar.len)) pieces.push({ d, ticks: durationTicks(d) }); };
+            while (q < segEnd) {
+              const span = spanOf(q, tb);
+              if (span) {
+                // inside a triplet: one or two thirds at a time; a value that fills the whole span is not a triplet
+                const slot = span.len / 3;
+                const e = Math.min(segEnd, span.start + span.len);
+                const slots = (e - q) / slot;
+                const bases = span.len === BEAT ? (['eighth', 'quarter'] as const) : (['quarter', 'half'] as const);
+                if ((q - span.start) % slot === 0 && (slots === 1 || slots === 2)) pieces.push({ d: { base: bases[slots - 1]!, dots: 0 }, ticks: slots * slot, tuplet: true, start: q === span.start, stop: e === span.start + span.len });
+                else plain(q, e);
+                q = e;
+                continue;
+              }
+              // plain values up to the next triplet (or the end of the stretch)
+              let e = q;
+              do {
+                e = Math.min(segEnd, bar.start + (Math.floor((e - bar.start) / BEAT) + 1) * BEAT);
+              } while (e < segEnd && !spanOf(e, tb));
+              plain(q, e);
+              q = e;
+            }
             let cursor = pos;
-            for (const d of pieces) {
-              cursor += durationTicks(d);
+            for (const pc of pieces) {
+              cursor += pc.ticks;
               const last = cursor >= to;
+              const tup = pc.tuplet ? { tuplet: { actual: 3, normal: 2 }, ...(pc.start ? { tupletStart: true } : {}), ...(pc.stop ? { tupletStop: true } : {}) } : {};
               const ev: ScoreEvent = midis
-                ? { id: nextId('note'), duration: d, pitches: midis.map((m) => spellMidi(m, keyByBar[b]!.fifths)), tieToNext: !last, lyrics: {} }
-                : { id: nextId('rest'), duration: d, pitches: [], tieToNext: false, lyrics: {} };
+                ? { id: nextId('note'), duration: pc.d, pitches: midis.map((m) => spellMidi(m, keyByBar[b]!.fifths)), tieToNext: !last, lyrics: {}, ...tup }
+                : { id: nextId('rest'), duration: pc.d, pitches: [], tieToNext: false, lyrics: {}, ...tup };
               (measures[b]!.voices[key] ??= []).push(ev);
             }
             pos = segEnd;

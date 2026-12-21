@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pitchAtStaffPosition, createSequentialIds, eventTicks, isDrumPart, parseMidi, parseMusicXml, toMidi, validateScore, writeMusicXml } from '@allegroscore/core';
+import { applyCommand, applyNotation, createScoreFromTemplate, pitchAtStaffPosition, createSequentialIds, eventTicks, isDrumPart, parseMidi, parseMusicXml, toMidi, validateScore, writeMusicXml } from '@allegroscore/core';
 import type { Score } from '@allegroscore/core';
 import { exportMidi, soundSlot } from './index';
 
@@ -79,5 +79,71 @@ describe('drums', () => {
     const key = { fifths: 0, mode: 'major' } as const;
     expect(toMidi(pitchAtStaffPosition('percussion', 5, key))).toBe(38); // third space: snare
     expect(toMidi(pitchAtStaffPosition('percussion', 1, key))).toBe(36); // bottom space: bass drum
+  });
+});
+
+describe('triplets in MIDI import', () => {
+  // division 480 (a quarter is 480): a triplet slot is 160. Notes: [start, length, midi] in file ticks.
+  const file = (notes: [number, number, number][]): Uint8Array => {
+    const ev: { t: number; b: number[] }[] = [{ t: 0, b: [0xff, 0x59, 2, 0, 0] }];
+    for (const [t, len, n] of notes) { ev.push({ t, b: [0x90, n, 80] }, { t: t + len, b: [0x80, n, 0] }); }
+    ev.sort((a, b) => a.t - b.t || (a.b[0] === 0x80 ? -1 : 1));
+    let last = 0;
+    const evs = ev.map((e) => { const d = e.t - last; last = e.t; return [d, ...e.b]; });
+    return smf(evs);
+  };
+  const bar1 = (s: Score) => Object.values(s.measures[0]!.voices).flat();
+
+  it('writes three even notes in a beat as an eighth-note triplet, and a quarter plus an eighth as one too', () => {
+    // beat 1: three eighth triplets; beat 2: one quarter; beat 3: a triplet quarter then triplet eighth; beat 4: two plain eighths
+    const { score, warnings } = parseMidi(file([
+      [0, 160, 60], [160, 160, 62], [320, 160, 64],
+      [480, 480, 65],
+      [960, 320, 67], [1280, 160, 69],
+      [1440, 240, 71], [1680, 240, 72],
+    ]), createSequentialIds(100));
+    expect(validateScore(score)).toEqual([]);
+    const ev = bar1(score);
+    const t = ev.filter((e) => e.tuplet);
+    expect(t.map((e) => `${e.duration.base}:${e.pitches.map(toMidi).join('')}`)).toEqual(['eighth:60', 'eighth:62', 'eighth:64', 'quarter:67', 'eighth:69']);
+    expect(t.every((e) => e.tuplet!.actual === 3 && e.tuplet!.normal === 2)).toBe(true);
+    expect(t.filter((e) => e.tupletStart).length).toBe(2);
+    expect(t.filter((e) => e.tupletStop).length).toBe(2);
+    expect(ev.reduce((sum, e) => sum + eventTicks(e), 0)).toBe(3840);
+    expect(ev.filter((e) => !e.tuplet).map((e) => e.pitches.map(toMidi).join('') + ':' + e.duration.base)).toEqual(['65:quarter', '71:eighth', '72:eighth']);
+    expect(warnings.some((w) => /Triplets were found in 2 places/.test(w))).toBe(true);
+    // saved as MusicXML and read again, the triplets survive
+    const back = parseMusicXml(writeMusicXml(score), createSequentialIds(7000)).score;
+    expect(Object.values(back.measures[0]!.voices).flat().filter((e) => e.tuplet).length).toBe(5);
+  });
+
+  it('keeps a rest inside a triplet beat and a note held out of one', () => {
+    // beat 1: note, rest, note (the middle third silent); the second note is held through beat 2 (so ties out of the triplet)
+    const { score } = parseMidi(file([[0, 160, 60], [320, 640, 62], [960, 480, 64]]), createSequentialIds(100));
+    expect(validateScore(score)).toEqual([]);
+    const ev = bar1(score);
+    expect(ev.slice(0, 3).map((e) => (e.pitches.length ? 'n' : 'r') + e.duration.base)).toEqual(['neighth', 'reighth', 'neighth']);
+    expect(ev[2]!.tieToNext).toBe(true);
+    expect(ev.reduce((sum, e) => sum + eventTicks(e), 0)).toBe(3840);
+  });
+
+  it('leaves plain straight eighths alone, even when they are a little loose', () => {
+    const loose = [0, 245, 480, 730, 960, 1190, 1440, 1690].map((t, i): [number, number, number] => [t, 220, 60 + i]);
+    const { score, warnings } = parseMidi(file(loose), createSequentialIds(100));
+    expect(bar1(score).some((e) => e.tuplet)).toBe(false);
+    expect(warnings.some((w) => /Triplets/.test(w))).toBe(false);
+  });
+
+  it('finds the triplets in a file this program wrote from a score that has them', () => {
+    const base = createScoreFromTemplate('melody', { title: 'Trip', bars: 2, key: { fifths: 0, mode: 'major' }, tempoBpm: 100 }, createSequentialIds());
+    const part = base.parts[0]!.id;
+    const text = `#allegro 0.2\nm1\n${part}: 3:2< C5e D5e E5e > F5q 3:2< G5e A5e B5e > C6q\nm2\n${part}: 3:2< C6q B5q A5q > G5h`;
+    const r = applyNotation(base, text, { nextId: createSequentialIds(500), range: { fromMeasure: 0, toMeasure: 1, staves: [{ part, staff: 0 }] } });
+    expect(r.errors).toEqual([]);
+    const original = applyCommand(base, { type: 'batch', commands: r.commands });
+    const { score } = parseMidi(exportMidi(original), createSequentialIds(2000));
+    expect(validateScore(score)).toEqual([]);
+    const shape = (s: Score) => s.measures.flatMap((m) => Object.values(m.voices).flat()).filter((e) => e.pitches.length).map((e) => `${e.pitches.map(toMidi)}:${e.duration.base}:${e.tuplet ? 't' : 'p'}`);
+    expect(shape(score)).toEqual(shape(original));
   });
 });
