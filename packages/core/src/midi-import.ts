@@ -2,7 +2,7 @@ import { durationTicks } from './duration';
 import type { Duration } from './duration';
 import { beatTicksFor, restDurationsFor } from './entry';
 import type { IdGenerator } from './ids';
-import type { ClefSign, KeySignature, Measure, Part, Score, ScoreEvent, TimeSignature } from './model';
+import type { ClefSign, Dynamic, KeySignature, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature } from './model';
 import { voiceKey } from './model';
 import { parseMusicXmlFile } from './musicxml/mxl';
 import type { ImportResult, ImportWarning } from './musicxml/import';
@@ -33,7 +33,7 @@ export interface MidiImportResult {
 
 interface RawEvent {
   tick: number;
-  kind: 'on' | 'off' | 'program' | 'tempo' | 'time' | 'key' | 'name' | 'other';
+  kind: 'on' | 'off' | 'program' | 'tempo' | 'time' | 'key' | 'name' | 'lyric' | 'text' | 'other';
   channel?: number;
   a?: number;
   b?: number;
@@ -86,6 +86,7 @@ function readSmf(bytes: Uint8Array): { division: number; tracks: RawEvent[][] } 
         else if (type === 0x58 && l >= 2) events.push({ tick, kind: 'time', a: data[0]!, b: 2 ** data[1]! });
         else if (type === 0x59 && l >= 2) events.push({ tick, kind: 'key', a: (data[0]! << 24) >> 24, b: data[1]! });
         else if (type === 0x03) events.push({ tick, kind: 'name', text: String.fromCharCode(...data).replace(/\0/g, '').trim() });
+        else if (type === 0x05 || type === 0x01) events.push({ tick, kind: type === 0x05 ? 'lyric' : 'text', text: decodeText(data) });
         else if (type === 0x2f) break;
       } else if (status === 0xf0 || status === 0xf7) {
         const l = vl();
@@ -109,7 +110,7 @@ function readSmf(bytes: Uint8Array): { division: number; tracks: RawEvent[][] } 
   return { division, tracks };
 }
 
-interface Note { start: number; end: number; midi: number; rawStart?: number; rawEnd?: number }
+interface Note { start: number; end: number; midi: number; rawStart?: number; rawEnd?: number; velocity?: number | undefined }
 interface Chord { start: number; end: number; midis: number[] }
 interface Bar { start: number; len: number; time: TimeSignature }
 
@@ -122,7 +123,7 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   const snap = (t: number) => Math.round(t / grid) * grid;
 
   // Lines: one per track and channel that plays notes.
-  interface Line { name: string; program: number; channel: number; notes: Note[]; trackName: string; drums?: boolean }
+  interface Line { name: string; program: number; channel: number; notes: Note[]; trackName: string; drums?: boolean; changes: { tick: number; program: number }[] }
   const lines: Line[] = [];
   const tempos: { tick: number; bpm: number }[] = [];
   const timeSigs: { tick: number; time: TimeSignature }[] = [];
@@ -131,47 +132,55 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   let drumNotes = 0;
   let unknownDrums = 0;
   let unsupportedTime = false;
+  const lyricEvents: { tick: number; text: string }[] = [];
+  const textEvents: { tick: number; text: string }[] = [];
   tracks.forEach((events, ti) => {
     const byChannel = new Map<number, Line>();
-    const open = new Map<string, { start: number; line: Line }[]>();
+    const open = new Map<string, { start: number; line: Line; velocity: number }[]>();
     const programs = new Map<number, number>();
     let trackName = '';
     let last = 0;
     for (const e of [...events].sort((x, y) => x.tick - y.tick)) {
       last = Math.max(last, e.tick);
+      if (e.kind === 'lyric') lyricEvents.push({ tick: toScore(e.tick), text: e.text ?? '' });
+      else if (e.kind === 'text') textEvents.push({ tick: toScore(e.tick), text: e.text ?? '' });
       if (e.kind === 'name') { trackName ||= e.text ?? ''; firstName ||= ti === 0 ? e.text ?? '' : ''; }
       else if (e.kind === 'tempo') tempos.push({ tick: toScore(e.tick), bpm: 60_000_000 / e.a! });
       else if (e.kind === 'time') {
         if ([1, 2, 4, 8, 16, 32].includes(e.b!) && e.a! >= 1 && e.a! <= 32) timeSigs.push({ tick: toScore(e.tick), time: { beats: e.a!, beatType: e.b! } });
         else unsupportedTime = true;
       } else if (e.kind === 'key') keySigs.push({ tick: toScore(e.tick), key: { fifths: Math.max(-7, Math.min(7, e.a!)), mode: e.b === 1 ? 'minor' : 'major' } });
-      else if (e.kind === 'program') programs.set(e.channel!, e.a!);
+      else if (e.kind === 'program') {
+        const line = byChannel.get(e.channel!);
+        if (line && !line.drums && programs.get(e.channel!) !== e.a) line.changes.push({ tick: toScore(e.tick), program: e.a! });
+        programs.set(e.channel!, e.a!);
+      }
       else if (e.kind === 'on') {
         if (e.channel === 9) {
           // every hit on the drum channel goes to one drum part for this track; each note number is a drum, kept as it is
           drumNotes++;
           if (!(e.a! in DRUMS)) unknownDrums++;
           let dl = byChannel.get(9);
-          if (!dl) { dl = { name: '', program: 0, channel: 9, notes: [], trackName, drums: true }; byChannel.set(9, dl); lines.push(dl); }
-          dl.notes.push({ start: toScore(e.tick), end: toScore(e.tick), midi: e.a! });
+          if (!dl) { dl = { name: '', program: 0, channel: 9, notes: [], trackName, drums: true, changes: [] }; byChannel.set(9, dl); lines.push(dl); }
+          dl.notes.push({ start: toScore(e.tick), end: toScore(e.tick), midi: e.a!, velocity: e.b! });
           continue;
         }
         let line = byChannel.get(e.channel!);
         if (!line) {
-          line = { name: '', program: programs.get(e.channel!) ?? 0, channel: e.channel!, notes: [], trackName };
+          line = { name: '', program: programs.get(e.channel!) ?? 0, channel: e.channel!, notes: [], trackName, changes: [] };
           byChannel.set(e.channel!, line);
           lines.push(line);
         }
         const k = `${e.channel}:${e.a}`;
         if (!open.has(k)) open.set(k, []);
-        open.get(k)!.push({ start: e.tick, line });
+        open.get(k)!.push({ start: e.tick, line, velocity: e.b! });
       } else if (e.kind === 'off' && e.channel !== 9) {
         const stack = open.get(`${e.channel}:${e.a}`);
         const on = stack?.shift();
-        if (on) on.line.notes.push({ start: toScore(on.start), end: toScore(e.tick), midi: e.a! });
+        if (on) on.line.notes.push({ start: toScore(on.start), end: toScore(e.tick), midi: e.a!, velocity: on.velocity });
       }
     }
-    for (const [k, stack] of open) for (const on of stack) on.line.notes.push({ start: toScore(on.start), end: toScore(last), midi: Number(k.split(':')[1]) });
+    for (const [k, stack] of open) for (const on of stack) on.line.notes.push({ start: toScore(on.start), end: toScore(last), midi: Number(k.split(':')[1]), velocity: on.velocity });
     for (const l of byChannel.values()) l.trackName = byChannel.size > 1 ? '' : trackName;
   });
   if (unsupportedTime) warnings.push('A time signature that cannot be written (such as 5/16) was ignored.');
@@ -187,7 +196,7 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
       l.notes = l.notes.map((n) => {
         const s = snap(n.start);
         const next = starts.find((x) => x > s);
-        return { start: s, end: s + Math.max(grid, Math.min(480, next === undefined ? 480 : next - s)), midi: n.midi, rawStart: n.start };
+        return { start: s, end: s + Math.max(grid, Math.min(480, next === undefined ? 480 : next - s)), midi: n.midi, rawStart: n.start, velocity: n.velocity };
       });
       continue;
     }
@@ -195,7 +204,7 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
       const s = snap(n.start);
       let e = snap(n.end);
       if (e <= s) e = s + grid;
-      return { start: s, end: e, midi: n.midi, rawStart: n.start, rawEnd: n.end };
+      return { start: s, end: e, midi: n.midi, rawStart: n.start, rawEnd: n.end, velocity: n.velocity };
     });
   }
 
@@ -404,6 +413,20 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   }
   if (tempoMidBar) warnings.push('A tempo change that falls inside a bar was moved to the start of that bar.');
 
+  // Lyrics: karaoke files put them in "lyric" events, or (with an @K header) in plain text events. They belong to the line whose notes start with them.
+  const karaoke = textEvents.some((e) => e.text.startsWith('@K'));
+  const syllables = syllablesOf(lyricEvents.length > 0 ? lyricEvents : karaoke ? textEvents : []);
+  const NEAR = 120; // an eighth of a beat: how far a syllable may be from its note
+  let sung: Line | undefined;
+  let sungCount = 0;
+  for (const l of playing) {
+    if (l.drums) continue;
+    const count = syllables.filter((y) => l.notes.some((n) => Math.abs(n.rawStart! - y.tick) <= NEAR)).length;
+    if (count > sungCount) { sung = l; sungCount = count; }
+  }
+  let dynamicCount = 0;
+  let changeCount = 0;
+
   // Parts.
   const parts: Part[] = [];
   const usedNames = new Map<string, number>();
@@ -445,6 +468,7 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
       if (lo.length) staffChords[1]!.push({ ...c, midis: lo });
     }
     let dropped = 0;
+    const onsets: { tick: number; staff: number; event: ScoreEvent }[] = [];
     staffChords.forEach((list, staff) => {
       list.sort((a, b) => a.start - b.start || b.end - a.end);
       const voices: Chord[][] = [];
@@ -498,6 +522,7 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
                 ? { id: nextId('note'), duration: pc.d, pitches: midis.map((m) => spellMidi(m, keyByBar[b]!.fifths)), tieToNext: !last, lyrics: {}, ...tup }
                 : { id: nextId('rest'), duration: pc.d, pitches: [], tieToNext: false, lyrics: {}, ...tup };
               (measures[b]!.voices[key] ??= []).push(ev);
+              if (midis && cursor - pc.ticks === from) onsets.push({ tick: from, staff, event: ev });
             }
             pos = segEnd;
           }
@@ -521,10 +546,37 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
         if (pos < barEnd) put(pos, barEnd, null);
       });
     });
+    onsets.sort((a, b) => a.tick - b.tick || a.staff - b.staff);
+    const firstAt = (test: (tick: number) => boolean) => onsets.find((o) => test(o.tick));
+    for (const change of line.changes) {
+      const on = firstAt((t) => t >= change.tick - NEAR);
+      const to = SOUNDS.find((x) => x.key === soundForProgram(change.program + 1))?.name;
+      if (on && to) { on.event.text = `to ${to}`; changeCount++; }
+    }
+    if (line === sung) {
+      for (const y of syllables) {
+        let best: (typeof onsets)[number] | undefined;
+        let miss = NEAR + 1;
+        for (const n of line.notes) {
+          const d = Math.abs(n.rawStart! - y.tick);
+          if (d >= miss) continue;
+          const o = onsets.find((x) => x.tick === n.start && x.event.lyrics[1] === undefined);
+          if (o) { best = o; miss = d; }
+        }
+        if (best) best.event.lyrics[1] = y.syllable;
+      }
+    }
+    for (const [tick, dynamic] of dynamicsOf(line.notes, barIndex)) {
+      const on = firstAt((t) => t === tick);
+      if (on) { on.event.dynamic = dynamic; dynamicCount++; }
+    }
     if (dropped > 0) warnings.push(`${name}: ${dropped} note${dropped === 1 ? '' : 's'} overlapped more than four voices allow and ${dropped === 1 ? 'was' : 'were'} left out.`);
     if (twoStaves) warnings.push(`${name}: split over a treble and a bass staff at middle C.`);
   });
 
+  if (sung) warnings.push(`Lyrics were found and set under the notes of one line. Check the word breaks: MIDI files mark them in different ways.`);
+  if (dynamicCount > 0) warnings.push(`${dynamicCount} dynamic mark${dynamicCount === 1 ? ' was' : 's were'} added from how hard the notes were played. They are a suggestion: change or delete them as you like.`);
+  if (changeCount > 0) warnings.push(`A change of instrument part-way through a part is written as a note above the staff (${changeCount}); playback keeps the part's first sound.`);
   const title = options.title ?? (firstName || 'Imported MIDI');
   warnings.push('MIDI holds no note spelling, voices or bar structure: check the spelling, the voices and the bars before relying on this score.');
   return { score: { id: nextId('part'), title, parts, measures }, warnings };
@@ -569,6 +621,62 @@ function estimateKey(notes: Note[]): KeySignature | undefined {
     }
   }
   return best && best.score > 0.3 ? best.key : undefined;
+}
+
+/** MIDI text is usually Latin-1 or UTF-8 and does not say which: take UTF-8 when the bytes are valid UTF-8. */
+function decodeText(data: Uint8Array): string {
+  try {
+    return decodeURIComponent([...data].map((b) => `%${b.toString(16).padStart(2, '0')}`).join('')).replace(/\0/g, ''); // throws unless valid UTF-8
+  } catch {
+    return String.fromCharCode(...data).replace(/\0/g, '');
+  }
+}
+
+/**
+ * Turns lyric events into syllables. Files mark word breaks either with spaces (a syllable without a trailing space runs on into the next)
+ * or with trailing hyphens; if neither appears, each event is a word of its own. Karaoke headers (@...) and line-break marks are dropped.
+ */
+function syllablesOf(events: { tick: number; text: string }[]): { tick: number; syllable: LyricSyllable }[] {
+  const raw = [...events].sort((a, b) => a.tick - b.tick).map((e) => ({ tick: e.tick, text: e.text.startsWith('@') ? '' : e.text.replace(/^[/\\]/, ' ').replace(/[\r\n]/g, ' ') })).filter((e) => e.text.trim() !== '');
+  const spaced = raw.some((e, i) => /\s$/.test(e.text) || (i > 0 && /^\s/.test(e.text)));
+  const hyphened = !spaced && raw.some((e) => e.text.endsWith('-'));
+  let inWord = false;
+  return raw.map((e, i) => {
+    const next = raw[i + 1];
+    const text = e.text.trim().replace(/-+$/, '');
+    const runsOn = next !== undefined && (e.text.trim().endsWith('-') ? true : spaced ? !/\s$/.test(e.text) && !/^\s/.test(next.text) : false) && (spaced || hyphened);
+    const syllabic: LyricSyllable['syllabic'] = runsOn ? (inWord ? 'middle' : 'begin') : inWord ? 'end' : 'single';
+    inWord = runsOn;
+    return { tick: e.tick, syllable: { text: text || e.text.trim(), syllabic } };
+  });
+}
+
+/**
+ * Dynamic marks from note-on velocities: the average of each bar, marked where the level really changes. A file whose notes are all
+ * about the same strength (most typed-in files) gets none.
+ */
+function dynamicsOf(notes: Note[], barIndex: (tick: number) => number): [number, Dynamic][] {
+  const bars = new Map<number, { sum: number; n: number; first: number }>();
+  for (const note of notes) {
+    if (note.velocity === undefined) continue;
+    const b = barIndex(note.start);
+    const x = bars.get(b) ?? { sum: 0, n: 0, first: note.start };
+    x.sum += note.velocity;
+    x.n++;
+    x.first = Math.min(x.first, note.start);
+    bars.set(b, x);
+  }
+  const rows = [...bars.entries()].sort((a, b) => a[0] - b[0]).map(([, x]) => ({ level: x.sum / x.n, tick: x.first }));
+  if (rows.length === 0 || Math.max(...rows.map((r) => r.level)) - Math.min(...rows.map((r) => r.level)) < 20) return [];
+  const mark = (v: number): Dynamic => (v < 25 ? 'ppp' : v < 41 ? 'pp' : v < 57 ? 'p' : v < 72 ? 'mp' : v < 88 ? 'mf' : v < 104 ? 'f' : v < 120 ? 'ff' : 'fff');
+  const out: [number, Dynamic][] = [];
+  let at = -Infinity;
+  let current: Dynamic | undefined;
+  for (const r of rows) {
+    const m = mark(r.level);
+    if (m !== current && Math.abs(r.level - at) >= 12) { out.push([r.tick, m]); current = m; at = r.level; }
+  }
+  return out;
 }
 
 export const isMidiFile = (b: Uint8Array): boolean => b.length >= 4 && b[0] === 0x4d && b[1] === 0x54 && b[2] === 0x68 && b[3] === 0x64;

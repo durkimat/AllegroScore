@@ -43,3 +43,37 @@ describe('pick-up bars in MIDI', () => {
     expect([0, 1, 2].map((m) => barNotes(back, m))).toEqual([0, 1, 2].map((m) => barNotes(s, m)));
   });
 });
+
+const meta = (tick: number, type: number, text: string): number[] => [tick, 0xff, type, text.length, ...[...text].map((c) => c.charCodeAt(0))];
+const events = (s: Score) => s.measures.flatMap((m) => Object.values(m.voices).flat()).filter((e) => e.pitches.length);
+
+describe('lyrics, loudness and instrument changes in MIDI', () => {
+  const tune: [number, number, number, number][] = [0, 1, 2, 3].map((i) => [i * 480, 480, 0x90, 60 + i]);
+  it('sets lyrics under the melody, joining syllables marked by spaces', () => {
+    const { score, warnings } = parseMidi(smfOf(tune, [meta(0, 5, 'Hap'), meta(480, 5, 'py '), meta(960, 5, 'birth'), meta(1440, 5, 'day ')]), createSequentialIds());
+    expect(events(score).map((e) => `${e.lyrics[1]!.text}:${e.lyrics[1]!.syllabic}`)).toEqual(['Hap:begin', 'py:end', 'birth:begin', 'day:end']);
+    expect(warnings.some((w) => /Lyrics were found/.test(w))).toBe(true);
+  });
+  it('reads karaoke text events and hyphenated syllables, and ignores plain text that is not lyrics', () => {
+    const kar = parseMidi(smfOf(tune, [meta(0, 1, '@KMIDI KARAOKE FILE'), meta(0, 1, 'Glo-'), meta(480, 1, 'ri-'), meta(960, 1, 'a'), meta(1440, 1, '/in')]), createSequentialIds()).score;
+    expect(events(kar).map((e) => e.lyrics[1]?.text)).toEqual(['Glo', 'ri', 'a', 'in']);
+    const plain = parseMidi(smfOf(tune, [meta(0, 1, 'made with a sequencer')]), createSequentialIds()).score;
+    expect(events(plain).every((e) => e.lyrics[1] === undefined)).toBe(true);
+  });
+  it('adds dynamics only when the playing strength really changes', () => {
+    const bytes = (soft: number, loud: number) => {
+      const notes: [number, number, number, number][] = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [i * 480, 480, 0x90, 60 + (i % 3)]);
+      const b = smfOf(notes);
+      let n = 0;
+      for (let i = 0; i + 2 < b.length; i++) if (b[i] === 0x90 && b[i + 2] === 80) b[i + 2] = n++ < 4 ? soft : loud;
+      return b;
+    };
+    const changing = events(parseMidi(bytes(45, 100), createSequentialIds()).score);
+    expect(changing.map((e) => e.dynamic ?? '-')).toEqual(['p', '-', '-', '-', 'f', '-', '-', '-']);
+    expect(events(parseMidi(bytes(80, 84), createSequentialIds()).score).some((e) => e.dynamic)).toBe(false);
+  });
+  it('notes a change of instrument above the staff', () => {
+    const { score } = parseMidi(smfOf(tune, [[0, 0xc0, 0], [960, 0xc0, 73]]), createSequentialIds());
+    expect(events(score).map((e) => e.text ?? '-')).toEqual(['-', '-', 'to Flute', '-']);
+  });
+});
