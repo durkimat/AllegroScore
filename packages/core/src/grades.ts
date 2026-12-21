@@ -94,11 +94,11 @@ export function partGrades(score: Score): Record<string, number> {
 export function familyOf(part: Part): Family {
   const sound = soundOf({ name: part.name, ...(part.sound ? { sound: part.sound } : {}) });
   if (['violin', 'viola', 'cello', 'bass'].includes(sound)) return 'strings';
-  if (['flute', 'oboe', 'clarinet', 'bassoon', 'sax', 'recorder'].includes(sound)) return 'woodwind';
-  if (['horn', 'trumpet', 'trombone', 'tuba'].includes(sound)) return 'brass';
+  if (['flute', 'piccolo', 'oboe', 'cor-anglais', 'clarinet', 'bassoon', 'sax', 'soprano-sax', 'tenor-sax', 'baritone-sax', 'recorder'].includes(sound)) return 'woodwind';
+  if (['horn', 'trumpet', 'muted-trumpet', 'trombone', 'tuba'].includes(sound)) return 'brass';
   if (['choir', 'voice'].includes(sound)) return 'voice';
-  if (['piano', 'organ'].includes(sound)) return 'keyboard';
-  if (sound === 'guitar') return 'guitar';
+  if (['piano', 'electric-piano', 'harpsichord', 'celesta', 'organ', 'accordion', 'harp'].includes(sound)) return 'keyboard';
+  if (sound === 'guitar' || sound === 'electric-guitar') return 'guitar';
   return 'other';
 }
 

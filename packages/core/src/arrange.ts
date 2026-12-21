@@ -86,7 +86,7 @@ export function bestOctaveShift(midis: number[], range: { low: number; high: num
   return best;
 }
 
-const SINGLE_LINE = new Set(['choir', 'voice', 'flute', 'oboe', 'clarinet', 'bassoon', 'horn', 'trumpet', 'trombone', 'tuba', 'sax']);
+const SINGLE_LINE = new Set(['choir', 'voice', 'flute', 'oboe', 'clarinet', 'bassoon', 'horn', 'trumpet', 'trombone', 'tuba', 'sax', 'soprano-sax', 'tenor-sax', 'baritone-sax', 'piccolo', 'recorder', 'cor-anglais']);
 
 /** Gives a line a neutral syllable: one per note or per tied/slurred group (held over the rest of the group), none on rests. */
 export function vocaliseEvents(events: ScoreEvent[], syllable: string): void {

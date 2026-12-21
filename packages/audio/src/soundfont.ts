@@ -38,8 +38,11 @@ export interface SoundfontOptions {
   createSynth?: (ctx: AudioContext) => Promise<SynthLike>;
 }
 
-/** MIDI channels the sounds are spread over: 0-15 except channel 9, which General MIDI keeps for drums, then further channels the synthesiser adds (16 and up). */
-export const MELODIC_CHANNELS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] as const;
+/**
+ * MIDI channels the sounds are spread over, one each: 0-15 and then further ones the synthesiser adds, leaving out the drum channel (9) of every
+ * group of sixteen.
+ */
+export const MELODIC_CHANNELS: readonly number[] = Array.from({ length: 64 }, (_, i) => i).filter((c) => c % 16 !== 9);
 
 /** The channel and General MIDI program (0-based) used for a sound key, or undefined if there is no such sound. */
 export function soundSlot(sound: string): { channel: number; program: number } | undefined {

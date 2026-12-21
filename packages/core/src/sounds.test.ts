@@ -14,8 +14,10 @@ describe('sounds', () => {
   it('maps General MIDI programs, exactly and by family', () => {
     expect(soundForProgram(41)).toBe('violin');
     expect(soundForProgram(49)).toBe('strings');
-    expect(soundForProgram(5)).toBe('piano'); // electric piano -> piano family
-    expect(soundForProgram(46)).toBe('strings');
+    expect(soundForProgram(6)).toBe('piano'); // a second electric piano -> piano family
+    expect(soundForProgram(5)).toBe('electric-piano');
+    expect(soundForProgram(46)).toBe('pizzicato-strings');
+    expect(soundForProgram(51)).toBe('strings'); // synth strings -> strings family
     expect(soundForProgram(120)).toBeUndefined();
     expect(SOUNDS.every((s) => soundInfo(s.key) === s && s.program >= 1 && s.program <= 128)).toBe(true);
   });

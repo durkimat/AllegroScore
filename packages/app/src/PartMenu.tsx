@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { PART_PRESETS, SOUNDS, soundOf } from '@allegroscore/core';
+import { PART_PRESETS, SOUNDS, SOUND_GROUPS, soundOf } from '@allegroscore/core';
 import type { AppModel } from './model';
 
 /** The small panel that opens from a part's name on the score: instrument, volume, mute and solo for that part. */
@@ -31,7 +31,7 @@ export function PartMenu({ model }: { model: AppModel }) {
       </label>
       <label className="field">Sound
         <select data-testid="part-menu-sound" value={soundOf(part)} onChange={(e) => model.setSound(part.id, e.target.value)}>
-          {SOUNDS.map((s) => <option key={s.key} value={s.key}>{s.name}</option>)}
+          {SOUND_GROUPS.map((g) => <optgroup key={g} label={g}>{SOUNDS.filter((s) => s.group === g).map((s) => <option key={s.key} value={s.key}>{s.name}</option>)}</optgroup>)}
         </select>
       </label>
       <label className="field" title="How hard this part may be. Anything harder is listed under Problems. 1 is the easiest.">Grade

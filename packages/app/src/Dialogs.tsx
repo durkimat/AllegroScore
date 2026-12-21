@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CERTAINTY_LEVELS, parseVoiceKey, staffList, DEFAULT_STYLE, INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, SOUNDS, STYLES, soundOf, staffKey, textToKey } from '@allegroscore/core';
+import { CERTAINTY_LEVELS, parseVoiceKey, staffList, DEFAULT_STYLE, INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, SOUNDS, SOUND_GROUPS, STYLES, soundOf, staffKey, textToKey } from '@allegroscore/core';
 import type { CertaintyLevel, Severity } from '@allegroscore/core';
 import type { ClefSign, IntervalName, MeasurePatch } from '@allegroscore/core';
 import type { ArrangeLine } from '@allegroscore/core';
@@ -369,7 +369,7 @@ function SetupDialog({ model }: { model: AppModel }) {
           <div className="row" key={p.id}>
             <input data-testid={`part-name-${p.id}`} className="wide" defaultValue={p.name} aria-label={`Name of ${p.name}`} onBlur={(e) => e.target.value.trim() && e.target.value !== p.name && model.renameInstrument(p.id, e.target.value)} />
             <select data-testid={`part-sound-${p.id}`} aria-label={`Sound of ${p.name}`} value={soundOf(p)} onChange={(e) => model.setSound(p.id, e.target.value)}>
-              {SOUNDS.map((s) => <option key={s.key} value={s.key}>{s.name}</option>)}
+              {SOUND_GROUPS.map((g) => <optgroup key={g} label={g}>{SOUNDS.filter((s) => s.group === g).map((s) => <option key={s.key} value={s.key}>{s.name}</option>)}</optgroup>)}
             </select>
             <select data-testid={`part-grade-${p.id}`} aria-label={`Grade of ${p.name}`} value={p.grade ?? ''} onChange={(e) => model.setPartGrade(p.id, e.target.value === '' ? null : Number(e.target.value))}>
               <option value="">No grade</option>

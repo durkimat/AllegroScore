@@ -41,7 +41,10 @@ describe('sound slots', () => {
     expect(slots.every((s) => s.channel !== 9)).toBe(true);
     // the drum kit is the exception: General MIDI keeps channel 10 (9 counting from 0) for it
     expect(soundSlot('drums')).toEqual({ channel: 9, program: 0 });
-    expect(soundSlot('choir')).toEqual({ channel: MELODIC_CHANNELS[2], program: 52 });
+    expect(soundSlot('choir')).toEqual({ channel: MELODIC_CHANNELS[SOUNDS.findIndex((s) => s.key === 'choir')], program: 52 });
+    // one channel each must be enough for every sound, and no group's drum channel is used
+    expect(melodic.length).toBeLessThanOrEqual(MELODIC_CHANNELS.length);
+    expect(slots.every((s) => s.channel % 16 !== 9)).toBe(true);
     expect(soundSlot('nonsense')).toBeUndefined();
   });
 });
@@ -54,10 +57,11 @@ describe('SoundfontEngine', () => {
     await e.attach(ctx, node);
     expect(e.status).toBe('ready');
     expect(calls).toContain('bank:main');
-    expect(calls).toContain('program:2:52');
+    const ch = soundSlot('choir')!.channel;
+    expect(calls).toContain(`program:${ch}:52`);
     e.instrument('choir')!.play(ctx, node, { midi: 64, velocity: 80, start: 1.5, end: 2.25 });
-    expect(calls).toContain('on:2:64:80:1.5');
-    expect(calls).toContain('off:2:64:2.25');
+    expect(calls).toContain(`on:${ch}:64:80:1.5`);
+    expect(calls).toContain(`off:${ch}:64:2.25`);
     e.stopAll();
     expect(calls.at(-1)).toBe('stopAll');
   });

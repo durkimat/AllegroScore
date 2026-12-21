@@ -243,8 +243,17 @@ function drumHit(ctx: BaseAudioContext, out: AudioNode, p: VoiceParams): void {
 }
 
 /** Creates the voice for a sound key (see `SOUNDS` in core). Unknown keys play as piano. */
+/** Which built-in voice stands in for each sound that has none of its own (the sound bank has the real ones). */
+const STAND_IN: Partial<Record<string, string>> = {
+  'electric-piano': 'piano', harpsichord: 'guitar', celesta: 'piano', accordion: 'organ', 'tremolo-strings': 'strings', 'pizzicato-strings': 'guitar', harp: 'guitar',
+  piccolo: 'flute', recorder: 'flute', 'cor-anglais': 'oboe', 'soprano-sax': 'sax', 'tenor-sax': 'sax', 'baritone-sax': 'sax', 'muted-trumpet': 'trumpet', 'brass-section': 'horn',
+  timpani: 'piano', glockenspiel: 'piano', vibraphone: 'piano', marimba: 'piano', xylophone: 'piano', 'tubular-bells': 'piano',
+  'electric-guitar': 'guitar', 'acoustic-bass': 'guitar', 'electric-bass': 'guitar', banjo: 'guitar',
+};
+
 export function createInstrument(sound: string): Instrument {
-  switch (sound) {
+  const voice = STAND_IN[sound] ?? sound;
+  switch (voice) {
     case 'organ':
       return { play: (c, o, p) => additive(c, o, p, [1, 0.8, 0.55, 0.4, 0, 0.25, 0, 0.15], amp(p.velocity) * 0.8, 0.02, 0.09) };
     case 'choir':
@@ -264,7 +273,7 @@ export function createInstrument(sound: string): Instrument {
     case 'clarinet':
     case 'oboe':
     case 'bassoon':
-      return { play: (c, o, p) => reed(c, o, p, sound) };
+      return { play: (c, o, p) => reed(c, o, p, voice as 'clarinet' | 'oboe' | 'bassoon') };
     case 'sax':
       return { play: (c, o, p) => reed(c, o, p, 'clarinet') };
     case 'tuba':
