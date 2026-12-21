@@ -208,6 +208,18 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   let at = 0;
   let si = sigs.findIndex((s) => s.tick > 0);
   if (si < 0) si = sigs.length;
+  // Pick-up bar. MIDI has no mark for one, so look for the two ways files show it: a short opening time signature that gives way to the real one
+  // (what notation programs write), or a silence of half a bar or more before the first note.
+  let pickup = false;
+  const ticksOf = (t: TimeSignature) => (3840 * t.beats) / t.beatType;
+  const [s0, s1] = sigs;
+  if (s0 && s1 && s0.tick === 0 && s0.time.beatType === s1.time.beatType && s0.time.beats < s1.time.beats && s1.tick === ticksOf(s0.time)) {
+    bars.push({ start: 0, len: ticksOf(s0.time), time: s1.time });
+    at = ticksOf(s0.time);
+    time = s1.time;
+    si = 2;
+    pickup = true;
+  }
   while (at < endAll) {
     while (si < sigs.length && sigs[si]!.tick <= at) { time = sigs[si]!.time; si++; }
     const len = (3840 * time.beats) / time.beatType;
@@ -215,6 +227,19 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
     at += len;
     if (bars.length > MAX_BARS) throw new MidiImportError(`The piece is longer than ${MAX_BARS} bars, which is more than can be imported`);
   }
+  const firstOnset = Math.min(...playing.flatMap((l) => l.notes.map((n) => n.start)));
+  if (!pickup && bars.length > 1) {
+    const b0 = bars[0]!;
+    const beat = beatTicksFor(b0.time);
+    const from = Math.floor(firstOnset / beat) * beat;
+    // an upbeat leads into the downbeat, it is not held over it
+    const heldOver = playing.some((l) => l.notes.some((n) => n.start < b0.len && n.end > b0.len));
+    if (from >= b0.len / 2 && from < b0.len && !heldOver) {
+      bars[0] = { start: from, len: b0.len - from, time: b0.time };
+      pickup = true;
+    }
+  }
+  if (pickup) warnings.push('The piece starts part-way through a bar, so the first bar was written as a pick-up bar.');
   const barIndex = (tick: number) => {
     let lo = 0;
     let hi = bars.length - 1;
@@ -340,6 +365,7 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
     return m;
   });
   measures[0]!.time = first.time;
+  if (pickup) measures[0]!.length = first.len;
   const keys = [...keySigs].sort((a, b) => a.tick - b.tick);
   let startKey: KeySignature = keys.find((k) => k.tick === 0)?.key ?? { fifths: 0, mode: 'major' };
   if (keys.length === 0) {
@@ -482,7 +508,7 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
           if (from > bars[bf]!.start) put(from, bars[bf]!.start + bars[bf]!.len, null);
           if (to > bars[bt]!.start) put(bars[bt]!.start, to, null);
         };
-        let pos = 0;
+        let pos = bars[0]!.start;
         for (const c of vc) {
           gap(pos, c.start);
           put(c.start, c.end, c.midis);

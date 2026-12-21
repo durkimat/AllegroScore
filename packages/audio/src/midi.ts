@@ -1,4 +1,4 @@
-import { keyAt, soundInfo, soundOf, timeAt } from '@allegroscore/core';
+import { TICKS_PER_QUARTER, keyAt, soundInfo, soundOf, timeAt } from '@allegroscore/core';
 import type { Score } from '@allegroscore/core';
 import { buildPlayback } from './playback';
 import type { PlaybackOptions } from './playback';
@@ -48,6 +48,17 @@ export const channelFor = (partIndex: number): number => {
   return c >= 9 ? c + 1 : c;
 };
 
+/** The time signature that fits a pick-up bar exactly, if this is one and such a signature exists. */
+function pickupTime(score: Score, bar: number): { beats: number; beatType: number } | undefined {
+  const length = bar === 0 ? score.measures[0]?.length : undefined;
+  if (length === undefined) return undefined;
+  for (let beatType = timeAt(score, 0).beatType; beatType <= 32; beatType *= 2) {
+    const beats = (length * beatType) / (TICKS_PER_QUARTER * 4);
+    if (Number.isInteger(beats) && beats >= 1) return { beats, beatType };
+  }
+  return undefined;
+}
+
 /**
  * Writes the score as a Standard MIDI File (format 1): a conductor track (title, tempo, time and key signatures) and one track per
  * instrument, with repeats played out as they sound. Fermata pauses are not representable and are left out.
@@ -62,7 +73,8 @@ export function exportMidi(score: Score, options: Omit<PlaybackOptions, 'tempoSc
   let lastTime = '';
   let lastKey = '';
   for (const b of pb.bars) {
-    const t = timeAt(score, b.bar);
+    // a pick-up bar is written with a short time signature of its own (then the real one), which is how other programs show it in MIDI
+    const t = pickupTime(score, b.bar) ?? timeAt(score, b.bar);
     const tk = `${t.beats}/${t.beatType}`;
     if (tk !== lastTime) {
       lastTime = tk;
