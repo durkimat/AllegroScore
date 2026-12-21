@@ -237,3 +237,26 @@ describe('drum parts and the rest of the app', () => {
     expect(notes(moved, tune.id)[0]!.pitches.map(toMidi)).not.toEqual(notes(score, tune.id)[0]!.pitches.map(toMidi));
   });
 });
+
+describe('sloppy timing', () => {
+  it('never produces a length that no note value can write, however loose the playing', () => {
+    let seed = 1234;
+    const rand = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+    const off = () => Math.round((rand() + rand() + rand() - 1.5) * 60);
+    for (const offsets of [[0, 160, 320], [0, 80, 160, 240, 320, 400], [0, 96, 192, 288, 384], [0, 120, 240, 360]]) {
+      const ev: { t: number; b: number[] }[] = [];
+      for (let beat = 0; beat < 120; beat++) {
+        offsets.forEach((o, i) => {
+          const start = Math.max(0, beat * 480 + o + off());
+          const end = Math.max(start + 20, beat * 480 + (offsets[i + 1] ?? 480) + off() - 5);
+          const n = 60 + ((beat + i) % 12);
+          ev.push({ t: start, b: [0x90, n, 80] }, { t: end, b: [0x80, n, 0] });
+        });
+      }
+      ev.sort((a, b) => a.t - b.t);
+      let last = 0;
+      const bytes = smf(ev.map((e) => { const d = e.t - last; last = e.t; return [d, ...e.b]; }));
+      expect(validateScore(parseMidi(bytes, createSequentialIds()).score)).toEqual([]);
+    }
+  });
+});

@@ -121,7 +121,7 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   const warnings: string[] = [];
   const unit = 960 / division;
   const toScore = (t: number) => Math.round(t * unit);
-  const grid = options.grid === 'eighth' ? 480 : options.grid === '32nd' ? 120 : 240;
+  let grid = options.grid === 'eighth' ? 480 : options.grid === '32nd' ? 120 : 240;
   const snap = (t: number) => Math.round(t / grid) * grid;
 
   // Lines: one per track and channel that plays notes.
@@ -189,6 +189,11 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
   if (drumNotes > 0) warnings.push(`${drumNotes} drum hit${drumNotes === 1 ? '' : 's'} on channel 10 became a drum part: each hit is one General MIDI drum, written short (an eighth at most) on a percussion staff.${unknownDrums > 0 ? ` ${unknownDrums} used drum numbers outside the standard kit and are drawn on a default line.` : ''}`);
   const playing = lines.filter((l) => l.notes.length > 0);
   if (playing.length === 0) throw new MidiImportError('The MIDI file has no notes to import');
+
+  // The grid has to divide every bar, or notes could not end on a barline (an eighth-note grid cannot hold 7/16).
+  const asked = grid;
+  while (grid > 120 && timeSigs.some((t) => ((3840 * t.time.beats) / t.time.beatType) % grid !== 0)) grid /= 2;
+  if (grid !== asked) warnings.push(`A time signature here needs a finer grid than the one chosen, so notes were snapped to ${grid === 240 ? '16th' : '32nd'} notes.`);
 
   // Snap every note to the grid.
   for (const l of playing) {
@@ -360,6 +365,24 @@ export function parseMidi(bytes: Uint8Array, nextId: IdGenerator, options: MidiI
         return { ...n, end: Math.max(end, n.start + 1) };
       });
     }
+  }
+  // Every start and end must now be a place a note value can begin or stop: a slot inside a tuplet, a grid line outside one. Loose playing can
+  // otherwise leave a note a fraction past a tuplet, which no note value fits.
+  for (const [l, set] of tupletSpans) {
+    const legal = (t: number): number => {
+      const sp = spanOf(t, set);
+      if (sp && t > sp.start) return sp.start + Math.round((t - sp.start) / (sp.len / sp.actual)) * (sp.len / sp.actual);
+      return snap(t);
+    };
+    l.notes = l.notes.map((n) => {
+      const start = Math.max(bars[0]!.start, legal(n.start)); // re-snapping must not move a note back out of a pick-up bar
+      let end = legal(n.end);
+      if (end <= start) {
+        const sp = spanOf(start, set);
+        end = sp ? start + sp.len / sp.actual : start + grid;
+      }
+      return { ...n, start, end };
+    });
   }
   if (tripletCount + quintupletCount > 0) {
     const kinds = [tripletCount ? `${tripletCount} triplet${tripletCount === 1 ? '' : 's'}` : '', quintupletCount ? `${quintupletCount} quintuplet${quintupletCount === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and ');
