@@ -222,6 +222,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
         } else if (el.name === 'direction') {
           const bpm = tempo(child(el, 'sound'));
           if (bpm && partIndex === 0) target.tempo = { bpm, beatUnit: 'quarter' };
+          if (partIndex === 0) readSigns(el, target);
         } else if (el.name === 'print') {
           if (partIndex === 0 && mi > 0) {
             if (el.attrs['new-page'] === 'yes') target.pageBreak = true;
@@ -273,6 +274,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           if (xv !== undefined) pend.voice = xv;
           const directionBpm = tempo(child(el, 'sound'));
           let understood = Boolean(directionBpm);
+          if (isSignDirection(el)) continue;
           for (const dt of childrenNamed(el, 'direction-type')) {
             for (const item of dt.children) {
               if (item.name === 'dynamics') {
@@ -285,6 +287,8 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
                 const t = item.attrs.type;
                 pend.hairpin = t === 'crescendo' ? 'cresc' : t === 'diminuendo' ? 'dim' : t === 'stop' ? 'stop' : undefined;
                 understood = understood || pend.hairpin !== undefined;
+              } else if (item.name === 'segno' || item.name === 'coda') {
+                understood = true;
               } else if (item.name === 'metronome') {
                 understood = true;
               } else if (item.name === 'rehearsal') {
@@ -539,6 +543,25 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
   const score: Score = { id: takeId(undefined, 'part'), title, ...(composer ? { composer } : {}), ...(style ? { style } : {}), ...(passages ? { passages } : {}), parts, measures };
   return { score, warnings };
 }
+
+/** Segno, coda, Fine, To Coda and D.C./D.S. from a direction: the sound attributes say what it does, the words which way it ends. */
+function readSigns(el: El, target: Measure): void {
+  const sound = child(el, 'sound');
+  const items = childrenNamed(el, 'direction-type').flatMap((d) => d.children);
+  const words = items.filter((x) => x.name === 'words').map((x) => x.text).join(' ');
+  if (sound?.attrs.fine) target.fine = true;
+  if (sound?.attrs.tocoda) target.toCoda = true;
+  if (items.some((x) => x.name === 'segno') && !sound?.attrs.dalsegno) target.segno = true;
+  if (items.some((x) => x.name === 'coda') && !sound?.attrs.tocoda) target.coda = true;
+  const from = sound?.attrs.dacapo === 'yes' ? 'dc' : sound?.attrs.dalsegno ? 'ds' : undefined;
+  if (from) target.jump = /al\s+fine/i.test(words) ? `${from}-fine` : /al\s+coda/i.test(words) ? `${from}-coda` : from;
+}
+
+/** True for a direction that only carries one of the jump signs, whose words are not a note's text. */
+const isSignDirection = (el: El): boolean => {
+  const a = child(el, 'sound')?.attrs;
+  return Boolean(a && (a.dacapo || a.dalsegno || a.fine || a.tocoda));
+};
 
 function readPitch(el: El, part: string, measure: number): Pitch {
   const step = childText(el, 'step') ?? '';

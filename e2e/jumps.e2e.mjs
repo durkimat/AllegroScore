@@ -1,0 +1,32 @@
+// Segno, coda, Fine and D.S./D.C.: set in Bar settings, drawn on the score, and followed by playback.
+import { chromium } from 'playwright';
+const url = process.env.APP_URL ?? 'http://localhost:4173/';
+const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };
+const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+const errs = [];
+p.on('pageerror', (e) => errs.push('pageerror: ' + e));
+p.on('console', (m) => m.type() === 'error' && errs.push('console: ' + m.text()));
+await p.goto(url);
+await p.waitForSelector('.sheet svg', { timeout: 30000 });
+await p.evaluate(() => { __model.newScore('melody', { title: 'Signs', bars: 6, time: { beats: 4, beatType: 4 }, key: { fifths: 0, mode: 'major' } }); });
+const setBar = async (bar, tick, jump) => {
+  await p.evaluate((i) => { const s = __model.selection.staves; __model.select({ staves: s, fromMeasure: i, toMeasure: i }); __model.openDialog('bar'); }, bar - 1);
+  for (const t of tick) await p.getByTestId(`bar-${t}`).check();
+  if (jump) await p.getByTestId('bar-jump').selectOption(jump);
+  await p.getByTestId('dialog-ok').click();
+};
+await setBar(2, ['segno']);
+await setBar(3, ['toCoda']);
+await setBar(4, [], 'ds-coda');
+await setBar(5, ['coda']);
+await p.waitForTimeout(1500);
+const text = await p.locator('.sheet svg').first().textContent();
+check('the words are written on the score', /To Coda/.test(text) && /D\.S\. al Coda/.test(text));
+const markup = await p.locator('.sheet svg').first().evaluate((e) => e.outerHTML);
+check('the segno and coda signs are drawn', /E047/.test(markup) && /E048/.test(markup));
+const played = await p.evaluate(() => __audio.buildPlayback(__model.doc.score).bars.map((x) => x.bar + 1).join(' '));
+check('playback goes 1 2 3 4, back to the segno, and out to the coda', played === '1 2 3 4 2 3 5 6', played);
+await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/jumps-1.png' });
+check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
+await b.close();

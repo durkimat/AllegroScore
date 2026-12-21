@@ -2,7 +2,7 @@ import { beamBeatTicks, beamPlan } from './beams';
 import { multiRestRuns } from '../parts';
 import { TICKS_PER_QUARTER } from '../duration';
 import type { Duration } from '../duration';
-import { clefAt, eventTicks, keyAt, measureLength, parseVoiceKey, findPart, staffKey, timeAt } from '../model';
+import { JUMP_WORDS, clefAt, eventTicks, keyAt, measureLength, parseVoiceKey, findPart, staffKey, timeAt } from '../model';
 import { soundInfo } from '../sounds';
 import { DRUMS, isDrumPart } from '../drums';
 import { toMidi } from '../pitch';
@@ -142,6 +142,11 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
           if (xml) out.push(xml);
         }
       }
+      const sign = (type: string, sound: string, placement = 'above') => `<direction placement="${placement}"><direction-type>${type}</direction-type>${sound}</direction>`;
+      if (part === score.parts[0]) {
+        if (measure.segno) out.push(sign('<segno/>', '<sound segno="segno"/>'));
+        if (measure.coda) out.push(sign('<coda/>', '<sound coda="coda"/>'));
+      }
       const leftBar = [
         measure.repeatStart ? '<bar-style>heavy-light</bar-style>' : '',
         measure.ending && measure.ending.role !== 'stop' ? `<ending number="${escapeXml(measure.ending.numbers)}" type="start"/>` : '',
@@ -172,6 +177,12 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
         const beams = beamPlan(v.events, beamBeatTicks(timeAt(score, mi)));
         v.events.forEach((e, k) => out.push(...writeEvent(writtenEvent(e, part), voiceNo, staffTag, beams[k]!, isDrumPart(part) ? part.id : undefined)));
       });
+      // "To Coda", "Fine" and the jump stand at the end of the bar, after the notes
+      if (part === score.parts[0]) {
+        if (measure.toCoda) out.push(sign('<words>To Coda</words>', '<sound tocoda="coda"/>'));
+        if (measure.fine) out.push(sign('<words>Fine</words>', '<sound fine="yes"/>'));
+        if (measure.jump) out.push(sign(`<words>${JUMP_WORDS[measure.jump]}</words>`, measure.jump.startsWith('dc') ? '<sound dacapo="yes"/>' : '<sound dalsegno="segno"/>'));
+      }
       const rightStyle = measure.repeatEnd ? 'light-heavy' : measure.barline === 'double' ? 'light-light' : measure.barline === 'final' ? 'light-heavy' : '';
       const rightBar = [
         rightStyle ? `<bar-style>${rightStyle}</bar-style>` : '',

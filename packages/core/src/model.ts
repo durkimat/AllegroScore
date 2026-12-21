@@ -152,6 +152,10 @@ export const staffKey = (part: string, staff: number): string => `${part}:${staf
 
 export interface HarmonyMark { at: number; symbol: string }
 
+export const JUMPS = ['dc', 'ds', 'dc-fine', 'ds-fine', 'dc-coda', 'ds-coda'] as const;
+export type Jump = (typeof JUMPS)[number];
+export const JUMP_WORDS: Record<Jump, string> = { dc: 'D.C.', ds: 'D.S.', 'dc-fine': 'D.C. al Fine', 'ds-fine': 'D.S. al Fine', 'dc-coda': 'D.C. al Coda', 'ds-coda': 'D.S. al Coda' };
+
 export interface Measure {
   id: string;
   /** Changes take effect from this measure; omitted means "same as before". */
@@ -169,6 +173,13 @@ export interface Measure {
   /** Start a new page at this bar (print layout; the editing view stays one continuous page). */
   pageBreak?: boolean;
   repeatEnd?: boolean;
+  /** The signs a jump goes to or stops at: segno and coda stand at the start of their bar, "To Coda" and "Fine" at its end. */
+  segno?: boolean;
+  coda?: boolean;
+  toCoda?: boolean;
+  fine?: boolean;
+  /** "D.C." (from the beginning) or "D.S." (from the segno) at the end of this bar, and how it finishes. */
+  jump?: Jump;
   /** Special barline at the end of this bar (a repeat end draws its own). */
   barline?: Barline;
   ending?: Ending;

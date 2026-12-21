@@ -1,5 +1,5 @@
 import { TICKS_PER_QUARTER, eventTicks, keyAt, measureLength, parseVoiceKey, soundOf, stepPitch, tempoAt, toMidi } from '@allegroscore/core';
-import type { Pitch, Score, ScoreEvent } from '@allegroscore/core';
+import type { Pitch, Measure, Score, ScoreEvent } from '@allegroscore/core';
 
 /** One sounding note, ready to be played or written to a MIDI file. Times are in seconds from the start of playback. */
 export interface PlaybackNote {
@@ -62,6 +62,13 @@ function endingNumbers(numbers: string): number[] {
  * The order bars are played. Repeat signs send playback back to the last repeat start (or the beginning) once; numbered endings
  * ("1." "2.") play only on their own pass. With `from`/`to`, a plain run through that range.
  */
+/** The highest ending number of the repeat that the bar's ending belongs to. */
+function lastEnding(score: Score, bar: number): number {
+  let high = 2;
+  for (let j = bar; j < score.measures.length && score.measures[j]!.ending; j++) high = Math.max(high, ...endingNumbers(score.measures[j]!.ending!.numbers));
+  return high;
+}
+
 export function playOrder(score: Score, from?: number, to?: number): number[] {
   const n = score.measures.length;
   if (from !== undefined || to !== undefined) {
@@ -74,10 +81,12 @@ export function playOrder(score: Score, from?: number, to?: number): number[] {
   let start = 0;
   let i = 0;
   let guard = 0;
+  // after a D.C. or D.S.: repeats are not taken again, and the last ending is the one played
+  let jumped: Measure['jump'] | undefined;
   while (i < n && guard++ < n * 50 + 100) {
     const m = score.measures[i]!;
     if (m.repeatStart) start = i;
-    const pass = (passes.get(start) ?? 0) + 1;
+    const pass = jumped ? lastEnding(score, i) : (passes.get(start) ?? 0) + 1;
     if (m.ending && m.ending.role !== 'stop' && !endingNumbers(m.ending.numbers).includes(pass)) {
       // This ending is not for the current pass: skip to just after its last bar.
       let j = i;
@@ -86,7 +95,17 @@ export function playOrder(score: Score, from?: number, to?: number): number[] {
       continue;
     }
     order.push(i);
-    if (m.repeatEnd) {
+    if (jumped) {
+      if (jumped.endsWith('fine') && m.fine) break;
+      if (jumped.endsWith('coda') && m.toCoda) {
+        const coda = score.measures.findIndex((x, k) => k > i && x.coda);
+        if (coda >= 0) {
+          i = coda;
+          continue;
+        }
+      }
+    }
+    if (m.repeatEnd && !jumped) {
       const done = passes.get(start) ?? 0;
       if (done < 1) {
         passes.set(start, done + 1);
@@ -95,6 +114,14 @@ export function playOrder(score: Score, from?: number, to?: number): number[] {
       }
       passes.delete(start);
       start = i + 1;
+    }
+    if (m.jump && !jumped) {
+      jumped = m.jump;
+      const segno = score.measures.findIndex((x) => x.segno);
+      // a D.S. with no segno to go to goes to the beginning, like a D.C.
+      i = m.jump.startsWith('ds') && segno >= 0 ? segno : 0;
+      start = i;
+      continue;
     }
     i++;
   }

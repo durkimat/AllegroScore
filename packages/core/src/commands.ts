@@ -22,6 +22,11 @@ export interface MeasurePatch {
   systemBreak?: boolean | null;
   pageBreak?: boolean | null;
   repeatEnd?: boolean | null;
+  segno?: boolean | null;
+  coda?: boolean | null;
+  toCoda?: boolean | null;
+  fine?: boolean | null;
+  jump?: Measure['jump'] | null;
   barline?: Barline | null;
   ending?: Ending | null;
   /** Bar length in ticks (pick-up bars); null returns to the time signature's length. */

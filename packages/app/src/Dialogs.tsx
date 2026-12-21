@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { CERTAINTY_LEVELS, parseVoiceKey, staffList, DEFAULT_STYLE, INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, SOUNDS, SOUND_GROUPS, STYLES, soundOf, staffKey, textToKey } from '@allegroscore/core';
+import { CERTAINTY_LEVELS, parseVoiceKey, staffList, DEFAULT_STYLE, INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, SOUNDS, SOUND_GROUPS, JUMPS, JUMP_WORDS, STYLES, soundOf, staffKey, textToKey } from '@allegroscore/core';
+import type { Jump } from '@allegroscore/core';
 import type { CertaintyLevel, Severity } from '@allegroscore/core';
 import type { ClefSign, IntervalName, MeasurePatch } from '@allegroscore/core';
 import type { ArrangeLine } from '@allegroscore/core';
@@ -86,6 +87,8 @@ function BarDialog({ model }: { model: AppModel }) {
   const [systemBreak, setSystemBreak] = useState(Boolean(m.systemBreak));
   const [pageBreak, setPageBreak] = useState(Boolean(m.pageBreak));
   const [barline, setBarline] = useState<'' | 'double' | 'final'>(m.barline ?? '');
+  const [signs, setSigns] = useState({ segno: Boolean(m.segno), coda: Boolean(m.coda), toCoda: Boolean(m.toCoda), fine: Boolean(m.fine) });
+  const [jump, setJump] = useState<'' | Jump>(m.jump ?? '');
   const [endNum, setEndNum] = useState(m.ending?.numbers ?? '');
   const [endRole, setEndRole] = useState<'start' | 'stop' | 'both'>(m.ending?.role ?? 'both');
   const close = () => model.openDialog(null);
@@ -107,6 +110,8 @@ function BarDialog({ model }: { model: AppModel }) {
     patch.systemBreak = info.measureIndex > 0 && systemBreak && !pageBreak;
     patch.pageBreak = info.measureIndex > 0 && pageBreak;
     patch.barline = barline || null;
+    Object.assign(patch, signs);
+    patch.jump = jump || null;
     patch.ending = endNum.trim() ? { numbers: endNum.trim(), role: endRole } : null;
     close();
     model.setBarProps(patch);
@@ -140,6 +145,12 @@ function BarDialog({ model }: { model: AppModel }) {
         <label>Ending <input data-testid="bar-ending" className="narrow" placeholder="1 or 1,2" value={endNum} onChange={(e) => setEndNum(e.target.value)} /></label>
         <select value={endRole} onChange={(e) => setEndRole(e.target.value as 'start' | 'stop' | 'both')}><option value="both">this bar only</option><option value="start">starts here</option><option value="stop">ends here</option></select>
       </div>
+      <div className="row">
+        {([['segno', 'Segno'], ['coda', 'Coda'], ['toCoda', 'To Coda (at the end)'], ['fine', 'Fine (at the end)']] as const).map(([k, label]) => (
+          <label key={k}><input data-testid={`bar-${k}`} type="checkbox" checked={signs[k]} onChange={(e) => setSigns({ ...signs, [k]: e.target.checked })} /> {label}</label>
+        ))}
+      </div>
+      <label>At the end of this bar, jump <select data-testid="bar-jump" value={jump} onChange={(e) => setJump(e.target.value as '' | Jump)}><option value="">nowhere</option>{JUMPS.map((j) => <option key={j} value={j}>{JUMP_WORDS[j]}</option>)}</select></label>
       <p className="muted">Applies to the first selected bar. Values the same as the previous bar are not repeated.</p>
     </Modal>
   );
