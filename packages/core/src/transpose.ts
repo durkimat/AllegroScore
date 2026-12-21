@@ -1,3 +1,4 @@
+import { isDrumPart } from './drums';
 import { CommandError } from './commands';
 import { transposeChordSymbol } from './chords';
 import type { Command } from './commands';
@@ -67,11 +68,13 @@ export function transposeKey(key: KeySignature, i: Interval): KeySignature {
 export function transposeRegion(score: Score, selection: Selection, interval: Interval): Command {
   const sel = normalizeSelection(score, selection);
   const inRegion = new Set<string>();
+  const drumParts = new Set(score.parts.filter(isDrumPart).map((p) => p.id));
   const targets: { id: string }[] = [];
   for (let m = sel.fromMeasure; m <= sel.toMeasure; m++) {
     for (const [key, events] of Object.entries(score.measures[m]!.voices)) {
       const v = parseVoiceKey(key);
       if (!sel.staves.some((s) => s.part === v.part && s.staff === v.staff)) continue;
+      if (drumParts.has(v.part)) continue; // moving a drum part would change which drum each hit is
       for (const e of events) {
         inRegion.add(e.id);
         if (e.pitches.length > 0) targets.push({ id: e.id });

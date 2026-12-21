@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyCommand, applyNotation, createScoreFromTemplate, pitchAtStaffPosition, createSequentialIds, eventTicks, isDrumPart, parseMidi, parseMusicXml, toMidi, validateScore, writeMusicXml } from '@allegroscore/core';
+import { INTERVALS, RULE_SETS, checkRules, transposeScore, applyCommand, applyNotation, createScoreFromTemplate, pitchAtStaffPosition, createSequentialIds, eventTicks, isDrumPart, parseMidi, parseMusicXml, toMidi, validateScore, writeMusicXml } from '@allegroscore/core';
 import type { Score } from '@allegroscore/core';
 import { exportMidi, soundSlot } from './index';
 
@@ -84,9 +84,9 @@ describe('drums', () => {
 
 describe('triplets in MIDI import', () => {
   // division 480 (a quarter is 480): a triplet slot is 160. Notes: [start, length, midi] in file ticks.
-  const file = (notes: [number, number, number][]): Uint8Array => {
+  const file = (notes: [number, number, number][], ch = 0): Uint8Array => {
     const ev: { t: number; b: number[] }[] = [{ t: 0, b: [0xff, 0x59, 2, 0, 0] }];
-    for (const [t, len, n] of notes) { ev.push({ t, b: [0x90, n, 80] }, { t: t + len, b: [0x80, n, 0] }); }
+    for (const [t, len, n] of notes) { ev.push({ t, b: [0x90 | ch, n, 80] }, { t: t + len, b: [0x80 | ch, n, 0] }); }
     ev.sort((a, b) => a.t - b.t || (a.b[0] === 0x80 ? -1 : 1));
     let last = 0;
     const evs = ev.map((e) => { const d = e.t - last; last = e.t; return [d, ...e.b]; });
@@ -111,7 +111,7 @@ describe('triplets in MIDI import', () => {
     expect(t.filter((e) => e.tupletStop).length).toBe(2);
     expect(ev.reduce((sum, e) => sum + eventTicks(e), 0)).toBe(3840);
     expect(ev.filter((e) => !e.tuplet).map((e) => e.pitches.map(toMidi).join('') + ':' + e.duration.base)).toEqual(['65:quarter', '71:eighth', '72:eighth']);
-    expect(warnings.some((w) => /Triplets were found in 2 places/.test(w))).toBe(true);
+    expect(warnings.some((w) => /Tuplets were found and written as tuplets: 2 triplets/.test(w))).toBe(true);
     // saved as MusicXML and read again, the triplets survive
     const back = parseMusicXml(writeMusicXml(score), createSequentialIds(7000)).score;
     expect(Object.values(back.measures[0]!.voices).flat().filter((e) => e.tuplet).length).toBe(5);
@@ -145,5 +145,93 @@ describe('triplets in MIDI import', () => {
     expect(validateScore(score)).toEqual([]);
     const shape = (s: Score) => s.measures.flatMap((m) => Object.values(m.voices).flat()).filter((e) => e.pitches.length).map((e) => `${e.pitches.map(toMidi)}:${e.duration.base}:${e.tuplet ? 't' : 'p'}`);
     expect(shape(score)).toEqual(shape(original));
+  });
+
+  const shape = (s: Score) => s.measures.flatMap((m) => Object.values(m.voices).flat()).filter((e) => e.pitches.length).map((e) => `${e.pitches.map(toMidi)}:${e.duration.base}${'.'.repeat(e.duration.dots)}:${e.tuplet ? `${e.tuplet.actual}/${e.tuplet.normal}` : 'p'}`);
+
+  it('finds sixteenth triplets (six to a beat)', () => {
+    const six = [0, 1, 2, 3, 4, 5].map((i): [number, number, number] => [i * 80, 80, 60 + i]);
+    const { score } = parseMidi(file([...six, [480, 480, 67], [960, 960, 69]]), createSequentialIds(100));
+    expect(validateScore(score)).toEqual([]);
+    const ev = bar1(score);
+    expect(shape(score).slice(0, 6)).toEqual(['60:16th:3/2', '61:16th:3/2', '62:16th:3/2', '63:16th:3/2', '64:16th:3/2', '65:16th:3/2']);
+    expect(ev.filter((e) => e.tupletStart).length).toBe(2);
+    expect(ev.filter((e) => e.tupletStop).length).toBe(2);
+    expect(ev.reduce((sum, e) => sum + eventTicks(e), 0)).toBe(3840);
+  });
+
+  it('finds quintuplets, with a dotted member', () => {
+    // five even notes in the first beat; in the second beat a note three fifths long then two single ones
+    const { score } = parseMidi(file([...[0, 1, 2, 3, 4].map((i): [number, number, number] => [i * 96, 96, 60 + i]), [480, 288, 67], [768, 96, 69], [864, 96, 71], [960, 960, 72]]), createSequentialIds(100));
+    expect(validateScore(score)).toEqual([]);
+    expect(shape(score).slice(0, 8)).toEqual(['60:16th:5/4', '61:16th:5/4', '62:16th:5/4', '63:16th:5/4', '64:16th:5/4', '67:eighth.:5/4', '69:16th:5/4', '71:16th:5/4']);
+    expect(bar1(score).reduce((sum, e) => sum + eventTicks(e), 0)).toBe(3840);
+    const back = parseMusicXml(writeMusicXml(score), createSequentialIds(7000)).score;
+    expect(shape(back)).toEqual(shape(score));
+  });
+
+  it('finds three half notes in the time of two (a bar of three half-note triplets)', () => {
+    const { score } = parseMidi(file([[0, 640, 60], [640, 640, 62], [1280, 640, 64]]), createSequentialIds(100));
+    expect(validateScore(score)).toEqual([]);
+    expect(shape(score)).toEqual(['60:half:3/2', '62:half:3/2', '64:half:3/2']);
+  });
+
+  it('finds triplets in drum hits (a hi-hat in eighth triplets), and keeps straight hits straight', () => {
+    const { score } = parseMidi(file([[0, 1, 42], [160, 1, 42], [320, 1, 42], [480, 1, 38], [960, 1, 36], [1200, 1, 42]], 9), createSequentialIds(100));
+    expect(validateScore(score)).toEqual([]);
+    const shapes = shape(score);
+    expect(shapes.slice(0, 3)).toEqual(['42:eighth:3/2', '42:eighth:3/2', '42:eighth:3/2']);
+    expect(shapes.slice(3)).toEqual(['38:eighth:p', '36:eighth:p', '42:eighth:p']);
+    expect(bar1(score).reduce((sum, e) => sum + eventTicks(e), 0)).toBe(3840);
+  });
+
+  it('leaves a steady run of sixteenths alone', () => {
+    const run = Array.from({ length: 16 }, (_, i): [number, number, number] => [i * 120, 110, 60 + (i % 5)]);
+    const { score, warnings } = parseMidi(file(run), createSequentialIds(100));
+    expect(bar1(score).some((e) => e.tuplet)).toBe(false);
+    expect(warnings.some((w) => /Tuplets were found/.test(w))).toBe(false);
+  });
+
+  it('is not fooled by loosely played straight notes, and still finds loosely played triplets', () => {
+    let seed = 7;
+    const jitter = (amount: number) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return Math.round(((seed % 1000) / 1000 - 0.5) * 2 * amount); };
+    // four bars of mixed eighths and sixteenths, each start moved by up to 12 file ticks (about a 40th of a beat)
+    const straight: [number, number, number][] = [];
+    for (let i = 0; i < 64; i++) straight.push([Math.max(0, i * 120 + jitter(12)), 100, 55 + (i % 12)]);
+    const loose = parseMidi(file(straight), createSequentialIds(100));
+    expect(loose.score.measures.some((m) => Object.values(m.voices).flat().some((e) => e.tuplet))).toBe(false);
+    // the same, with triplet eighths (160 apart): still found
+    const trips: [number, number, number][] = [];
+    for (let i = 0; i < 24; i++) trips.push([Math.max(0, i * 160 + jitter(12)), 140, 55 + (i % 12)]);
+    const found = parseMidi(file(trips), createSequentialIds(100));
+    const all = found.score.measures.flatMap((m) => Object.values(m.voices).flat()).filter((e) => e.pitches.length);
+    expect(all.length).toBe(24);
+    expect(all.filter((e) => e.tuplet).length).toBeGreaterThanOrEqual(21);
+  });
+});
+
+describe('drum parts and the rest of the app', () => {
+  it('are not checked as voice leading and are not moved by transposing', () => {
+    // a G major tune that sounds F# (the leading tone) on beat 4, with a hi-hat (note 42, which is F#2) on the same beat
+    const melody = [67, 69, 71, 72, 74, 72, 71, 69, 67, 69, 71, 72, 74, 76, 78, 79];
+    const fileNotes = melody.map((n, i): [number, number, number] => [i * 120, 110, n]);
+    const drumHits: [number, number, number][] = [[0, 1, 36], [480, 1, 38], [960, 1, 36], [1440, 1, 42]];
+    const withDrums = (() => {
+      // one file with both: tune on channel 0 and the hits on channel 9
+      const ev: { t: number; b: number[] }[] = [{ t: 0, b: [0xff, 0x59, 2, 1, 0] }];
+      for (const [t, len, n] of fileNotes) ev.push({ t, b: [0x90, n, 80] }, { t: t + len, b: [0x80, n, 0] });
+      for (const [t, len, n] of drumHits) ev.push({ t, b: [0x99, n, 80] }, { t: t + len, b: [0x89, n, 0] });
+      ev.sort((a, b) => a.t - b.t);
+      let last = 0;
+      return smf(ev.map((e) => { const d = e.t - last; last = e.t; return [d, ...e.b]; }));
+    })();
+    const { score } = parseMidi(withDrums, createSequentialIds(100));
+    const drums = score.parts.find((p) => isDrumPart(p))!;
+    const problems = Object.values(RULE_SETS).flatMap((set) => checkRules(score, set));
+    expect(problems.filter((p) => p.message.includes(drums.id))).toEqual([]);
+    const moved = applyCommand(score, transposeScore(score, INTERVALS['major 2nd']));
+    expect(notes(moved, drums.id).map((e) => e.pitches.map(toMidi))).toEqual([[36], [38], [36], [42]]);
+    const tune = score.parts.find((p) => !isDrumPart(p))!;
+    expect(notes(moved, tune.id)[0]!.pitches.map(toMidi)).not.toEqual(notes(score, tune.id)[0]!.pitches.map(toMidi));
   });
 });

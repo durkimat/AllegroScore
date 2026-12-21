@@ -1,3 +1,4 @@
+import { isDrumPart } from '../drums';
 import { eventTicks, measureLength, parseVoiceKey } from '../model';
 import type { Score } from '../model';
 import { toMidi } from '../pitch';
@@ -57,7 +58,7 @@ function buildLines(score: Score, fromBar: number, toBar: number, starts: number
   for (const key of keys) {
     const v = parseVoiceKey(key);
     const part = partOf.get(v.part);
-    if (!part) continue;
+    if (!part || isDrumPart(part)) continue; // a drum part's pitches are drum numbers, not notes: voice-leading rules have nothing to say about them
     const vocal = isVocal(part);
     const base = { key, part: v.part, staffOrder: (staffIndex.get(`${v.part}:${v.staff}`) ?? 0) * 10 + v.voice, type: voiceTypeOf(part), vocal };
     // a divisi sung line is read twice, along its top and along its bottom, so each edge is checked against the other parts

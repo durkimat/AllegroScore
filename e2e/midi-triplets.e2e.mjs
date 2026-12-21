@@ -35,4 +35,29 @@ check('six eighths and three quarters', info.bases === 'eighth,eighth,eighth,eig
 check('the score is valid', info.problems === 0);
 check('the page draws tuplet brackets or numbers', (await p.locator('.sheet svg .tuplet, .sheet svg .tupletNum').count()) >= 3, `${await p.locator('.sheet svg .tuplet, .sheet svg .tupletNum').count()} found`);
 check('no page errors', errs.length === 0, errs.join(' | '));
+// a second bar: a quintuplet in beat 1, sixteenth triplets in beat 2, then a drum part with hi-hat triplets
+const smf = (events) => { const body = [...events.flatMap(([d, ...x]) => [...vl(d), ...x]), 0, 0xff, 0x2f, 0]; return Uint8Array.from([0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 0, 0, 1, 0x01, 0xe0, 0x4d, 0x54, 0x72, 0x6b, 0, 0, body.length >> 8, body.length & 0xff, ...body]); };
+const timed = [];
+[0, 1, 2, 3, 4].forEach((i) => timed.push([i * 96, 90, 60 + i * 2, 0]));
+[0, 1, 2, 3, 4, 5].forEach((i) => timed.push([480 + i * 80, 70, 72 - i, 0]));
+timed.push([960, 960, 67, 0]);
+[0, 1, 2].forEach((i) => timed.push([i * 160, 1, 42, 9]));
+timed.push([480, 1, 38, 9], [960, 1, 36, 9], [1440, 1, 38, 9]);
+const evs = [];
+for (const [t, len, n, ch] of timed) evs.push({ t, b: [0x90 | ch, n, 80] }, { t: t + len, b: [0x80 | ch, n, 0] });
+evs.sort((x, y) => x.t - y.t);
+let prev = 0;
+writeFileSync('/tmp/tuplets2.mid', smf(evs.map((e) => { const d = e.t - prev; prev = e.t; return [d, ...e.b]; })));
+await p.getByTestId('file-input').setInputFiles('/tmp/tuplets2.mid');
+await p.waitForTimeout(3000);
+await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/triplets-2.png' });
+const two = await p.evaluate(() => {
+  const s = __model.doc.score;
+  const kinds = (part) => s.measures.flatMap((m) => Object.entries(m.voices).filter(([k]) => k.startsWith(part.id + ':')).flatMap(([, v]) => v)).filter((e) => e.pitches.length && e.tuplet).map((e) => e.tuplet.actual + ':' + e.tuplet.normal);
+  return { parts: s.parts.length, melody: kinds(s.parts[0]).join(','), drums: kinds(s.parts[1]).join(','), problems: __core.validateScore(s).length };
+});
+check('the melody has five 5:4 notes and six 3:2 notes', two.melody === '5:4,5:4,5:4,5:4,5:4,3:2,3:2,3:2,3:2,3:2,3:2', two.melody);
+check('the hi-hat triplet is found in the drum part', two.drums === '3:2,3:2,3:2', two.drums);
+check('the second score is valid', two.problems === 0 && two.parts === 2);
+check('no page errors (second file)', errs.length === 0, errs.join(' | '));
 await b.close();
