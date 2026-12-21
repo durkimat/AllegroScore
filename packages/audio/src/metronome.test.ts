@@ -50,3 +50,21 @@ describe('WAV', () => {
     expect([v.getInt16(44, true), v.getInt16(48, true), v.getInt16(50, true), v.getInt16(52, true)]).toEqual([0, 32767, -32768, -32768]);
   });
 });
+
+describe('playing instructions', () => {
+  const texts = (instrument: string, sound: string, words: (string | undefined)[]) => {
+    let s = createScoreFromTemplate('melody', { title: 'P', bars: 1, time: { beats: 4, beatType: 4 }, key: { fifths: 0, mode: 'major' } }, createSequentialIds());
+    const part = s.parts[0]!.id;
+    const r = applyNotation(s, `#allegro 0.2\nm1\n${part}: C4q D4q E4q F4q`, { nextId: createSequentialIds(50), range: { fromMeasure: 0, toMeasure: 0, staves: [{ part, staff: 0 }] } });
+    s = applyCommand(s, { type: 'batch', commands: r.commands });
+    s = { ...s, parts: s.parts.map((p) => ({ ...p, name: instrument, sound })) };
+    Object.values(s.measures[0]!.voices)[0]!.forEach((e, i) => { if (words[i]) e.text = words[i]!; });
+    return buildPlayback(s).notes.map((n) => n.sound);
+  };
+  it('plays pizz. until arco on strings, and a muted trumpet under con sord.', () => {
+    expect(texts('Violin', 'violin', [undefined, 'pizz.', undefined, 'arco'])).toEqual(['violin', 'pizzicato-strings', 'pizzicato-strings', 'violin']);
+    expect(texts('Trumpet', 'trumpet', ['con sord.', undefined, 'senza sord.'])).toEqual(['muted-trumpet', 'muted-trumpet', 'trumpet', 'trumpet']);
+    expect(texts('Flute', 'flute', ['pizz.'])).toEqual(['flute', 'flute', 'flute', 'flute']);
+    expect(texts('Violin', 'violin', ['dolce'])).toEqual(['violin', 'violin', 'violin', 'violin']);
+  });
+});

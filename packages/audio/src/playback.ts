@@ -201,6 +201,18 @@ interface Item {
 
 const samePitches = (a: Pitch[], b: Pitch[]) => a.length === b.length && a.every((p, i) => p.step === b[i]!.step && p.alter === b[i]!.alter && p.octave === b[i]!.octave);
 
+/** The sound a part changes to under "pizz." (strings) or "con sord." (trumpet). */
+const OTHER_SOUND: Partial<Record<string, string>> = { violin: 'pizzicato-strings', viola: 'pizzicato-strings', cello: 'pizzicato-strings', bass: 'pizzicato-strings', strings: 'pizzicato-strings', trumpet: 'muted-trumpet' };
+
+/** True for a "start" instruction (pizz., con sord., muted), false for the one that cancels it (arco, senza sord., open), undefined for other text. */
+function instruction(text: string | undefined): boolean | undefined {
+  if (!text) return undefined;
+  const t = text.trim().toLowerCase();
+  if (/^(pizz\b|pizz\.|pizzicato|con sord|muted?\b|mute on)/.test(t)) return true;
+  if (/^(arco\b|senza sord|open\b|mute off)/.test(t)) return false;
+  return undefined;
+}
+
 /** Turns a score into timed notes: repeats unrolled, ties merged, dynamics, articulations, ornaments, grace notes and fermatas applied. */
 export function buildPlayback(score: Score, options: PlaybackOptions = {}): Playback {
   const scale = options.tempoScale ?? 1;
@@ -256,6 +268,27 @@ export function buildPlayback(score: Score, options: PlaybackOptions = {}): Play
     }
   }
   const time = makeTimeMap(tempos, [...pauses].map(([tick, extra]) => ({ tick, extra })));
+  // Playing instructions written above a note change the sound from there on, for the whole part: pizz. / arco, con sord. / senza sord.
+  const switches = new Map<string, { tick: number; on: boolean }[]>();
+  for (const [key, items] of streams) {
+    const id = parseVoiceKey(key).part;
+    for (const it of items) {
+      const on = instruction(it.e.text);
+      if (on !== undefined) (switches.get(id) ?? switches.set(id, []).get(id)!).push({ tick: it.tick, on });
+    }
+  }
+  for (const list of switches.values()) list.sort((a, b) => a.tick - b.tick);
+  const soundAt = (partId: string, sound: string, tick: number): string => {
+    const other = OTHER_SOUND[sound];
+    if (!other) return sound;
+    let on = false;
+    for (const x of switches.get(partId) ?? []) {
+      if (x.tick > tick) break;
+      on = x.on;
+    }
+    return on ? other : sound;
+  };
+
   const velocityOf = new Map<string, (tick: number) => number>();
   for (const [staffId, marks] of marksByStaff) velocityOf.set(staffId, buildVelocity(marks));
 
@@ -277,7 +310,7 @@ export function buildPlayback(score: Score, options: PlaybackOptions = {}): Play
       const startSec = time.toSec(startTick);
       let endSec = time.toSec(endTick);
       if (gap) endSec -= Math.min(0.03, (endSec - startSec) * 0.12);
-      notes.push({ eventId: e.id, partId: v.part, sound, staff: v.staff, voice: v.voice, midi, startSec, endSec: Math.max(startSec + 0.01, endSec), velocity: clampVel(velocity), startTick, endTick, bar });
+      notes.push({ eventId: e.id, partId: v.part, sound: soundAt(v.part, sound, startTick), staff: v.staff, voice: v.voice, midi, startSec, endSec: Math.max(startSec + 0.01, endSec), velocity: clampVel(velocity), startTick, endTick, bar });
     };
 
     items.forEach((it, idx) => {
