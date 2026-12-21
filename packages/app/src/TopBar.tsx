@@ -145,9 +145,12 @@ export function TopBar({ model }: { model: AppModel }) {
         <button className={`btn small ${model.player.loop ? 'primary' : ''}`} data-testid="loop" aria-pressed={model.player.loop} title="Loop the selected bars" onClick={() => model.setLoop(!model.player.loop)}>↻</button>
         <button className={`btn small hide-phone${model.metronomeOn ? ' primary' : ''}`} data-testid="metronome" aria-pressed={model.metronomeOn} title="Metronome while playing (count-in is in the Mixer)" onClick={() => model.setMetronome(!model.metronomeOn)}>Click</button>
         <button className="btn small" data-testid="mixer-open" title="Mixer: volume and position of each part, room sound, metronome and count-in" onClick={() => model.openDialog('mixer')}>Mixer</button>
-        <select className="hide-phone" data-testid="tempo" aria-label="Playback speed" title="Playback speed" value={model.tempoScale} onChange={(e) => model.setTempoScale(Number(e.target.value))}>
-          {[0.5, 0.75, 1, 1.25, 1.5].map((v) => <option key={v} value={v}>{Math.round(v * 100)}%</option>)}
-        </select>
+        <label className="speed hide-phone" title="Playback speed">
+          <span className="muted">Speed</span>
+          <select data-testid="tempo" aria-label="Playback speed" value={model.tempoScale} onChange={(e) => model.setTempoScale(Number(e.target.value))}>
+            {[0.5, 0.75, 1, 1.25, 1.5].map((v) => <option key={v} value={v}>{Math.round(v * 100)}%</option>)}
+          </select>
+        </label>
         <button className={`btn small${model.loopEdit ? ' primary' : ''}`} data-testid="loop-edit" aria-pressed={Boolean(model.loopEdit)} title="Live loop: play the selected bars round and round and hear your edits as the music comes round (no tone when you change a note)" onClick={() => void model.toggleLoopEdit()}>
           ↻ Live loop{model.loopEdit ? ` · bar${model.loopEdit.toBar > model.loopEdit.fromBar ? 's' : ''} ${model.loopEdit.fromBar + 1}${model.loopEdit.toBar > model.loopEdit.fromBar ? `–${model.loopEdit.toBar + 1}` : ''}` : ''}
         </button>

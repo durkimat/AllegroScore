@@ -362,3 +362,12 @@ header.compact .title { display: none; }
 .mixer td, .mixer th { padding: 3px 8px 3px 0; white-space: nowrap; }
 .mixer input[type='range'] { width: 110px; vertical-align: middle; }
 .modal:has(.mixer) { width: min(720px, 96vw); max-height: 90vh; overflow: auto; }
+
+/* nothing in the side panels is cut off: the palette tabs share the width, and a long segmented choice wraps under its label */
+.palette .tabs { padding: 0; background: transparent; border-bottom: 0; } /* the document tabs further up share the class name */
+.palette .tabs button { min-width: 0; padding: 0 2px; overflow: hidden; }
+@media (min-width: 701px) { .palette .tabs { flex-direction: row; gap: 1px; } .palette .tabs button { flex: 1 1 auto; width: auto; font-size: 11px; font-weight: 600; letter-spacing: -0.2px; padding: 0; } }
+.quality { flex-wrap: wrap; }
+.quality .seg { max-width: 100%; }
+.quality .seg button { padding-left: 7px; padding-right: 7px; }
+.speed { display: inline-flex; align-items: center; gap: 4px; }
