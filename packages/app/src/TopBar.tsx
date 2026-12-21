@@ -122,6 +122,7 @@ export function TopBar({ model }: { model: AppModel }) {
               <button role="menuitem" data-testid="file-export" title="No passages, style or AllegroScore IDs" onClick={() => model.exportMusicXml()}>MusicXML</button>
               <button role="menuitem" data-testid="file-save-mxl" onClick={() => model.exportMxl()}>MusicXML, compressed (.mxl)</button>
               <button role="menuitem" data-testid="file-midi" onClick={() => model.exportMidiFile()}>MIDI</button>
+              <button role="menuitem" data-testid="file-audio" title="The whole score as it sounds now, with your mixer settings" onClick={() => void model.exportAudio()}>Audio (.wav)</button>
               <div className="menu-label">Full (keeps passages, style, decision log)</div>
               <button role="menuitem" data-testid="file-save-full-mxl" disabled={!model.exportPolicy.full} onClick={() => model.exportFullMxl()}>Full, compressed (.mxl)</button>
             </div>
@@ -142,6 +143,8 @@ export function TopBar({ model }: { model: AppModel }) {
         <button className="btn small" data-testid="stop" title="Stop" disabled={model.player.state === 'stopped'} onClick={() => model.stopPlayback()}>■</button>
         <button className="btn small hide-phone" data-testid="play-selection" title="Play just the selected bars" onClick={() => void model.play('selection')}>▶ Sel</button>
         <button className={`btn small ${model.player.loop ? 'primary' : ''}`} data-testid="loop" aria-pressed={model.player.loop} title="Loop the selected bars" onClick={() => model.setLoop(!model.player.loop)}>↻</button>
+        <button className={`btn small hide-phone${model.metronomeOn ? ' primary' : ''}`} data-testid="metronome" aria-pressed={model.metronomeOn} title="Metronome while playing (count-in is in the Mixer)" onClick={() => model.setMetronome(!model.metronomeOn)}>Click</button>
+        <button className="btn small" data-testid="mixer-open" title="Mixer: volume and position of each part, room sound, metronome and count-in" onClick={() => model.openDialog('mixer')}>Mixer</button>
         <select className="hide-phone" data-testid="tempo" aria-label="Playback speed" title="Playback speed" value={model.tempoScale} onChange={(e) => model.setTempoScale(Number(e.target.value))}>
           {[0.5, 0.75, 1, 1.25, 1.5].map((v) => <option key={v} value={v}>{Math.round(v * 100)}%</option>)}
         </select>

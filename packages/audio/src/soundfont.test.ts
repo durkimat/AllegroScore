@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SOUNDS } from '@allegroscore/core';
-import { NEEDS_SECURE_PAGE, MELODIC_CHANNELS, SoundfontEngine, soundSlot } from './soundfont';
+import { NEEDS_SECURE_PAGE, MELODIC_CHANNELS, SoundfontEngine, panController, soundSlot } from './soundfont';
 import type { SynthLike } from './soundfont';
 
 function fakeSynth() {
@@ -11,7 +11,7 @@ function fakeSynth() {
     connect: () => { calls.push('connect'); },
     disconnect: () => { calls.push('disconnect'); },
     programChange: (c, p) => { calls.push(`program:${c}:${p}`); },
-    controllerChange: () => undefined,
+    controllerChange: (c, n, v) => { calls.push(`cc:${c}:${n}:${v}`); },
     noteOn: (c, m, v, o) => { calls.push(`on:${c}:${m}:${v}:${o?.time}`); },
     noteOff: (c, m, o) => { calls.push(`off:${c}:${m}:${o?.time}`); },
     stopAll: () => { calls.push('stopAll'); },
@@ -99,5 +99,23 @@ describe('a page that is not secure', () => {
     expect(engine.status).toBe('failed');
     expect(engine.error).toBe(NEEDS_SECURE_PAGE);
     expect(fetched).toBe(0);
+  });
+});
+
+describe('pan in the sound bank', () => {
+  it('gives an off-centre sound a channel of its own, reused for the same place', async () => {
+    const { synth, calls } = fakeSynth();
+    const e = new SoundfontEngine({ url: '/bank.sf3', processorUrl: '/p.js', fetch: okFetch(), createSynth: async () => synth });
+    await e.attach(ctx, node);
+    const centre = e.instrument('choir');
+    expect(e.instrument('choir', 0.05)).toBe(centre);
+    const left = e.instrument('choir', -0.5)!;
+    expect(left).not.toBe(centre);
+    expect(e.instrument('choir', -0.52)).toBe(left);
+    expect(e.instrument('choir', 0.5)).not.toBe(left);
+    expect(calls.filter((c) => /^cc:\d+:10:/.test(c)).length).toBeGreaterThanOrEqual(2);
+    expect(panController(-1)).toBe(1);
+    expect(panController(0)).toBe(64);
+    expect(panController(1)).toBe(127);
   });
 });

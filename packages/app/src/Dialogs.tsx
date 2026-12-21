@@ -398,6 +398,40 @@ function SetupDialog({ model }: { model: AppModel }) {
   );
 }
 
+function MixerDialog({ model }: { model: AppModel }) {
+  const close = () => model.openDialog(null);
+  const parts = model.doc.score.parts;
+  const side = (v: number) => (v === 0 ? 'centre' : `${Math.round(Math.abs(v) * 100)}% ${v < 0 ? 'left' : 'right'}`);
+  return (
+    <Modal title="Mixer" onClose={close} onOk={close} okLabel="Done">
+      <table className="mixer" data-testid="mixer">
+        <thead><tr><th>Part</th><th>Volume</th><th>Left / right</th><th><span className="muted">Mute · Solo</span></th></tr></thead>
+        <tbody>
+          {parts.map((p) => {
+            const volume = model.partVolume[p.id] ?? 1;
+            const pan = model.partPan[p.id] ?? 0;
+            return (
+              <tr key={p.id}>
+                <td>{p.name}</td>
+                <td><input type="range" min={0} max={150} step={5} aria-label={`${p.name} volume`} data-testid={`mix-volume-${p.id}`} value={Math.round(volume * 100)} onChange={(e) => model.setPartVolume(p.id, Number(e.target.value) / 100)} /> <span className="muted">{Math.round(volume * 100)}%</span></td>
+                <td><input type="range" min={-100} max={100} step={25} aria-label={`${p.name} left or right`} data-testid={`mix-pan-${p.id}`} value={Math.round(pan * 100)} onChange={(e) => model.setPartPan(p.id, Number(e.target.value) / 100)} /> <span className="muted">{side(pan)}</span></td>
+                <td>
+                  <button className={`btn small${model.muted.has(p.id) ? ' primary' : ''}`} aria-pressed={model.muted.has(p.id)} aria-label={`Mute ${p.name}`} onClick={() => model.toggleMute(p.id)}>M</button>{' '}
+                  <button className={`btn small${model.soloed.has(p.id) ? ' primary' : ''}`} aria-pressed={model.soloed.has(p.id)} aria-label={`Solo ${p.name}`} onClick={() => model.toggleSolo(p.id)}>S</button>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <label>Room sound <input type="range" min={0} max={50} step={2} data-testid="mix-reverb" value={Math.round(model.reverb * 100)} onChange={(e) => model.setReverb(Number(e.target.value) / 100)} /> <span className="muted">{Math.round(model.reverb * 200)}%</span></label>
+      <label className="check"><input type="checkbox" data-testid="mix-metronome" checked={model.metronomeOn} onChange={(e) => model.setMetronome(e.target.checked)} /> Metronome while playing</label>
+      <label className="check"><input type="checkbox" data-testid="mix-countin" checked={model.countInOn} onChange={(e) => model.setCountIn(e.target.checked)} /> Count one bar in before playing</label>
+      <p className="muted">Volume and position apply from the next note; room sound from the next time you press play.</p>
+    </Modal>
+  );
+}
+
 function ImportDialog({ model }: { model: AppModel }) {
   const r = model.importReport;
   const close = () => model.openDialog(null);
@@ -545,6 +579,7 @@ export function Dialogs({ model }: { model: AppModel }) {
   if (model.dialog === 'arranged') return <ArrangedDialog model={model} />;
   if (model.dialog === 'listening') return <ListeningDialog model={model} />;
   if (model.dialog === 'print') return <PrintDialog model={model} />;
+  if (model.dialog === 'mixer') return <MixerDialog model={model} />;
   if (model.dialog === 'model') return <ModelDialog model={model} />;
   if (model.dialog === 'checks') return <ChecksDialog model={model} />;
   if (model.dialog === 'new') return <NewDialog model={model} />;

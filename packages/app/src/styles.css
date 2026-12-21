@@ -356,3 +356,9 @@ header.compact .title { display: none; }
 .arrange-line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .arrange-report li { margin: 4px 0; }
 .modal [hidden] { display: none !important; }
+
+.mixer { border-collapse: collapse; width: 100%; }
+.mixer th { text-align: left; font-size: 0.8rem; font-weight: 600; }
+.mixer td, .mixer th { padding: 3px 8px 3px 0; white-space: nowrap; }
+.mixer input[type='range'] { width: 110px; vertical-align: middle; }
+.modal:has(.mixer) { width: min(720px, 96vw); max-height: 90vh; overflow: auto; }

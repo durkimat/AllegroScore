@@ -4,6 +4,9 @@ import type { Playback, PlaybackNote } from './playback';
 import type { SampleLibrary } from './sampler';
 import type { SoundfontEngine } from './soundfont';
 
+/** The room sound the player adds unless told otherwise. */
+export const DEFAULT_REVERB = 0.16;
+
 export type PlayerState = 'stopped' | 'playing' | 'paused';
 
 export interface PlayerOptions {
@@ -41,6 +44,9 @@ export class Player {
   #ctx: AudioContext | undefined;
   #master: ReturnType<typeof createMaster> | undefined;
   #instruments = new Map<string, Instrument>();
+  /** Stereo placement for the voices that are not from the sound bank, one per pan position, rebuilt with each output. */
+  #panners = new Map<number, StereoPannerNode>();
+  #reverb = DEFAULT_REVERB;
   #playback: Playback | undefined;
   #region = { start: 0, end: 0 };
   #loop = false;
@@ -127,7 +133,8 @@ export class Player {
   #startFrom(pos: number): void {
     const ctx = this.#ctx!;
     this.#teardownVoices();
-    this.#master = createMaster(ctx);
+    this.#master = createMaster(ctx, { reverb: this.#reverb });
+    this.#panners.clear();
     this.#master.output.connect(ctx.destination);
     if (this.#soundfont) void this.#soundfont.attach(ctx, this.#master.input);
     this.#anchorPos = pos;
@@ -152,10 +159,29 @@ export class Player {
     this.#soundfont = engine;
   }
 
-  #instrument(sound: string): Instrument {
+  /** How much room sound is added: 0 (dry) to 0.5. Takes effect from the next time playback starts. */
+  set reverb(amount: number) {
+    this.#reverb = Math.max(0, Math.min(0.5, amount));
+  }
+
+  /** The node a voice plays into for its pan position. */
+  #outlet(pan: number): AudioNode {
+    const input = this.#master!.input;
+    if (!pan) return input;
+    let node = this.#panners.get(pan);
+    if (!node) {
+      node = this.#ctx!.createStereoPanner();
+      node.pan.value = Math.max(-1, Math.min(1, pan));
+      node.connect(input);
+      this.#panners.set(pan, node);
+    }
+    return node;
+  }
+
+  #instrument(sound: string, pan: number): Instrument {
     const sampled = this.#library?.instrument(sound);
     if (sampled) return sampled;
-    const banked = this.#soundfont?.instrument(sound);
+    const banked = this.#soundfont?.instrument(sound, pan);
     if (banked) return banked;
     let i = this.#instruments.get(sound);
     if (!i) this.#instruments.set(sound, (i = createInstrument(sound)));
@@ -190,7 +216,7 @@ export class Player {
       this.#next++;
       if (when + (n.endSec - n.startSec) < ctx.currentTime) continue; // already over (we were late)
       const end = when + (n.endSec - n.startSec);
-      this.#instrument(n.sound).play(ctx, this.#master!.input, { midi: n.midi, velocity: n.velocity, start: Math.max(when, ctx.currentTime), end });
+      this.#instrument(n.sound, n.pan ?? 0).play(ctx, this.#outlet(n.pan ?? 0), { midi: n.midi, velocity: n.velocity, start: Math.max(when, ctx.currentTime), end });
       this.voicesStarted++;
       this.startedMidi.push(n.midi);
       if (this.startedMidi.length > 400) this.startedMidi.splice(0, 200);

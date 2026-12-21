@@ -14,6 +14,8 @@ export interface PlaybackNote {
   endSec: number;
   /** 1-127. */
   velocity: number;
+  /** Where it sits between the speakers: -1 left, 0 centre (also when absent), 1 right. */
+  pan?: number;
   /** Position in the unrolled (as played) timeline, in ticks of 960 per quarter. */
   startTick: number;
   endTick: number;

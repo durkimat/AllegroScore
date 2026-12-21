@@ -1,6 +1,6 @@
 import { AssistantLink, DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, SOURCE_BAR_LIMIT, askProf, claudePrompt, gloriaDemoProvider, newLinkCode, prepareOption } from '@allegroscore/ai';
 import type { Ambition, DecisionInfo, HistoryTurn, LinkRequest, ProposeReply, Quality, SelectionInfo, SourceInfo } from '@allegroscore/ai';
-import { Player, SampleLibrary, SoundfontEngine, buildPlayback, exportMidi } from '@allegroscore/audio';
+import { Player, DEFAULT_REVERB, addMetronome, renderAudio, encodeWav, SampleLibrary, SoundfontEngine, buildPlayback, exportMidi } from '@allegroscore/audio';
 import soundfontProcessorUrl from 'spessasynth_lib/dist/spessasynth_processor.min.js?url';
 import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
@@ -25,7 +25,7 @@ export type Level = 'learn' | 'compose';
 export type AuditionScope = 'single' | 'selected' | 'all';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
-export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | 'chords' | null;
+export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | 'chords' | 'mixer' | null;
 
 export const PAPER_MM = { A4: [210, 297], A3: [297, 420], Letter: [215.9, 279.4] } as const;
 export interface PrintSettings {
@@ -127,8 +127,9 @@ export class AppModel {
   ruleSettings: RuleSettings = DEFAULT_RULE_SETTINGS;
   /** Sampled instruments (downloaded the first time a sound that has a pack is played); the built-in synthesiser plays until then. */
   readonly samples = new SampleLibrary();
+  static readonly BANK_URL = `${import.meta.env.BASE_URL}packs/musescore-general/MuseScore_General.sf3`;
   /** A General MIDI sound bank (MuseScore General, fetched when the app is built) for the choir, strings, winds and other sounds that have no pack of their own. Used with the same switch as the samples. */
-  readonly soundfont = new SoundfontEngine({ url: `${import.meta.env.BASE_URL}packs/musescore-general/MuseScore_General.sf3`, processorUrl: soundfontProcessorUrl });
+  readonly soundfont = new SoundfontEngine({ url: AppModel.BANK_URL, processorUrl: soundfontProcessorUrl });
   /** False when this build has no sound bank (it was not fetched), so the Setup dialog does not offer what is not there. */
   soundfontAvailable = false;
   /** Use sampled sounds where a pack exists. Kept in this browser; off by default on small screens to save mobile data. */
@@ -504,7 +505,10 @@ export class AppModel {
     }
     // Start downloading sampled sounds for what this score uses; until they are ready the built-in synthesiser plays.
     if (this.useSamples) void this.samples.load([...new Set(pb.notes.map((n) => n.sound))]);
-    this.player.load(pb, undefined, from === 'selection' && this.player.loop);
+    const looped = from === 'selection' && this.player.loop;
+    this.player.reverb = this.reverb;
+    // a count-in makes no sense before a loop: it would come round with it
+    this.player.load(addMetronome(score, pb, { clicks: this.metronomeOn, countIn: this.countInOn && !looped }), undefined, looped);
     try {
       await this.player.play();
     } catch (e) {
@@ -522,6 +526,67 @@ export class AppModel {
   }
   /** Per-part volume (1 = as written), set from the part popover on the score. */
   partVolume: Record<string, number> = {};
+  /** Per-part place between the speakers, -1 (left) to 1 (right); parts not listed are in the middle. */
+  partPan: Record<string, number> = {};
+  /** Metronome clicks while playing, a bar of clicks before starting, and how much room sound is added. Kept in this browser. */
+  metronomeOn = ((): boolean => { try { return localStorage.getItem('allegroscore:metronome') === 'on'; } catch { return false; } })();
+  countInOn = ((): boolean => { try { return localStorage.getItem('allegroscore:countin') === 'on'; } catch { return false; } })();
+  reverb: number = ((): number => { try { const v = localStorage.getItem('allegroscore:reverb'); return v !== null && Number.isFinite(Number(v)) ? Math.max(0, Math.min(0.5, Number(v))) : DEFAULT_REVERB; } catch { return DEFAULT_REVERB; } })();
+  #remember(key: string, value: string): void {
+    try { localStorage.setItem(`allegroscore:${key}`, value); } catch { /* the choice just is not remembered */ }
+  }
+  setPartPan(partId: string, pan: number): void {
+    this.partPan = { ...this.partPan, [partId]: Math.max(-1, Math.min(1, pan)) };
+    if (this.loopEdit) this.#refreshLoop();
+    this.#bump();
+  }
+  setMetronome(on: boolean): void {
+    this.metronomeOn = on;
+    this.#remember('metronome', on ? 'on' : 'off');
+    if (this.loopEdit) this.#refreshLoop();
+    this.#bump();
+  }
+  setCountIn(on: boolean): void {
+    this.countInOn = on;
+    this.#remember('countin', on ? 'on' : 'off');
+    this.#bump();
+  }
+  setReverb(amount: number): void {
+    this.reverb = Math.max(0, Math.min(0.5, amount));
+    this.player.reverb = this.reverb;
+    this.#remember('reverb', String(this.reverb));
+    this.#bump();
+  }
+
+  /** Renders the whole score, with the mix as set (and no metronome), to a WAV file. */
+  async exportAudio(): Promise<void> {
+    try {
+      const pb = this.#build(this.doc.score, { tempoScale: this.tempoScale, parts: this.audibleParts });
+      if (pb.notes.length === 0) {
+        this.#flash('There is nothing to export yet.');
+        this.#bump();
+        return;
+      }
+      this.#flash('Making the audio file…');
+      this.#bump();
+      let bank: ArrayBuffer | undefined;
+      if (this.useSamples) {
+        await this.samples.load([...new Set(pb.notes.map((n) => n.sound))]);
+        if (this.soundfontAvailable) {
+          const res = await fetch(AppModel.BANK_URL);
+          if (!res.ok) throw new Error(`the sound bank could not be downloaded (${res.status})`);
+          bank = await res.arrayBuffer();
+        }
+      }
+      const audio = await renderAudio(pb, { bank, library: this.useSamples ? this.samples : undefined, reverb: this.reverb });
+      const data = encodeWav([audio.getChannelData(0), audio.getChannelData(1)], audio.sampleRate);
+      this.#download(`${this.fileStem}.wav`, data.slice(), 'audio/wav');
+      this.#flash(`Saved ${this.fileStem}.wav`);
+    } catch (e) {
+      this.#flash(`Could not make the audio file: ${(e as Error).message}`);
+    }
+    this.#bump();
+  }
   /** The part popover that is open (the click position is in window coordinates). */
   partMenu: { partId: string; x: number; y: number } | null = null;
   /** When a popover or menu was last closed by a click or Esc, so the same click or key does not also act on the score underneath. */
@@ -551,8 +616,16 @@ export class AppModel {
   #build(score: Score, options: Parameters<typeof buildPlayback>[1]): ReturnType<typeof buildPlayback> {
     const pb = buildPlayback(score, options);
     const gains = this.partVolume;
-    if (Object.keys(gains).length === 0) return pb;
-    return { ...pb, notes: pb.notes.map((n) => (gains[n.partId] !== undefined && gains[n.partId] !== 1 ? { ...n, velocity: Math.max(1, Math.min(127, Math.round(n.velocity * gains[n.partId]!))) } : n)) };
+    const pans = this.partPan;
+    if (Object.keys(gains).length === 0 && Object.keys(pans).length === 0) return pb;
+    return {
+      ...pb,
+      notes: pb.notes.map((n) => {
+        const gain = gains[n.partId] ?? 1;
+        const pan = pans[n.partId] ?? 0;
+        return { ...n, ...(gain !== 1 ? { velocity: Math.max(1, Math.min(127, Math.round(n.velocity * gain))) } : {}), ...(pan ? { pan } : {}) };
+      }),
+    };
   }
   /* ---------- problems: the rules engine run on the composer's own music (no AI) ---------- */
 
@@ -956,7 +1029,7 @@ export class AppModel {
   #loopWas = false;
   #loopPlayback() {
     const l = this.loopEdit!;
-    return this.#build(this.doc.score, { fromBar: l.fromBar, toBar: l.toBar, tempoScale: this.tempoScale, parts: this.audibleParts });
+    return addMetronome(this.doc.score, this.#build(this.doc.score, { fromBar: l.fromBar, toBar: l.toBar, tempoScale: this.tempoScale, parts: this.audibleParts }), { clicks: this.metronomeOn });
   }
   #refreshLoop(): void {
     try {

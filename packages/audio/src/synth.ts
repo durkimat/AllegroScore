@@ -243,6 +243,14 @@ function drumHit(ctx: BaseAudioContext, out: AudioNode, p: VoiceParams): void {
 }
 
 /** Creates the voice for a sound key (see `SOUNDS` in core). Unknown keys play as piano. */
+function metronomeClick(ctx: BaseAudioContext, out: AudioNode, p: VoiceParams): void {
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(amp(p.velocity) * 1.6, p.start);
+  g.gain.exponentialRampToValueAtTime(0.0001, p.start + 0.04);
+  g.connect(out);
+  osc(ctx, 'square', freq(p.midi), 0, p.start, p.start + 0.045).connect(g);
+}
+
 /** Which built-in voice stands in for each sound that has none of its own (the sound bank has the real ones). */
 const STAND_IN: Partial<Record<string, string>> = {
   'electric-piano': 'piano', harpsichord: 'guitar', celesta: 'piano', accordion: 'organ', 'tremolo-strings': 'strings', 'pizzicato-strings': 'guitar', harp: 'guitar',
@@ -252,6 +260,7 @@ const STAND_IN: Partial<Record<string, string>> = {
 };
 
 export function createInstrument(sound: string): Instrument {
+  if (sound === 'click') return { play: metronomeClick };
   const voice = STAND_IN[sound] ?? sound;
   switch (voice) {
     case 'organ':

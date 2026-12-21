@@ -44,6 +44,11 @@ export interface SoundfontOptions {
  */
 export const MELODIC_CHANNELS: readonly number[] = Array.from({ length: 64 }, (_, i) => i).filter((c) => c % 16 !== 9);
 
+/** Pan positions are rounded to quarters, so that each sound needs only a few channels. */
+export const panStep = (pan: number): number => Math.round(Math.max(-1, Math.min(1, pan)) * 4) / 4;
+/** MIDI controller 10 value for a pan position. */
+export const panController = (pan: number): number => Math.round(64 + panStep(pan) * 63);
+
 /** The channel and General MIDI program (0-based) used for a sound key, or undefined if there is no such sound. */
 export function soundSlot(sound: string): { channel: number; program: number } | undefined {
   if (sound === 'drums') return { channel: 9, program: 0 }; // General MIDI keeps channel 10 for the drum kit
@@ -79,6 +84,10 @@ export class SoundfontEngine {
   /** The synthesiser's own permanent output; only its last link, to the player's current bus, changes. */
   #bus: GainNode | undefined;
   #instruments = new Map<string, SoundfontInstrument>();
+  /** Extra channels for sounds placed off centre, keyed `sound@pan`. */
+  #panned = new Map<string, SoundfontInstrument>();
+  #nextChannel = 0;
+  #channels = 16;
   readonly #opts: SoundfontOptions;
 
   constructor(options: SoundfontOptions) {
@@ -148,6 +157,9 @@ export class SoundfontEngine {
       await synth.soundBankManager.addSoundBank(bank, 'main');
       const needed = Math.max(...SOUNDS.map((s) => soundSlot(s.key)?.channel ?? 0)) + 1;
       for (let c = 16; c < needed; c += 16) for (let k = 0; k < 16; k++) synth.addNewChannel?.();
+      this.#nextChannel = needed;
+      this.#channels = Math.max(16, Math.ceil(needed / 16) * 16);
+      this.#panned.clear();
       for (const s of SOUNDS) {
         const slot = soundSlot(s.key);
         if (!slot) continue;
@@ -198,10 +210,35 @@ export class SoundfontEngine {
     return all.buffer;
   }
 
-  /** The instrument for a sound once the bank is ready, otherwise undefined (the caller falls back). */
-  instrument(sound: string): Instrument | undefined {
-    return this.status === 'ready' ? this.#instruments.get(sound) : undefined;
+  /** The instrument for a sound once the bank is ready, otherwise undefined (the caller falls back). Off-centre pan gets a channel of its own. */
+  instrument(sound: string, pan = 0): Instrument | undefined {
+    if (this.status !== 'ready') return undefined;
+    const centre = this.#instruments.get(sound);
+    const where = panStep(pan);
+    const synth = this.#synth;
+    if (!centre || where === 0 || !synth) return centre;
+    const key = `${sound}@${where}`;
+    let found = this.#panned.get(key);
+    if (!found) {
+      while (this.#nextChannel % 16 === 9) this.#nextChannel++;
+      const channel = this.#nextChannel++;
+      while (channel >= this.#channels) {
+        for (let k = 0; k < 16; k++) synth.addNewChannel?.();
+        this.#channels += 16;
+      }
+      const slot = soundSlot(sound)!;
+      // the drum kit's channel is special (percussion only on channel 9 of each group), so a panned kit stays in the centre
+      if (sound === 'drums') return centre;
+      synth.programChange(channel, slot.program);
+      synth.controllerChange(channel, 7, 100);
+      synth.controllerChange(channel, 10, panController(where));
+      synth.controllerChange(channel, 91, 0);
+      synth.controllerChange(channel, 93, 0);
+      this.#panned.set(key, (found = new SoundfontInstrument(synth, channel)));
+    }
+    return found;
   }
+
 
   /** Silences everything now (Stop, seek, edit-restart). */
   stopAll(): void {
