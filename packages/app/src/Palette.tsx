@@ -106,6 +106,15 @@ export function Palette({ model }: { model: AppModel }) {
       {btn('cross-staff', 'Show this note on the other staff (piano), or put it back', sel?.crossStaff !== undefined, () => model.crossStaff(), text('⇅'), !hasNote || !model.canCrossStaff)}
       {grp('Articulation')}
       {ARTICULATION_BUTTONS.map(([a, glyph, label]) => btn(`art-${a}`, label, sel?.articulations?.includes(a) ?? false, () => model.articulate(a), text(glyph), !hasNote))}
+      {grp('Lines and layout')}
+      {btn('8va', 'Octave up line (8va) over the note or range', sel?.ottava === '8va', () => model.ottava('8va'), text('8va', true), !hasNote)}
+      {btn('8vb', 'Octave down line (8vb) over the note or range', sel?.ottava === '8vb', () => model.ottava('8vb'), text('8vb', true), !hasNote)}
+      {btn('gliss', 'Glissando to the next note', Boolean(sel?.gliss), () => model.glissando(), text('gl.', true), !hasNote)}
+      {btn('cue', 'Cue note (small, not played)', Boolean(sel?.cue), () => model.cueNote(), text('cue'), !hasNote)}
+      {btn('stem-up', 'Stem up', sel?.stem === 'up', () => model.stem(sel?.stem === 'up' ? null : 'up'), text('↑|'), !hasNote)}
+      {btn('stem-down', 'Stem down', sel?.stem === 'down', () => model.stem(sel?.stem === 'down' ? null : 'down'), text('|↓'), !hasNote)}
+      {btn('beam-break', 'Break the beam before this note', sel?.beam === 'break', () => model.beam(sel?.beam === 'break' ? null : 'break'), text('⊣⊢'), !hasNote)}
+      {btn('beam-none', 'No beam on this note', sel?.beam === 'none', () => model.beam(sel?.beam === 'none' ? null : 'none'), text('♪'), !hasNote)}
       {grp('Text and pedal')}
       {btn('text', 'Text above the note', Boolean(sel?.text), () => model.openDialog('text'), text('Txt'), !hasNote)}
       {btn('ped', 'Pedal down', sel?.pedal === 'start', () => model.pedal('start'), text('Ped'), !hasNote)}

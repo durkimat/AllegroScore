@@ -42,6 +42,7 @@ interface PendingDirection {
   hairpin?: Hairpin | undefined;
   text?: string;
   pedal?: 'start' | 'stop' | 'change';
+  ottava?: '8va' | '8vb';
 }
 
 export interface ImportResult {
@@ -176,6 +177,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
       staves: Array.from({ length: staffCount }, (_, i) => ({ id: `${partId}.${i}`, clef: clefs.get(i) ?? 'treble' })),
     });
 
+    const lastOnStaff = new Map<number, ScoreEvent>();
     // Voice number mapping per staff (see xmlVoiceNumber): use convention if the file follows it, else rank.
     const voiceMap = buildVoiceMap(xmlMeasures);
 
@@ -287,6 +289,15 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
                 const t = item.attrs.type;
                 pend.hairpin = t === 'crescendo' ? 'cresc' : t === 'diminuendo' ? 'dim' : t === 'stop' ? 'stop' : undefined;
                 understood = understood || pend.hairpin !== undefined;
+              } else if (item.name === 'octave-shift') {
+                const t = item.attrs.type;
+                if (t === 'stop') {
+                  // the line ends after the last note read on this staff
+                  const last = lastOnStaff.get(Number(childText(el, 'staff') ?? 1) - 1);
+                  if (last) last.ottavaStop = true;
+                } else if ((t === 'down' || t === 'up') && (item.attrs.size ?? '8') === '8') pend.ottava = t === 'down' ? '8va' : '8vb';
+                else warnOnce('ignored-element', 'Only one-octave lines (8va, 8vb) are imported', partId, measureNo);
+                understood = true;
               } else if (item.name === 'segno' || item.name === 'coda') {
                 understood = true;
               } else if (item.name === 'metronome') {
@@ -308,7 +319,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
               }
             }
           }
-          if (pend.dynamic || pend.hairpin || pend.text || pend.pedal) pending.push(pend);
+          if (pend.dynamic || pend.hairpin || pend.text || pend.pedal || pend.ottava) pending.push(pend);
           if (!understood && el.children.every((c) => c.name !== 'direction-type')) warnOnce('ignored-element', 'Direction without a known type is not imported', partId, measureNo);
           continue;
         }
@@ -329,7 +340,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
             for (const n of c.children) {
               if (n.name === 'slur') {
                 if (Number(n.attrs.number ?? 1) > 2) warnOnce('simplified', 'Slurs nested more than two deep are simplified to two levels', partId, measureNo);
-              } else if (!['tied', 'tuplet', 'fermata', 'articulations', 'ornaments', 'arpeggiate'].includes(n.name)) {
+              } else if (!['tied', 'tuplet', 'fermata', 'articulations', 'ornaments', 'arpeggiate', 'glissando', 'slide'].includes(n.name)) {
                 warnOnce('ignored-element', `Notation <${n.name}> (articulations, ornaments, ...) is not imported yet`, partId, measureNo);
               }
             }
@@ -437,6 +448,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           event.lyrics[verse] = l;
         }
         if (tuplet) event.tuplet = tuplet;
+        if (pitch && (child(el, 'cue') || child(el, 'type')?.attrs.size === 'cue')) event.cue = true;
         if (graceEl) event.grace = graceEl.attrs.slash === 'yes' ? 'acciaccatura' : 'appoggiatura';
         // (articulations are collected below, then put in canonical order)
         const notations = child(el, 'notations');
@@ -467,6 +479,8 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
               if (mapped) event.ornament = mapped;
               else if (o.name !== 'accidental-mark') warnOnce('ignored-element', `Ornament <${o.name}> is not imported yet`, partId, measureNo);
             }
+          } else if ((n.name === 'glissando' || n.name === 'slide') && n.attrs.type === 'start') {
+            event.gliss = true;
           } else if (n.name === 'arpeggiate') {
             if (!event.ornament) event.ornament = 'arpeggio';
           } else if (n.name === 'fermata') {
@@ -492,6 +506,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
           if (p.staff !== staff || (p.voice !== undefined && p.voice !== xmlVoice)) continue;
           if (p.dynamic) event.dynamic = p.dynamic;
           if (p.hairpin) event.hairpin = p.hairpin;
+          if (p.ottava) event.ottava = p.ottava;
           if (p.text) event.text = p.text;
           if (p.pedal) event.pedal = p.pedal;
           pending.splice(i, 1);
@@ -499,6 +514,7 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
         (target.voices[key] ??= []).push(event);
         cursor += ticks;
         filled.set(key, cursor);
+        lastOnStaff.set(staff, event);
         lastByVoice.set(key, event);
       }
     });
@@ -547,6 +563,8 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
     if (mix === undefined) warnings.push({ code: 'mix-dropped', message: 'The saved mixer settings were damaged and could not be restored' });
     else if (Object.keys(mix).length > 0) score.mix = mix;
   }
+  const layoutField = childrenNamed(child(child(root, 'identification') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous-field').find((f) => f.attrs.name === 'allegroscore-layout');
+  if (layoutField) applyLayout(layoutField.text, score, warnings);
   return { score, warnings };
 }
 
@@ -584,6 +602,23 @@ function readMix(text: string, partIds: Set<string>): Record<string, PartMix> | 
     if (m) out[id] = m;
   }
   return out;
+}
+
+/** Puts the chosen stem and beam settings back on their notes. */
+function applyLayout(text: string, score: Score, warnings: ImportWarning[]): void {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    warnings.push({ code: 'layout-dropped', message: 'The saved stem and beam settings were damaged and could not be restored' });
+    return;
+  }
+  const chosen = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, { stem?: unknown; beam?: unknown }>;
+  for (const m of score.measures) for (const events of Object.values(m.voices)) for (const e of events) {
+    const c = Object.prototype.hasOwnProperty.call(chosen, e.id) ? chosen[e.id] : undefined;
+    if (c?.stem === 'up' || c?.stem === 'down') e.stem = c.stem;
+    if (c?.beam === 'break' || c?.beam === 'none') e.beam = c.beam;
+  }
 }
 
 function readPitch(el: El, part: string, measure: number): Pitch {

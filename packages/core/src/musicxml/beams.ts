@@ -14,7 +14,7 @@ const WORD = { begin: 'begin', continue: 'continue', end: 'end', forward: 'forwa
 /** Ticks in one beat of a bar: a quarter for x/4, a dotted quarter for compound metres (6/8, 9/8, 12/8), else one beat-type unit. */
 export const beamBeatTicks = (time: { beats: number; beatType: number }): number => (time.beatType === 8 && time.beats % 3 === 0 && time.beats >= 6 ? 1440 : 3840 / time.beatType);
 
-const beamable = (e: ScoreEvent): boolean => e.pitches.length > 0 && !e.grace && !e.tuplet && LEVEL[e.duration.base] !== undefined;
+const beamable = (e: ScoreEvent): boolean => e.pitches.length > 0 && !e.grace && e.beam !== 'none' && !e.tuplet && LEVEL[e.duration.base] !== undefined;
 const hasSyllable = (e: ScoreEvent): boolean => Object.keys(e.lyrics).length > 0;
 
 /** For each event of one voice in one bar, the `<beam>` elements to write on its (first) note ('' for none). */
@@ -31,7 +31,7 @@ export function beamPlan(events: ScoreEvent[], beat: number): string[] {
     if (!beamable(e)) { close(); return; }
     const thisBeat = Math.floor(start / beat);
     // a new beat, or a note that starts a new syllable, starts a new group
-    if (current.length > 0 && (thisBeat !== groupBeat || hasSyllable(e))) close();
+    if (current.length > 0 && (thisBeat !== groupBeat || hasSyllable(e) || e.beam === 'break')) close();
     if (current.length === 0) groupBeat = thisBeat;
     current.push(i);
   });

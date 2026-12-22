@@ -2,7 +2,7 @@ import { beamBeatTicks, beamPlan } from './beams';
 import { multiRestRuns } from '../parts';
 import { TICKS_PER_QUARTER } from '../duration';
 import type { Duration } from '../duration';
-import { JUMP_WORDS, clefAt, eventTicks, keyAt, measureLength, parseVoiceKey, findPart, staffKey, timeAt } from '../model';
+import { JUMP_WORDS, clefAt, voiceKey, eventTicks, keyAt, measureLength, parseVoiceKey, findPart, staffKey, timeAt } from '../model';
 import { soundInfo } from '../sounds';
 import { DRUMS, isDrumPart } from '../drums';
 import { toMidi } from '../pitch';
@@ -68,6 +68,9 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
   if (options.extended && score.style) fields.push(`<miscellaneous-field name="allegroscore-style">${escapeXml(score.style)}</miscellaneous-field>`);
   // Passages (notes and decision log) are kept in the file as JSON so they travel with the score.
   if (options.extended && score.passages && score.passages.length > 0) fields.push(`<miscellaneous-field name="allegroscore-passages">${escapeXml(JSON.stringify(score.passages))}</miscellaneous-field>`);
+  // Stem and beam choices, by note: other programs read the <stem> and <beam> elements; this is how we know which ones were chosen.
+  const chosen = Object.fromEntries(score.measures.flatMap((m) => Object.values(m.voices).flat()).filter((e) => e.stem || e.beam).map((e) => [e.id, { ...(e.stem ? { stem: e.stem } : {}), ...(e.beam ? { beam: e.beam } : {}) }]));
+  if (options.extended && Object.keys(chosen).length > 0) fields.push(`<miscellaneous-field name="allegroscore-layout">${escapeXml(JSON.stringify(chosen))}</miscellaneous-field>`);
   // The mixer: volume and left/right of each part.
   if (options.extended && score.mix) fields.push(`<miscellaneous-field name="allegroscore-mix">${escapeXml(JSON.stringify(score.mix))}</miscellaneous-field>`);
   // Difficulty grades of the parts (1 to 8), by part id.
@@ -177,7 +180,7 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
           return;
         }
         const beams = beamPlan(v.events, beamBeatTicks(timeAt(score, mi)));
-        v.events.forEach((e, k) => out.push(...writeEvent(writtenEvent(e, part), voiceNo, staffTag, beams[k]!, isDrumPart(part) ? part.id : undefined)));
+        v.events.forEach((e, k) => out.push(...writeEvent(writtenEvent(e, part), voiceNo, staffTag, beams[k]!, isDrumPart(part) ? part.id : undefined, glissInto(score, measure, v.ref, k))));
       });
       // "To Coda", "Fine" and the jump stand at the end of the bar, after the notes
       if (part === score.parts[0]) {
@@ -214,16 +217,26 @@ function writeDirections(e: ScoreEvent, voiceNo: number, staffTag: string): stri
   return out;
 }
 
-function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = '', drum?: string): string[] {
-  // A cross-staff note stays in its own staff's voice but is drawn on the other staff; dynamics and the like stay with the home staff.
-  const noteTag = e.crossStaff !== undefined && staffTag ? `<staff>${e.crossStaff + 1}</staff>` : staffTag;
-  return [...writeDirections(e, voiceNo, staffTag), ...writeNotes(e, voiceNo, noteTag, beamXml, drum)];
+/** Whether the note before this one in its voice starts a glissando, so this one ends it. */
+function glissInto(score: Score, measure: Score['measures'][number], ref: ReturnType<typeof parseVoiceKey>, index: number): boolean {
+  const key = voiceKey(ref);
+  if (index > 0) return Boolean(measure.voices[key]![index - 1]!.gliss);
+  const at = score.measures.indexOf(measure);
+  return at > 0 && Boolean(score.measures[at - 1]!.voices[key]?.at(-1)?.gliss);
 }
 
-function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = '', drum?: string): string[] {
+function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = '', drum?: string, glissStop = false): string[] {
+  // A cross-staff note stays in its own staff's voice but is drawn on the other staff; dynamics and the like stay with the home staff.
+  const noteTag = e.crossStaff !== undefined && staffTag ? `<staff>${e.crossStaff + 1}</staff>` : staffTag;
+  const octave = (type: string) => `<direction placement="${type === 'up' ? 'below' : 'above'}"><direction-type><octave-shift type="${type}" size="8"/></direction-type><voice>${voiceNo}</voice>${staffTag}</direction>`;
+  // MusicXML: "down" means the notes are written lower than they sound (8va)
+  return [...writeDirections(e, voiceNo, staffTag), ...(e.ottava ? [octave(e.ottava === '8va' ? 'down' : 'up')] : []), ...writeNotes(e, voiceNo, noteTag, beamXml, drum, glissStop), ...(e.ottavaStop ? [octave('stop')] : [])];
+}
+
+function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = '', drum?: string, glissStop = false): string[] {
   const common = () => (e.grace ? '' : `<duration>${eventTicks(e)}</duration>`);
   const timeMod = e.tuplet ? `<time-modification><actual-notes>${e.tuplet.actual}</actual-notes><normal-notes>${e.tuplet.normal}</normal-notes></time-modification>` : '';
-  const typeAndDots = `<type>${TYPE[e.duration.base]}</type>${'<dot/>'.repeat(e.duration.dots)}${timeMod}`;
+  const typeAndDots = `<type${e.cue ? ' size="cue"' : ''}>${TYPE[e.duration.base]}</type>${'<dot/>'.repeat(e.duration.dots)}${timeMod}${e.stem ? `<stem>${e.stem}</stem>` : ''}`;
   const graceTag = e.grace ? `<grace${e.grace === 'acciaccatura' ? ' slash="yes"' : ''}/>` : '';
   const tupletMarks = `${e.tupletStop ? '<tuplet type="stop" number="1"/>' : ''}${e.tupletStart ? '<tuplet type="start" number="1" bracket="yes"/>' : ''}`;
   if (e.pitches.length === 0) {
@@ -243,7 +256,7 @@ function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = 
     const arpeggioXml = orn === 'arpeggio' && e.pitches.length > 1 ? '<arpeggiate/>' : '';
     const artXml = arts.filter((a) => a !== 'fermata').map((a) => `<${a === 'marcato' ? 'strong-accent' : a === 'breath' ? 'breath-mark' : a}/>`).join('');
     const articulationXml = `${artXml ? `<articulations>${artXml}</articulations>` : ''}${ornamentXml}${arts.includes('fermata') ? '<fermata/>' : ''}${arpeggioXml}`;
-    const marks = [articulationXml, e.tieToNext ? '<tied type="start"/>' : '', i === 0 && e.slurStop ? '<slur type="stop" number="1"/>' : '', i === 0 && e.slur2Stop ? '<slur type="stop" number="2"/>' : '', i === 0 && e.slur2Start ? '<slur type="start" number="2"/>' : '', i === 0 && e.slurStart ? '<slur type="start" number="1"/>' : '', i === 0 ? tupletMarks : ''].join('');
+    const marks = [articulationXml, e.tieToNext ? '<tied type="start"/>' : '', i === 0 && e.slurStop ? '<slur type="stop" number="1"/>' : '', i === 0 && e.slur2Stop ? '<slur type="stop" number="2"/>' : '', i === 0 && e.slur2Start ? '<slur type="start" number="2"/>' : '', i === 0 && e.slurStart ? '<slur type="start" number="1"/>' : '', i === 0 ? tupletMarks : '', i === 0 && glissStop ? '<glissando type="stop" number="1"/>' : '', i === 0 && e.gliss ? '<glissando type="start" number="1" line-type="solid"/>' : ''].join('');
     const notations = marks ? `<notations>${marks}</notations>` : '';
     const lyrics =
       i === 0

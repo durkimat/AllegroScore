@@ -44,7 +44,19 @@ export function Properties({ model }: { model: AppModel }) {
             <label key={a} className="check"><input type="checkbox" data-testid={`prop-${a}`} checked={e.articulations?.includes(a) ?? false} onChange={() => model.articulate(a)} /> {ART_NAMES[a]}</label>
           ))}
           <label className="check"><input type="checkbox" data-testid="prop-tie" checked={Boolean(e.tieToNext)} onChange={() => model.tie()} /> Tied to the next note</label>
+          <label className="check"><input type="checkbox" data-testid="prop-gliss" checked={Boolean(e.gliss)} onChange={() => model.glissando()} /> Glissando to the next</label>
+          <label className="check"><input type="checkbox" data-testid="prop-cue" checked={Boolean(e.cue)} onChange={() => model.cueNote()} /> Cue note</label>
         </fieldset>
+        <label>Stem
+          <select data-testid="prop-stem" value={e.stem ?? ''} onChange={(ev) => model.stem((ev.target.value || null) as 'up' | 'down' | null)}>
+            <option value="">automatic</option><option value="up">up</option><option value="down">down</option>
+          </select>
+        </label>
+        <label>Beam
+          <select data-testid="prop-beam" value={e.beam ?? ''} onChange={(ev) => model.beam((ev.target.value || null) as 'break' | 'none' | null)}>
+            <option value="">automatic</option><option value="break">start a new beam here</option><option value="none">no beam</option>
+          </select>
+        </label>
       </>}
       <button className="btn small" onClick={() => model.openDialog('text')} disabled={!isNote}>{e.text ? `Text: “${e.text}” (change)` : 'Add text above…'}</button>
       <button className="btn small" data-testid="prop-bar" onClick={() => model.openDialog('bar')}>This bar: time, key, tempo, repeats…</button>

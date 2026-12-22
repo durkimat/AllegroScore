@@ -67,6 +67,17 @@ export interface ScoreEvent {
   ornament?: Ornament;
   /** Cross-staff note: drawn on this other staff (0-based index) of the same part, but it stays in its own staff's voice. */
   crossStaff?: number;
+  /** Stem direction, when it is not left to the engraver. */
+  stem?: 'up' | 'down';
+  /** `break`: start a new beam here; `none`: give this note its own flag. */
+  beam?: 'break' | 'none';
+  /** A glissando from this note to the next. */
+  gliss?: boolean;
+  /** A cue note: small, for the player to read, not played. */
+  cue?: boolean;
+  /** An octave line starts here (8va: sounds an octave above what is written; 8vb: below) or ends after this note. Pitches are what sounds. */
+  ottava?: '8va' | '8vb';
+  ottavaStop?: boolean;
   /** A word or phrase above the note ("dolce", "rit."). */
   text?: string;
   /** Piano pedal mark at this event. */

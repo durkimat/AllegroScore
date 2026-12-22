@@ -282,3 +282,70 @@ export function enterLyric(score: Score, eventId: string, verse: number, raw: st
   return { command: { type: 'setLyric', eventId, verse, syllable: { text: body, syllabic } }, next };
 }
 
+
+/** Stem direction: up, down, or null to leave it to the engraver. */
+export function setStem(score: Score, eventId: string, stem: 'up' | 'down' | null): Command {
+  mustBeNote(mustLocate(score, eventId).event, 'A stem direction');
+  return updateEvent(score, eventId, { stem: stem ?? undefined }, 'Stem direction');
+}
+
+/** Beaming at this note: break the beam before it, give it its own flag, or (null) as usual. */
+export function setBeam(score: Score, eventId: string, beam: 'break' | 'none' | null): Command {
+  mustBeNote(mustLocate(score, eventId).event, 'A beam setting');
+  return updateEvent(score, eventId, { beam: beam ?? undefined }, 'Beaming');
+}
+
+export function toggleGlissando(score: Score, eventId: string): Command {
+  const e = mustLocate(score, eventId).event;
+  mustBeNote(e, 'A glissando');
+  return updateEvent(score, eventId, { gliss: e.gliss ? undefined : true }, e.gliss ? 'Remove glissando' : 'Add glissando');
+}
+
+export function toggleCue(score: Score, eventId: string): Command {
+  const e = mustLocate(score, eventId).event;
+  mustBeNote(e, 'A cue note');
+  return updateEvent(score, eventId, { cue: e.cue ? undefined : true }, e.cue ? 'Make full size' : 'Make a cue note');
+}
+
+/** An octave line over the notes from `fromId` to `toId` (the same note for one), or removes the one starting at `fromId`. */
+export function toggleOttava(score: Score, fromId: string, toId: string, kind: '8va' | '8vb'): Command {
+  const from = mustLocate(score, fromId).event;
+  mustBeNote(from, 'An octave line');
+  if (from.ottava === kind) {
+    // take off the start and its matching end
+    const all = eventsOfVoice(score, mustLocate(score, fromId).voice);
+    const start = all.findIndex((x) => x.id === fromId);
+    const end = all.slice(start).find((x) => x.ottavaStop);
+    const commands = [updateEvent(score, fromId, { ottava: undefined, ...(end?.id === fromId ? { ottavaStop: undefined } : {}) })];
+    if (end && end.id !== fromId) commands.push(updateEvent(score, end.id, { ottavaStop: undefined }));
+    return { type: 'batch', label: 'Remove octave line', commands };
+  }
+  const commands = [updateEvent(score, fromId, { ottava: kind, ...(fromId === toId ? { ottavaStop: true } : {}) })];
+  if (fromId !== toId) commands.push(updateEvent(score, toId, { ottavaStop: true }));
+  return { type: 'batch', label: `Add ${kind}`, commands };
+}
+
+const eventsOfVoice = (score: Score, voice: string): ScoreEvent[] => score.measures.flatMap((m) => m.voices[voice] ?? []);
+
+/**
+ * How many octaves the sounding pitch of a note entered here lies above (positive) or below the position it is written at, because of an
+ * octave line over this staff: 1 under an 8va, -1 under an 8vb, else 0.
+ */
+export function octaveLineAt(score: Score, part: string, staff: number, measure: number, ticks: number): number {
+  const voices = new Set(score.measures.flatMap((m) => Object.keys(m.voices)).filter((k) => { const v = parseVoiceKey(k); return v.part === part && v.staff === staff; }));
+  for (const voice of voices) {
+    let shift = 0;
+    for (let m = 0; m <= measure && m < score.measures.length; m++) {
+      let at = 0;
+      for (const ev of score.measures[m]!.voices[voice] ?? []) {
+        if (ev.ottava) shift = ev.ottava === '8va' ? 1 : -1;
+        const length = eventTicks(ev);
+        if (m === measure && at <= ticks && ticks < at + length) return shift;
+        if (ev.ottavaStop) shift = 0;
+        at += length;
+      }
+    }
+    if (shift !== 0) return shift; // the position is past the notes so far, under a line that has not ended
+  }
+  return 0;
+}

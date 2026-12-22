@@ -351,7 +351,7 @@ export function buildPlayback(score: Score, options: PlaybackOptions = {}): Play
       if (consumed.has(idx)) return;
       const wasSlurred = slurred;
       if (e.slurStart) slurred = true;
-      if (e.pitches.length === 0) {
+      if (e.pitches.length === 0 || e.cue) { // a cue note is for reading: it does not sound
         graces = [];
         if (e.slurStop) slurred = false;
         return;
@@ -426,6 +426,20 @@ export function buildPlayback(score: Score, options: PlaybackOptions = {}): Play
           return;
         }
         if (!orn) {
+          // a glissando holds the note for its first half, then steps by semitones towards the next note
+          const after = e.gliss && e.pitches.length === 1 ? items.slice(idx + 1).find((x) => !x.e.grace)?.e : undefined;
+          if (after && after.pitches.length === 1) {
+            const from = toMidi(p);
+            const distance = toMidi(after.pitches[0]!) - from;
+            const half = startTick + Math.floor(sounding / 2);
+            push(e, it.bar, from, startTick, distance === 0 ? endTick : half, velBase, false);
+            const steps = Math.abs(distance) - 1;
+            for (let k = 1; k <= steps; k++) {
+              const at = half + Math.floor(((endTick - half) * (k - 1)) / steps);
+              push(e, it.bar, from + Math.sign(distance) * k, at, half + Math.floor(((endTick - half) * k) / steps), velBase - 8, false);
+            }
+            return;
+          }
           push(e, it.bar, toMidi(p), startTick, endTick, velBase, gap);
           return;
         }

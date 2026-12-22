@@ -8,7 +8,7 @@ import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, gradeProblems, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseScoreFile, isMidiFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
-  setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
+  setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, setStem, setBeam, toggleGlissando, toggleCue, toggleOttava, octaveLineAt, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
 import type { Part, PartMix, Pitch, Step } from '@allegroscore/core';
 import type { MidiImportOptions } from '@allegroscore/core';
@@ -1782,7 +1782,8 @@ export class AppModel {
             tick += eventTicks(e);
           }
         }
-        const near = previous ?? pitchAtStaffPosition(clef, 4, written, '');
+        const middle = pitchAtStaffPosition(clef, 4, written, '');
+        const near = previous ?? { ...middle, octave: middle.octave + octaveLineAt(score, at.part, at.staff, at.measure, at.ticks) };
         const steps = 'CDEFGAB';
         const target = near.octave * 7 + steps.indexOf(near.step);
         const octave = [near.octave - 1, near.octave, near.octave + 1].reduce((best, o) => (Math.abs(o * 7 + steps.indexOf(letter) - target) < Math.abs(best * 7 + steps.indexOf(letter) - target) ? o : best), near.octave - 1);
@@ -2064,7 +2065,9 @@ export class AppModel {
       const part = score.parts.find((p) => p.id === t.part)!;
       const clef = part.staves[t.staff]!.clef;
       // What is clicked is the written pitch; the score holds what sounds.
-      const pitch = this.tool === 'rest' ? undefined : soundingPitch(pitchAtStaffPosition(clef, t.halfSpaces, writtenKeyAt(score, part, t.measure), this.entryAccidental), part);
+      let pitch = this.tool === 'rest' ? undefined : soundingPitch(pitchAtStaffPosition(clef, t.halfSpaces, writtenKeyAt(score, part, t.measure), this.entryAccidental), part);
+      // under an octave line a position on the staff sounds an octave away from where it is written
+      if (pitch) pitch = { ...pitch, octave: pitch.octave + octaveLineAt(score, t.part, t.staff, t.measure, t.startTicks) };
       const measureId = score.measures[t.measure]!.id;
       const voice = { part: t.part, staff: t.staff, voice: this.voice };
       const key = voiceKey(voice);
@@ -2138,6 +2141,22 @@ export class AppModel {
       const end = eventsBetween(s, id, this.rangeEndId).at(-1)!;
       return { type: 'batch', label: 'Add hairpin', commands: [first, setHairpin(s, end.id, 'stop')] };
     });
+  }
+  stem(direction: 'up' | 'down' | null): void {
+    this.#onSelected((s, id) => setStem(s, id, direction));
+  }
+  beam(value: 'break' | 'none' | null): void {
+    this.#onSelected((s, id) => setBeam(s, id, value));
+  }
+  glissando(): void {
+    this.#onSelected((s, id) => toggleGlissando(s, id));
+  }
+  cueNote(): void {
+    this.#onSelected((s, id) => toggleCue(s, id));
+  }
+  /** An 8va or 8vb line over the selected note, or over the selected range. */
+  ottava(kind: '8va' | '8vb'): void {
+    this.#onSelected((s, id) => toggleOttava(s, id, this.rangeEndId ? eventsBetween(s, id, this.rangeEndId).at(-1)!.id : id, kind));
   }
   /** Slur across the selected range, or from the selected note to the next note. */
   slur(level: 1 | 2 = 1): void {
