@@ -5,16 +5,16 @@ The AllegroScore **tool server** lets an AI assistant you already use (Claude De
 Aimed at a computer or tablet with the assistant's app open beside AllegroScore. Phones are not supported: the server runs on your computer, and the web and phone Claude apps cannot reach a local server.
 
 ## Easiest setup: the steps are in the app
-In AllegroScore, open the Prof panel and choose **Your Claude** in "Prof is using" at the top (the other choice, **Model service**, is Prof as before; switch at any time). The panel shows its own steps, so you should not need this page:
-1. **Install the connector (once).** On Linux (and for Claude Code anywhere) copy the one-line command from the panel into a terminal. On Mac or Windows with Claude Desktop, download the `.mcpb` file from the panel and open it. Start a new Claude chat afterwards.
-2. **Choose Your Claude** (the panel does it for you from its button). The app now looks, quietly, for a running Claude with the connector.
+In AllegroScore, open **Settings > Assistant** (the welcome on first use, or the connection label at the top of the Prof panel, goes there too). Your own Claude is the default; the built-in demo and the model service are under **Settings > Advanced**. The screen shows its own steps, so you should not need this page:
+1. **Install the connector (once).** On Linux (and for Claude Code anywhere) copy the one-line command from that screen into a terminal. On Mac or Windows with Claude Desktop, download the `.mcpb` file there and open it. Start a new Claude chat afterwards.
+2. **Leave the app open.** It looks, quietly, for a running Claude with the connector.
 3. **Talk to Claude about your score**, in its chat: for example "Look at the bars I have selected in AllegroScore and make the alto more flowing." The first time, Claude asks you to confirm that the app's address is yours: answer yes. That address is remembered (in `~/.config/allegroscore/trusted-apps.json`), and every later Claude chat links by itself.
 
-Claude can see the bars you have selected, and its options arrive in the Prof panel as cards A, B, C to hear and accept. The panel shows the state ("Looking for Claude", "Found Claude", "connected") and a Disconnect / Look for Claude button.
+Claude can see the bars you have selected, and its options arrive in the Prof panel as cards A, B, C to hear and accept. The Prof panel shows only whether Claude is connected, and wordings you can copy into the chat; **Disconnect**, **Stop looking** and **Look for Claude** are in Settings > Assistant.
 
-Only an app on this computer or your home network can be confirmed (an address on the public internet is refused unless you list it in `ALLEGROSCORE_APP_ORIGINS`). If the automatic way does not work, the panel has a fallback: type a request in its box and press **Ask Claude** (it copies a message to paste into Claude), or paste a link code.
+Only an app on this computer or your home network can be confirmed (an address on the public internet is refused unless you list it in `ALLEGROSCORE_APP_ORIGINS`). If the automatic way does not work, there is a fallback: in the Prof panel press **Write a message to paste into Claude**, type a request and press **Ask Claude** (it copies a message to paste into Claude), or paste a link code in Settings.
 
-In "Your Claude" mode nothing is sent to the model service. No API key or extra account is needed: it uses the Claude you are already signed in to, and the connector sends nothing over the internet. The `.mcpb` file passes the official `mcpb validate` check; the Claude Desktop double-click install has not been tried (it is for Mac and Windows).
+While your own Claude is answering, nothing is sent to the model service. No API key or extra account is needed: it uses the Claude you are already signed in to, and the connector sends nothing over the internet. The `.mcpb` file passes the official `mcpb validate` check; the Claude Desktop double-click install has not been tried (it is for Mac and Windows).
 
 ## What it can do
 | Tool | What for |
@@ -36,7 +36,7 @@ Resources: `allegro://notation-guide` (the notation format), `allegro://catalogu
 
 ## The live link (options straight into the Prof panel)
 1. Ask the assistant to "link to AllegroScore". It calls `link_to_app` and gives you a code like `47321-2B5CD6BE`.
-2. In AllegroScore, open the Prof panel, then **Claude connection > Paste a code instead**. Paste the code, press **Connect**. The panel says "Linked". (The **Ask Claude** button above does this step for you.)
+2. In AllegroScore, open **Settings > Assistant > Prefer a ready-made message, or a code?**. Paste the code, press **Connect**. The screen says "Linked". (The **Ask Claude** button above does this step for you.)
 3. Now the assistant can see what you have selected (`get_live_selection`), take the score as it is on screen (`pull_live_score`), and send options with `propose_to_app`. Each arrives as a card (A, B, ...) marked "Sent by your assistant", with the same checks, Hear and Accept/Reject as Prof's own options. Nothing changes in your score until you press Accept. `get_decisions` tells the assistant what you accepted or rejected. If you have a second score open (for example a locked source from the Source button), `get_live_selection` lists it and `get_live_source` reads the bars you selected there (or any bars you ask for, 16 at a time), in sounding pitch, so the assistant can write your main score from it. It also lists what each instrument in your score can play. The source is only read, never changed.
 4. **Disconnect** ends it. Closing the browser tab or the assistant also ends it.
 

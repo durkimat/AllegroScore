@@ -1,5 +1,5 @@
 // Pad refinements: the pulse ("doo" and "wap"), the open voicing and the answer in the tune's rests, chosen in the Arrange for-choir dialog.
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const b = await chromium.launch();
 const errs = [];

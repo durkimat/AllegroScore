@@ -1,5 +1,5 @@
 // Chord symbols: the Chords dialog, drawing above the staff, transposition, and the choir recipe following them (pad texture).
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const b = await chromium.launch();
 const errs = [];

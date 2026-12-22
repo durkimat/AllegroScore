@@ -489,3 +489,22 @@ header .title { max-width: 16em; }
 .page-body { position: absolute; overflow: hidden; }
 .page-body > svg { width: 100%; height: auto; display: block; }
 .page-sheet figcaption { position: absolute; bottom: 4px; right: 10px; font: 11px Georgia, serif; color: #555; }
+
+/* ---- Settings, and the connection label on the panel ---- */
+.settings { display: flex; width: min(860px, 96vw); height: min(640px, 92vh); background: var(--surface); color: var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.settings nav { width: 190px; flex: none; background: var(--soft); border-right: 1px solid var(--line); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; }
+.settings nav b { padding: 0 10px 8px; font-size: 17px; }
+.settings nav button { text-align: left; border: 0; background: transparent; padding: 8px 10px; border-radius: 8px; }
+.settings nav button.on { background: var(--picked); font-weight: 600; }
+.settings .pane { flex: 1; min-width: 0; overflow: auto; padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; }
+.settings .pane h3 { margin: 0; }
+.settings .pane label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.settings .pane select, .settings .pane input:not([type]) { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.settings .modal-actions { margin-top: auto; }
+.settings .rules-list { max-height: none; }
+.pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 10px; font-size: 12px; white-space: nowrap; }
+.pill .dot { width: 8px; height: 8px; background: #c2410c; border-radius: 50%; } .pill.on .dot { background: #2f9e44; }
+.say { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; }
+.suggestions { display: flex; flex-direction: column; gap: 6px; }
+.prof-tabs button { padding: 5px 2px; font-size: 13px; white-space: nowrap; }
+@media (max-width: 700px) { .settings { flex-direction: column; } .settings nav { width: auto; flex-direction: row; overflow-x: auto; } .settings nav b { display: none; } }

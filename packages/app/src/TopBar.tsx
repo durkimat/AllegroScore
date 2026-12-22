@@ -152,6 +152,7 @@ export function TopBar({ model, onProf }: { model: AppModel; onProf: () => void 
       <button className="search-box" data-testid="command-open" title="Find a command (Ctrl+K)" onClick={() => model.setCommandSearch(true)}>
         <span aria-hidden>⌕</span><span className="search-words">What do you want to do?</span><kbd>Ctrl+K</kbd>
       </button>
+      <button className="tb" data-testid="settings-open" title="Settings" onClick={() => model.openSettings(model.settingsTab)}>{ICONS.setup}<span className="lb">Settings</span></button>
       <button className="prof-toggle" data-testid="prof-toggle" aria-pressed={model.profOpen} title="Show or hide Prof" onClick={onProf}>
         Prof{count > 0 && <span className="count" title={`${count} things to review`}>{count}</span>}
       </button>

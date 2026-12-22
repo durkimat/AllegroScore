@@ -1,5 +1,5 @@
 // Segno, coda, Fine and D.S./D.C.: set in Bar settings, drawn on the score, and followed by playback.
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };
 const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });

@@ -367,7 +367,7 @@ export function registerTools(server: McpServer, session: Session, bridge: Bridg
 
   server.registerTool('link_to_app', {
     title: 'Link to the open AllegroScore app',
-    description: 'Checks, and helps make, the link to the AllegroScore app the composer has open in their browser (on this computer only). Normally the app finds this tool by itself when "Your Claude" is chosen in its Prof panel; the first time, it asks the composer to confirm: if the result says an app is asking to connect, ask the composer in the chat whether that address is their AllegroScore app and, only if they say yes, call this again with confirm true (it is remembered afterwards). If the composer\'s message gave you a code (for example "call link_to_app with code ABCD2345"), pass it as `code`. Without either, this reports the state and offers a code to paste into the app (Prof panel > Claude connection > "Prefer a ready-made message, or a code?"). Once linked you can read what is selected, pull the score, and send options straight to the Prof panel for the composer to hear, accept or reject.',
+    description: 'Checks, and helps make, the link to the AllegroScore app the composer has open in their browser (on this computer only). Normally the app finds this tool by itself; the first time, it asks the composer to confirm: if the result says an app is asking to connect, ask the composer in the chat whether that address is their AllegroScore app and, only if they say yes, call this again with confirm true (it is remembered afterwards). If the composer\'s message gave you a code (for example "call link_to_app with code ABCD2345"), pass it as `code`. Without either, this reports the state and offers a code to paste into the app (Settings > Assistant > "Prefer a ready-made message, or a code?"). Once linked you can read what is selected, pull the score, and send options straight to the Prof panel for the composer to hear, accept or reject.',
     inputSchema: {
       code: z.string().max(40).optional().describe('The link code from the composer\'s message, exactly as given.'),
       confirm: z.boolean().optional().describe('True only after the composer has said, in the chat, that the app address you named to them is their own AllegroScore.'),
@@ -389,7 +389,7 @@ export function registerTools(server: McpServer, session: Session, bridge: Bridg
     if (bridge.linked) return ok(`Linked to ${bridge.appName || 'AllegroScore'}. Now call get_live_selection and pull_live_score.`);
     const asking = bridge.pendingOrigin;
     if (asking) return ok(`The AllegroScore app at ${asking} is asking to connect. Ask the composer in the chat: "Is ${asking} your AllegroScore app?" If they say yes, call link_to_app again with confirm true (this is asked only once). If they say no, do nothing.`);
-    return ok(`Not connected yet. Ask the composer to open AllegroScore in their browser and choose "Your Claude" in the Prof panel: it finds this tool by itself within a few seconds. Then call link_to_app again.\nFallback, if it does not connect by itself (they paste this into Prof panel > Claude connection > "Prefer a ready-made message, or a code?"):\nLink code: ${code}`);
+    return ok(`Not connected yet. Ask the composer to open AllegroScore in their browser: it finds this tool by itself within a few seconds. Then call link_to_app again.\nFallback, if it does not connect by itself (they paste this into Settings > Assistant > "Prefer a ready-made message, or a code?"):\nLink code: ${code}`);
   }));
 
   server.registerTool('get_live_selection', {

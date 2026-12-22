@@ -1,5 +1,5 @@
 // Mixer (pan, room sound, metronome, count-in) and Export > Audio, through the sound bank when the build has one.
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 import { readFileSync } from 'node:fs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };

@@ -3,6 +3,7 @@ import { Dialogs } from './Dialogs';
 import { Palette } from './Palette';
 import { CommandSearch, ContextMenu } from './CommandMenus';
 import { PageView } from './PageView';
+import { Settings, Welcome } from './Settings';
 import { PartMenu } from './PartMenu';
 import { Tabs } from './Tabs';
 import { ProfPanel } from './ProfPanel';
@@ -126,6 +127,8 @@ export function App({ model }: { model: AppModel }) {
         <ContextMenu model={model} />
         <CommandSearch model={model} />
         <PageView model={model} />
+        {model.dialog === 'settings' && <Settings model={model} />}
+        <Welcome model={model} />
         <div className="stage">
           <ScoreView model={model} />
           <Transport model={model} />

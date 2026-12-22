@@ -1,5 +1,5 @@
 // Part difficulty grades: set from the part menu, listed under Problems, kept in the saved file, and the Simplify button offered.
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const b = await chromium.launch();
 const errs = [];

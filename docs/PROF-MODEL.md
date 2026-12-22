@@ -38,7 +38,7 @@ How a request is routed (`packages/ai/src/router.ts`, plain rules, no model invo
 - **Fast:** questions and checks ("explain", "why", "check for problems"), and small focused changes (up to about 2 bars on one staff).
 - **Careful:** writing new music into empty bars, large selections (bars x staves of 8 or more), composing words (harmonise, continue, write, accompaniment) across 4+ cells, and anything on 3 or more staves at once.
 - **Escalation:** if the fast model fails (every option rejected after the one retry, or it errors out or is cut off), the careful model is asked automatically. The panel says which model answered and why.
-- **Your say:** the Effort switch in the Prof panel: Quick (never careful), Auto (the rules, plus escalation), Careful (always careful); and a "Think harder" link after a fast answer.
+- **Your say:** the Effort switch in Settings > Advanced (model service only): Quick (never careful), Auto (the rules, plus escalation), Careful (always careful); and a "Think harder" link after a fast answer.
 - The thresholds are a first guess from the 2026-11-23 benchmark and should be tuned with per-tier results (`PROF_STRONG=<model>` runs the benchmark routed and reports how often it escalated).
 
 ## Keeping a paid benchmark on budget

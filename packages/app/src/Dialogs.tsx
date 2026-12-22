@@ -359,6 +359,23 @@ function NewDialog({ model }: { model: AppModel }) {
   );
 }
 
+/** Sampled or built-in sound, and what has been downloaded. */
+export function SampleSettings({ model }: { model: AppModel }) {
+  return (
+    <>
+      <label><input type="checkbox" data-testid="setup-samples" checked={model.useSamples} onChange={(e) => model.setUseSamples(e.target.checked)} /> Use sampled instruments where available (a real piano recording, about 8 MB, downloaded the first time you play)</label>
+      {model.useSamples && model.sampleStatus.length > 0 && <div className="muted" data-testid="sample-credit">{model.samples.packFor('piano')?.licence.credit} Licence: {model.samples.packFor('piano')?.licence.name}.</div>}
+      {model.useSamples && model.soundfontAvailable && (
+        <div className="muted" data-testid="soundfont-status">
+          Choir, strings, winds and the rest: {model.soundfont.status === 'ready' ? 'sampled (MuseScore General)' : model.soundfont.status === 'loading' ? `loading ${Math.round(model.soundfont.progress * 100)}% of about 38 MB` : model.soundfont.status === 'failed' ? `could not load (${model.soundfont.error ?? 'no reason given'}), using the built-in sound` : 'downloads the first time you press play'}.
+          {' '}MuseScore General, MIT licence, © S. Christian Collins, Frank Wen and contributors (see the credits file); played with SpessaSynth, Apache-2.0.
+        </div>
+      )}
+      {model.useSamples && model.sampleStatus.map((s) => <div key={s.sound} className="muted" data-testid={`sample-status-${s.sound}`}>{s.sound}: {s.status === 'ready' ? 'sampled' : s.status === 'loading' ? `loading ${Math.round(s.progress * 100)}%` : s.status === 'failed' ? 'could not load, using the built-in sound' : 'not loaded yet'}</div>)}
+    </>
+  );
+}
+
 function SetupDialog({ model }: { model: AppModel }) {
   const score = model.doc.score;
   const [title, setTitle] = useState(score.title);
@@ -394,15 +411,6 @@ function SetupDialog({ model }: { model: AppModel }) {
           </div>
         ))}
       </div>
-      <label><input type="checkbox" data-testid="setup-samples" checked={model.useSamples} onChange={(e) => model.setUseSamples(e.target.checked)} /> Use sampled instruments where available (a real piano recording, about 8 MB, downloaded the first time you play)</label>
-      {model.useSamples && model.sampleStatus.length > 0 && <div className="muted" data-testid="sample-credit">{model.samples.packFor('piano')?.licence.credit} Licence: {model.samples.packFor('piano')?.licence.name}.</div>}
-      {model.useSamples && model.soundfontAvailable && (
-        <div className="muted" data-testid="soundfont-status">
-          Choir, strings, winds and the rest: {model.soundfont.status === 'ready' ? 'sampled (MuseScore General)' : model.soundfont.status === 'loading' ? `loading ${Math.round(model.soundfont.progress * 100)}% of about 38 MB` : model.soundfont.status === 'failed' ? `could not load (${model.soundfont.error ?? 'no reason given'}), using the built-in sound` : 'downloads the first time you press play'}.
-          {' '}MuseScore General, MIT licence, © S. Christian Collins, Frank Wen and contributors (see the credits file); played with SpessaSynth, Apache-2.0.
-        </div>
-      )}
-      {model.useSamples && model.sampleStatus.map((s) => <div key={s.sound} className="muted" data-testid={`sample-status-${s.sound}`}>{s.sound}: {s.status === 'ready' ? 'sampled' : s.status === 'loading' ? `loading ${Math.round(s.progress * 100)}%` : s.status === 'failed' ? 'could not load, using the built-in sound' : 'not loaded yet'}</div>)}
       <div className="row">
         <select data-testid="setup-add-select" value={add} onChange={(e) => setAdd(e.target.value)}>{PART_PRESETS.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}</select>
         <button className="btn" data-testid="setup-add" onClick={() => model.addInstrument(add)}>Add instrument</button>
@@ -469,12 +477,12 @@ function ImportDialog({ model }: { model: AppModel }) {
 
 const STATE_TEXT = { active: 'In use', off: 'Off', 'below-threshold': 'Held back', 'not-applicable': 'Not applicable' } as const;
 
-function ChecksDialog({ model }: { model: AppModel }) {
+/** The style of the score and how much the theory checks are trusted (also shown in Settings). */
+export function ChecksBody({ model }: { model: AppModel }) {
   const resolved = model.resolvedRules;
-  const close = () => model.openDialog(null);
   const anyReviewed = resolved.status.some((s) => s.level >= 3);
   return (
-    <Modal title="Theory checks" onClose={close} onOk={close} okLabel="Done">
+    <>
       <label>Style <select data-testid="checks-style" value={model.style} onChange={(e) => model.setStyle(e.target.value)}>{STYLES.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
       <label>Use rules trusted at least to
         <select data-testid="checks-level" value={model.ruleSettings.minLevel} onChange={(e) => model.setRuleMinLevel(Number(e.target.value) as CertaintyLevel)}>
@@ -504,6 +512,15 @@ function ChecksDialog({ model }: { model: AppModel }) {
           </li>
         ))}
       </ul>
+    </>
+  );
+}
+
+function ChecksDialog({ model }: { model: AppModel }) {
+  const close = () => model.openDialog(null);
+  return (
+    <Modal title="Theory checks" onClose={close} onOk={close} okLabel="Done">
+      <ChecksBody model={model} />
     </Modal>
   );
 }

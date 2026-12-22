@@ -1,5 +1,5 @@
 // Several scores open at once: a locked source, "arrange for instruments" into a new tab, transposing parts written in their own pitch.
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const b = await chromium.launch();
 const errs = [];

@@ -15,7 +15,7 @@ export function SoundStatus({ model }: { model: AppModel }) {
   }, [model]);
   let text: string;
   let warn = true;
-  if (!model.useSamples) text = 'Sounds: the basic synthesiser. For better instruments, tick "Use sampled instruments" in Setup.';
+  if (!model.useSamples) text = 'Sounds: the basic synthesiser. For better instruments, tick "Use sampled instruments" in Settings, under Sound.';
   else if (!model.soundfontAvailable) text = 'Sounds: this copy of the app has no sound bank, so the choir uses the basic synthesiser.';
   else if (model.soundfont.status === 'ready') { text = 'Sounds: sampled instruments (the choir is a simple sustained "aah", without words).'; warn = false; }
   else if (model.soundfont.status === 'failed') text = `Sounds: the sound bank could not be loaded (${model.soundfont.error ?? 'no reason given'}), so the choir uses the basic synthesiser.`;

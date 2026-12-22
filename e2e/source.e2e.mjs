@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 let failed = 0;
@@ -54,7 +54,8 @@ try {
   await page.getByTestId('source-select').selectOption('1');
 
   // The assistant link.
-  await page.getByTestId('assistant-summary').click();
+  await page.getByTestId('settings-open').click();
+  await page.getByTestId('settings-tab-assistant').click();
   const code = /Link code: (\S+)/.exec((await tool('link_to_app')).text)?.[1];
   await page.getByTestId('assistant-manual').locator('summary').click();
   await page.getByTestId('assistant-code').fill(code);

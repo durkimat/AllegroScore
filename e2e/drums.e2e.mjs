@@ -1,5 +1,5 @@
 // Drums from a MIDI file: the drum channel opens as a drum kit part on a percussion staff, with a drawn note for each hit.
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 import { writeFileSync } from 'node:fs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };

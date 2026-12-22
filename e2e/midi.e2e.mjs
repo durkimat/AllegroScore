@@ -1,5 +1,5 @@
 // MIDI in and out: export the demo as MIDI, open that file as a source and as the working score.
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 import { writeFileSync } from 'node:fs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const b = await chromium.launch();

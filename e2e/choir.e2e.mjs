@@ -1,5 +1,5 @@
 // Choir recipes in the Arrange dialog: lines to voices, and one melody harmonised for four voices.
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const b = await chromium.launch();
 const errs = [];

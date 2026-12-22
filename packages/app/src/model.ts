@@ -26,7 +26,7 @@ export type Level = 'learn' | 'compose';
 export type AuditionScope = 'single' | 'selected' | 'all';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
-export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | 'chords' | 'mixer' | null;
+export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | 'chords' | 'mixer' | 'settings' | null;
 
 export const PAPER_MM = { A4: [210, 297], A3: [297, 420], Letter: [215.9, 279.4] } as const;
 export interface PrintSettings {
@@ -112,6 +112,10 @@ export interface ProfLog {
  * Core objects (document, proposals) stay UI-free; this class only coordinates them.
  */
 type MidiGrid = NonNullable<MidiImportOptions['grid']>;
+
+export type SettingsTab = 'assistant' | 'checks' | 'sound' | 'appearance' | 'advanced';
+
+export type ProfTab = 'prof' | 'problems' | 'passages' | 'properties';
 
 export type ThemeChoice = 'light' | 'dark' | 'system';
 
@@ -213,6 +217,7 @@ export class AppModel {
   /** Starts the next question from one of Prof's options ("Build on option B (Suspension): "). */
   buildOn(id: string): void {
     const p = this.proposals.proposals.find((x) => x.id === id);
+    this.profTab = 'prof';
     this.promptSeed = { text: `Build on option ${id}${p ? ` (${p.title})` : ''}: `, seq: this.promptSeed.seq + 1 };
     this.#bump();
   }
@@ -626,8 +631,21 @@ export class AppModel {
     this.#bump();
   }
   /** Which side of the panel is showing. */
-  profTab: 'prof' | 'problems' | 'properties' = 'prof';
-  setProfTab(tab: 'prof' | 'problems' | 'properties'): void {
+  profTab: ProfTab = 'prof';
+  settingsTab: SettingsTab = 'assistant';
+  openSettings(tab: SettingsTab): void {
+    this.settingsTab = tab;
+    this.openDialog('settings');
+    this.#bump();
+  }
+  /** Whether the welcome has been seen in this browser. */
+  welcomed = ((): boolean => { try { return localStorage.getItem('allegroscore:welcomed') === '1'; } catch { return true; } })();
+  setWelcomed(): void {
+    this.welcomed = true;
+    this.#remember('welcomed', '1');
+    this.#bump();
+  }
+  setProfTab(tab: ProfTab): void {
     this.profTab = tab;
     this.#bump();
   }
@@ -752,9 +770,7 @@ export class AppModel {
   #assistantOptions: { id: string; title: string; sentAt: string; status?: 'accepted' | 'rejected' }[] = [];
 
   /** Who answers the composer's requests: the model service behind Prof, or the composer's own Claude (Desktop or Code) through the link. */
-  profSource: 'model' | 'claude' = ((): 'model' | 'claude' => { try { return localStorage.getItem('allegroscore:prof-source') === 'claude' ? 'claude' : 'model'; } catch { return 'model'; } })();
-  /** Whether the Claude connection panel (with the setup steps) is open; the app opens it for first-time setup. */
-  assistantPanelOpen = false;
+  profSource: 'model' | 'claude' = ((): 'model' | 'claude' => { try { return localStorage.getItem('allegroscore:prof-source') === 'model' ? 'model' : 'claude'; } catch { return 'claude'; } })();
   /** The latest message made for the composer to paste into Claude, and whether it reached the clipboard. */
   claudeMessage: { text: string; copied: boolean; seq: number } | undefined;
   #claudeCode = '';
@@ -784,17 +800,8 @@ export class AppModel {
   setProfSource(source: 'model' | 'claude'): void {
     this.profSource = source;
     try { localStorage.setItem('allegroscore:prof-source', source); } catch { /* the choice just is not remembered */ }
-    // the first time someone picks their own Claude, show them how to set it up
-    let done = false;
-    try { done = localStorage.getItem('allegroscore:claude-setup-done') === '1'; } catch { /* treated as not done */ }
-    if (source === 'claude' && !done && this.assistant.state !== 'linked') this.assistantPanelOpen = true;
     if (source === 'claude') { this.claudePaused = false; if (this.assistant.state === 'failed') this.assistant.disconnect(); this.#keepWatching(); }
     else if (this.assistant.state !== 'linked') this.assistant.disconnect(); // stop looking; an existing link stays
-    this.#bump();
-  }
-
-  setAssistantPanelOpen(open: boolean): void {
-    this.assistantPanelOpen = open;
     this.#bump();
   }
 
@@ -973,6 +980,7 @@ export class AppModel {
   /** Puts a request for more independent parts into the prompt box (the composer sends it). */
   askForFlow(): void {
     const r = this.textureRange;
+    this.profTab = 'prof';
     this.promptSeed = { text: `Make the parts in bars ${r.fromMeasure + 1}-${r.toMeasure + 1} flow more: let the lower voices move while the tune holds its notes (counterpoint, passing notes, ties and suspensions), vary the rhythm from bar to bar, and change the piano figure at phrase ends. Keep the tune as it is. `, seq: this.promptSeed.seq + 1 };
     this.#bump();
   }
@@ -1011,6 +1019,7 @@ export class AppModel {
   /** Puts a request for a style into the prompt box (the composer sends it). */
   askForStyle(s: StyleSuggestion): void {
     const short = s.name.replace(/\s*\(.*$/, '');
+    this.profTab = 'prof';
     this.promptSeed = { text: `Write this in the style of ${short.toLowerCase()}, using ${s.techniques.map((id) => LIBRARY.find((t) => t.id === id)?.name ?? id).join(', ')}. `, seq: this.promptSeed.seq + 1 };
     this.#bump();
   }
@@ -2630,6 +2639,7 @@ export class AppModel {
   }
   showSummary(passageId: string): void {
     this.openPassageId = passageId;
+    if (passageId) this.profTab = 'passages';
     this.summaryOpen = true;
     this.#bump();
   }

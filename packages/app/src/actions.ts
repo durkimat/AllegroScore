@@ -70,6 +70,7 @@ export const ACTIONS: readonly Action[] = [
   { id: 'full', label: 'Show the full score', words: 'view', run: (m) => m.setView('full') },
   { id: 'dark', label: 'Dark or light controls', words: 'theme night appearance mode', run: (m) => m.setTheme(m.theme === 'dark' ? 'light' : 'dark') },
   { id: 'new', label: 'New score…', run: (m) => m.openDialog('new') },
+  { id: 'settings', label: 'Settings: assistant, style, sound, appearance…', words: 'claude connect disconnect preferences options', run: (m) => m.openSettings(m.settingsTab) },
   { id: 'setup', label: 'Score setup: title, parts, sounds, style…', words: 'instruments add part settings', run: (m) => m.openDialog('setup') },
   { id: 'checks', label: 'Theory checks…', words: 'rules problems', run: (m) => m.openDialog('checks') },
   { id: 'pages', label: 'Page view: see the score as printed pages', words: 'layout page breaks preview', run: (m) => void m.openPageView() },

@@ -1,5 +1,5 @@
 // A MIDI file with 32nd notes: the import dialog offers a finer grid and reads the file again.
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 import { writeFileSync } from 'node:fs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };

@@ -1,5 +1,5 @@
 // The layout: one-row top bar, floating playback, paper page, the Prof toggle and Properties tab, and the two tablet shapes.
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const shots = process.env.SHOT_DIR ?? '/tmp';
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };

@@ -1,6 +1,6 @@
 // Checks the sound bank path in a real browser: the bank downloads, the synthesiser starts, and playing the demo produces sound through it.
 // Needs the app served with the bank present (node tools/fetch-soundfont.mjs, then build and preview). Usage: APP_URL=http://localhost:4173/ node e2e/soundfont.e2e.mjs
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };

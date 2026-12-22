@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 
 let failed = 0;
 export const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) failed++; };
@@ -26,7 +26,8 @@ async function session(appUrl, { strict }) {
     await page.waitForSelector('.sheet svg', { timeout: 30000 });
     const code = /Link code: (\S+)/.exec((await tool('link_to_app')).text)?.[1];
     check(`[${label}] the tool server gives a link code`, Boolean(code), code);
-    await page.getByTestId('assistant-summary').click();
+    await page.getByTestId('settings-open').click();
+    await page.getByTestId('settings-tab-assistant').click();
     check(`[${label}] on Linux the setup starts on the Claude Code tab`, /claude mcp add/.test(await page.getByTestId('setup-command-text').textContent()));
     await page.getByTestId('setup-desktop').click();
     check(`[${label}] first-time setup is shown, with the Claude Desktop steps`, (await page.getByTestId('assistant-setup').count()) === 1 && /Download the connector/.test(await page.getByTestId('setup-download').textContent()));
@@ -35,7 +36,7 @@ async function session(appUrl, { strict }) {
     check(`[${label}] the connector file downloads from the app and is a zip`, dl.ok && dl.magic === 'PK' && dl.size > 100000, `${dl.size} bytes`);
     await page.getByTestId('setup-code').click();
     const cmd = await page.getByTestId('setup-command-text').textContent();
-    check(`[${label}] the Claude Code tab gives a command that points at this app's own download`, cmd.includes('claude mcp add allegroscore') && cmd.includes(new URL('downloads/allegroscore-mcp.mjs', appUrl).href), cmd.slice(0, 60));
+    check(`[${label}] the Claude Code tab gives a command that points at this app's own download`, cmd.includes('claude mcp add --scope user allegroscore') && cmd.includes(new URL('downloads/allegroscore-mcp.mjs', appUrl).href), cmd.slice(0, 60));
     await page.getByTestId('assistant-manual').locator('summary').click();
     await page.getByTestId('assistant-code').fill(code);
     await page.getByTestId('assistant-connect').click();
@@ -45,6 +46,7 @@ async function session(appUrl, { strict }) {
     if (!linked) return;
     check(`[${label}] once linked, the paste step is ticked`, /Connected/.test(await page.getByTestId('step-chat-status').textContent()));
     check(`[${label}] the app says it is linked, and the assistant agrees`, /Linked/.test(message) && (await tool('link_to_app')).text.includes('Linked to AllegroScore'));
+    await page.getByTestId('settings-close').click();
     await page.evaluate(() => __model.select({ staves: [{ part: 'S1', staff: 0 }], fromMeasure: 4, toMeasure: 5 }));
     const sel = await tool('get_live_selection');
     check(`[${label}] the assistant sees what is selected`, /Selected: bars 5-6, parts S1/.test(sel.text), sel.text.split('\n')[1]);
@@ -69,6 +71,8 @@ async function session(appUrl, { strict }) {
     check(`[${label}] the assistant learns what was accepted and rejected`, /A: Quiet turn \(accepted\)/.test(d.text) && /B: Higher answer \(rejected\)/.test(d.text), d.text.replace(/\n/g, ' | '));
     const again = await tool('pull_live_score');
     check(`[${label}] and can pull the new score`, !again.error);
+    await page.getByTestId('settings-open').click();
+    await page.getByTestId('settings-tab-assistant').click();
     await page.getByTestId('assistant-disconnect').click();
     check(`[${label}] disconnecting is seen by the assistant`, await (async () => { for (let i = 0; i < 30; i++) { if ((await tool('get_live_selection')).error) return true; await new Promise((r) => setTimeout(r, 100)); } return false; })());
   } finally {
@@ -80,7 +84,7 @@ async function session(appUrl, { strict }) {
 }
 
 
-/** The one-paste route: switch Prof to "Your Claude", press Ask Claude, give Claude's tool the code from the message, and nothing is pasted back. */
+/** The one-paste route, as a new composer: connect Claude from the welcome, press Ask Claude, give Claude's tool the code from the message, and nothing is pasted back. */
 async function autoSession(appUrl) {
   const dir = mkdtempSync(join(tmpdir(), 'allegro-auto-'));
   const transport = new StdioClientTransport({ command: process.execPath, args: ['packages/mcp/dist/server.mjs'], env: { ...process.env, ALLEGROSCORE_WORKSPACE: dir, ALLEGROSCORE_CONFIG_DIR: dir }, stderr: 'pipe' });
@@ -88,7 +92,7 @@ async function autoSession(appUrl) {
   await client.connect(transport);
   const tool = async (name, args = {}) => { const r = await client.callTool({ name, arguments: args }); return { text: r.content.map((c) => c.text).join('\n'), error: r.isError === true }; };
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-  const context = await browser.newContext({ viewport: { width: 1400, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
+  const context = await browser.newContext({ firstRun: true, viewport: { width: 1400, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
   const page = await context.newPage();
   const errors = [];
   const modelCalls = [];
@@ -98,19 +102,22 @@ async function autoSession(appUrl) {
   try {
     await page.goto(appUrl);
     await page.waitForSelector('.sheet svg', { timeout: 30000 });
-    check(`[${label}] by default Prof uses the model service, and says so`, (await page.getByTestId('source-model').getAttribute('aria-pressed')) === 'true' && (await page.getByTestId('ask-prof').count()) === 1);
-    await page.getByTestId('source-claude').click();
-    check(`[${label}] choosing "Your Claude" says nothing goes to the model service, and opens the setup steps`, /Nothing is sent/.test(await page.getByTestId('source-note').textContent()) && (await page.getByTestId('assistant-setup').count()) === 1);
+    check(`[${label}] a new composer is welcomed`, (await page.getByTestId('welcome').count()) === 1);
+    await page.getByTestId('welcome-connect').click();
+    check(`[${label}] "Connect Claude" opens the setup steps`, (await page.getByTestId('assistant-setup').count()) === 1);
     check(`[${label}] the setup shows install, ask and paste as three steps`, (await page.getByTestId('step-install').count()) === 1 && (await page.getByTestId('step-choose').count()) === 1 && (await page.getByTestId('step-chat').count()) === 1);
-    check(`[${label}] the request button now says Ask Claude`, (await page.getByTestId('ask-claude').textContent()) === 'Ask Claude');
     await page.getByTestId('claude-stop').click(); // not looking by itself: the ready-made message route
+    await page.getByTestId('settings-close').click();
+    check(`[${label}] the panel offers to set Claude up, with no Disconnect or settings on it`, (await page.getByTestId('connect-card').count()) === 1 && (await page.getByTestId('claude-stop').count()) === 0 && (await page.getByTestId('assistant').count()) === 0 && (await page.getByTestId('model-open').count()) === 0);
+    await page.getByTestId('claude-write-here').click();
+    check(`[${label}] the request button says Ask Claude`, (await page.getByTestId('ask-claude').textContent()) === 'Ask Claude');
     await page.getByTestId('prof-input').fill('Give the alto more movement');
     await page.getByTestId('ask-claude').click();
     await page.waitForSelector('[data-testid=claude-message]', { state: 'attached' });
     const message = await page.getByTestId('claude-message').textContent();
     const code = /link_to_app with code ([A-Z2-9]{8})/.exec(message)?.[1];
     check(`[${label}] Ask Claude writes a message with the code and the request`, Boolean(code) && message.includes('My request: "Give the alto more movement"') && message.includes('propose_to_app'), code);
-    check(`[${label}] the app says it is waiting`, (await page.getByTestId('assistant-summary').count()) === 1 && /Waiting|Now paste/.test(await page.getByTestId('claude-status').textContent()));
+    check(`[${label}] the app says it is waiting`, /Waiting for Claude/.test(await page.getByTestId('claude-pill').textContent()));
     const clip = await page.evaluate(() => navigator.clipboard?.readText().catch(() => undefined));
     if (clip !== undefined) check(`[${label}] the message is already on the clipboard`, clip === message);
     else check(`[${label}] where the browser blocks the clipboard, the app says to copy by hand`, /by hand/.test(await page.getByTestId('claude-copied').textContent()));
@@ -118,24 +125,31 @@ async function autoSession(appUrl) {
     const t0 = Date.now();
     const linked = await tool('link_to_app', { code });
     check(`[${label}] Claude's tool gets the code and the app connects by itself`, !linked.error && /Linked to AllegroScore/.test(linked.text), `${Date.now() - t0} ms: ${linked.text.slice(0, 60)}`);
-    await page.waitForFunction(() => document.querySelector('[data-testid=claude-status]')?.textContent?.includes('connected'), null, { timeout: 15000 });
-    check(`[${label}] the card turns to connected and step 3 is ticked`, /Connected/.test(await page.getByTestId('step-chat-status').textContent()));
+    await page.waitForFunction(() => document.querySelector('[data-testid=claude-pill]')?.textContent?.includes('Claude connected'), null, { timeout: 15000 });
+    await page.getByTestId('settings-open').click();
+    await page.getByTestId('settings-tab-assistant').click();
+    check(`[${label}] Settings says connected and step 3 is ticked`, /connected/.test(await page.getByTestId('claude-status').textContent()) && /Connected/.test(await page.getByTestId('step-chat-status').textContent()));
+    await page.getByTestId('settings-close').click();
     const sel = await tool('get_live_selection');
     check(`[${label}] Claude can see the selection`, /In AllegroScore/.test(sel.text), sel.text.split('\n')[0]);
     const part = /Parts: (\S+) = /.exec(sel.text)?.[1];
     const a = await tool('propose_to_app', { title: 'Alto walks', notation: `#allegro 0.2\nm1\n${part}: ${'C5q C5q C5q C5q'}` });
     check(`[${label}] an option sent by Claude reaches the panel`, (await page.locator('[data-testid^=card-]').count()) >= 1 || a.error === false, a.text.split('\n')[0]);
-    await page.getByTestId('claude-write-here').click();
     await page.getByTestId('prof-input').fill('And the bass too');
     await page.getByTestId('ask-claude').click();
     await page.waitForFunction(() => document.querySelector('[data-testid=claude-message]')?.textContent?.includes('And the bass too'), null, { timeout: 5000 });
     const again = await page.getByTestId('claude-message').textContent();
     check(`[${label}] once linked, the next message has no link step`, !again.includes('link_to_app'));
     check(`[${label}] nothing was sent to a model service`, modelCalls.length === 0, modelCalls.join(', '));
+    await page.getByTestId('settings-open').click();
+    await page.getByTestId('settings-tab-advanced').click();
     await page.getByTestId('source-model').click();
-    check(`[${label}] switching back restores Prof's own box and drops the Claude card`, (await page.getByTestId('ask-prof').count()) === 1 && (await page.getByTestId('claude-card').count()) === 0 && (await page.getByTestId('source-note').count()) === 0);
+    await page.getByTestId('settings-close').click();
+    check(`[${label}] choosing the model service restores Prof's own box and drops the Claude parts`, (await page.getByTestId('ask-prof').count()) === 1 && (await page.getByTestId('model-open').count()) === 1 && (await page.getByTestId('claude-pill').count()) === 0);
+    await page.getByTestId('settings-open').click();
     await page.getByTestId('source-claude').click();
-    check(`[${label}] and switching to Claude again keeps the connection`, /connected/.test(await page.getByTestId('claude-status').textContent()));
+    await page.getByTestId('settings-close').click();
+    check(`[${label}] and switching to Claude again keeps the connection`, /Claude connected/.test(await page.getByTestId('claude-pill').textContent()));
   } finally {
     check(`[${label}] no page errors`, errors.length === 0, errors.slice(0, 2).join(' | '));
     await browser.close();
@@ -158,27 +172,27 @@ async function chatSession(appUrl) {
   };
   let claude = await startClaude();
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-  const page = await (await browser.newContext({ viewport: { width: 1400, height: 900 } })).newPage();
+  const page = await (await browser.newContext({ firstRun: true, viewport: { width: 1400, height: 900 } })).newPage();
   const errors = [];
   const modelCalls = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('request', (r) => { if (/\/(llm|gemini)\//.test(new URL(r.url()).pathname)) modelCalls.push(r.url()); });
   const label = `chat-first @ ${new URL(appUrl).hostname}`;
-  const status = () => page.getByTestId('claude-status').textContent();
-  const until = (text, ms = 20000) => page.waitForFunction((t) => document.querySelector('[data-testid=claude-status]')?.textContent?.includes(t), text, { timeout: ms });
+  const card = () => page.getByTestId('connect-card').textContent();
+  const connected = () => page.waitForFunction(() => document.querySelector('[data-testid=claude-pill]')?.textContent?.includes('Claude connected'), null, { timeout: 25000 });
   try {
     await page.goto(appUrl);
     await page.waitForSelector('.sheet svg', { timeout: 30000 });
-    await page.getByTestId('source-claude').click();
-    await until('Found Claude');
-    check(`[${label}] choosing "Your Claude" finds the running Claude by itself and says what happens next`, /confirm/.test(await status()), (await status()).slice(0, 90));
+    await page.getByTestId('welcome-skip').click();
+    await page.waitForFunction(() => document.querySelector('[data-testid=connect-card]')?.textContent?.includes('Found Claude'), null, { timeout: 20000 });
+    check(`[${label}] the running Claude is found by itself, and the panel says what happens next`, /confirm/.test(await card()), (await card()).slice(0, 90));
     const asked = await claude.tool('get_live_selection');
     check(`[${label}] Claude's first tool call is told exactly what to ask the composer`, asked.error && asked.text.includes(`Is ${origin} your AllegroScore app?`) && asked.text.includes('confirm true'), asked.text.slice(0, 90));
     const status1 = await claude.tool('link_to_app');
     check(`[${label}] link_to_app says the same`, status1.text.includes(`${origin} is asking to connect`));
     const done = await claude.tool('link_to_app', { confirm: true });
     check(`[${label}] after the composer says yes, Claude confirms and is linked`, !done.error && done.text.includes('remembered'), done.text.slice(0, 70));
-    await until('connected');
+    await connected();
     check(`[${label}] the app shows connected, and the request box gives way to "type in the chat"`, (await page.getByTestId('ask-claude').count()) === 0 && /Claude chat/.test(await page.locator('.write-here').textContent()));
     const sel = await claude.tool('get_live_selection');
     check(`[${label}] Claude sees what is selected`, /In AllegroScore/.test(sel.text));
@@ -189,17 +203,20 @@ async function chatSession(appUrl) {
     check(`[${label}] "Write a request here instead" brings the box back`, (await page.getByTestId('ask-claude').count()) === 1);
     // Claude's chat ends: the app notices and starts looking again
     await claude.client.close();
-    await until('Looking for', 20000);
+    await page.waitForFunction(() => __model.assistant.state === 'watching', null, { timeout: 20000 });
     check(`[${label}] when the Claude chat ends, the app goes back to looking`, true);
     // a new chat (a new tool server, same remembered folder): it links by itself, nothing to confirm
     claude = await startClaude();
-    await until('connected', 25000);
+    await connected();
     const again = await claude.tool('get_live_selection');
     check(`[${label}] a new Claude chat links by itself, because the address was confirmed once`, !again.error && /In AllegroScore/.test(again.text), again.text.split('\n')[0]);
+    await page.getByTestId('settings-open').click();
+    await page.getByTestId('settings-tab-assistant').click();
     await page.getByTestId('claude-stop').click();
-    check(`[${label}] Disconnect stops it, and "Look for Claude" starts it again`, (await page.getByTestId('claude-resume').count()) === 1);
+    check(`[${label}] Disconnect (in Settings) stops it, and "Look for Claude" starts it again`, (await page.getByTestId('claude-resume').count()) === 1);
     await page.getByTestId('claude-resume').click();
-    await until('connected', 25000);
+    await page.getByTestId('settings-close').click();
+    await connected();
     check(`[${label}] and it reconnects`, true);
     check(`[${label}] nothing was sent to a model service`, modelCalls.length === 0, modelCalls.join(', '));
   } finally {

@@ -208,7 +208,7 @@ export class Bridge {
   /** Asks the linked app something and waits for its answer. */
   request<T>(request: LinkRequest, timeoutMs = 30_000): Promise<T> {
     const peer = this.#peer;
-    if (!peer || peer.readyState !== 1) return Promise.reject(new Error(this.#pendingApp ? `AllegroScore (the app at ${this.#pendingApp.origin}) is asking to connect. Ask the composer: "Is ${this.#pendingApp.origin} your AllegroScore app?" If they say yes, call link_to_app with confirm true, then try again.` : 'AllegroScore is not linked. Ask the composer to open AllegroScore in their browser and choose "Your Claude" in the Prof panel: it connects by itself. Call link_to_app to check, or to get a code they can paste (Prof panel > Claude connection > Paste a code instead).'));
+    if (!peer || peer.readyState !== 1) return Promise.reject(new Error(this.#pendingApp ? `AllegroScore (the app at ${this.#pendingApp.origin}) is asking to connect. Ask the composer: "Is ${this.#pendingApp.origin} your AllegroScore app?" If they say yes, call link_to_app with confirm true, then try again.` : 'AllegroScore is not linked. Ask the composer to open AllegroScore in their browser: it connects by itself. Call link_to_app to check, or to get a code they can paste (Settings > Assistant > "Prefer a ready-made message, or a code?").'));
     const id = this.#nextId++;
     return new Promise<T>((resolve, reject) => {
       const timer = setTimeout(() => { this.#pending.delete(id); reject(new Error('AllegroScore did not answer in time.')); }, timeoutMs);

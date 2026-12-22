@@ -1,5 +1,5 @@
 // Octave lines, glissando, cue notes, stem and beam choices: set from the app, drawn on the score, and respected when entering notes.
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };
 const b = await chromium.launch();

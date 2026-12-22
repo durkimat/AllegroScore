@@ -247,7 +247,7 @@ describe('the live link, as an assistant uses it', () => {
     expect(before.text).toContain('link_to_app');
     const first = await call('link_to_app');
     const code = /Link code: (\d+-[A-Z2-9]{8})/.exec(first.text)![1]!;
-    expect(first.text).toContain('Claude connection');
+    expect(first.text).toContain('Settings > Assistant');
     const app = fakeApp();
     app.link.connect(code);
     await waitFor(() => app.link.state === 'linked');

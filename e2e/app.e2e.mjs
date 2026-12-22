@@ -1,9 +1,15 @@
-import { chromium } from 'playwright';
+import { chromium } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const b = await chromium.launch();
 const errs = [];
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };
 const open = async (opts) => { const ctx = await b.newContext(opts); const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push('pageerror: ' + e)); p.on('console', (m) => m.type() === 'error' && errs.push('console: ' + m.text())); await p.goto(url); return p; };
+
+/** Opens Settings on a tab (the panel holds nothing that is set up once). */
+async function openSettings(page, tab) {
+  await page.getByTestId('settings-open').click();
+  await page.getByTestId(`settings-tab-${tab}`).click();
+}
 
 // ---------- Desktop ----------
 let p = await open({ viewport: { width: 1440, height: 900 } });
@@ -512,9 +518,10 @@ await pp.getByTestId('stop').click();
 // ---------- Style, trust level and rule overrides ----------
 const cp = await open({ viewport: { width: 1440, height: 900 } });
 await cp.waitForSelector('.sheet svg', { timeout: 30000 });
-const chipText = await cp.getByTestId('style-chip').textContent();
-check('the Prof panel shows the score style and a link to the checks', chipText.includes('Common practice') && chipText.includes('Checks'));
-await cp.getByTestId('style-chip').click();
+await cp.getByTestId('prof-tab-passages').click();
+check('the Passages tab shows the style in force', (await cp.getByTestId('style-here').textContent()).includes('Common practice'));
+await cp.getByTestId('prof-tab-prof').click();
+await openSettings(cp, 'checks');
 await cp.waitForSelector('[data-testid="rules-list"]');
 const itemCount = await cp.locator('[data-testid="rules-list"] li').count();
 const stateOf = (id) => cp.getByTestId(`rule-${id}`).locator('.badge.state').textContent();
@@ -531,7 +538,7 @@ await cp.getByTestId('checks-style').selectOption('jazz');
 check('changing the style changes which rules apply (jazz: parallel fifths do not)', (await cp.getByTestId('rule-voice-crossing').locator('.badge.state').textContent()) === 'Not applicable');
 await cp.getByTestId('override-voice-crossing').selectOption('warning');
 check('an explicit choice overrides the style', (await stateOf('voice-crossing')).startsWith('In use (warning)'));
-await cp.getByTestId('dialog-ok').click();
+await cp.getByTestId('settings-close').click();
 check('the style is stored in the score', await cp.evaluate(() => __model.doc.score.style === 'jazz'));
 await cp.getByRole('button', { name: 'Rework this' }).click();
 await cp.waitForSelector('[data-testid="card-A"]', { timeout: 15000 }).catch(() => {});
@@ -541,12 +548,12 @@ check('in jazz only the rule the user forced on is applied to Prof\'s options', 
 await cp.waitForTimeout(1200);
 await cp.reload(); await cp.waitForSelector('.sheet svg', { timeout: 30000 });
 check('trust settings and style are remembered after reload', await cp.evaluate(() => __model.ruleSettings.overrides['parallel-perfects'] === 'off' && __model.doc.score.style === 'jazz'));
-await cp.getByTestId('style-chip').click();
+await openSettings(cp, 'checks');
 await cp.getByTestId('checks-style').selectOption('baroque');
 await cp.getByTestId('override-parallel-perfects').selectOption('default');
 await cp.getByTestId('override-voice-crossing').selectOption('default');
 check('back in baroque, parallel fifths are an error again', (await stateOf('parallel-perfects')).startsWith('In use (error)'));
-await cp.getByTestId('dialog-ok').click();
+await cp.getByTestId('settings-close').click();
 await cp.getByRole('button', { name: 'Rework this' }).click();
 await cp.waitForSelector('[data-testid="card-A"]', { timeout: 15000 });
 const baroqueChecks = await cp.locator('[data-testid="checks-A"] li').allTextContents();
@@ -557,6 +564,7 @@ console.log('browser errors (rules):', errs.length ? errs : 'none');
 // ---------- Passages: own style, pinned techniques, notes, decision log ----------
 const ps = await open({ viewport: { width: 1440, height: 900 } });
 await ps.waitForSelector('.sheet svg', { timeout: 30000 });
+await ps.getByTestId('prof-tab-passages').click();
 await ps.getByTestId('passage-mark').click();
 await ps.waitForSelector('[data-testid="passage-editor"]');
 check('marking the selection creates a passage that follows the score style', await ps.evaluate(() => __model.passages.length === 1 && !__model.passages[0].style));
@@ -569,10 +577,11 @@ await ps.getByTestId('passage-add-technique').selectOption('suspension.4-3');
 await ps.getByTestId('passage-notes').fill('Wanted a **surprise** here, but not too sweet.');
 await ps.getByTestId('passage-notes').blur();
 check('the passage can have its own style, status, pinned technique and notes', await ps.evaluate(() => { const g = __model.passages[0]; return g.title === 'Bridge to the Amen' && g.style === 'baroque' && g.status === 'revisit' && g.techniques[0] === 'suspension.4-3' && g.notes.includes('surprise'); }));
-check('the Prof panel shows the style in force on the selection (the passage\'s, not the score\'s)', (await ps.getByTestId('style-chip').textContent()).includes('Baroque'));
+check('the Prof panel shows the style in force on the selection (the passage\'s, not the score\'s)', (await ps.getByTestId('style-here').textContent()).includes('Baroque'));
 check('the score itself is still in its own style', await ps.evaluate(() => __model.style === 'common-practice'));
 check('style and technique changes are in the decision log', (await ps.locator('[data-testid="passage-decisions"] li').count()) === 2);
 
+await ps.getByTestId('prof-tab-prof').click();
 await ps.getByRole('button', { name: 'Rework this' }).click();
 await ps.waitForSelector('[data-testid="card-B"]', { timeout: 15000 });
 await ps.getByTestId('decision-reason').fill('Keeps the line stepwise.');
@@ -581,6 +590,7 @@ await ps.waitForFunction(() => __model.passages[0].decisions.some((d) => d.kind 
 const dec = await ps.evaluate(() => __model.passages[0].decisions.find((d) => d.kind === 'accepted'));
 check('accepting an option logs it with the request, reason, options, checks, style and before/after music', dec.chosen === 'B' && dec.reason === 'Keeps the line stepwise.' && dec.request === 'Rework this' && dec.options.length === 3 && dec.checks.length > 0 && dec.style === 'baroque' && dec.before.includes('#allegro') && dec.after.includes('#allegro') && dec.before !== dec.after);
 check('the reason box is cleared for the next decision', await ps.evaluate(() => __model.pendingReason === ''));
+await ps.getByTestId('prof-tab-passages').click();
 check('the log shows in the panel', (await ps.getByTestId('passage-decisions').textContent()).includes('Accepted B'));
 await ps.getByTestId('undo').click();
 check('undoing the music keeps the log', await ps.evaluate(() => __model.passages[0].decisions.some((d) => d.kind === 'accepted') && !__model.doc.canUndo));
@@ -738,8 +748,8 @@ const sampledScale = await sp.evaluate(async () => {
 });
 check('the sampled piano plays the right notes in time (each window dominated by its own pitch)', sampledScale.notes.every((n, i) => n === i), JSON.stringify(sampledScale.notes));
 check('and it is audible and is a different sound from the synthesiser', sampledScale.loud > 0.003 && sampledScale.differs, JSON.stringify(sampledScale));
-await sp.evaluate(() => __model.openDialog('setup'));
-check('Setup shows the sampled-sound switch and says it is sampled', (await sp.getByTestId('setup-samples').isChecked()) && (await sp.getByTestId('sample-status-piano').textContent()).includes('sampled'));
+await openSettings(sp, 'sound');
+check('Settings shows the sampled-sound switch and says it is sampled', (await sp.getByTestId('setup-samples').isChecked()) && (await sp.getByTestId('sample-status-piano').textContent()).includes('sampled'));
 await sp.getByTestId('setup-samples').uncheck();
 check('switching it off is remembered', await sp.evaluate(() => __model.useSamples === false && localStorage.getItem('allegroscore:samples') === 'off'));
 console.log('browser errors (samples):', errs.length ? errs : 'none');
@@ -760,18 +770,24 @@ await rp.getByTestId('model-key').fill('k');
 await rp.getByTestId('model-name').fill('fast-model');
 await rp.getByTestId('model-strong').fill('careful-model');
 await rp.getByTestId('dialog-ok').click();
-check('with two models the Prof panel offers an effort switch', await rp.getByTestId('quality').isVisible());
+await openSettings(rp, 'advanced');
+check('with two models Settings offers an effort switch', await rp.getByTestId('quality').isVisible());
+await rp.getByTestId('settings-close').click();
 await rp.getByRole('button', { name: 'Explain' }).click();
 await rp.waitForSelector('[data-testid="tier-note"]', { timeout: 15000 });
 check('a question goes to the fast model, and the panel says so', modelsAsked.at(-1) === 'fast-model' && (await rp.getByTestId('tier-note').textContent()).includes('fast model'));
 await rp.getByTestId('think-harder').click();
 await rp.waitForFunction(() => document.querySelector('[data-testid="tier-note"]')?.textContent?.includes('careful model'), null, { timeout: 15000 });
 check('"Think harder" asks the same thing of the careful model', modelsAsked.at(-1) === 'careful-model');
+await openSettings(rp, 'advanced');
 await rp.getByTestId('quality-careful').click();
+await rp.getByTestId('settings-close').click();
 await rp.getByRole('button', { name: 'Explain' }).click();
 await rp.waitForFunction(() => document.querySelector('[data-testid="prof-message"]')?.textContent?.includes('careful-model'), null, { timeout: 15000 });
 check('Careful mode always uses the careful model', modelsAsked.at(-1) === 'careful-model' && await rp.evaluate(() => __model.quality === 'careful'));
+await openSettings(rp, 'advanced');
 await rp.getByTestId('quality-quick').click();
+await rp.getByTestId('settings-close').click();
 await rp.getByRole('button', { name: 'Rework this' }).click();
 await rp.waitForFunction(() => document.querySelector('[data-testid="prof-message"]')?.textContent?.includes('fast-model'), null, { timeout: 15000 });
 check('Quick mode always uses the fast model', modelsAsked.at(-1) === 'fast-model');
@@ -1232,7 +1248,9 @@ await lay.getByRole('button', { name: 'Explain' }).click();
 await lay.waitForFunction(() => window.__reqs.length === 3 && !__model.thinking, null, { timeout: 15000 });
 check('and the question on the new selection starts clean', await lay.evaluate(() => window.__reqs[2].history === undefined));
 check('Start fresh forgets the conversation', await (async () => { await lay.getByTestId('prof-fresh').click(); return (await lay.getByTestId('conversation-line').count()) === 0; })().catch(() => (lay.getByTestId('conversation-line').count().then((n) => n === 0))));
+await openSettings(lay, 'advanced');
 await lay.getByTestId('ambition-adventurous').click();
+await lay.getByTestId('settings-close').click();
 await lay.getByRole('button', { name: 'Explain' }).click();
 await lay.waitForFunction(() => window.__reqs.length === 4 && !__model.thinking, null, { timeout: 15000 });
 check('the ambition setting travels with the question', await lay.evaluate(() => window.__reqs[3].ambition === 'adventurous' && window.__reqs[3].history === undefined));
@@ -1452,6 +1470,7 @@ await tx.waitForSelector('.sheet svg', { timeout: 30000 });
 await tx.evaluate(() => { try { localStorage.removeItem('allegroscore:texture-intended'); } catch { /* none */ } });
 await tx.reload();
 await tx.waitForSelector('.sheet svg', { timeout: 30000 });
+await tx.getByTestId('prof-tab-problems').click();
 check('the demo\'s block chords are pointed out as texture notes (engine only, no model)', /Texture: \d+ notes?/.test(await tx.getByTestId('texture-summary').textContent()));
 await tx.getByTestId('texture-summary').click();
 check('the Texture section says how independent the parts are, with the Bach chorale figures, and offers to ask for flow when the parts only move with the tune', (await tx.getByTestId('independence-line').count()) >= 2 && /Bach chorales/.test(await tx.getByTestId('independence').textContent()) && /little counterpoint/.test(await tx.getByTestId('independence').textContent()) && (await tx.getByTestId('independence-ask').count()) === 1);
