@@ -20,11 +20,22 @@ export type ClientMessage =
   | { t: 'hello'; code: string; app: string }
   /** Ask to be linked by the page's own address (no code): accepted at once if the server already trusts that address, otherwise held until the composer confirms in their assistant's chat. */
   | { t: 'pair'; app: string }
+  /** A message the composer typed in the app, for the helper to give to Claude; `id` ties the answer to it. */
+  | { t: 'chat'; id: number; text: string }
+  | { t: 'chat_stop' }
+  /** Forget the conversation so far. */
+  | { t: 'chat_new' }
   | { t: 'reply'; id: number; ok: true; data: unknown }
   | { t: 'reply'; id: number; ok: false; error: string };
 
-/** `ready` answers a ping: whether this server is waiting for an app to pick up a code the composer's assistant was given. */
-export type ServerMessage = { t: 'welcome'; server: string } | { t: 'ready'; waiting: boolean; linked?: boolean; trusted?: boolean } | { t: 'pending'; origin: string } | { t: 'denied'; reason: string } | { t: 'request'; id: number; request: LinkRequest };
+/** What comes back while Claude works on a chat message: its words as they arrive, what it is doing, then `done` or `error`. */
+export type ChatEvent = { kind: 'text'; text: string } | { kind: 'activity'; text: string } | { kind: 'done' } | { kind: 'error'; message: string };
+
+/**
+ * `ready` answers a ping: whether this server is waiting for an app to pick up a code the composer's assistant was given. `chat` says that the server is the
+ * helper, which can talk to Claude for the app.
+ */
+export type ServerMessage = { t: 'welcome'; server: string; chat?: boolean } | { t: 'ready'; waiting: boolean; linked?: boolean; trusted?: boolean; chat?: boolean } | { t: 'chat_event'; id: number; event: ChatEvent } | { t: 'pending'; origin: string } | { t: 'denied'; reason: string } | { t: 'request'; id: number; request: LinkRequest };
 
 export interface SelectionInfo {
   title: string;
@@ -104,9 +115,13 @@ export interface AssistantLinkOptions {
   /** Answers one request from the assistant; throw an Error to send its message back as the failure. */
   handler: (request: LinkRequest) => Promise<unknown>;
   onChange: () => void;
+  /** Receives the answer to a message sent with `sendChat`, piece by piece. */
+  onChat?: (id: number, event: ChatEvent) => void;
   /** Replaceable for tests; default is the platform's WebSocket. */
   WebSocketImpl?: typeof WebSocket;
   connectTimeoutMs?: number;
+  /** Where to look for a tool server (tests use their own). */
+  ports?: { first: number; last: number };
 }
 
 /** The app's side of the link. */
@@ -116,6 +131,12 @@ export class AssistantLink {
   message = 'Not linked.';
   /** Which server answered (for display). */
   server = '';
+  /** True while linked to a helper that can talk to Claude for the app. */
+  canChat = false;
+  /** The chat message still being answered. */
+  #asking: number | undefined;
+  /** Looking for the helper while linked, or asking to link, with a tool server that cannot chat. */
+  #helperTimer: ReturnType<typeof setTimeout> | undefined;
   #socket: WebSocket | undefined;
   /** Set while looking for a waiting server; replaced or cleared to stop the search. */
   #waiting: object | undefined;
@@ -182,14 +203,17 @@ export class AssistantLink {
     const scan = async (): Promise<void> => {
       if (this.#waiting !== token) return;
       let port = 0;
+      const ports = this.#o.ports ?? LINK_PORTS;
       // not while the tab is in the background: no need to knock on local ports for a page nobody is looking at
       if (typeof document === 'undefined' || !document.hidden) {
         // servers take the first free port, so they sit side by side from the first: stop at the first closed one (failed connections to one address are slowed by browsers)
-        for (let p: number = LINK_PORTS.first; p <= LINK_PORTS.last; p++) {
+        // the helper (which can chat) is preferred to a tool server some other Claude window started
+        for (let p: number = ports.first; p <= ports.last; p++) {
           if (this.#waiting !== token) return;
           const r = await this.#probe(p);
           if (!r.open) break;
-          if (!r.linked) { port = p; break; }
+          if (!r.linked && (r.chat || !port)) port = p;
+          if (!r.linked && r.chat) break;
         }
       }
       if (this.#waiting !== token) return;
@@ -202,19 +226,40 @@ export class AssistantLink {
     void scan();
   }
 
+  /** A tool server some other Claude window started may be found first; the helper is the one wanted, whenever it appears. */
+  #lookForHelper(current: WebSocket, everyMs = 3000): void {
+    this.#helperTimer = setTimeout(async () => {
+      if (this.#socket !== current || this.canChat) return;
+      if (typeof document === 'undefined' || !document.hidden) {
+        const ports = this.#o.ports ?? LINK_PORTS;
+        for (let p: number = ports.first; p <= ports.last; p++) {
+          const r = await this.#probe(p);
+          if (this.#socket !== current) return;
+          if (!r.open) break;
+          if (r.chat && !r.linked) {
+            this.#socket = undefined;
+            current.close();
+            return this.#open('127.0.0.1', p, { pair: true });
+          }
+        }
+      }
+      this.#lookForHelper(current, everyMs);
+    }, everyMs);
+  }
+
   /** Asks whatever listens on this port, with a ping that never counts as a wrong code, whether it is a tool server and what state it is in. */
-  #probe(port: number): Promise<{ open: false } | { open: true; waiting: boolean; linked: boolean }> {
+  #probe(port: number): Promise<{ open: false } | { open: true; waiting: boolean; linked: boolean; chat?: boolean }> {
     const Impl = this.#o.WebSocketImpl ?? globalThis.WebSocket;
     return new Promise((resolve) => {
       let socket: WebSocket;
       try { socket = new Impl(`ws://127.0.0.1:${port}`); } catch { return resolve({ open: false }); }
-      const done = (r: { open: false } | { open: true; waiting: boolean; linked: boolean }) => { clearTimeout(timer); socket.onopen = socket.onmessage = socket.onerror = socket.onclose = null; try { socket.close(); } catch { /* already closed */ } resolve(r); };
+      const done = (r: { open: false } | { open: true; waiting: boolean; linked: boolean; chat?: boolean }) => { clearTimeout(timer); socket.onopen = socket.onmessage = socket.onerror = socket.onclose = null; try { socket.close(); } catch { /* already closed */ } resolve(r); };
       const timer = setTimeout(() => done({ open: false }), 1500);
       socket.onopen = () => socket.send(JSON.stringify({ t: 'ping' } satisfies ClientMessage));
       socket.onmessage = (ev) => {
         try {
-          const m = JSON.parse(String(ev.data)) as { t?: string; waiting?: boolean; linked?: boolean };
-          done({ open: true, waiting: m.t === 'ready' && m.waiting === true, linked: m.t !== 'ready' || m.linked === true });
+          const m = JSON.parse(String(ev.data)) as { t?: string; waiting?: boolean; linked?: boolean; chat?: boolean };
+          done({ open: true, waiting: m.t === 'ready' && m.waiting === true, linked: m.t !== 'ready' || m.linked === true, chat: m.chat === true });
         } catch { done({ open: true, waiting: false, linked: true }); }
       };
       socket.onerror = () => done({ open: false });
@@ -233,6 +278,9 @@ export class AssistantLink {
       return this.#set('failed', `Could not start the link: ${(e as Error).message}`);
     }
     this.#socket = socket;
+    clearTimeout(this.#helperTimer);
+    // a link made by looking around (not by a code the composer chose) gives way to the helper if it turns up
+    if ('pair' in auth) this.#lookForHelper(socket);
     const where = `${host}:${port}`;
     const timer = setTimeout(() => { if (this.#socket === socket && this.state === 'connecting') { this.#set('failed', `No answer from ${where}. Is the assistant's tool server running, and is the code from this session? (If this page is on another computer, the server must be reachable from it.)`); socket.close(); } }, this.#o.connectTimeoutMs ?? 6000);
     socket.onopen = () => socket.send(JSON.stringify(('code' in auth ? { t: 'hello', code: auth.code, app: this.#o.appName } : { t: 'pair', app: this.#o.appName }) satisfies ClientMessage));
@@ -242,15 +290,48 @@ export class AssistantLink {
       clearTimeout(timer);
       if (this.#socket !== socket) return;
       this.#socket = undefined;
+      clearTimeout(this.#helperTimer);
+      this.#endChat('The connection to Claude was lost before it finished.');
       if (this.state === 'linked') this.#set('off', 'The assistant disconnected.');
       else if (this.state === 'pending') this.#set('off', 'The assistant went away before it confirmed.');
       else if (this.state === 'connecting') this.#set('failed', 'The link closed before it was ready.');
     };
   }
 
+  /** Sends a message to Claude through the helper. False when there is no helper, or the last message is still being answered. */
+  sendChat(id: number, text: string): boolean {
+    if (!this.canChat || this.#asking !== undefined || !this.#post({ t: 'chat', id, text })) return false;
+    this.#asking = id;
+    return true;
+  }
+
+  stopChat(): void {
+    this.#post({ t: 'chat_stop' });
+  }
+
+  newChat(): void {
+    this.#post({ t: 'chat_new' });
+  }
+
+  #post(m: ClientMessage): boolean {
+    if (this.state !== 'linked' || !this.#socket || this.#socket.readyState !== 1) return false;
+    this.#socket.send(JSON.stringify(m));
+    return true;
+  }
+
+  /** The link has gone: nothing more will come for the message in hand, so say why. */
+  #endChat(why: string): void {
+    this.canChat = false;
+    const id = this.#asking;
+    this.#asking = undefined;
+    if (id !== undefined) this.#o.onChat?.(id, { kind: 'error', message: why });
+  }
+
   disconnect(): void {
+    this.#endChat('You disconnected before Claude finished.');
     this.#waiting = undefined;
     clearTimeout(this.#waitTimer);
+    clearTimeout(this.#helperTimer);
     const s = this.#socket;
     this.#socket = undefined;
     if (s) { try { s.close(); } catch { /* it was already closed */ } }
@@ -274,7 +355,12 @@ export class AssistantLink {
       this.#set('pending', `Found Claude. Tell it what you want to do with your score: it will ask you, once, to confirm that this app (${m.origin}) is yours.`);
     } else if (m.t === 'welcome') {
       this.server = m.server;
+      this.canChat = m.chat === true;
       this.#set('linked', `Linked to ${m.server}.`);
+    } else if (m.t === 'chat_event') {
+      if (m.id !== this.#asking) return;
+      if (m.event.kind === 'done' || m.event.kind === 'error') this.#asking = undefined;
+      this.#o.onChat?.(m.id, m.event);
     } else if (m.t === 'denied') {
       this.#set('failed', `The assistant refused the link: ${m.reason}`);
       socket.close();

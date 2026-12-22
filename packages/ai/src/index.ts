@@ -12,7 +12,7 @@ export { claudePrompt } from './claude-prompt';
 export { prepareOption, addedProblems } from './option';
 export type { PrepareOptionInput, PreparedOption } from './option';
 export { AssistantLink, LINK_PORTS, linkPortOrder, CODE_LENGTH, parseLinkCode, newLinkCode } from './link';
-export type { AssistantLinkOptions, ClientMessage, DecisionInfo, LinkRequest, LinkState, ProposeReply, SelectionInfo, ServerMessage, SourceInfo } from './link';
+export type { AssistantLinkOptions, ChatEvent, ClientMessage, DecisionInfo, LinkRequest, LinkState, ProposeReply, SelectionInfo, ServerMessage, SourceInfo } from './link';
 export { pickTechniques, pickMessage, parsePick, SHORTLIST } from './pick';
 export type { Complete, Picked } from './pick';
 export { composeBrief, composeTuneAwareBrief, reviseRequest, briefRequestMessage, texturePlan, scoreFacts, DEFAULT_BRIEF_TECHNIQUES } from './brief';

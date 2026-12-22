@@ -56,13 +56,19 @@ function AssistantSection({ model }: { model: AppModel }) {
   // curl does not trust a home server's own certificate; that server answers http on the same port
   const fromHere = url('allegroscore-mcp.mjs').replace(/^https:(?=\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.))/, 'http:');
   const command = `curl -fsSL -o ~/allegroscore-mcp.mjs ${fromHere} && claude mcp add --scope user allegroscore -- node ~/allegroscore-mcp.mjs`;
+  const helper = `curl -fsSL -o ~/allegroscore-mcp.mjs ${fromHere} && node ~/allegroscore-mcp.mjs autostart --allow ${window.location.origin}`;
   const linked = a.state === 'linked';
   const mark = (done: boolean) => (done ? '✓' : '•');
   return (
     <div className="assistant" data-testid="assistant">
         <div className="assistant-body">
+          <div data-testid="chat-setup">
+            <p><b>Chat inside AllegroScore.</b> {a.canChat ? '✓ The helper is running: type to Claude in the Prof panel.' : 'A small helper program on your computer lets you talk to Claude in the Prof panel, using the Claude you are signed in to. It needs Claude Code installed. Paste this into a terminal once; it then starts by itself when you log in.'}</p>
+            {!a.canChat && <CopyLine text={helper} id="helper-command" />}
+            {!a.canChat && <p className="muted">Claude is given AllegroScore's tools only: it cannot open your files or run commands. Once the helper is running, this page connects by itself.</p>}
+          </div>
           <div data-testid="assistant-setup">
-            <p><b>Use your own Claude with AllegroScore.</b> No API key or extra account: it uses the Claude you are already signed in to, on this computer.</p>
+            <p><b>Or talk to it in Claude's own window.</b> No API key or extra account: it uses the Claude you are already signed in to, on this computer.</p>
             <ol className="setup-steps">
               <li data-testid="step-install">
                 <b>Install the connector (once).</b> This lets Claude use AllegroScore's technique library and checks.

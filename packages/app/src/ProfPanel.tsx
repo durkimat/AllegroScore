@@ -52,9 +52,15 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
   const submit = () => {
     const t = text.trim();
     if (!t) return;
+    if (model.profSource === 'claude' && model.assistant.canChat) {
+      if (model.sendChat(t)) setText('');
+      return;
+    }
     setText('');
     void model.ask(t);
   };
+  // with the helper running, Claude is talked to here rather than in its own window
+  const chatting = model.profSource === 'claude' && model.assistant.state === 'linked' && model.assistant.canChat;
 
   return (
     <aside className="prof" data-testid="prof">
@@ -114,6 +120,8 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
             <button data-testid="simplify-for-grade" disabled={thinking || regions.length === 0} title="Asks Prof to make the parts that are harder than their grade easier" onClick={() => void model.ask(model.gradeTask!)}>Simplify for grade</button>
           )}
         </div>
+        ) : chatting ? (
+          model.chatLog.length === 0 && <><div><b>Ask Prof about your music.</b><div className="muted">It can see the bars you have selected. Its ideas appear here to hear and accept.</div></div><Starters model={model} /></>
         ) : model.assistant.state === 'linked' ? (
           <>
             <div><b>Say what you want in your Claude chat.</b><div className="muted">Claude can see the bars you have selected. Its ideas appear here.</div></div>
@@ -166,6 +174,8 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
             ))}
           </>
         )}
+
+        {chatting && <ChatLog model={model} />}
 
         {model.proposals.proposals.length > 0 && (
           <input className="reason" data-testid="decision-reason" value={model.pendingReason} placeholder="Why (optional, kept in the passage log)…" onChange={(e) => { model.pendingReason = e.target.value; model.touch(); }} />
@@ -230,17 +240,22 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           {model.lastUsage.thinkingTokens > 0 ? `, ${model.lastUsage.thinkingTokens.toLocaleString()} thinking` : ''}{model.lastUsage.requests > 1 ? `, ${model.lastUsage.requests} requests` : ''}) · this session {model.usage.totalTokens.toLocaleString()}
         </div>
       )}
-      {model.profSource === 'claude' && <ClaudeMessage model={model} />}
-      {model.profSource === 'claude' && !writeHere && (
+      {chatting && model.chatLog.length > 0 && (
+        <div className="usage muted">
+          <button className="btn-link" data-testid="chat-new" onClick={() => model.newChat()}>New conversation</button>
+        </div>
+      )}
+      {model.profSource === 'claude' && !chatting && <ClaudeMessage model={model} />}
+      {model.profSource === 'claude' && !chatting && !writeHere && (
         <div className="muted write-here">{model.assistant.state === 'linked' ? 'Type your request in the Claude chat. ' : ''}<button className="btn-link" data-testid="claude-write-here" onClick={() => setWriteHere(true)}>{model.assistant.state === 'linked' ? 'Write a request here instead' : 'Write a message to paste into Claude'}</button></div>
       )}
-      {(model.profSource === 'model' || writeHere) && <div className="compose">
+      {(model.profSource === 'model' || writeHere || chatting) && <div className="compose">
         <textarea
           ref={box}
           rows={1}
           data-testid="prof-input"
           value={text}
-          placeholder={model.profSource === 'claude' ? 'Tell Claude what you want for the selection… (Shift+Enter for a new line)' : 'Ask Prof about the selection… (Shift+Enter for a new line)'}
+          placeholder={chatting ? 'Ask Prof… (Shift+Enter for a new line)' : model.profSource === 'claude' ? 'Tell Claude what you want for the selection… (Shift+Enter for a new line)' : 'Ask Prof about the selection… (Shift+Enter for a new line)'}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -249,7 +264,11 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
             }
           }}
         />
-        <button className="btn primary" data-testid={model.profSource === 'claude' ? 'ask-claude' : 'ask-prof'} onClick={submit}>{model.profSource === 'claude' ? 'Ask Claude' : 'Ask'}</button>
+        {chatting
+          ? model.chatBusy
+            ? <button className="btn" data-testid="chat-stop" onClick={() => model.stopChat()}>Stop</button>
+            : <button className="btn primary" data-testid="chat-send" onClick={submit}>Send</button>
+          : <button className="btn primary" data-testid={model.profSource === 'claude' ? 'ask-claude' : 'ask-prof'} onClick={submit}>{model.profSource === 'claude' ? 'Ask Claude' : 'Ask'}</button>}
       </div>}
       </>}
     </aside>
@@ -393,6 +412,40 @@ function Suggestions({ model }: { model: AppModel }) {
         </div>
       ))}
       {copied === '!' && <div className="muted" role="status">This address does not allow copying: type it in the chat instead.</div>}
+    </div>
+  );
+}
+
+/** Ways to begin, sent at a press. */
+function Starters({ model }: { model: AppModel }) {
+  const asks = ['Make this line flow more smoothly', 'Harmonise these bars', 'Make the parts more independent', 'Explain what is happening here', 'Give me a few different options'];
+  return (
+    <div className="actions" data-testid="starters">
+      {asks.map((w) => <button key={w} onClick={() => model.sendChat(w)}>{w}</button>)}
+      {model.gradeTask && <button onClick={() => model.sendChat(model.gradeTask!)}>Simplify for grade</button>}
+    </div>
+  );
+}
+
+/** Claude's words as plain text with its **bold** shown; anything else it writes is shown as written. */
+const bold = (text: string) => text.split(/\*\*([^*\n]+)\*\*/).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
+
+function ChatLog({ model }: { model: AppModel }) {
+  const end = useRef<HTMLDivElement>(null);
+  const last = model.chatLog.at(-1);
+  // follow the answer as it arrives; once it is finished, bring any idea it sent into view
+  useEffect(() => {
+    const card = model.chatBusy ? null : end.current?.closest('.prof-body')?.querySelector('.card:last-child');
+    (card ?? end.current)?.scrollIntoView({ block: 'nearest' });
+  }, [model.chatLog.length, last?.text, model.chatBusy]);
+  return (
+    <div className="chat" data-testid="chat-log" aria-live="polite">
+      {model.chatLog.map((m, i) => (m.kind === 'activity'
+        // only what it is doing now: a finished answer keeps no list of steps
+        ? model.chatBusy && i === model.chatLog.length - 1 && <div key={i} className="muted chat-activity" data-testid="chat-activity">{m.text}…</div>
+        : <div key={i} className={`bubble chat-text${m.kind === 'you' ? ' me' : m.kind === 'error' ? ' error' : ''}`} data-testid={`chat-${m.kind}`}>{m.kind === 'claude' ? bold(m.text) : m.text}</div>))}
+      {model.chatBusy && <div className={last?.kind === 'activity' ? 'sr-busy' : 'muted'} data-testid="chat-busy">Prof is working…</div>}
+      <div ref={end} />
     </div>
   );
 }

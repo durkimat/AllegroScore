@@ -1,5 +1,5 @@
 import { AssistantLink, DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, SOURCE_BAR_LIMIT, askProf, claudePrompt, gloriaDemoProvider, newLinkCode, prepareOption } from '@allegroscore/ai';
-import type { Ambition, DecisionInfo, HistoryTurn, LinkRequest, ProposeReply, Quality, SelectionInfo, SourceInfo } from '@allegroscore/ai';
+import type { Ambition, ChatEvent, DecisionInfo, HistoryTurn, LinkRequest, ProposeReply, Quality, SelectionInfo, SourceInfo } from '@allegroscore/ai';
 import { Player, DEFAULT_REVERB, addMetronome, renderAudio, encodeWav, SampleLibrary, SoundfontEngine, buildPlayback, exportMidi } from '@allegroscore/audio';
 import soundfontProcessorUrl from 'spessasynth_lib/dist/spessasynth_processor.min.js?url';
 import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
@@ -765,9 +765,47 @@ export class AppModel {
     return problems;
   }
   /* ---------- the link to an assistant's tool server (docs/MCP.md): it reads the score and selection, and sends options that appear as A, B, C ---------- */
-  readonly assistant: AssistantLink = new AssistantLink({ appName: 'AllegroScore', handler: (r) => this.#answerAssistant(r), onChange: () => { if (this.assistant.state === 'linked') { try { localStorage.setItem('allegroscore:claude-setup-done', '1'); } catch { /* the setup steps just show again */ } } this.#bump(); queueMicrotask(() => this.#keepWatching()); } });
+  readonly assistant: AssistantLink = new AssistantLink({ appName: 'AllegroScore', handler: (r) => this.#answerAssistant(r), onChat: (id, event) => this.#hearChat(id, event), onChange: () => { if (this.assistant.state === 'linked') { try { localStorage.setItem('allegroscore:claude-setup-done', '1'); } catch { /* the setup steps just show again */ } } this.#bump(); queueMicrotask(() => this.#keepWatching()); } });
   /** Options an assistant has sent, and what the composer did with each; a missing status means it is still waiting, or was replaced. */
   #assistantOptions: { id: string; title: string; sentAt: string; status?: 'accepted' | 'rejected' }[] = [];
+
+  /* ---------- the chat with Claude inside the app, through the helper ---------- */
+  /** The conversation as shown: what the composer typed, what Claude said and did, and anything that went wrong. */
+  chatLog: { kind: 'you' | 'claude' | 'activity' | 'error'; text: string }[] = [];
+  chatBusy = false;
+  #chatId = 0;
+
+  /** Sends a message to Claude. False (and nothing changes) when there is no helper or the last answer is still coming. */
+  sendChat(text: string): boolean {
+    if (this.chatBusy || !this.assistant.sendChat(++this.#chatId, text)) return false;
+    this.chatBusy = true;
+    this.chatLog = [...this.chatLog, { kind: 'you', text }];
+    this.#bump();
+    return true;
+  }
+
+  stopChat(): void {
+    this.assistant.stopChat();
+  }
+
+  newChat(): void {
+    this.assistant.newChat();
+    this.chatLog = [];
+    this.chatBusy = false;
+    this.#chatId++; // anything still arriving belongs to the conversation just dropped
+    this.#bump();
+  }
+
+  #hearChat(id: number, event: ChatEvent): void {
+    if (id !== this.#chatId) return;
+    const last = this.chatLog.at(-1);
+    if (event.kind === 'done') this.chatBusy = false;
+    else if (event.kind === 'error') { this.chatBusy = false; this.chatLog = [...this.chatLog, { kind: 'error', text: event.message }]; }
+    else if (event.kind === 'activity') this.chatLog = [...this.chatLog, { kind: 'activity', text: event.text }];
+    else if (last?.kind === 'claude') this.chatLog = [...this.chatLog.slice(0, -1), { kind: 'claude', text: last.text + event.text }];
+    else this.chatLog = [...this.chatLog, { kind: 'claude', text: event.text.trimStart() }];
+    this.#bump();
+  }
 
   /** Who answers the composer's requests: the model service behind Prof, or the composer's own Claude (Desktop or Code) through the link. */
   profSource: 'model' | 'claude' = ((): 'model' | 'claude' => { try { return localStorage.getItem('allegroscore:prof-source') === 'model' ? 'model' : 'claude'; } catch { return 'claude'; } })();

@@ -194,7 +194,7 @@ describe('looking for an assistant by itself', () => {
   }
   const makeWatcher = () => new AssistantLink({ appName: 'AllegroScore', handler: async () => 'ok', onChange: () => undefined, WebSocketImpl: WatchSocket as unknown as typeof WebSocket });
 
-  it('skips servers that already have an app, pairs with the first free one, and is linked when it trusts this address', async () => {
+  it('skips servers that already have an app, pairs with a free one, and is linked when it trusts this address', async () => {
     WatchSocket.servers = new Map([[47321, { linked: true, onPair: 'welcome' }], [47322, { linked: false, onPair: 'welcome' }]]);
     WatchSocket.all = [];
     const link = makeWatcher();
@@ -204,7 +204,9 @@ describe('looking for an assistant by itself', () => {
     expect(link.state).toBe('linked');
     const pairs = WatchSocket.all.flatMap((s) => s.sent.map((m) => ({ url: s.url, m }))).filter((x) => (x.m as { t: string }).t === 'pair');
     expect(pairs).toEqual([{ url: 'ws://127.0.0.1:47322', m: { t: 'pair', app: 'AllegroScore' } }]);
-    expect(WatchSocket.all.some((s) => s.url.endsWith(':47323'))).toBe(false); // it stopped at the first free server
+    // it looks one further, in case the helper is there, and stops at the first closed port
+    expect(WatchSocket.all.some((s) => s.url.endsWith(':47323'))).toBe(true);
+    expect(WatchSocket.all.some((s) => s.url.endsWith(':47324'))).toBe(false);
   });
 
   it('shows that it is waiting for the composer to confirm, and keeps quiet when nothing is running', async () => {

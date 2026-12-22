@@ -5,6 +5,22 @@ The AllegroScore **tool server** lets an AI assistant you already use (Claude De
 Aimed at a computer or tablet with the assistant's app open beside AllegroScore. Phones are not supported: the server runs on your computer, and the web and phone Claude apps cannot reach a local server.
 
 ## Easiest setup: the steps are in the app
+## Chat inside AllegroScore (the helper)
+
+A small program on your computer starts your own Claude for the app, so you type to it in the Prof panel. You need Node and Claude Code, signed in (`claude`, once). **Settings > Assistant** shows the command for your app; it is:
+
+```
+curl -fsSL -o ~/allegroscore-mcp.mjs http://YOUR-APP/downloads/allegroscore-mcp.mjs && node ~/allegroscore-mcp.mjs autostart --allow http://YOUR-APP
+```
+
+`autostart` installs a systemd user service (Linux) that runs now and at each login; `helper --allow ...` runs it in the terminal instead. Stop it with `systemctl --user disable --now allegroscore-helper`. Run the command again to update.
+
+How it is restricted: only the addresses given with `--allow` can connect; Claude is run with no built-in tools (no files, no command line), none of your settings, MCP servers or saved memory, and only AllegroScore's tools, served on this computer with a secret made each time the helper starts. It runs the unmodified `claude` program, which signs in as you set it up; an `ANTHROPIC_API_KEY` in the environment is not passed on, so it uses your subscription. It is for your own use: before offering it to other people, read Anthropic's [terms for Claude Code](https://code.claude.com/docs/en/legal-and-compliance) and confirm with them.
+
+`ALLEGROSCORE_CHAT_MODEL` picks the model (for example `haiku` or `sonnet`); otherwise Claude Code's default is used.
+
+## In Claude's own window
+
 In AllegroScore, open **Settings > Assistant** (the welcome on first use, or the connection label at the top of the Prof panel, goes there too). Your own Claude is the default; the built-in demo and the model service are under **Settings > Advanced**. The screen shows its own steps, so you should not need this page:
 1. **Install the connector (once).** On Linux (and for Claude Code anywhere) copy the one-line command from that screen into a terminal. On Mac or Windows with Claude Desktop, download the `.mcpb` file there and open it. Start a new Claude chat afterwards.
 2. **Leave the app open.** It looks, quietly, for a running Claude with the connector.

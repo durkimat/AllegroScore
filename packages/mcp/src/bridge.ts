@@ -5,12 +5,20 @@ import { dirname, join } from 'node:path';
 import { WebSocketServer } from 'ws';
 import type { RawData, WebSocket } from 'ws';
 import { LINK_PORTS, linkPortOrder, newLinkCode } from '@allegroscore/ai';
-import type { ClientMessage, LinkRequest, ServerMessage } from '@allegroscore/ai';
+import type { ChatEvent, ClientMessage, LinkRequest, ServerMessage } from '@allegroscore/ai';
+
+/** Talks to Claude for the linked app (the helper provides one; a tool server started by Claude itself has none). */
+export interface Chat {
+  send(text: string, emit: (event: ChatEvent) => void): void;
+  stop(): void;
+  reset(): void;
+}
 
 const HELLO_WITHIN_MS = 5000;
 const MAX_FAILURES = 5;
 const LOCK_MS = 60_000;
 const MAX_MESSAGE = 25 * 1024 * 1024;
+const MAX_CHAT = 8000;
 
 /**
  * The tool server's end of the live link to AllegroScore. It listens only on this computer (127.0.0.1) once asked, hands out a one-time code, and talks to at most one
@@ -39,7 +47,7 @@ export class Bridge {
   /** Name the app gave when it linked. */
   appName = '';
 
-  constructor(private readonly options: { origins?: string[]; ports?: { first: number; last: number }; trustFile?: string; /** How long link_to_app waits for an app to turn up before it answers (milliseconds). */ patienceMs?: number } = {}) {
+  constructor(private readonly options: { origins?: string[]; ports?: { first: number; last: number }; trustFile?: string; /** How long link_to_app waits for an app to turn up before it answers (milliseconds). */ patienceMs?: number; chat?: Chat } = {}) {
     this.#trustFile = options.trustFile ?? join(process.env.ALLEGROSCORE_CONFIG_DIR ?? join(homedir(), '.config', 'allegroscore'), 'trusted-apps.json');
     this.#trusted = new Set(readTrusted(this.#trustFile));
     const list = options.origins ?? (process.env.ALLEGROSCORE_APP_ORIGINS ? process.env.ALLEGROSCORE_APP_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean) : []);
@@ -93,7 +101,7 @@ export class Bridge {
       const hello = parse(raw);
       if (hello?.t === 'ping') {
         // lets the app ask "are you the one I am waiting for?" without sending a code, so a wrong server is never shown (or locked by) a wrong one
-        send(socket, { t: 'ready', waiting: this.#waiting, linked: this.linked, trusted: this.#isTrusted(origin) });
+        send(socket, { t: 'ready', waiting: this.#waiting, linked: this.linked, trusted: this.#isTrusted(origin), ...(this.options.chat ? { chat: true } : {}) });
         socket.close(1000, 'ready');
         return;
       }
@@ -120,11 +128,12 @@ export class Bridge {
     this.#peer?.close(1000, 'replaced by a newer link');
     this.#peer = socket;
     this.appName = app;
-    send(socket, { t: 'welcome', server: 'AllegroScore tool server' });
-    socket.on('message', (data) => this.#answer(data));
+    send(socket, { t: 'welcome', server: this.options.chat ? 'AllegroScore helper' : 'AllegroScore tool server', ...(this.options.chat ? { chat: true } : {}) });
+    socket.on('message', (data) => this.#answer(socket, data));
     socket.on('close', () => {
       if (this.#peer !== socket) return;
       this.#peer = undefined;
+      this.options.chat?.stop();
       this.#failAll(new Error('AllegroScore disconnected from the link.'));
     });
     this.#changed();
@@ -180,9 +189,24 @@ export class Bridge {
     });
   }
 
-  #answer(raw: RawData): void {
+  #chat(socket: WebSocket, m: Record<string, unknown>): void {
+    const chat = this.options.chat;
+    if (!chat) return;
+    if (m.t === 'chat_stop') chat.stop();
+    else if (m.t === 'chat_new') chat.reset();
+    else if (m.t === 'chat' && typeof m.id === 'number' && typeof m.text === 'string' && m.text.trim()) {
+      const id = m.id;
+      chat.send(m.text.slice(0, MAX_CHAT), (event) => send(socket, { t: 'chat_event', id, event }));
+    }
+  }
+
+  #answer(socket: WebSocket, raw: RawData): void {
+    // only the app that is linked now may ask for anything
+    if (socket !== this.#peer) return;
     const m = parse(raw);
-    if (!m || m.t !== 'reply' || typeof m.id !== 'number') return;
+    if (!m) return;
+    if (m.t === 'chat' || m.t === 'chat_stop' || m.t === 'chat_new') return this.#chat(socket, m);
+    if (m.t !== 'reply' || typeof m.id !== 'number') return;
     const p = this.#pending.get(m.id);
     if (!p) return;
     clearTimeout(p.timer);
@@ -218,6 +242,7 @@ export class Bridge {
   }
 
   close(): void {
+    this.options.chat?.stop();
     this.#failAll(new Error('The link was closed.'));
     this.#peer?.close();
     this.#wss?.close();

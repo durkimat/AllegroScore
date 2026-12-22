@@ -508,3 +508,9 @@ header .title { max-width: 16em; }
 .suggestions { display: flex; flex-direction: column; gap: 6px; }
 .prof-tabs button { padding: 5px 2px; font-size: 13px; white-space: nowrap; }
 @media (max-width: 700px) { .settings { flex-direction: column; } .settings nav { width: auto; flex-direction: row; overflow-x: auto; } .settings nav b { display: none; } }
+
+/* ---- the chat with Claude in the Prof panel ---- */
+.chat { display: flex; flex-direction: column; gap: 8px; }
+.chat-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-activity { font-size: 12px; }
+.sr-busy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
