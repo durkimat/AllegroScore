@@ -12,7 +12,9 @@ Status: the research as first written is below; the figures and gaps in it descr
 - Breath marks and caesuras; segno, coda, Fine and D.C./D.S. jumps, followed in playback.
 - Notes can be played in from a MIDI keyboard. The browser only allows this over https or on `localhost`, so not on the home server as it is now.
 
-Still open from the lists below: true page view, 8va lines, glissando, beam and stem control, cue notes, better orchestral samples (someone needs to listen), choir vowels from lyrics (same), dark mode, offline install and cloud save (need https or a decision).
+Then, the same day: the mixer is saved with the score; a long press opens the score menu; octave lines, glissando, cue notes, stem and beam control; a read-only page view; dark mode; https on the home server ([HTTPS.md](HTTPS.md)); and `npm run test:e2e` runs every browser check.
+
+Still open from the lists below: editing in page view, better orchestral samples (someone needs to listen), choir vowels from lyrics (same), offline install and cloud save (hosting: see [HOSTING-OPTIONS.md](HOSTING-OPTIONS.md)), and tuplets the score model cannot hold.
 - Clipped palette tabs and "Adventurous" button fixed; the speed control is labelled.
 - **The proposed layout, built** (approved 2026-12-22): one-row top bar with a File menu, playback floating over the score, tools listed by name with their keys, the score on a page with title and composer, problems as a count with marks off until asked, Prof / Problems / Properties tabs, and a tablet layout. Differences from the mock-up: there is no Page/Continuous switch (the page is one long sheet; real page breaks are only in print), and "My part" is still the "Focus" button.
 
