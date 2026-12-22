@@ -1057,7 +1057,7 @@ await lay.getByTestId('part-menu-solo').click();
 await lay.keyboard.press('Escape');
 check('Escape closes the popover', (await lay.getByTestId('part-menu').count()) === 0);
 check('part volume changes how loud that part plays', await lay.evaluate((id) => { __model.selectEvent(id); __model.setAuditionScope('single'); __model.setAuditionBoost(0); __model.setPartVolume('S1', 1); void __model.audition(); const full = __model.lastAudition.editedVelocity; __model.setPartVolume('S1', 0.5); void __model.audition(); const half = __model.lastAudition.editedVelocity; __model.setPartVolume('S1', 1); __model.setAuditionScope('all'); __model.setAuditionBoost(6); return half < full; }, firstId));
-await lay.evaluate(() => { __model.undo(); __model.partVolume = {}; });
+await lay.evaluate(() => { __model.undo(); __model.setPartVolume('A1', 1); });
 // ---- Arrange commands act on every selected region ----
 const regionCheck = await lay.evaluate(() => {
   const m = __model; const score = () => m.doc.score; const notes = (bar, part) => (score().measures[bar].voices[part + ':0:1'] ?? []).filter((e) => e.pitches.length);

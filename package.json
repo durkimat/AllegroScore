@@ -11,7 +11,8 @@
     "build": "npm run build -w @allegroscore/core && npm run build -w @allegroscore/render && npm run build -w @allegroscore/ai && npm run build -w @allegroscore/audio && npm run build -w @allegroscore/techniques && npm run build -w @allegroscore/mcp && npm run build -w @allegroscore/app",
     "typecheck": "tsc -b packages/core packages/render packages/ai packages/audio packages/techniques packages/mcp packages/app",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "node tools/run-e2e.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

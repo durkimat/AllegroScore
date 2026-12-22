@@ -1,5 +1,5 @@
 import type { HarmonyMark, Barline, ClefSign, Ending, LyricSyllable, Measure, Part, Score, ScoreEvent, TimeSignature, KeySignature, VoiceRef } from './model';
-import { parseVoiceKey } from './model';
+import { parseVoiceKey, cleanMix } from './model';
 import { styleInfo } from './knowledge';
 import { normaliseChordSymbol } from './chords';
 import { PART_PRESETS } from './presets';
@@ -45,7 +45,7 @@ export interface PassagePatch {
 }
 
 /** True for commands that only change notes about the music (passages), not the music. They do not take part in undo and redo. */
-export const isMetadataCommand = (c: Command): boolean => c.type === 'addPassage' || c.type === 'updatePassage' || c.type === 'removePassage' || c.type === 'addDecision';
+export const isMetadataCommand = (c: Command): boolean => c.type === 'addPassage' || c.type === 'updatePassage' || c.type === 'removePassage' || c.type === 'addDecision' || c.type === 'setPartMix';
 
 export type Command =
   | { type: 'insertEvent'; measureId: string; voice: VoiceRef; event: ScoreEvent; index?: number }
@@ -68,6 +68,8 @@ export type Command =
   | { type: 'setPartGrade'; partId: string; grade: number | null }
   /** Gives a part an instrument from the preset table: its sound, its transposition and (when the staves match) its clef. The notes keep sounding as they were. */
   | { type: 'setPartInstrument'; partId: string; instrument: string; name?: string }
+  /** How loud a part is and where it sits; an omitted value stays as it is. Not an undo step. */
+  | { type: 'setPartMix'; partId: string; volume?: number; pan?: number }
   | { type: 'setTitle'; title: string }
   | { type: 'setComposer'; composer: string }
   | { type: 'setStyle'; style: string | null }
@@ -288,6 +290,15 @@ export function applyCommand(score: Score, command: Command): Score {
       }
       if (!styleInfo(command.style)) throw new CommandError(`Unknown style '${command.style}'`);
       return { ...score, style: command.style };
+    }
+    case 'setPartMix': {
+      if (!score.parts.some((p) => p.id === command.partId)) throw new CommandError(`Unknown part '${command.partId}'`);
+      const { mix: before, ...rest } = score;
+      const mix = { ...(before ?? {}) };
+      const next = cleanMix({ ...mix[command.partId], ...(command.volume !== undefined ? { volume: command.volume } : {}), ...(command.pan !== undefined ? { pan: command.pan } : {}) });
+      if (next) mix[command.partId] = next;
+      else delete mix[command.partId];
+      return Object.keys(mix).length > 0 ? { ...rest, mix } : rest;
     }
     case 'setTitle':
       return { ...score, title: command.title.trim() || 'Untitled' };

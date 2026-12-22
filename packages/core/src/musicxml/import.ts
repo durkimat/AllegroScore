@@ -2,8 +2,8 @@ import { TICKS_PER_QUARTER, durationTicks } from '../duration';
 import type { Dots, Duration, DurationBase } from '../duration';
 import type { IdGenerator } from '../ids';
 import { isValidId } from '../ids';
-import type { ClefSign, KeySignature, LyricSyllable, Measure, Part, PartTransposition, Score, ScoreEvent, TimeSignature } from '../model';
-import { ARTICULATIONS, eventTicks, isDynamic, isSupportedTuplet, measureLength, staffKey, voiceKey } from '../model';
+import type { PartMix, ClefSign, KeySignature, LyricSyllable, Measure, Part, PartTransposition, Score, ScoreEvent, TimeSignature } from '../model';
+import { ARTICULATIONS, cleanMix, eventTicks, isDynamic, isSupportedTuplet, measureLength, staffKey, voiceKey } from '../model';
 import type { Articulation, Dynamic, Hairpin, Ornament, TupletRatio } from '../model';
 import { isStep, spellMidi } from '../pitch';
 import { drumAtPosition } from '../drums';
@@ -541,6 +541,12 @@ export function parseMusicXml(xml: string, nextId: IdGenerator): ImportResult {
     }
   }
   const score: Score = { id: takeId(undefined, 'part'), title, ...(composer ? { composer } : {}), ...(style ? { style } : {}), ...(passages ? { passages } : {}), parts, measures };
+  const mixField = childrenNamed(child(child(root, 'identification') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous') ?? { name: '', attrs: {}, children: [], text: '' }, 'miscellaneous-field').find((f) => f.attrs.name === 'allegroscore-mix');
+  if (mixField) {
+    const mix = readMix(mixField.text, new Set(parts.map((p) => p.id)));
+    if (mix === undefined) warnings.push({ code: 'mix-dropped', message: 'The saved mixer settings were damaged and could not be restored' });
+    else if (Object.keys(mix).length > 0) score.mix = mix;
+  }
   return { score, warnings };
 }
 
@@ -562,6 +568,23 @@ const isSignDirection = (el: El): boolean => {
   const a = child(el, 'sound')?.attrs;
   return Boolean(a && (a.dacapo || a.dalsegno || a.fine || a.tocoda));
 };
+
+/** The saved mixer settings, for parts that exist; undefined when the text is not what was written. */
+function readMix(text: string, partIds: Set<string>): Record<string, PartMix> | undefined {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return undefined;
+  const out: Record<string, PartMix> = {};
+  for (const [id, value] of Object.entries(raw)) {
+    const m = partIds.has(id) && typeof value === 'object' && value !== null ? cleanMix(value as PartMix) : undefined;
+    if (m) out[id] = m;
+  }
+  return out;
+}
 
 function readPitch(el: El, part: string, measure: number): Pitch {
   const step = childText(el, 'step') ?? '';

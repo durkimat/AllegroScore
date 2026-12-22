@@ -191,6 +191,19 @@ export interface Measure {
   voices: Record<string, ScoreEvent[]>;
 }
 
+export interface PartMix {
+  volume?: number;
+  pan?: number;
+}
+
+/** Keeps a part's mix within range and leaves out what is at its normal value; undefined when nothing is left. */
+export function cleanMix(m: PartMix): PartMix | undefined {
+  const volume = Number.isFinite(m.volume) ? Math.max(0, Math.min(1.5, m.volume!)) : 1;
+  const pan = Number.isFinite(m.pan) ? Math.max(-1, Math.min(1, m.pan!)) : 0;
+  if (volume === 1 && pan === 0) return undefined;
+  return { ...(volume !== 1 ? { volume } : {}), ...(pan !== 0 ? { pan } : {}) };
+}
+
 export interface Score {
   id: string;
   title: string;
@@ -198,6 +211,8 @@ export interface Score {
   composer?: string;
   /** The musical style the score is written in (a key from `STYLES`). It decides which theory checks apply. Omitted = common practice. */
   style?: string;
+  /** How loud each part is (1 = as written) and where it sits (-1 left to 1 right), by part id. Saved with the score; not part of undo/redo. */
+  mix?: Record<string, PartMix>;
   /** Marked stretches of the score with their own style, notes and decision log. Not part of undo/redo. */
   passages?: Passage[];
   parts: Part[];

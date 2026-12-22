@@ -34,7 +34,13 @@ const played = await p.evaluate(() => __model.player.startedMidi.slice(0, 6));
 check('playback starts with a count-in of clicks, the first accented', played.slice(0, 4).join() === '96,89,89,89', played.join());
 await p.evaluate(() => __model.stopPlayback());
 check('the metronome button shows it is on', (await p.getByTestId('metronome').getAttribute('aria-pressed')) === 'true');
-const bank = await p.evaluate(async () => __model.soundfontAvailable);
+// the mixer is saved with the score: it survives undoing a note and reloading the page
+await p.evaluate(() => { __model.undo(); __model.redo(); __model.flushAutosave(); });
+await p.reload();
+await p.waitForSelector('.sheet svg', { timeout: 30000 });
+const kept = await p.evaluate(() => JSON.stringify(__model.doc.score.mix));
+check('volume and position are still there after a reload', kept === JSON.stringify({ [ids[0]]: { pan: -1 }, [ids[1]]: { pan: 1 } }), kept);
+const bank = await p.evaluate(async () => { await __model.soundfont.available().then((ok) => { __model.soundfontAvailable = ok; }); return __model.soundfontAvailable; });
 await p.getByTestId('file-menu').click();
 const [download] = await Promise.all([p.waitForEvent('download', { timeout: 180000 }), p.getByTestId('file-audio').click()]);
 const wav = readFileSync(await download.path());

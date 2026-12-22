@@ -57,6 +57,22 @@ check('tablet: the score has the full width until Prof is asked for', !(await p.
 check('tablet: playback sits above the tools', (await box(p, '.transport')).bottom <= bar.y + 1);
 await p.getByTestId('prof-toggle').tap();
 check('tablet: the Prof button brings the panel in', await p.locator('.prof-wrap').isVisible());
+await p.getByTestId('prof-toggle').tap();
+// holding a finger on a note opens the menu; a drag (a scroll) does not
+const note = await p.evaluate(() => { const id = __model.doc.score.measures[0].voices['S1:0:1'][0].id; const r = document.querySelector(`[id="${id}"] .notehead`).getBoundingClientRect(); return { id, x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+const cdp = await p.context().newCDPSession(p);
+const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+await touch('touchStart', note.x, note.y);
+await p.waitForTimeout(800);
+await touch('touchEnd');
+check('tablet: a long press on a note opens its menu', (await p.getByTestId('context-menu').count()) === 1 && (await p.evaluate(() => __model.selectedEventId)) === note.id);
+await p.getByTestId('menu-staccato').tap();
+check('tablet: and the menu works by tapping', await p.evaluate((id) => __core.locateEvent(__model.doc.score, id).event.articulations?.includes('staccato'), note.id));
+await touch('touchStart', note.x, note.y);
+await touch('touchMove', note.x, note.y - 60);
+await p.waitForTimeout(800);
+await touch('touchEnd');
+check('tablet: a finger that moves is scrolling, and opens nothing', (await p.getByTestId('context-menu').count()) === 0);
 await p.screenshot({ path: `${shots}/layout-2-tablet.png` });
 
 // ---- tablet, held upright ----

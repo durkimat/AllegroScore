@@ -111,8 +111,9 @@ function defaultLabel(c: Command): string {
 
 /** Takes the music of `next` but the passages (notes, decisions) of `current`: passages are not part of undo. */
 function keepPassages(next: Score, current: Score): Score {
-  if (next.passages === current.passages) return next;
-  const { passages: _drop, ...rest } = next;
+  if (next.passages === current.passages && next.mix === current.mix) return next;
+  const { passages: _drop, mix: _mix, ...rest } = next;
   void _drop;
-  return current.passages ? { ...rest, passages: current.passages } : rest;
+  void _mix;
+  return { ...rest, ...(current.passages ? { passages: current.passages } : {}), ...(current.mix ? { mix: current.mix } : {}) };
 }

@@ -411,6 +411,18 @@ export function ScoreView({ model }: { model: AppModel }) {
   /** Right-click or long-press: select what is under the pointer (unless it is already in the selection), then offer what can be done with it. */
   function onContextMenu(e: React.MouseEvent) {
     e.preventDefault();
+    cancelLongPress();
+    openMenuAt(e);
+  }
+
+  // A touch held still opens the same menu: some tablets send no right-click for it.
+  const longPress = useRef<{ timer: number; x: number; y: number } | null>(null);
+  const longPressed = useRef(false);
+  function cancelLongPress() {
+    if (longPress.current) window.clearTimeout(longPress.current.timer);
+    longPress.current = null;
+  }
+  function openMenuAt(e: { target: EventTarget; clientX: number; clientY: number }) {
     clearGhost();
     const ids = new Set(cells.current.flatMap((c) => c.events.map((x) => x.id)));
     let el: Element | null = e.target as Element;
@@ -437,6 +449,10 @@ export function ScoreView({ model }: { model: AppModel }) {
 
   function onClick(e: React.MouseEvent) {
     clearGhost();
+    if (longPressed.current) {
+      longPressed.current = false; // lifting the finger after a long press is not a tap on the score
+      return;
+    }
     if (justDragged.current) return; // this click is the end of a drag-select
     if (model.overlayJustClosed) return; // this click only closed a popover; it is not a click on the score
     const label = (e.target as Element).closest?.('g.part-label');
@@ -620,7 +636,13 @@ export function ScoreView({ model }: { model: AppModel }) {
   }
 
   function onPointerDown(e: React.PointerEvent) {
+    cancelLongPress();
+    longPressed.current = false;
     if (model.overlayJustClosed) return;
+    if (e.pointerType === 'touch' && e.isPrimary) {
+      const at = { target: e.target, clientX: e.clientX, clientY: e.clientY };
+      longPress.current = { x: e.clientX, y: e.clientY, timer: window.setTimeout(() => { longPress.current = null; longPressed.current = true; openMenuAt(at); }, 550) };
+    }
     if (model.tool === 'select' && e.button === 0 && e.isPrimary && e.pointerType !== 'touch') {
       const n = noteUnder(e);
       if (n && (locateEvent(displayed, n.id)?.event.pitches.length ?? 0) > 0) {
@@ -633,6 +655,7 @@ export function ScoreView({ model }: { model: AppModel }) {
     drag.current = { x: e.clientX, y: e.clientY, ctrl: e.ctrlKey || e.metaKey, active: false };
   }
   function onPointerMove(e: React.PointerEvent) {
+    if (longPress.current && Math.hypot(e.clientX - longPress.current.x, e.clientY - longPress.current.y) > 10) cancelLongPress(); // that is a scroll
     const nd = noteDrag.current;
     if (nd) {
       if (!nd.active) {
@@ -664,6 +687,7 @@ export function ScoreView({ model }: { model: AppModel }) {
     drawPreview(a && b ? regionForBox(a, b) : undefined);
   }
   function onPointerUp(e: React.PointerEvent) {
+    cancelLongPress();
     const nd = noteDrag.current;
     noteDrag.current = null;
     if (nd?.active) {
@@ -736,7 +760,7 @@ export function ScoreView({ model }: { model: AppModel }) {
           <div className="paper-title">{model.doc.score.title}</div>
           {model.doc.score.composer && <div className="paper-composer">{model.doc.score.composer}</div>}
         </div>
-        <div className="sheet" ref={sheetRef} onDragStart={(e) => e.preventDefault()} onClick={onClick} onContextMenu={onContextMenu} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} />
+        <div className="sheet" ref={sheetRef} onDragStart={(e) => e.preventDefault()} onClick={onClick} onContextMenu={onContextMenu} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={cancelLongPress} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} />
       </div>
       <div className="marquee" data-testid="marquee" ref={marqueeRef} style={{ display: 'none' }} />
       {lyricBox && (

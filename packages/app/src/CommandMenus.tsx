@@ -58,9 +58,10 @@ export function ContextMenu({ model }: { model: AppModel }) {
     if (!open) return;
     const away = (e: Event) => { if (!ref.current?.contains(e.target as Node)) model.closeContextMenu(); };
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); model.closeContextMenu(); } };
-    window.addEventListener('mousedown', away);
+    // pointerdown, not mousedown: after a long press the browser sends a late mousedown that would close the menu as the finger lifts
+    window.addEventListener('pointerdown', away);
     window.addEventListener('keydown', esc, true);
-    return () => { window.removeEventListener('mousedown', away); window.removeEventListener('keydown', esc, true); };
+    return () => { window.removeEventListener('pointerdown', away); window.removeEventListener('keydown', esc, true); };
   }, [open, model]);
   // keep it on the screen
   useLayoutEffect(() => {

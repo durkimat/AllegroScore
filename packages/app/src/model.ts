@@ -10,7 +10,7 @@ import {
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
-import type { Part, Pitch, Step } from '@allegroscore/core';
+import type { Part, PartMix, Pitch, Step } from '@allegroscore/core';
 import type { MidiImportOptions } from '@allegroscore/core';
 import { arrangeForInstruments, beatTicksFor, chordBarsText, measureLength, parseChordBars, melodyToChoir, suggestChoirLines, instrumentFacts, soundingPitch, writtenKeyAt, writtenPitch, durationTicks, spellMidi, toMidi } from '@allegroscore/core';
 import type { ArrangeLine, ArrangeLineReport } from '@allegroscore/core';
@@ -526,9 +526,23 @@ export class AppModel {
     } catch { /* the choices just are not remembered */ }
   }
   /** Per-part volume (1 = as written), set from the part popover on the score. */
-  partVolume: Record<string, number> = {};
+  get partVolume(): Record<string, number> {
+    return this.#mixOf('volume');
+  }
   /** Per-part place between the speakers, -1 (left) to 1 (right); parts not listed are in the middle. */
-  partPan: Record<string, number> = {};
+  get partPan(): Record<string, number> {
+    return this.#mixOf('pan');
+  }
+  /** Mixer settings for a score that cannot be changed (a locked source): kept for this session only. */
+  #looseMix = new WeakMap<Score, Record<string, PartMix>>();
+  #mixOf(key: keyof PartMix): Record<string, number> {
+    const mix = { ...(this.doc.score.mix ?? {}), ...(this.#looseMix.get(this.doc.score) ?? {}) };
+    return Object.fromEntries(Object.entries(mix).flatMap(([id, m]) => (m[key] !== undefined ? [[id, m[key]]] : [])));
+  }
+  #setMix(partId: string, change: PartMix): void {
+    if (this.doc.locked) this.#looseMix.set(this.doc.score, { ...(this.#looseMix.get(this.doc.score) ?? {}), [partId]: { ...(this.#looseMix.get(this.doc.score)?.[partId] ?? this.doc.score.mix?.[partId]), ...change } });
+    else this.doc.execute({ type: 'setPartMix', partId, ...change }, 'Mixer');
+  }
   /** Metronome clicks while playing, a bar of clicks before starting, and how much room sound is added. Kept in this browser. */
   metronomeOn = ((): boolean => { try { return localStorage.getItem('allegroscore:metronome') === 'on'; } catch { return false; } })();
   countInOn = ((): boolean => { try { return localStorage.getItem('allegroscore:countin') === 'on'; } catch { return false; } })();
@@ -537,7 +551,7 @@ export class AppModel {
     try { localStorage.setItem(`allegroscore:${key}`, value); } catch { /* the choice just is not remembered */ }
   }
   setPartPan(partId: string, pan: number): void {
-    this.partPan = { ...this.partPan, [partId]: Math.max(-1, Math.min(1, pan)) };
+    this.#setMix(partId, { pan: Math.max(-1, Math.min(1, pan)) });
     if (this.loopEdit) this.#refreshLoop();
     this.#bump();
   }
@@ -650,7 +664,7 @@ export class AppModel {
     this.#bump();
   }
   setPartVolume(partId: string, volume: number): void {
-    this.partVolume = { ...this.partVolume, [partId]: Math.max(0, Math.min(1.5, volume)) };
+    this.#setMix(partId, { volume: Math.max(0, Math.min(1.5, volume)) });
     if (this.loopEdit) this.#refreshLoop();
     this.#bump();
   }
