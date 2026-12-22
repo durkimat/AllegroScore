@@ -9,7 +9,6 @@ services:
       - .:/repo:ro
     ports:
       - "4173:4173"
-      - "4443:4443" # https, only served when certs/ holds a certificate (see docs/HTTPS.md)
     environment:
       # Same-origin route to your model service (see docs/PROF-MODEL.md); change if FreeLLMAPI is elsewhere.
       LLM_TARGET: http://192.168.1.138:3001
@@ -17,7 +16,5 @@ services:
       sh -c "mkdir -p /src &&
       tar -C /repo --exclude=node_modules --exclude=dist --exclude=dist-types --exclude='*.tsbuildinfo' --exclude=.git -cf - . | tar -C /src -xf - &&
       cd /src && npm ci && node tools/fetch-soundfont.mjs && npm run build &&
-      cd packages/app &&
-      { if [ -f /src/certs/server.crt ]; then HTTPS_CERT_DIR=/src/certs npx vite preview --host 0.0.0.0 --port 4443 --strictPort & else echo 'No certificate in certs/, so https is off (docs/HTTPS.md)'; fi;
-      exec npx vite preview --host 0.0.0.0 --port 4173 --strictPort; }"
+      cd packages/app && npx vite preview --host 0.0.0.0 --port 4173 --strictPort"
     restart: unless-stopped

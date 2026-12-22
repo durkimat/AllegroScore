@@ -6,10 +6,10 @@ An interim measure until the app is hosted. It lets the browser allow things it 
 
 1. On the server, or anywhere with the repo folder and `openssl`, run the script with the address you type to reach the app:
    `sh tools/make-cert.sh 192.168.1.50`
-2. `docker-compose up -d app` (not just `restart`: the new port 4443 has to be published).
-3. Open `https://<that address>:4443/`.
+2. Restart the app.
+3. Open `https://<that address>:4173/`.
 
-`http://<address>:4173/` keeps working as before.
+It is the **same port** as before: the server answers both `http://` and `https://` on it, so no port or container setting has to change. The app's log says whether https is on.
 
 ## Move your work first
 
