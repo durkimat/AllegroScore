@@ -6,7 +6,7 @@ import { PartMenu } from './PartMenu';
 import { Tabs } from './Tabs';
 import { ProfPanel } from './ProfPanel';
 import { ScoreView } from './ScoreView';
-import { TopBar } from './TopBar';
+import { TopBar, Transport } from './TopBar';
 import { Splitter, usePaneWidths } from './Splitter';
 import { PAPER_MM } from './model';
 import type { AppModel } from './model';
@@ -16,9 +16,25 @@ const ARROWS: Record<string, 'left' | 'right' | 'up' | 'down'> = { ArrowLeft: 'l
 /** Number keys for note lengths, as in other notation programs: 5 is a quarter. */
 const LENGTH_KEYS: Record<string, 'whole' | 'half' | 'quarter' | 'eighth' | '16th' | '32nd'> = { '2': '32nd', '3': '16th', '4': 'eighth', '5': 'quarter', '6': 'half', '7': 'whole' };
 
+/** Whether a CSS media query matches, kept up to date. */
+function useMedia(query: string): boolean {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const m = window.matchMedia(query);
+    const change = () => setMatches(m.matches);
+    change();
+    m.addEventListener('change', change);
+    return () => m.removeEventListener('change', change);
+  }, [query]);
+  return matches;
+}
+
 export function App({ model }: { model: AppModel }) {
   useSyncExternalStore(model.subscribe, model.getVersion);
   const [sheetOpen, setSheetOpen] = useState(false);
+  // A small screen puts Prof on a pull-up sheet; a tablet (touch, not too wide) puts the tools along the bottom.
+  const compact = useMedia('(max-width: 900px)');
+  const tablet = useMedia('(min-width: 901px) and (max-width: 1366px) and (pointer: coarse)');
   const mainRef = useRef<HTMLElement>(null);
   const [panes, setPanes] = usePaneWidths();
   /** Widens the tools panel until all its tools fit without a vertical scroll. */
@@ -93,8 +109,8 @@ export function App({ model }: { model: AppModel }) {
 
   return (
     <>
-    <div className="app" data-sheet={sheetOpen ? 'open' : 'closed'}>
-      <TopBar model={model} />
+    <div className={`app${tablet ? ' tablet' : ''}${model.profOpen ? '' : ' noprof'}`} data-sheet={sheetOpen ? 'open' : 'closed'}>
+      <TopBar model={model} onProf={() => (compact ? setSheetOpen(!sheetOpen) : model.setProfOpen(!model.profOpen))} />
       <Tabs model={model} />
       <main ref={mainRef} style={{ '--palette-w': `${panes.palette}px`, '--prof-w': `${panes.prof}px` } as React.CSSProperties}>
         <Palette model={model} />
@@ -103,7 +119,10 @@ export function App({ model }: { model: AppModel }) {
         <PartMenu model={model} />
         <ContextMenu model={model} />
         <CommandSearch model={model} />
-        <ScoreView model={model} />
+        <div className="stage">
+          <ScoreView model={model} />
+          <Transport model={model} />
+        </div>
         <Splitter pane="prof" container={mainRef} widths={panes} onChange={setPanes} />
         <div className={`prof-wrap ${sheetOpen ? 'open' : ''}`}>
           <ProfPanel model={model} onClose={() => setSheetOpen(false)} />

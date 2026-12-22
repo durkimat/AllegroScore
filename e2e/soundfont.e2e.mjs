@@ -63,7 +63,7 @@ await p.waitForTimeout(800);
 // the listening screens have their own players: after the editor has played, a choir-only piece there must still be heard
 await p.evaluate(() => { __model.player.stop(); });
 await p.waitForTimeout(800);
-await p.getByTestId('file-listening').click();
+await p.getByTestId('file-menu').click().then(() => p.getByTestId('file-listening').click());
 await p.getByTestId('lt-benchmark').click();
 await p.waitForSelector('[data-testid="bm"]', { timeout: 20000 });
 check('the listening screen says the sampled instruments are in use', (await p.getByTestId('bm-sounds').textContent()).startsWith('Sounds: sampled instruments (the choir'));

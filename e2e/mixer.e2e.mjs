@@ -35,7 +35,7 @@ check('playback starts with a count-in of clicks, the first accented', played.sl
 await p.evaluate(() => __model.stopPlayback());
 check('the metronome button shows it is on', (await p.getByTestId('metronome').getAttribute('aria-pressed')) === 'true');
 const bank = await p.evaluate(async () => __model.soundfontAvailable);
-await p.getByTestId('export-menu').click();
+await p.getByTestId('file-menu').click();
 const [download] = await Promise.all([p.waitForEvent('download', { timeout: 180000 }), p.getByTestId('file-audio').click()]);
 const wav = readFileSync(await download.path());
 check('Export > Audio gives a WAV file', download.suggestedFilename().endsWith('.wav') && wav.subarray(0, 4).toString() === 'RIFF' && wav.subarray(8, 12).toString() === 'WAVE', `${download.suggestedFilename()} ${wav.length} bytes, bank ${bank}`);

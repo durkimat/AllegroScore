@@ -17,7 +17,7 @@ await p.evaluate(() => {
   __model.doc.execute({ type: 'batch', commands: r.commands });
   __model.selection = { staves: [{ part, staff: 0 }], fromMeasure: 0, toMeasure: 3 };
 });
-await p.getByTestId('file-arrange').click();
+await p.getByTestId('file-menu').click().then(() => p.getByTestId('file-arrange').click());
 await p.getByTestId('arrange-mode-choir').click();
 await p.getByTestId('arrange-from').fill('1');
 await p.getByTestId('arrange-to').fill('4');

@@ -19,6 +19,7 @@ const ICON = {
   slur: SV('<path d="M3 16C8 4 16 4 21 16"/>'),
   chord: SV('<ellipse cx="8" cy="18" rx="3.6" ry="2.4" fill="currentColor"/><ellipse cx="8" cy="11" rx="3.6" ry="2.4" fill="currentColor"/><path d="M11.6 18V4"/>'),
   lyrics: <span className="glyph small">Aa</span>,
+  keys: SV('<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M9 5v14M15 5v14"/><path d="M9 5v8M15 5v8" stroke-width="4"/>'),
 };
 
 const DURATIONS: DurationBase[] = ['whole', 'half', 'quarter', 'eighth', '16th', '32nd'];
@@ -27,6 +28,11 @@ const DYNAMICS: Dynamic[] = ['pp', 'p', 'mp', 'mf', 'f', 'ff'];
 const ARTICULATION_BUTTONS: [Articulation, string, string][] = [
   ['staccato', '·', 'Staccato'], ['accent', '>', 'Accent'], ['tenuto', '–', 'Tenuto'], ['marcato', '^', 'Marcato'], ['fermata', '𝄐', 'Fermata'], ['breath', '’', 'Breath mark (after this note)'], ['caesura', '//', 'Caesura (a break after this note)'],
 ];
+
+/** The tools listed by name (when the panel is wide enough), and the keys that do the same. */
+const NAMED = new Set(['select', 'note', 'rest', 'lyrics', 'midi-input', 'whole', 'half', 'quarter', 'eighth', '16th', '32nd', 'dot', 'sharp', 'flat', 'natural']);
+const SHORT: Record<string, string> = { select: 'Select', note: 'Notes', rest: 'Rests', lyrics: 'Lyrics', 'midi-input': 'MIDI keyboard', whole: 'Whole', half: 'Half', quarter: 'Quarter', eighth: 'Eighth', '16th': '16th', '32nd': '32nd', dot: 'Dot', sharp: 'Sharp', flat: 'Flat', natural: 'Natural' };
+const KEYS: Record<string, string> = { select: 'Esc', note: 'N', whole: '7', half: '6', quarter: '5', eighth: '4', '16th': '3', '32nd': '2', dot: '.' };
 
 /** Note-entry palette: a vertical rail on desktop, a scrolling bar at the bottom on phones (see styles.css). */
 export function Palette({ model }: { model: AppModel }) {
@@ -37,6 +43,8 @@ export function Palette({ model }: { model: AppModel }) {
   const btn = (key: string, label: string, on: boolean, onClick: () => void, content: React.ReactNode, disabled = false) => (
     <button key={key} className={on ? 'on' : ''} title={label} aria-label={label} aria-pressed={on} disabled={disabled} data-testid={`pal-${key}`} onClick={onClick}>
       {content}
+      {NAMED.has(key) && <span className="t">{SHORT[key] ?? label}</span>}
+      {KEYS[key] && <kbd>{KEYS[key]}</kbd>}
     </button>
   );
   const tool = (t: Tool, label: string, content: React.ReactNode) => btn(t, label, model.tool === t, () => model.setTool(t), content);
@@ -54,14 +62,14 @@ export function Palette({ model }: { model: AppModel }) {
         <button role="tab" aria-selected={tab === 'marks'} className={tab === 'marks' ? 'on' : ''} data-testid="pal-tab-marks" onClick={() => setTab('marks')}>Marks</button>
         <button role="tab" aria-selected={tab === 'edit'} className={tab === 'edit' ? 'on' : ''} data-testid="pal-tab-edit" onClick={() => setTab('edit')}>Arrange</button>
       </div>
-      <p className="tabcap">{tab === 'notes' ? 'Select picks and edits what is there; Write enters new notes: click the score, or type A to G (2 to 7 set the length).' : tab === 'marks' ? 'Added to the selected note. Select a note first.' : 'Acts on the selected bars: copy, paste, transpose, add or remove bars.'}</p>
+      {tab !== 'notes' && <p className="tabcap">{tab === 'marks' ? 'Added to the selected note. Select a note first.' : 'Acts on the selected bars: copy, paste, transpose, add or remove bars.'}</p>}
       {tab === 'notes' && <>
       {grp('Tools')}
       {tool('select', 'Select', ICON.select)}
       {tool('note', 'Enter notes', ICON.note)}
       {tool('rest', 'Enter rests', ICON.rest)}
       {tool('lyrics', 'Type lyrics', ICON.lyrics)}
-      {btn('midi-input', 'Use a MIDI keyboard: play notes in', model.midiInputOn, () => void model.setMidiInput(!model.midiInputOn), text('MIDI'))}
+      {btn('midi-input', 'Use a MIDI keyboard: play notes in', model.midiInputOn, () => void model.setMidiInput(!model.midiInputOn), ICON.keys)}
       {model.tool === 'lyrics' && [1, 2, 3, 4].map((v) => btn(`verse${v}`, `Verse ${v}`, model.lyricVerse === v, () => model.setVerse(v), text(`V${v}`)))}
       {grp('Note length')}
       {DURATIONS.map((d) => btn(d, `${d} note`, model.entryDuration === d, () => model.setEntryDuration(d), ICON[d]))}

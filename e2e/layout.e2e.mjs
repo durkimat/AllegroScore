@@ -1,0 +1,72 @@
+// The layout: one-row top bar, floating playback, paper page, the Prof toggle and Properties tab, and the two tablet shapes.
+import { chromium } from 'playwright';
+const url = process.env.APP_URL ?? 'http://localhost:4173/';
+const shots = process.env.SHOT_DIR ?? '/tmp';
+const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };
+const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+const errs = [];
+const open = async (options) => {
+  const p = await (await b.newContext(options)).newPage();
+  p.on('pageerror', (e) => errs.push('pageerror: ' + e));
+  p.on('console', (m) => m.type() === 'error' && errs.push('console: ' + m.text()));
+  await p.goto(url);
+  await p.waitForSelector('.sheet svg', { timeout: 30000 });
+  await p.waitForTimeout(800);
+  return p;
+};
+const box = (p, sel) => p.evaluate((s) => { const r = document.querySelector(s)?.getBoundingClientRect(); return r && { x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, bottom: r.bottom }; }, sel);
+
+// ---- desktop ----
+let p = await open({ viewport: { width: 1440, height: 900 } });
+check('the top bar is one row, with nothing spilling out', (await box(p, 'header')).h === 48 && await p.evaluate(() => document.querySelector('header').scrollWidth <= document.querySelector('header').clientWidth));
+const head = await box(p, '.paper-head');
+check('the score opens at its top, with the title showing on the page', head.y >= 48 && (await p.getByTestId('paper-head').textContent()).includes('Gloria'));
+const t = await box(p, '.transport');
+const score = await box(p, '.score');
+check('playback floats at the bottom of the score', t.bottom <= score.bottom && t.bottom > score.bottom - 40 && t.x >= score.x && t.right <= score.right);
+await p.evaluate(() => __model.doc.execute({ type: 'setComposer', composer: 'M. Example' }));
+await p.waitForTimeout(300);
+check('the composer is shown under the title', (await p.getByTestId('paper-head').textContent()).includes('M. Example'));
+const before = (await box(p, '.score')).w;
+await p.getByTestId('prof-toggle').click();
+check('the Prof button hides the panel and the score takes the room', !(await p.locator('.prof-wrap').isVisible()) && (await box(p, '.score')).w > before + 300);
+await p.getByTestId('prof-toggle').click();
+check('and shows it again', await p.locator('.prof-wrap').isVisible());
+await p.getByTestId('prof-tab-properties').click();
+check('with no note selected, Properties is about the bar', (await p.getByTestId('properties').textContent()).includes('Bar'));
+const id = await p.evaluate(() => __model.doc.score.measures[0].voices['S1:0:1'][0].id);
+await p.evaluate((i) => __model.selectEvent(i), id);
+await p.getByTestId('prop-accent').check();
+await p.getByTestId('prop-dynamic').selectOption('f');
+const ev = () => p.evaluate((i) => { const e = __core.locateEvent(__model.doc.score, i).event; return { a: e.articulations?.join() ?? '', d: e.dynamic ?? '' }; }, id);
+check('with a note selected it shows the note, and its settings change it', (await p.getByTestId('properties').textContent()).includes('Soprano 1') && (await ev()).a === 'accent' && (await ev()).d === 'f', JSON.stringify(await ev()));
+await p.getByTestId('file-menu').click();
+check('the File menu opens with named items', await p.getByTestId('file-new').isVisible());
+await p.mouse.click(700, 500);
+check('and closes on a click elsewhere', (await p.getByTestId('file-new').count()) === 0);
+await p.getByTestId('command-open').click();
+check('the search box opens the command search', (await p.getByTestId('command-input').count()) === 1);
+await p.keyboard.press('Escape');
+await p.screenshot({ path: `${shots}/layout-1-desktop.png` });
+
+// ---- tablet, held sideways ----
+p = await open({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true });
+const bar = await box(p, '.palette');
+check('tablet: the tools are a bar along the bottom', bar.w > 1100 && bar.y > 650, JSON.stringify(bar));
+check('tablet: the score has the full width until Prof is asked for', !(await p.locator('.prof-wrap').isVisible()) && (await box(p, '.score')).w > 1150);
+check('tablet: playback sits above the tools', (await box(p, '.transport')).bottom <= bar.y + 1);
+await p.getByTestId('prof-toggle').tap();
+check('tablet: the Prof button brings the panel in', await p.locator('.prof-wrap').isVisible());
+await p.screenshot({ path: `${shots}/layout-2-tablet.png` });
+
+// ---- tablet, held upright ----
+p = await open({ viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true });
+const paper = await box(p, '.paper');
+check('upright tablet: the whole width of the page fits on the screen', paper.x >= 0 && paper.right <= 821, JSON.stringify(paper));
+await p.locator('.fab').tap();
+await p.waitForTimeout(500);
+check('upright tablet: Prof comes up as a sheet from the bottom', (await box(p, '.prof-wrap')).w > 800 && (await box(p, '.prof-wrap')).y > 400);
+await p.screenshot({ path: `${shots}/layout-3-upright.png` });
+
+check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
+await b.close();

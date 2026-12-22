@@ -12,9 +12,9 @@ Status: the research as first written is below; the figures and gaps in it descr
 - Breath marks and caesuras; segno, coda, Fine and D.C./D.S. jumps, followed in playback.
 - Notes can be played in from a MIDI keyboard. The browser only allows this over https or on `localhost`, so not on the home server as it is now.
 
-Still open from the lists below: page view and the new layout (waiting on your view of the mock-up), a properties panel, 8va lines, glissando, beam and stem control, cue notes, better orchestral samples (someone needs to listen), choir vowels from lyrics (same), dark mode, offline install and cloud save (need https or a decision).
+Still open from the lists below: true page view, 8va lines, glissando, beam and stem control, cue notes, better orchestral samples (someone needs to listen), choir vowels from lyrics (same), dark mode, offline install and cloud save (need https or a decision).
 - Clipped palette tabs and "Adventurous" button fixed; the speed control is labelled.
-- **Layout proposal for you to judge:** `docs/mockups/layout-proposal.html` (pictures: `layout-desktop.png`, `layout-tablet.png`, `layout-portrait.png`). Not built.
+- **The proposed layout, built** (approved 2026-12-22): one-row top bar with a File menu, playback floating over the score, tools listed by name with their keys, the score on a page with title and composer, problems as a count with marks off until asked, Prof / Problems / Properties tabs, and a tablet layout. Differences from the mock-up: there is no Page/Continuous switch (the page is one long sheet; real page breaks are only in print), and "My part" is still the "Focus" button.
 
 ## How this was done
 

@@ -18,7 +18,7 @@ await p.evaluate(() => {
   if (r.errors.length) throw new Error(r.errors.join(';'));
   __model.doc.execute({ type: 'batch', commands: r.commands });
 });
-await p.getByTestId('file-arrange').click();
+await p.getByTestId('file-menu').click().then(() => p.getByTestId('file-arrange').click());
 await p.getByTestId('arrange-mode-choir').click();
 await p.getByTestId('arrange-from').fill('1');
 await p.getByTestId('arrange-to').fill('4');
@@ -36,7 +36,7 @@ await p.waitForSelector('.sheet svg');
 // Lines to voices from the Gloria file (many lines: thinned to four).
 await p.getByTestId('source-input').setInputFiles('packages/core/fixtures/choir-gloria.musicxml');
 await p.waitForFunction(() => __model.tabs.length === 3);
-await p.getByTestId('file-arrange').click();
+await p.getByTestId('file-menu').click().then(() => p.getByTestId('file-arrange').click());
 await p.getByTestId('arrange-mode-choir').click();
 await p.getByTestId('arrange-from').fill('1');
 await p.getByTestId('arrange-to').fill('4');

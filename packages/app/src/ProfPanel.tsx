@@ -1,3 +1,4 @@
+import { Properties } from './Properties';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { selectionEvents } from '@allegroscore/core';
 import { CERTAINTY_LEVELS, INDEPENDENCE_REFERENCE, independenceNotes, styleAt, styleInfo } from '@allegroscore/core';
@@ -70,6 +71,16 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
         {onClose && <button className="btn small close" onClick={onClose}>Close</button>}
       </div>
 
+      <div className="prof-tabs" role="tablist">
+        {(['prof', 'problems', 'properties'] as const).map((t) => (
+          <button key={t} role="tab" data-testid={`prof-tab-${t}`} aria-selected={model.profTab === t} className={model.profTab === t ? 'on' : ''} onClick={() => model.setProfTab(t)}>
+            {t === 'prof' ? 'Prof' : t === 'problems' ? 'Problems' : 'Properties'}{t === 'problems' && model.problemCount > 0 && <span className="count">{model.problemCount}</span>}
+          </button>
+        ))}
+      </div>
+      {model.profTab === 'problems' && <div className="prof-body"><ProblemsSection model={model} /></div>}
+      {model.profTab === 'properties' && <div className="prof-body"><Properties model={model} /></div>}
+      {model.profTab === 'prof' && <>
       <div className="source" data-testid="prof-source" role="group" aria-label="Who answers your requests">
         <span className="muted">Prof is using:</span>
         <span className="seg">
@@ -116,7 +127,6 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
             {(['conservative', 'balanced', 'adventurous'] as const).map((a) => <button key={a} data-testid={`ambition-${a}`} className={model.ambition === a ? 'on' : ''} title={{ conservative: 'Small, careful refinements that keep your material', balanced: 'A modest refinement plus at least one clearly different idea', adventurous: 'Bold options that rework rhythm, texture, harmony or structure' }[a]} onClick={() => model.setAmbition(a)}>{a[0]!.toUpperCase() + a.slice(1)}</button>)}
           </span>
         </div>
-        <ProblemsSection model={model} />
         <TextureSection model={model} />
         <AssistantSection model={model} />
         <StyleIdeasSection model={model} />
@@ -254,6 +264,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
         />
         <button className="btn primary" data-testid={model.profSource === 'claude' ? 'ask-claude' : 'ask-prof'} onClick={submit}>{model.profSource === 'claude' ? 'Ask Claude' : 'Ask'}</button>
       </div>}
+      </>}
     </aside>
   );
 }
@@ -280,7 +291,8 @@ export function ErrorSummary({ errors }: { errors: string[] }) {
 
 /** The rules engine run on the composer's own music, with no AI: how many problems, where, why, and a button that tidies what it can. */
 function ProblemsSection({ model }: { model: AppModel }) {
-  const [open, setOpen] = useState(false);
+  // on its own tab the list is what you came for, so it starts open
+  const [open, setOpen] = useState(true);
   const [why, setWhy] = useState<string | null>(null);
   const [all, setAll] = useState(false);
   const problems = model.problems;

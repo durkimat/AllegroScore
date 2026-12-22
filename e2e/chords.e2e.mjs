@@ -38,7 +38,7 @@ check('an unreadable chord is refused with a reason', /not a chord symbol/.test(
 await p.getByRole('button', { name: 'Cancel' }).click();
 
 // Pad texture following the chords
-await p.getByTestId('file-arrange').click();
+await p.getByTestId('file-menu').click().then(() => p.getByTestId('file-arrange').click());
 await p.getByTestId('arrange-mode-choir').click();
 await p.getByTestId('arrange-from').fill('1');
 await p.getByTestId('arrange-to').fill('4');

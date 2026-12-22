@@ -28,7 +28,7 @@ check('undo on a locked source does nothing', (await p.evaluate(() => JSON.strin
 
 // Arrange the first part's first bars for clarinet and horn.
 const firstPart = await p.evaluate(() => __model.doc.score.parts[0].id);
-await p.getByTestId('file-arrange').click();
+await p.getByTestId('file-menu').click().then(() => p.getByTestId('file-arrange').click());
 await p.getByTestId('arrange-title').fill('Gloria for winds');
 await p.getByTestId('arrange-from').fill('1');
 await p.getByTestId('arrange-to').fill('4');

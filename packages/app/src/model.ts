@@ -588,6 +588,30 @@ export class AppModel {
     }
     this.#bump();
   }
+  /** Whether the Prof panel is showing. Remembered; on a small screen it starts hidden. */
+  profOpen = ((): boolean => {
+    try {
+      const v = localStorage.getItem('allegroscore:prof-open');
+      return v === null ? !(typeof window !== 'undefined' && window.innerWidth <= 1200) : v === 'on';
+    } catch {
+      return true;
+    }
+  })();
+  setProfOpen(open: boolean): void {
+    this.profOpen = open;
+    this.#remember('prof-open', open ? 'on' : 'off');
+    this.#bump();
+  }
+  /** Which side of the panel is showing. */
+  profTab: 'prof' | 'problems' | 'properties' = 'prof';
+  setProfTab(tab: 'prof' | 'problems' | 'properties'): void {
+    this.profTab = tab;
+    this.#bump();
+  }
+  /** Errors and warnings to look at (not the information-only notes). */
+  get problemCount(): number {
+    return this.problems.filter((p) => p.severity !== 'info').length;
+  }
   /** The command search (Ctrl+K) and the right-click menu on the score. */
   commandSearchOpen = false;
   contextMenu: { x: number; y: number } | null = null;
@@ -650,7 +674,7 @@ export class AppModel {
   /** Check the whole score or only the selection. */
   problemsScope: 'score' | 'selection' = 'score';
   /** Mark bars with problems on the score. */
-  showProblemMarks = ((): boolean => { try { return localStorage.getItem('allegroscore:problem-marks') !== 'off'; } catch { return true; } })();
+  showProblemMarks = ((): boolean => { try { return localStorage.getItem('allegroscore:problem-marks') === 'on'; } catch { return false; } })();
   setProblemsScope(scope: 'score' | 'selection'): void {
     this.problemsScope = scope;
     this.#bump();
@@ -1007,6 +1031,7 @@ export class AppModel {
    * result as a proposal to preview, accept or reject. Says plainly what it fixed and what is left.
    */
   tidy(): void {
+    this.profTab = 'prof'; // the option it makes is shown there
     this.#dropOldTidy();
     const score = this.doc.score;
     const ranges = this.problemsScope === 'selection' && !this.deselected ? this.regions : [{ fromMeasure: 0, toMeasure: score.measures.length - 1, staves: staffList(score) }];
@@ -2353,6 +2378,7 @@ export class AppModel {
   }
 
   async ask(task: string, quality: Quality = this.quality, replaceLast = false): Promise<void> {
+    this.profTab = 'prof';
     if (this.profSource === 'claude') return this.askClaude(task);
     if (this.deselected) {
       this.error = 'Nothing is selected. Click a bar, or drag a box around what you want help with.';

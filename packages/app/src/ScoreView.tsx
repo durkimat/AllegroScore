@@ -271,7 +271,10 @@ export function ScoreView({ model }: { model: AppModel }) {
       if (sc) {
         const a = boxes.at(-1)!.getBoundingClientRect();
         const c = sc.getBoundingClientRect();
-        sc.scrollTo({ left: Math.max(0, a.left - c.left + sc.scrollLeft - 60), top: Math.max(0, a.top - c.top + sc.scrollTop - 60) });
+        // only move if it is not already on screen, so that opening a score shows its top
+        const seenAcross = a.left >= c.left && Math.min(a.right, a.left + c.width - 60) <= c.right;
+        const seenDown = a.top >= c.top && Math.min(a.bottom, a.top + c.height - 60) <= c.bottom - 80;
+        if (!seenAcross || !seenDown) sc.scrollTo({ left: seenAcross ? sc.scrollLeft : Math.max(0, a.left - c.left + sc.scrollLeft - 60), top: seenDown ? sc.scrollTop : Math.max(0, a.top - c.top + sc.scrollTop - 60) });
       }
     }
   }, [rendered, sel, model.extraRegions, model.deselected, model.revealSeq, model.showProblemMarks, model.ruleSettings, model.passages, model.passageOverlay, model.proposals.visible, model.selectedEventId, model.rangeEndId, model]);
@@ -728,7 +731,13 @@ export function ScoreView({ model }: { model: AppModel }) {
     <div className="score" ref={scoreRef} data-testid="score" data-tool={model.tool}>
       {error && <div className="render-error">Could not render: {error}</div>}
       {!rendered && !error && <div className="loading">Laying out the score…</div>}
-      <div className="sheet" ref={sheetRef} onDragStart={(e) => e.preventDefault()} onClick={onClick} onContextMenu={onContextMenu} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} style={{ '--zoom': model.zoom } as React.CSSProperties} />
+      <div className="paper" data-view={view} style={{ '--zoom': model.zoom } as React.CSSProperties}>
+        <div className="paper-head" data-testid="paper-head">
+          <div className="paper-title">{model.doc.score.title}</div>
+          {model.doc.score.composer && <div className="paper-composer">{model.doc.score.composer}</div>}
+        </div>
+        <div className="sheet" ref={sheetRef} onDragStart={(e) => e.preventDefault()} onClick={onClick} onContextMenu={onContextMenu} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} />
+      </div>
       <div className="marquee" data-testid="marquee" ref={marqueeRef} style={{ display: 'none' }} />
       {lyricBox && (
         <div className="lyric-editor" style={{ left: lyricBox.left, top: lyricBox.top }}>
