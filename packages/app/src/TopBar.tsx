@@ -118,6 +118,7 @@ export function TopBar({ model, onProf }: { model: AppModel; onProf: () => void 
             {item('file-audio', 'export', 'Audio (.wav)', () => void model.exportAudio(), 'The whole score as it sounds now, with your mixer settings')}
             {item('file-save-full-mxl', 'export', 'Full, compressed (.mxl)', () => model.exportFullMxl(), 'Keeps passages, style and the decision log', !model.exportPolicy.full)}
             <div className="menu-label">Score</div>
+            {item('file-pages', 'print', 'Page view', () => void model.openPageView())}
             {item('file-print', 'print', 'Print and parts…', () => model.openDialog('print'))}
             {item('file-setup', 'setup', 'Score setup…', () => model.openDialog('setup'), 'Title, parts, sounds, style')}
             {item('file-listening', 'listen', 'Listening test…', () => model.openDialog('listening'))}
@@ -140,6 +141,7 @@ export function TopBar({ model, onProf }: { model: AppModel; onProf: () => void 
           <button className={model.view === 'full' ? 'on' : ''} onClick={() => model.setView('full')}>Full score</button>
           <button className={model.view === 'focus' ? 'on' : ''} onClick={() => model.setView('focus')}>Focus</button>
         </span>
+        <button className="btn small" data-testid="page-view-open" title="See the score as printed pages" onClick={() => void model.openPageView()}>Pages</button>
         <span className="zoom">
           <button className="btn small" aria-label="Zoom out" data-testid="zoom-out" onClick={() => model.setZoom(model.zoom - 0.1)}>−</button>
           <span className="muted" data-testid="zoom-level">{Math.round(model.zoom * 100)}%</span>

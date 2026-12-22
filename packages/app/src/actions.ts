@@ -72,6 +72,7 @@ export const ACTIONS: readonly Action[] = [
   { id: 'new', label: 'New score…', run: (m) => m.openDialog('new') },
   { id: 'setup', label: 'Score setup: title, parts, sounds, style…', words: 'instruments add part settings', run: (m) => m.openDialog('setup') },
   { id: 'checks', label: 'Theory checks…', words: 'rules problems', run: (m) => m.openDialog('checks') },
+  { id: 'pages', label: 'Page view: see the score as printed pages', words: 'layout page breaks preview', run: (m) => void m.openPageView() },
   { id: 'print', label: 'Print and parts…', words: 'pdf', run: (m) => m.openDialog('print') },
   { id: 'save', label: 'Save the project', run: (m) => m.saveProject() },
   { id: 'export-xml', label: 'Export MusicXML', words: 'save share', run: (m) => m.exportMusicXml() },

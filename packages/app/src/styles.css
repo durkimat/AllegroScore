@@ -479,3 +479,13 @@ header .title { max-width: 16em; }
 @media print { :root[data-theme="dark"] .paper { background: #fff; } }
 .file-items .tick { width: 16px; flex: none; text-align: center; }
 :root[data-theme="dark"] .palette .mode button.on { color: #16181c; }
+
+/* ---- page view: the printed pages, on screen ---- */
+.page-view { position: fixed; inset: 0; z-index: 50; background: var(--desk); display: flex; flex-direction: column; }
+.page-bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.page-bar select { font: inherit; padding: 3px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.page-stack { flex: 1; overflow: auto; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 20px; padding: 20px; }
+.page-sheet { position: relative; margin: 0; width: min(560px, 100%); background: #fff; color: #1f2328; box-shadow: 0 3px 18px rgba(0,0,0,.25); flex: none; }
+.page-body { position: absolute; overflow: hidden; }
+.page-body > svg { width: 100%; height: auto; display: block; }
+.page-sheet figcaption { position: absolute; bottom: 4px; right: 10px; font: 11px Georgia, serif; color: #555; }

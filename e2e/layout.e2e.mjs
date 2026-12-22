@@ -60,6 +60,20 @@ await p.evaluate(() => __model.setTheme('light'));
 await p.waitForTimeout(200);
 check('and light comes back', (await lum('header')) > 230);
 
+// ---- page view: the printed pages on screen ----
+await p.getByTestId('page-view-open').click();
+await p.waitForSelector('[data-testid="page-sheet"] svg', { timeout: 60000 });
+const pages = await p.locator('[data-testid="page-sheet"]').count();
+const shape = await box(p, '[data-testid="page-sheet"]');
+check('page view shows the score as A4 pages', pages >= 1 && Math.abs(shape.w / shape.h - 210 / 297) < 0.02, `${pages} page(s), ${Math.round(shape.w)}x${Math.round(shape.h)}`);
+check('with the title and the music on the first', await p.locator('[data-testid="page-sheet"]').first().evaluate((e) => e.textContent.includes('Gloria') && e.querySelectorAll('svg g.measure').length > 0));
+await p.screenshot({ path: `${shots}/layout-5-pages.png` });
+await p.getByTestId('page-landscape').check();
+await p.waitForFunction(() => document.querySelector('[data-testid="page-sheet"] svg') && (() => { const r = document.querySelector('[data-testid="page-sheet"]').getBoundingClientRect(); return r.width > r.height; })(), null, { timeout: 60000 });
+check('turning the paper lays it out again, landscape', true);
+await p.keyboard.press('Escape');
+check('Escape goes back to editing', (await p.getByTestId('page-view').count()) === 0 && (await p.locator('.sheet svg').count()) > 0);
+
 // ---- tablet, held sideways ----
 p = await open({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true });
 const bar = await box(p, '.palette');

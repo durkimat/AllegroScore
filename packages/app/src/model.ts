@@ -1474,25 +1474,53 @@ export class AppModel {
     return extractParts(this.doc.score, ids, ids.length === all.length ? { title: this.doc.score.title } : {});
   }
   /** Lays the score out on real pages and opens the browser's print dialog (which also saves a PDF). `open: false` only prepares the pages (for tests). */
-  async print(settings: PrintSettings = this.printSettings, open = true): Promise<void> {
-    this.printSettings = settings;
-    try { localStorage.setItem(PRINT_SETTINGS_KEY, JSON.stringify({ ...settings, parts: [] })); } catch { /* ignore */ }
+  /** Lays the score out as pages for this paper, with the engraver. */
+  async #layoutPages(settings: PrintSettings): Promise<string[]> {
     const [w, h] = PAPER_MM[settings.paper];
     const [pw, ph] = settings.landscape ? [h, w] : [w, h];
     const unit = 100 / settings.staffSize; // Verovio units are 0.1 mm at 100%
-    this.notice = 'Laying out pages…';
-    this.noticeSeq++;
-    this.#bump();
-    try {
-      const out = await this.renderer.render(this.#printScore(settings), {
+    const out = await this.renderer.render(this.#printScore(settings), {
         pageWidth: Math.round((pw - 2 * settings.margin) * 10 * unit),
         pageHeight: Math.round((ph - 2 * settings.margin - (settings.pageNumbers ? 8 : 0)) * 10 * unit),
         scale: settings.staffSize,
         multiRests: settings.multiRests,
         barNumbers: settings.barNumbers,
       });
+    return out.pages ?? [out.svg];
+  }
+
+  /** The pages as they would print, shown on screen (to look at, not to edit). Null while closed. */
+  pageView: { pages: string[] | null; settings: PrintSettings } | null = null;
+  async openPageView(settings: PrintSettings = this.printSettings): Promise<void> {
+    const mine = { pages: null as string[] | null, settings };
+    this.pageView = mine;
+    this.#bump();
+    try {
+      const pages = await this.#layoutPages(settings);
+      if (this.pageView !== mine) return; // closed, or asked again, while it was being laid out
+      this.pageView = { pages, settings };
+    } catch (e) {
+      if (this.pageView !== mine) return;
+      this.pageView = null;
+      this.#flash(`Could not lay out the pages: ${(e as Error).message}`);
+    }
+    this.#bump();
+  }
+  closePageView(): void {
+    this.pageView = null;
+    this.#bump();
+  }
+
+  async print(settings: PrintSettings = this.printSettings, open = true): Promise<void> {
+    this.printSettings = settings;
+    try { localStorage.setItem(PRINT_SETTINGS_KEY, JSON.stringify({ ...settings, parts: [] })); } catch { /* ignore */ }
+    this.notice = 'Laying out pages…';
+    this.noticeSeq++;
+    this.#bump();
+    try {
+      const pages = await this.#layoutPages(settings);
       this.printTitle = this.#printScore(settings).title;
-      this.printPages = out.pages ?? [out.svg];
+      this.printPages = pages;
       this.notice = null;
       this.#bump();
       if (open) {

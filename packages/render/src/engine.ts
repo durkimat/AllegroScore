@@ -37,6 +37,8 @@ export class VerovioEngine {
       mnumInterval: print ? (options.barNumbers ?? 0) : 0,
       header: print ? 'auto' : 'none',
       footer: 'none',
+      // on paper, a last line that is at least half full is stretched to the margin (the engraver's own default is 80%)
+      minLastJustification: print ? 0.5 : 0.8,
     });
     if (!this.toolkit.loadData(xml)) throw new Error('Verovio could not load the score');
     const pageCount = this.toolkit.getPageCount();

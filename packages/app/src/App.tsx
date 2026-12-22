@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Dialogs } from './Dialogs';
 import { Palette } from './Palette';
 import { CommandSearch, ContextMenu } from './CommandMenus';
+import { PageView } from './PageView';
 import { PartMenu } from './PartMenu';
 import { Tabs } from './Tabs';
 import { ProfPanel } from './ProfPanel';
@@ -73,7 +74,7 @@ export function App({ model }: { model: AppModel }) {
         e.preventDefault();
         return;
       }
-      if (model.dialog || model.commandSearchOpen || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (model.dialog || model.commandSearchOpen || model.pageView || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
       const mod = e.ctrlKey || e.metaKey;
       const k = e.key.toLowerCase();
       if (mod && k === 'c') model.copy();
@@ -124,6 +125,7 @@ export function App({ model }: { model: AppModel }) {
         <PartMenu model={model} />
         <ContextMenu model={model} />
         <CommandSearch model={model} />
+        <PageView model={model} />
         <div className="stage">
           <ScoreView model={model} />
           <Transport model={model} />
