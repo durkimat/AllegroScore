@@ -35,6 +35,11 @@ export function App({ model }: { model: AppModel }) {
   // A small screen puts Prof on a pull-up sheet; a tablet (touch, not too wide) puts the tools along the bottom.
   const compact = useMedia('(max-width: 900px)');
   const tablet = useMedia('(min-width: 901px) and (max-width: 1366px) and (pointer: coarse)');
+  const systemDark = useMedia('(prefers-color-scheme: dark)');
+  const dark = model.theme === 'dark' || (model.theme === 'system' && systemDark);
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }, [dark]);
   const mainRef = useRef<HTMLElement>(null);
   const [panes, setPanes] = usePaneWidths();
   /** Widens the tools panel until all its tools fit without a vertical scroll. */

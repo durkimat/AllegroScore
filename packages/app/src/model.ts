@@ -113,6 +113,8 @@ export interface ProfLog {
  */
 type MidiGrid = NonNullable<MidiImportOptions['grid']>;
 
+export type ThemeChoice = 'light' | 'dark' | 'system';
+
 export class AppModel {
   doc!: ScoreDocument;
   proposals!: ProposalStore;
@@ -600,6 +602,13 @@ export class AppModel {
     } catch (e) {
       this.#flash(`Could not make the audio file: ${(e as Error).message}`);
     }
+    this.#bump();
+  }
+  /** Light or dark controls, or whatever the computer is set to. The music is black on white either way. */
+  theme: ThemeChoice = ((): ThemeChoice => { try { const v = localStorage.getItem('allegroscore:theme'); return v === 'dark' || v === 'system' ? v : 'light'; } catch { return 'light'; } })();
+  setTheme(theme: ThemeChoice): void {
+    this.theme = theme;
+    this.#remember('theme', theme);
     this.#bump();
   }
   /** Whether the Prof panel is showing. Remembered; on a small screen it starts hidden. */

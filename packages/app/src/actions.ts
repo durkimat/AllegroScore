@@ -58,6 +58,7 @@ export const ACTIONS: readonly Action[] = [
   { id: 'zoom-out', label: 'Zoom out', run: (m) => m.setZoom(m.zoom - 0.1) },
   { id: 'focus', label: 'Show only the selected parts (Focus)', words: 'view', run: (m) => m.setView('focus') },
   { id: 'full', label: 'Show the full score', words: 'view', run: (m) => m.setView('full') },
+  { id: 'dark', label: 'Dark or light controls', words: 'theme night appearance mode', run: (m) => m.setTheme(m.theme === 'dark' ? 'light' : 'dark') },
   { id: 'new', label: 'New score…', run: (m) => m.openDialog('new') },
   { id: 'setup', label: 'Score setup: title, parts, sounds, style…', words: 'instruments add part settings', run: (m) => m.openDialog('setup') },
   { id: 'checks', label: 'Theory checks…', words: 'rules problems', run: (m) => m.openDialog('checks') },

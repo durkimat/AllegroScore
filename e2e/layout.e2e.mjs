@@ -48,6 +48,17 @@ await p.getByTestId('command-open').click();
 check('the search box opens the command search', (await p.getByTestId('command-input').count()) === 1);
 await p.keyboard.press('Escape');
 await p.screenshot({ path: `${shots}/layout-1-desktop.png` });
+const lum = (sel) => p.evaluate((q) => { const m = getComputedStyle(document.querySelector(q)).backgroundColor.match(/\d+/g).map(Number); return (m[0] + m[1] + m[2]) / 3; }, sel);
+await p.getByTestId('file-menu').click();
+await p.getByTestId('theme-dark').click();
+check('dark mode darkens the controls and keeps the paper light', (await lum('header')) < 60 && (await lum('.prof')) < 60 && (await lum('.paper')) > 230);
+await p.screenshot({ path: `${shots}/layout-4-dark.png` });
+await p.reload();
+await p.waitForSelector('.sheet svg', { timeout: 30000 });
+check('the choice is remembered', (await lum('header')) < 60);
+await p.evaluate(() => __model.setTheme('light'));
+await p.waitForTimeout(200);
+check('and light comes back', (await lum('header')) > 230);
 
 // ---- tablet, held sideways ----
 p = await open({ viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true });

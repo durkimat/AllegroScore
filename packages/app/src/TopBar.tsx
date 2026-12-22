@@ -121,6 +121,10 @@ export function TopBar({ model, onProf }: { model: AppModel; onProf: () => void 
             {item('file-print', 'print', 'Print and parts…', () => model.openDialog('print'))}
             {item('file-setup', 'setup', 'Score setup…', () => model.openDialog('setup'), 'Title, parts, sounds, style')}
             {item('file-listening', 'listen', 'Listening test…', () => model.openDialog('listening'))}
+            <div className="menu-label">Appearance</div>
+            {([['light', 'Light'], ['dark', 'Dark'], ['system', 'Same as this computer']] as const).map(([v, label]) => (
+              <button key={v} role="menuitemradio" aria-checked={model.theme === v} data-testid={`theme-${v}`} onClick={() => model.setTheme(v)}><span aria-hidden className="tick">{model.theme === v ? '✓' : ''}</span><span>{label}</span></button>
+            ))}
           </div>
         )}
         <input ref={sourceInput} type="file" accept=".musicxml,.xml,.mxl,.mid,.midi" hidden data-testid="source-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFileAsSource(f); e.target.value = ''; }} />
