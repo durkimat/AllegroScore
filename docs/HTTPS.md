@@ -1,0 +1,28 @@
+# HTTPS on the home server
+
+An interim measure until the app is hosted. It lets the browser allow things it refuses over plain `http://` on a network address, such as a MIDI keyboard.
+
+## Set it up (once)
+
+1. On the server, or anywhere with the repo folder and `openssl`, run the script with the address you type to reach the app:
+   `sh tools/make-cert.sh 192.168.1.50`
+2. `docker-compose up -d app` (not just `restart`: the new port 4443 has to be published).
+3. Open `https://<that address>:4443/`.
+
+`http://<address>:4173/` keeps working as before.
+
+## Move your work first
+
+A browser keeps the autosaved score and your settings separately for `http` and `https`, so the https address starts empty. Before switching, on the old address use **File > Save the project**, then **File > Open** that file on the new one.
+
+## Stop the warning (Windows)
+
+The browser will warn about the certificate until you import it:
+
+1. Copy `certs/ca.crt` to your PC.
+2. Double-click it > **Install Certificate** > **Current User** > **Place all certificates in the following store** > **Browse** > **Trusted Root Certification Authorities** > Finish, and accept the question that follows.
+3. Close all browser windows and open the address again. (Firefox keeps its own list: Settings > Certificates > View Certificates > Authorities > Import.)
+
+What you are trusting: a certificate authority made only for this, limited to the addresses you gave, whose signing key was destroyed as soon as the server certificate was signed. To undo it, run `certmgr.msc` and delete "AllegroScore home certificate".
+
+The certificate lasts 825 days. The files in `certs/` are not committed to git.

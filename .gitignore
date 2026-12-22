@@ -12,6 +12,8 @@ build/
 appdir/
 
 # Environment and secrets
+# The home server's certificate and its private key (tools/make-cert.sh)
+certs/
 .env
 .env.*
 
