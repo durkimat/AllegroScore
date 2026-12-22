@@ -20,9 +20,19 @@ Serving large files through Cloudflare's CDN without one of their storage produc
 ## What changes for a tester
 
 - **Scores stay in their own browser.** There are no accounts or cloud save yet. Nothing is uploaded, except what a Prof request sends to the model.
-- **Prof needs a model reachable from the internet.** Your FreeLLMAPI router at home is not. The simple route: the built-in demo works with no model, and a tester who wants real answers enters their own Gemini key in the app. Exposing the home router through a Cloudflare Tunnel is possible but needs a domain of your own, and opens a way into your network; I would not do it for testing.
+- **Prof is the tester's own assistant.** Decided 2026-12-22: the hosted app concentrates on people connecting their own Claude (or Gemini) subscription, through a remote MCP server (below). A local model router is not carried over; a model API key in the app stays an optional extra.
 - **https comes with it,** so a MIDI keyboard works, and the self-signed certificate becomes unnecessary.
-- **"Your Claude"** (the local tool server) will refuse a hosted address until that address is listed in `ALLEGROSCORE_APP_ORIGINS`. Browsers may also ask permission for a public page to reach your own computer. Neither is tested.
+
+## Connecting a tester's Claude: a remote MCP server
+
+Viable, and the better design: nothing to install on the tester's computer. Checked 2026-12-22.
+
+- **Claude** takes [custom remote connectors](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) on Free (one connector), Pro, Max, Team and Enterprise, in claude.ai, the desktop and mobile apps, and [Claude Code](https://code.claude.com/docs/en/mcp). The server must be on the public internet on port 443, speak [Streamable HTTP](https://claude.com/docs/connectors/building), and normally use OAuth. A tool call may take up to 240 seconds. The connection comes from Anthropic's servers, so it cannot reach the home server.
+- **Gemini:** [Gemini CLI supports remote servers with OAuth](https://geminicli.com/docs/tools/mcp-server/), but its documentation carries a notice that for some personal accounts it was replaced by Antigravity CLI in June 2026, while another page still describes subscription sign-in. I found nothing saying the Gemini chat app can connect to a custom server. Check this before promising Gemini.
+- **Cloudflare:** [remote MCP servers run on Workers](https://developers.cloudflare.com/agents/guides/remote-mcp-server/), with an OAuth provider library and sign-in through email code or Google. To pass an option from Claude to the tester's open browser tab, a [Durable Object](https://developers.cloudflare.com/durable-objects/platform/pricing/) per tester would relay between them; these are on the free plan (100,000 requests a day).
+- **Our terms stay as before:** the tester signs in to Claude in Claude. AllegroScore never sees that login or sends requests on their subscription.
+
+The tools themselves already exist in `packages/mcp`; what is new is serving them over HTTPS with sign-in, and the relay to the browser. The MCP and sign-in addresses must sit outside the Access login that hides the rest of the test site, protected by their own OAuth.
 
 ## Risks and unknowns
 
@@ -33,7 +43,7 @@ Serving large files through Cloudflare's CDN without one of their storage produc
 
 ## What it would take
 
-Me: a Worker script and configuration, the sound bank served from R2, a one-command deploy, and a local test of all of it before anything goes live.
+Me: a Worker script and configuration, the sound bank served from R2, the remote MCP server with sign-in and the relay, a one-command deploy, and a local test of all of it before anything goes live. The MCP part is the larger half.
 
 You: create a free Cloudflare account, turn on R2 (Cloudflare may ask for a payment card even on the free tier; I have not checked), and sign in once from your PC with `npx wrangler login`, so no password or token passes through this chat.
 
