@@ -15,6 +15,16 @@ An interim measure until the app is hosted. It lets the browser allow things it 
 
 A browser keeps the autosaved score and your settings separately for `http` and `https`, so the https address starts empty. Before switching, on the old address use **File > Save the project**, then **File > Open** that file on the new one.
 
+## Stop the warning (Linux)
+
+The desktop's certificate viewer may offer only a greyed-out Import. Import it where the browser looks instead:
+
+- **Firefox and Firefox-based browsers:** Settings > search "certificates" > **View Certificates** > **Authorities** > **Import** > choose `ca.crt` > tick "Trust this CA to identify websites".
+- **Chrome, Chromium, Brave and others built on it:** open `chrome://certificate-manager` (or Settings > Privacy and security > Security > Manage certificates), find the list of certificates you have added or "Authorities", **Import** `ca.crt` and trust it for websites. The wording differs between versions.
+- **System-wide on Arch-based systems** (CachyOS included): `sudo trust anchor --store ca.crt`. Undo with `sudo trust anchor --remove ca.crt`. Not every browser reads this list.
+
+Restart the browser afterwards.
+
 ## Stop the warning (Windows)
 
 The browser will warn about the certificate until you import it:
