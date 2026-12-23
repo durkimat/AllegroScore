@@ -178,10 +178,11 @@ export class Player {
     return node;
   }
 
-  #instrument(sound: string, pan: number): Instrument {
+  #instrument(sound: string, pan: number, sung: boolean): Instrument {
+    // the sound bank has one "aah" whatever the words, so a note with a vowel is sung by the built-in choir
     const sampled = this.#library?.instrument(sound);
     if (sampled) return sampled;
-    const banked = this.#soundfont?.instrument(sound, pan);
+    const banked = sung ? undefined : this.#soundfont?.instrument(sound, pan);
     if (banked) return banked;
     let i = this.#instruments.get(sound);
     if (!i) this.#instruments.set(sound, (i = createInstrument(sound)));
@@ -216,7 +217,7 @@ export class Player {
       this.#next++;
       if (when + (n.endSec - n.startSec) < ctx.currentTime) continue; // already over (we were late)
       const end = when + (n.endSec - n.startSec);
-      this.#instrument(n.sound, n.pan ?? 0).play(ctx, this.#outlet(n.pan ?? 0), { midi: n.midi, velocity: n.velocity, start: Math.max(when, ctx.currentTime), end });
+      this.#instrument(n.sound, n.pan ?? 0, n.vowel !== undefined).play(ctx, this.#outlet(n.pan ?? 0), { midi: n.midi, velocity: n.velocity, start: Math.max(when, ctx.currentTime), end, ...(n.vowel ? { vowel: n.vowel } : {}) });
       this.voicesStarted++;
       this.startedMidi.push(n.midi);
       if (this.startedMidi.length > 400) this.startedMidi.splice(0, 200);

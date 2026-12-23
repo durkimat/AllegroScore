@@ -18,7 +18,7 @@ export async function renderOffline(playback: Playback, options: { sampleRate?: 
   for (const n of playback.notes) {
     let inst = options.library?.instrument(n.sound) ?? instruments.get(n.sound);
     if (!inst) instruments.set(n.sound, (inst = createInstrument(n.sound)));
-    inst.play(ctx, master.input, { midi: n.midi, velocity: n.velocity, start: n.startSec, end: n.endSec });
+    inst.play(ctx, master.input, { midi: n.midi, velocity: n.velocity, start: n.startSec, end: n.endSec, ...(n.vowel ? { vowel: n.vowel } : {}) });
   }
   return ctx.startRendering();
 }

@@ -147,6 +147,13 @@ export class AppModel {
   readonly soundfont = new SoundfontEngine({ url: AppModel.BANK_URL, processorUrl: soundfontProcessorUrl });
   /** False when this build has no sound bank (it was not fetched), so the Setup dialog does not offer what is not there. */
   soundfontAvailable = false;
+  /** The choir sings each word's vowel (built-in synthetic voices) instead of the sound bank's one "aah". Kept in this browser. */
+  singWords: boolean = (() => { try { return localStorage.getItem('allegroscore:sing-words') !== 'off'; } catch { return true; } })();
+  setSingWords(on: boolean): void {
+    this.singWords = on;
+    try { localStorage.setItem('allegroscore:sing-words', on ? 'on' : 'off'); } catch { /* ignore */ }
+    this.#bump();
+  }
   /** Use sampled sounds where a pack exists. Kept in this browser; off by default on small screens to save mobile data. */
   useSamples: boolean = (() => {
     try {
@@ -714,7 +721,7 @@ export class AppModel {
   }
   /** Builds a playback with each part's volume applied (notes are never louder than the engine's maximum). */
   #build(score: Score, options: Parameters<typeof buildPlayback>[1]): ReturnType<typeof buildPlayback> {
-    const pb = buildPlayback(score, options);
+    const pb = buildPlayback(score, { ...options, vowels: this.singWords });
     const gains = this.partVolume;
     const pans = this.partPan;
     if (Object.keys(gains).length === 0 && Object.keys(pans).length === 0) return pb;

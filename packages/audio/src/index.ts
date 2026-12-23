@@ -14,3 +14,5 @@ export { addMetronome, pulses, CLICK_SOUND } from './metronome';
 export type { MetronomeOptions } from './metronome';
 export { renderAudio, encodeWav } from './export-audio';
 export type { RenderAudioOptions } from './export-audio';
+export { vowelOf } from './vowels';
+export type { Vowel } from './vowels';

@@ -3,6 +3,8 @@
  * The `Instrument` interface is the seam for better sounds later: sampled instruments can implement it and replace these voices.
  */
 
+import type { Vowel } from './vowels';
+
 export interface VoiceParams {
   /** MIDI note number. */
   midi: number;
@@ -11,6 +13,8 @@ export interface VoiceParams {
   /** Context time (seconds) the note starts and ends sounding. */
   start: number;
   end: number;
+  /** What a singer is singing on this note; the built-in choir shapes its sound to it. */
+  vowel?: Vowel;
 }
 
 export interface Instrument {
@@ -93,18 +97,29 @@ function additive(ctx: BaseAudioContext, out: AudioNode, p: VoiceParams, partial
   });
 }
 
-function formantChoir(ctx: BaseAudioContext, out: AudioNode, p: VoiceParams, vowel: 'aah' | 'ooh'): void {
+/** The three strongest resonances of each sung vowel: frequency, loudness and sharpness. */
+const FORMANTS: Record<Vowel, [number, number, number][]> = {
+  a: [[800, 1, 8], [1150, 0.55, 10], [2900, 0.25, 14]],
+  e: [[420, 1, 8], [1900, 0.5, 12], [2700, 0.2, 14]],
+  i: [[300, 1, 8], [2200, 0.45, 14], [2950, 0.25, 14]],
+  o: [[480, 1, 8], [820, 0.6, 10], [2800, 0.15, 14]],
+  u: [[350, 1, 8], [600, 0.5, 10], [2700, 0.1, 14]],
+};
+
+/** Evens the vowels out: narrower resonances pass less of the voice (measured over five pitches from G2 to F5). */
+const VOWEL_LEVEL: Record<Vowel, number> = { a: 1, e: 1.15, i: 1.35, o: 1.15, u: 0.95 };
+
+function formantChoir(ctx: BaseAudioContext, out: AudioNode, p: VoiceParams, vowel: Vowel): void {
   const f = freq(p.midi);
   const stop = p.end + 0.6;
-  const env = envelope(ctx, out, p, amp(p.velocity) * 2.2, 0.09, 0.22);
+  const env = envelope(ctx, out, p, amp(p.velocity) * 0.95 * VOWEL_LEVEL[vowel], 0.09, 0.22);
   // Formant frequencies shift a little with the singer's range (bass vs soprano).
   const shift = Math.max(0.85, Math.min(1.2, 0.75 + (p.midi - 36) / 80));
-  const formants = vowel === 'aah' ? [[800, 1, 8], [1150, 0.55, 10], [2900, 0.25, 14]] : [[350, 1, 8], [600, 0.5, 10], [2700, 0.1, 14]];
   const oscs = [osc(ctx, 'sawtooth', f, -7, p.start, stop), osc(ctx, 'sawtooth', f, 7, p.start, stop), osc(ctx, 'sawtooth', f, 0, p.start, stop)];
   vibrato(ctx, oscs, p, 9, 5.3, 0.3);
   const mix = ctx.createGain();
   mix.gain.value = 0.55;
-  for (const [cf, gain, q] of formants as [number, number, number][]) {
+  for (const [cf, gain, q] of FORMANTS[vowel]) {
     const bp = ctx.createBiquadFilter();
     bp.type = 'bandpass';
     bp.frequency.value = cf * shift;
@@ -266,9 +281,9 @@ export function createInstrument(sound: string): Instrument {
     case 'organ':
       return { play: (c, o, p) => additive(c, o, p, [1, 0.8, 0.55, 0.4, 0, 0.25, 0, 0.15], amp(p.velocity) * 0.8, 0.02, 0.09) };
     case 'choir':
-      return { play: (c, o, p) => formantChoir(c, o, p, 'aah') };
+      return { play: (c, o, p) => formantChoir(c, o, p, p.vowel ?? 'a') };
     case 'voice':
-      return { play: (c, o, p) => formantChoir(c, o, p, 'ooh') };
+      return { play: (c, o, p) => formantChoir(c, o, p, p.vowel ?? 'u') };
     case 'strings':
     case 'violin':
       return { play: (c, o, p) => bowed(c, o, p, 5) };

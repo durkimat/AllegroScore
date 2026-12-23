@@ -87,7 +87,7 @@ export async function renderAudio(playback: Playback, options: RenderAudioOption
   const master = createMaster(ctx, { reverb: options.reverb ?? DEFAULT_REVERB });
   master.output.connect(ctx.destination);
   const banked = options.bank ? new Set(SOUNDS.map((s) => s.key).filter((k) => !options.library?.instrument(k))) : new Set<string>();
-  const fromBank = playback.notes.filter((n) => banked.has(n.sound));
+  const fromBank = playback.notes.filter((n) => banked.has(n.sound) && !n.vowel);
   if (options.bank && fromBank.length > 0) {
     const [left, right] = await renderBank(options.bank, fromBank, seconds, sampleRate, options.onProgress);
     const data = ctx.createBuffer(2, left.length, sampleRate);
@@ -103,7 +103,7 @@ export async function renderAudio(playback: Playback, options: RenderAudioOption
   const instruments = new Map<string, Instrument>();
   const panners = new Map<number, StereoPannerNode>();
   for (const n of playback.notes) {
-    if (banked.has(n.sound)) continue;
+    if (banked.has(n.sound) && !n.vowel) continue;
     let inst = options.library?.instrument(n.sound) ?? instruments.get(n.sound);
     if (!inst) instruments.set(n.sound, (inst = createInstrument(n.sound)));
     let out: AudioNode = master.input;
@@ -117,7 +117,7 @@ export async function renderAudio(playback: Playback, options: RenderAudioOption
       }
       out = p;
     }
-    inst.play(ctx, out, { midi: n.midi, velocity: n.velocity, start: n.startSec, end: n.endSec });
+    inst.play(ctx, out, { midi: n.midi, velocity: n.velocity, start: n.startSec, end: n.endSec, ...(n.vowel ? { vowel: n.vowel } : {}) });
   }
   return ctx.startRendering();
 }

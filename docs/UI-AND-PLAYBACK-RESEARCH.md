@@ -14,7 +14,7 @@ Status: the research as first written is below; the figures and gaps in it descr
 
 Then, the same day: the mixer is saved with the score; a long press opens the score menu; octave lines, glissando, cue notes, stem and beam control; a read-only page view; dark mode; https on the home server ([HTTPS.md](HTTPS.md)); and `npm run test:e2e` runs every browser check.
 
-Still open from the lists below: editing in page view, better orchestral samples (someone needs to listen), choir vowels from lyrics (same), offline install and cloud save (hosting: see [HOSTING-OPTIONS.md](HOSTING-OPTIONS.md)), and tuplets the score model cannot hold.
+Still open from the lists below: editing in page view, better orchestral samples (someone needs to listen), offline install and cloud save (hosting: see [HOSTING-OPTIONS.md](HOSTING-OPTIONS.md)), and tuplets the score model cannot hold.
 - Clipped palette tabs and "Adventurous" button fixed; the speed control is labelled.
 - **The proposed layout, built** (approved 2026-12-22): one-row top bar with a File menu, playback floating over the score, tools listed by name with their keys, the score on a page with title and composer, problems as a count with marks off until asked, Prof / Problems / Properties tabs, and a tablet layout. Differences from the mock-up: there is no Page/Continuous switch (the page is one long sheet; real page breaks are only in print), and "My part" is still the "Focus" button.
 
@@ -105,4 +105,4 @@ Sizes are relative (S, M, L).
 5. **Page view, titles, layout control (L).**
 6. **Better orchestral samples from VSCO 2 CE and VCSL, downloaded per instrument (L).** Listen to a trial of three or four instruments before committing.
 7. **More notation:** pizzicato/arco and mutes (with playback), 8va, D.C. and coda, breath marks (M).
-8. **Choir vowels from lyrics (M).**
+8. **Choir vowels from lyrics (M).** Built: the built-in choir sings a, e, i, o or u from the first verse, holds it over a melisma, and a voice with no words stays on "aah". The vowel is read from the spelling: right for Latin, a first guess for English. No consonants. Not yet judged by ear.

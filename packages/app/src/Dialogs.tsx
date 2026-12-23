@@ -370,6 +370,7 @@ export function SampleSettings({ model }: { model: AppModel }) {
   return (
     <>
       <label><input type="checkbox" data-testid="setup-samples" checked={model.useSamples} onChange={(e) => model.setUseSamples(e.target.checked)} /> Use sampled instruments where available (a real piano recording, about 8 MB, downloaded the first time you play)</label>
+      <label><input type="checkbox" data-testid="setup-sing-words" checked={model.singWords} onChange={(e) => model.setSingWords(e.target.checked)} /> Choir sings the vowels of the words (a built-in synthetic choir; untick for one “aah” throughout)</label>
       {model.useSamples && model.sampleStatus.length > 0 && <div className="muted" data-testid="sample-credit">{model.samples.packFor('piano')?.licence.credit} Licence: {model.samples.packFor('piano')?.licence.name}.</div>}
       {model.useSamples && model.soundfontAvailable && (
         <div className="muted" data-testid="soundfont-status">

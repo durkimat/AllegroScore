@@ -1,5 +1,7 @@
 import { TICKS_PER_QUARTER, eventTicks, keyAt, measureLength, parseVoiceKey, soundOf, stepPitch, tempoAt, toMidi } from '@allegroscore/core';
 import type { Pitch, Measure, Score, ScoreEvent } from '@allegroscore/core';
+import { vowelOf } from './vowels';
+import type { Vowel } from './vowels';
 
 /** One sounding note, ready to be played or written to a MIDI file. Times are in seconds from the start of playback. */
 export interface PlaybackNote {
@@ -14,6 +16,8 @@ export interface PlaybackNote {
   endSec: number;
   /** 1-127. */
   velocity: number;
+  /** For singers with words: the vowel of the syllable being sung (only when `vowels` is asked for). */
+  vowel?: Vowel;
   /** Where it sits between the speakers: -1 left, 0 centre (also when absent), 1 right. */
   pan?: number;
   /** Position in the unrolled (as played) timeline, in ticks of 960 per quarter. */
@@ -44,6 +48,8 @@ export interface PlaybackOptions {
   defaultBpm?: number;
   /** Only these parts sound (for mute/solo). Default: all. */
   parts?: string[];
+  /** Give sung notes the vowel of their words, so the choir can follow the text. */
+  vowels?: boolean;
 }
 
 const DYNAMIC_VELOCITY = { ppp: 24, pp: 36, p: 50, mp: 63, mf: 76, f: 92, ff: 108, fff: 120, fp: 100, sfz: 118 } as const;
@@ -338,12 +344,15 @@ export function buildPlayback(score: Score, options: PlaybackOptions = {}): Play
     const consumed = new Set<number>();
     let slurred = false;
     let graces: Item[] = [];
+    let vowel: Vowel | undefined; // held over the following notes until the next syllable
 
     const push = (e: ScoreEvent, bar: number, midi: number, startTick: number, endTick: number, velocity: number, gap: boolean) => {
       const startSec = time.toSec(startTick);
       let endSec = time.toSec(endTick);
       if (gap) endSec -= Math.min(0.03, (endSec - startSec) * 0.12);
-      notes.push({ eventId: e.id, partId: v.part, sound: soundAt(v.part, sound, startTick), staff: v.staff, voice: v.voice, midi, startSec, endSec: Math.max(startSec + 0.01, endSec), velocity: clampVel(velocity), startTick, endTick, bar });
+      const at = soundAt(v.part, sound, startTick);
+      const sung = vowel && (at === 'choir' || at === 'voice') ? { vowel } : {};
+      notes.push({ eventId: e.id, partId: v.part, ...sung, sound: at, staff: v.staff, voice: v.voice, midi, startSec, endSec: Math.max(startSec + 0.01, endSec), velocity: clampVel(velocity), startTick, endTick, bar });
     };
 
     items.forEach((it, idx) => {
@@ -351,6 +360,11 @@ export function buildPlayback(score: Score, options: PlaybackOptions = {}): Play
       if (consumed.has(idx)) return;
       const wasSlurred = slurred;
       if (e.slurStart) slurred = true;
+      if (options.vowels) {
+        const verse = Math.min(...Object.keys(e.lyrics).map(Number));
+        const text = e.lyrics[verse]?.text;
+        if (text) vowel = vowelOf(text) ?? vowel;
+      }
       if (e.pitches.length === 0 || e.cue) { // a cue note is for reading: it does not sound
         graces = [];
         if (e.slurStop) slurred = false;

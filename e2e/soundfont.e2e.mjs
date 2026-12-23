@@ -29,7 +29,8 @@ await p.goto(url);
 await p.waitForSelector('.sheet svg', { timeout: 30000 });
 await p.waitForFunction(() => typeof __model !== 'undefined');
 check('the build has the sound bank', await p.evaluate(async () => { await __model.soundfont.available().then((ok) => { __model.soundfontAvailable = ok; }); return __model.soundfontAvailable; }));
-await p.evaluate(() => { __model.setUseSamples(true); });
+// the demo has words; sing them on one vowel so the choir comes from the bank (the words' vowels are checked below)
+await p.evaluate(() => { __model.setUseSamples(true); __model.setSingWords(false); });
 await p.getByTestId('play').click();
 await p.waitForFunction(() => __model.soundfont.status === 'ready' || __model.soundfont.status === 'failed', { timeout: 120000 });
 const st = await p.evaluate(() => ({ status: __model.soundfont.status, error: __model.soundfont.error }));
@@ -42,6 +43,14 @@ await p.waitForTimeout(4000);
 const peak = await p.evaluate(() => window.__peak);
 check('playing the demo through the sound bank is audible and does not clip', peak > 0.1 && peak < 0.98, `peak ${peak.toFixed(3)}`);
 check('the notes were played by the sound bank, not the built-in synthesiser', (await p.evaluate(() => window.__bankNotes)) > 20, `notes ${await p.evaluate(() => window.__bankNotes)}`);
+// with the words' vowels on, the choir is sung by the built-in voices, not the bank
+await p.evaluate(() => { __model.player.stop(); __model.setSingWords(true); window.__bankNotes = 0; });
+await p.waitForTimeout(800);
+await p.evaluate(() => { window.__peak = 0; });
+await p.getByTestId('play').click();
+await p.waitForTimeout(4000);
+const sung = await p.evaluate(() => ({ peak: window.__peak, bank: window.__bankNotes, vowels: [...new Set(__model.player.startedMidi)].length }));
+check('with words, the choir sings their vowels (not the bank), audibly and without clipping', sung.bank === 0 && sung.peak > 0.08 && sung.peak < 0.98, JSON.stringify(sung));
 // drums: the bank's drum kit on the General MIDI drum channel. A short beat must be heard, played by the bank.
 await p.evaluate(() => {
   __model.newScore('melody', { title: 'Beat', bars: 2, time: { beats: 4, beatType: 4 }, key: { fifths: 0, mode: 'major' } });
