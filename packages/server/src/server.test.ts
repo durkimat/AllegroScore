@@ -1,5 +1,5 @@
 /// <reference types="node" />
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { BANK_PATH } from './env';
@@ -19,7 +19,8 @@ beforeAll(async () => {
 /** The slice of Cloudflare's database the server uses, over SQLite in memory, built from the real migration. */
 function database(): D1Database {
   const db = new DatabaseSync(':memory:');
-  db.exec(readFileSync(new URL('../migrations/0001_accounts.sql', import.meta.url), 'utf8'));
+  const dir = new URL('../migrations/', import.meta.url);
+  for (const file of readdirSync(dir).sort()) db.exec(readFileSync(new URL(file, dir), 'utf8'));
   return {
     prepare(sql: string) {
       let args: (string | number)[] = [];
@@ -191,5 +192,32 @@ describe('the site', () => {
     const res = await visitor('x@y.co').go('/healthz');
     expect(res.status).toBe(503);
     expect((await visitor('x@y.co').go('/auth/google')).status).toBe(503);
+  });
+});
+
+describe('problem reports', () => {
+  const send = (v: ReturnType<typeof visitor>, body: unknown) => v.go('/api/report', { method: 'POST', body: JSON.stringify(body), headers: { origin: SITE, 'content-type': 'application/json' } });
+  const good = { version: '2026-12-23T12:00', checks: [{ id: 'sound', status: 'fail' }] };
+
+  it('keeps one, and the owner can see it', async () => {
+    const v = visitor('owner@example.com');
+    await v.signIn();
+    expect((await send(v, good)).status).toBe(200);
+    expect(await (await v.go('/admin')).text()).toContain('sound:fail');
+  });
+
+  it('refuses anything that is not the expected words, so music and chat cannot arrive', async () => {
+    const v = visitor('owner@example.com');
+    await v.signIn();
+    for (const bad of [{ ...good, version: 'my song <b>' }, { ...good, checks: [{ id: 'note', status: 'fail' }] }, { ...good, checks: [{ id: 'sound', status: 'C D E' }] }, 'x'.repeat(5000)]) {
+      expect((await send(v, bad)).status).toBe(400);
+    }
+  });
+
+  it('limits how many one person can send in a day', async () => {
+    const v = visitor('owner@example.com');
+    await v.signIn();
+    for (let i = 0; i < 20; i++) await send(v, good);
+    expect((await send(v, good)).status).toBe(429);
   });
 });

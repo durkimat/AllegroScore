@@ -2,6 +2,7 @@ import { SESSION_SECONDS, can, endSession, normaliseEmail, randomToken, sessionU
 import type { User } from './accounts';
 import { BANK_KEY, BANK_PATH } from './env';
 import type { Env } from './env';
+import { recentReports, saveReport } from './reports';
 import { SignInError, authoriseUrl, exchangeCode, verifyIdToken } from './google';
 import { faultPage, invitePage, notInvitedPage, notSetUpPage, signInPage, tryAgainPage } from './pages';
 
@@ -100,7 +101,7 @@ async function admin(request: Request, url: URL, env: Env, user: User, deps: Dep
     }
   }
   const { results } = await env.DB.prepare('SELECT email FROM invites ORDER BY email').all<{ email: string }>();
-  return invitePage(results.map((r) => r.email), message);
+  return invitePage(results.map((r) => r.email), message, await recentReports(env));
 }
 
 /** The sound bank comes from file storage; everything else from the app's own files. */
@@ -136,6 +137,13 @@ export async function handle(request: Request, env: Env, deps: Deps): Promise<Re
   if (!user) return request.method === 'GET' && (request.headers.get('accept') ?? '').includes('text/html') ? redirect('/signin') : data({ error: 'Please sign in again.' }, 401);
   if (path === '/api/me') return data({ email: user.email, name: user.name, mayInvite: await can(env, user.email, 'invite') });
   if (path === '/admin' || path === '/admin/invite' || path === '/admin/remove') return admin(request, url, env, user, deps);
+  if (path === '/api/report' && request.method === 'POST') {
+    const text = await request.text();
+    let body: unknown;
+    try { body = text.length <= 4000 ? JSON.parse(text) : undefined; } catch { body = undefined; }
+    const status = await saveReport(env, user, body, deps.now());
+    return data({ ok: status === 200 }, status);
+  }
   // the home server can pass requests on to a model; this site does not
   if (/^\/(llm|gemini|api)(\/|$)/.test(path)) return data({ error: 'This is not available on this site.' }, 404);
   return serve(request, url, env);

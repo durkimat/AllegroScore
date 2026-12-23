@@ -116,6 +116,11 @@ main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidd
 .version { display: grid; gap: 4px; }
 .version-sheet { background: #fff; border: 1px solid var(--line); border-radius: var(--r-m); overflow-x: auto; }
 .version-sheet svg { display: block; max-width: 100%; height: auto; }
+.checkup { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checkup li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+.checkup .mark { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px; background: #2b8a3e; }
+.checkup .warn .mark { background: #b26a00; } .checkup .fail .mark { background: #c92a2a; }
+.modal:has(.checkup) { width: min(560px, 94vw); }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 
 .file-menu { position: relative; } .menu { position: absolute; top: 34px; left: 0; z-index: 40; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m); box-shadow: 0 8px 24px rgba(0,0,0,.2); padding: 4px; display: flex; flex-direction: column; min-width: 190px; }

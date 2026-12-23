@@ -15,6 +15,8 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), httpsOnSamePort(process.env.CERT_DIR ?? resolve(import.meta.dirname, '../../certs'))],
     worker: { format: 'es' },
+    // which build a problem report came from
+    define: { __BUILD__: JSON.stringify(new Date().toISOString().slice(0, 16)) },
     build: { target: 'es2022' },
     server: { proxy },
     preview: { proxy },

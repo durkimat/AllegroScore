@@ -29,8 +29,9 @@ export const notSetUpPage = () => page('This site is not ready yet', '<p>Sign-in
 
 export const faultPage = () => page('Something went wrong on our side', `<p>Anything you have written is still on your computer.</p>${button('Try again', '/')}`, 500);
 
-export function invitePage(invited: string[], message = ''): Response {
+export function invitePage(invited: string[], message = '', reports: { email: string; at: number; checks: string }[] = []): Response {
+  const problems = reports.map((r) => `<li><span>${escapeHtml(new Date(r.at).toISOString().slice(0, 16).replace('T', ' '))} · ${escapeHtml(r.email)}<br><span class="note">${escapeHtml(r.checks.split(' ').filter((c) => !c.endsWith(':ok')).join(', ') || 'all working')}</span></span></li>`).join('');
   const rows = invited.map((e) => `<li><span>${escapeHtml(e)}</span><form method="post" action="/admin/remove"><input type="hidden" name="email" value="${escapeHtml(e)}"><button>Remove</button></form></li>`).join('');
   return page('Invite people', `${message ? `<p><b>${escapeHtml(message)}</b></p>` : ''}<form method="post" action="/admin/invite"><input type="email" name="email" required placeholder="Their Google email address" aria-label="Email address to invite"><button>Invite</button></form>
-<ul>${rows || '<li class="note">Nobody has been invited yet.</li>'}</ul><p class="note">We do not send them anything: tell them the address of this site.</p><p><a href="/">Back to the editor</a></p>`);
+<ul>${rows || '<li class="note">Nobody has been invited yet.</li>'}</ul><p class="note">We do not send them anything: tell them the address of this site.</p>${problems ? `<h2>Problems reported</h2><ul>${problems}</ul>` : ''}<p><a href="/">Back to the editor</a></p>`);
 }

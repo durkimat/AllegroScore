@@ -1,5 +1,7 @@
 import { AssistantLink, DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, SOURCE_BAR_LIMIT, askProf, claudePrompt, gloriaDemoProvider, newLinkCode, prepareOption } from '@allegroscore/ai';
-import { fetchAccount } from './account';
+import { accountState, fetchAccount } from './account';
+import { runChecks } from './checks';
+import type { CheckResult, Facts, FixId, Report } from './checks';
 import type { Account } from './account';
 import { packChat, unpackChat } from './chatStore';
 import type { ChatLine } from './chatStore';
@@ -30,7 +32,7 @@ export type Level = 'learn' | 'compose';
 export type AuditionScope = 'single' | 'selected' | 'all';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
-export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | 'chords' | 'mixer' | 'settings' | 'help' | 'open-failed' | 'compare' | null;
+export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | 'chords' | 'mixer' | 'settings' | 'help' | 'open-failed' | 'compare' | 'check' | null;
 
 export type Version = { key: 'before' | 'after' | 'now'; label: string } & (
   | { score: Score; fromMeasure: number; toMeasure: number; parts: string[]; differs: number[]; reason?: undefined }
@@ -288,6 +290,64 @@ export class AppModel {
   dialog: DialogName = null;
   /** Set on the hosted site once it says who is signed in. */
   account: Account | undefined;
+  /** Which build this is, for reports. */
+  readonly version_: string = typeof __BUILD__ === 'string' ? __BUILD__ : 'dev';
+  /** Looks at what commonly goes wrong, right now. */
+  async checkSetup(): Promise<CheckResult[]> {
+    const canSave = (): boolean => {
+      try {
+        localStorage.setItem('allegroscore:probe', 'x'.repeat(1024));
+        localStorage.removeItem('allegroscore:probe');
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    let sound: Facts['sound'] = 'none';
+    if (typeof AudioContext !== 'undefined') {
+      const ctx = new AudioContext();
+      // a browser that will allow it does so at once; one that is holding sound back leaves it suspended
+      await Promise.race([ctx.resume().catch(() => undefined), new Promise((r) => setTimeout(r, 300))]);
+      sound = ctx.state === 'running' ? 'running' : 'blocked';
+      void ctx.close();
+    }
+    const assistant: Facts['assistant'] = this.profSource !== 'claude' ? 'other' : this.assistant.state === 'linked' ? 'connected' : this.assistant.state === 'off' || this.assistant.state === 'failed' || this.assistant.state === 'watching' ? 'not-connected' : 'waiting';
+    const account = await accountState();
+    return runChecks({
+      online: navigator.onLine,
+      canSave: canSave(),
+      ...(account ? { account } : {}),
+      sound,
+      secure: window.isSecureContext,
+      instruments: !this.useSamples ? 'off' : !this.soundfontAvailable ? 'missing' : this.soundfont.status,
+      assistant,
+    });
+  }
+  async fixCheck(id: FixId): Promise<void> {
+    if (id === 'sign-in') {
+      this.flushAutosave();
+      window.location.assign('/signin');
+    } else if (id === 'save-file') this.saveProject();
+    else if (id === 'connect-assistant') {
+      this.openDialog(null);
+      this.openSettings('assistant');
+    } else {
+      // asked for by a click, which is what the browser was waiting for
+      const ctx = new AudioContext();
+      await ctx.resume().catch(() => undefined);
+      void ctx.close();
+    }
+  }
+  /** Sends which checks failed, and nothing else. Returns what to tell the person. */
+  async sendReport(report: Report): Promise<string> {
+    try {
+      const res = await fetch('/api/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(report) });
+      if (res.ok) return 'Sent. Thank you.';
+      return res.status === 429 ? 'You have sent several today already. We have them.' : 'That could not be sent. Please tell us another way.';
+    } catch {
+      return 'That could not be sent because you are offline. Try again later.';
+    }
+  }
   async signOut(): Promise<void> {
     this.flushAutosave();
     try {
@@ -332,6 +392,7 @@ export class AppModel {
     this.player.soundfont = this.useSamples ? this.soundfont : undefined;
     this.samples.subscribe(() => this.#bump());
     this.soundfont.subscribe(() => this.#bump());
+    if (typeof window !== 'undefined' && this.#autosave) window.addEventListener('offline', () => { this.#flash('You are offline. You can keep writing; your work is kept on this computer.'); this.#bump(); });
     if (typeof window !== 'undefined' && this.#autosave) void fetchAccount().then((a) => { this.account = a; this.#bump(); });
     if (typeof window !== 'undefined' && this.#autosave) void this.soundfont.available().then((ok) => { this.soundfontAvailable = ok; if (!ok) this.player.soundfont = undefined; this.#bump(); });
     if (typeof window !== 'undefined' && this.#autosave) void this.samples.registerFromUrl(`${import.meta.env.BASE_URL}packs/salamander-piano/pack.json`).catch(() => undefined);
@@ -492,8 +553,8 @@ export class AppModel {
   #saveNow(): void {
     try {
       localStorage.setItem(AUTOSAVE_KEY, writeMusicXml(this.doc.score, { extended: true }));
-    } catch (e) {
-      this.notice = `Could not autosave (${(e as Error).message}). Use File > Save to keep your work.`;
+    } catch {
+      this.notice = 'Your work is not being kept by this browser. Use File ▾ > Save the project, then open Help > Check my setup.';
       this.noticeSeq++;
       this.#bump();
     }

@@ -112,6 +112,22 @@ try {
     await friend.getByTestId('play').click();
   }
 
+  await friend.evaluate(() => __model.openDialog('check'));
+  await friend.getByTestId('checkup').waitFor();
+  check('Check my setup confirms the account', (await friend.getByTestId('check-account').getAttribute('data-status')) === 'ok');
+  await friend.getByTestId('report').locator('summary').click();
+  await friend.getByTestId('report-send').click();
+  await friend.getByTestId('report-sent').waitFor();
+  check('a problem report is sent', (await friend.getByTestId('report-sent').textContent()) === 'Sent. Thank you.');
+  await friend.context().clearCookies({ name: 'as_session' });
+  await friend.getByTestId('check-again').click();
+  await friend.getByTestId('fix-account').waitFor();
+  check('being signed out is noticed and said plainly', /signed out/.test(await friend.getByTestId('check-account').textContent()));
+  await friend.getByTestId('fix-account').click();
+  await friend.waitForURL('**/signin', { timeout: 10000 });
+  await signIn(friend, 'friend@example.com');
+  await friend.waitForSelector('.sheet svg', { timeout: 30000 });
+
   await friend.getByTestId('file-menu').click();
   await friend.getByTestId('account-signout').click();
   await friend.waitForURL('**/signin', { timeout: 10000 });

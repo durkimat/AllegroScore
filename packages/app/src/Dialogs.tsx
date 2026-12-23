@@ -10,6 +10,7 @@ import { ListeningTest } from './ListeningTest';
 import { useDialog } from './useDialog';
 import { GLOSSARY } from './glossary';
 import { CompareDialog } from './Versions';
+import { SetupCheckDialog } from './SetupCheck';
 
 export function Modal({ title, onClose: cancel, children, onOk, okLabel = 'Apply' }: { title: string; onClose: () => void; children: React.ReactNode; onOk: () => void; okLabel?: string }) {
   // a dialog whose changes apply as you make them has one button: there is nothing for Cancel to undo
@@ -430,6 +431,7 @@ function HelpDialog({ model }: { model: AppModel }) {
   const words = GLOSSARY.filter(([term, meaning]) => `${term} ${meaning}`.toLowerCase().includes(find.trim().toLowerCase()));
   return (
     <Modal title="Help" onClose={close} onOk={close} okLabel="Close">
+      <p>Something not working? <button className="btn small" data-testid="check-setup" onClick={() => model.openDialog('check')}>Check my setup</button></p>
       <h3>Getting around</h3>
       <dl className="help-list">
         <dt>Write notes</dt><dd>Press <kbd>N</kbd>, choose a length, then click the staff or type <kbd>A</kbd> to <kbd>G</kbd>. <kbd>Esc</kbd> goes back to selecting.</dd>
@@ -660,6 +662,7 @@ export function Dialogs({ model }: { model: AppModel }) {
   if (model.dialog === 'import') return <ImportDialog model={model} />;
   if (model.dialog === 'chords') return <ChordsDialog model={model} />;
   if (model.dialog === 'compare') return <CompareDialog model={model} />;
+  if (model.dialog === 'check') return <SetupCheckDialog model={model} />;
   if (model.dialog === 'transpose') return <TransposeDialog model={model} />;
   if (model.dialog === 'bar') return <BarDialog model={model} />;
   if (model.dialog === 'text') return <TextDialog model={model} />;

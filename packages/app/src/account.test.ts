@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fetchAccount } from './account';
+import { accountState, fetchAccount } from './account';
 
 const answer = (res: Response) => (async () => res) as unknown as typeof fetch;
 
@@ -16,5 +16,13 @@ describe('fetchAccount', () => {
     let asked = 0;
     await fetchAccount((async () => { asked++; return Response.json({}); }) as unknown as typeof fetch, '');
     expect(asked).toBe(0);
+  });
+});
+
+describe('accountState', () => {
+  const at = (status: number) => accountState(answer(new Response('', { status })), 'as_accounts=1');
+  it('tells signed out from a fault at our end, and is silent where there are no accounts', async () => {
+    expect([await at(200), await at(401), await at(500)]).toEqual(['ok', 'signed-out', 'unreachable']);
+    expect(await accountState(answer(new Response('')), '')).toBeUndefined();
   });
 });

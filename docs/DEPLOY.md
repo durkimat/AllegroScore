@@ -41,6 +41,7 @@ Open the address, press **Continue with Google**, and you are in. To let someone
 
 - **New version:** run `npm run deploy:test` again. When you are happy, `npm run deploy:live` publishes the separate live copy (it needs its own redirect address added in step 3).
 - **Is it working?** Open `/healthz` on your site. It lists each part as true or false.
+- **Something wrong for a user?** **Help → Check my setup** says what is wrong in plain English. Problems they send you appear under **Invite people…**.
 - **Home server:** unchanged. It has no accounts and needs none of this.
 
 ## Not there yet

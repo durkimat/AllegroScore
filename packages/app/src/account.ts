@@ -5,9 +5,22 @@ export interface Account {
   mayInvite: boolean;
 }
 
+const hosted = (cookies: string) => /(^|;\s*)as_accounts=1/.test(cookies);
+
+/** How the hosted site is answering right now; undefined where there are no accounts. */
+export async function accountState(fetcher: typeof fetch = fetch, cookies: string = document.cookie): Promise<'ok' | 'signed-out' | 'unreachable' | undefined> {
+  if (!hosted(cookies)) return undefined;
+  try {
+    const res = await fetcher('/api/me', { headers: { accept: 'application/json' } });
+    return res.ok ? 'ok' : res.status === 401 ? 'signed-out' : 'unreachable';
+  } catch {
+    return 'unreachable';
+  }
+}
+
 export async function fetchAccount(fetcher: typeof fetch = fetch, cookies: string = document.cookie): Promise<Account | undefined> {
   // only the hosted site sets this; elsewhere there is nothing to ask, and asking would only log an error
-  if (!/(^|;\s*)as_accounts=1/.test(cookies)) return undefined;
+  if (!hosted(cookies)) return undefined;
   try {
     const res = await fetcher('/api/me', { headers: { accept: 'application/json' } });
     // a server without accounts answers with the app's own page, which is not an account
