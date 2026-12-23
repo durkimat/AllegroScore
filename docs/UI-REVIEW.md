@@ -1,0 +1,50 @@
+# UI review against Impeccable's rules (2026-12-23)
+
+Rules: [pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0, commit ffe5389): its `critique` rubric (Nielsen's heuristics, cognitive load), `audit` checklist and "craft floor", judged as a tool people work in ("Operate" mode). Nothing of it was added to this repository. Its in-page detector was run in headless Chromium with outside network access blocked; its downloadable program and agent skill were not installed.
+
+**Covered:** desktop 1440x900 and 1280x720, tablet 1024x768, 800 wide, dark mode, the panel tabs, File menu, Settings, Score setup, idea cards (demo model). The connected-Claude chat was judged from one earlier screenshot. **Not covered:** performance, a screen reader, a real touch device, Print, Arrange, Mixer, page view.
+
+## Verdict
+
+The base is sound: a calm layout with the music as the main thing, a consistent accent colour, a working dark mode, undo, command search, shortcuts shown beside tools, and no unlabelled control found. The weakness is the audience: the composer is not a theory expert, and much of the interface speaks to one.
+
+Usability score (0 to 4 each): status 3, **plain language 1**, control 3, consistency 2, error prevention 3, recognition 2, shortcuts 3, minimalism 2, error recovery 3, **help 1**. Total **23/40**.
+
+## Findings
+
+P1 = gets in the way or fails accessibility. P2 = annoying, with a way round. P3 = polish.
+
+### P1
+
+1. **Score setup is broken.** Part names are cut to "Sopra", each part wraps onto two lines with "Remove" alone on the second, and only five of nine parts show.
+2. **Settings ignores the keyboard.** Escape does not close it, focus stays on the button behind, and Tab walks the page underneath. Score setup closes with Escape but has the same two focus faults. (Settings is new work from this week.)
+3. **The Marks palette is unreadable to a newcomer.** Rows of bare symbols (`mrd imr gl. cue`), one drawn as a missing-character box, two spilling out of their buttons. Names appear only on hover.
+4. **Theory jargon with no help.** "m2 A1/T1: parallel fifths (D4-G3 to E4-A3)", "Tidy voice leading", the raw id `melody.passing-tones`, "m5 S1/A2" on idea cards. There is no glossary or help anywhere.
+5. **Idea cards bury their buttons.** A long explanation, library note and checks push Hear and Accept off the screen. An optional "Why" box sits above the cards, asking for a reason before anything is decided.
+
+### P2
+
+6. **Playback bar:** `▶ Sel`, `↻`, `↻ Live`, `Click`, "Hear edits" and "all parts" are cryptic, and the bar covers the lowest staves (the piano at 1280x720).
+7. **Problems list:** 29 errors at equal weight as small underlined links, with severity shown by a coloured side bar alone (colour only; the side bar is also on Impeccable's banned list).
+8. **Too many equal choices:** six Prof buttons with none leading; over forty controls in the left palette under three layers of tabs; voice buttons "1 2 3 4 gr/ gr 3 5 6" with no words.
+9. **Two places for one setting:** appearance is in both the File menu and Settings; style is in both Score setup and Settings.
+10. **Icon-only top bar buttons** for search, Settings and collapse, even with room for words.
+11. **Contrast below 4.5:1:** white on the dark-mode Ask button (3.7:1), placeholder text (3.3:1), shortcut keys on a selected tool (4.1:1).
+12. **Small text and targets:** palette headings 10.5px, shortcut keys 10px; problem rows 18px high and "Why?" 32x16 (24px is the minimum).
+13. **Tablet:** the bottom palette runs off the edge, loses its labels, and the score title disappears.
+
+### P3
+
+14. Focus rings are the browser's thin default. No headings in the page structure.
+15. No shared scale: 13 font sizes and 9 corner radii, and 166 colours written directly into the stylesheet, not as named variables.
+
+### Where I disagree with the detector
+
+It flags the cream background as a generic AI habit. Here it is a desk under a sheet of paper, which has a purpose. Keep it.
+
+## Suggested order
+
+1. **Fix what is broken:** 1, 2, 11, and the two symbols in 3.
+2. **Plain language:** 4, 7, 5. Words first, theory term second ("Alto 1 and Tenor 1 move in parallel fifths, bar 2"), with a short explanation on demand.
+3. **Declutter:** 3, 6, 8, 9, 10.
+4. **Tidy the system:** 12 to 15.
