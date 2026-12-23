@@ -88,6 +88,12 @@ describe('engraving one line of a long score', () => {
     expect(plan[0]!.old).toBe(0);
   });
 
+  it('says which lines have lost bars', () => {
+    const last = drawn.at(-1)!;
+    const shorter = applyCommand(score, { type: 'deleteMeasures', measureIds: [score.measures[last.from]!.id] });
+    expect(replan(score, drawn, shorter)!.at(-1)!.shrank).toBe(true);
+  });
+
   it('lays the whole score out afresh when the parts or the line breaks change, or nearly everything does', () => {
     expect(replan(score, drawn, applyCommand(score, { type: 'renamePart', partId: 'S', name: 'Soprano' }))).toBeUndefined();
     expect(replan(score, drawn, applyCommand(score, { type: 'setMeasure', measureId: score.measures[5]!.id, patch: { systemBreak: true } }))).toBeUndefined();

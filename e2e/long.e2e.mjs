@@ -97,5 +97,19 @@ const worst = (pick) => Math.max(...kept.map((l, i) => pick(l, fresh[i])));
 check('each line has the notes where a fresh layout puts them', worst((a, b) => (a.notes.length === b.notes.length ? Math.max(...a.notes.map(([x, y], j) => Math.max(Math.abs(x - b.notes[j][0]), Math.abs(y - b.notes[j][1])))) : 999)) <= 6, String(worst((a, b) => (a.notes.length === b.notes.length ? Math.max(...a.notes.map(([x, y], j) => Math.max(Math.abs(x - b.notes[j][0]), Math.abs(y - b.notes[j][1])))) : 999))));
 check('and takes the same height', worst((a, b) => Math.abs(a.height - b.height)) <= 8, String(worst((a, b) => Math.abs(a.height - b.height))));
 
+// deleting bars near the end: what is left of two short lines goes back onto one
+const whole = await lines();
+const penultimate = whole.slice(0, -2).reduce((a, n) => a + n, 0);
+const last = penultimate + whole.at(-2);
+const cut = async (from, count) => {
+  const n = await p.evaluate(() => __model.doc.score.measures.length);
+  await p.evaluate(({ from, count }) => __model.doc.execute({ type: 'deleteMeasures', measureIds: __model.doc.score.measures.slice(from, from + count).map((m) => m.id) }), { from, count });
+  await p.waitForFunction((n) => document.querySelectorAll('.sheet g.measure').length === n, n - count, { timeout: 15000 });
+};
+await cut(last, whole.at(-1) - 2);
+await cut(penultimate, whole.at(-2) - 2);
+const joinedUp = await lines();
+check('short lines left by deleting bars are put together', joinedUp.length === whole.length - 1 && joinedUp.at(-1) === 4, `${whole.join()} -> ${joinedUp.join()}`);
+
 check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
 await b.close();

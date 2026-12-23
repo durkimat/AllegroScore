@@ -89,6 +89,8 @@ export interface PlannedLine extends DrawnLine {
   old?: number;
   /** It has more bars than before, so it may no longer fit on one line. */
   grew?: boolean;
+  /** It has fewer bars than before, so it may now fit beside a neighbour. */
+  shrank?: boolean;
 }
 
 /**
@@ -118,8 +120,8 @@ export function replan(before: Score, drawn: DrawnLine[], score: Score): Planned
     const key = lineKey(score, line, joined);
     const same = sameKey(key, drawn[old]!.key);
     if (!same) changed++;
-    const grew = line.to - line.from > drawn[old]!.to - drawn[old]!.from;
-    return { ...line, key, ...(same ? { old } : {}), ...(grew ? { grew } : {}) };
+    const more = line.to - line.from - (drawn[old]!.to - drawn[old]!.from);
+    return { ...line, key, ...(same ? { old } : {}), ...(more > 0 ? { grew: true } : {}), ...(more < 0 ? { shrank: true } : {}) };
   });
   return changed > Math.max(3, lines.length / 4) ? undefined : lines;
 }

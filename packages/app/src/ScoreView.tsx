@@ -114,6 +114,25 @@ async function wrap(renderer: ScoreRenderer, score: Score, line: PlannedLine, jo
   return [...out, { ...rest, key: lineKey(score, rest, joined) }];
 }
 
+/** Puts a line that has lost bars together with the line after it, or before it, if the engraver can fit both on one. */
+async function join(renderer: ScoreRenderer, score: Score, lines: PlannedLine[], joined: ReturnType<typeof spans>): Promise<PlannedLine[]> {
+  const out = [...lines];
+  for (let i = 0; i < out.length; i++) {
+    if (!out[i]!.shrank) continue;
+    for (const first of [i, i - 1]) {
+      const a = out[first];
+      const b = out[first + 1];
+      if (!a || !b) continue;
+      const probe = readEngraving((await renderer.renderLine(sliceScore(score, { fromMeasure: a.from, toMeasure: b.to }), a.from + 1)).svg);
+      if (probe.lines.length > 1) continue;
+      const both = { from: a.from, to: b.to };
+      out.splice(first, 2, { ...both, key: lineKey(score, both, joined) });
+      break;
+    }
+  }
+  return out;
+}
+
 /**
  * Draws `score` by engraving only the lines that differ from the last drawing and keeping the others as they are. Returns undefined when only
  * a full layout will do.
@@ -122,7 +141,8 @@ async function drawChanged(renderer: ScoreRenderer, last: Drawing, score: Score)
   const plan = replan(last.score, last.tiles, score);
   if (!plan) return undefined;
   const joined = spans(score);
-  const lines = (await Promise.all(plan.map((line) => (line.grew ? wrap(renderer, score, line, joined) : [line])))).flat();
+  const wrapped = (await Promise.all(plan.map((line) => (line.grew ? wrap(renderer, score, line, joined) : [line])))).flat();
+  const lines = await join(renderer, score, wrapped, joined);
   const drawn = await Promise.all(
     lines.map(async (line, index): Promise<Tile[] | undefined> => {
       if (line.old !== undefined) return [{ ...last.tiles[line.old]!, from: line.from, to: line.to }];
