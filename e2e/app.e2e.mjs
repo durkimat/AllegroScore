@@ -1235,6 +1235,7 @@ await lay.waitForSelector('[data-testid="card-C"]', { timeout: 15000 });
 check('the first question carries no history, and the ambition (balanced by default)', await lay.evaluate(() => window.__reqs[0].history === undefined && window.__reqs[0].ambition === 'balanced'));
 check('the panel says earlier questions will be sent with the next one', (await lay.getByTestId('conversation-line').textContent()).includes('1 earlier question'));
 await lay.getByTestId('build-on-B').click();
+await lay.waitForFunction(() => document.querySelector('[data-testid="prof-input"]')?.value !== '').catch(() => {});
 check('Build on this starts the next question from that option', (await lay.getByTestId('prof-input').inputValue()).startsWith('Build on option B ('));
 await lay.locator('[data-testid="card-A"]').getByRole('button', { name: 'Reject' }).click();
 await lay.locator('[data-testid="card-B"]').getByRole('button', { name: 'Accept' }).click();
@@ -1490,6 +1491,7 @@ check('and the marked notes can be brought back', (await tx.getByTestId('texture
 await tx.getByTestId('style-ideas-summary').click();
 check('the engine offers three contrasting style ideas for the melody, each with reasons', (await tx.getByTestId('style-idea').count()) === 3 && /Why:/.test(await tx.getByTestId('style-idea').first().textContent()));
 await tx.getByTestId('style-ask').first().click();
+await tx.waitForFunction(() => document.querySelector('[data-testid="prof-input"]')?.value !== '').catch(() => {});
 check('"Ask Prof for this" puts the request in the prompt box for the composer to send', (await tx.getByTestId('prof-input').inputValue()).startsWith('Write this in the style of '));
 
 console.log('browser errors:', errs.length ? errs : 'none');

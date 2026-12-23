@@ -81,7 +81,8 @@ try {
   await page.getByTestId('connect-card').waitFor({ timeout: 20000 });
   await page.getByTestId('chat-off').waitFor({ timeout: 10000 });
   check('and the conversation is still there, saying why the chat is off', (await page.getByTestId('chat-you').count()) > 0 && (await page.getByTestId('chat-error').count()) > 0);
-  check('if the helper stops, the panel says it is not connected', /Not connected/.test(await page.getByTestId('claude-pill').textContent()));
+  // Not "Not connected" exactly: on a machine where Claude's own tools are running, the app goes on to ask that one to link.
+  check('if the helper stops, the panel no longer says Claude is connected', !/Claude connected/.test(await page.getByTestId('claude-pill').textContent()));
   check('no page errors', errors.length === 0, errors.join(' | '));
 } finally {
   await browser.close();

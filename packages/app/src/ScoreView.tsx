@@ -73,6 +73,40 @@ function staffLines(staffEl: Element): number[] {
 
 const NS = 'http://www.w3.org/2000/svg';
 
+// Measuring a graphic (getBBox) is slow enough that measuring every note of a few hundred bars takes seconds. So each event and each bar is
+// measured when somebody first asks where it is, which is only ever the few under the pointer or in the selection.
+function eventBox(el: SVGGraphicsElement, id: string, voice: number, start: number): EventBox {
+  let b: DOMRect | undefined;
+  const box = () => (b ??= el.getBBox());
+  return {
+    id, voice, start,
+    get cx() { return box().x + box().width / 2; },
+    get halfW() { return box().width / 2; },
+    get y0() { return box().y; },
+    get y1() { return box().y + box().height; },
+  };
+}
+
+function makeCell(staffEl: SVGGraphicsElement, at: Pick<Cell, 'system' | 'measure' | 'staffIndex' | 'staff' | 'events'>): Cell {
+  let b: DOMRect | undefined;
+  const box = () => (b ??= staffEl.getBBox());
+  const lines = staffLines(staffEl);
+  const five = lines.length === 5;
+  const top = Math.min(...lines);
+  const bottom = Math.max(...lines);
+  return {
+    ...at,
+    spacing: five ? (bottom - top) / 4 : 90,
+    get x() { return box().x; },
+    get y() { return box().y - 120; },
+    get w() { return box().width; },
+    get h() { return box().height + 240; },
+    get sy() { return five ? top : box().y; },
+    get sh() { return five ? bottom - top : box().height; },
+    get bottomLine() { return five ? bottom : box().y + box().height; },
+  };
+}
+
 const STATUS_LABEL = { open: 'Open', decided: 'Decided', revisit: 'To revisit' } as const;
 const passageSpan = (model: AppModel, p: { range: { fromMeasureId: string; toMeasureId: string } }): number => {
   const r = resolvePassage(model.doc.score, p as never);
@@ -87,6 +121,10 @@ export function ScoreView({ model }: { model: AppModel }) {
   const [rendered, setRendered] = useState<{ result: RenderedScore; frame: ViewFrame; key: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const cells = useRef<Cell[]>([]);
+  /** Every element of the drawn score that has an ID, so that finding a note does not search the whole page. */
+  const byId = useRef(new Map<string, Element>());
+  /** The classes added to the drawing for the selection and proposals, to be taken off again. */
+  const marked = useRef<[Element, string][]>([]);
   const revealed = useRef(-1);
 
   const focus = view === 'focus';
@@ -117,7 +155,7 @@ export function ScoreView({ model }: { model: AppModel }) {
     };
   }, [displayed, renderKey]);
 
-  // After the SVG is in the DOM: measure cells, colour proposal notes, mark the selected note, draw the selection.
+  // A new drawing goes into the DOM once; selecting and marking below only change what is on top of it.
   useLayoutEffect(() => {
     const host = sheetRef.current;
     if (!host || !rendered) return;
@@ -134,6 +172,7 @@ export function ScoreView({ model }: { model: AppModel }) {
         label.classList.add('part-label');
       }
     }
+    byId.current = new Map([...svg.querySelectorAll('[id]')].map((el) => [el.id, el]));
     const measureEls = [...svg.querySelectorAll('g.measure')];
     const systemEls = [...svg.querySelectorAll('g.system')];
     cells.current = [];
@@ -142,36 +181,39 @@ export function ScoreView({ model }: { model: AppModel }) {
       [...m.querySelectorAll(':scope > g.staff')].forEach((st, si) => {
         const staff = rendered.frame.staves[si];
         if (!staff) return;
-        const bb = (st as SVGGraphicsElement).getBBox();
-        const lines = staffLines(st);
-        const top = Math.min(...lines);
-        const bottom = Math.max(...lines);
-        const spacing = lines.length === 5 ? (bottom - top) / 4 : 90;
         const events: EventBox[] = [];
         for (const [key, list] of Object.entries(displayed.measures[measureIndex]?.voices ?? {})) {
           const ref = parseVoiceKey(key);
           if (ref.part !== staff.part || ref.staff !== staff.staff) continue;
           let start = 0;
           for (const e of list) {
-            const el = host.querySelector(`[id="${CSS.escape(e.id)}"]`) as SVGGraphicsElement | null;
-            if (el) {
-              const b = el.getBBox();
-              events.push({ id: e.id, voice: ref.voice, start, cx: b.x + b.width / 2, halfW: b.width / 2, y0: b.y, y1: b.y + b.height });
-            }
+            const el = byId.current.get(e.id) as SVGGraphicsElement | undefined;
+            if (el) events.push(eventBox(el, e.id, ref.voice, start));
             start += eventTicks(e);
           }
         }
-        cells.current.push({
-          system: Math.max(0, systemEls.indexOf(m.closest('g.system') as Element)),
-          measure: measureIndex, staffIndex: si, staff,
-          x: bb.x, y: bb.y - 120, w: bb.width, h: bb.height + 240, sy: lines.length === 5 ? top : bb.y, sh: lines.length === 5 ? bottom - top : bb.height,
-          bottomLine: lines.length === 5 ? bottom : bb.y + bb.height, spacing, events,
-        });
+        cells.current.push(makeCell(st as SVGGraphicsElement, { system: Math.max(0, systemEls.indexOf(m.closest('g.system') as Element)), measure: measureIndex, staffIndex: si, staff, events }));
       });
     });
+  }, [rendered]);
+
+  // Colour proposal notes, mark the selected note, draw the selection and the other overlays.
+  useLayoutEffect(() => {
+    const host = sheetRef.current;
+    const margin = host?.querySelector('g.page-margin');
+    if (!host || !margin || !rendered) return;
+    margin.querySelectorAll(':scope > #passage-layer, :scope > #sel-layer, :scope > #problem-layer, :scope > #ghost-layer').forEach((el) => el.remove());
+    for (const [el, cls] of marked.current) el.classList.remove(cls);
+    marked.current = [];
+    const mark = (id: string, cls: string) => {
+      const el = byId.current.get(id);
+      if (!el) return;
+      el.classList.add(cls);
+      marked.current.push([el, cls]);
+    };
 
     for (const p of model.proposals.visible) {
-      for (const id of [...p.diff.changed, ...p.diff.added]) host.querySelector(`[id="${CSS.escape(id)}"]`)?.classList.add(`prop-${p.slot}`);
+      for (const id of [...p.diff.changed, ...p.diff.added]) mark(id, `prop-${p.slot}`);
     }
     if (model.selectedEventId) {
       let ids = [model.selectedEventId];
@@ -182,7 +224,7 @@ export function ScoreView({ model }: { model: AppModel }) {
           ids = [model.selectedEventId]; // the range no longer exists (the score changed): fall back to the single note
         }
       }
-      for (const id of ids) host.querySelector(`[id="${CSS.escape(id)}"]`)?.classList.add('ev-selected');
+      for (const id of ids) mark(id, 'ev-selected');
     }
 
     if (model.passageOverlay && model.passages.length > 0) {
@@ -332,10 +374,8 @@ export function ScoreView({ model }: { model: AppModel }) {
     let best: Cell | undefined;
     let bestDist = Infinity;
     for (const c of cells.current) {
-      if (p.x < c.x || p.x > c.x + c.w) continue;
-      const mid = c.bottomLine - 2 * c.spacing;
-      const d = Math.abs(p.y - mid);
-      if (d < bestDist && d <= 5 * c.spacing) {
+      const d = Math.abs(p.y - (c.bottomLine - 2 * c.spacing));
+      if (d < bestDist && d <= 5 * c.spacing && p.x >= c.x && p.x <= c.x + c.w) {
         best = c;
         bestDist = d;
       }
@@ -382,12 +422,11 @@ export function ScoreView({ model }: { model: AppModel }) {
   /** Hover preview of the note about to be placed: a faint notehead snapped to the staff, with its pitch name. */
   function onMove(e: React.MouseEvent) {
     if (noteDrag.current?.active) return; // the drag draws its own ghost
-    clearGhost();
-    if (model.tool !== 'note') return;
+    if (model.tool !== 'note') return clearGhost();
     const t = entryTarget(e);
     const hit = locate(e);
     const margin = sheetRef.current?.querySelector('g.page-margin');
-    if (!t || !hit || !margin) return;
+    if (!t || !hit || !margin) return clearGhost();
     const { cell } = hit;
     const ev = cell.events.find((x) => x.start === t.startTicks);
     const cx = ev ? ev.cx : cell.x + cell.w * 0.3;
@@ -397,7 +436,12 @@ export function ScoreView({ model }: { model: AppModel }) {
     // The ghost shows the pitch as it is written on this staff (a clarinet's staff reads a tone above what sounds).
     const pitch = pitchAtStaffPosition(clef, t.halfSpaces, writtenKeyAt(model.doc.score, entryPart, t.measure), model.entryAccidental);
     const g = document.createElementNS(NS, 'g');
+    // Redrawing anything in a long score costs a fresh layout of it, so the ghost is only redrawn when it would look different.
+    const key = `${cx},${cy},${pitchToString(pitch)}`;
+    if (margin.querySelector(':scope > #ghost-layer')?.getAttribute('data-key') === key) return;
+    clearGhost();
     g.setAttribute('id', 'ghost-layer');
+    g.setAttribute('data-key', key);
     g.setAttribute('pointer-events', 'none');
     const head = document.createElementNS(NS, 'ellipse');
     Object.entries({ cx, cy, rx: cell.spacing * 0.7, ry: cell.spacing * 0.5, class: 'ghost-head' }).forEach(([k, v]) => head.setAttribute(k, String(v)));
