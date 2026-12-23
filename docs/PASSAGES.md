@@ -21,9 +21,13 @@ A selection spanning two styles is split into stretches; each is checked with th
 
 `passageToMarkdown` writes one passage (where, style, techniques with versions/trust, notes, every decision, and the music in AllegroScore notation in fenced `allegro` blocks). `journalToMarkdown` writes an index table plus every passage. In the app: *Copy as Markdown* in the passage editor and *Export composition journal* in the File menu.
 
+## Comparing versions
+
+A decision that changed the music has a *Compare versions* button. It shows the bars as they were before, as accepted, and as they are now, each with its own Play button, and names the bars that differ from now. The score is not changed. An earlier version is rebuilt by putting its saved notation into a copy of today's score (`scoreWithSnapshot` in core): notes and chord symbols come back, key, time and layout stay as they are now. The log remembers the first bar it covered, so adding bars earlier in the piece does not misplace it (entries made before this was added fall back to their bar numbers). If the bars no longer allow it (deleted, a new time signature, instruments removed) it says so.
+
 ## Not yet
 
-Per-passage rule overrides, passage-aware import of notes from other editors, and a diff view of earlier versions from the log's before/after snapshots.
+Per-passage rule overrides and passage-aware import of notes from other editors.
 
 ## On the score
 

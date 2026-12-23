@@ -65,7 +65,8 @@ function PassageEditor({ model, p }: { model: AppModel; p: Passage }) {
       <Field multiline testId="passage-notes" value={p.notes} onSave={(notes) => set({ notes })} placeholder="What you want here, and why…" />
       <div className="muted">Decisions</div>
       <ol className="decisions" data-testid="passage-decisions">
-        {p.decisions.map((d) => <li key={d.id} className={d.kind}><span className="muted">{d.at.slice(0, 16).replace('T', ' ')}</span> {d.summary}{d.reason ? <div className="muted">Why: {d.reason}</div> : null}</li>)}
+        {p.decisions.map((d) => <li key={d.id} className={d.kind}><span className="muted">{d.at.slice(0, 16).replace('T', ' ')}</span> {d.summary}{d.reason ? <div className="muted">Why: {d.reason}</div> : null}
+          {d.before || d.after ? <div><button className="btn small" data-testid="passage-compare" onClick={() => model.compareVersions(p.id, d.id)}>Compare versions</button></div> : null}</li>)}
         {p.decisions.length === 0 && <li className="muted">Nothing recorded yet. Accepting or rejecting one of Prof's options is recorded here.</li>}
       </ol>
       <div className="row">

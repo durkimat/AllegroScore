@@ -9,8 +9,9 @@ import type { AppModel, ModelSettings, PrintSettings } from './model';
 import { ListeningTest } from './ListeningTest';
 import { useDialog } from './useDialog';
 import { GLOSSARY } from './glossary';
+import { CompareDialog } from './Versions';
 
-function Modal({ title, onClose: cancel, children, onOk, okLabel = 'Apply' }: { title: string; onClose: () => void; children: React.ReactNode; onOk: () => void; okLabel?: string }) {
+export function Modal({ title, onClose: cancel, children, onOk, okLabel = 'Apply' }: { title: string; onClose: () => void; children: React.ReactNode; onOk: () => void; okLabel?: string }) {
   // a dialog whose changes apply as you make them has one button: there is nothing for Cancel to undo
   const single = ['Done', 'Close', 'OK'].includes(okLabel);
   const onClose = single ? onOk : cancel;
@@ -657,6 +658,7 @@ export function Dialogs({ model }: { model: AppModel }) {
   if (model.dialog === 'open-failed') return <OpenFailedDialog model={model} />;
   if (model.dialog === 'import') return <ImportDialog model={model} />;
   if (model.dialog === 'chords') return <ChordsDialog model={model} />;
+  if (model.dialog === 'compare') return <CompareDialog model={model} />;
   if (model.dialog === 'transpose') return <TransposeDialog model={model} />;
   if (model.dialog === 'bar') return <BarDialog model={model} />;
   if (model.dialog === 'text') return <TextDialog model={model} />;

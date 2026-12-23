@@ -25,6 +25,7 @@ export * from './sounds';
 export * from './rules';
 export * from './knowledge';
 export * from './passages';
+export * from './versions';
 export * from './parts';
 export * from './analysis';
 export * from './harmonise';

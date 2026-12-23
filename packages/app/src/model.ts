@@ -8,7 +8,7 @@ import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, gradeProblems, DEFAULT_STYLE, INTERVALS, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseScoreFile, isMidiFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
-  CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
+  CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, scoreWithSnapshot, serializeNotation, styleAt,
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, setStem, setBeam, toggleGlissando, toggleCue, toggleOttava, octaveLineAt, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
@@ -28,7 +28,12 @@ export type Level = 'learn' | 'compose';
 export type AuditionScope = 'single' | 'selected' | 'all';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
-export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | 'chords' | 'mixer' | 'settings' | 'help' | 'open-failed' | null;
+export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | 'chords' | 'mixer' | 'settings' | 'help' | 'open-failed' | 'compare' | null;
+
+export type Version = { key: 'before' | 'after' | 'now'; label: string } & (
+  | { score: Score; fromMeasure: number; toMeasure: number; parts: string[]; differs: number[]; reason?: undefined }
+  | { reason: string }
+);
 
 export const PAPER_MM = { A4: [210, 297], A3: [297, 420], Letter: [215.9, 279.4] } as const;
 export interface PrintSettings {
@@ -272,6 +277,8 @@ export class AppModel {
   /** What was last copied (or cut). */
   clip: Clip | null = null;
   dialog: DialogName = null;
+  /** The logged decision whose earlier versions are being looked at. */
+  comparing: { passageId: string; decisionId: string } | null = null;
   /** The note whose lyric is being typed (Lyrics tool). */
   lyricEditId: string | null = null;
   /** A short message about the last edit that did not work (shown in the status bar). */
@@ -1350,9 +1357,13 @@ export class AppModel {
   /** Plays a proposal's range (with a bar of lead-in) so options can be compared by ear. */
   async hearProposal(id: string): Promise<void> {
     const p = this.proposals.get(id);
-    const from = Math.max(0, p.range.fromMeasure - 1);
-    const to = Math.min(p.preview.measures.length - 1, p.range.toMeasure + 1);
-    const pb = this.#build(p.preview, { fromBar: from, toBar: to, tempoScale: this.tempoScale, parts: this.audibleParts });
+    await this.hearBars(p.preview, p.range.fromMeasure, p.range.toMeasure);
+  }
+  /** Plays some bars of a version of the score that is not on the sheet, with a bar of context either side. */
+  async hearBars(score: Score, fromMeasure: number, toMeasure: number): Promise<void> {
+    const from = Math.max(0, fromMeasure - 1);
+    const to = Math.min(score.measures.length - 1, toMeasure + 1);
+    const pb = this.#build(score, { fromBar: from, toBar: to, tempoScale: this.tempoScale, parts: this.audibleParts });
     this.player.load(pb, undefined, false);
     try {
       await this.player.play();
@@ -2358,6 +2369,41 @@ export class AppModel {
 
   /* ---------- clipboard, transpose, bars (act on the bar/staff selection) ---------- */
 
+  compareVersions(passageId: string, decisionId: string): void {
+    this.comparing = { passageId, decisionId };
+    this.openDialog('compare');
+  }
+  /** The music as it was before a logged change, as it was accepted, and as it is now. A version that can no longer be shown says why. */
+  versions(): Version[] {
+    const c = this.comparing;
+    const d = c && this.passages.find((p) => p.id === c.passageId)?.decisions.find((x) => x.id === c.decisionId);
+    if (!d) return [];
+    const score = this.doc.score;
+    let ids = 0;
+    const nextId = () => `version-${++ids}`;
+    const bars = (s: Score, v: { fromMeasure: number; toMeasure: number; staves: StaffRef[] }) =>
+      Array.from({ length: v.toMeasure - v.fromMeasure + 1 }, (_, i) => {
+        const bar = v.fromMeasure + i;
+        const text = serializeNotation(s, { fromMeasure: bar, toMeasure: bar, staves: v.staves });
+        return text.slice(text.indexOf('\nm'));
+      });
+    const out: Version[] = [];
+    let shown: { fromMeasure: number; toMeasure: number; staves: StaffRef[] } | undefined;
+    for (const [key, label, notation] of [['before', 'Before this change', d.before], ['after', 'As accepted', d.after]] as const) {
+      if (!notation) continue;
+      const r = scoreWithSnapshot(score, { notation, ...(d.barId ? { barId: d.barId } : {}) }, nextId);
+      if (!r.ok) {
+        out.push({ key, label, reason: r.reason });
+        continue;
+      }
+      shown = r;
+      const now = bars(score, r);
+      const differs = bars(r.score, r).flatMap((t, i) => (t === now[i] ? [] : [r.fromMeasure + i + 1]));
+      out.push({ key, label, score: r.score, fromMeasure: r.fromMeasure, toMeasure: r.toMeasure, parts: [...new Set(r.staves.map((s) => s.part))], differs });
+    }
+    if (shown) out.push({ key: 'now', label: 'Now', score, fromMeasure: shown.fromMeasure, toMeasure: shown.toMeasure, parts: [...new Set(shown.staves.map((s) => s.part))], differs: [] });
+    return out;
+  }
   openDialog(name: DialogName): void {
     this.dialog = name;
     this.#bump();
@@ -2907,7 +2953,7 @@ export class AppModel {
       options: options.map((o) => ({ id: o.id, title: o.title, techniques: o.techniques.map((t) => ({ id: t.id, version: LIBRARY.find((x) => x.id === t.id)?.version ?? 0 })) })),
       techniques: p.techniques.map((t) => this.#techniqueRef(t.id)),
       checks: p.checks.map((c) => ({ rule: c.rule, name: c.label, status: c.status, ...(c.level !== undefined ? { level: c.level } : {}), ...(c.strength ? { strength: c.strength } : {}), messages: c.messages })),
-      ...(kind === 'accepted' ? { before, after: serializeNotation(this.doc.score, p.range) } : {}),
+      ...(kind === 'accepted' ? { before, after: serializeNotation(this.doc.score, p.range), barId: score.measures[p.range.fromMeasure]!.id } : {}),
     });
   }
   undo(): void {

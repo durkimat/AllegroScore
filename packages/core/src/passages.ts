@@ -67,6 +67,8 @@ export interface Decision {
   style?: string;
   techniques?: DecisionTechnique[];
   /** The passage's music (AllegroScore notation) before and after, so it can be reviewed without the old version of the file. */
+  /** The id of the first bar of `before`/`after`, so they can be put back after bars have been added or removed. */
+  barId?: string;
   before?: string;
   after?: string;
 }
