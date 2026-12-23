@@ -583,7 +583,7 @@ kbd { font-family: system-ui, sans-serif; }
 /* headings that look like headings, and playback that stays on one line on a laptop */
 .modal h2, .settings .pane h2 { font-size: var(--fs-xl); }
 .settings .pane .muted { max-width: 68ch; }
-@media (max-width: 1450px) { .transport { gap: 3px; padding: 5px 6px; } .transport .btn { padding-left: 7px; padding-right: 7px; } .transport .tb-group { padding-left: 3px; } .transport .tb-menu .muted { display: none; } }
+@media (max-width: 1450px) { .transport { gap: 3px; padding: 5px 6px; } .transport .btn { padding-left: 7px; padding-right: 7px; } .transport .tb-group { padding-left: 3px; } .transport .tb-menu > .tb .muted { display: none; } }
 /* replies drawn from Markdown */
 .chat-text.reply { white-space: normal; }
 .chat-text.reply p { margin: 0 0 8px; white-space: pre-line; } .chat-text.reply ul, .chat-text.reply ol { margin: 0 0 8px; padding-left: 20px; }

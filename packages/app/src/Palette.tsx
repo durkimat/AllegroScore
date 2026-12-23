@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Articulation, Dynamic, DurationBase, Ornament } from '@allegroscore/core';
 import type { AppModel, Tool } from './model';
+import { tabKeys } from './useKeys';
 
 const SV = (inner: string) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: inner }} />
@@ -88,10 +89,10 @@ export function Palette({ model }: { model: AppModel }) {
 
   return (
     <nav className="palette" aria-label="Note entry">
-      <div className="tabs" role="tablist">
-        <button role="tab" aria-selected={tab === 'notes'} className={tab === 'notes' ? 'on' : ''} data-testid="pal-tab-notes" onClick={() => setTab('notes')}>Notes</button>
-        <button role="tab" aria-selected={tab === 'marks'} className={tab === 'marks' ? 'on' : ''} data-testid="pal-tab-marks" onClick={() => setTab('marks')}>Marks</button>
-        <button role="tab" aria-selected={tab === 'edit'} className={tab === 'edit' ? 'on' : ''} data-testid="pal-tab-edit" onClick={() => setTab('edit')}>Arrange</button>
+      <div className="tabs" role="tablist" aria-label="Kinds of tool" onKeyDown={tabKeys}>
+        <button role="tab" aria-selected={tab === 'notes'} tabIndex={tab === 'notes' ? 0 : -1} className={tab === 'notes' ? 'on' : ''} data-testid="pal-tab-notes" onClick={() => setTab('notes')}>Notes</button>
+        <button role="tab" aria-selected={tab === 'marks'} tabIndex={tab === 'marks' ? 0 : -1} className={tab === 'marks' ? 'on' : ''} data-testid="pal-tab-marks" onClick={() => setTab('marks')}>Marks</button>
+        <button role="tab" aria-selected={tab === 'edit'} tabIndex={tab === 'edit' ? 0 : -1} className={tab === 'edit' ? 'on' : ''} data-testid="pal-tab-edit" onClick={() => setTab('edit')}>Arrange</button>
       </div>
       {tab !== 'notes' && <p className="tabcap">{tab === 'marks' ? 'Added to the selected note. Select a note first.' : 'Acts on the selected bars: copy, paste, transpose, add or remove bars.'}</p>}
       {tab === 'notes' && <>

@@ -11,6 +11,7 @@ import { ScoreView } from './ScoreView';
 import { TopBar, Transport } from './TopBar';
 import { Splitter, usePaneWidths } from './Splitter';
 import { PAPER_MM } from './model';
+import { byKeyboard } from './useKeys';
 import type { AppModel } from './model';
 
 const ARROWS: Record<string, 'left' | 'right' | 'up' | 'down'> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
@@ -79,6 +80,8 @@ export function App({ model }: { model: AppModel }) {
       if (model.dialog || model.commandSearchOpen || model.pageView || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
       const mod = e.ctrlKey || e.metaKey;
       const k = e.key.toLowerCase();
+      // Space and Tab press and leave a button that was reached with the keyboard.
+      if (!mod && (e.key === ' ' || e.key === 'Tab') && byKeyboard(t) && t?.matches('button, a[href], summary')) return;
       if (mod && k === 'c') model.copy();
       else if (mod && k === 'x') model.cut();
       else if (mod && k === 'a') model.selectAll();

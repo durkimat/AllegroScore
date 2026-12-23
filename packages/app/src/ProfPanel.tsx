@@ -8,6 +8,7 @@ import type { AppModel } from './model';
 import { PassageSection } from './Passages';
 import { plain, plainLine } from './plain';
 import { Markdown } from './Markdown';
+import { tabKeys } from './useKeys';
 
 const TECHNIQUE_BY_ID = new Map(LIBRARY.map((t) => [t.id, t]));
 
@@ -89,9 +90,9 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
         {onClose && <button className="btn small close" onClick={onClose}>Close</button>}
       </div>
 
-      <div className="prof-tabs" role="tablist">
+      <div className="prof-tabs" role="tablist" aria-label="Prof panel" onKeyDown={tabKeys}>
         {(['prof', 'problems', 'passages', 'properties'] as const).map((t) => (
-          <button key={t} role="tab" data-testid={`prof-tab-${t}`} aria-selected={model.profTab === t} className={model.profTab === t ? 'on' : ''} onClick={() => model.setProfTab(t)}>
+          <button key={t} role="tab" data-testid={`prof-tab-${t}`} aria-selected={model.profTab === t} tabIndex={model.profTab === t ? 0 : -1} className={model.profTab === t ? 'on' : ''} onClick={() => model.setProfTab(t)}>
             {t === 'prof' ? 'Prof' : t === 'problems' ? 'Problems' : t === 'passages' ? 'Passages' : 'Properties'}{t === 'problems' && model.problemCount > 0 && <span className="count">{model.problemCount}</span>}
           </button>
         ))}

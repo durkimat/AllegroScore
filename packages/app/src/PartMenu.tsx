@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { PART_PRESETS, SOUNDS, SOUND_GROUPS, soundOf } from '@allegroscore/core';
 import type { AppModel } from './model';
+import { usePopup } from './useKeys';
 
 /** The small panel that opens from a part's name on the score: instrument, volume, mute and solo for that part. */
 export function PartMenu({ model }: { model: AppModel }) {
   const open = model.partMenu;
   const ref = useRef<HTMLDivElement>(null);
+  usePopup(open, ref);
   useEffect(() => {
     if (!open) return;
     const away = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) model.closePartMenu(); };

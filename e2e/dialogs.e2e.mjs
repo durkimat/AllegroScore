@@ -120,6 +120,37 @@ await x.getByTestId('file-menu').click();
 await x.getByTestId('file-previous').click();
 check('the previous score can be brought back', (await x.evaluate(() => __model.doc.score.title)) === before);
 
+// menus, pop-ups and tabs from the keyboard
+const k = await open({ viewport: { width: 1280, height: 800 } });
+const focused = () => k.evaluate(() => document.activeElement?.getAttribute('data-testid'));
+await k.keyboard.press('Shift'); await k.getByTestId('file-menu').focus(); await k.keyboard.press('Enter');
+check('File menu: focus is on its first item', (await focused()) === 'file-new', await focused());
+await k.keyboard.press('ArrowDown');
+check('File menu: arrows move between items', (await focused()) === 'file-open', await focused());
+await k.keyboard.press('Escape');
+check('File menu: Escape gives focus back to File', (await focused()) === 'file-menu', await focused());
+await k.keyboard.press('Enter'); await k.keyboard.press('End'); await k.keyboard.press('ArrowUp'); await k.keyboard.press('Enter');
+await k.locator('[aria-modal="true"]').waitFor(); await k.keyboard.press('Escape');
+check('a dialog opened from the menu gives focus back to File', (await focused()) === 'file-menu', await focused());
+const note = await k.evaluate(() => Object.values(__model.doc.score.measures[0].voices)[0][0].id);
+await k.locator(`[id="${note}"]`).click({ button: 'right', force: true });
+check('right-click menu: focus is inside it', await k.evaluate(() => Boolean(document.activeElement?.closest('[data-testid="context-menu"]'))));
+await k.keyboard.press('ArrowDown'); await k.keyboard.press('Escape');
+check('right-click menu: Escape closes it and leaves the note selected', (await k.getByTestId('context-menu').count()) === 0 && (await k.evaluate(() => __model.selectedEventId)) === note);
+await k.getByTestId('audition-settings').click();
+check('edit playback settings explain each choice', await k.getByText('Just the note you picked or changed').isVisible());
+await k.keyboard.press('Escape');
+await k.keyboard.press('Shift'); await k.getByTestId('prof-tab-prof').focus(); await k.keyboard.press('ArrowRight');
+check('arrows move along the panel tabs', (await focused()) === 'prof-tab-problems' && (await k.getByTestId('problems').count()) === 1);
+await k.getByTestId('pal-tab-notes').focus(); await k.keyboard.press('ArrowLeft');
+check('and along the tool tabs', (await focused()) === 'pal-tab-edit');
+await k.evaluate((id) => __model.selectEvent(id), note);
+await k.getByTestId('file-menu').focus();
+await k.keyboard.press('Tab');
+check('Tab leaves a button reached from the keyboard', (await focused()) !== 'file-menu' && (await k.evaluate(() => __model.selectedEventId)) === note, await focused());
+await k.getByTestId('pal-tab-notes').click(); await k.keyboard.press('ArrowRight');
+check('after clicking a tab, the arrows still move about the score', (await k.evaluate(() => __model.selectedEventId)) !== note && (await focused()) === 'pal-tab-notes', await focused());
+
 const first = await open({ viewport: { width: 1280, height: 800 }, firstRun: true });
 await first.waitForSelector('[data-testid="welcome"]');
 check('Welcome: the keyboard starts inside it', await first.evaluate(() => Boolean(document.activeElement?.closest('[data-testid="welcome"]'))));

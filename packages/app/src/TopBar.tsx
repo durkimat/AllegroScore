@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { AppModel } from './model';
+import { usePopup } from './useKeys';
 
 const I = (d: string) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden dangerouslySetInnerHTML={{ __html: d }} />;
 const ICONS = {
@@ -29,6 +30,8 @@ const SCOPES: { id: 'single' | 'selected' | 'all'; label: string; hint: string }
 function EditPlayback({ model }: { model: AppModel }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  usePopup(open, panel);
   useEffect(() => {
     if (!open) return;
     const away = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) { model.noteOverlayClosed(); setOpen(false); } };
@@ -44,11 +47,11 @@ function EditPlayback({ model }: { model: AppModel }) {
       <button className={`tb${model.auditionOn ? ' on' : ''}`} data-testid="audition-toggle" aria-pressed={model.auditionOn} title="Play a note when you pick or change it (Enter plays the note, Shift+Enter all parts)" onClick={() => model.setAudition(!model.auditionOn)}>
         {ICONS.hear}<span className="lb lb-wide">Hear edits</span>
       </button>
-      <button className="tb" data-testid="audition-settings" aria-haspopup="dialog" aria-expanded={open} title="Edit playback settings" onClick={() => setOpen(!open)}>
+      <button className="tb" data-testid="audition-settings" aria-label={`Edit playback settings, ${summary}`} aria-haspopup="dialog" aria-expanded={open} title="Edit playback settings" onClick={() => setOpen(!open)}>
         <span className="muted"><span className="for">for </span>{summary}</span> ▾
       </button>
       {open && (
-        <div className="popover" role="dialog" aria-label="Edit playback" data-testid="audition-panel">
+        <div className="popover" role="dialog" aria-label="Edit playback" data-testid="audition-panel" ref={panel}>
           <h3>Edit playback</h3>
           <label className="check"><input type="checkbox" data-testid="audition-on" checked={model.auditionOn} onChange={(e) => model.setAudition(e.target.checked)} /> Play when I pick or change a note</label>
           <div className="pop-label">What plays</div>
@@ -86,6 +89,9 @@ export function TopBar({ model, onProf }: { model: AppModel; onProf: () => void 
   const fileInput = useRef<HTMLInputElement>(null);
   const sourceInput = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const fileButton = useRef<HTMLButtonElement>(null);
+  const items = useRef<HTMLDivElement>(null);
+  usePopup(fileOpen, items);
   useEffect(() => {
     if (!fileOpen) return;
     const away = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) { model.noteOverlayClosed(); setFileOpen(false); } };
@@ -103,9 +109,9 @@ export function TopBar({ model, onProf }: { model: AppModel; onProf: () => void 
     <header className={model.topbarCompact ? 'compact' : ''}>
       <h1 className="logo">AllegroScore</h1>
       <div className="tb-group tb-menu full-only" ref={menuRef}>
-        <button className={`tb${fileOpen ? ' on' : ''}`} data-testid="file-menu" aria-haspopup="menu" aria-expanded={fileOpen} onClick={() => setFileOpen(!fileOpen)}>File ▾</button>
+        <button className={`tb${fileOpen ? ' on' : ''}`} data-testid="file-menu" aria-haspopup="menu" aria-expanded={fileOpen} ref={fileButton} onClick={() => setFileOpen(!fileOpen)}>File ▾</button>
         {fileOpen && (
-          <div className="menu file-items" role="menu" data-testid="file-items" onClick={() => setFileOpen(false)}>
+          <div className="menu file-items" role="menu" data-testid="file-items" ref={items} onClickCapture={() => fileButton.current?.focus()} onClick={() => setFileOpen(false)}>
             {item('file-new', 'new', 'New…', () => model.openDialog('new'))}
             {item('file-open', 'open', 'Open…', () => fileInput.current?.click(), 'Open a MusicXML or MIDI file')}
             {item('file-open-source', 'source', 'Open as a source…', () => sourceInput.current?.click(), 'A locked score to arrange from, in a new tab')}

@@ -2,13 +2,18 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ACTIONS, findActions } from './actions';
 import type { Action } from './actions';
 import type { AppModel } from './model';
+import { useDialog } from './useDialog';
+import { usePopup } from './useKeys';
 
 /** Ctrl+K: type what you want to do. */
 export function CommandSearch({ model }: { model: AppModel }) {
+  return model.commandSearchOpen ? <Search model={model} /> : null;
+}
+
+function Search({ model }: { model: AppModel }) {
   const [query, setQuery] = useState('');
   const [at, setAt] = useState(0);
-  useEffect(() => { setQuery(''); setAt(0); }, [model.commandSearchOpen]);
-  if (!model.commandSearchOpen) return null;
+  const ref = useDialog(() => model.setCommandSearch(false));
   const found = findActions(query, Boolean(model.selectedEventId));
   const run = (a: Action | undefined) => {
     model.setCommandSearch(false);
@@ -16,7 +21,7 @@ export function CommandSearch({ model }: { model: AppModel }) {
   };
   return (
     <div className="modal-backdrop" onClick={() => model.setCommandSearch(false)}>
-      <div className="modal command-search" role="dialog" aria-label="Find a command" onClick={(e) => e.stopPropagation()}>
+      <div className="modal command-search" role="dialog" aria-modal="true" tabIndex={-1} ref={ref} aria-label="Find a command" onClick={(e) => e.stopPropagation()}>
         <input
           autoFocus
           data-testid="command-input"
@@ -25,7 +30,7 @@ export function CommandSearch({ model }: { model: AppModel }) {
           value={query}
           onChange={(e) => { setQuery(e.target.value); setAt(0); }}
           onKeyDown={(e) => {
-            if (e.key === 'Escape') model.setCommandSearch(false);
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') model.setCommandSearch(false);
             else if (e.key === 'ArrowDown') setAt(Math.min(found.length - 1, at + 1));
             else if (e.key === 'ArrowUp') setAt(Math.max(0, at - 1));
             else if (e.key === 'Enter') run(found[at]);
@@ -54,6 +59,7 @@ export function CommandSearch({ model }: { model: AppModel }) {
 export function ContextMenu({ model }: { model: AppModel }) {
   const open = model.contextMenu;
   const ref = useRef<HTMLDivElement>(null);
+  usePopup(open, ref);
   useEffect(() => {
     if (!open) return;
     const away = (e: Event) => { if (!ref.current?.contains(e.target as Node)) model.closeContextMenu(); };
