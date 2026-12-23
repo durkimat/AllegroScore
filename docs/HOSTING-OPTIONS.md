@@ -1,5 +1,7 @@
 # Hosting for testing: Cloudflare's free tier (researched 2026-12-22)
 
+Superseded in part by [LAUNCH-PLAN.md](LAUNCH-PLAN.md) (its own sign-in replaces Cloudflare Access).
+
 Status: research only; nothing is deployed and no account exists. It answers "can we test a hosted copy for free?", not the full product in [HOSTED-OFFERING.md](HOSTED-OFFERING.md).
 
 ## Short answer
