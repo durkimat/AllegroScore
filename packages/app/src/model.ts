@@ -1869,6 +1869,7 @@ export class AppModel {
     }
     const cursor = this.entryCursor ?? this.#cursorFromSelection();
     if (!cursor) return;
+    const before = this.doc.score;
     this.#edit(() => {
       this.#guardPreview();
       let at = cursor;
@@ -1920,6 +1921,7 @@ export class AppModel {
       this.entryCursor = this.#advance(at, length);
       this.revealSeq++;
     });
+    if (this.doc.score !== before) this.#highlightEntry();
     if (input !== null && this.auditionOn && this.selectedEventId) void this.audition();
   }
 
@@ -2171,6 +2173,7 @@ export class AppModel {
    * otherwise it places a note/rest (splitting at barlines with ties, adding bars as needed). The result is selected so it can be nudged.
    */
   placeAt(t: EntryTarget): void {
+    const before = this.doc.score;
     this.#edit(() => {
       this.#guardPreview();
       const score = this.doc.score;
@@ -2214,6 +2217,15 @@ export class AppModel {
       const placed = this.#eventAt(this.doc.score, t.measure, key, t.startTicks);
       if (placed) this.entryCursor = this.#advance({ part: t.part, staff: t.staff, measure: t.measure, ticks: t.startTicks }, eventTicks(placed));
     });
+    if (this.doc.score !== before) this.#highlightEntry();
+  }
+
+  /** The highlighted bar follows the note just written, so that what is said about the selection (and asked of Prof) is about that part. */
+  #highlightEntry(): void {
+    const at = this.selectedEventId ? locateEvent(this.doc.score, this.selectedEventId) : undefined;
+    if (!at) return;
+    const v = parseVoiceKey(at.voice);
+    this.select({ staves: [{ part: v.part, staff: v.staff }], fromMeasure: at.measureIndex, toMeasure: at.measureIndex });
   }
 
   /* ---------- marks, ties, bars, tuplets (act on the selection, in any tool) ---------- */

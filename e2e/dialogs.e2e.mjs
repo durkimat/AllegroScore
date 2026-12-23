@@ -158,6 +158,14 @@ check('selecting a note marks it without drawing the score again', await k.evalu
 await k.evaluate(() => __model.selectEvent(null));
 check('and takes the mark off again', (await k.locator('.sheet .ev-selected').count()) === 0);
 
+// the highlighted bar goes with the note that was written
+const followed = () => k.evaluate(() => { const at = __core.locateEvent(__model.doc.score, __model.selectedEventId); const s = __model.selection; return s.staves.length === 1 && s.staves[0].part === __core.parseVoiceKey(at.voice).part && s.fromMeasure === at.measureIndex && s.toMeasure === at.measureIndex; });
+await k.evaluate(() => { __model.select({ staves: [{ part: __model.doc.score.parts[0].id, staff: 0 }], fromMeasure: 0, toMeasure: 0 }); __model.setTool('note'); __model.placeAt({ part: __model.doc.score.parts[1].id, staff: 0, measure: 2, startTicks: 0, halfSpaces: 4 }); });
+check('after placing a note, its bar and part are highlighted', await followed());
+await k.evaluate(() => __model.select({ staves: [{ part: __model.doc.score.parts[0].id, staff: 0 }], fromMeasure: 0, toMeasure: 0 }));
+await k.keyboard.press('c');
+check('and the same for a typed note', await followed());
+
 const first = await open({ viewport: { width: 1280, height: 800 }, firstRun: true });
 await first.waitForSelector('[data-testid="welcome"]');
 check('Welcome: the keyboard starts inside it', await first.evaluate(() => Boolean(document.activeElement?.closest('[data-testid="welcome"]'))));
