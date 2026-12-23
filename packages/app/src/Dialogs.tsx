@@ -123,11 +123,11 @@ function BarDialog({ model }: { model: AppModel }) {
       <h3>Time, key and clef</h3>
       <div className="row">
         <label>Time <input data-testid="bar-beats" type="number" min={1} max={32} value={beats} onChange={(e) => setBeats(Number(e.target.value))} />
-          / <select value={beatType} onChange={(e) => setBeatType(Number(e.target.value))}>{[2, 4, 8, 16].map((b) => <option key={b}>{b}</option>)}</select></label>
+          / <select aria-label="Beat value (lower number of the time signature)" value={beatType} onChange={(e) => setBeatType(Number(e.target.value))}>{[2, 4, 8, 16].map((b) => <option key={b}>{b}</option>)}</select></label>
       </div>
       <div className="row">
         <label>Key <select data-testid="bar-tonic" value={tonic} onChange={(e) => setTonic(e.target.value)}>{KEY_TONICS[mode].map((t) => <option key={t}>{t}</option>)}</select></label>
-        <select data-testid="bar-mode" value={mode} onChange={(e) => { const mm = e.target.value as 'major' | 'minor'; setMode(mm); setTonic(KEY_TONICS[mm][info.key.fifths + 7]!); }}><option>major</option><option>minor</option></select>
+        <select aria-label="Major or minor" data-testid="bar-mode" value={mode} onChange={(e) => { const mm = e.target.value as 'major' | 'minor'; setMode(mm); setTonic(KEY_TONICS[mm][info.key.fifths + 7]!); }}><option>major</option><option>minor</option></select>
       </div>
       <label>Bar length <input data-testid="bar-length" className="narrow" inputMode="decimal" placeholder="full" value={lengthBeats} onChange={(e) => setLengthBeats(e.target.value)} /> quarter-note beats (for a pick-up bar)</label>
       <label>Clef (selected staff) <select data-testid="bar-clef" value={clef} onChange={(e) => setClef(e.target.value as ClefSign)}>{CLEFS.map((c) => <option key={c}>{c}</option>)}</select></label>
@@ -144,7 +144,7 @@ function BarDialog({ model }: { model: AppModel }) {
       </div>
       <div className="row">
         <label>Ending <input data-testid="bar-ending" className="narrow" placeholder="1 or 1,2" value={endNum} onChange={(e) => setEndNum(e.target.value)} /></label>
-        <select value={endRole} onChange={(e) => setEndRole(e.target.value as 'start' | 'stop' | 'both')}><option value="both">this bar only</option><option value="start">starts here</option><option value="stop">ends here</option></select>
+        <select aria-label="How far the ending bracket goes" value={endRole} onChange={(e) => setEndRole(e.target.value as 'start' | 'stop' | 'both')}><option value="both">this bar only</option><option value="start">starts here</option><option value="stop">ends here</option></select>
       </div>
       <div className="row">
         {([['segno', 'Segno'], ['coda', 'Coda'], ['toCoda', 'To Coda (at the end)'], ['fine', 'Fine (at the end)']] as const).map(([k, label]) => (
@@ -351,11 +351,11 @@ function NewDialog({ model }: { model: AppModel }) {
       </label>
       <div className="row">
         <label>Bars <input data-testid="new-bars" type="number" min={1} max={400} value={bars} onChange={(e) => setBars(Number(e.target.value))} /></label>
-        <label>Time <input type="number" min={1} max={32} value={beats} onChange={(e) => setBeats(Number(e.target.value))} /> / <select value={beatType} onChange={(e) => setBeatType(Number(e.target.value))}>{[2, 4, 8, 16].map((b) => <option key={b}>{b}</option>)}</select></label>
+        <label>Time <input type="number" min={1} max={32} value={beats} onChange={(e) => setBeats(Number(e.target.value))} /> / <select aria-label="Beat value (lower number of the time signature)" value={beatType} onChange={(e) => setBeatType(Number(e.target.value))}>{[2, 4, 8, 16].map((b) => <option key={b}>{b}</option>)}</select></label>
       </div>
       <div className="row">
         <label>Key <select data-testid="new-tonic" value={tonic} onChange={(e) => setTonic(e.target.value)}>{KEY_TONICS[mode].map((t) => <option key={t}>{t}</option>)}</select></label>
-        <select value={mode} onChange={(e) => { setMode(e.target.value as 'major' | 'minor'); setTonic(e.target.value === 'major' ? 'C' : 'A'); }}><option>major</option><option>minor</option></select>
+        <select aria-label="Major or minor" value={mode} onChange={(e) => { setMode(e.target.value as 'major' | 'minor'); setTonic(e.target.value === 'major' ? 'C' : 'A'); }}><option>major</option><option>minor</option></select>
         <label>Tempo <input className="narrow" inputMode="numeric" placeholder="bpm" value={bpm} onChange={(e) => setBpm(e.target.value)} /></label>
       </div>
       <label>Style <select data-testid="new-style" value={style} onChange={(e) => setStyle(e.target.value)}>{STYLES.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
@@ -415,7 +415,7 @@ function SetupDialog({ model }: { model: AppModel }) {
         ))}
       </div>
       <div className="row">
-        <select data-testid="setup-add-select" value={add} onChange={(e) => setAdd(e.target.value)}>{PART_PRESETS.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}</select>
+        <select aria-label="Instrument to add" data-testid="setup-add-select" value={add} onChange={(e) => setAdd(e.target.value)}>{PART_PRESETS.map((p) => <option key={p.key} value={p.key}>{p.name}</option>)}</select>
         <button className="btn" data-testid="setup-add" onClick={() => model.addInstrument(add)}>Add instrument</button>
       </div>
     </Modal>
