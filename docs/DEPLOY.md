@@ -37,6 +37,12 @@ Run `npm run deploy:test` again. Give it your Google email address, the Client I
 
 Open the address, press **Continue with Google**, and you are in. To let someone else in: **File ▾ → Invite people…**.
 
+## 5. Connect your Claude
+
+In AllegroScore open **Settings → Assistant** and follow the three steps there: copy the address, add it in Claude as a custom connector, press **Allow**. The panel turns green by itself. Then ask Claude about the score you have open. **Remove Claude's access** in the same place takes it back.
+
+This has been tried with a stand-in that does what Claude does, **not yet with Claude itself**: it needs a published site, because Claude connects from Anthropic's computers.
+
 ## Later
 
 - **New version:** run `npm run deploy:test` again. When you are happy, `npm run deploy:live` publishes the separate live copy (it needs its own redirect address added in step 3).
@@ -47,9 +53,9 @@ Open the address, press **Continue with Google**, and you are in. To let someone
 ## Not there yet
 
 - Your own domain name (get it before testers connect their AI: see [LAUNCH-PLAN.md](LAUNCH-PLAN.md)).
-- The AI connector and the companion app (stages 3 and 4). On the hosted site, Prof's demo works, but the home server's model routes are not available.
+- Chat inside AllegroScore on the hosted site: that needs the companion app (stage 4). Until then you type to Claude in Claude's own window. The home server's model routes are not available on the hosted site.
 - Scores are kept in each browser, not per account: two people sharing a browser see the same score.
 
 ## For developers
 
-The server is `packages/server` (Cloudflare Worker; accounts in D1, sound bank in R2). It adds two development dependencies, `wrangler` and `@cloudflare/workers-types`, both MIT or Apache-2.0, neither shipped to users.
+The server is `packages/server` (Cloudflare Worker; accounts in D1, sound bank in R2, one Durable Object per person relaying between their browser and their Claude, connector sign-in in KV). Dependencies: `@cloudflare/workers-oauth-provider` and `@modelcontextprotocol/sdk` (both MIT) run in the Worker; `wrangler` and `@cloudflare/workers-types` (MIT or Apache-2.0) are development only.

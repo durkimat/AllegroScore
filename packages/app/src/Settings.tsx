@@ -35,13 +35,55 @@ function ClaudeStatus({ model }: { model: AppModel }) {
     failed: { text: a.message, cls: 'bad' },
     off: { text: model.claudePaused ? 'Not looking for Claude (you stopped it).' : 'Not connected.', cls: 'idle' },
   }[a.state];
+  // the hosted site has nothing on this computer to look for
+  if (model.hostedSite) {
+    if (a.state === 'watching' || a.state === 'failed') status.text = a.message;
+    if (a.state === 'pending') status.text = 'Not connected yet. Follow the three steps below once; this turns green by itself.';
+  }
+
   return (
     <div className={`claude-card ${status.cls}`} data-testid="claude-card">
       <div data-testid="claude-status" role="status"><b>{a.state === 'linked' ? '✓ ' : ''}Your Claude:</b> {status.text}</div>
       <div className="row">
         {(a.state === 'off' || a.state === 'failed') && <button className="btn small" data-testid="claude-resume" onClick={() => model.resumeClaude()}>Look for Claude</button>}
-        {(a.state === 'watching' || a.state === 'pending' || a.state === 'waiting' || a.state === 'linked') && <button className="btn small" data-testid="claude-stop" onClick={() => model.pauseClaude()}>{a.state === 'linked' ? 'Disconnect' : 'Stop looking'}</button>}
+        {(a.state === 'watching' || a.state === 'pending' || a.state === 'waiting' || a.state === 'linked') && <button className="btn small" data-testid="claude-stop" onClick={() => model.pauseClaude()}>{a.state === 'linked' ? 'Disconnect' : model.hostedSite ? 'Stop' : 'Stop looking'}</button>}
       </div>
+    </div>
+  );
+}
+
+/** On the hosted site: Claude is connected once, inside Claude, with the site's address. */
+function HostedSetup({ model }: { model: AppModel }) {
+  const address = `${location.origin}/mcp`;
+  const linked = model.assistant.state === 'linked';
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="assistant" data-testid="assistant">
+      <ol className="steps">
+        <li className={linked ? 'done' : ''}>
+          {linked ? '✓ ' : ''}<b>Copy this address.</b>
+          <div className="row">
+            <code data-testid="connector-address">{address}</code>
+            <button className="btn small primary" data-testid="connector-copy" onClick={() => void navigator.clipboard.writeText(address).then(() => setCopied(true), () => setCopied(false))}>{copied ? 'Copied' : 'Copy'}</button>
+          </div>
+        </li>
+        <li className={linked ? 'done' : ''}>
+          {linked ? '✓ ' : ''}<b>Add it to Claude.</b> Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noreferrer">Claude's connectors page</a>, press <b>+ Add</b>, then <b>Add custom connector</b>. Paste the address and press <b>Continue</b>, then <b>Add</b>. When asked, sign in and press <b>Allow</b>.
+        </li>
+        <li className={linked ? 'done' : ''}>
+          {linked ? '✓ ' : ''}<b>Start a chat in Claude.</b> Say, for example: "Look at the bars I have selected in AllegroScore and make the alto more flowing." Keep AllegroScore open while you chat.
+        </li>
+      </ol>
+      <details>
+        <summary>It is not working</summary>
+        <ul>
+          <li>Claude says it cannot find AllegroScore: in the chat, press <b>+</b>, then <b>Connectors</b>, and switch AllegroScore on.</li>
+          <li>Claude says AllegroScore is not open: keep this page open in one tab, signed in.</li>
+          <li>Claude says it already has a connector with this address: it is added. Go to step 3.</li>
+          <li>Free Claude accounts may have only one connector of their own.</li>
+        </ul>
+      </details>
+      <p><button className="btn small" data-testid="claude-forget" onClick={() => void model.forgetClaude()}>Remove Claude's access</button></p>
     </div>
   );
 }
@@ -208,7 +250,7 @@ export function Settings({ model }: { model: AppModel }) {
           {TABS.map(([id, label]) => <button key={id} data-testid={`settings-tab-${id}`} className={tab === id ? 'on' : ''} aria-current={tab === id} onClick={() => model.openSettings(id)}>{label}</button>)}
         </nav>
         <div className="pane">
-          {tab === 'assistant' && <><h2>Your Claude</h2>{model.profSource === 'claude' && <ClaudeStatus model={model} />}<AssistantSection model={model} /></>}
+          {tab === 'assistant' && <><h2>Your Claude</h2>{model.profSource === 'claude' && <ClaudeStatus model={model} />}{model.hostedSite ? <HostedSetup model={model} /> : <AssistantSection model={model} />}</>}
           {tab === 'checks' && <><h2>Style and checks</h2><ChecksBody model={model} /></>}
           {tab === 'sound' && <SoundSettings model={model} />}
           {tab === 'appearance' && <Appearance model={model} />}

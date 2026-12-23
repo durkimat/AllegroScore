@@ -29,6 +29,14 @@ export const notSetUpPage = () => page('This site is not ready yet', '<p>Sign-in
 
 export const faultPage = () => page('Something went wrong on our side', `<p>Anything you have written is still on your computer.</p>${button('Try again', '/')}`, 500);
 
+export function consentPage(clientName: string, host: string, local: boolean, handle: string, email: string, headers: Headers): Response {
+  const res = page('Let your assistant work on your scores?', `<p><b>${escapeHtml(clientName)}</b> (sending to <b>${escapeHtml(host)}</b>) asks to work with AllegroScore as <b>${escapeHtml(email)}</b>.</p>
+<p>It will be able to read the score you have open and suggest changes. Nothing changes unless you accept it.</p>${local ? '<p class="note">This sends access to a program on your computer. Only continue if you have just started connecting one.</p>' : ''}
+<form method="post"><input type="hidden" name="handle" value="${escapeHtml(handle)}"><button name="decision" value="approve">Allow</button> <button name="decision" value="deny">No</button></form>`);
+  headers.forEach((v, k) => res.headers.append(k, v));
+  return res;
+}
+
 export function invitePage(invited: string[], message = '', reports: { email: string; at: number; checks: string }[] = []): Response {
   const problems = reports.map((r) => `<li><span>${escapeHtml(new Date(r.at).toISOString().slice(0, 16).replace('T', ' '))} · ${escapeHtml(r.email)}<br><span class="note">${escapeHtml(r.checks.split(' ').filter((c) => !c.endsWith(':ok')).join(', ') || 'all working')}</span></span></li>`).join('');
   const rows = invited.map((e) => `<li><span>${escapeHtml(e)}</span><form method="post" action="/admin/remove"><input type="hidden" name="email" value="${escapeHtml(e)}"><button>Remove</button></form></li>`).join('');

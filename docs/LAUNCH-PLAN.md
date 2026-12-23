@@ -13,7 +13,7 @@ Written 2026-12-23. This is a plan; nothing in it is built yet. It goes as far a
 5. **Built for many users from the first day,** even while there are three.
 6. **The editor works without any AI.** A broken AI link never blocks writing music.
 
-**Progress:** stages 1 and 2 are built and work on one computer (2026-12-23); nothing has been published. See [DEPLOY.md](DEPLOY.md). A domain is not needed to start.
+**Progress:** stages 1 to 3 are built and work on one computer (2026-12-23); nothing has been published, and the connector has not yet been tried with Claude itself. See [DEPLOY.md](DEPLOY.md). A domain is not needed to start.
 
 ## Using people's own AI subscriptions: what the two vendors allow
 

@@ -37,6 +37,10 @@ export async function sha256(text: string): Promise<string> {
   return base64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))));
 }
 
+export async function userById(env: Env, id: string): Promise<User | null> {
+  return env.DB.prepare('SELECT id, email, name FROM users WHERE id = ?').bind(id).first<User>();
+}
+
 /** The person behind a proof of identity, creating them the first time. */
 export async function userFor(env: Env, identity: { provider: string; subject: string; email: string; name: string }, now: number): Promise<User> {
   const email = normaliseEmail(identity.email);

@@ -24,13 +24,14 @@ export const SETTINGS = [
 
 export class Stop extends Error {}
 
-export function configFor(template, stage, databaseId) {
+export function configFor(template, stage, databaseId, storeId) {
   const name = stage === 'live' ? 'allegroscore' : `allegroscore-${stage}`;
   return {
     ...template,
     name,
     vars: { ENVIRONMENT: stage },
     d1_databases: [{ ...template.d1_databases[0], database_name: name, database_id: databaseId }],
+    kv_namespaces: [{ ...template.kv_namespaces[0], id: storeId }],
     r2_buckets: [{ ...template.r2_buckets[0], bucket_name: name }],
   };
 }
@@ -60,7 +61,7 @@ export async function deploy({ stage, wrangler, ask, say, get, build, haveBank, 
   const yes = await ask(`   Signed in as ${me.email ?? 'an unknown address'} (${accounts}). Put AllegroScore here? Type yes`);
   if (yes.trim().toLowerCase() !== 'yes') throw new Stop('Nothing was changed. To use another account run "npx wrangler logout", then this command again.');
 
-  say('2. Database');
+  say('2. Databases');
   const databases = () => {
     const out = must(['d1', 'list', '--json'], 'Could not list your databases.');
     return JSON.parse(out.slice(out.indexOf('[')));
@@ -71,7 +72,18 @@ export async function deploy({ stage, wrangler, ask, say, get, build, haveBank, 
     db = databases().find((d) => d.name === name);
     if (!db) throw new Stop('The database was created but is not listed yet. Wait a minute and run the command again.');
   }
-  saveConfig(configFor(template, stage, db.uuid));
+  // where the record of who has connected their Claude is kept
+  const stores = () => {
+    const out = must(['kv', 'namespace', 'list'], 'Could not list your key stores.');
+    return JSON.parse(out.slice(out.indexOf('[')));
+  };
+  let store = stores().find((s) => s.title === name);
+  if (!store) {
+    must(['kv', 'namespace', 'create', name], 'Could not create the key store.');
+    store = stores().find((s) => s.title === name);
+    if (!store) throw new Stop('The key store was created but is not listed yet. Wait a minute and run the command again.');
+  }
+  saveConfig(configFor(template, stage, db.uuid, store.id));
 
   say('3. File storage (for the instrument sounds)');
   const bucket = wrangler(['r2', 'bucket', 'create', name, '--location', REGION]);

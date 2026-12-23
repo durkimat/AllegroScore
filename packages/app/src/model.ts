@@ -1,5 +1,5 @@
 import { AssistantLink, DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, SOURCE_BAR_LIMIT, askProf, claudePrompt, gloriaDemoProvider, newLinkCode, prepareOption } from '@allegroscore/ai';
-import { accountState, fetchAccount } from './account';
+import { accountState, fetchAccount, isHosted } from './account';
 import { runChecks } from './checks';
 import type { CheckResult, Facts, FixId, Report } from './checks';
 import type { Account } from './account';
@@ -866,7 +866,9 @@ export class AppModel {
     return problems;
   }
   /* ---------- the link to an assistant's tool server (docs/MCP.md): it reads the score and selection, and sends options that appear as A, B, C ---------- */
-  readonly assistant: AssistantLink = new AssistantLink({ appName: 'AllegroScore', handler: (r) => this.#answerAssistant(r), onChat: (id, event) => this.#hearChat(id, event), onChange: () => { if (this.assistant.state === 'linked') { try { localStorage.setItem('allegroscore:claude-setup-done', '1'); } catch { /* the setup steps just show again */ } } this.#bump(); queueMicrotask(() => this.#keepWatching()); } });
+  /** True on the hosted website, where Claude is connected through the site and not through a program on this computer. */
+  readonly hostedSite = typeof document !== 'undefined' && isHosted(document.cookie);
+  readonly assistant: AssistantLink = new AssistantLink({ appName: 'AllegroScore', ...(this.hostedSite ? { site: `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/link` } : {}), handler: (r) => this.#answerAssistant(r), onChat: (id, event) => this.#hearChat(id, event), onChange: () => { if (this.assistant.state === 'linked') { try { localStorage.setItem('allegroscore:claude-setup-done', '1'); } catch { /* the setup steps just show again */ } } this.#bump(); queueMicrotask(() => this.#keepWatching()); } });
   /** Options an assistant has sent, and what the composer did with each; a missing status means it is still waiting, or was replaced. */
   #assistantOptions: { id: string; title: string; sentAt: string; status?: 'accepted' | 'rejected' }[] = [];
 
@@ -953,6 +955,18 @@ export class AppModel {
     this.#bump();
   }
 
+  /** Takes back the access given to the composer's Claude. They can connect it again from Claude. */
+  async forgetClaude(): Promise<void> {
+    try {
+      const res = await fetch('/api/claude/forget', { method: 'POST' });
+      if (!res.ok) throw new Error();
+      this.#flash('Claude can no longer reach your scores.');
+    } catch {
+      this.error = 'That did not work. Check your internet connection and that you are still signed in, then try again.';
+    }
+    this.#bump();
+  }
+
   setProfSource(source: 'model' | 'claude'): void {
     this.profSource = source;
     try { localStorage.setItem('allegroscore:prof-source', source); } catch { /* the choice just is not remembered */ }
@@ -974,7 +988,8 @@ export class AppModel {
     this.error = null;
     const linked = this.assistant.state === 'linked';
     const searching = this.assistant.state === 'watching' || this.assistant.state === 'pending';
-    if (this.assistant.state === 'off' || this.assistant.state === 'failed') {
+    if (this.hostedSite) this.resumeClaude();
+    else if (this.assistant.state === 'off' || this.assistant.state === 'failed') {
       this.#claudeCode = newLinkCode((n) => crypto.getRandomValues(new Uint8Array(n)));
       this.assistant.waitFor(this.#claudeCode);
     }
@@ -982,7 +997,7 @@ export class AppModel {
     const names = sel.staves.map((st) => this.doc.score.parts.find((p) => p.id === st.part)?.name).filter((n): n is string => !!n);
     const selection = `bars ${sel.fromMeasure + 1}${sel.toMeasure > sel.fromMeasure ? `-${sel.toMeasure + 1}` : ''}${names.length ? `, ${[...new Set(names)].join(', ')}` : ''}`;
     const sourceText = this.role === 'target' ? this.sourceSummary : undefined;
-    const text = claudePrompt({ task, ...(sourceText ? { source: sourceText } : {}), ...(linked || searching ? {} : { code: this.#claudeCode }), ...(searching ? { pairing: true } : {}), ambition: this.ambition, selection });
+    const text = claudePrompt({ task, ...(sourceText ? { source: sourceText } : {}), ...(linked || searching || this.hostedSite ? {} : { code: this.#claudeCode }), ...(searching && !this.hostedSite ? { pairing: true } : {}), ambition: this.ambition, selection });
     let copied = false;
     try { await navigator.clipboard.writeText(text); copied = true; } catch { /* the browser would not allow it here: the message is shown to copy by hand */ }
     this.claudeMessage = { text, copied, seq: (this.claudeMessage?.seq ?? 0) + 1 };

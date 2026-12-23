@@ -225,3 +225,39 @@ describe('looking for an assistant by itself', () => {
     expect(link.state).toBe('off');
   });
 });
+
+describe('on the hosted site', () => {
+  const site = () => new AssistantLink({ appName: 'AllegroScore', handler: async () => 'ok', onChange: () => {}, WebSocketImpl: FakeSocket as unknown as typeof WebSocket, site: 'wss://example.test/link', retryMs: 1 });
+
+  it('connects to the site, not to this computer, and reconnects after a drop', async () => {
+    const link = site();
+    link.watch();
+    const first = FakeSocket.last;
+    expect(first.url).toBe('wss://example.test/link');
+    first.open();
+    expect(first.sent).toEqual([{ t: 'pair', app: 'AllegroScore' }]);
+    first.say({ t: 'pending', origin: 'https://example.test' });
+    expect(link.state).toBe('pending');
+    expect(link.message).toMatch(/Settings/);
+    first.say({ t: 'welcome', server: 'AllegroScore' });
+    expect(link.state).toBe('linked');
+    first.close = () => {};
+    (first.onclose as (e: { code: number }) => void)({ code: 1006 });
+    expect(link.state).toBe('watching');
+    await new Promise((r) => setTimeout(r, 10));
+    expect(FakeSocket.last).not.toBe(first);
+    link.disconnect();
+    expect(link.state).toBe('off');
+  });
+
+  it('gives way to a newer tab and does not fight it', async () => {
+    const link = site();
+    link.watch();
+    const s = FakeSocket.last;
+    s.open();
+    (s.onclose as (e: { code: number }) => void)({ code: 4001 });
+    expect(link.state).toBe('failed');
+    await new Promise((r) => setTimeout(r, 10));
+    expect(FakeSocket.last).toBe(s);
+  });
+});

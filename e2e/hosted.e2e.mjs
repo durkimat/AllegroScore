@@ -2,7 +2,7 @@
 // stand-in for Google. Invite-only sign-in, inviting and removing people, the editor and its sound bank, and signing out. Starts its own server (APP_URL is not used);
 // the app must already be built. Usage: node e2e/hosted.e2e.mjs
 import { spawn, spawnSync } from 'node:child_process';
-import { generateKeyPairSync, sign } from 'node:crypto';
+import { createHash, generateKeyPairSync, randomBytes, sign } from 'node:crypto';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import http from 'node:http';
 import net from 'node:net';
@@ -29,6 +29,7 @@ const google = http.createServer((req, res) => {
     res.writeHead(302, { location: `${url.searchParams.get('redirect_uri')}?code=${code}&state=${url.searchParams.get('state')}` });
     return res.end();
   }
+  if (url.pathname === '/claude-callback') return res.end('back at Claude');
   if (url.pathname === '/certs') return json({ keys: [{ ...publicKey.export({ format: 'jwk' }), kid: 'k1' }] });
   let body = '';
   req.on('data', (d) => (body += d));
@@ -127,6 +128,68 @@ try {
   await friend.waitForURL('**/signin', { timeout: 10000 });
   await signIn(friend, 'friend@example.com');
   await friend.waitForSelector('.sheet svg', { timeout: 30000 });
+
+  // ---- connecting Claude: a stand-in does what Claude does (registers, asks the person, then calls the tools)
+  // the test browser starts on the demo model; a new person starts on their own Claude
+  await friend.evaluate(() => { __model.setProfSource('claude'); __model.openSettings('assistant'); });
+  await friend.getByTestId('connector-address').waitFor();
+  check('the setup shows the address to give Claude', (await friend.getByTestId('connector-address').textContent()) === `${site}/mcp`);
+  await friend.waitForFunction(() => __model.assistant.state === 'pending', null, { timeout: 20000 });
+  check('before Claude connects the app says so', (await friend.getByTestId('claude-status').textContent()).includes('Not connected yet'));
+
+  const refused = await fetch(`${site}/mcp`, { method: 'POST', body: '{}' });
+  check('the tools are closed to strangers', refused.status === 401 && /resource_metadata/.test(refused.headers.get('www-authenticate') ?? ''), String(refused.status));
+  const redirectUri = `${googleUrl}/claude-callback`;
+  const registered = await (await fetch(`${site}/register`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ client_name: 'Claude <b>test</b>', redirect_uris: [redirectUri], token_endpoint_auth_method: 'none' }) })).json();
+  const verifier = randomBytes(32).toString('base64url');
+  const ask = new URLSearchParams({ response_type: 'code', client_id: registered.client_id, redirect_uri: redirectUri, state: 'xyz', scope: 'score', code_challenge: createHash('sha256').update(verifier).digest('base64url'), code_challenge_method: 'S256', resource: `${site}/mcp` });
+  const consent = await friend.context().newPage();
+  await consent.goto(`${site}/authorize?${ask}`);
+  const asked = await consent.locator('main').textContent();
+  check('the person is asked, with who is asking shown as text', asked.includes('Claude <b>test</b>') && asked.includes('friend@example.com'), asked.slice(0, 200));
+  await consent.getByRole('button', { name: 'Allow' }).click();
+  await consent.waitForURL(`${redirectUri}**`, { timeout: 10000 });
+  const back = new URL(consent.url()).searchParams;
+  await consent.close();
+  check('allowing sends a code back to Claude', back.get('state') === 'xyz' && !!back.get('code'), consent.url());
+  const token = await (await fetch(`${site}/token`, { method: 'POST', body: new URLSearchParams({ grant_type: 'authorization_code', code: back.get('code'), client_id: registered.client_id, redirect_uri: redirectUri, code_verifier: verifier, resource: `${site}/mcp` }) })).json();
+  check('the code becomes a token', !!token.access_token, JSON.stringify(token).slice(0, 200));
+
+  let rpcId = 0;
+  const rpc = async (method, params) => {
+    const res = await fetch(`${site}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', authorization: `Bearer ${token.access_token}` }, body: JSON.stringify({ jsonrpc: '2.0', id: ++rpcId, method, params }) });
+    const text = await res.text();
+    if (!res.ok) throw new Error(`${method}: ${res.status} ${text}`);
+    return JSON.parse(text).result;
+  };
+  const tool = async (name, args = {}) => {
+    const r = await rpc('tools/call', { name, arguments: args });
+    return { error: r.isError === true, text: r.content.map((c) => c.text).join('\n') };
+  };
+  const init = await rpc('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
+  check('Claude is greeted with instructions', init.serverInfo.name === 'allegroscore' && init.instructions.length > 100);
+  await friend.waitForFunction(() => __model.assistant.state === 'linked', null, { timeout: 10000 });
+  check('the app turns green by itself', (await friend.getByTestId('claude-status').textContent()).includes('Claude is connected'));
+  const tools = (await rpc('tools/list', {})).tools.map((t) => t.name);
+  check('the tools offered are the score tools, not the file ones', tools.includes('propose_to_app') && tools.includes('get_notation_guide') && !tools.includes('open_score') && !tools.includes('save_score'), tools.join(','));
+  const selection = await tool('get_live_selection');
+  check('Claude reads what is selected', !selection.error && /bars/.test(selection.text), selection.text.slice(0, 200));
+  const pulled = await tool('pull_live_score');
+  check('Claude takes the score', !pulled.error, pulled.text.slice(0, 200));
+  // longer than the object stays awake: the score must still be there
+  await new Promise((r) => setTimeout(r, 13_000));
+  const read = await tool('get_notation', { from_bar: 1, to_bar: 2 });
+  check('the score is still there after a pause', !read.error, read.text.slice(0, 200));
+  const sent = await tool('propose_to_app', { title: 'From Claude', notation: read.text.slice(read.text.indexOf('#allegro')) });
+  check('Claude sends an option', !sent.error, sent.text.slice(0, 300));
+  await friend.waitForFunction(() => __model.proposals.proposals.some((p) => p.title === 'From Claude'), null, { timeout: 10000 }).catch(() => {});
+  check('the option appears in the app', await friend.evaluate(() => __model.proposals.proposals.some((p) => p.title === 'From Claude')));
+
+  await friend.getByTestId('claude-forget').click();
+  await friend.waitForFunction(() => __model.assistant.state === 'pending', null, { timeout: 10000 }).catch(() => {});
+  const after = await fetch(`${site}/mcp`, { method: 'POST', headers: { authorization: `Bearer ${token.access_token}` }, body: '{}' });
+  check('removing access shuts Claude out', after.status === 401, String(after.status));
+  await friend.keyboard.press('Escape');
 
   await friend.getByTestId('file-menu').click();
   await friend.getByTestId('account-signout').click();

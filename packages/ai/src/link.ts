@@ -125,6 +125,10 @@ export interface AssistantLinkOptions {
   connectTimeoutMs?: number;
   /** Where to look for a tool server (tests use their own). */
   ports?: { first: number; last: number };
+  /** On the hosted site: the one socket address to stay connected to, instead of looking for a program on this computer. */
+  site?: string;
+  /** How long to wait before the first reconnection to the site (doubles each time). */
+  retryMs?: number;
 }
 
 /** The app's side of the link. */
@@ -144,6 +148,8 @@ export class AssistantLink {
   /** Set while looking for a waiting server; replaced or cleared to stop the search. */
   #waiting: object | undefined;
   #waitTimer: ReturnType<typeof setTimeout> | undefined;
+  #pingTimer: ReturnType<typeof setInterval> | undefined;
+  #retries = 0;
   readonly #o: AssistantLinkOptions;
 
   constructor(options: AssistantLinkOptions) {
@@ -200,6 +206,7 @@ export class AssistantLink {
   watch(options: { intervalMs?: number } = {}): void {
     this.disconnect();
     if (!(this.#o.WebSocketImpl ?? globalThis.WebSocket)) return this.#set('failed', 'This browser cannot open the link.');
+    if (this.#o.site) return this.#openSite(this.#o.site);
     const token = {};
     this.#waiting = token;
     this.#set('watching', 'Looking for a running Claude with the AllegroScore connector…');
@@ -227,6 +234,38 @@ export class AssistantLink {
       this.#waitTimer = setTimeout(() => void scan(), options.intervalMs ?? 2500);
     };
     void scan();
+  }
+
+  /** Stays connected to the site, which passes Claude's requests on. Drops are expected (sleep, a new version) and retried. */
+  #openSite(url: string): void {
+    const Impl = this.#o.WebSocketImpl ?? globalThis.WebSocket;
+    this.#waiting = undefined;
+    if (this.state !== 'watching') this.#set('watching', 'Connecting to AllegroScore…');
+    let socket: WebSocket;
+    try {
+      socket = new Impl(url);
+    } catch (e) {
+      return this.#set('failed', `Could not start the link: ${(e as Error).message}`);
+    }
+    this.#socket = socket;
+    socket.onopen = () => {
+      socket.send(JSON.stringify({ t: 'pair', app: this.#o.appName } satisfies ClientMessage));
+      // quiet connections get closed along the way
+      this.#pingTimer = setInterval(() => { if (socket.readyState === 1) socket.send(JSON.stringify({ t: 'ping' } satisfies ClientMessage)); }, 45_000);
+    };
+    socket.onmessage = (ev) => void this.#receive(socket, String(ev.data));
+    socket.onclose = (ev) => {
+      if (this.#socket !== socket) return;
+      this.#socket = undefined;
+      clearInterval(this.#pingTimer);
+      this.#endChat('The connection to Claude was lost before it finished.');
+      // two tabs would otherwise take the link from each other for ever
+      if (ev.code === 4001) return this.#set('failed', 'AllegroScore was opened in another tab, and Claude now works with that one.');
+      const token = {};
+      this.#waiting = token;
+      this.#set('watching', 'Lost the connection to AllegroScore. Trying again…');
+      this.#waitTimer = setTimeout(() => { if (this.#waiting === token) this.#openSite(url); }, Math.min(30_000, (this.#o.retryMs ?? 1000) * 2 ** this.#retries++));
+    };
   }
 
   /** A tool server some other Claude window started may be found first; the helper is the one wanted, whenever it appears. */
@@ -335,6 +374,8 @@ export class AssistantLink {
     this.#waiting = undefined;
     clearTimeout(this.#waitTimer);
     clearTimeout(this.#helperTimer);
+    clearInterval(this.#pingTimer);
+    this.#retries = 0;
     const s = this.#socket;
     this.#socket = undefined;
     if (s) { try { s.close(); } catch { /* it was already closed */ } }
@@ -354,7 +395,10 @@ export class AssistantLink {
     } catch {
       return;
     }
-    if (m.t === 'pending') {
+    if (m.t === 'pending' || m.t === 'welcome') this.#retries = 0;
+    if (m.t === 'pending' && this.#o.site) {
+      this.#set('pending', 'Claude is not connected yet. Add AllegroScore to Claude once (Settings, Assistant) and this turns green by itself.');
+    } else if (m.t === 'pending') {
       this.#set('pending', `Found Claude. Tell it what you want to do with your score: it will ask you, once, to confirm that this app (${m.origin}) is yours.`);
     } else if (m.t === 'welcome') {
       this.server = m.server;

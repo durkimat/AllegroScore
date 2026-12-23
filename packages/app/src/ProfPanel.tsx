@@ -82,7 +82,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
         <span className="spacer" />
         {model.profSource === 'claude' ? (
           <button className={`pill${model.assistant.state === 'linked' ? ' on' : ''}`} data-testid="claude-pill" title="Connection settings" onClick={() => model.openSettings('assistant')}>
-            <span className="dot" />{model.assistant.state === 'linked' ? 'Claude connected' : model.assistant.state === 'pending' ? 'Confirm in Claude' : model.assistant.state === 'waiting' ? 'Waiting for Claude' : model.assistant.state === 'connecting' ? 'Connecting…' : 'Not connected'}
+            <span className="dot" />{model.assistant.state === 'linked' ? 'Claude connected' : model.assistant.state === 'pending' ? (model.hostedSite ? 'Set up Claude' : 'Confirm in Claude') : model.assistant.state === 'waiting' ? 'Waiting for Claude' : model.assistant.state === 'connecting' ? 'Connecting…' : 'Not connected'}
           </button>
         ) : (
           <button className="pill" data-testid="model-open" title="Choose the model behind Prof" onClick={() => model.openDialog('model')}>{model.modelSettings.kind === 'http' ? model.modelSettings.model : 'Demo'} ▾</button>

@@ -3,8 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { BANK_PATH } from './env';
-import { handle } from './index';
-import type { Env } from './index';
+import { handle } from './app';
+import type { Env } from './env';
 
 const SITE = 'https://score.example';
 const b64 = (data: Uint8Array | string) => Buffer.from(data).toString('base64url');
@@ -219,5 +219,32 @@ describe('problem reports', () => {
     await v.signIn();
     for (let i = 0; i < 20; i++) await send(v, good);
     expect((await send(v, good)).status).toBe(429);
+  });
+});
+
+describe('connecting Claude', () => {
+  it('asks a signed-out person to sign in, then brings them back to the question', async () => {
+    const v = visitor('owner@example.com');
+    const first = await v.go('/authorize?client_id=abc&state=s');
+    expect(first.headers.get('location')).toBe('/signin');
+    expect((await v.signIn()).headers.get('location')).toBe('/authorize?client_id=abc&state=s');
+    expect(v.jar.has('as_next')).toBe(false);
+  });
+
+  it('never goes anywhere else after signing in', async () => {
+    const v = visitor('owner@example.com');
+    v.jar.set('as_next', encodeURIComponent('https://evil.example/authorize?'));
+    expect((await v.signIn()).headers.get('location')).toBe('/');
+  });
+
+  it('opens the live link only for our own pages', async () => {
+    const reached: string[] = [];
+    env.SWITCHBOARD = { idFromName: (n: string) => n, get: (id: string) => ({ fetch: async () => (reached.push(id), new Response('joined')) }) } as unknown as Env['SWITCHBOARD'];
+    const v = visitor('owner@example.com');
+    await v.signIn();
+    expect((await v.go('/link', { headers: { upgrade: 'websocket', origin: 'https://evil.example' } })).status).toBe(403);
+    expect(reached).toEqual([]);
+    expect(await (await v.go('/link', { headers: { upgrade: 'websocket', origin: SITE } })).text()).toBe('joined');
+    expect(reached).toHaveLength(1);
   });
 });

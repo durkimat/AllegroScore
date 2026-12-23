@@ -7,7 +7,7 @@ const template = JSON.parse(readFileSync(new URL('../wrangler.json', import.meta
 
 /** A pretend Cloudflare account that remembers what was created in it. */
 function account(start: { loggedIn?: boolean; r2?: boolean; confirm?: string } = {}) {
-  const made = { loggedIn: start.loggedIn ?? false, database: false, bucket: false, bank: false, deployed: 0, secrets: new Map<string, string>() };
+  const made = { loggedIn: start.loggedIn ?? false, database: false, store: false, bucket: false, bank: false, deployed: 0, secrets: new Map<string, string>() };
   const said: string[] = [];
   const calls: string[] = [];
   let config: { name?: string } = {};
@@ -18,7 +18,9 @@ function account(start: { loggedIn?: boolean; r2?: boolean; confirm?: string } =
     if (cmd === 'whoami --json') return made.loggedIn ? ok('{"email":"o@example.com","accounts":[{"name":"New account"}]}') : { ok: false, out: '{"loggedIn":false}' };
     if (cmd === 'login') return ((made.loggedIn = true), ok());
     if (cmd === 'd1 list --json') return ok(JSON.stringify(made.database ? [{ name: config.name ?? 'allegroscore-test', uuid: 'abc' }] : []));
-    if (args[1] === 'create') return ((made.database = true), ok());
+    if (cmd === 'kv namespace list') return ok(JSON.stringify(made.store ? [{ title: 'allegroscore-test', id: 'kv1' }] : []));
+    if (args[0] === 'kv') return ((made.store = true), ok());
+    if (args[1] === 'create' && args[0] === 'd1') return ((made.database = true), ok());
     if (args[0] === 'r2' && args[1] === 'bucket') {
       if (start.r2 === false) return { ok: false, out: 'Please enable R2 through the Cloudflare Dashboard' };
       if (made.bucket) return { ok: false, out: 'The bucket you tried to create already exists' };
@@ -51,7 +53,7 @@ describe('deploy', () => {
   it('sets up an empty account from nothing', async () => {
     const a = account();
     expect(await a.run(ALL)).toEqual({ site: 'https://allegroscore-test.someone.workers.dev', ready: true });
-    expect(a.made).toMatchObject({ database: true, bucket: true, bank: true, deployed: 1 });
+    expect(a.made).toMatchObject({ database: true, store: true, bucket: true, bank: true, deployed: 1 });
     expect(a.said.join('\n')).toContain('https://allegroscore-test.someone.workers.dev/auth/google/callback');
     expect(a.said.join('\n')).not.toContain('shh');
   });
@@ -61,7 +63,7 @@ describe('deploy', () => {
     expect((await a.run({ 'email address': 'o@example.com' })).ready).toBe(false);
     a.calls.length = 0;
     expect((await a.run(ALL)).ready).toBe(true);
-    expect(a.calls.filter((c) => /^(login|d1 create|r2 object|secret put ADMIN)/.test(c))).toEqual([]);
+    expect(a.calls.filter((c) => /^(login|d1 create|kv namespace create|r2 object|secret put ADMIN)/.test(c))).toEqual([]);
   });
 
   it('changes nothing unless the account is confirmed', async () => {
@@ -75,7 +77,7 @@ describe('deploy', () => {
   });
 
   it('keeps the test and live copies apart', () => {
-    expect([configFor(template, 'test', 'a').name, configFor(template, 'live', 'b').name]).toEqual(['allegroscore-test', 'allegroscore']);
-    expect(configFor(template, 'live', 'b').vars).toEqual({ ENVIRONMENT: 'live' });
+    expect([configFor(template, 'test', 'a', 'k').name, configFor(template, 'live', 'b', 'k').name]).toEqual(['allegroscore-test', 'allegroscore']);
+    expect(configFor(template, 'live', 'b', 'k').vars).toEqual({ ENVIRONMENT: 'live' });
   });
 });

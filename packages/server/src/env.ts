@@ -1,4 +1,11 @@
+import type { OAuthHelpers } from '@cloudflare/workers-oauth-provider';
+
 export interface Env {
+  /** One per person: their browser's socket and their Claude's requests. */
+  SWITCHBOARD: DurableObjectNamespace;
+  /** The sign-in library's own store, and the helpers it hands to our pages. */
+  OAUTH_KV: KVNamespace;
+  OAUTH_PROVIDER: OAuthHelpers;
   DB: D1Database;
   /** The sound bank, which is too big to be served with the app's own files. */
   BANK: R2Bucket;
