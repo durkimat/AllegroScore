@@ -75,7 +75,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
       <div className="prof-head">
         <div className="avatar">P</div>
         <div className="who">
-          <div className="name">Prof</div>
+          <h2 className="name">Prof</h2>
         </div>
         <span className="spacer" />
         {model.profSource === 'claude' ? (
@@ -193,7 +193,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
               <div key={p.id} className={`card slot-${p.slot} ${on ? 'on' : ''}`} data-testid={`card-${p.id}`}>
                 <div className="top">
                   <span className="dot" />
-                  <h4>{p.id}. {p.title}</h4>
+                  <h3>{p.id}. {p.title}</h3>
                 </div>
                 {level === 'learn' && <p className="why">{firstSentence(p.explanation)}</p>}
                 <div className="row">
@@ -355,6 +355,7 @@ function ProblemsSection({ model }: { model: AppModel }) {
               );
             })}
           </ul>
+          <button className="btn-link words-help" data-testid="problems-glossary" onClick={() => model.openDialog('help')}>What do these words mean?</button>
           {shown.length > 40 && <button className="btn-link" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${shown.length}`}</button>}
         </div>
       )}

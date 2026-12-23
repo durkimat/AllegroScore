@@ -134,7 +134,7 @@ const TABS: [SettingsTab, string][] = [['assistant', 'Assistant'], ['checks', 'S
 function SoundSettings({ model }: { model: AppModel }) {
   return (
     <>
-      <h3>Sound</h3>
+      <h2>Sound</h2>
       <SampleSettings model={model} />
       <p className="muted">Volume of each part, room sound, metronome and count-in are in the <button className="btn-link" data-testid="settings-mixer" onClick={() => model.openDialog('mixer')}>Mixer</button>.</p>
       <label className="check"><input type="checkbox" checked={model.countInOn} onChange={(e) => model.setCountIn(e.target.checked)} /> Count one bar in before playing</label>
@@ -146,7 +146,7 @@ function SoundSettings({ model }: { model: AppModel }) {
 function Appearance({ model }: { model: AppModel }) {
   return (
     <>
-      <h3>Appearance</h3>
+      <h2>Appearance</h2>
       {([['light', 'Light'], ['dark', 'Dark'], ['system', 'Same as this computer']] as const).map(([v, label]) => (
         <label key={v} className="check"><input type="radio" name="theme" data-testid={`settings-theme-${v}`} checked={model.theme === v} onChange={() => model.setTheme(v)} /> {label}</label>
       ))}
@@ -159,7 +159,7 @@ function Appearance({ model }: { model: AppModel }) {
 function Advanced({ model }: { model: AppModel }) {
   return (
     <>
-      <h3>Advanced</h3>
+      <h2>Advanced</h2>
       <div role="group" aria-label="Who answers your requests" data-testid="prof-source">
         <div>Who answers your requests</div>
         <label className="check"><input type="radio" name="prof-source" data-testid="source-claude" checked={model.profSource === 'claude'} onChange={() => model.setProfSource('claude')} /> Your own Claude</label>
@@ -208,8 +208,8 @@ export function Settings({ model }: { model: AppModel }) {
           {TABS.map(([id, label]) => <button key={id} data-testid={`settings-tab-${id}`} className={tab === id ? 'on' : ''} aria-current={tab === id} onClick={() => model.openSettings(id)}>{label}</button>)}
         </nav>
         <div className="pane">
-          {tab === 'assistant' && <><h3>Your Claude</h3>{model.profSource === 'claude' && <ClaudeStatus model={model} />}<AssistantSection model={model} /></>}
-          {tab === 'checks' && <><h3>Style and checks</h3><ChecksBody model={model} /></>}
+          {tab === 'assistant' && <><h2>Your Claude</h2>{model.profSource === 'claude' && <ClaudeStatus model={model} />}<AssistantSection model={model} /></>}
+          {tab === 'checks' && <><h2>Style and checks</h2><ChecksBody model={model} /></>}
           {tab === 'sound' && <SoundSettings model={model} />}
           {tab === 'appearance' && <Appearance model={model} />}
           {tab === 'advanced' && <Advanced model={model} />}
@@ -237,7 +237,7 @@ function WelcomeDialog({ done }: { done: (connect: boolean) => void }) {
   return (
     <div className="modal-backdrop">
       <div className="modal" role="dialog" aria-modal="true" tabIndex={-1} ref={ref} aria-label="Welcome" data-testid="welcome">
-        <h3>Welcome to AllegroScore</h3>
+        <h2>Welcome to AllegroScore</h2>
         <div className="modal-body">
           <div>Prof, your composing tutor, runs on your own Claude.</div>
           <ol>

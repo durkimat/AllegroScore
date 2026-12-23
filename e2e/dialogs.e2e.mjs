@@ -81,6 +81,33 @@ for (const tab of ['notes', 'marks', 'edit']) {
   check(`every tool on the ${tab} tab shows its name`, unnamed.length === 0, unnamed.join(' '));
 }
 
+// help: the words are explained, and a dialog whose changes apply at once has no Cancel
+await d.getByTestId('pal-tab-notes').click();
+await d.getByTestId('help-open').click();
+await d.getByTestId('glossary-find').fill('leading');
+check('Help explains a theory word', /7th note/.test(await d.getByTestId('glossary').textContent()));
+check('Help closes with one button', (await d.locator('.modal-actions button').count()) === 1);
+await d.keyboard.press('Escape');
+await d.evaluate(() => __model.openDialog('setup'));
+await d.getByTestId('setup-title').fill('Kept');
+await d.keyboard.press('Escape');
+check('Score setup keeps what was typed however it is closed', (await d.evaluate(() => __model.doc.score.title)) === 'Kept');
+
+// sizes of window: playback is never hidden behind the tools, and the score keeps its name on a small laptop or tablet
+for (const [width, height, touch] of [[800, 1000, true], [1024, 768, true], [1100, 700, false]]) {
+  const w = await open({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
+  const clear = await w.getByTestId('play').evaluate((el) => { const r = el.getBoundingClientRect(); return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); });
+  check(`${width} wide: the play button can be pressed`, clear);
+  if (width > 900) check(`${width} wide: the score's title shows`, await w.getByTestId('score-title').isVisible());
+  check(`${width} wide: the top bar does not spill`, await w.evaluate(() => document.querySelector('header').scrollWidth <= document.querySelector('header').clientWidth + 1));
+}
+
+for (const width of [1280, 1440]) {
+  const w = await open({ viewport: { width, height: 800 } });
+  const tops = await w.locator('[data-testid="transport"] button, [data-testid="transport"] select').evaluateAll((els) => els.filter((el) => el.getClientRects().length).map((el) => { const r = el.getBoundingClientRect(); return r.y + r.height / 2; }));
+  check(`${width} wide: playback is one line`, Math.max(...tops) - Math.min(...tops) < 6);
+}
+
 const first = await open({ viewport: { width: 1280, height: 800 }, firstRun: true });
 await first.waitForSelector('[data-testid="welcome"]');
 check('Welcome: the keyboard starts inside it', await first.evaluate(() => Boolean(document.activeElement?.closest('[data-testid="welcome"]'))));

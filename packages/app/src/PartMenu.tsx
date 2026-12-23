@@ -22,7 +22,7 @@ export function PartMenu({ model }: { model: AppModel }) {
   const top = Math.max(8, Math.min(open.y, window.innerHeight - 260));
   return (
     <div className="popover part-menu" ref={ref} role="dialog" aria-label={`${part.name} sound`} data-testid="part-menu" style={{ left, top, right: 'auto' }}>
-      <h4>{part.name}</h4>
+      <h3>{part.name}</h3>
       <label className="field">Instrument
         <select data-testid="part-menu-instrument" value={part.instrument ?? ''} disabled={model.doc.locked} onChange={(e) => e.target.value && model.setInstrument(part.id, e.target.value)}>
           {!part.instrument && <option value="">(not chosen)</option>}

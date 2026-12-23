@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { CERTAINTY_LEVELS, parseVoiceKey, staffList, DEFAULT_STYLE, INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, SOUNDS, SOUND_GROUPS, JUMPS, JUMP_WORDS, STYLES, soundOf, staffKey, textToKey } from '@allegroscore/core';
 import type { Jump } from '@allegroscore/core';
 import type { CertaintyLevel, Severity } from '@allegroscore/core';
@@ -8,16 +8,20 @@ import { PAPER_MM } from './model';
 import type { AppModel, ModelSettings, PrintSettings } from './model';
 import { ListeningTest } from './ListeningTest';
 import { useDialog } from './useDialog';
+import { GLOSSARY } from './glossary';
 
-function Modal({ title, onClose, children, onOk, okLabel = 'Apply' }: { title: string; onClose: () => void; children: React.ReactNode; onOk: () => void; okLabel?: string }) {
+function Modal({ title, onClose: cancel, children, onOk, okLabel = 'Apply' }: { title: string; onClose: () => void; children: React.ReactNode; onOk: () => void; okLabel?: string }) {
+  // a dialog whose changes apply as you make them has one button: there is nothing for Cancel to undo
+  const single = ['Done', 'Close', 'OK'].includes(okLabel);
+  const onClose = single ? onOk : cancel;
   const ref = useDialog(onClose);
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal" role="dialog" aria-modal="true" tabIndex={-1} ref={ref} aria-label={title} onClick={(e) => e.stopPropagation()}>
-        <h3>{title}</h3>
+        <h2>{title}</h2>
         <div className="modal-body">{children}</div>
         <div className="modal-actions">
-          <button className="btn" onClick={onClose}>Cancel</button>
+          {!single && <button className="btn" onClick={onClose}>Cancel</button>}
           <button className="btn primary" data-testid="dialog-ok" onClick={onOk}>{okLabel}</button>
         </div>
       </div>
@@ -116,6 +120,7 @@ function BarDialog({ model }: { model: AppModel }) {
 
   return (
     <Modal title={`Bar ${info.measureIndex + 1}`} onClose={close} onOk={apply}>
+      <h3>Time, key and clef</h3>
       <div className="row">
         <label>Time <input data-testid="bar-beats" type="number" min={1} max={32} value={beats} onChange={(e) => setBeats(Number(e.target.value))} />
           / <select value={beatType} onChange={(e) => setBeatType(Number(e.target.value))}>{[2, 4, 8, 16].map((b) => <option key={b}>{b}</option>)}</select></label>
@@ -126,18 +131,17 @@ function BarDialog({ model }: { model: AppModel }) {
       </div>
       <label>Bar length <input data-testid="bar-length" className="narrow" inputMode="decimal" placeholder="full" value={lengthBeats} onChange={(e) => setLengthBeats(e.target.value)} /> quarter-note beats (for a pick-up bar)</label>
       <label>Clef (selected staff) <select data-testid="bar-clef" value={clef} onChange={(e) => setClef(e.target.value as ClefSign)}>{CLEFS.map((c) => <option key={c}>{c}</option>)}</select></label>
+      <h3>Tempo and rehearsal mark</h3>
       <div className="row">
         <label>Tempo <input data-testid="bar-bpm" className="narrow" inputMode="numeric" placeholder="bpm" value={bpm} onChange={(e) => setBpm(e.target.value)} /></label>
         <input className="wide" placeholder="word, e.g. Allegro" value={tempoText} onChange={(e) => setTempoText(e.target.value)} />
       </div>
       <label>Rehearsal mark <input data-testid="bar-rehearsal" className="narrow" value={rehearsal} onChange={(e) => setRehearsal(e.target.value)} /></label>
+      <h3>Repeats and jumps</h3>
       <div className="row">
         <label><input data-testid="bar-repeat-start" type="checkbox" checked={repeatStart} onChange={(e) => setRepeatStart(e.target.checked)} /> Repeat starts here</label>
         <label><input data-testid="bar-repeat-end" type="checkbox" checked={repeatEnd} onChange={(e) => setRepeatEnd(e.target.checked)} /> Repeat ends here</label>
       </div>
-      {info.measureIndex > 0 && <label><input data-testid="bar-system-break" type="checkbox" checked={systemBreak} onChange={(e) => setSystemBreak(e.target.checked)} /> Start a new line (system) at this bar</label>}
-      {info.measureIndex > 0 && <label><input data-testid="bar-page-break" type="checkbox" checked={pageBreak} onChange={(e) => setPageBreak(e.target.checked)} /> Start a new page (when printing) at this bar</label>}
-      <label>Barline after <select value={barline} onChange={(e) => setBarline(e.target.value as '' | 'double' | 'final')}><option value="">normal</option><option value="double">double</option><option value="final">final</option></select></label>
       <div className="row">
         <label>Ending <input data-testid="bar-ending" className="narrow" placeholder="1 or 1,2" value={endNum} onChange={(e) => setEndNum(e.target.value)} /></label>
         <select value={endRole} onChange={(e) => setEndRole(e.target.value as 'start' | 'stop' | 'both')}><option value="both">this bar only</option><option value="start">starts here</option><option value="stop">ends here</option></select>
@@ -148,6 +152,10 @@ function BarDialog({ model }: { model: AppModel }) {
         ))}
       </div>
       <label>At the end of this bar, jump <select data-testid="bar-jump" value={jump} onChange={(e) => setJump(e.target.value as '' | Jump)}><option value="">nowhere</option>{JUMPS.map((j) => <option key={j} value={j}>{JUMP_WORDS[j]}</option>)}</select></label>
+      <h3>Barline and layout</h3>
+      {info.measureIndex > 0 && <label><input data-testid="bar-system-break" type="checkbox" checked={systemBreak} onChange={(e) => setSystemBreak(e.target.checked)} /> Start a new line (system) at this bar</label>}
+      {info.measureIndex > 0 && <label><input data-testid="bar-page-break" type="checkbox" checked={pageBreak} onChange={(e) => setPageBreak(e.target.checked)} /> Start a new page (when printing) at this bar</label>}
+      <label>Barline after <select value={barline} onChange={(e) => setBarline(e.target.value as '' | 'double' | 'final')}><option value="">normal</option><option value="double">double</option><option value="final">final</option></select></label>
       <p className="muted">Applies to the first selected bar. Values the same as the previous bar are not repeated.</p>
     </Modal>
   );
@@ -414,6 +422,30 @@ function SetupDialog({ model }: { model: AppModel }) {
   );
 }
 
+function HelpDialog({ model }: { model: AppModel }) {
+  const [find, setFind] = useState('');
+  const close = () => model.openDialog(null);
+  const words = GLOSSARY.filter(([term, meaning]) => `${term} ${meaning}`.toLowerCase().includes(find.trim().toLowerCase()));
+  return (
+    <Modal title="Help" onClose={close} onOk={close} okLabel="Close">
+      <h3>Getting around</h3>
+      <dl className="help-list">
+        <dt>Write notes</dt><dd>Press <kbd>N</kbd>, choose a length, then click the staff or type <kbd>A</kbd> to <kbd>G</kbd>. <kbd>Esc</kbd> goes back to selecting.</dd>
+        <dt>Choose bars</dt><dd>Click a bar, Shift-click to extend, or drag a box. Prof and playback use what you choose.</dd>
+        <dt>Listen</dt><dd><kbd>Space</kbd> plays and pauses.</dd>
+        <dt>Find anything</dt><dd><kbd>Ctrl</kbd>+<kbd>K</kbd>, then say what you want to do.</dd>
+        <dt>Undo</dt><dd><kbd>Ctrl</kbd>+<kbd>Z</kbd>.</dd>
+      </dl>
+      <h3>Words used here</h3>
+      <input className="wide" data-testid="glossary-find" aria-label="Look up a word" placeholder="Look up a word…" value={find} onChange={(e) => setFind(e.target.value)} />
+      <dl className="help-list glossary" data-testid="glossary">
+        {words.map(([term, meaning]) => <Fragment key={term}><dt>{term}</dt><dd>{meaning}</dd></Fragment>)}
+        {words.length === 0 && <dd>No word here matches. Try asking Prof.</dd>}
+      </dl>
+    </Modal>
+  );
+}
+
 function MixerDialog({ model }: { model: AppModel }) {
   const close = () => model.openDialog(null);
   const parts = model.doc.score.parts;
@@ -604,6 +636,7 @@ export function Dialogs({ model }: { model: AppModel }) {
   if (model.dialog === 'arranged') return <ArrangedDialog model={model} />;
   if (model.dialog === 'listening') return <ListeningDialog model={model} />;
   if (model.dialog === 'print') return <PrintDialog model={model} />;
+  if (model.dialog === 'help') return <HelpDialog model={model} />;
   if (model.dialog === 'mixer') return <MixerDialog model={model} />;
   if (model.dialog === 'model') return <ModelDialog model={model} />;
   if (model.dialog === 'checks') return <ChecksDialog model={model} />;

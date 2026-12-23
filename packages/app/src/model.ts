@@ -26,7 +26,7 @@ export type Level = 'learn' | 'compose';
 export type AuditionScope = 'single' | 'selected' | 'all';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
-export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | 'chords' | 'mixer' | 'settings' | null;
+export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | 'chords' | 'mixer' | 'settings' | 'help' | null;
 
 export const PAPER_MM = { A4: [210, 297], A3: [297, 420], Letter: [215.9, 279.4] } as const;
 export interface PrintSettings {

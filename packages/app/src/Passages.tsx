@@ -93,6 +93,7 @@ export function PassageSection({ model }: { model: AppModel }) {
         {model.passages.length > 0 && <button className={`btn small ${model.passageOverlay ? 'primary' : ''}`} data-testid="passage-overlay-toggle" aria-pressed={model.passageOverlay} title="Tint the passages on the score" onClick={() => model.setPassageOverlay(!model.passageOverlay)}>Show on score</button>}
         {model.passages.length > 0 && <button className="btn small" data-testid="journal-export" onClick={() => model.exportJournal()}>Export journal</button>}
       </div>
+      {model.passages.length === 0 && <p className="muted">A passage is a stretch of bars you want to come back to. Mark one to keep notes on it, give it its own style, and see what you tried there.</p>}
       {model.passages.length > 0 && (
         <ul className="passage-list" data-testid="passage-list">
           {model.passages.map((p) => (

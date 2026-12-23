@@ -83,7 +83,7 @@ export function Palette({ model }: { model: AppModel }) {
     </button>
   );
   const tool = (t: Tool, label: string, content: React.ReactNode) => btn(t, label, model.tool === t, () => model.setTool(t), content);
-  const grp = (name: string) => <div key={name} className="grp" role="separator"><span>{name}</span></div>;
+  const grp = (name: string) => <div key={name} className="grp" role="heading" aria-level={2}><span>{name}</span></div>;
   const text = (s: string, italic = false) => <span className={`glyph small${italic ? ' italic' : ''}`}>{s}</span>;
 
   return (

@@ -49,7 +49,7 @@ function EditPlayback({ model }: { model: AppModel }) {
       </button>
       {open && (
         <div className="popover" role="dialog" aria-label="Edit playback" data-testid="audition-panel">
-          <h4>Edit playback</h4>
+          <h3>Edit playback</h3>
           <label className="check"><input type="checkbox" data-testid="audition-on" checked={model.auditionOn} onChange={(e) => model.setAudition(e.target.checked)} /> Play when I pick or change a note</label>
           <div className="pop-label">What plays</div>
           {SCOPES.map((o) => (
@@ -101,7 +101,7 @@ export function TopBar({ model, onProf }: { model: AppModel; onProf: () => void 
 
   return (
     <header className={model.topbarCompact ? 'compact' : ''}>
-      <span className="logo">AllegroScore</span>
+      <h1 className="logo">AllegroScore</h1>
       <div className="tb-group tb-menu full-only" ref={menuRef}>
         <button className={`tb${fileOpen ? ' on' : ''}`} data-testid="file-menu" aria-haspopup="menu" aria-expanded={fileOpen} onClick={() => setFileOpen(!fileOpen)}>File ▾</button>
         {fileOpen && (
@@ -147,6 +147,7 @@ export function TopBar({ model, onProf }: { model: AppModel; onProf: () => void 
       <button className="search-box" data-testid="command-open" title="Find a command (Ctrl+K)" onClick={() => model.setCommandSearch(true)}>
         <span aria-hidden>⌕</span><span className="search-words">What do you want to do?</span><span className="search-short">Find</span><kbd>Ctrl+K</kbd>
       </button>
+      <button className="tb" data-testid="help-open" title="How to get around, and what the words mean" onClick={() => model.openDialog('help')}><span className="lb-always">Help</span></button>
       <button className="tb" data-testid="settings-open" title="Settings" onClick={() => model.openSettings(model.settingsTab)}>{ICONS.setup}<span className="lb-always">Settings</span></button>
       <button className="prof-toggle" data-testid="prof-toggle" aria-pressed={model.profOpen} title="Show or hide Prof" onClick={onProf}>
         Prof{count > 0 && <span className="count" title={`${count} things to review`}>{count}</span>}

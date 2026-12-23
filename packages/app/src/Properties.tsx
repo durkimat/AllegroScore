@@ -13,7 +13,7 @@ export function Properties({ model }: { model: AppModel }) {
     const sel = model.selection;
     return (
       <div className="properties" data-testid="properties">
-        <h4>{sel.fromMeasure === sel.toMeasure ? `Bar ${sel.fromMeasure + 1}` : `Bars ${sel.fromMeasure + 1}–${sel.toMeasure + 1}`}</h4>
+        <h3>{sel.fromMeasure === sel.toMeasure ? `Bar ${sel.fromMeasure + 1}` : `Bars ${sel.fromMeasure + 1}–${sel.toMeasure + 1}`}</h3>
         <p className="muted">Click a note to see its settings here.</p>
         <button className="btn small" data-testid="prop-bar" onClick={() => model.openDialog('bar')}>Time, key, tempo, repeats…</button>
         <button className="btn small" onClick={() => model.openDialog('transpose')}>Transpose…</button>
@@ -24,7 +24,7 @@ export function Properties({ model }: { model: AppModel }) {
   const isNote = e.pitches.length > 0;
   return (
     <div className="properties" data-testid="properties">
-      <h4>{isNote ? e.pitches.map((p) => pitchToString(writtenPitch(p, part))).join(' + ') : 'Rest'} <span className="muted">{part.name}, bar {at.measureIndex + 1}</span></h4>
+      <h3>{isNote ? e.pitches.map((p) => pitchToString(writtenPitch(p, part))).join(' + ') : 'Rest'} <span className="muted">{part.name}, bar {at.measureIndex + 1}</span></h3>
       <label>Length
         <select data-testid="prop-length" value={e.duration.base} onChange={(ev) => model.setEntryDuration(ev.target.value as DurationBase)}>
           {LENGTHS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}

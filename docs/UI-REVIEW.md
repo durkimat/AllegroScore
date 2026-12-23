@@ -12,7 +12,17 @@ Usability score (0 to 4 each): status 3, **plain language 1**, control 3, consis
 
 ## Progress
 
-Fixed the same day: 1, 2, 4, 5, 7, 11, and in 3 the missing-character fermata and the words spilling out of buttons. Still open: the rest of 3 (marks shown as abbreviations), 6, 8, 9, 10 and 12 to 15. In 4, there is still no glossary.
+**Fixed the same day:** 1 to 14. A second run of the same checks, over more screens (every dialog, each Settings tab, each panel tab, page view, File menu, tablet, 800 wide, dark), no longer reports low contrast, undersized text, covered controls or skipped headings.
+
+The second look also found and fixed: a Cancel button in dialogs that could not cancel anything (Mixer, Score setup, Help); a long ungrouped Bar settings dialog; an empty Passages tab that did not say what a passage is; and, caused by moving playback under the score, controls hidden behind the tool bar in a narrow window.
+
+**Left:**
+
+- 15, partly: text sizes and corner radii now come from a short set of variables, but most colours are still written out where they are used.
+- The detector still notes that body text and headings are close in size, one long line in Settings, and the cream background (kept, see below).
+- Not looked at: performance, a screen reader, a real touch device, the connected-Claude chat in use.
+
+The findings below describe the app as it was before these fixes.
 
 ## Findings
 
