@@ -185,7 +185,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           </>
         )}
 
-        {(chatting || model.chatLog.length > 0) && <ChatLog model={model} connected={chatting} />}
+        {model.profSource === 'claude' && (chatting || model.chatLog.length > 0) && <ChatLog model={model} connected={chatting} />}
 
         <div className="cards">
           {model.proposals.proposals.filter((p) => !model.chatLog.some((m) => m.kind === 'idea' && m.text === p.id)).map((p) => <ProposalCard key={p.id} model={model} p={p} />)}
@@ -207,7 +207,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           {model.lastUsage.thinkingTokens > 0 ? `, ${model.lastUsage.thinkingTokens.toLocaleString()} thinking` : ''}{model.lastUsage.requests > 1 ? `, ${model.lastUsage.requests} requests` : ''}) · this session {model.usage.totalTokens.toLocaleString()}
         </div>
       )}
-      {chatting && model.chatLog.length > 0 && (
+      {model.profSource === 'claude' && model.chatLog.length > 0 && (
         <div className="usage muted">
           <button className="btn-link" data-testid="chat-new" onClick={() => model.newChat()}>New conversation</button>
         </div>

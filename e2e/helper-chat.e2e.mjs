@@ -74,6 +74,19 @@ try {
   await page.getByTestId('chat-new').click();
   check('a new conversation clears the chat', (await page.getByTestId('chat-you').count()) === 0 && (await page.getByTestId('starters').count()) === 1);
 
+  await page.getByTestId('prof-input').fill('remember me');
+  await page.getByTestId('chat-send').click();
+  await page.getByTestId('chat-claude').filter({ hasText: 'You said: remember me' }).waitFor({ timeout: 10000 });
+  const said = await page.getByTestId('chat-you').count();
+  await page.reload();
+  await page.getByTestId('chat-claude').filter({ hasText: 'You said: remember me' }).waitFor({ timeout: 20000 });
+  check('the conversation is still there after reloading the page', (await page.getByTestId('chat-you').count()) === said);
+  await page.getByTestId('claude-pill').filter({ hasText: 'Claude connected' }).waitFor({ timeout: 20000 });
+  await page.getByTestId('prof-input').fill('and after');
+  await page.getByTestId('chat-send').click();
+  await page.getByTestId('chat-claude').filter({ hasText: 'You said: and after' }).waitFor({ timeout: 10000 });
+  check('and can be carried on', (await page.getByTestId('chat-you').count()) === said + 1);
+
   await page.getByTestId('prof-input').fill('be slow');
   await page.getByTestId('chat-send').click();
   await page.getByTestId('chat-busy').waitFor();

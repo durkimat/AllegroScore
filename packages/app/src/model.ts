@@ -1,4 +1,6 @@
 import { AssistantLink, DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, SOURCE_BAR_LIMIT, askProf, claudePrompt, gloriaDemoProvider, newLinkCode, prepareOption } from '@allegroscore/ai';
+import { packChat, unpackChat } from './chatStore';
+import type { ChatLine } from './chatStore';
 import type { Ambition, ChatEvent, DecisionInfo, HistoryTurn, LinkRequest, ProposeReply, Quality, SelectionInfo, SourceInfo } from '@allegroscore/ai';
 import { Player, DEFAULT_REVERB, addMetronome, renderAudio, encodeWav, SampleLibrary, SoundfontEngine, buildPlayback, exportMidi } from '@allegroscore/audio';
 import soundfontProcessorUrl from 'spessasynth_lib/dist/spessasynth_processor.min.js?url';
@@ -83,6 +85,7 @@ export interface WorkspaceTab {
   conversation: AppModel['conversation'];
 }
 
+const CHAT_KEY = 'allegroscore:chat';
 const AUTOSAVE_KEY = 'allegroscore:autosave';
 const AUTOSAVE_PREV_KEY = 'allegroscore:autosave:previous';
 const RULE_SETTINGS_KEY = 'allegroscore:rule-settings';
@@ -466,7 +469,12 @@ export class AppModel {
     }
   }
   /** Saves immediately (used before the page closes). */
+  /** Keeps the conversation with Claude in this browser. */
+  #saveChat(): void {
+    try { localStorage.setItem(CHAT_KEY, packChat({ log: this.chatLog, session: this.#chatSession })); } catch { /* no room or private mode: it lasts until the page goes */ }
+  }
   flushAutosave(): void {
+    this.#saveChat();
     if (this.#autosave && this.#autosaveTimer !== undefined) {
       clearTimeout(this.#autosaveTimer);
       this.#autosaveTimer = undefined;
@@ -773,18 +781,20 @@ export class AppModel {
 
   /* ---------- the chat with Claude inside the app, through the helper ---------- */
   /** The conversation as shown: what the composer typed, what Claude said and did, and anything that went wrong. */
-  /** 'idea' holds the id of an option Claude sent, so its card sits where it arrived. */
-  chatLog: { kind: 'you' | 'claude' | 'activity' | 'error' | 'idea' | 'note'; text: string }[] = [];
+  readonly #savedChat = unpackChat((() => { try { return localStorage.getItem(CHAT_KEY); } catch { return null; } })());
+  chatLog: ChatLine[] = this.#savedChat.log;
+  #chatSession = this.#savedChat.session;
   #chatStopped = false;
   chatBusy = false;
   #chatId = 0;
 
   /** Sends a message to Claude. False (and nothing changes) when there is no helper or the last answer is still coming. */
   sendChat(text: string): boolean {
-    if (this.chatBusy || !this.assistant.sendChat(++this.#chatId, text)) return false;
+    if (this.chatBusy || !this.assistant.sendChat(++this.#chatId, text, this.#chatSession)) return false;
     this.chatBusy = true;
     this.#chatStopped = false;
     this.chatLog = [...this.chatLog, { kind: 'you', text }];
+    this.#saveChat();
     this.#bump();
     return true;
   }
@@ -797,13 +807,20 @@ export class AppModel {
   newChat(): void {
     this.assistant.newChat();
     this.chatLog = [];
+    this.#chatSession = '';
     this.chatBusy = false;
     this.#chatId++; // anything still arriving belongs to the conversation just dropped
+    this.#saveChat();
     this.#bump();
   }
 
   #hearChat(id: number, event: ChatEvent): void {
     if (id !== this.#chatId) return;
+    if (event.kind === 'session') {
+      this.#chatSession = event.id;
+      this.#saveChat();
+      return;
+    }
     const last = this.chatLog.at(-1);
     if (event.kind === 'done') {
       this.chatBusy = false;
@@ -813,6 +830,7 @@ export class AppModel {
     else if (event.kind === 'activity') this.chatLog = [...this.chatLog, { kind: 'activity', text: event.text }];
     else if (last?.kind === 'claude') this.chatLog = [...this.chatLog.slice(0, -1), { kind: 'claude', text: last.text + event.text }];
     else this.chatLog = [...this.chatLog, { kind: 'claude', text: event.text.trimStart() }];
+    if (event.kind !== 'text') this.#saveChat(); // an answer still arriving is saved when it ends, or when the page goes
     this.#bump();
   }
 

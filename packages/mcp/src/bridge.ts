@@ -9,7 +9,8 @@ import type { ChatEvent, ClientMessage, LinkRequest, ServerMessage } from '@alle
 
 /** Talks to Claude for the linked app (the helper provides one; a tool server started by Claude itself has none). */
 export interface Chat {
-  send(text: string, emit: (event: ChatEvent) => void): void;
+  /** `session`: the conversation to carry on, empty for a new one, or left out to stay with the last. */
+  send(text: string, emit: (event: ChatEvent) => void, session?: string): void;
   stop(): void;
   reset(): void;
 }
@@ -196,7 +197,9 @@ export class Bridge {
     else if (m.t === 'chat_new') chat.reset();
     else if (m.t === 'chat' && typeof m.id === 'number' && typeof m.text === 'string' && m.text.trim()) {
       const id = m.id;
-      chat.send(m.text.slice(0, MAX_CHAT), (event) => send(socket, { t: 'chat_event', id, event }));
+      // it goes on Claude's command line, so nothing that could be read as an option gets through
+      const session = typeof m.session === 'string' && /^([A-Za-z0-9][\w-]{0,99})?$/.test(m.session) ? m.session : undefined;
+      chat.send(m.text.slice(0, MAX_CHAT), (event) => send(socket, { t: 'chat_event', id, event }), session);
     }
   }
 

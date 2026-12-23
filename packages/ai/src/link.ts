@@ -20,8 +20,11 @@ export type ClientMessage =
   | { t: 'hello'; code: string; app: string }
   /** Ask to be linked by the page's own address (no code): accepted at once if the server already trusts that address, otherwise held until the composer confirms in their assistant's chat. */
   | { t: 'pair'; app: string }
-  /** A message the composer typed in the app, for the helper to give to Claude; `id` ties the answer to it. */
-  | { t: 'chat'; id: number; text: string }
+  /**
+   * A message the composer typed in the app, for the helper to give to Claude; `id` ties the answer to it. `session` is the conversation it belongs to,
+   * as an earlier `session` event named it, or empty to start a new one.
+   */
+  | { t: 'chat'; id: number; text: string; session?: string }
   | { t: 'chat_stop' }
   /** Forget the conversation so far. */
   | { t: 'chat_new' }
@@ -29,7 +32,7 @@ export type ClientMessage =
   | { t: 'reply'; id: number; ok: false; error: string };
 
 /** What comes back while Claude works on a chat message: its words as they arrive, what it is doing, then `done` or `error`. */
-export type ChatEvent = { kind: 'text'; text: string } | { kind: 'activity'; text: string } | { kind: 'done' } | { kind: 'error'; message: string };
+export type ChatEvent = { kind: 'session'; id: string } | { kind: 'text'; text: string } | { kind: 'activity'; text: string } | { kind: 'done' } | { kind: 'error'; message: string };
 
 /**
  * `ready` answers a ping: whether this server is waiting for an app to pick up a code the composer's assistant was given. `chat` says that the server is the
@@ -299,8 +302,8 @@ export class AssistantLink {
   }
 
   /** Sends a message to Claude through the helper. False when there is no helper, or the last message is still being answered. */
-  sendChat(id: number, text: string): boolean {
-    if (!this.canChat || this.#asking !== undefined || !this.#post({ t: 'chat', id, text })) return false;
+  sendChat(id: number, text: string, session?: string): boolean {
+    if (!this.canChat || this.#asking !== undefined || !this.#post({ t: 'chat', id, text, ...(session === undefined ? {} : { session }) })) return false;
     this.#asking = id;
     return true;
   }

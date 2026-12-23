@@ -88,6 +88,19 @@ describe('the helper behind the chat in the app', () => {
     expect(calls().at(-1)!.args).not.toContain('--resume');
   });
 
+  it('carries on the conversation the app names, and takes nothing else for a name', async () => {
+    app.sendChat(30, 'from before the reload', 'kept-session-7');
+    await until(() => !!ended(30));
+    expect(calls().at(-1)!.args).toContain('kept-session-7');
+    expect(events.get(30)).toContainEqual({ kind: 'session', id: 'kept-session-7' });
+    app.sendChat(31, 'a new one', '');
+    await until(() => !!ended(31));
+    expect(calls().at(-1)!.args).not.toContain('--resume');
+    app.sendChat(32, 'sneaky', '--dangerously-skip-permissions');
+    await until(() => !!ended(32));
+    expect(calls().at(-1)!.args).not.toContain('--dangerously-skip-permissions');
+  });
+
   it('lets that Claude use AllegroScore tools on the score in the app', async () => {
     app.sendChat(5, 'give me an idea');
     await until(() => !!ended(5));

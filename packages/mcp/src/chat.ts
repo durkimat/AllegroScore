@@ -56,8 +56,9 @@ export class ClaudeChat implements Chat {
     ];
   }
 
-  send(text: string, emit: (event: ChatEvent) => void): void {
+  send(text: string, emit: (event: ChatEvent) => void, session?: string): void {
     if (this.#running) return emit({ kind: 'error', message: 'Claude is still answering your last message.' });
+    if (session !== undefined) this.#session = session || undefined;
     const env = { ...(this.o.env ?? process.env), CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' } as NodeJS.ProcessEnv;
     // an API key in the environment would be billed instead of the subscription; the other three belong to a Claude that started this helper
     for (const name of ['ANTHROPIC_API_KEY', 'CLAUDECODE', 'CLAUDE_CODE_ENTRYPOINT', 'CLAUDE_CODE_SESSION_ID']) delete env[name];
@@ -78,7 +79,10 @@ export class ClaudeChat implements Chat {
     const read = (line: string) => {
       let m: Line;
       try { m = JSON.parse(line) as Line; } catch { errors = `${errors}\n${line}`.slice(-2000); return; }
-      if (m.type === 'system' && m.subtype === 'init' && m.session_id) this.#session = m.session_id;
+      if (m.type === 'system' && m.subtype === 'init' && m.session_id) {
+        this.#session = m.session_id;
+        emit({ kind: 'session', id: m.session_id });
+      }
       else if (m.type === 'stream_event') {
         const e = m.event;
         if (e?.type === 'content_block_start' && e.content_block?.type === 'tool_use') {
@@ -105,7 +109,10 @@ export class ClaudeChat implements Chat {
       if (buffer.trim()) read(buffer);
       if (run.stopped) return finish({ kind: 'done' });
       // a conversation that cannot be carried on would fail every time after, so the next message starts afresh
-      if (!finished) this.#session = undefined;
+      if (!finished) {
+        this.#session = undefined;
+        emit({ kind: 'session', id: '' });
+      }
       finish({ kind: 'error', message: explain(errors.trim() || `it stopped with code ${code}`) });
     });
     child.stdin.on('error', (e) => { errors = `${errors}\n${e.message}`; });
