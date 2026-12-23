@@ -152,8 +152,18 @@ export class AssistantLink {
   #retries = 0;
   readonly #o: AssistantLinkOptions;
 
+  /** The site's socket, or undefined to look for a program on this computer. */
+  #site: string | undefined;
+
   constructor(options: AssistantLinkOptions) {
     this.#o = options;
+    this.#site = options.site;
+  }
+
+  /** Changes which of the two `watch` uses; any present link is ended. */
+  useSite(site: string | undefined): void {
+    this.disconnect();
+    this.#site = site;
   }
 
   connect(linkCode: string): void {
@@ -206,7 +216,7 @@ export class AssistantLink {
   watch(options: { intervalMs?: number } = {}): void {
     this.disconnect();
     if (!(this.#o.WebSocketImpl ?? globalThis.WebSocket)) return this.#set('failed', 'This browser cannot open the link.');
-    if (this.#o.site) return this.#openSite(this.#o.site);
+    if (this.#site) return this.#openSite(this.#site);
     const token = {};
     this.#waiting = token;
     this.#set('watching', 'Looking for a running Claude with the AllegroScore connector…');
@@ -396,7 +406,7 @@ export class AssistantLink {
       return;
     }
     if (m.t === 'pending' || m.t === 'welcome') this.#retries = 0;
-    if (m.t === 'pending' && this.#o.site) {
+    if (m.t === 'pending' && this.#site) {
       this.#set('pending', 'Claude is not connected yet. Add AllegroScore to Claude once (Settings, Assistant) and this turns green by itself.');
     } else if (m.t === 'pending') {
       this.#set('pending', `Found Claude. Tell it what you want to do with your score: it will ask you, once, to confirm that this app (${m.origin}) is yours.`);

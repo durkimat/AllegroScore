@@ -131,6 +131,8 @@ export type ProfTab = 'prof' | 'problems' | 'passages' | 'properties';
 
 export type ThemeChoice = 'light' | 'dark' | 'system';
 
+const COMPANION_KEY = 'allegroscore:companion';
+
 export class AppModel {
   doc!: ScoreDocument;
   proposals!: ProposalStore;
@@ -868,7 +870,13 @@ export class AppModel {
   /* ---------- the link to an assistant's tool server (docs/MCP.md): it reads the score and selection, and sends options that appear as A, B, C ---------- */
   /** True on the hosted website, where Claude is connected through the site and not through a program on this computer. */
   readonly hostedSite = typeof document !== 'undefined' && isHosted(document.cookie);
-  readonly assistant: AssistantLink = new AssistantLink({ appName: 'AllegroScore', ...(this.hostedSite ? { site: `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/link` } : {}), handler: (r) => this.#answerAssistant(r), onChat: (id, event) => this.#hearChat(id, event), onChange: () => { if (this.assistant.state === 'linked') { try { localStorage.setItem('allegroscore:claude-setup-done', '1'); } catch { /* the setup steps just show again */ } } this.#bump(); queueMicrotask(() => this.#keepWatching()); } });
+  /**
+   * On the hosted site: chat through the helper on this computer instead of the site. Only when the composer says they installed it, because looking for it makes
+   * browsers ask permission to reach this computer.
+   */
+  companion = ((): boolean => { try { return localStorage.getItem(COMPANION_KEY) === 'yes'; } catch { return false; } })();
+  readonly #siteLink = this.hostedSite ? `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/link` : undefined;
+  readonly assistant: AssistantLink = new AssistantLink({ appName: 'AllegroScore', ...(this.#siteLink && !this.companion ? { site: this.#siteLink } : {}), handler: (r) => this.#answerAssistant(r), onChat: (id, event) => this.#hearChat(id, event), onChange: () => { if (this.assistant.state === 'linked') { try { localStorage.setItem('allegroscore:claude-setup-done', '1'); } catch { /* the setup steps just show again */ } } this.#bump(); queueMicrotask(() => this.#keepWatching()); } });
   /** Options an assistant has sent, and what the composer did with each; a missing status means it is still waiting, or was replaced. */
   #assistantOptions: { id: string; title: string; sentAt: string; status?: 'accepted' | 'rejected' }[] = [];
 
@@ -951,6 +959,15 @@ export class AppModel {
   resumeClaude(): void {
     this.claudePaused = false;
     if (this.assistant.state === 'failed') this.assistant.disconnect();
+    this.#keepWatching();
+    this.#bump();
+  }
+
+  useCompanion(on: boolean): void {
+    this.companion = on;
+    try { localStorage.setItem(COMPANION_KEY, on ? 'yes' : 'no'); } catch { /* the choice just is not remembered */ }
+    this.assistant.useSite(on ? undefined : this.#siteLink);
+    this.claudePaused = false;
     this.#keepWatching();
     this.#bump();
   }

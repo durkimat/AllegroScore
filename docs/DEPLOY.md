@@ -53,7 +53,7 @@ This has been tried with a stand-in that does what Claude does, **not yet with C
 ## Not there yet
 
 - Your own domain name (get it before testers connect their AI: see [LAUNCH-PLAN.md](LAUNCH-PLAN.md)).
-- Chat inside AllegroScore on the hosted site: that needs the companion app (stage 4). Until then you type to Claude in Claude's own window. The home server's model routes are not available on the hosted site.
+- The companion **app** (stage 4). Chat inside AllegroScore already works on the hosted site with the helper program (**Settings → Assistant → Chat inside AllegroScore instead**), but installing it needs a terminal. The home server's model routes are not available on the hosted site.
 - Scores are kept in each browser, not per account: two people sharing a browser see the same score.
 
 ## For developers

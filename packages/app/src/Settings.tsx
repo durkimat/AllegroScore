@@ -36,7 +36,7 @@ function ClaudeStatus({ model }: { model: AppModel }) {
     off: { text: model.claudePaused ? 'Not looking for Claude (you stopped it).' : 'Not connected.', cls: 'idle' },
   }[a.state];
   // the hosted site has nothing on this computer to look for
-  if (model.hostedSite) {
+  if (model.hostedSite && !model.companion) {
     if (a.state === 'watching' || a.state === 'failed') status.text = a.message;
     if (a.state === 'pending') status.text = 'Not connected yet. Follow the three steps below once; this turns green by itself.';
   }
@@ -57,6 +57,21 @@ function HostedSetup({ model }: { model: AppModel }) {
   const address = `${location.origin}/mcp`;
   const linked = model.assistant.state === 'linked';
   const [copied, setCopied] = useState(false);
+  if (model.companion) {
+    return (
+      <div className="assistant" data-testid="assistant">
+        <p><b>Chat inside AllegroScore.</b> {model.assistant.canChat ? '✓ The helper is running: type to Claude in the Prof panel.' : 'This page is looking for the helper on this computer. If your browser asks to let this site reach your computer, press Allow.'}</p>
+        {!model.assistant.canChat && (
+          <ol className="steps">
+            <li>Install <a href="https://nodejs.org" target="_blank" rel="noreferrer">Node.js</a> and Claude Code, and sign in to Claude Code.</li>
+            <li><a href="/downloads/allegroscore-mcp.mjs" download data-testid="companion-download">Download the helper</a>.</li>
+            <li>In a terminal, run this once: <code data-testid="companion-command">{`node ~/Downloads/allegroscore-mcp.mjs autostart --allow ${location.origin}`}</code></li>
+          </ol>
+        )}
+        <p><button className="btn small" data-testid="companion-off" onClick={() => model.useCompanion(false)}>Go back to using Claude's own window</button></p>
+      </div>
+    );
+  }
   return (
     <div className="assistant" data-testid="assistant">
       <ol className="steps">
@@ -82,6 +97,11 @@ function HostedSetup({ model }: { model: AppModel }) {
           <li>Claude says it already has a connector with this address: it is added. Go to step 3.</li>
           <li>Free Claude accounts may have only one connector of their own.</li>
         </ul>
+      </details>
+      <details>
+        <summary>Chat inside AllegroScore instead (for the technically minded)</summary>
+        <p>A helper program on your computer lets you type to Claude in the Prof panel. Setting it up needs a terminal for now; an app you just double-click is planned.</p>
+        <p><button className="btn small" data-testid="companion-on" onClick={() => model.useCompanion(true)}>Set up chat in AllegroScore</button></p>
       </details>
       <p><button className="btn small" data-testid="claude-forget" onClick={() => void model.forgetClaude()}>Remove Claude's access</button></p>
     </div>

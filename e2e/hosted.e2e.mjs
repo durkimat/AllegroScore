@@ -52,6 +52,7 @@ const run = (...args) => {
 const bank = 'packages/app/dist/packs/musescore-general/MuseScore_General.sf3';
 let server;
 let browser;
+let helper;
 try {
   run('d1', 'migrations', 'apply', 'DB');
   const haveBank = existsSync(bank);
@@ -191,6 +192,22 @@ try {
   check('removing access shuts Claude out', after.status === 401, String(after.status));
   await friend.keyboard.press('Escape');
 
+  // ---- chat inside the editor: the real helper on this computer, with a stand-in for `claude`
+  if (existsSync('packages/mcp/dist/server.mjs')) {
+    helper = spawn(process.execPath, ['packages/mcp/dist/server.mjs', 'helper', '--allow', site], { env: { ...env, ALLEGROSCORE_CLAUDE: path.resolve('packages/mcp/test/fake-claude.mjs'), ALLEGROSCORE_WORKSPACE: state, ALLEGROSCORE_CONFIG_DIR: state }, stdio: 'ignore' });
+    await friend.evaluate(() => __model.openSettings('assistant'));
+    await friend.getByText('Chat inside AllegroScore instead').click();
+    await friend.getByTestId('companion-on').click();
+    await friend.waitForFunction(() => __model.assistant.canChat, null, { timeout: 20000 });
+    check('the hosted page can chat through the helper on this computer', /helper is running/.test(await friend.getByTestId('assistant').textContent()));
+    await friend.getByTestId('settings-close').click();
+    await friend.getByTestId('prof-input').fill('Hello Prof');
+    await friend.getByTestId('chat-send').click();
+    await friend.getByTestId('chat-claude').filter({ hasText: 'You said: Hello Prof' }).waitFor({ timeout: 20000 });
+    check('and gets an answer', true);
+    await friend.evaluate(() => __model.useCompanion(false));
+  }
+
   await friend.getByTestId('file-menu').click();
   await friend.getByTestId('account-signout').click();
   await friend.waitForURL('**/signin', { timeout: 10000 });
@@ -208,6 +225,7 @@ try {
 } catch (e) {
   check('the check ran to the end', false, String(e.stack ?? e));
 } finally {
+  helper?.kill();
   await browser?.close();
   // the whole group: wrangler starts the runtime as a child of its own
   if (server?.pid) try { process.kill(-server.pid); } catch { /* already gone */ }
