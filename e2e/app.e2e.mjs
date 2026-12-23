@@ -495,9 +495,11 @@ check('Stop stops and clears the highlighting', (await p.evaluate(() => __model.
 await menu('file-setup');
 await p.getByTestId('part-sound-Mel').selectOption('flute'); await waitIdle();
 check('choosing a sound changes the part and playback uses it', await p.evaluate(() => __model.doc.score.parts[0].sound === 'flute' && __audio.buildPlayback(__model.doc.score).notes.every((n) => n.sound === 'flute')));
-await p.getByTestId('part-mute-Mel').click(); await waitIdle();
+await p.getByTestId('dialog-ok').click();
+await p.evaluate(() => __model.openDialog('mixer'));
+await p.getByRole('button', { name: /^Mute / }).click(); await waitIdle();
 check('muting the only part leaves nothing to play, and says so', await p.evaluate(() => __model.audibleParts.length === 0));
-await p.getByTestId('part-mute-Mel').click();
+await p.getByRole('button', { name: /^Mute / }).click();
 await p.getByTestId('dialog-ok').click();
 await p.getByTestId('file-menu').click();
 const [midiDl] = await Promise.all([p.waitForEvent('download'), p.getByTestId('file-midi').click()]);
@@ -954,8 +956,8 @@ check('Stop ends the live loop', await lay.evaluate(() => __model.loopEdit === n
 check('and picking a note is heard again afterwards', await lay.evaluate((id) => { __model.selectEvent(id, true); return __model.lastAudition !== null; }, firstId));
 // ---- Select / Write mode, drag-select, several regions ----
 await lay.evaluate(() => { __model.selectEvent(null); __model.setTool('select'); });
-await lay.getByTestId('mode-write').click();
-check('Write mode switches to note entry', await lay.evaluate(() => __model.tool === 'note'));
+await lay.getByTestId('pal-note').click();
+check('the Notes tool switches to note entry', await lay.evaluate(() => __model.tool === 'note'));
 await lay.keyboard.press('Escape');
 check('Esc returns to Select mode', await lay.evaluate(() => __model.tool === 'select'));
 await lay.keyboard.press('n');

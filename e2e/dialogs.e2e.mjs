@@ -66,6 +66,21 @@ check('an idea card offers Hear and Accept above its details', await card.locato
 check('the long explanation and library note are folded away', !(await card.getByTestId('lib-A-melody.passing-tones').isVisible()));
 check('a technique is named in words, not by its id', (await card.getByTestId('tech-melody.passing-tones').textContent()) === 'Passing tones');
 
+// less on show: three suggestions with the rest behind More, one home for each setting, and every tool named
+const d = await open({ viewport: { width: 1280, height: 800 } });
+const shown = () => d.locator('.prof .actions button').allTextContents();
+check('three suggestions, then More', (await shown()).length === 4);
+await d.getByTestId('more-choices').click();
+check('More shows the others', (await shown()).includes('Check for problems'));
+await d.getByTestId('file-menu').click();
+check('appearance is set in Settings only', (await d.getByTestId('theme-dark').count()) === 0);
+await d.keyboard.press('Escape');
+for (const tab of ['notes', 'marks', 'edit']) {
+  await d.getByTestId(`pal-tab-${tab}`).click();
+  const unnamed = await d.locator('.palette button[data-testid^="pal-"]:not([role="tab"])').evaluateAll((els) => els.filter((el) => !el.querySelector('.t')?.getClientRects().length).map((el) => el.dataset.testid));
+  check(`every tool on the ${tab} tab shows its name`, unnamed.length === 0, unnamed.join(' '));
+}
+
 const first = await open({ viewport: { width: 1280, height: 800 }, firstRun: true });
 await first.waitForSelector('[data-testid="welcome"]');
 check('Welcome: the keyboard starts inside it', await first.evaluate(() => Boolean(document.activeElement?.closest('[data-testid="welcome"]'))));

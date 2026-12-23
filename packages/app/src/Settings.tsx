@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { DEFAULT_REVERB } from '@allegroscore/audio';
 import type { AppModel, SettingsTab } from './model';
 import { ChecksBody, SampleSettings } from './Dialogs';
 import { useDialog } from './useDialog';
@@ -137,8 +136,7 @@ function SoundSettings({ model }: { model: AppModel }) {
     <>
       <h3>Sound</h3>
       <SampleSettings model={model} />
-      <label>Room sound <input type="range" min={0} max={50} step={2} data-testid="settings-reverb" value={Math.round(model.reverb * 100)} onChange={(e) => model.setReverb(Number(e.target.value) / 100)} /> <span className="muted">{Math.round((model.reverb / DEFAULT_REVERB) * 100)}% of normal</span></label>
-      <label className="check"><input type="checkbox" checked={model.metronomeOn} onChange={(e) => model.setMetronome(e.target.checked)} /> Metronome while playing</label>
+      <p className="muted">Volume of each part, room sound, metronome and count-in are in the <button className="btn-link" data-testid="settings-mixer" onClick={() => model.openDialog('mixer')}>Mixer</button>.</p>
       <label className="check"><input type="checkbox" checked={model.countInOn} onChange={(e) => model.setCountIn(e.target.checked)} /> Count one bar in before playing</label>
       <p className="muted">Volume and left/right for each part are in the Mixer, and are saved with the score.</p>
     </>

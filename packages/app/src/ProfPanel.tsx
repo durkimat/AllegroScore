@@ -1,5 +1,5 @@
 import { Properties } from './Properties';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Children, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { selectionEvents } from '@allegroscore/core';
 import { CERTAINTY_LEVELS, INDEPENDENCE_REFERENCE, independenceNotes, styleAt, styleInfo } from '@allegroscore/core';
 import type { RuleReport } from '@allegroscore/core';
@@ -15,7 +15,9 @@ const partNames = (model: AppModel) => new Map(model.doc.score.parts.map((p) => 
 const firstSentence = (s: string) => /^.*?[.!?](?=\s|$)/s.exec(s)?.[0] ?? s;
 const MARK = { pass: '✓', info: 'ℹ', warning: '⚠', error: '✗' } as const;
 
-const ACTIONS = ['Rework this', 'Harmonise', 'Fill empty bars', 'Explain', 'Check for problems', 'Give me options'];
+/** Three to hand; the rest are behind "More". */
+const ACTIONS = ['Rework this', 'Harmonise', 'Explain', 'Fill empty bars', 'Check for problems', 'Give me options'];
+const STARTERS = ['Make this line flow more smoothly', 'Harmonise these bars', 'Explain what is happening here', 'Make the parts more independent', 'Give me a few different options'];
 
 export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () => void }) {
   const [text, setText] = useState('');
@@ -118,14 +120,14 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           </div>
         )}
         {model.profSource === 'model' ? (
-        <div className="actions">
-          {ACTIONS.map((a) => (
-            <button key={a} disabled={thinking || regions.length === 0} onClick={() => void model.ask(a)}>{a}</button>
-          ))}
+        <Choices>
           {model.gradeTask && (
             <button data-testid="simplify-for-grade" disabled={thinking || regions.length === 0} title="Asks Prof to make the parts that are harder than their grade easier" onClick={() => void model.ask(model.gradeTask!)}>Simplify for grade</button>
           )}
-        </div>
+          {ACTIONS.map((a) => (
+            <button key={a} disabled={thinking || regions.length === 0} onClick={() => void model.ask(a)}>{a}</button>
+          ))}
+        </Choices>
         ) : chatting ? (
           model.chatLog.length === 0 && <><div><b>Ask Prof about your music.</b><div className="muted">It can see the bars you have selected. Its ideas appear here to hear and accept.</div></div><Starters model={model} /></>
         ) : model.assistant.state === 'linked' ? (
@@ -430,11 +432,22 @@ function Suggestions({ model }: { model: AppModel }) {
 
 /** Ways to begin, sent at a press. */
 function Starters({ model }: { model: AppModel }) {
-  const asks = ['Make this line flow more smoothly', 'Harmonise these bars', 'Make the parts more independent', 'Explain what is happening here', 'Give me a few different options'];
   return (
-    <div className="actions" data-testid="starters">
-      {asks.map((w) => <button key={w} onClick={() => model.sendChat(w)}>{w}</button>)}
+    <Choices testid="starters">
       {model.gradeTask && <button onClick={() => model.sendChat(model.gradeTask!)}>Simplify for grade</button>}
+      {STARTERS.map((w) => <button key={w} onClick={() => model.sendChat(w)}>{w}</button>)}
+    </Choices>
+  );
+}
+
+/** A row of suggestions: the first three, and the others on request. */
+function Choices({ children, testid }: { children: React.ReactNode; testid?: string }) {
+  const [all, setAll] = useState(false);
+  const items = Children.toArray(children);
+  return (
+    <div className="actions" data-testid={testid}>
+      {all ? items : items.slice(0, 3)}
+      <button className="more-choices" data-testid="more-choices" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Fewer' : 'More…'}</button>
     </div>
   );
 }

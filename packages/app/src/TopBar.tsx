@@ -45,7 +45,7 @@ function EditPlayback({ model }: { model: AppModel }) {
         {ICONS.hear}<span className="lb lb-wide">Hear edits</span>
       </button>
       <button className="tb" data-testid="audition-settings" aria-haspopup="dialog" aria-expanded={open} title="Edit playback settings" onClick={() => setOpen(!open)}>
-        <span className="muted">{summary}</span> ▾
+        <span className="muted"><span className="for">for </span>{summary}</span> ▾
       </button>
       {open && (
         <div className="popover" role="dialog" aria-label="Edit playback" data-testid="audition-panel">
@@ -79,7 +79,7 @@ function EditPlayback({ model }: { model: AppModel }) {
   );
 }
 
-/** One row: the File menu, undo and redo, how the score is shown, the command search and Prof. Playback floats over the score (see `Transport`). */
+/** One row: the File menu, undo and redo, how the score is shown, the command search and Prof. Playback sits under the score (see `Transport`). */
 export function TopBar({ model, onProf }: { model: AppModel; onProf: () => void }) {
   const { doc } = model;
   const [fileOpen, setFileOpen] = useState(false);
@@ -118,14 +118,9 @@ export function TopBar({ model, onProf }: { model: AppModel; onProf: () => void 
             {item('file-audio', 'export', 'Audio (.wav)', () => void model.exportAudio(), 'The whole score as it sounds now, with your mixer settings')}
             {item('file-save-full-mxl', 'export', 'Full, compressed (.mxl)', () => model.exportFullMxl(), 'Keeps passages, style and the decision log', !model.exportPolicy.full)}
             <div className="menu-label">Score</div>
-            {item('file-pages', 'print', 'Page view', () => void model.openPageView())}
             {item('file-print', 'print', 'Print and parts…', () => model.openDialog('print'))}
             {item('file-setup', 'setup', 'Score setup…', () => model.openDialog('setup'), 'Title, parts, sounds, style')}
             {item('file-listening', 'listen', 'Listening test…', () => model.openDialog('listening'))}
-            <div className="menu-label">Appearance</div>
-            {([['light', 'Light'], ['dark', 'Dark'], ['system', 'Same as this computer']] as const).map(([v, label]) => (
-              <button key={v} role="menuitemradio" aria-checked={model.theme === v} data-testid={`theme-${v}`} onClick={() => model.setTheme(v)}><span aria-hidden className="tick">{model.theme === v ? '✓' : ''}</span><span>{label}</span></button>
-            ))}
           </div>
         )}
         <input ref={sourceInput} type="file" accept=".musicxml,.xml,.mxl,.mid,.midi" hidden data-testid="source-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFileAsSource(f); e.target.value = ''; }} />
@@ -150,31 +145,31 @@ export function TopBar({ model, onProf }: { model: AppModel; onProf: () => void 
       </div>
       <span className="spacer" />
       <button className="search-box" data-testid="command-open" title="Find a command (Ctrl+K)" onClick={() => model.setCommandSearch(true)}>
-        <span aria-hidden>⌕</span><span className="search-words">What do you want to do?</span><kbd>Ctrl+K</kbd>
+        <span aria-hidden>⌕</span><span className="search-words">What do you want to do?</span><span className="search-short">Find</span><kbd>Ctrl+K</kbd>
       </button>
-      <button className="tb" data-testid="settings-open" title="Settings" onClick={() => model.openSettings(model.settingsTab)}>{ICONS.setup}<span className="lb">Settings</span></button>
+      <button className="tb" data-testid="settings-open" title="Settings" onClick={() => model.openSettings(model.settingsTab)}>{ICONS.setup}<span className="lb-always">Settings</span></button>
       <button className="prof-toggle" data-testid="prof-toggle" aria-pressed={model.profOpen} title="Show or hide Prof" onClick={onProf}>
         Prof{count > 0 && <span className="count" title={`${count} things to review`}>{count}</span>}
       </button>
       <button className="tb" data-testid="topbar-toggle" aria-pressed={model.topbarCompact} title={model.topbarCompact ? 'Show the full top bar' : 'Collapse the top bar to give the score more room'} onClick={() => model.setTopbarCompact(!model.topbarCompact)}>
-        {model.topbarCompact ? ICONS.chevronDown : ICONS.chevronUp}
+        {model.topbarCompact ? ICONS.chevronDown : ICONS.chevronUp}<span className="lb-always">{model.topbarCompact ? 'Show bar' : 'Hide bar'}</span>
       </button>
     </header>
   );
 }
 
-/** Playback, floating at the bottom of the score where the eye is while listening. */
+/** Playback, in its own strip under the score: near where the eye is while listening, and never over the music. */
 export function Transport({ model }: { model: AppModel }) {
   return (
     <div className="transport" role="group" aria-label="Playback" data-testid="transport">
       <button className="btn small primary play" data-testid="play" title="Play from the selected bar (Space)" aria-label={model.player.state === 'playing' ? 'Pause' : 'Play'} onClick={() => model.togglePlay()}>{model.player.state === 'playing' ? '⏸' : '▶'}</button>
       <button className="btn small" data-testid="stop" title="Stop" aria-label="Stop" disabled={model.player.state === 'stopped'} onClick={() => model.stopPlayback()}>■</button>
-      <button className="btn small hide-phone" data-testid="play-selection" title="Play just the selected bars" onClick={() => void model.play('selection')}>▶ Sel</button>
-      <button className={`btn small ${model.player.loop ? 'primary' : ''}`} data-testid="loop" aria-pressed={model.player.loop} title="Loop the selected bars" aria-label="Loop" onClick={() => model.setLoop(!model.player.loop)}>↻</button>
+      <button className="btn small hide-phone" data-testid="play-selection" title="Play just the selected bars" onClick={() => void model.play('selection')}>▶ Selection</button>
+      <button className={`btn small ${model.player.loop ? 'primary' : ''}`} data-testid="loop" aria-pressed={model.player.loop} title="Loop the selected bars" onClick={() => model.setLoop(!model.player.loop)}>↻ Loop</button>
       <button className={`btn small${model.loopEdit ? ' primary' : ''}`} data-testid="loop-edit" aria-pressed={Boolean(model.loopEdit)} title="Live loop: play the selected bars round and round and hear your edits as the music comes round (no tone when you change a note)" onClick={() => void model.toggleLoopEdit()}>
-        ↻ Live{model.loopEdit ? ` · bar${model.loopEdit.toBar > model.loopEdit.fromBar ? 's' : ''} ${model.loopEdit.fromBar + 1}${model.loopEdit.toBar > model.loopEdit.fromBar ? `–${model.loopEdit.toBar + 1}` : ''}` : ''}
+        Live loop{model.loopEdit ? ` · bar${model.loopEdit.toBar > model.loopEdit.fromBar ? 's' : ''} ${model.loopEdit.fromBar + 1}${model.loopEdit.toBar > model.loopEdit.fromBar ? `–${model.loopEdit.toBar + 1}` : ''}` : ''}
       </button>
-      <button className={`btn small hide-phone${model.metronomeOn ? ' primary' : ''}`} data-testid="metronome" aria-pressed={model.metronomeOn} title="Metronome while playing (count-in is in the Mixer)" onClick={() => model.setMetronome(!model.metronomeOn)}>Click</button>
+      <button className={`btn small hide-phone${model.metronomeOn ? ' primary' : ''}`} data-testid="metronome" aria-pressed={model.metronomeOn} title="Metronome while playing (count-in is in the Mixer)" onClick={() => model.setMetronome(!model.metronomeOn)}>Metronome</button>
       <label className="speed hide-phone" title="Playback speed">
         <span className="muted">Speed</span>
         <select data-testid="tempo" aria-label="Playback speed" value={model.tempoScale} onChange={(e) => model.setTempoScale(Number(e.target.value))}>

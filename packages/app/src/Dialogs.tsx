@@ -383,7 +383,7 @@ function SetupDialog({ model }: { model: AppModel }) {
     <Modal title="Score setup" onClose={close} onOk={() => { if (title !== score.title) model.setTitle(title); if (composer !== (score.composer ?? '')) model.setComposer(composer); close(); }} okLabel="Done">
       <label>Title <input data-testid="setup-title" className="wide" value={title} onChange={(e) => setTitle(e.target.value)} /></label>
       <label>Composer <input data-testid="setup-composer" className="wide" placeholder="Printed under the title" value={composer} onChange={(e) => setComposer(e.target.value)} /></label>
-      <label>Style <select data-testid="setup-style" value={score.style ?? DEFAULT_STYLE} onChange={(e) => model.setStyle(e.target.value)}>{STYLES.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+      <div className="row"><span>Style: {STYLES.find((s) => s.id === (score.style ?? DEFAULT_STYLE))?.name}</span><button className="btn-link" data-testid="setup-checks" onClick={() => model.openSettings('checks')}>Change style and checks</button></div>
       <label title="Gives every part the same difficulty grade, then you can change single parts. 1 is the easiest.">All parts grade
         <select data-testid="setup-grade-all" value={score.parts.every((p) => p.grade === score.parts[0]!.grade) ? (score.parts[0]!.grade ?? '') : 'mixed'} onChange={(e) => e.target.value !== 'mixed' && model.setAllPartGrades(e.target.value === '' ? null : Number(e.target.value))}>
           {!score.parts.every((p) => p.grade === score.parts[0]!.grade) && <option value="mixed">Mixed</option>}
@@ -402,8 +402,6 @@ function SetupDialog({ model }: { model: AppModel }) {
               <option value="">No grade</option>
               {[1, 2, 3, 4, 5, 6, 7, 8].map((g) => <option key={g} value={g}>Grade {g}</option>)}
             </select>
-            <button className={`btn small ${model.muted.has(p.id) ? 'primary' : ''}`} data-testid={`part-mute-${p.id}`} aria-pressed={model.muted.has(p.id)} title="Mute" onClick={() => model.toggleMute(p.id)}>M</button>
-            <button className={`btn small ${model.soloed.has(p.id) ? 'primary' : ''}`} data-testid={`part-solo-${p.id}`} aria-pressed={model.soloed.has(p.id)} title="Solo" onClick={() => model.toggleSolo(p.id)}>S</button>
             <button className="btn small" data-testid={`part-remove-${p.id}`} disabled={score.parts.length === 1} onClick={() => model.removeInstrument(p.id)}>Remove</button>
           </div>
         ))}
