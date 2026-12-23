@@ -108,6 +108,18 @@ for (const width of [1280, 1440]) {
   check(`${width} wide: playback is one line`, Math.max(...tops) - Math.min(...tops) < 6);
 }
 
+// when things go wrong: a file that will not open says so and stays, and a score replaced by accident comes back
+const x = await open({ viewport: { width: 1280, height: 800 } });
+const before = await x.evaluate(() => __model.doc.score.title);
+await x.getByTestId('file-input').setInputFiles({ name: 'notes.xml', mimeType: 'text/xml', buffer: Buffer.from('just some words') });
+await x.getByTestId('open-failed').waitFor();
+check('a file that cannot be read is explained, and nothing changes', /Nothing has changed/.test(await x.getByTestId('open-failed').textContent()) && (await x.evaluate(() => __model.doc.score.title)) === before);
+await x.keyboard.press('Escape');
+await x.evaluate(() => __model.newScore('melody', { title: 'Replacement', bars: 2, time: { beats: 4, beatType: 4 }, key: { fifths: 0, mode: 'major' } }));
+await x.getByTestId('file-menu').click();
+await x.getByTestId('file-previous').click();
+check('the previous score can be brought back', (await x.evaluate(() => __model.doc.score.title)) === before);
+
 const first = await open({ viewport: { width: 1280, height: 800 }, firstRun: true });
 await first.waitForSelector('[data-testid="welcome"]');
 check('Welcome: the keyboard starts inside it', await first.evaluate(() => Boolean(document.activeElement?.closest('[data-testid="welcome"]'))));

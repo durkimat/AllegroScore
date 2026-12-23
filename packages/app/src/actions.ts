@@ -57,6 +57,7 @@ export const ACTIONS: readonly Action[] = [
   { id: 'chords', label: 'Chord symbols…', words: 'harmony', run: (m) => m.openDialog('chords') },
   { id: 'arrange', label: 'Arrange for other instruments or choir…', words: 'orchestrate', run: (m) => m.openDialog('arrange') },
   { id: 'help', label: 'Help and glossary', words: 'what does mean word term shortcuts keys how', run: (m) => m.openDialog('help') },
+  { id: 'previous-score', label: 'Bring back the previous score', words: 'restore recover lost backup', run: (m) => m.restorePreviousScore() },
   { id: 'select-all', label: 'Select everything', keys: 'Ctrl+A', run: (m) => m.selectAll() },
   { id: 'undo', label: 'Undo', keys: 'Ctrl+Z', run: (m) => m.undo() },
   { id: 'redo', label: 'Redo', keys: 'Ctrl+Y', run: (m) => m.redo() },

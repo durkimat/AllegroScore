@@ -139,7 +139,7 @@ export function App({ model }: { model: AppModel }) {
           <ProfPanel model={model} onClose={() => setSheetOpen(false)} />
         </div>
         <button className="btn primary fab" onClick={() => setSheetOpen(true)}>Ask Prof</button>
-        {model.notice && <div key={model.noticeSeq} className="toast" role="status" data-testid="notice">{model.notice}</div>}
+        {model.notice && <div key={model.noticeSeq} className="toast" role="status" data-testid="notice" style={{ animationDuration: `${Math.max(6, Math.round(model.notice.length / 12))}s` }}>{model.notice}</div>}
       </main>
       <div className="status">
         <span>{doc.undoLabel ? `Last: ${doc.undoLabel}` : 'No changes yet'}</span>

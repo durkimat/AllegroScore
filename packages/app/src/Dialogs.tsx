@@ -480,6 +480,18 @@ function MixerDialog({ model }: { model: AppModel }) {
   );
 }
 
+function OpenFailedDialog({ model }: { model: AppModel }) {
+  const close = () => model.openDialog(null);
+  const failure = model.openFailure;
+  return (
+    <Modal title={`Could not open ${failure?.file ?? 'the file'}`} onClose={close} onOk={close} okLabel="OK">
+      <p data-testid="open-failed">Nothing has changed. AllegroScore opens MusicXML files (.musicxml, .xml or .mxl) and MIDI files (.mid), and this one could not be read as either.</p>
+      <p>If it came from another notation program, export it from there as MusicXML and open that file.</p>
+      <p className="muted" data-testid="open-failed-reason">What the reader found: {failure?.detail}</p>
+    </Modal>
+  );
+}
+
 function ImportDialog({ model }: { model: AppModel }) {
   const r = model.importReport;
   const close = () => model.openDialog(null);
@@ -642,6 +654,7 @@ export function Dialogs({ model }: { model: AppModel }) {
   if (model.dialog === 'checks') return <ChecksDialog model={model} />;
   if (model.dialog === 'new') return <NewDialog model={model} />;
   if (model.dialog === 'setup') return <SetupDialog model={model} />;
+  if (model.dialog === 'open-failed') return <OpenFailedDialog model={model} />;
   if (model.dialog === 'import') return <ImportDialog model={model} />;
   if (model.dialog === 'chords') return <ChordsDialog model={model} />;
   if (model.dialog === 'transpose') return <TransposeDialog model={model} />;

@@ -5,7 +5,7 @@ import soundfontProcessorUrl from 'spessasynth_lib/dist/spessasynth_processor.mi
 import { LIBRARY, techniqueLevel } from '@allegroscore/techniques';
 import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
-  DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, gradeProblems, DEFAULT_STYLE, INTERVALS, MusicXmlImportError, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseScoreFile, isMidiFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
+  DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, gradeProblems, DEFAULT_STYLE, INTERVALS, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseScoreFile, isMidiFile, writeMusicXml, writeMxl, ScoreDocument, accidentalAlter, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, serializeNotation, styleAt,
   extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, setStem, setBeam, toggleGlissando, toggleCue, toggleOttava, octaveLineAt, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
@@ -26,7 +26,7 @@ export type Level = 'learn' | 'compose';
 export type AuditionScope = 'single' | 'selected' | 'all';
 export type Tool = 'select' | 'note' | 'rest' | 'lyrics';
 export type TupletChoice = 3 | 5 | 6;
-export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | 'chords' | 'mixer' | 'settings' | 'help' | null;
+export type DialogName = 'arrange' | 'arranged' | 'transpose' | 'bar' | 'text' | 'new' | 'setup' | 'import' | 'checks' | 'model' | 'print' | 'listening' | 'chords' | 'mixer' | 'settings' | 'help' | 'open-failed' | null;
 
 export const PAPER_MM = { A4: [210, 297], A3: [297, 420], Letter: [215.9, 279.4] } as const;
 export interface PrintSettings {
@@ -168,6 +168,8 @@ export class AppModel {
   playingBar: number | null = null;
   /** What could not be imported from the last opened file. */
   importReport: { file: string; warnings: ImportWarning[] } | null = null;
+  /** A file that could not be opened, and what the reader of it said. */
+  openFailure: { file: string; detail: string } | null = null;
   /** The MIDI file just opened, kept so it can be read again on a finer or coarser grid while the score is still as imported. */
   midiImport: { file: string; bytes: Uint8Array; grid: MidiGrid; score: Score; title: string } | null = null;
   #unsubscribe: (() => void)[] = [];
@@ -1374,7 +1376,34 @@ export class AppModel {
       if (warnings.length > 0) this.dialog = 'import';
       else this.#flash(`Opened ${file.name}.`);
     } catch (e) {
-      this.#flash(e instanceof MusicXmlImportError ? `Could not open ${file.name}: ${e.message}` : `Could not open ${file.name}: ${(e as Error).message}`);
+      this.#openFailed(file.name, e);
+    }
+    this.#bump();
+  }
+
+  /** Stays up until read: a message that fades is easy to miss, and this one says what to do. */
+  #openFailed(file: string, e: unknown): void {
+    this.openFailure = { file, detail: (e as Error).message };
+    this.dialog = 'open-failed';
+  }
+
+  /** The score that was open before the last New or Open, if this browser kept it. */
+  get hasPreviousScore(): boolean {
+    try { return this.#autosave && localStorage.getItem(AUTOSAVE_PREV_KEY) !== null; } catch { return false; }
+  }
+
+  /** Brings that score back; the one on screen takes its place as the previous one, so this can be undone by doing it again. */
+  restorePreviousScore(): void {
+    try {
+      const saved = localStorage.getItem(AUTOSAVE_PREV_KEY);
+      if (saved === null) return;
+      const { score } = parseMusicXml(saved, this.nextId);
+      this.#stashCurrent();
+      this.#attach(score);
+      this.#scheduleAutosave();
+      this.#flash(`Brought back ${score.title || 'the previous score'}.`);
+    } catch (e) {
+      this.#flash(`Could not bring back the previous score: ${(e as Error).message}`);
     }
     this.#bump();
   }
@@ -1415,7 +1444,7 @@ export class AppModel {
       if (warnings.length > 0) this.dialog = 'import';
       else this.#flash(`Opened ${file.name} as a locked source.`);
     } catch (e) {
-      this.#flash(`Could not open ${file.name}: ${(e as Error).message}`);
+      this.#openFailed(file.name, e);
     }
     this.#bump();
   }

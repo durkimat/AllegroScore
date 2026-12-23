@@ -348,7 +348,8 @@ await p.getByTestId('dialog-ok').click();
 // A broken file is refused with a reason and the current score stays
 await p.getByTestId('file-input').setInputFiles({ name: 'broken.xml', mimeType: 'application/xml', buffer: Buffer.from('<score-timewise/>') });
 await waitIdle();
-check('a file that cannot be opened gives a reason and keeps the current score', (await p.getByTestId('notice').textContent()).includes('Timewise') && (await p.evaluate(() => __model.doc.score.parts[0].id)) === 'P1');
+check('a file that cannot be opened gives a reason and keeps the current score', (await p.getByTestId('open-failed-reason').textContent()).includes('Timewise') && (await p.evaluate(() => __model.doc.score.parts[0].id)) === 'P1');
+await p.getByTestId('dialog-ok').click();
 
 // New score from a template, then autosave survives a reload
 await menu('file-new');

@@ -109,6 +109,7 @@ export function TopBar({ model, onProf }: { model: AppModel; onProf: () => void 
             {item('file-new', 'new', 'New…', () => model.openDialog('new'))}
             {item('file-open', 'open', 'Open…', () => fileInput.current?.click(), 'Open a MusicXML or MIDI file')}
             {item('file-open-source', 'source', 'Open as a source…', () => sourceInput.current?.click(), 'A locked score to arrange from, in a new tab')}
+            {model.hasPreviousScore && item('file-previous', 'undo', 'Bring back the previous score', () => model.restorePreviousScore(), 'The one that was open before the last New or Open')}
             {item('file-save', 'save', 'Save the project', () => model.saveProject(), 'Keeps passages, style and the decision log', !model.exportPolicy.full)}
             {item('file-arrange', 'arrange', 'Arrange…', () => model.openDialog('arrange'), 'Write these bars for other instruments, as a new score')}
             <div className="menu-label">Export (plain music, for sharing)</div>

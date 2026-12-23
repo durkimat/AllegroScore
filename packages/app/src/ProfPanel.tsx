@@ -157,7 +157,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
             </div>
           </>
         )}
-        {!thinking && error && <div className="bubble error">{error}</div>}
+        {!thinking && error && <div className="bubble error">{error}{/model/i.test(error) && <> <button className="btn small" data-testid="error-model-settings" onClick={() => model.openDialog('model')}>Model settings</button></>}</div>}
         {!thinking && !log && !error && model.profSource === 'model' && <div className="bubble">Select a passage or empty bars on the score, then choose what you would like help with.</div>}
 
         {!thinking && log && (
