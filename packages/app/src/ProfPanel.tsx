@@ -7,6 +7,7 @@ import { LIBRARY } from '@allegroscore/techniques';
 import type { AppModel } from './model';
 import { PassageSection } from './Passages';
 import { plain, plainLine } from './plain';
+import { Markdown } from './Markdown';
 
 const TECHNIQUE_BY_ID = new Map(LIBRARY.map((t) => [t.id, t]));
 
@@ -47,7 +48,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
     el.style.height = 'auto';
     el.style.height = `${Math.min(el.scrollHeight + 2, window.innerHeight * 0.4)}px`;
   }, [text]);
-  const { selection: sel, log, thinking, error, level } = model;
+  const { selection: sel, log, thinking, error } = model;
   const label = (r: typeof sel) => {
     const names = r.staves.map((st) => model.doc.score.parts.find((p) => p.id === st.part)!.name);
     const whole = r.staves.length === model.doc.score.parts.reduce((n, p) => n + p.staves.length, 0) && r.fromMeasure === 0 && r.toMeasure === model.doc.score.measures.length - 1;
@@ -183,49 +184,10 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
           </>
         )}
 
-        {chatting && <ChatLog model={model} />}
+        {(chatting || model.chatLog.length > 0) && <ChatLog model={model} connected={chatting} />}
 
         <div className="cards">
-          {model.proposals.proposals.map((p) => {
-            const on = model.proposals.isVisible(p.id);
-            const status = model.proposals.status(p.id);
-            return (
-              <div key={p.id} className={`card slot-${p.slot} ${on ? 'on' : ''}`} data-testid={`card-${p.id}`}>
-                <div className="top">
-                  <span className="dot" />
-                  <h3>{p.id}. {p.title}</h3>
-                </div>
-                {level === 'learn' && <p className="why">{firstSentence(p.explanation)}</p>}
-                <div className="row">
-                  <button className="btn small" data-testid={`hear-${p.id}`} onClick={() => void model.hearProposal(p.id)}>▶ Hear</button>
-                  <button className="btn small" onClick={() => model.proposals.showOnly(on ? null : p.id)}>{on ? 'Show original' : 'Show on score'}</button>
-                  <button className="btn small primary" disabled={status !== 'fresh'} onClick={() => model.accept(p.id)}>Accept</button>
-                  <span className="spacer" />
-                  {status !== 'fresh' && <span className="muted">{status}</span>}
-                  <button className="btn small" data-testid={`build-on-${p.id}`} title="Start your next question from this option" onClick={() => model.buildOn(p.id)}>Build on this</button>
-                  <button className="btn small" onClick={() => model.reject(p.id)}>Reject</button>
-                </div>
-                <CheckSummary model={model} id={p.id} checks={p.checks} />
-                {p.source === 'library' && <div className="muted lib-source" data-testid={`library-${p.id}`}>Built by the library's own engine, no AI model used</div>}
-                {p.source === 'assistant' && <div className="muted" data-testid={`assistant-${p.id}`}>Sent by your assistant{p.techniques.length === 0 ? ' (its own idea, not from the library)' : ''}</div>}
-                {p.techniques.length === 0 && p.source !== 'library' && p.source !== 'assistant' && <div className="muted own-idea" data-testid={`own-${p.id}`}>Prof's own idea, not from the library</div>}
-                {(p.techniques.length > 0 || (level === 'learn' && firstSentence(p.explanation) !== p.explanation)) && (
-                  <details className="more" data-testid={`more-${p.id}`}>
-                    <summary>About this idea</summary>
-                    {level === 'learn' && firstSentence(p.explanation) !== p.explanation && <p className="why-rest">{p.explanation.slice(firstSentence(p.explanation).length).trim()}</p>}
-                    {p.techniques.map((t) => {
-                      const entry = TECHNIQUE_BY_ID.get(t.id);
-                      return <span key={t.id} className="chip tech" data-testid={`tech-${t.id}`} title={`${entry?.name ?? t.id}${entry ? ` (${entry.status}: ${entry.status === 'draft' ? 'not yet reviewed by a music theorist' : 'reviewed'})` : ''}. ${t.applied}`}>{entry?.name ?? t.id}</span>;
-                    })}
-                    {level === 'learn' && p.techniques.map((t) => {
-                      const entry = TECHNIQUE_BY_ID.get(t.id);
-                      return entry ? <div key={t.id} className="muted lib-note" data-testid={`lib-${p.id}-${t.id}`}>From the library: <b>{entry.name}</b> ({entry.status === 'draft' ? 'draft, not yet reviewed' : entry.status}). {entry.summary}{entry.effect ? <> <i>Effect ({entry.effect.basis === 'draft' || entry.effect.basis === 'practice' ? 'not yet backed by listener evidence' : entry.effect.basis}):</i> {entry.effect.emotions.map((m) => m.emotion).join(', ')}. {entry.effect.reason}</> : null}</div> : null;
-                    })}
-                  </details>
-                )}
-              </div>
-            );
-          })}
+          {model.proposals.proposals.filter((p) => !model.chatLog.some((m) => m.kind === 'idea' && m.text === p.id)).map((p) => <ProposalCard key={p.id} model={model} p={p} />)}
         </div>
         {model.proposals.proposals.length > 0 && (
           <input className="reason" data-testid="decision-reason" value={model.pendingReason} aria-label="Why you chose" placeholder="Why you accept or reject (optional)…" title="Kept with your choice in the passage log" onChange={(e) => { model.pendingReason = e.target.value; model.touch(); }} />
@@ -453,26 +415,89 @@ function Choices({ children, testid }: { children: React.ReactNode; testid?: str
   );
 }
 
-/** Claude's words as plain text with its **bold** shown; anything else it writes is shown as written. */
-const bold = (text: string) => text.split(/\*\*([^*\n]+)\*\*/).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
 
-function ChatLog({ model }: { model: AppModel }) {
+function ChatLog({ model, connected }: { model: AppModel; connected: boolean }) {
   const end = useRef<HTMLDivElement>(null);
+  const log = useRef<HTMLDivElement>(null);
+  const following = useRef(true);
   const last = model.chatLog.at(-1);
-  // follow the answer as it arrives; once it is finished, bring any idea it sent into view
+  const asked = model.chatLog.map((m) => m.kind).lastIndexOf('you');
+  // follow the answer as it arrives, unless the reader has scrolled back to something earlier
   useEffect(() => {
-    const card = model.chatBusy ? null : end.current?.closest('.prof-body')?.querySelector('.card:last-child');
-    (card ?? end.current)?.scrollIntoView({ block: 'nearest' });
+    const body = log.current?.closest('.prof-body');
+    if (!body) return;
+    const onScroll = () => { following.current = body.scrollHeight - body.scrollTop - body.clientHeight < 80; };
+    body.addEventListener('scroll', onScroll);
+    return () => body.removeEventListener('scroll', onScroll);
+  }, []);
+  useEffect(() => { following.current = true; }, [asked]);
+  useEffect(() => {
+    if (!following.current) return;
+    end.current?.scrollIntoView({ block: 'nearest' });
+    // once it has answered, the first idea of that answer is the thing to see
+    if (!model.chatBusy) log.current?.querySelector(`[data-after="${asked}"]`)?.scrollIntoView({ block: 'nearest' });
   }, [model.chatLog.length, last?.text, model.chatBusy]);
+  const question = model.chatLog[asked]?.text;
   return (
-    <div className="chat" data-testid="chat-log" aria-live="polite">
-      {model.chatLog.map((m, i) => (m.kind === 'activity'
+    <div className="chat" data-testid="chat-log" aria-live="polite" ref={log}>
+      {model.chatLog.map((m, i) => {
         // only what it is doing now: a finished answer keeps no list of steps
-        ? model.chatBusy && i === model.chatLog.length - 1 && <div key={i} className="muted chat-activity" data-testid="chat-activity">{m.text}…</div>
-        : <div key={i} className={`bubble chat-text${m.kind === 'you' ? ' me' : m.kind === 'error' ? ' error' : ''}`} data-testid={`chat-${m.kind}`}>{m.kind === 'claude' ? bold(m.text) : m.text}</div>))}
+        if (m.kind === 'activity') return model.chatBusy && i === model.chatLog.length - 1 && <div key={i} className="muted chat-activity" data-testid="chat-activity">{m.text}…</div>;
+        if (m.kind === 'idea') {
+          const p = model.proposals.proposals.find((x) => x.id === m.text);
+          return p && <div key={`idea-${m.text}`} data-after={i > asked ? asked : undefined}><ProposalCard model={model} p={p} /></div>;
+        }
+        if (m.kind === 'note') return <div key={i} className="muted" data-testid="chat-note">{m.text}</div>;
+        return <div key={i} className={`bubble chat-text${m.kind === 'you' ? ' me' : m.kind === 'error' ? ' error' : ' reply'}`} data-testid={`chat-${m.kind}`}>{m.kind === 'claude' ? <Markdown text={m.text} /> : m.text}</div>;
+      })}
+      {connected && !model.chatBusy && last?.kind === 'error' && question && <button className="btn small" data-testid="chat-retry" onClick={() => model.sendChat(question)}>Try again</button>}
+      {!connected && <div className="muted" data-testid="chat-off">The chat is off because the helper is no longer connected. It will carry on when the helper is running again.</div>}
       {model.chatBusy && <div className={last?.kind === 'activity' ? 'sr-busy' : 'muted'} data-testid="chat-busy">Prof is working…</div>}
       <div ref={end} />
     </div>
+  );
+}
+
+/** One idea: hear it, see it on the score, accept or reject it. */
+function ProposalCard({ model, p }: { model: AppModel; p: AppModel['proposals']['proposals'][number] }) {
+  const level = model.level;
+  const on = model.proposals.isVisible(p.id);
+  const status = model.proposals.status(p.id);
+  return (
+              <div className={`card slot-${p.slot} ${on ? 'on' : ''}`} data-testid={`card-${p.id}`}>
+                <div className="top">
+                  <span className="dot" />
+                  <h3>{p.id}. {p.title}</h3>
+                </div>
+                {level === 'learn' && p.explanation && <p className="why">{firstSentence(p.explanation)}</p>}
+                <div className="row">
+                  <button className="btn small" data-testid={`hear-${p.id}`} onClick={() => void model.hearProposal(p.id)}>▶ Hear</button>
+                  <button className="btn small" onClick={() => model.proposals.showOnly(on ? null : p.id)}>{on ? 'Show original' : 'Show on score'}</button>
+                  <button className="btn small primary" disabled={status !== 'fresh'} onClick={() => model.accept(p.id)}>Accept</button>
+                  <span className="spacer" />
+                  {status !== 'fresh' && <span className="muted">{status}</span>}
+                  <button className="btn small" data-testid={`build-on-${p.id}`} title="Start your next question from this option" onClick={() => model.buildOn(p.id)}>Build on this</button>
+                  <button className="btn small" onClick={() => model.reject(p.id)}>Reject</button>
+                </div>
+                <CheckSummary model={model} id={p.id} checks={p.checks} />
+                {p.source === 'library' && <div className="muted lib-source" data-testid={`library-${p.id}`}>Built by the library's own engine, no AI model used</div>}
+                {p.source === 'assistant' && <div className="muted" data-testid={`assistant-${p.id}`}>{model.chatLog.some((m) => m.kind === 'idea' && m.text === p.id) ? 'From your Claude' : 'Sent by your assistant'}{p.techniques.length === 0 ? ' (its own idea, not from the library)' : ''}</div>}
+                {p.techniques.length === 0 && p.source !== 'library' && p.source !== 'assistant' && <div className="muted own-idea" data-testid={`own-${p.id}`}>Prof's own idea, not from the library</div>}
+                {(p.techniques.length > 0 || (level === 'learn' && firstSentence(p.explanation) !== p.explanation)) && (
+                  <details className="more" data-testid={`more-${p.id}`}>
+                    <summary>About this idea</summary>
+                    {level === 'learn' && firstSentence(p.explanation) !== p.explanation && <p className="why-rest">{p.explanation.slice(firstSentence(p.explanation).length).trim()}</p>}
+                    {p.techniques.map((t) => {
+                      const entry = TECHNIQUE_BY_ID.get(t.id);
+                      return <span key={t.id} className="chip tech" data-testid={`tech-${t.id}`} title={`${entry?.name ?? t.id}${entry ? ` (${entry.status}: ${entry.status === 'draft' ? 'not yet reviewed by a music theorist' : 'reviewed'})` : ''}. ${t.applied}`}>{entry?.name ?? t.id}</span>;
+                    })}
+                    {level === 'learn' && p.techniques.map((t) => {
+                      const entry = TECHNIQUE_BY_ID.get(t.id);
+                      return entry ? <div key={t.id} className="muted lib-note" data-testid={`lib-${p.id}-${t.id}`}>From the library: <b>{entry.name}</b> ({entry.status === 'draft' ? 'draft, not yet reviewed' : entry.status}). {entry.summary}{entry.effect ? <> <i>Effect ({entry.effect.basis === 'draft' || entry.effect.basis === 'practice' ? 'not yet backed by listener evidence' : entry.effect.basis}):</i> {entry.effect.emotions.map((m) => m.emotion).join(', ')}. {entry.effect.reason}</> : null}</div> : null;
+                    })}
+                  </details>
+                )}
+              </div>
   );
 }
 

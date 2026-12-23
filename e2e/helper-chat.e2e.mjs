@@ -51,11 +51,26 @@ try {
   check('and the card is in view', await page.getByTestId('hear-A').isVisible() && await page.getByTestId('card-A').evaluate((el) => { const r = el.getBoundingClientRect(); const body = el.closest('.prof-body').getBoundingClientRect(); return r.top < body.bottom - 40 && r.bottom > body.top + 40; }));
   await page.getByTestId('card-A').getByRole('button', { name: 'Accept' }).click();
 
+  const inView = (loc) => loc.evaluate((el) => { const r = el.getBoundingClientRect(); const body = el.closest('.prof-body').getBoundingClientRect(); return r.top < body.bottom - 10 && r.bottom > body.top + 10; });
+  const say = async (words) => { await page.getByTestId('prof-input').fill(words); await page.getByTestId('prof-input').press('Enter'); await page.getByTestId('chat-busy').waitFor({ state: 'detached', timeout: 30000 }).catch(() => {}); await page.waitForTimeout(300); };
+  check('accepting leaves a line where the card was', (await page.getByTestId('chat-note').textContent()) === 'You accepted “Alto walks”.');
+  await say('another idea please');
+  await say('long please');
+  const reply = page.getByTestId('chat-claude').last();
+  check('a Markdown reply is drawn as headings, lists and emphasis, not as symbols', (await reply.locator('li').count()) === 5 && (await reply.locator('i').count()) === 1 && !/##|\*\*/.test(await reply.textContent()));
+  check('the idea stays where it arrived, above what was said later', await page.evaluate(() => Boolean(document.querySelector('[data-testid^="card-"]').compareDocumentPosition([...document.querySelectorAll('[data-testid="chat-claude"]')].at(-1)) & Node.DOCUMENT_POSITION_FOLLOWING)));
+  await say('please fail');
+  check('a failure is in view after ideas, with a way to try again', (await inView(page.getByTestId('chat-error'))) && (await page.getByTestId('chat-retry').isVisible()));
+  await page.getByTestId('chat-retry').click();
+  await page.getByTestId('chat-error').nth(1).waitFor({ timeout: 20000 });
+  check('trying again sends the same words', (await page.getByTestId('chat-you').last().textContent()) === 'please fail');
+
   await page.getByTestId('prof-input').fill('be slow');
   await page.getByTestId('chat-send').click();
   await page.getByTestId('chat-stop').click();
   await page.getByTestId('chat-send').waitFor({ timeout: 20000 });
   check('a long answer can be stopped', (await page.getByTestId('chat-busy').count()) === 0);
+  check('and says it was stopped', (await page.getByTestId('chat-note').last().textContent()) === 'Stopped.');
   await page.getByTestId('chat-new').click();
   check('a new conversation clears the chat', (await page.getByTestId('chat-you').count()) === 0 && (await page.getByTestId('starters').count()) === 1);
 
@@ -64,6 +79,8 @@ try {
   await page.getByTestId('chat-busy').waitFor();
   helper.kill('SIGTERM');
   await page.getByTestId('connect-card').waitFor({ timeout: 20000 });
+  await page.getByTestId('chat-off').waitFor({ timeout: 10000 });
+  check('and the conversation is still there, saying why the chat is off', (await page.getByTestId('chat-you').count()) > 0 && (await page.getByTestId('chat-error').count()) > 0);
   check('if the helper stops, the panel says it is not connected', /Not connected/.test(await page.getByTestId('claude-pill').textContent()));
   check('no page errors', errors.length === 0, errors.join(' | '));
 } finally {

@@ -771,7 +771,9 @@ export class AppModel {
 
   /* ---------- the chat with Claude inside the app, through the helper ---------- */
   /** The conversation as shown: what the composer typed, what Claude said and did, and anything that went wrong. */
-  chatLog: { kind: 'you' | 'claude' | 'activity' | 'error'; text: string }[] = [];
+  /** 'idea' holds the id of an option Claude sent, so its card sits where it arrived. */
+  chatLog: { kind: 'you' | 'claude' | 'activity' | 'error' | 'idea' | 'note'; text: string }[] = [];
+  #chatStopped = false;
   chatBusy = false;
   #chatId = 0;
 
@@ -779,12 +781,14 @@ export class AppModel {
   sendChat(text: string): boolean {
     if (this.chatBusy || !this.assistant.sendChat(++this.#chatId, text)) return false;
     this.chatBusy = true;
+    this.#chatStopped = false;
     this.chatLog = [...this.chatLog, { kind: 'you', text }];
     this.#bump();
     return true;
   }
 
   stopChat(): void {
+    this.#chatStopped = true;
     this.assistant.stopChat();
   }
 
@@ -799,7 +803,10 @@ export class AppModel {
   #hearChat(id: number, event: ChatEvent): void {
     if (id !== this.#chatId) return;
     const last = this.chatLog.at(-1);
-    if (event.kind === 'done') this.chatBusy = false;
+    if (event.kind === 'done') {
+      this.chatBusy = false;
+      if (this.#chatStopped) this.chatLog = [...this.chatLog, { kind: 'note', text: 'Stopped.' }];
+    }
     else if (event.kind === 'error') { this.chatBusy = false; this.chatLog = [...this.chatLog, { kind: 'error', text: event.message }]; }
     else if (event.kind === 'activity') this.chatLog = [...this.chatLog, { kind: 'activity', text: event.text }];
     else if (last?.kind === 'claude') this.chatLog = [...this.chatLog.slice(0, -1), { kind: 'claude', text: last.text + event.text }];
@@ -962,7 +969,8 @@ export class AppModel {
     this.#assistantOptions.push({ id, title, sentAt: new Date().toISOString() });
     if (this.#assistantOptions.length > 200) this.#assistantOptions.splice(0, this.#assistantOptions.length - 200);
     this.proposals.showOnly(id);
-    this.#flash(`Your assistant sent option ${id}: ${title}.`);
+    if (this.chatBusy) this.chatLog = [...this.chatLog, { kind: 'idea', text: id }];
+    this.#flash(this.chatBusy ? `Prof sent an idea: ${title}.` : `Your assistant sent option ${id}: ${title}.`);
     this.#bump();
     return { optionId: id, errors: prepared.added.filter((p) => p.severity === 'error').length, warnings: prepared.added.filter((p) => p.severity === 'warning').length, lines: prepared.added.map((p) => `${p.severity}: ${p.message}`), ...(prepared.note ? { note: prepared.note } : {}) };
   }
@@ -2514,6 +2522,7 @@ export class AppModel {
     this.#abort = new AbortController();
     const signal = this.#abort.signal;
     this.proposals.clear();
+    this.chatLog = this.chatLog.filter((m) => m.kind !== 'idea'); // their ids will be used again
     this.#bump();
     const before = { requests: this.usage.requests, promptTokens: this.usage.promptTokens, completionTokens: this.usage.completionTokens, thinkingTokens: this.usage.thinkingTokens };
     try {
@@ -2644,13 +2653,23 @@ export class AppModel {
       this.error = null;
       this.#decide(id, 'accepted');
       if (p) this.#recordProposal('accepted', p, before, others);
+      this.#chatSettled(id, `You accepted “${p?.title ?? id}”.`);
       // Options made against the old score are stale now; keep only those that still apply cleanly.
-      for (const q of [...this.proposals.proposals]) if (this.proposals.status(q.id) !== 'fresh') this.proposals.reject(q.id);
+      for (const q of [...this.proposals.proposals]) {
+        if (this.proposals.status(q.id) === 'fresh') continue;
+        this.proposals.reject(q.id);
+        this.#chatSettled(q.id, `“${q.title}” no longer fits the music after that change.`);
+      }
     } catch (e) {
       this.error = (e as Error).message;
     }
     this.#bump();
   }
+  /** An idea that came in the chat leaves a line where its card was, so the conversation still reads. */
+  #chatSettled(id: string, text: string): void {
+    this.chatLog = this.chatLog.map((m) => (m.kind === 'idea' && m.text === id ? { kind: 'note', text } : m));
+  }
+
   reject(id: string): void {
     const p = this.proposals.proposals.find((x) => x.id === id);
     if (p && this.proposals.status(id) === 'fresh') {
@@ -2659,6 +2678,7 @@ export class AppModel {
     }
     if (p?.source === 'assistant') this.#settleAssistant(id, 'rejected');
     this.proposals.reject(id);
+    this.#chatSettled(id, `You rejected “${p?.title ?? id}”.`);
     this.#decide(id, 'rejected');
     this.#bump();
   }
