@@ -151,6 +151,13 @@ check('Tab leaves a button reached from the keyboard', (await focused()) !== 'fi
 await k.getByTestId('pal-tab-notes').click(); await k.keyboard.press('ArrowRight');
 check('after clicking a tab, the arrows still move about the score', (await k.evaluate(() => __model.selectedEventId)) !== note && (await focused()) === 'pal-tab-notes', await focused());
 
+// a long score stays quick because selecting does not draw it again
+await k.evaluate(() => { window.__drawn = document.querySelector('.sheet svg'); __model.selectEvent(null); });
+await k.evaluate((id) => __model.selectEvent(id), note);
+check('selecting a note marks it without drawing the score again', await k.evaluate((id) => window.__drawn.isConnected && document.getElementById(id).classList.contains('ev-selected'), note));
+await k.evaluate(() => __model.selectEvent(null));
+check('and takes the mark off again', (await k.locator('.sheet .ev-selected').count()) === 0);
+
 const first = await open({ viewport: { width: 1280, height: 800 }, firstRun: true });
 await first.waitForSelector('[data-testid="welcome"]');
 check('Welcome: the keyboard starts inside it', await first.evaluate(() => Boolean(document.activeElement?.closest('[data-testid="welcome"]'))));

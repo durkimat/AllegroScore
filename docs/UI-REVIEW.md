@@ -20,7 +20,21 @@ The second look also found and fixed: a Cancel button in dialogs that could not 
 
 - 15, partly: text sizes and corner radii now come from a short set of variables, but most colours are still written out where they are used.
 - The detector still notes that body text and headings are close in size, one long line in Settings, and the cream background (kept, see below).
-- Not looked at: performance, a screen reader, a real touch device, the connected-Claude chat in use.
+- Not looked at: a real screen reader, a real touch device, Print, Arrange.
+
+**Third pass (same day):** the connected-Claude chat in use (driven with a stand-in), failure messages, menus and pop-ups, keyboard use, spoken names (no unnamed control left in Chromium's accessibility tree on the screens checked) and speed.
+
+Speed on a made-up score of 300 bars for choir and piano (7,200 notes), headless Chromium without a graphics card, before → after:
+
+| Action | Before | After |
+|---|---|---|
+| Select a note | 0.47 s | 0.06 s |
+| Arrow to the next note | 0.51 s | 0.17 s |
+| Type a note, until redrawn | 4.4 to 5.9 s | 1.5 s |
+| Undo | 1.8 to 3.6 s | 0.6 s |
+| Open the Problems tab | 6.5 to 10 s | 0.2 s |
+
+At 64 bars typing a note takes 0.35 s. Still slow on the long score: typing redraws the whole score (only drawing changed lines would fix it; see PLAN.md, rule 8), and moving the mouse in the note tool can lag about 0.1 s per new position.
 
 The findings below describe the app as it was before these fixes.
 
