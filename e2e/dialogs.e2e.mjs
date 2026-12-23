@@ -1,0 +1,64 @@
+// Dialogs work from the keyboard, Score setup shows every part in full, and nothing spills out of the palette.
+import { chromium } from './browser.mjs';
+const url = process.env.APP_URL ?? 'http://localhost:4173/';
+const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };
+const b = await chromium.launch();
+const errs = [];
+const open = async (options) => {
+  const p = await (await b.newContext(options)).newPage();
+  p.on('pageerror', (e) => errs.push('pageerror: ' + e));
+  p.on('console', (m) => m.type() === 'error' && !/ERR_CONNECTION_REFUSED/.test(m.text()) && errs.push('console: ' + m.text()));
+  await p.goto(url);
+  await p.waitForSelector('.sheet svg', { timeout: 30000 });
+  return p;
+};
+const p = await open({ viewport: { width: 1280, height: 800 } });
+const inside = () => p.evaluate(() => Boolean(document.activeElement?.closest('[aria-modal="true"]')));
+const tabsStay = async (key) => {
+  for (let i = 0; i < 45; i++) { await p.keyboard.press(key); if (!(await inside())) return false; }
+  return true;
+};
+
+for (const [what, show] of [['Settings', () => __model.openSettings('assistant')], ['Score setup', () => __model.openDialog('setup')]]) {
+  await p.locator('[data-testid="undo"]').evaluate((el) => { el.disabled = false; el.focus(); });
+  await p.evaluate(show);
+  await p.waitForSelector('[aria-modal="true"]');
+  check(`${what}: the keyboard moves into it`, await inside());
+  check(`${what}: Tab stays inside`, await tabsStay('Tab'));
+  check(`${what}: Shift+Tab stays inside`, await tabsStay('Shift+Tab'));
+  await p.keyboard.press('Escape');
+  check(`${what}: Escape closes it`, (await p.locator('[aria-modal="true"]').count()) === 0);
+  check(`${what}: focus goes back where it was`, (await p.evaluate(() => document.activeElement?.getAttribute('data-testid'))) === 'undo');
+}
+
+await p.evaluate(() => { __model.newScore('melody', { title: 'Nine', bars: 2, time: { beats: 4, beatType: 4 }, key: { fifths: 0, mode: 'major' } }); for (const k of ['soprano', 'soprano', 'alto', 'alto', 'tenor', 'tenor', 'bass', 'bass']) __model.addInstrument(k); });
+const tool = await p.evaluate(() => __model.tool);
+await p.evaluate(() => __model.openDialog('setup'));
+await p.waitForSelector('.setup-parts');
+const rows = await p.locator('.setup-parts .row').evaluateAll((els) => els.map((row) => {
+  const name = row.querySelector('input');
+  const tops = [...row.children].map((c) => c.getBoundingClientRect().top + c.getBoundingClientRect().height / 2);
+  return { oneLine: Math.max(...tops) - Math.min(...tops) < 4, readable: name.scrollWidth <= name.clientWidth + 1 && name.clientWidth >= 120 };
+}));
+check('Score setup: every part is on one line with its name in full', rows.length === 9 && rows.every((r) => r.oneLine && r.readable), JSON.stringify(rows));
+await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/dialogs-setup.png' });
+await p.locator('.setup-parts button').first().focus();
+await p.keyboard.press('n');
+check('keys do not reach the score while a dialog is open', (await p.evaluate(() => __model.tool)) === tool);
+await p.keyboard.press('Escape');
+
+await p.getByTestId('pal-tab-marks').click();
+const spill = await p.locator('.palette button').evaluateAll((els) => els.filter((el) => el.getClientRects().length && el.scrollWidth > el.clientWidth + 1).map((el) => el.dataset.testid));
+check('no palette mark spills out of its button', spill.length === 0, spill.join(' '));
+const spans = await p.locator('.palette button > .glyph').evaluateAll((els) => els.filter((el) => el.getClientRects().length && el.scrollWidth > el.clientWidth + 1).map((el) => `${el.parentElement.dataset.testid}:${el.scrollWidth}>${el.clientWidth}`));
+check('no palette mark is cut off', spans.length === 0, spans.join(' '));
+check('the fermata is drawn, not a font character', (await p.getByTestId('pal-art-fermata').locator('svg').count()) === 1);
+await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/dialogs-marks.png' });
+
+const first = await open({ viewport: { width: 1280, height: 800 }, firstRun: true });
+await first.waitForSelector('[data-testid="welcome"]');
+check('Welcome: the keyboard starts inside it', await first.evaluate(() => Boolean(document.activeElement?.closest('[data-testid="welcome"]'))));
+await first.keyboard.press('Escape');
+check('Welcome: Escape skips it', (await first.getByTestId('welcome').count()) === 0);
+check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
+await b.close();

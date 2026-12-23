@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { DEFAULT_REVERB } from '@allegroscore/audio';
 import type { AppModel, SettingsTab } from './model';
 import { ChecksBody, SampleSettings } from './Dialogs';
+import { useDialog } from './useDialog';
 
 /** A command or phrase to copy: always shown as text, and copied with one click where the browser allows it (it does not on a plain-http network address). */
 function CopyLine({ text, id }: { text: string; id: string }) {
@@ -200,9 +201,10 @@ function Advanced({ model }: { model: AppModel }) {
 export function Settings({ model }: { model: AppModel }) {
   const tab = model.settingsTab;
   const close = () => model.openDialog(null);
+  const ref = useDialog(close);
   return (
     <div className="modal-backdrop" onClick={close}>
-      <div className="settings" role="dialog" aria-label="Settings" data-testid="settings" onClick={(e) => e.stopPropagation()}>
+      <div className="settings" role="dialog" aria-modal="true" tabIndex={-1} ref={ref} aria-label="Settings" data-testid="settings" onClick={(e) => e.stopPropagation()}>
         <nav aria-label="Settings sections">
           <b>Settings</b>
           {TABS.map(([id, label]) => <button key={id} data-testid={`settings-tab-${id}`} className={tab === id ? 'on' : ''} aria-current={tab === id} onClick={() => model.openSettings(id)}>{label}</button>)}
@@ -229,9 +231,14 @@ export function Welcome({ model }: { model: AppModel }) {
     model.setWelcomed();
     if (connect) model.openSettings('assistant');
   };
+  return <WelcomeDialog done={done} />;
+}
+
+function WelcomeDialog({ done }: { done: (connect: boolean) => void }) {
+  const ref = useDialog(() => done(false));
   return (
     <div className="modal-backdrop">
-      <div className="modal" role="dialog" aria-label="Welcome" data-testid="welcome">
+      <div className="modal" role="dialog" aria-modal="true" tabIndex={-1} ref={ref} aria-label="Welcome" data-testid="welcome">
         <h3>Welcome to AllegroScore</h3>
         <div className="modal-body">
           <div>Prof, your composing tutor, runs on your own Claude.</div>

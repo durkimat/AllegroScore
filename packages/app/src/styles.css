@@ -130,6 +130,12 @@ main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidd
 .transport select { font: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 3px 4px; background: var(--surface); }
 .ev-playing, .ev-playing * { fill: #d6336c; stroke: #d6336c; }
 .parts-list select { max-width: 150px; }
+/* Score setup: one line per part, wide enough to read the names */
+.modal:has(.setup-parts) { width: min(760px, 96vw); }
+.parts-list.setup-parts { max-height: 48vh; }
+.setup-parts .row { display: grid; grid-template-columns: minmax(8em, 1fr) 150px 104px auto auto auto; gap: 6px; flex: none; }
+.setup-parts select { width: 100%; }
+@media (max-width: 640px) { .setup-parts .row { grid-template-columns: 1fr 1fr auto auto auto; } .setup-parts input.wide { grid-column: 1 / -1; } }
 @media (max-width: 600px) { .hide-phone { display: none; } }
 
 .checks { list-style: none; margin: 6px 0 0; padding: 0; font-size: 12.5px; }
@@ -437,7 +443,7 @@ header .title { max-width: 16em; }
     .app:not(.tablet) .palette button .t { display: block; flex: 1; text-align: left; font-size: 13px; overflow: hidden; }
     .app:not(.tablet) .palette button kbd { display: block; font: 10px system-ui, sans-serif; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
     .app:not(.tablet) .palette button svg { width: 18px; height: 18px; flex: none; }
-    .app:not(.tablet) .palette button .glyph { width: 18px; text-align: center; font-size: 16px; }
+    .app:not(.tablet) .palette button .glyph { min-width: 18px; text-align: center; font-size: 16px; }
   }
   @container (min-width: 240px) {
     .app:not(.tablet) .palette button[data-testid]:has(.t) { width: calc(50% - 2px); }
@@ -514,3 +520,11 @@ header .title { max-width: 16em; }
 .chat-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .chat-activity { font-size: 12px; }
 .sr-busy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---- readable contrast ---- */
+::placeholder { color: var(--muted); opacity: 1; }
+.palette button.on kbd, .app:not(.tablet) .palette button.on kbd { color: var(--ink); }
+:root[data-theme="dark"] .btn.primary { background: #4263eb; border-color: #4263eb; }
+/* marks written as words take the width they need */
+.palette button:has(.glyph.small), .app.tablet .palette button:has(.glyph.small) { width: auto; min-width: 38px; padding: 0 4px; }
+.palette .glyph { white-space: nowrap; }

@@ -70,6 +70,7 @@ export function App({ model }: { model: AppModel }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
+      if (document.querySelector('[aria-modal="true"]')) return; // the dialog has the keyboard
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !model.dialog) {
         model.setCommandSearch(!model.commandSearchOpen);
         e.preventDefault();

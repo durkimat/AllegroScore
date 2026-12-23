@@ -6,6 +6,7 @@ const SV = (inner: string) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: inner }} />
 );
 const ICON = {
+  fermata: SV('<path d="M4 16a8 8 0 0 1 16 0"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/>'),
   select: SV('<path d="M5 3l12 8-5 1.5L9 18z" fill="currentColor"/>'),
   note: SV('<ellipse cx="9.5" cy="17" rx="4.5" ry="3" fill="currentColor"/><path d="M14 17V4"/>'),
   rest: SV('<rect x="6" y="10" width="12" height="4" fill="currentColor"/>'),
@@ -26,7 +27,7 @@ const DURATIONS: DurationBase[] = ['whole', 'half', 'quarter', 'eighth', '16th',
 const ORNAMENT_BUTTONS: [Ornament, string, string][] = [['trill', 'tr', 'Trill'], ['mordent', 'mrd', 'Mordent'], ['inverted-mordent', 'imr', 'Inverted mordent'], ['turn', '∞', 'Turn'], ['arpeggio', '⌇', 'Arpeggio (rolled chord)'], ['tremolo1', '/', 'Tremolo, 1 slash'], ['tremolo2', '//', 'Tremolo, 2 slashes'], ['tremolo3', '///', 'Tremolo, 3 slashes']];
 const DYNAMICS: Dynamic[] = ['pp', 'p', 'mp', 'mf', 'f', 'ff'];
 const ARTICULATION_BUTTONS: [Articulation, string, string][] = [
-  ['staccato', '·', 'Staccato'], ['accent', '>', 'Accent'], ['tenuto', '–', 'Tenuto'], ['marcato', '^', 'Marcato'], ['fermata', '𝄐', 'Fermata'], ['breath', '’', 'Breath mark (after this note)'], ['caesura', '//', 'Caesura (a break after this note)'],
+  ['staccato', '·', 'Staccato'], ['accent', '>', 'Accent'], ['tenuto', '–', 'Tenuto'], ['marcato', '^', 'Marcato'], ['fermata', '', 'Fermata'], ['breath', '’', 'Breath mark (after this note)'], ['caesura', '//', 'Caesura (a break after this note)'],
 ];
 
 /** The tools listed by name (when the panel is wide enough), and the keys that do the same. */
@@ -105,7 +106,7 @@ export function Palette({ model }: { model: AppModel }) {
       {ORNAMENT_BUTTONS.map(([o, glyph, label]) => btn(`orn-${o}`, label, sel?.ornament === o, () => model.ornament(o), text(glyph, true), !hasNote))}
       {btn('cross-staff', 'Show this note on the other staff (piano), or put it back', sel?.crossStaff !== undefined, () => model.crossStaff(), text('⇅'), !hasNote || !model.canCrossStaff)}
       {grp('Articulation')}
-      {ARTICULATION_BUTTONS.map(([a, glyph, label]) => btn(`art-${a}`, label, sel?.articulations?.includes(a) ?? false, () => model.articulate(a), text(glyph), !hasNote))}
+      {ARTICULATION_BUTTONS.map(([a, glyph, label]) => btn(`art-${a}`, label, sel?.articulations?.includes(a) ?? false, () => model.articulate(a), a === 'fermata' ? ICON.fermata : text(glyph), !hasNote))}
       {grp('Lines and layout')}
       {btn('8va', 'Octave up line (8va) over the note or range', sel?.ottava === '8va', () => model.ottava('8va'), text('8va', true), !hasNote)}
       {btn('8vb', 'Octave down line (8vb) over the note or range', sel?.ottava === '8vb', () => model.ottava('8vb'), text('8vb', true), !hasNote)}

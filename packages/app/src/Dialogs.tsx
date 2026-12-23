@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { CERTAINTY_LEVELS, parseVoiceKey, staffList, DEFAULT_STYLE, INTERVALS, KEY_TONICS, PART_PRESETS, SCORE_TEMPLATES, SOUNDS, SOUND_GROUPS, JUMPS, JUMP_WORDS, STYLES, soundOf, staffKey, textToKey } from '@allegroscore/core';
 import type { Jump } from '@allegroscore/core';
 import type { CertaintyLevel, Severity } from '@allegroscore/core';
@@ -7,16 +7,13 @@ import type { ArrangeLine } from '@allegroscore/core';
 import { PAPER_MM } from './model';
 import type { AppModel, ModelSettings, PrintSettings } from './model';
 import { ListeningTest } from './ListeningTest';
+import { useDialog } from './useDialog';
 
 function Modal({ title, onClose, children, onOk, okLabel = 'Apply' }: { title: string; onClose: () => void; children: React.ReactNode; onOk: () => void; okLabel?: string }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  const ref = useDialog(onClose);
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal" role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()}>
+      <div className="modal" role="dialog" aria-modal="true" tabIndex={-1} ref={ref} aria-label={title} onClick={(e) => e.stopPropagation()}>
         <h3>{title}</h3>
         <div className="modal-body">{children}</div>
         <div className="modal-actions">
@@ -394,7 +391,7 @@ function SetupDialog({ model }: { model: AppModel }) {
           {[1, 2, 3, 4, 5, 6, 7, 8].map((g) => <option key={g} value={g}>Grade {g}</option>)}
         </select>
       </label>
-      <div className="parts-list">
+      <div className="parts-list setup-parts">
         {score.parts.map((p) => (
           <div className="row" key={p.id}>
             <input data-testid={`part-name-${p.id}`} className="wide" defaultValue={p.name} aria-label={`Name of ${p.name}`} onBlur={(e) => e.target.value.trim() && e.target.value !== p.name && model.renameInstrument(p.id, e.target.value)} />
