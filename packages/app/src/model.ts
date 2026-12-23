@@ -1109,7 +1109,7 @@ export class AppModel {
     const to = Math.max(...ranges.map((r) => r.toMeasure));
     const result = tidyScore(score, { fromMeasure: from, toMeasure: to, check: (s, w) => checkScoreRules(s, { fromMeasure: w.fromMeasure, toMeasure: w.toMeasure }, this.ruleSettings).problems });
     if (result.moved === 0) {
-      this.#flash(result.before === 0 ? 'No rule errors to tidy.' : `The engine could not fix the ${result.before} error${result.before === 1 ? '' : 's'} by moving notes. See the Problems list for what is wrong.`);
+      this.#flash(result.before === 0 ? 'No rule errors to fix.' : `The engine could not fix the ${result.before} error${result.before === 1 ? '' : 's'} by moving notes. See the Problems list for what is wrong.`);
       this.#bump();
       return;
     }
@@ -1119,7 +1119,7 @@ export class AppModel {
     const segments = checkScoreRules(after, { fromMeasure: from, toMeasure: to }, this.ruleSettings).segments;
     this.proposals.add({
       id,
-      title: 'Tidy voice leading (rule-checked)',
+      title: 'Suggested fixes (checked against the rules)',
       explanation: `The rules engine moved ${result.moved} note${result.moved === 1 ? '' : 's'} (${parts}), fixing ${result.before - result.after} of ${result.before} rule error${result.before === 1 ? '' : 's'}${result.after > 0 ? `; ${result.after} remain and need a decision from you or Prof` : ''}. Warnings, such as doubled lines, are left for you.`,
       techniques: [],
       source: 'library',

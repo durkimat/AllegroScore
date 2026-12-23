@@ -2,11 +2,17 @@ import { Properties } from './Properties';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { selectionEvents } from '@allegroscore/core';
 import { CERTAINTY_LEVELS, INDEPENDENCE_REFERENCE, independenceNotes, styleAt, styleInfo } from '@allegroscore/core';
+import type { RuleReport } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
 import type { AppModel } from './model';
 import { PassageSection } from './Passages';
+import { plain, plainLine } from './plain';
 
 const TECHNIQUE_BY_ID = new Map(LIBRARY.map((t) => [t.id, t]));
+
+/** The names on the score for the part ids in rule messages. */
+const partNames = (model: AppModel) => new Map(model.doc.score.parts.map((p) => [p.id, p.name]));
+const firstSentence = (s: string) => /^.*?[.!?](?=\s|$)/s.exec(s)?.[0] ?? s;
 const MARK = { pass: '✓', info: 'ℹ', warning: '⚠', error: '✗' } as const;
 
 const ACTIONS = ['Rework this', 'Harmonise', 'Fill empty bars', 'Explain', 'Check for problems', 'Give me options'];
@@ -163,7 +169,7 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
             )}
             {log.rejected.map((r, i) => (
               <div key={`${r.title}|${i}`} className="bubble error">
-                I could not make <b>{r.title}</b> work: <ErrorSummary errors={r.errors} />
+                I could not make <b>{r.title}</b> work: <ErrorSummary errors={r.errors.map((e) => plainLine(e, partNames(model)))} />
                 {r.playable && (
                   <div className="anyway">
                     <button className="btn small" data-testid="show-anyway" onClick={() => model.showAnyway(i)}>Hear it anyway</button>{' '}
@@ -177,9 +183,6 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
 
         {chatting && <ChatLog model={model} />}
 
-        {model.proposals.proposals.length > 0 && (
-          <input className="reason" data-testid="decision-reason" value={model.pendingReason} placeholder="Why (optional, kept in the passage log)…" onChange={(e) => { model.pendingReason = e.target.value; model.touch(); }} />
-        )}
         <div className="cards">
           {model.proposals.proposals.map((p) => {
             const on = model.proposals.isVisible(p.id);
@@ -189,43 +192,42 @@ export function ProfPanel({ model, onClose }: { model: AppModel; onClose?: () =>
                 <div className="top">
                   <span className="dot" />
                   <h4>{p.id}. {p.title}</h4>
-                  <span className="spacer" />
-                  {p.techniques.map((t) => {
-                    const entry = TECHNIQUE_BY_ID.get(t.id);
-                    return <span key={t.id} className="chip tech" data-testid={`tech-${t.id}`} title={`${entry?.name ?? t.id}${entry ? ` (${entry.status}: ${entry.status === 'draft' ? 'not yet reviewed by a music theorist' : 'reviewed'})` : ''}. ${t.applied}`}>{t.id}</span>;
-                  })}
                 </div>
-                {level === 'learn' && <p className="why">{p.explanation}</p>}
-                {p.source === 'library' && <div className="muted lib-source" data-testid={`library-${p.id}`}>Built by the library's own engine, no AI model used</div>}
-                {p.source === 'assistant' && <div className="muted" data-testid={`assistant-${p.id}`}>Sent by your assistant{p.techniques.length === 0 ? ' (its own idea, not from the library)' : ''}</div>}
-                {p.techniques.length === 0 && p.source !== 'library' && p.source !== 'assistant' && <div className="muted own-idea" data-testid={`own-${p.id}`}>Prof's own idea, not from the library</div>}
-                {level === 'learn' && p.techniques.map((t) => {
-                  const entry = TECHNIQUE_BY_ID.get(t.id);
-                  return entry ? <div key={t.id} className="muted lib-note" data-testid={`lib-${p.id}-${t.id}`}>From the library: <b>{entry.name}</b> ({entry.status === 'draft' ? 'draft, not yet reviewed' : entry.status}). {entry.summary}{entry.effect ? <> <i>Effect ({entry.effect.basis === 'draft' || entry.effect.basis === 'practice' ? 'not yet backed by listener evidence' : entry.effect.basis}):</i> {entry.effect.emotions.map((m) => m.emotion).join(', ')}. {entry.effect.reason}</> : null}</div> : null;
-                })}
-                {p.checks.length > 0 && (
-                  <ul className="checks" data-testid={`checks-${p.id}`} aria-label="Checks">
-                    {p.checks.map((c) => (
-                      <li key={c.rule} className={c.status} title={c.level !== undefined ? `Trust: ${CERTAINTY_LEVELS[c.level].name}${c.strength ? `. ${c.strength[0]!.toUpperCase()}${c.strength.slice(1)} in this style.` : ''}` : undefined}>
-                        {MARK[c.status]} {c.label}
-                        {c.messages.map((m) => <div key={m} className="muted">{m}</div>)}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                {level === 'learn' && <p className="why">{firstSentence(p.explanation)}</p>}
                 <div className="row">
                   <button className="btn small" data-testid={`hear-${p.id}`} onClick={() => void model.hearProposal(p.id)}>▶ Hear</button>
                   <button className="btn small" onClick={() => model.proposals.showOnly(on ? null : p.id)}>{on ? 'Show original' : 'Show on score'}</button>
+                  <button className="btn small primary" disabled={status !== 'fresh'} onClick={() => model.accept(p.id)}>Accept</button>
                   <span className="spacer" />
                   {status !== 'fresh' && <span className="muted">{status}</span>}
                   <button className="btn small" data-testid={`build-on-${p.id}`} title="Start your next question from this option" onClick={() => model.buildOn(p.id)}>Build on this</button>
                   <button className="btn small" onClick={() => model.reject(p.id)}>Reject</button>
-                  <button className="btn small primary" disabled={status !== 'fresh'} onClick={() => model.accept(p.id)}>Accept</button>
                 </div>
+                <CheckSummary model={model} id={p.id} checks={p.checks} />
+                {p.source === 'library' && <div className="muted lib-source" data-testid={`library-${p.id}`}>Built by the library's own engine, no AI model used</div>}
+                {p.source === 'assistant' && <div className="muted" data-testid={`assistant-${p.id}`}>Sent by your assistant{p.techniques.length === 0 ? ' (its own idea, not from the library)' : ''}</div>}
+                {p.techniques.length === 0 && p.source !== 'library' && p.source !== 'assistant' && <div className="muted own-idea" data-testid={`own-${p.id}`}>Prof's own idea, not from the library</div>}
+                {(p.techniques.length > 0 || (level === 'learn' && firstSentence(p.explanation) !== p.explanation)) && (
+                  <details className="more" data-testid={`more-${p.id}`}>
+                    <summary>About this idea</summary>
+                    {level === 'learn' && firstSentence(p.explanation) !== p.explanation && <p className="why-rest">{p.explanation.slice(firstSentence(p.explanation).length).trim()}</p>}
+                    {p.techniques.map((t) => {
+                      const entry = TECHNIQUE_BY_ID.get(t.id);
+                      return <span key={t.id} className="chip tech" data-testid={`tech-${t.id}`} title={`${entry?.name ?? t.id}${entry ? ` (${entry.status}: ${entry.status === 'draft' ? 'not yet reviewed by a music theorist' : 'reviewed'})` : ''}. ${t.applied}`}>{entry?.name ?? t.id}</span>;
+                    })}
+                    {level === 'learn' && p.techniques.map((t) => {
+                      const entry = TECHNIQUE_BY_ID.get(t.id);
+                      return entry ? <div key={t.id} className="muted lib-note" data-testid={`lib-${p.id}-${t.id}`}>From the library: <b>{entry.name}</b> ({entry.status === 'draft' ? 'draft, not yet reviewed' : entry.status}). {entry.summary}{entry.effect ? <> <i>Effect ({entry.effect.basis === 'draft' || entry.effect.basis === 'practice' ? 'not yet backed by listener evidence' : entry.effect.basis}):</i> {entry.effect.emotions.map((m) => m.emotion).join(', ')}. {entry.effect.reason}</> : null}</div> : null;
+                    })}
+                  </details>
+                )}
               </div>
             );
           })}
         </div>
+        {model.proposals.proposals.length > 0 && (
+          <input className="reason" data-testid="decision-reason" value={model.pendingReason} aria-label="Why you chose" placeholder="Why you accept or reject (optional)…" title="Kept with your choice in the passage log" onChange={(e) => { model.pendingReason = e.target.value; model.touch(); }} />
+        )}
       </div>
 
       {model.conversationTurns > 0 && (
@@ -308,6 +310,7 @@ function ProblemsSection({ model }: { model: AppModel }) {
   const shown = [...errors, ...warnings];
   const list = all ? shown : shown.slice(0, 40);
   const notChecked = model.notChecked;
+  const names = partNames(model);
   return (
     <div className="problems" data-testid="problems">
       <button className={`chip link ${errors.length ? 'bad' : warnings.length ? 'warn' : ''}`} data-testid="problems-summary" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -323,7 +326,7 @@ function ProblemsSection({ model }: { model: AppModel }) {
             <label><input type="checkbox" data-testid="problems-marks" checked={model.showProblemMarks} onChange={(e) => model.setShowProblemMarks(e.target.checked)} /> Mark them on the score</label>
           </div>
           <div className="row">
-            <button className="btn small primary" data-testid="problems-tidy" disabled={errors.length === 0} title="The rules engine moves the notes involved in errors a step or two where that helps, with no AI. You preview it and accept or reject." onClick={() => model.tidy()}>Tidy voice leading</button>
+            <button className="btn small primary" data-testid="problems-tidy" disabled={errors.length === 0} title="Moves the notes involved in errors up or down a step or two where that helps, with no AI. You hear it first, then accept or reject." onClick={() => model.tidy()}>Suggest fixes</button>
             <span className="muted">Free and instant. Warnings are left for you to decide.</span>
           </div>
           {notChecked.length > 0 && <ul className="problems-unchecked muted" data-testid="problems-unchecked">{notChecked.map((n) => <li key={n}>{n}</li>)}</ul>}
@@ -332,11 +335,20 @@ function ProblemsSection({ model }: { model: AppModel }) {
             {list.map((p, i) => {
               const key = `${p.code}|${p.measureNumber}|${p.message}`;
               const info = model.ruleInfo(p.code);
+              const said = plain(p.message, names);
               return (
                 <li key={`${key}|${i}`} className={p.severity}>
-                  <button className="btn-link" data-testid="problem-item" title="Select where this is" onClick={() => model.focusProblem(p)}>{p.message}</button>{' '}
-                  <button className="btn-link why" onClick={() => setWhy(why === key ? null : key)}>{why === key ? 'Hide' : 'Why?'}</button>
-                  {why === key && info && <div className="muted" data-testid="problem-why"><b>{info.name}.</b> {info.summary} {info.description}</div>}
+                  <button className="problem" data-testid="problem-item" title="Select where this is" onClick={() => model.focusProblem(p)}>
+                    <span className="tag">{p.severity === 'error' ? 'Error' : 'Warning'}</span> {said.title}
+                    <span className="muted">{said.where}{said.notes ? ` · ${said.notes}` : ''}</span>
+                  </button>
+                  <button className="btn-link why" aria-expanded={why === key} onClick={() => setWhy(why === key ? null : key)}>{why === key ? 'Hide' : 'Why?'}</button>
+                  {why === key && (
+                    <div className="explain" data-testid="problem-why">
+                      {said.why ?? info?.summary}
+                      {info && <details><summary>The full rule: {info.name}</summary><span className="muted">{info.summary} {info.description}</span></details>}
+                    </div>
+                  )}
                 </li>
               );
             })}
@@ -527,5 +539,27 @@ function StyleIdeasSection({ model }: { model: AppModel }) {
         </ul>
       )}
     </div>
+  );
+}
+
+/** What the rules said about an idea: one line when all is well, the findings in words when not. */
+function CheckSummary({ model, id, checks }: { model: AppModel; id: string; checks: RuleReport[] }) {
+  if (checks.length === 0) return null;
+  const bad = checks.filter((c) => c.status === 'error' || c.status === 'warning').length;
+  const names = partNames(model);
+  return (
+    <details className="check-summary" open={bad > 0}>
+      <summary className={checks.some((c) => c.status === 'error') ? 'error' : bad > 0 ? 'warning' : 'pass'}>
+        {bad > 0 ? `${MARK.warning} ${bad} of ${checks.length} checks to look at` : `${MARK.pass} All ${checks.length} checks passed`}
+      </summary>
+      <ul className="checks" data-testid={`checks-${id}`} aria-label="Checks">
+        {checks.map((c) => (
+          <li key={c.rule} className={c.status} title={c.level !== undefined ? `Trust: ${CERTAINTY_LEVELS[c.level].name}${c.strength ? `. ${c.strength[0]!.toUpperCase()}${c.strength.slice(1)} in this style.` : ''}` : undefined}>
+            {MARK[c.status]} {c.label}
+            {c.messages.map((m) => <div key={m} className="muted">{plainLine(m, names)}</div>)}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }

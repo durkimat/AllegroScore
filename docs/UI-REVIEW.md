@@ -10,6 +10,10 @@ The base is sound: a calm layout with the music as the main thing, a consistent 
 
 Usability score (0 to 4 each): status 3, **plain language 1**, control 3, consistency 2, error prevention 3, recognition 2, shortcuts 3, minimalism 2, error recovery 3, **help 1**. Total **23/40**.
 
+## Progress
+
+Fixed the same day: 1, 2, 4, 5, 7, 11, and in 3 the missing-character fermata and the words spilling out of buttons. Still open: the rest of 3 (marks shown as abbreviations), 6, 8, 9, 10 and 12 to 15. In 4, there is still no glossary.
+
 ## Findings
 
 P1 = gets in the way or fails accessibility. P2 = annoying, with a way round. P3 = polish.

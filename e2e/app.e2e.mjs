@@ -1416,7 +1416,7 @@ check('the rules are run on the composer\'s own music, with no model: this piece
 check('the count of things to review is on the Prof button, and the score is left unmarked', Number(await pb.locator('[data-testid="prof-toggle"] .count').textContent()) > 0 && (await pb.locator('.problem-mark').count()) === 0);
 await pb.getByTestId('prof-tab-problems').click();
 check('a summary says how many errors and warnings there are', /Problems: \d+ errors?, \d+ warnings?/.test(await pb.getByTestId('problems-summary').textContent()));
-check('the Problems tab lists them, each with the bar and voices', (await pb.getByTestId('problem-item').count()) > 0 && /^m\d+/.test(await pb.getByTestId('problem-item').first().textContent()));
+check('the Problems tab lists them, each with the bar and voices', (await pb.getByTestId('problem-item').count()) > 0 && /Bar \d+/.test(await pb.getByTestId('problem-item').first().textContent()));
 check('the panel says what the rules cannot check: this piece has a piano playing chords', (await pb.getByTestId('problems-unchecked').textContent()).includes('voice leading is not checked there'));
 await pb.getByTestId('problems-marks').check();
 check('they are marked on the score when asked, red for errors', (await pb.locator('.problem-mark.error').count()) > 0);
@@ -1432,7 +1432,7 @@ check('the check can be limited to the selection', await pb.evaluate(() => __mod
 await pb.getByTestId('problems-scope').selectOption('score');
 await pb.getByTestId('problems-tidy').click();
 await pb.waitForSelector('[data-testid="card-T"]', { timeout: 30000 });
-check('Tidy offers a proposal, labelled as made by the engine with no AI', (await pb.getByTestId('library-T').textContent()).includes('no AI model used') && (await pb.locator('[data-testid="card-T"]').textContent()).includes('Tidy voice leading'));
+check('Tidy offers a proposal, labelled as made by the engine with no AI', (await pb.getByTestId('library-T').textContent()).includes('no AI model used') && (await pb.locator('[data-testid="card-T"]').textContent()).includes('Suggested fixes'));
 check('and does not touch the score until it is accepted', (await errCount()) === e0 || (await pb.evaluate(() => __model.displayed !== __model.doc.score)));
 await pb.locator('[data-testid="card-T"]').getByRole('button', { name: 'Accept' }).click();
 await pb.waitForTimeout(500);

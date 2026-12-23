@@ -1,4 +1,4 @@
-// Dialogs work from the keyboard, Score setup shows every part in full, and nothing spills out of the palette.
+// Dialogs work from the keyboard, Score setup shows every part in full, nothing spills out of the palette, and idea cards read well.
 import { chromium } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };
@@ -54,6 +54,17 @@ const spans = await p.locator('.palette button > .glyph').evaluateAll((els) => e
 check('no palette mark is cut off', spans.length === 0, spans.join(' '));
 check('the fermata is drawn, not a font character', (await p.getByTestId('pal-art-fermata').locator('svg').count()) === 1);
 await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/dialogs-marks.png' });
+
+// an idea card: its buttons come before the long text, and what the rules found is said in words
+const card = await open({ viewport: { width: 1280, height: 800 } });
+await card.getByRole('button', { name: 'Rework this' }).click();
+await card.waitForSelector('[data-testid="card-A"]', { timeout: 30000 });
+check('an idea card offers Hear and Accept above its details', await card.locator('[data-testid="card-A"]').evaluate((el) => {
+  const top = (s) => el.querySelector(s)?.getBoundingClientRect().top ?? Infinity;
+  return top('[data-testid="hear-A"]') < top('.check-summary') && top('[data-testid="hear-A"]') < top('.more');
+}));
+check('the long explanation and library note are folded away', !(await card.getByTestId('lib-A-melody.passing-tones').isVisible()));
+check('a technique is named in words, not by its id', (await card.getByTestId('tech-melody.passing-tones').textContent()) === 'Passing tones');
 
 const first = await open({ viewport: { width: 1280, height: 800 }, firstRun: true });
 await first.waitForSelector('[data-testid="welcome"]');
