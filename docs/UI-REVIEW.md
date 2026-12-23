@@ -34,7 +34,9 @@ Speed on a made-up score of 300 bars for choir and piano (7,200 notes), headless
 | Undo | 1.8 to 3.6 s | 0.6 s |
 | Open the Problems tab | 6.5 to 10 s | 0.2 s |
 
-At 64 bars typing a note takes 0.35 s. Still slow on the long score: typing redraws the whole score (only drawing changed lines would fix it; see PLAN.md, rule 8), and moving the mouse in the note tool can lag about 0.1 s per new position.
+At 64 bars typing a note took 0.35 s.
+
+**Then the score was changed to draw one line at a time** (`packages/render/src/lines.ts`). The line breaks of a full layout are kept and only changed lines are engraved again. On the same 300-bar score typing a note now takes 0.14 to 0.2 s (about 0.5 s for the first one after opening), 0.15 s at 64 bars, and moving the mouse in the note tool no longer lags. A change to the parts or to the composer's own line breaks, or to many lines at once (transposing), still lays out everything. Lines that shrink are not merged until the score is next laid out in full.
 
 The findings below describe the app as it was before these fixes.
 

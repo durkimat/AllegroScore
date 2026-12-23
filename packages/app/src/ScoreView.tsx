@@ -2,9 +2,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { writtenKeyAt } from '@allegroscore/core';
 import { durationTicks, eventTicks, eventsBetween, keyAt, lyricToInput, locateEvent, measureLength, moveStep, parseVoiceKey, pitchAtStaffPosition, pitchToString, resolvePassage, sliceScore, stepPitch, styleInfo } from '@allegroscore/core';
 import type { Score, Selection, StaffRef } from '@allegroscore/core';
-import { DEFAULT_RENDER_OPTIONS, FOCUS_RENDER_OPTIONS } from '@allegroscore/render';
-import type { RenderedScore } from '@allegroscore/render';
+import { DEFAULT_RENDER_OPTIONS, FOCUS_RENDER_OPTIONS, lineKey, lineScore, replan, spans } from '@allegroscore/render';
+import type { DrawnLine, PlannedLine, ScoreRenderer } from '@allegroscore/render';
 import type { AppModel, EntryTarget } from './model';
+import { linePicture, readEngraving, roomIn } from './sheet';
+import type { Room } from './sheet';
 
 interface EventBox {
   id: string;
@@ -58,6 +60,94 @@ function frameFor(score: Score, sel: Selection, focus: boolean): ViewFrame {
   }
   const staves = score.parts.filter((p) => parts.includes(p.id)).flatMap((p) => p.staves.map((_, i) => ({ part: p.id, staff: i })));
   return { fromMeasure: from, parts, staves };
+}
+
+/** One line of the drawing as it is on screen. */
+interface Tile extends DrawnLine {
+  el: HTMLDivElement;
+  room: Room;
+  /** Filled in when the picture first goes on the page. */
+  cells?: Cell[];
+  ids?: [string, Element][];
+}
+
+interface Drawing {
+  score: Score;
+  frame: ViewFrame;
+  key: string;
+  tiles: Tile[];
+}
+
+/** Below this many bars the whole score is laid out each time: it is quick enough, and the engraver can move the line breaks as you write. */
+const KEEP_BREAKS_FROM = 32;
+
+/** Lays out the whole of `score` and cuts it into lines. `firstBar` is the bar of the full score that it starts at. */
+async function drawAll(renderer: ScoreRenderer, score: Score, firstBar: number, focus: boolean): Promise<Tile[]> {
+  const result = await renderer.render(score, focus ? FOCUS_RENDER_OPTIONS : DEFAULT_RENDER_OPTIONS);
+  const engraving = readEngraving(result.svg);
+  const joined = spans(score);
+  let from = 0;
+  return engraving.lines.map((line, i) => {
+    const at = { from, to: from + line.bars - 1 };
+    from += line.bars;
+    const room = roomIn(engraving, i);
+    return { from: at.from + firstBar, to: at.to + firstBar, key: lineKey(score, at, joined), room, el: linePicture(engraving, i, room) };
+  });
+}
+
+/**
+ * Splits a line that has gained bars where the engraver would, if they no longer fit. Given a line with its end forced, the engraver squeezes
+ * far more bars onto it than it would choose to, so it is asked about the same bars with no breaks at all.
+ */
+async function wrap(renderer: ScoreRenderer, score: Score, line: PlannedLine, joined: ReturnType<typeof spans>): Promise<PlannedLine[]> {
+  const out: PlannedLine[] = [];
+  let from = line.from;
+  for (;;) {
+    const probe = readEngraving((await renderer.renderLine(sliceScore(score, { fromMeasure: from, toMeasure: line.to }), from + 1)).svg);
+    if (probe.lines.length === 1) break;
+    const at = { from, to: from + probe.lines[0]!.bars - 1 };
+    out.push({ ...at, key: lineKey(score, at, joined) });
+    from = at.to + 1;
+  }
+  if (from === line.from) return [line];
+  const rest = { from, to: line.to };
+  return [...out, { ...rest, key: lineKey(score, rest, joined) }];
+}
+
+/**
+ * Draws `score` by engraving only the lines that differ from the last drawing and keeping the others as they are. Returns undefined when only
+ * a full layout will do.
+ */
+async function drawChanged(renderer: ScoreRenderer, last: Drawing, score: Score): Promise<Tile[] | undefined> {
+  const plan = replan(last.score, last.tiles, score);
+  if (!plan) return undefined;
+  const joined = spans(score);
+  const lines = (await Promise.all(plan.map((line) => (line.grew ? wrap(renderer, score, line, joined) : [line])))).flat();
+  const drawn = await Promise.all(
+    lines.map(async (line, index): Promise<Tile[] | undefined> => {
+      if (line.old !== undefined) return [{ ...last.tiles[line.old]!, from: line.from, to: line.to }];
+      const chunk = lineScore(score, line, joined);
+      const engraving = readEngraving((await renderer.renderLine(chunk.score, chunk.firstBarNumber)).svg);
+      // The line is one line of this engraving, or two or more if it has grown too long to fit.
+      const out: Tile[] = [];
+      let bar = chunk.offset;
+      for (const [i, found] of engraving.lines.entries()) {
+        const at = { from: bar, to: bar + found.bars - 1 };
+        bar += found.bars;
+        if (at.to < line.from || at.from > line.to) continue;
+        if (at.from < line.from || at.to > line.to) return undefined;
+        const room = roomIn(engraving, i);
+        // the lines that stay keep their room, so this one takes the rest of the space the engraver wants between them
+        const before = lines[index - 1];
+        const after = lines[index + 1];
+        if (out.length === 0 && before?.old !== undefined) room.above = Math.max(room.above, 2 * room.above - last.tiles[before.old]!.room.below);
+        if (at.to === line.to && after?.old !== undefined) room.below = Math.max(room.below, 2 * room.below - last.tiles[after.old]!.room.above);
+        out.push({ ...at, key: lineKey(score, at, joined), room, el: linePicture(engraving, i, room) });
+      }
+      return out.length > 0 ? out : undefined;
+    }),
+  );
+  return drawn.every((t) => t !== undefined) ? drawn.flat() : undefined;
 }
 
 /** y of each staff line, read from the SVG (Verovio draws the five lines as the first paths of the staff group). */
@@ -118,13 +208,16 @@ export function ScoreView({ model }: { model: AppModel }) {
   const displayed = model.displayed;
   const sheetRef = useRef<HTMLDivElement>(null);
   const scoreRef = useRef<HTMLDivElement>(null);
-  const [rendered, setRendered] = useState<{ result: RenderedScore; frame: ViewFrame; key: string } | null>(null);
+  const [rendered, setRendered] = useState<Drawing | null>(null);
+  const drawing = useRef<Drawing | null>(null);
   const [error, setError] = useState<string | null>(null);
   const cells = useRef<Cell[]>([]);
   /** Every element of the drawn score that has an ID, so that finding a note does not search the whole page. */
   const byId = useRef(new Map<string, Element>());
   /** The classes added to the drawing for the selection and proposals, to be taken off again. */
   const marked = useRef<[Element, string][]>([]);
+  /** Things drawn on top of the score, by kind, to be taken off again. */
+  const layers = useRef(new Map<string, Element[]>());
   const revealed = useRef(-1);
 
   const focus = view === 'focus';
@@ -138,11 +231,14 @@ export function ScoreView({ model }: { model: AppModel }) {
     const run = async () => {
       try {
         const toMeasure = focus ? Math.min(displayed.measures.length - 1, frameSel.toMeasure + 1) : displayed.measures.length - 1;
-        const result = focus
-          ? await model.renderer.render(sliceScore(displayed, { fromMeasure: frame.fromMeasure, toMeasure, parts: frame.parts }), FOCUS_RENDER_OPTIONS)
-          : await model.renderer.render(displayed, DEFAULT_RENDER_OPTIONS);
+        const score = focus ? sliceScore(displayed, { fromMeasure: frame.fromMeasure, toMeasure, parts: frame.parts }) : displayed;
+        const last = drawing.current;
+        const tiles =
+          (!focus && last?.key === renderKey && score.measures.length > KEEP_BREAKS_FROM ? await drawChanged(model.renderer, last, score) : undefined) ??
+          (await drawAll(model.renderer, score, frame.fromMeasure, focus));
         if (!cancelled) {
-          setRendered({ result, frame, key: renderKey });
+          drawing.current = { score, tiles, frame, key: renderKey };
+          setRendered(drawing.current);
           setError(null);
         }
       } catch (e) {
@@ -155,54 +251,87 @@ export function ScoreView({ model }: { model: AppModel }) {
     };
   }, [displayed, renderKey]);
 
-  // A new drawing goes into the DOM once; selecting and marking below only change what is on top of it.
+  const marginOf = (system: number): SVGGraphicsElement | null => (sheetRef.current?.children[system]?.querySelector('g.page-margin') as SVGGraphicsElement | null | undefined) ?? null;
+
+  function removeLayers(id: string) {
+    for (const el of layers.current.get(id) ?? []) el.remove();
+    layers.current.delete(id);
+  }
+  /** The group of this kind on a line, made the first time it is asked for. */
+  function layer(id: string, system: number, inert = false): SVGGElement | undefined {
+    const margin = marginOf(system);
+    if (!margin) return undefined;
+    const list = layers.current.get(id) ?? [];
+    layers.current.set(id, list);
+    let g = list.find((el) => el.parentNode === margin) as SVGGElement | undefined;
+    if (!g) {
+      g = document.createElementNS(NS, 'g');
+      g.setAttribute('id', id);
+      if (inert) g.setAttribute('pointer-events', 'none');
+      margin.appendChild(g);
+      list.push(g);
+    }
+    return g;
+  }
+
+  // Put new lines on the page, leaving the ones that have not changed where they are, and note where their bars and notes are.
   useLayoutEffect(() => {
     const host = sheetRef.current;
     if (!host || !rendered) return;
-    host.innerHTML = rendered.result.svg;
-    const svg = host.querySelector('svg');
-    const margin = svg?.querySelector('g.page-margin');
-    if (!svg || !margin) return;
+    // Old lines go first, so that putting a new one in does not mean moving all those below it.
+    const wanted = new Set<Element>(rendered.tiles.map((t) => t.el));
+    for (const el of [...host.children]) if (!wanted.has(el)) el.remove();
+    rendered.tiles.forEach((tile, i) => {
+      if (host.children[i] !== tile.el) host.insertBefore(tile.el, host.children[i] ?? null);
+    });
 
-    // Part names on the score open that part's popover; match each label to its part by name.
-    for (const label of svg.querySelectorAll('g.label')) {
-      const part = displayed.parts.find((x) => x.name === label.textContent?.trim());
-      if (part) {
-        label.setAttribute('data-part', part.id);
-        label.classList.add('part-label');
-      }
-    }
-    byId.current = new Map([...svg.querySelectorAll('[id]')].map((el) => [el.id, el]));
-    const measureEls = [...svg.querySelectorAll('g.measure')];
-    const systemEls = [...svg.querySelectorAll('g.system')];
+    byId.current = new Map();
     cells.current = [];
-    measureEls.forEach((m, mi) => {
-      const measureIndex = rendered.frame.fromMeasure + mi;
-      [...m.querySelectorAll(':scope > g.staff')].forEach((st, si) => {
-        const staff = rendered.frame.staves[si];
-        if (!staff) return;
-        const events: EventBox[] = [];
-        for (const [key, list] of Object.entries(displayed.measures[measureIndex]?.voices ?? {})) {
-          const ref = parseVoiceKey(key);
-          if (ref.part !== staff.part || ref.staff !== staff.staff) continue;
-          let start = 0;
-          for (const e of list) {
-            const el = byId.current.get(e.id) as SVGGraphicsElement | undefined;
-            if (el) events.push(eventBox(el, e.id, ref.voice, start));
-            start += eventTicks(e);
+    rendered.tiles.forEach((tile, system) => {
+      if (!tile.cells) {
+        const svg = tile.el.querySelector('svg')!;
+        // Part names on the score open that part's popover; match each label to its part by name.
+        for (const label of svg.querySelectorAll('g.label')) {
+          const part = displayed.parts.find((x) => x.name === label.textContent?.trim());
+          if (part) {
+            label.setAttribute('data-part', part.id);
+            label.classList.add('part-label');
           }
         }
-        cells.current.push(makeCell(st as SVGGraphicsElement, { system: Math.max(0, systemEls.indexOf(m.closest('g.system') as Element)), measure: measureIndex, staffIndex: si, staff, events }));
-      });
+        tile.ids = [...svg.querySelectorAll('[id]')].map((el) => [el.id, el]);
+        const own = new Map(tile.ids);
+        tile.cells = [];
+        [...svg.querySelectorAll('g.measure')].forEach((m, mi) => {
+          const measureIndex = tile.from + mi;
+          [...m.querySelectorAll(':scope > g.staff')].forEach((st, si) => {
+            const staff = rendered.frame.staves[si];
+            if (!staff) return;
+            const events: EventBox[] = [];
+            for (const [key, list] of Object.entries(displayed.measures[measureIndex]?.voices ?? {})) {
+              const ref = parseVoiceKey(key);
+              if (ref.part !== staff.part || ref.staff !== staff.staff) continue;
+              let start = 0;
+              for (const e of list) {
+                const el = own.get(e.id) as SVGGraphicsElement | undefined;
+                if (el) events.push(eventBox(el, e.id, ref.voice, start));
+                start += eventTicks(e);
+              }
+            }
+            tile.cells!.push(makeCell(st as SVGGraphicsElement, { system, measure: measureIndex, staffIndex: si, staff, events }));
+          });
+        });
+      }
+      for (const [id, el] of tile.ids!) byId.current.set(id, el);
+      for (const cell of tile.cells) cell.system = system;
+      cells.current.push(...tile.cells);
     });
   }, [rendered]);
 
   // Colour proposal notes, mark the selected note, draw the selection and the other overlays.
   useLayoutEffect(() => {
     const host = sheetRef.current;
-    const margin = host?.querySelector('g.page-margin');
-    if (!host || !margin || !rendered) return;
-    margin.querySelectorAll(':scope > #passage-layer, :scope > #sel-layer, :scope > #problem-layer, :scope > #ghost-layer').forEach((el) => el.remove());
+    if (!host || !rendered) return;
+    for (const id of ['passage-layer', 'sel-layer', 'problem-layer', 'ghost-layer']) removeLayers(id);
     for (const [el, cls] of marked.current) el.classList.remove(cls);
     marked.current = [];
     const mark = (id: string, cls: string) => {
@@ -228,8 +357,6 @@ export function ScoreView({ model }: { model: AppModel }) {
     }
 
     if (model.passageOverlay && model.passages.length > 0) {
-      const pg = document.createElementNS(NS, 'g');
-      pg.setAttribute('id', 'passage-layer');
       const stop = (e: Event) => e.stopPropagation();
       // Larger passages first so the narrower ones are painted over them.
       const ordered = [...model.passages].sort((a, b) => passageSpan(model, b) - passageSpan(model, a));
@@ -246,7 +373,7 @@ export function ScoreView({ model }: { model: AppModel }) {
           const rect = document.createElementNS(NS, 'rect');
           rect.setAttribute('class', `passage-rect pass-${p.status}${p.style ? ' has-style' : ''}`);
           Object.entries({ x: x0, y: y0, width: x1 - x0, height: y1 - y0 }).forEach(([k, v]) => rect.setAttribute(k, String(v)));
-          pg.appendChild(rect);
+          layer('passage-layer', col[0]!.system)?.appendChild(rect);
           // A tag at the start of the passage and at the start of each new system.
           if (m === r.fromMeasure || x0 < lastX) {
             const tag = document.createElementNS(NS, 'g');
@@ -264,17 +391,14 @@ export function ScoreView({ model }: { model: AppModel }) {
             tag.append(bg, t, title);
             tag.addEventListener('pointerdown', stop);
             tag.addEventListener('click', (e) => { e.stopPropagation(); model.goToPassage(p.id); model.showSummary(p.id); });
-            pg.appendChild(tag);
+            layer('passage-layer', col[0]!.system)?.appendChild(tag);
           }
           lastX = x0;
         }
       }
-      margin.appendChild(pg);
     }
 
     // One box per system and run of neighbouring staves, for every selected region.
-    const g = document.createElementNS(NS, 'g');
-    g.setAttribute('id', 'sel-layer');
     const noteMode = Boolean(model.selectedEventId) && model.tool === 'select';
     const boxes: SVGRectElement[] = [];
     model.regions.forEach((region, ri) => {
@@ -282,16 +406,12 @@ export function ScoreView({ model }: { model: AppModel }) {
         const r = document.createElementNS(NS, 'rect');
         r.setAttribute('class', `sel-rect${noteMode ? ' note-picked' : ''}${ri < model.regions.length - 1 ? ' earlier' : ''}`);
         Object.entries({ x: b.x, y: b.y, width: b.w, height: b.h }).forEach(([k, v]) => r.setAttribute(k, String(v)));
-        g.appendChild(r);
+        layer('sel-layer', b.system)?.appendChild(r);
         boxes.push(r);
       }
     });
-    if (boxes.length > 0) margin.appendChild(g);
     // Bars the rules object to, marked under the staff (red for an error, amber for a warning). Hover for the message.
     if (model.showProblemMarks) {
-      const pg = document.createElementNS(NS, 'g');
-      pg.setAttribute('id', 'problem-layer');
-      pg.setAttribute('pointer-events', 'none');
       for (const m of model.problemMarks) {
         const cell = cells.current.find((c) => c.measure === m.measure && c.staff.part === m.staff.part && c.staff.staff === m.staff.staff);
         if (!cell) continue;
@@ -301,9 +421,8 @@ export function ScoreView({ model }: { model: AppModel }) {
         const t = document.createElementNS(NS, 'title');
         t.textContent = m.text;
         r.appendChild(t);
-        pg.appendChild(r);
+        layer('problem-layer', cell.system, true)?.appendChild(r);
       }
-      margin.appendChild(pg);
     }
     // Scroll to the selection only when the model asks (keyboard moves, going to a passage, changing view), never because the mouse selected something.
     const reveal = model.revealSeq !== revealed.current;
@@ -362,47 +481,59 @@ export function ScoreView({ model }: { model: AppModel }) {
     };
   }, [model.player.state, rendered, model]);
 
-  /** Converts a pointer event to SVG user space and finds the staff it is over (nearest staff wins in the gaps between staves). */
-  function locate(e: { clientX: number; clientY: number }): { cell: Cell; p: DOMPoint } | undefined {
-    const svg = sheetRef.current?.querySelector('svg');
-    const margin = svg?.querySelector('g.page-margin') as SVGGraphicsElement | null | undefined;
-    if (!svg || !margin) return undefined;
-    const pt = svg.createSVGPoint();
-    pt.x = e.clientX;
-    pt.y = e.clientY;
-    const p = pt.matrixTransform(margin.getScreenCTM()!.inverse());
-    let best: Cell | undefined;
-    let bestDist = Infinity;
-    for (const c of cells.current) {
-      const d = Math.abs(p.y - (c.bottomLine - 2 * c.spacing));
-      if (d < bestDist && d <= 5 * c.spacing && p.x >= c.x && p.x <= c.x + c.w) {
-        best = c;
-        bestDist = d;
-      }
-    }
-    return best ? { cell: best, p } : undefined;
-  }
-
-  /** The pointer position in SVG user space. */
-  function pointOf(e: { clientX: number; clientY: number }): DOMPoint | undefined {
-    const svg = sheetRef.current?.querySelector('svg');
-    const margin = svg?.querySelector('g.page-margin') as SVGGraphicsElement | null | undefined;
-    if (!svg || !margin) return undefined;
+  /** A position on screen in the coordinates of one line of the drawing. */
+  function pointIn(system: number, e: { clientX: number; clientY: number }): DOMPoint | undefined {
+    const margin = marginOf(system);
+    const svg = margin?.ownerSVGElement;
+    if (!margin || !svg) return undefined;
     const pt = svg.createSVGPoint();
     pt.x = e.clientX;
     pt.y = e.clientY;
     return pt.matrixTransform(margin.getScreenCTM()!.inverse());
   }
 
+  /** The line of the drawing at this height on screen, or the nearest one. */
+  function systemAt(clientY: number): number {
+    const lines = sheetRef.current?.children ?? [];
+    let lo = 0;
+    let hi = lines.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (clientY >= lines[mid]!.getBoundingClientRect().bottom) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  /** The staff under a pointer event (nearest staff wins in the gaps between staves), and the pointer position on that line of the drawing. */
+  function locate(e: { clientX: number; clientY: number }): { cell: Cell; p: DOMPoint } | undefined {
+    const at = systemAt(e.clientY);
+    let best: { cell: Cell; p: DOMPoint } | undefined;
+    let bestDist = Infinity;
+    for (const system of [at - 1, at, at + 1]) {
+      const p = pointIn(system, e);
+      if (!p) continue;
+      for (const c of cells.current) {
+        if (c.system !== system) continue;
+        const d = Math.abs(p.y - (c.bottomLine - 2 * c.spacing));
+        if (d < bestDist && d <= 5 * c.spacing && p.x >= c.x && p.x <= c.x + c.w) {
+          best = { cell: c, p };
+          bestDist = d;
+        }
+      }
+    }
+    return best;
+  }
+
   /** The cell (staff in one bar) that a clicked SVG element belongs to, found from its ancestors. Works far from the staff, e.g. on ledger lines. */
   function cellOfElement(target: Element): Cell | undefined {
     const staffEl = target.closest('g.staff');
     const measureEl = target.closest('g.measure');
-    const svg = sheetRef.current?.querySelector('svg');
-    if (!staffEl || !measureEl || !svg || !rendered) return undefined;
-    const mi = [...svg.querySelectorAll('g.measure')].indexOf(measureEl);
+    const tile = rendered?.tiles.find((t) => t.el.contains(target));
+    if (!staffEl || !measureEl || !tile) return undefined;
+    const mi = [...tile.el.querySelectorAll('g.measure')].indexOf(measureEl);
     const si = [...measureEl.querySelectorAll(':scope > g.staff')].indexOf(staffEl);
-    return cells.current.find((c) => c.measure === rendered.frame.fromMeasure + mi && c.staffIndex === si);
+    return cells.current.find((c) => c.measure === tile.from + mi && c.staffIndex === si);
   }
 
   function entryTarget(e: { clientX: number; clientY: number }): EntryTarget | undefined {
@@ -416,7 +547,7 @@ export function ScoreView({ model }: { model: AppModel }) {
   }
 
   function clearGhost() {
-    sheetRef.current?.querySelector('#ghost-layer')?.remove();
+    removeLayers('ghost-layer');
   }
 
   /** Hover preview of the note about to be placed: a faint notehead snapped to the staff, with its pitch name. */
@@ -425,8 +556,7 @@ export function ScoreView({ model }: { model: AppModel }) {
     if (model.tool !== 'note') return clearGhost();
     const t = entryTarget(e);
     const hit = locate(e);
-    const margin = sheetRef.current?.querySelector('g.page-margin');
-    if (!t || !hit || !margin) return clearGhost();
+    if (!t || !hit) return clearGhost();
     const { cell } = hit;
     const ev = cell.events.find((x) => x.start === t.startTicks);
     const cx = ev ? ev.cx : cell.x + cell.w * 0.3;
@@ -435,21 +565,20 @@ export function ScoreView({ model }: { model: AppModel }) {
     const clef = entryPart.staves[t.staff]!.clef;
     // The ghost shows the pitch as it is written on this staff (a clarinet's staff reads a tone above what sounds).
     const pitch = pitchAtStaffPosition(clef, t.halfSpaces, writtenKeyAt(model.doc.score, entryPart, t.measure), model.entryAccidental);
-    const g = document.createElementNS(NS, 'g');
-    // Redrawing anything in a long score costs a fresh layout of it, so the ghost is only redrawn when it would look different.
+    // Redrawing anything costs a fresh layout of the line, so the ghost is only redrawn when it would look different.
     const key = `${cx},${cy},${pitchToString(pitch)}`;
-    if (margin.querySelector(':scope > #ghost-layer')?.getAttribute('data-key') === key) return;
+    const shown = layers.current.get('ghost-layer')?.[0];
+    if (shown?.isConnected && shown.getAttribute('data-key') === key) return;
     clearGhost();
-    g.setAttribute('id', 'ghost-layer');
+    const g = layer('ghost-layer', cell.system, true);
+    if (!g) return;
     g.setAttribute('data-key', key);
-    g.setAttribute('pointer-events', 'none');
     const head = document.createElementNS(NS, 'ellipse');
     Object.entries({ cx, cy, rx: cell.spacing * 0.7, ry: cell.spacing * 0.5, class: 'ghost-head' }).forEach(([k, v]) => head.setAttribute(k, String(v)));
     const label = document.createElementNS(NS, 'text');
     Object.entries({ x: cx + cell.spacing * 1.2, y: cy + cell.spacing * 0.4, class: 'ghost-label', 'font-size': cell.spacing * 1.3 }).forEach(([k, v]) => label.setAttribute(k, String(v)));
     label.textContent = pitchToString(pitch);
     g.append(head, label);
-    margin.appendChild(g);
   }
 
   /** Right-click or long-press: select what is under the pointer (unless it is already in the selection), then offer what can be done with it. */
@@ -529,8 +658,8 @@ export function ScoreView({ model }: { model: AppModel }) {
       }
       el = el.parentElement;
     }
-    const p0 = pointOf(e);
     const viaElement = picked ? owner.get(picked) : cellOfElement(e.target as Element);
+    const p0 = viaElement && pointIn(viaElement.system, e);
     const hit = locate(e) ?? (viaElement && p0 ? { cell: viaElement, p: p0 } : undefined);
     if (!hit) {
       if (!e.shiftKey && !e.ctrlKey && !e.metaKey) model.clearSelection(); // clicking empty paper deselects, as everywhere else
@@ -573,11 +702,11 @@ export function ScoreView({ model }: { model: AppModel }) {
   }
 
   /** The boxes that show a region: one per system and run of neighbouring staves (a region over several systems must not be one big box). */
-  function boxesFor(region: Selection): { x: number; y: number; w: number; h: number }[] {
+  function boxesFor(region: Selection): { system: number; x: number; y: number; w: number; h: number }[] {
     const inSel = cells.current.filter(
       (c) => c.measure >= region.fromMeasure && c.measure <= region.toMeasure && region.staves.some((x) => x.part === c.staff.part && x.staff === c.staff.staff),
     );
-    const out: { x: number; y: number; w: number; h: number }[] = [];
+    const out: { system: number; x: number; y: number; w: number; h: number }[] = [];
     for (const system of [...new Set(inSel.map((c) => c.system))]) {
       const rows = inSel.filter((c) => c.system === system);
       const idx = [...new Set(rows.map((c) => c.staffIndex))].sort((x, y) => x - y);
@@ -589,7 +718,7 @@ export function ScoreView({ model }: { model: AppModel }) {
         const x1 = Math.max(...cs.map((c) => c.x + c.w));
         const y0 = Math.min(...cs.map((c) => c.y));
         const y1 = Math.max(...cs.map((c) => c.y + c.h));
-        out.push({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+        out.push({ system, x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
       }
     }
     return out;
@@ -599,30 +728,31 @@ export function ScoreView({ model }: { model: AppModel }) {
    * What a dragged box selects: the bars and staves it clearly covers. A staff counts when the box covers at least 40% of its height and 25% of the
    * bar's width, so a box that just grazes a staff, or sits in the white space above it, does not take it in.
    */
-  function regionForBox(p0: DOMPoint, p1: DOMPoint): Selection | undefined {
+  function regionForBox(from: { clientX: number; clientY: number }, to: { clientX: number; clientY: number }): Selection | undefined {
     if (!rendered) return undefined;
-    const [x0, x1, y0, y1] = [Math.min(p0.x, p1.x), Math.max(p0.x, p1.x), Math.min(p0.y, p1.y), Math.max(p0.y, p1.y)];
-    const covered = (c: Cell) => Math.min(y1, c.sy + c.sh) - Math.max(y0, c.sy) >= 0.4 * c.sh && Math.min(x1, c.x + c.w) - Math.max(x0, c.x) >= 0.25 * c.w;
-    const hit = cells.current.filter(covered);
+    const hit: Cell[] = [];
+    for (let system = systemAt(Math.min(from.clientY, to.clientY)) - 1; system <= systemAt(Math.max(from.clientY, to.clientY)) + 1; system++) {
+      const p0 = pointIn(system, from);
+      const p1 = pointIn(system, to);
+      if (!p0 || !p1) continue;
+      const [x0, x1, y0, y1] = [Math.min(p0.x, p1.x), Math.max(p0.x, p1.x), Math.min(p0.y, p1.y), Math.max(p0.y, p1.y)];
+      const covered = (c: Cell) => c.system === system && Math.min(y1, c.sy + c.sh) - Math.max(y0, c.sy) >= 0.4 * c.sh && Math.min(x1, c.x + c.w) - Math.max(x0, c.x) >= 0.25 * c.w;
+      hit.push(...cells.current.filter(covered));
+    }
     if (hit.length === 0) return undefined;
     const staves = rendered.frame.staves.filter((o) => hit.some((c) => c.staff.part === o.part && c.staff.staff === o.staff));
     return { staves, fromMeasure: Math.min(...hit.map((c) => c.measure)), toMeasure: Math.max(...hit.map((c) => c.measure)) };
   }
   /** Shows what the dragged box would select while it is still being dragged. */
   function drawPreview(region: Selection | undefined) {
-    sheetRef.current?.querySelector('#preview-layer')?.remove();
-    const margin = sheetRef.current?.querySelector('g.page-margin');
-    if (!region || !margin) return;
-    const g = document.createElementNS(NS, 'g');
-    g.setAttribute('id', 'preview-layer');
-    g.setAttribute('pointer-events', 'none');
+    removeLayers('preview-layer');
+    if (!region) return;
     for (const b of boxesFor(region)) {
       const r = document.createElementNS(NS, 'rect');
       r.setAttribute('class', 'sel-rect preview');
       Object.entries({ x: b.x, y: b.y, width: b.w, height: b.h }).forEach(([k, v]) => r.setAttribute(k, String(v)));
-      g.appendChild(r);
+      layer('preview-layer', b.system, true)?.appendChild(r);
     }
-    margin.appendChild(g);
   }
 
   // Drag a box on empty paper to select what it touches; Ctrl-drag adds another region. (Starting on a note does not start a box.)
@@ -664,19 +794,15 @@ export function ScoreView({ model }: { model: AppModel }) {
   }
   function drawGhost(cell: Cell, cx: number, halfSpaces: number, text: string) {
     clearGhost();
-    const margin = sheetRef.current?.querySelector('g.page-margin');
-    if (!margin) return;
+    const g = layer('ghost-layer', cell.system, true);
+    if (!g) return;
     const cy = cell.bottomLine - (halfSpaces * cell.spacing) / 2;
-    const g = document.createElementNS(NS, 'g');
-    g.setAttribute('id', 'ghost-layer');
-    g.setAttribute('pointer-events', 'none');
     const head = document.createElementNS(NS, 'ellipse');
     Object.entries({ cx, cy, rx: cell.spacing * 0.7, ry: cell.spacing * 0.5, class: 'ghost-head' }).forEach(([k, v]) => head.setAttribute(k, String(v)));
     const label = document.createElementNS(NS, 'text');
     Object.entries({ x: cx + cell.spacing * 1.2, y: cy + cell.spacing * 0.4, class: 'ghost-label', 'font-size': cell.spacing * 1.3 }).forEach(([k, v]) => label.setAttribute(k, String(v)));
     label.textContent = text;
     g.append(head, label);
-    margin.appendChild(g);
   }
 
   function onPointerDown(e: React.PointerEvent) {
@@ -691,7 +817,7 @@ export function ScoreView({ model }: { model: AppModel }) {
       const n = noteUnder(e);
       if (n && (locateEvent(displayed, n.id)?.event.pitches.length ?? 0) > 0) {
         const box = n.cell.events.find((x) => x.id === n.id)!;
-        noteDrag.current = { id: n.id, x: e.clientX, y: e.clientY, p0: pointOf(e), active: false, cell: n.cell, cx: box.cx };
+        noteDrag.current = { id: n.id, x: e.clientX, y: e.clientY, p0: pointIn(n.cell.system, e), active: false, cell: n.cell, cx: box.cx };
         return;
       }
     }
@@ -708,7 +834,7 @@ export function ScoreView({ model }: { model: AppModel }) {
         e.currentTarget.setPointerCapture(e.pointerId);
         model.selectEvent(nd.id);
       }
-      const p = pointOf(e);
+      const p = pointIn(nd.cell.system, e);
       const loc = locateEvent(model.doc.score, nd.id);
       if (p && nd.p0 && loc) {
         const hs = halfSpacesAt(nd.cell, p);
@@ -726,9 +852,7 @@ export function ScoreView({ model }: { model: AppModel }) {
       e.currentTarget.setPointerCapture(e.pointerId);
     }
     setBox(boxFrom(e, d));
-    const a = pointOf({ clientX: d.x, clientY: d.y });
-    const b = pointOf(e);
-    drawPreview(a && b ? regionForBox(a, b) : undefined);
+    drawPreview(regionForBox({ clientX: d.x, clientY: d.y }, e));
   }
   function onPointerUp(e: React.PointerEvent) {
     cancelLongPress();
@@ -738,7 +862,7 @@ export function ScoreView({ model }: { model: AppModel }) {
       clearGhost();
       justDragged.current = true;
       setTimeout(() => { justDragged.current = false; }, 0);
-      const p = pointOf(e);
+      const p = pointIn(nd.cell.system, e);
       const loc = locateEvent(model.doc.score, nd.id);
       if (p && nd.p0 && loc) {
         const stepW = Math.max(nd.cell.spacing * 1.5, (nd.cell.w * durationTicks(moveStep(loc.event))) / measureLength(model.doc.score, loc.measureIndex));
@@ -753,10 +877,8 @@ export function ScoreView({ model }: { model: AppModel }) {
     setBox(null);
     justDragged.current = true;
     setTimeout(() => { justDragged.current = false; }, 0); // the click that follows this release is not a click on the score
-    sheetRef.current?.querySelector('#preview-layer')?.remove();
-    const p0 = pointOf({ clientX: d.x, clientY: d.y });
-    const p1 = pointOf(e);
-    const region = p0 && p1 ? regionForBox(p0, p1) : undefined;
+    removeLayers('preview-layer');
+    const region = regionForBox({ clientX: d.x, clientY: d.y }, e);
     if (!region) {
       if (!d.ctrl) model.clearSelection(); // a box that covers no staff selects nothing
       return;

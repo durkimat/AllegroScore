@@ -51,6 +51,11 @@ export class ScoreRenderer {
     return this.renderXml(writeMusicXml(score, { fillEmptyBars: true, pageBreaks: options.pageHeight !== undefined, credits: options.pageHeight !== undefined, ...(options.multiRests ? { multiRests: true } : {}) }), options);
   }
 
+  /** Engraves a small score made to draw one line of a longer one (see lines.ts). */
+  async renderLine(score: Score, firstBarNumber: number, options: RenderOptions = DEFAULT_RENDER_OPTIONS): Promise<RenderedScore> {
+    return this.renderXml(writeMusicXml(score, { fillEmptyBars: true, pageBreaks: false, firstBarNumber }), options);
+  }
+
   /** Renders a range of bars and/or a subset of parts (focus view). */
   async renderSlice(score: Score, slice: SliceOptions, options: RenderOptions = DEFAULT_RENDER_OPTIONS): Promise<RenderedScore> {
     return this.render(sliceScore(score, slice), options);

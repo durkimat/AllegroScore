@@ -7,3 +7,5 @@ export { LruCache } from './cache';
 export { hashString } from './hash';
 export { DEFAULT_RENDER_OPTIONS, FOCUS_RENDER_OPTIONS } from './types';
 export type { RenderOptions, RenderRequest, RenderResponse, RenderedScore } from './types';
+export { spans, context, lineScore, lineKey, sameKey, replan } from './lines';
+export type { Line, DrawnLine, PlannedLine, Span } from './lines';

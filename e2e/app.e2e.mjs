@@ -81,8 +81,8 @@ p = await open({ viewport: { width: 1440, height: 900 } });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });
 // screen position of (bar index, staff index, half-spaces above the bottom staff line) at the x of a given event
 const at = (bar, staff, hs, eventId) => p.evaluate(({ bar, staff, hs, eventId }) => {
-  const svg = document.querySelector('.sheet svg'); const margin = svg.querySelector('g.page-margin');
-  const st = svg.querySelectorAll('g.measure')[bar].querySelectorAll(':scope > g.staff')[staff];
+  const st = document.querySelectorAll('.sheet g.measure')[bar].querySelectorAll(':scope > g.staff')[staff];
+  const margin = st.closest('g.page-margin'); const svg = margin.ownerSVGElement;
   const ys = [...st.querySelectorAll(':scope > path')].slice(0, 5).map((q) => +/^M\s*[-\d.]+[ ,]+([-\d.]+)/.exec(q.getAttribute('d'))[1]);
   const bottom = Math.max(...ys), top = Math.min(...ys), sp = (bottom - top) / 4;
   const ev = document.getElementById(eventId); const head = ev.querySelector('.notehead') ?? ev; const b = head.getBBox();
@@ -145,7 +145,7 @@ const waitIdle = () => p.waitForTimeout(350);
 // point on the staff row of an event at a given half-space height, at the event's x (scrolls it into view first)
 const onEvent = async (id, hs, head = false) => { await p.waitForTimeout(450); return p.evaluate(({ id, hs, head }) => {
   const el = document.getElementById(id); el.scrollIntoView({ block: 'center', inline: 'center' });
-  const svg = document.querySelector('.sheet svg'); const margin = svg.querySelector('g.page-margin');
+  const margin = el.closest('g.page-margin'); const svg = margin.ownerSVGElement;
   const st = el.closest('g.staff');
   const ys = [...st.querySelectorAll(':scope > path')].slice(0, 5).map((q) => +/^M\s*[-\d.]+[ ,]+([-\d.]+)/.exec(q.getAttribute('d'))[1]);
   const bottom = Math.max(...ys), top = Math.min(...ys), sp = (bottom - top) / 4;
@@ -155,8 +155,8 @@ const onEvent = async (id, hs, head = false) => { await p.waitForTimeout(450); r
 }, { id, hs, head }); };
 // point inside an empty bar's staff (bar index, staff index) at a half-space height
 const inBar = async (bar, staff, hs) => { await p.waitForTimeout(450); return p.evaluate(({ bar, staff, hs }) => {
-  const svg = document.querySelector('.sheet svg'); const margin = svg.querySelector('g.page-margin');
-  const st = svg.querySelectorAll('g.measure')[bar].querySelectorAll(':scope > g.staff')[staff]; st.scrollIntoView({ block: 'center', inline: 'center' });
+  const st = document.querySelectorAll('.sheet g.measure')[bar].querySelectorAll(':scope > g.staff')[staff];
+  const margin = st.closest('g.page-margin'); const svg = margin.ownerSVGElement; st.scrollIntoView({ block: 'center', inline: 'center' });
   const ys = [...st.querySelectorAll(':scope > path')].slice(0, 5).map((q) => +/^M\s*[-\d.]+[ ,]+([-\d.]+)/.exec(q.getAttribute('d'))[1]);
   const bottom = Math.max(...ys), top = Math.min(...ys), sp = (bottom - top) / 4; const b = st.getBBox();
   const pt = svg.createSVGPoint(); pt.x = b.x + b.width / 2; pt.y = bottom - (hs * sp) / 2;

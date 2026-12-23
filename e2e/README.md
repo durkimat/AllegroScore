@@ -14,7 +14,7 @@ cd e2e && npm install && npx playwright install chromium
 npm test                                        # prints PASS/FAIL per check, saves screenshots to $SHOT_DIR (default /tmp)
 ```
 
-`npm test` runs `app.e2e.mjs`. The others run one at a time, from the repo root (`node e2e/<name>.e2e.mjs`): arrange, assistant-link, choir, chords, drums, grades, https (http and https on one port), jumps (D.C. and coda), keyboard (typing, right-click, Ctrl+K), layout (top bar, floating playback, Prof tabs, tablet shapes, long press), marks (8va, glissando, cue, stems, beams), midi, midi-grid, midi-triplets, midi-input (playing notes in), mixer (pan, metronome, WAV export), pad, soundfont, source. `assistant-link` fails if another AllegroScore tool server is already running on the machine.
+`npm test` runs `app.e2e.mjs`. The others run one at a time, from the repo root (`node e2e/<name>.e2e.mjs`): arrange, assistant-link, choir, chords, drums, grades, https (http and https on one port), jumps (D.C. and coda), keyboard (typing, right-click, Ctrl+K), layout (top bar, floating playback, Prof tabs, tablet shapes, long press), long (a long score is redrawn a line at a time), marks (8va, glissando, cue, stems, beams), midi, midi-grid, midi-triplets, midi-input (playing notes in), mixer (pan, metronome, WAV export), pad, soundfont, source. `assistant-link` fails if another AllegroScore tool server is already running on the machine.
 
 Set `APP_URL` to test another address, and `FIXTURE` to the path of `packages/core/fixtures/choir-gloria.musicxml` if you run the script from another folder. On a minimal Linux image Chromium may need system libraries (`npx playwright install-deps`).
 Not part of `npm test` at the root (it needs a browser); run it before milestone sign-off.
