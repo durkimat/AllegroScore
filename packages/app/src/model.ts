@@ -1,4 +1,6 @@
 import { AssistantLink, DEFAULT_MAX_TOKENS, HttpProvider, RoutedProvider, UsageMeter, addProposals, SOURCE_BAR_LIMIT, askProf, claudePrompt, gloriaDemoProvider, newLinkCode, prepareOption } from '@allegroscore/ai';
+import { fetchAccount } from './account';
+import type { Account } from './account';
 import { packChat, unpackChat } from './chatStore';
 import type { ChatLine } from './chatStore';
 import type { Ambition, ChatEvent, DecisionInfo, HistoryTurn, LinkRequest, ProposeReply, Quality, SelectionInfo, SourceInfo } from '@allegroscore/ai';
@@ -284,6 +286,19 @@ export class AppModel {
   /** What was last copied (or cut). */
   clip: Clip | null = null;
   dialog: DialogName = null;
+  /** Set on the hosted site once it says who is signed in. */
+  account: Account | undefined;
+  async signOut(): Promise<void> {
+    this.flushAutosave();
+    try {
+      const res = await fetch('/auth/signout', { method: 'POST' });
+      if (!res.ok) throw new Error(String(res.status));
+      window.location.assign('/signin');
+    } catch {
+      this.#flash('Could not sign out. Check you are online and try again.');
+      this.#bump();
+    }
+  }
   /** The logged decision whose earlier versions are being looked at. */
   comparing: { passageId: string; decisionId: string } | null = null;
   /** The note whose lyric is being typed (Lyrics tool). */
@@ -317,6 +332,7 @@ export class AppModel {
     this.player.soundfont = this.useSamples ? this.soundfont : undefined;
     this.samples.subscribe(() => this.#bump());
     this.soundfont.subscribe(() => this.#bump());
+    if (typeof window !== 'undefined' && this.#autosave) void fetchAccount().then((a) => { this.account = a; this.#bump(); });
     if (typeof window !== 'undefined' && this.#autosave) void this.soundfont.available().then((ok) => { this.soundfontAvailable = ok; if (!ok) this.player.soundfont = undefined; this.#bump(); });
     if (typeof window !== 'undefined' && this.#autosave) void this.samples.registerFromUrl(`${import.meta.env.BASE_URL}packs/salamander-piano/pack.json`).catch(() => undefined);
     this.ruleSettings = this.#loadRuleSettings();

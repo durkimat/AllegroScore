@@ -1,0 +1,11 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "allegroscore-local",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "../app/dist", "binding": "ASSETS", "run_worker_first": true },
+  "observability": { "enabled": true },
+  "vars": { "ENVIRONMENT": "local" },
+  "d1_databases": [{ "binding": "DB", "database_name": "allegroscore-local", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "BANK", "bucket_name": "allegroscore-local" }]
+}

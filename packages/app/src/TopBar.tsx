@@ -128,6 +128,13 @@ export function TopBar({ model, onProf }: { model: AppModel; onProf: () => void 
             {item('file-print', 'print', 'Print and parts…', () => model.openDialog('print'))}
             {item('file-setup', 'setup', 'Score setup…', () => model.openDialog('setup'), 'Title, parts, sounds, style')}
             {item('file-listening', 'listen', 'Listening test…', () => model.openDialog('listening'))}
+            {model.account && (
+              <>
+                <div className="menu-label" data-testid="account-name">Signed in as {model.account.email}</div>
+                {model.account.mayInvite && item('account-invite', 'setup', 'Invite people…', () => window.location.assign('/admin'))}
+                {item('account-signout', 'open', 'Sign out', () => void model.signOut())}
+              </>
+            )}
           </div>
         )}
         <input ref={sourceInput} type="file" accept=".musicxml,.xml,.mxl,.mid,.midi" hidden data-testid="source-input" onChange={(e) => { const f = e.target.files?.[0]; if (f) void model.openFileAsSource(f); e.target.value = ''; }} />

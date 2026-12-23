@@ -35,3 +35,9 @@ packages/app/public/packs/musescore-general/*.part
 
 # Generated downloads offered by the app (extension and tool server)
 packages/app/public/downloads/
+
+# Cloudflare: local run state and secrets
+.wrangler/
+.dev.vars
+.dev.vars.*
+packages/server/wrangler.deploy-*.json
