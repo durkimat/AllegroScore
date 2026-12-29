@@ -105,7 +105,7 @@ describe('nested slurs', () => {
   it('draws a phrase slur over note slurs (three slurs in all)', async () => {
     const score0 = createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }], measures: 1 }, createSequentialIds());
     const range = { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'S1', staff: 0 }] };
-    const r = applyNotation(score0, '#allegro 0.2\nm1\nS1: (2(C5q D5q) (E5q F5q)2', { nextId: createSequentialIds(100), range });
+    const r = applyNotation(score0, '#allegro 0.2\nm1\nS1: (2(C5q D5q) (E5q F5q))2', { nextId: createSequentialIds(100), range });
     expect(r.errors).toEqual([]);
     const doc = new ScoreDocument(score0);
     doc.execute({ type: 'batch', commands: r.commands });

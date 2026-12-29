@@ -105,7 +105,7 @@ export function App({ model }: { model: AppModel }) {
       else if (mod && k === 'z' && !e.shiftKey) model.undo();
       else if (mod && (k === 'y' || (k === 'z' && e.shiftKey))) model.redo();
       // Typing notes: A to G (R or 0 for a rest), 2 to 7 for the length (5 is a quarter), "." for a dot.
-      else if (!mod && !e.altKey && /^[a-g]$/.test(k) && (model.tool === 'note' || model.tool === 'rest' || model.selectedEventId)) model.typeNote(k.toUpperCase() as 'C');
+      else if (!mod && !e.altKey && /^[a-g]$/.test(k) && (model.tool === 'note' || model.tool === 'rest' || model.selectedEventId)) model.typeNote(k.toUpperCase() as 'C', e.shiftKey ? 1 : 0);
       else if (!mod && !e.altKey && (k === 'r' || k === '0') && (model.tool === 'note' || model.tool === 'rest' || model.selectedEventId)) model.typeNote(null);
       else if (!mod && !e.altKey && LENGTH_KEYS[k] && model.tool !== 'lyrics') model.setEntryDuration(LENGTH_KEYS[k]!);
       else if (!mod && !e.altKey && k === '.' && model.tool !== 'lyrics') model.toggleDot();
@@ -142,6 +142,7 @@ export function App({ model }: { model: AppModel }) {
           <ProfPanel model={model} onClose={() => setSheetOpen(false)} />
         </div>
         <button className="btn primary fab" onClick={() => setSheetOpen(true)}>Ask Prof</button>
+        {model.markHint && !model.notice && <div className="toast tool-hint" role="status" data-testid="mark-hint">{model.markHint}</div>}
         {model.notice && <div key={model.noticeSeq} className="toast" role="status" data-testid="notice" style={{ animationDuration: `${Math.max(6, Math.round(model.notice.length / 12))}s` }}>{model.notice}</div>}
       </main>
       <div className="status">

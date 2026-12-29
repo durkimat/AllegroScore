@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Articulation, Dynamic, DurationBase, Ornament } from '@allegroscore/core';
-import type { AppModel, Tool } from './model';
+import type { AppModel, Mark, Tool } from './model';
 import { tabKeys } from './useKeys';
 
 const SV = (inner: string) => (
@@ -76,14 +76,15 @@ export function Palette({ model }: { model: AppModel }) {
   const sel = model.selectedEvent;
   const hasNote = Boolean(sel && sel.pitches.length > 0);
   const hasSel = Boolean(sel);
-  const btn = (key: string, label: string, on: boolean, onClick: () => void, content: React.ReactNode, disabled = false) => (
-    <button key={key} className={`${LISTED.has(key) ? '' : 'tile'}${on ? ' on' : ''}`} title={label} aria-label={label} aria-pressed={on} disabled={disabled} data-testid={`pal-${key}`} onClick={onClick}>
+  const btn = (key: string, label: string, on: boolean, onClick: () => void, content: React.ReactNode, disabled = false, tip = label) => (
+    <button key={key} className={`${LISTED.has(key) ? '' : 'tile'}${on ? ' on' : ''}`} title={tip} aria-label={label} aria-pressed={on} disabled={disabled} data-testid={`pal-${key}`} onClick={onClick}>
       {content}
       <span className="t">{SHORT[key] ?? label}</span>
       {KEYS[key] && <kbd>{KEYS[key]}</kbd>}
     </button>
   );
-  const tool = (t: Tool, label: string, content: React.ReactNode) => btn(t, label, model.tool === t, () => model.setTool(t), content);
+  const tool = (t: Tool, label: string, content: React.ReactNode, tip?: string) => btn(t, label, model.tool === t, () => model.setTool(t), content, false, tip);
+  const sign = (m: Mark, label: string, content: React.ReactNode, tip: string) => btn(m, label, model.tool === 'mark' && model.mark === m, () => model.pickMark(m), content, false, tip);
   const grp = (name: string) => <div key={name} className="grp" role="heading" aria-level={2}><span>{name}</span></div>;
   const text = (s: string, italic = false) => <span className={`glyph small${italic ? ' italic' : ''}`}>{s}</span>;
 
@@ -94,22 +95,24 @@ export function Palette({ model }: { model: AppModel }) {
         <button role="tab" aria-selected={tab === 'marks'} tabIndex={tab === 'marks' ? 0 : -1} className={tab === 'marks' ? 'on' : ''} data-testid="pal-tab-marks" onClick={() => setTab('marks')}>Marks</button>
         <button role="tab" aria-selected={tab === 'edit'} tabIndex={tab === 'edit' ? 0 : -1} className={tab === 'edit' ? 'on' : ''} data-testid="pal-tab-edit" onClick={() => setTab('edit')}>Arrange</button>
       </div>
-      {tab !== 'notes' && <p className="tabcap">{tab === 'marks' ? 'Added to the selected note. Select a note first.' : 'Acts on the selected bars: copy, paste, transpose, add or remove bars.'}</p>}
+      {tab !== 'notes' && <p className="tabcap">{tab === 'marks' ? 'Tie and slur: pick one, then click the score. Other marks go on the selected note.' : 'Acts on the selected bars: copy, paste, transpose, add or remove bars.'}</p>}
       {tab === 'notes' && <>
       {grp('Tools')}
       {tool('select', 'Select', ICON.select)}
-      {tool('note', 'Enter notes', ICON.note)}
+      {tool('note', 'Enter notes', ICON.note, 'Enter notes. Hold Shift as you click for a sharp, Ctrl or Alt for a flat')}
       {tool('rest', 'Enter rests', ICON.rest)}
       {tool('lyrics', 'Type lyrics', ICON.lyrics)}
       {btn('midi-input', 'Use a MIDI keyboard: play notes in', model.midiInputOn, () => void model.setMidiInput(!model.midiInputOn), ICON.keys)}
       {model.tool === 'lyrics' && [1, 2, 3, 4].map((v) => btn(`verse${v}`, `Verse ${v}`, model.lyricVerse === v, () => model.setVerse(v), text(`V${v}`)))}
       {grp('Note length')}
       {DURATIONS.map((d) => btn(d, `${d} note`, model.entryDuration === d, () => model.setEntryDuration(d), ICON[d]))}
-      {btn('dot', 'Dotted', model.entryDots === 1, () => model.toggleDot(), <span className="glyph">.</span>)}
+      {model.tool === 'note' || model.tool === 'rest'
+        ? btn('dot', 'Dotted', model.entryDots === 1, () => model.toggleDot(), <span className="glyph">.</span>, false, 'Dotted: the notes you enter next')
+        : btn('dot', 'Dotted', model.tool === 'mark' && model.mark === 'dot', () => model.pickMark('dot'), <span className="glyph">.</span>, false, 'Dot: then click a note')}
       {grp('Accidental')}
-      {btn('sharp', 'Sharp', model.entryAccidental === '#', () => model.setAccidental('#'), <span className="glyph">♯</span>)}
-      {btn('flat', 'Flat', model.entryAccidental === 'b', () => model.setAccidental('b'), <span className="glyph">♭</span>)}
-      {btn('natural', 'Natural', model.entryAccidental === 'n', () => model.setAccidental('n'), <span className="glyph">♮</span>)}
+      {sign('sharp', 'Sharp', <span className="glyph">♯</span>, 'Sharp: then click a note. To write a new one, hold Shift in Notes')}
+      {sign('flat', 'Flat', <span className="glyph">♭</span>, 'Flat: then click a note. To write a new one, hold Ctrl or Alt in Notes')}
+      {sign('natural', 'Natural', <span className="glyph">♮</span>, 'Natural: then click a note')}
       {grp('Voice')}
       {[1, 2, 3, 4].map((v) => btn(`voice${v}`, `Voice ${v}`, model.voice === v, () => model.setVoice(v), text(String(v))))}
       {grp('Grace notes and chords')}
@@ -128,9 +131,9 @@ export function Palette({ model }: { model: AppModel }) {
       </>}
       {tab === 'marks' && <>
       {grp('Slurs and hairpins')}
-      {btn('tie', 'Tie to next note', Boolean(sel?.tieToNext), () => model.tie(), ICON.tie, !hasNote)}
-      {btn('slur', 'Slur (select a second note with shift-click for a longer slur)', Boolean(sel?.slurStart), () => model.slur(), ICON.slur, !hasNote)}
-      {btn('slur2', 'Phrase slur: a second, outer slur over several notes (select a second note with shift-click)', Boolean(sel?.slur2Start), () => model.slur(2), ICON.slur2, !hasNote)}
+      {sign('tie', 'Tie to next note', ICON.tie, 'Tie: then click the first of the two notes')}
+      {sign('slur', 'Slur', ICON.slur, 'Slur: then click its first and last notes')}
+      {sign('slur2', 'Phrase slur: a second, outer slur over several notes', ICON.slur2, 'Phrase slur: then click its first and last notes')}
       {btn('cresc', 'Crescendo hairpin', sel?.hairpin === 'cresc', () => model.hairpin('cresc'), ICON.cresc, !hasNote)}
       {btn('dim', 'Diminuendo hairpin', sel?.hairpin === 'dim', () => model.hairpin('dim'), ICON.dim, !hasNote)}
       {grp('Dynamics')}

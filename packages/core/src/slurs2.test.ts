@@ -35,7 +35,7 @@ describe('two levels of slur', () => {
   });
 
   it('round-trips through MusicXML as slur numbers 1 and 2, and files with more than two levels are simplified with a warning', () => {
-    const s = make('m1\nS1: (2(C5q D5q) (E5q F5q)2\nm2\nS1: G5w');
+    const s = make('m1\nS1: (2(C5q D5q) (E5q F5q))2\nm2\nS1: G5w');
     const xml = writeMusicXml(s);
     expect(xml).toContain('<slur type="start" number="2"/>');
     const back = parseMusicXml(xml, createSequentialIds(1));

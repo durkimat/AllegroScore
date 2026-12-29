@@ -41,6 +41,13 @@ Status: decisions agreed on 2026-11-24; the keyboard scheme is a proposal to agr
 - Tone (brightness) per part.
 - Paste into several regions.
 
+## Entering notes with the mouse (built)
+The note under the pointer is shown and **heard** as it moves up and down the staff, and again while a note is dragged (only when "Hear edits" is on, and never over music that is playing or paused). Placing a note plays it. Holding **Shift** raises the note on that line or space by a semitone, **Ctrl** or **Alt** lowers it (so it also gives naturals against a key signature); this applies to hovering, placing and dragging, and Shift + A to G does the same when typing.
+
+## Dots, ties, slurs and accidentals: pick the sign, then click (built)
+Dot (outside the note and rest tools, where the button sets the length of what is entered next; a note straight after gives up the time),
+Tie, Slur, Phrase, Sharp, Flat and Natural are tools: pick one, then click the score. An accidental or tie takes one click on a note (again to take it off; on a chord, the note head clicked); a slur takes its first note and then its last. A line at the bottom says what to do next; Esc, or the same button, puts the sign down. Right-click menus and Properties still act on the selected note. The other marks still apply to the selection.
+
 ## Keyboard scheme (built)
 Plain arrows move through the score, Shift grows the selection, Ctrl edits. Active in Select mode.
 

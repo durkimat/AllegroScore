@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { writtenKeyAt } from '@allegroscore/core';
-import { durationTicks, eventTicks, eventsBetween, keyAt, lyricToInput, locateEvent, measureLength, moveStep, parseVoiceKey, pitchAtStaffPosition, pitchToString, resolvePassage, sliceScore, stepPitch, styleInfo } from '@allegroscore/core';
+import { durationTicks, eventTicks, eventsBetween, keyAt, lyricToInput, locateEvent, measureLength, moveStep, parseVoiceKey, nudgePitch, octaveLineAt, pitchAtStaffPosition, pitchToString, resolvePassage, soundingPitch, sliceScore, stepPitch, styleInfo } from '@allegroscore/core';
 import type { Score, Selection, StaffRef } from '@allegroscore/core';
 import { DEFAULT_RENDER_OPTIONS, FOCUS_RENDER_OPTIONS, lineKey, lineScore, replan, spans } from '@allegroscore/render';
 import type { DrawnLine, PlannedLine, ScoreRenderer } from '@allegroscore/render';
@@ -21,6 +21,16 @@ interface EventBox {
   /** Vertical extent of the graphic, in SVG units. */
   y0: number;
   y1: number;
+}
+
+/** Where the pointer is and which keys are held with it. */
+interface PointerAt {
+  clientX: number;
+  clientY: number;
+  shiftKey: boolean;
+  ctrlKey: boolean;
+  altKey: boolean;
+  metaKey: boolean;
 }
 
 interface Cell {
@@ -349,11 +359,16 @@ export function ScoreView({ model }: { model: AppModel }) {
     });
   }, [rendered]);
 
+  // The ghost note belongs to one layout and one tool. Sounding it changes the player's state, which must not wipe it.
+  useLayoutEffect(() => {
+    removeLayers('ghost-layer');
+  }, [rendered, model.tool]);
+
   // Colour proposal notes, mark the selected note, draw the selection and the other overlays.
   useLayoutEffect(() => {
     const host = sheetRef.current;
     if (!host || !rendered) return;
-    for (const id of ['passage-layer', 'sel-layer', 'problem-layer', 'ghost-layer']) removeLayers(id);
+    for (const id of ['passage-layer', 'sel-layer', 'problem-layer']) removeLayers(id);
     for (const [el, cls] of marked.current) el.classList.remove(cls);
     marked.current = [];
     const mark = (id: string, cls: string) => {
@@ -595,8 +610,38 @@ export function ScoreView({ model }: { model: AppModel }) {
     removeLayers('ghost-layer');
   }
 
+  const lastPointer = useRef<PointerAt | null>(null);
+  // Pressing or releasing Shift, Ctrl or Alt changes the note under a pointer that is holding still.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const at = lastPointer.current;
+      if (!at || model.tool !== 'note' || !['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
+      if (e.key === 'Alt') e.preventDefault(); // some browsers would jump to their menu bar
+      lastPointer.current = { ...at, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey };
+      hover(lastPointer.current);
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('keyup', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keyup', onKey);
+    };
+  });
+  /** Shift raises the note under the pointer by a semitone; Ctrl or Alt lowers it. */
+  const heldSemitone = (e: { shiftKey: boolean; ctrlKey: boolean; altKey: boolean; metaKey: boolean }): number => (e.shiftKey ? 1 : e.ctrlKey || e.altKey || e.metaKey ? -1 : 0);
+
+  function leaveScore() {
+    lastPointer.current = null;
+    model.forgetPreview();
+    clearGhost();
+  }
+
   /** Hover preview of the note about to be placed: a faint notehead snapped to the staff, with its pitch name. */
   function onMove(e: React.MouseEvent) {
+    lastPointer.current = { clientX: e.clientX, clientY: e.clientY, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey };
+    hover(lastPointer.current);
+  }
+  function hover(e: PointerAt) {
     if (noteDrag.current?.active) return; // the drag draws its own ghost
     if (model.tool !== 'note') return clearGhost();
     const t = entryTarget(e);
@@ -609,7 +654,11 @@ export function ScoreView({ model }: { model: AppModel }) {
     const entryPart = model.doc.score.parts.find((p) => p.id === t.part)!;
     const clef = entryPart.staves[t.staff]!.clef;
     // The ghost shows the pitch as it is written on this staff (a clarinet's staff reads a tone above what sounds).
-    const pitch = pitchAtStaffPosition(clef, t.halfSpaces, writtenKeyAt(model.doc.score, entryPart, t.measure), model.entryAccidental);
+    const pitch = nudgePitch(pitchAtStaffPosition(clef, t.halfSpaces, writtenKeyAt(model.doc.score, entryPart, t.measure)), heldSemitone(e));
+    if (model.tool === 'note') {
+      const heard = soundingPitch(pitch, entryPart);
+      void model.previewPitches(t.part, [{ ...heard, octave: heard.octave + octaveLineAt(model.doc.score, t.part, t.staff, t.measure, t.startTicks) }]);
+    }
     // Redrawing anything costs a fresh layout of the line, so the ghost is only redrawn when it would look different.
     const key = `${cx},${cy},${pitchToString(pitch)}`;
     const shown = layers.current.get('ghost-layer')?.[0];
@@ -680,7 +729,19 @@ export function ScoreView({ model }: { model: AppModel }) {
     }
     if (model.tool === 'note' || model.tool === 'rest') {
       const t = entryTarget(e);
-      if (t) model.placeAt(t);
+      if (t) model.placeAt({ ...t, semitone: heldSemitone(e) });
+      // placing plays the note, so the pointer resting on it must not play it again
+      const placed = model.selectedEventId ? locateEvent(model.doc.score, model.selectedEventId) : undefined;
+      if (t && placed) model.forgetPreview(t.part, placed.event.pitches);
+      return;
+    }
+    if (model.tool === 'mark') {
+      const n = noteUnder(e);
+      const p = n && pointIn(n.cell.system, e);
+      const loc = n && locateEvent(model.doc.score, n.id);
+      if (!n || !p || !loc) return;
+      const part = model.doc.score.parts.find((x) => x.id === n.cell.staff.part)!;
+      model.applyMark(n.id, pitchAtStaffPosition(part.staves[n.cell.staff.staff]!.clef, halfSpacesAt(n.cell, p), writtenKeyAt(model.doc.score, part, loc.measureIndex)));
       return;
     }
     if (model.tool === 'lyrics') {
@@ -877,14 +938,19 @@ export function ScoreView({ model }: { model: AppModel }) {
         if (Math.hypot(e.clientX - nd.x, e.clientY - nd.y) < 5) return;
         nd.active = true;
         e.currentTarget.setPointerCapture(e.pointerId);
-        model.selectEvent(nd.id);
+        model.selectEvent(nd.id, false);
+        const at = locateEvent(model.doc.score, nd.id);
+        if (at) model.forgetPreview(parseVoiceKey(at.voice).part, at.event.pitches); // silent until the pitch changes
       }
       const p = pointIn(nd.cell.system, e);
       const loc = locateEvent(model.doc.score, nd.id);
       if (p && nd.p0 && loc) {
         const hs = halfSpacesAt(nd.cell, p);
         const delta = hs - halfSpacesAt(nd.cell, nd.p0);
-        const target = stepPitch(loc.event.pitches[0]!, delta, keyAt(model.doc.score, nd.cell.measure));
+        const key = keyAt(model.doc.score, nd.cell.measure);
+        const targets = loc.event.pitches.map((pitch) => nudgePitch(delta === 0 ? pitch : stepPitch(pitch, delta, key), heldSemitone(e)));
+        const target = targets[0]!;
+        void model.previewPitches(parseVoiceKey(loc.voice).part, targets);
         drawGhost(nd.cell, nd.cx + (p.x - nd.p0.x), hs, pitchToString(target));
       }
       return;
@@ -912,7 +978,7 @@ export function ScoreView({ model }: { model: AppModel }) {
       if (p && nd.p0 && loc) {
         const stepW = Math.max(nd.cell.spacing * 1.5, (nd.cell.w * durationTicks(moveStep(loc.event))) / measureLength(model.doc.score, loc.measureIndex));
         const steps = Math.trunc((p.x - nd.p0.x) / stepW);
-        model.dragNote(nd.id, { pitchSteps: halfSpacesAt(nd.cell, p) - halfSpacesAt(nd.cell, nd.p0), steps });
+        model.dragNote(nd.id, { pitchSteps: halfSpacesAt(nd.cell, p) - halfSpacesAt(nd.cell, nd.p0), steps, semitone: heldSemitone(e) });
       }
       return;
     }
@@ -971,7 +1037,7 @@ export function ScoreView({ model }: { model: AppModel }) {
           <div className="paper-title">{model.doc.score.title}</div>
           {model.doc.score.composer && <div className="paper-composer">{model.doc.score.composer}</div>}
         </div>
-        <div className="sheet" ref={sheetRef} onDragStart={(e) => e.preventDefault()} onClick={onClick} onContextMenu={onContextMenu} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={cancelLongPress} onMouseMove={onMove} onMouseLeave={clearGhost} data-view={view} />
+        <div className="sheet" ref={sheetRef} onDragStart={(e) => e.preventDefault()} onClick={onClick} onContextMenu={onContextMenu} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={cancelLongPress} onMouseMove={onMove} onMouseLeave={leaveScore} data-view={view} />
       </div>
       <div className="marquee" data-testid="marquee" ref={marqueeRef} style={{ display: 'none' }} />
       {lyricBox && (

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   CommandError, ScoreDocument, appendMeasures, beatTicksFor, nextEventInVoice, placeEventAcross, toggleTie, applyCommand, createScore, createSequentialIds, deleteToRest, dur, eventPosition, makeEvent, parsePitch, pitchAtStaffPosition,
-  pitchToString, placeEvent, restDurationsFor, setEventDuration, stepPitch, validateScore, voiceKey,
+  pitchToString, placeEvent, restDurationsFor, setDots, setEventDuration, stepPitch, validateScore, voiceKey,
 } from './index';
 import type { Score } from './index';
 
@@ -125,6 +125,28 @@ describe('editing existing events', () => {
     expect(validateScore(s)).toEqual([]);
   });
 
+  it('a dot takes its time from the note straight after, as in a dotted quaver and semiquaver', () => {
+    let s = place(place(fresh(), 0, dur('eighth'), ['C5']), 480, dur('eighth'), ['D5']);
+    const id = s.measures[0]!.voices[voiceKey(V)]![0]!.id;
+    s = applyCommand(s, setDots(s, id, 1, nextId));
+    expect(bar(s).slice(0, 2)).toEqual(['C5:eighth.', 'D5:16th']);
+    expect(validateScore(s)).toEqual([]);
+    s = applyCommand(s, setDots(s, id, 0, nextId));
+    expect(bar(s).slice(0, 3)).toEqual(['C5:eighth', 'R:16th', 'D5:16th']);
+    expect(validateScore(s)).toEqual([]);
+  });
+
+  it('a dot keeps the note\'s tie, and is refused when the next note cannot give up the time', () => {
+    let s = place(place(fresh(), 0, dur('quarter'), ['C5']), 960, dur('eighth'), ['D5']);
+    const id = s.measures[0]!.voices[voiceKey(V)]![0]!.id;
+    expect(() => setDots(s, id, 1, nextId)).toThrow(/no room for a dot/);
+    s = place(fresh(), 0, dur('quarter'), ['C5']);
+    const only = s.measures[0]!.voices[voiceKey(V)]![0]!.id;
+    s = applyCommand(s, { type: 'batch', commands: [toggleTie(place(s, 960, dur('quarter'), ['C5']), only)] });
+    s = applyCommand(s, setDots(s, only, 1, nextId));
+    expect(s.measures[0]!.voices[voiceKey(V)]![0]!.tieToNext).toBe(true);
+  });
+
   it('eventPosition reports bar, voice and offset', () => {
     const s = place(place(fresh(), 0, dur('quarter'), ['C5']), 960, dur('quarter'), ['D5']);
     const second = s.measures[0]!.voices[voiceKey(V)]![1]!;
@@ -216,6 +238,22 @@ describe('ties and adding bars', () => {
     expect(() => toggleTie(s, c!.id)).toThrow(/same pitch/);
     expect(() => toggleTie(s, rest!.id)).toThrow(/Rests cannot be tied/);
     expect(() => toggleTie(s, 'nope')).toThrow(/Unknown event/);
+  });
+
+  it('ties across a barline when the sharp was not repeated, from either note, and names what is in the way', () => {
+    let s = place(fresh(), 2880, dur('quarter'), ['G#4']);
+    s = place(s, 0, dur('quarter'), ['G4'], 1);
+    const first = s.measures[0]!.voices[voiceKey(V)]!.at(-1)!;
+    const second = () => s.measures[1]!.voices[voiceKey(V)]![0]!;
+    s = applyCommand(s, toggleTie(s, second().id));
+    expect(s.measures[0]!.voices[voiceKey(V)]!.at(-1)!.tieToNext).toBe(true);
+    expect(pitchToString(second().pitches[0]!)).toBe('G#4');
+    s = applyCommand(s, toggleTie(s, second().id));
+    expect(s.measures[0]!.voices[voiceKey(V)]!.at(-1)!.tieToNext).toBe(false);
+    s = applyCommand(s, toggleTie(s, first.id));
+    expect(s.measures[0]!.voices[voiceKey(V)]!.at(-1)!.tieToNext).toBe(true);
+    const lone = place(fresh(), 0, dur('quarter'), ['C5']);
+    expect(() => toggleTie(lone, lone.measures[0]!.voices[voiceKey(V)]![0]!.id)).toThrow(/a rest straight after/);
   });
 
   it('appends bars', () => {

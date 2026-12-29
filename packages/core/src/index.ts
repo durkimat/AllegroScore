@@ -12,6 +12,7 @@ export * from './notation';
 export * from './proposals';
 export * from './slice';
 export * from './entry';
+export * from './slurs';
 export * from './edit';
 export * from './clipboard';
 export * from './transpose';

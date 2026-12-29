@@ -66,7 +66,7 @@ describe('dynamics, hairpins and slurs in MusicXML', () => {
     let doc = new ScoreDocument(
       createScore({ parts: [{ id: 'S1', name: 'S', clefs: ['treble'] }, { id: 'PNO', name: 'Piano', clefs: ['treble', 'bass'] }], measures: 1 }, nextId),
     );
-    const r = applyNotation(doc.score, '#allegro 0.2\nm1\nS1: !pp (C5h D5h)\nPNO@1: !cresc E4h !end !ff F4h\nPNO@2: !sfz (C3w)', {
+    const r = applyNotation(doc.score, '#allegro 0.2\nm1\nS1: !pp (C5h D5h)\nPNO@1: !cresc E4h !end !ff F4h\nPNO@2: !sfz C3w', {
       nextId: createSequentialIds(100),
       range: { fromMeasure: 0, toMeasure: 0, staves: [{ part: 'S1', staff: 0 }, { part: 'PNO', staff: 0 }, { part: 'PNO', staff: 1 }] },
     });

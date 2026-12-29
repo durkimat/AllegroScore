@@ -200,8 +200,30 @@ export function setEventDuration(score: Score, eventId: string, duration: Durati
   if (loc.event.tuplet) throw new CommandError('Changing the duration of tuplet notes is not supported yet');
   if (loc.event.grace) throw new CommandError('Grace notes have no duration to change.');
   const pos = eventPosition(score, eventId);
-  const placed = placeEvent(score, { ...pos, duration, pitches: loc.event.pitches, reuseId: eventId }, nextId);
-  return { ...placed, label: 'Change duration' } as Command;
+  // the note keeps its words, marks, ties and slurs: only its length changes
+  const end = pos.startTicks + durationTicks(duration);
+  return replaceSpan(score, { measureId: pos.measureId, voice: pos.voice, start: pos.startTicks, end, events: [{ ...loc.event, duration }], reuseId: eventId }, nextId, 'Change duration');
+}
+
+/**
+ * Adds or removes a note's dot. Where the next note starts straight after, the dot takes its time from that note, as in a dotted
+ * quaver and semiquaver, provided what is left of it can be written as one note.
+ */
+export function setDots(score: Score, eventId: string, dots: Duration['dots'], nextId: IdGenerator): Command {
+  const loc = locateEvent(score, eventId);
+  if (!loc) throw new CommandError(`Unknown event '${eventId}'`);
+  if (loc.event.tuplet || loc.event.grace) return setEventDuration(score, eventId, { ...loc.event.duration, dots }, nextId); // refused there, with the reason
+  const duration = { ...loc.event.duration, dots };
+  const pos = eventPosition(score, eventId);
+  const oldEnd = pos.startTicks + eventTicks(loc.event);
+  const end = pos.startTicks + durationTicks(duration);
+  if (end > measureLength(score, loc.measureIndex)) throw new CommandError('A dot would take this note over the barline. Write the extra part in the next bar and tie the two.');
+  const next = score.measures[loc.measureIndex]!.voices[loc.voice]![loc.index + 1];
+  if (end <= oldEnd || !next || next.pitches.length === 0) return setEventDuration(score, eventId, duration, nextId);
+  const left = oldEnd + eventTicks(next) - end;
+  const shortened = next.tuplet ? undefined : plainDurations().find((d) => durationTicks(d) === left);
+  if (!shortened) throw new CommandError('There is no room for a dot: the note after it cannot give up that much time. Shorten or delete that note first.');
+  return replaceSpan(score, { measureId: pos.measureId, voice: pos.voice, start: pos.startTicks, end: end + left, events: [{ ...loc.event, duration }, { ...next, duration: shortened }], reuseId: eventId }, nextId, dots ? 'Add dot' : 'Remove dot');
 }
 
 /* ---- pitch from a position on the staff ---- */
@@ -345,18 +367,46 @@ export function nextEventInVoice(score: Score, eventId: string): ScoreEvent | un
 
 const samePitches = (a: Pitch[], b: Pitch[]): boolean => a.length === b.length && a.every((p, i) => p.step === b[i]!.step && p.alter === b[i]!.alter && p.octave === b[i]!.octave);
 
-/** Adds or removes the tie from a note to the next note. A tie needs a following note with the same pitches. */
+const sameLines = (a: Pitch[], b: Pitch[]): boolean => a.length === b.length && a.every((p, i) => p.step === b[i]!.step && p.octave === b[i]!.octave);
+
+/** The note, rest or nothing straight before or after an event in its voice, passing over grace notes. A bar left empty is silence. */
+function beside(score: Score, eventId: string, way: 1 | -1): ScoreEvent | undefined {
+  const loc = locateEvent(score, eventId)!;
+  let events = score.measures[loc.measureIndex]!.voices[loc.voice]!;
+  let i = loc.index + way;
+  for (let mi = loc.measureIndex; ; i += way) {
+    if (i < 0 || i >= events.length) {
+      mi += way;
+      events = score.measures[mi]?.voices[loc.voice] ?? [];
+      if (events.length === 0) return undefined;
+      i = way === 1 ? 0 : events.length - 1;
+    }
+    if (!events[i]!.grace) return events[i];
+  }
+}
+
+/**
+ * Adds or removes a tie. Either of the two notes may be named. Notes on the same line or space are taken to be the same note: where
+ * only a sharp, flat or natural differs (as when it was not repeated after a barline), the second takes the first's.
+ */
 export function toggleTie(score: Score, eventId: string): Command {
   const loc = locateEvent(score, eventId);
   if (!loc) throw new CommandError(`Unknown event '${eventId}'`);
   const e = loc.event;
   if (e.pitches.length === 0) throw new CommandError('Rests cannot be tied');
   if (e.grace) throw new CommandError('Grace notes cannot be tied.');
-  if (!e.tieToNext) {
-    const next = nextEventInVoice(score, eventId);
-    if (!next || !samePitches(e.pitches, next.pitches)) throw new CommandError('Nothing to tie to: the next note must have the same pitch.');
-  }
-  return { type: 'replaceEvent', eventId, event: { ...e, tieToNext: !e.tieToNext } };
+  const setTie = (of: ScoreEvent, tieToNext: boolean): Command => ({ type: 'replaceEvent', eventId: of.id, event: { ...of, tieToNext } });
+  if (e.tieToNext) return setTie(e, false);
+  const tie = (from: ScoreEvent, to: ScoreEvent): Command => {
+    if (samePitches(from.pitches, to.pitches)) return setTie(from, true);
+    return { type: 'batch', label: 'Add tie', commands: [{ type: 'setPitches', eventId: to.id, pitches: from.pitches }, setTie(from, true)] };
+  };
+  const next = beside(score, eventId, 1);
+  if (next && sameLines(e.pitches, next.pitches)) return tie(e, next);
+  const previous = beside(score, eventId, -1);
+  if (previous && previous.pitches.length > 0 && sameLines(previous.pitches, e.pitches)) return previous.tieToNext ? setTie(previous, false) : tie(previous, e);
+  const why = !next ? 'there is no note straight after this one' : next.pitches.length === 0 ? 'there is a rest straight after this one' : 'the note after this one is on a different line or space';
+  throw new CommandError(`Nothing to tie to: a tie joins two notes of the same pitch with nothing between, and ${why}.`);
 }
 
 /** Appends empty bars to the end of the score. */
@@ -389,4 +439,14 @@ export function insertBarsAt(score: Score, atIndex: number, count: number, nextI
 export function deleteBarsAt(score: Score, fromIndex: number, toIndex: number): Command {
   if (fromIndex < 0 || toIndex >= score.measures.length || fromIndex > toIndex) throw new CommandError('Invalid bar range');
   return { type: 'deleteMeasures', measureIds: score.measures.slice(fromIndex, toIndex + 1).map((m) => m.id) };
+}
+
+/** The same line or space a semitone higher or lower (a sharp, flat or natural, as the key requires). No further than a double sharp or flat. */
+export function nudgePitch<P extends { alter: number }>(p: P, semitones: number): P {
+  return semitones ? { ...p, alter: Math.max(-2, Math.min(2, p.alter + semitones)) } : p;
+}
+
+/** Every length one note can be written as. */
+function plainDurations(): Duration[] {
+  return (['whole', 'half', 'quarter', 'eighth', '16th', '32nd'] as const).flatMap((base) => ([0, 1, 2] as const).map((dots) => ({ base, dots })));
 }

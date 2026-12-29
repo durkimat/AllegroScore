@@ -1,3 +1,5 @@
+import { looseSlurs } from '../slurs';
+import { keyAlter } from '../entry';
 import { beamBeatTicks, beamPlan } from './beams';
 import { multiRestRuns } from '../parts';
 import { TICKS_PER_QUARTER } from '../duration';
@@ -99,6 +101,7 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
   });
   out.push('</part-list>');
 
+  const loose = looseSlurs(score);
   const runsByPart = new Map(score.parts.map((p) => [p.id, options.multiRests ? multiRestRuns(score, p.id) : []]));
   for (const part of score.parts) {
     out.push(`<part id="${escapeXml(part.id)}">`);
@@ -170,6 +173,8 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
         });
       }
       voices.sort((a, b) => a.ref.staff - b.ref.staff || a.ref.voice - b.ref.voice);
+      const tiedInto = tiesInto(score, mi, voices);
+      const shownAccidentals = isDrumPart(part) ? new Map<string, string[]>() : accidentalsInBar(score, part, mi, voices, tiedInto);
       const lengthOf = (v: (typeof voices)[number]) => (v.wholeBarRest ? barLen : v.events.reduce((s, e) => s + eventTicks(e), 0));
       voices.forEach((v, vi) => {
         if (vi > 0) out.push(`<backup><duration>${lengthOf(voices[vi - 1]!)}</duration></backup>`);
@@ -180,7 +185,7 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
           return;
         }
         const beams = beamPlan(v.events, beamBeatTicks(timeAt(score, mi)));
-        v.events.forEach((e, k) => out.push(...writeEvent(writtenEvent(e, part), voiceNo, staffTag, beams[k]!, isDrumPart(part) ? part.id : undefined, glissInto(score, measure, v.ref, k))));
+        v.events.forEach((e, k) => out.push(...writeEvent(writtenEvent(withoutLooseSlurs(withoutLooseTie(score, mi, v, k), loose), part), voiceNo, staffTag, beams[k]!, isDrumPart(part) ? part.id : undefined, glissInto(score, measure, v.ref, k), shownAccidentals.get(e.id), tiedInto.get(e.id))));
       });
       // "To Coda", "Fine" and the jump stand at the end of the bar, after the notes
       if (part === score.parts[0]) {
@@ -205,6 +210,77 @@ export function writeMusicXml(score: Score, options: WriteOptions = {}): string 
   return options.ids === false ? xml.replace(/(<(?:note|measure)\b[^>]*?) id="[^"]*"/g, '$1') : xml;
 }
 
+const ACCIDENTAL_NAME: Record<number, string> = { [-2]: 'flat-flat', [-1]: 'flat', 0: 'natural', 1: 'sharp', 2: 'double-sharp' };
+
+type BarVoices = { ref: ReturnType<typeof parseVoiceKey>; events: ScoreEvent[] }[];
+
+/**
+ * A tie left on a note whose partner has since been changed or removed is neither heard nor drawn. (At the last bar there is nothing to
+ * compare with, so it stays: the music may continue beyond what is being written.)
+ */
+function withoutLooseTie(score: Score, mi: number, v: BarVoices[number], k: number): ScoreEvent {
+  const e = v.events[k]!;
+  if (!e.tieToNext) return e;
+  const later = v.events.slice(k + 1).find((x) => !x.grace);
+  if (!later && mi === score.measures.length - 1) return e;
+  const next = later ?? score.measures[mi + 1]!.voices[voiceKey(v.ref)]?.find((x) => !x.grace);
+  const matches = next && next.pitches.length === e.pitches.length && e.pitches.every((p, i) => p.step === next.pitches[i]!.step && p.alter === next.pitches[i]!.alter && p.octave === next.pitches[i]!.octave);
+  return matches ? e : { ...e, tieToNext: false };
+}
+
+function withoutLooseSlurs(e: ScoreEvent, loose: Set<string>): ScoreEvent {
+  const gone = (['slurStart', 'slurStop', 'slur2Start', 'slur2Stop'] as const).filter((f) => e[f] && loose.has(`${e.id}:${f}`));
+  return gone.length === 0 ? e : { ...e, ...Object.fromEntries(gone.map((f) => [f, undefined])) };
+}
+
+/** For each event in the bar that a tie arrives at, which of its pitches (by position in the chord) it arrives on. */
+function tiesInto(score: Score, mi: number, voices: BarVoices): Map<string, boolean[]> {
+  const out = new Map<string, boolean[]>();
+  for (const v of voices) {
+    let previous = mi > 0 ? score.measures[mi - 1]!.voices[voiceKey(v.ref)]?.filter((e) => !e.grace).at(-1) : undefined;
+    for (const e of v.events) {
+      if (e.grace) continue;
+      const from = previous?.tieToNext ? previous.pitches : [];
+      const tied = e.pitches.map((p) => from.some((t) => t.step === p.step && t.octave === p.octave && t.alter === p.alter));
+      if (tied.includes(true)) out.set(e.id, tied);
+      previous = e;
+    }
+  }
+  return out;
+}
+
+/**
+ * The sharp, flat or natural signs to draw in one bar of a part, by event id and pitch: a note needs one when its pitch differs from
+ * what the key signature, or an earlier note on the same line or space of the same staff in this bar, has set. A note tied from the one
+ * before carries its pitch over without a sign, and does not set it for later notes in the new bar.
+ */
+function accidentalsInBar(score: Score, part: Score['parts'][number], mi: number, voices: BarVoices, tiedInto: Map<string, boolean[]>): Map<string, string[]> {
+  const key = writtenKey(keyAt(score, mi), part);
+  const notes: { at: number; order: number; staff: number; event: ScoreEvent }[] = [];
+  for (const v of voices) {
+    let at = 0;
+    for (const e of v.events) {
+      notes.push({ at, order: notes.length, staff: e.crossStaff ?? v.ref.staff, event: writtenEvent(e, part) });
+      at += eventTicks(e);
+    }
+  }
+  notes.sort((a, b) => a.at - b.at || a.order - b.order);
+  const state = new Map<string, number>();
+  const shown = new Map<string, string[]>();
+  for (const { staff, event } of notes) {
+    event.pitches.forEach((p, i) => {
+      if (tiedInto.get(event.id)?.[i]) return;
+      const line = `${staff}:${p.step}${p.octave}`;
+      if ((state.get(line) ?? keyAlter(key, p.step)) === p.alter) return;
+      state.set(line, p.alter);
+      const names = shown.get(event.id) ?? [];
+      names[i] = ACCIDENTAL_NAME[p.alter]!;
+      shown.set(event.id, names);
+    });
+  }
+  return shown;
+}
+
 const WEDGE: Record<NonNullable<ScoreEvent['hairpin']>, string> = { cresc: 'crescendo', dim: 'diminuendo', stop: 'stop' };
 
 function writeDirections(e: ScoreEvent, voiceNo: number, staffTag: string): string[] {
@@ -225,18 +301,20 @@ function glissInto(score: Score, measure: Score['measures'][number], ref: Return
   return at > 0 && Boolean(score.measures[at - 1]!.voices[key]?.at(-1)?.gliss);
 }
 
-function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = '', drum?: string, glissStop = false): string[] {
+function writeEvent(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = '', drum?: string, glissStop = false, accidentals: string[] = [], tiedFrom: boolean[] = []): string[] {
   // A cross-staff note stays in its own staff's voice but is drawn on the other staff; dynamics and the like stay with the home staff.
   const noteTag = e.crossStaff !== undefined && staffTag ? `<staff>${e.crossStaff + 1}</staff>` : staffTag;
   const octave = (type: string) => `<direction placement="${type === 'up' ? 'below' : 'above'}"><direction-type><octave-shift type="${type}" size="8"/></direction-type><voice>${voiceNo}</voice>${staffTag}</direction>`;
   // MusicXML: "down" means the notes are written lower than they sound (8va)
-  return [...writeDirections(e, voiceNo, staffTag), ...(e.ottava ? [octave(e.ottava === '8va' ? 'down' : 'up')] : []), ...writeNotes(e, voiceNo, noteTag, beamXml, drum, glissStop), ...(e.ottavaStop ? [octave('stop')] : [])];
+  return [...writeDirections(e, voiceNo, staffTag), ...(e.ottava ? [octave(e.ottava === '8va' ? 'down' : 'up')] : []), ...writeNotes(e, voiceNo, noteTag, beamXml, drum, glissStop, accidentals, tiedFrom), ...(e.ottavaStop ? [octave('stop')] : [])];
 }
 
-function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = '', drum?: string, glissStop = false): string[] {
+function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = '', drum?: string, glissStop = false, accidentals: string[] = [], tiedFrom: boolean[] = []): string[] {
   const common = () => (e.grace ? '' : `<duration>${eventTicks(e)}</duration>`);
   const timeMod = e.tuplet ? `<time-modification><actual-notes>${e.tuplet.actual}</actual-notes><normal-notes>${e.tuplet.normal}</normal-notes></time-modification>` : '';
-  const typeAndDots = `<type${e.cue ? ' size="cue"' : ''}>${TYPE[e.duration.base]}</type>${'<dot/>'.repeat(e.duration.dots)}${timeMod}${e.stem ? `<stem>${e.stem}</stem>` : ''}`;
+  const typeXml = `<type${e.cue ? ' size="cue"' : ''}>${TYPE[e.duration.base]}</type>${'<dot/>'.repeat(e.duration.dots)}`;
+  const afterDots = `${timeMod}${e.stem ? `<stem>${e.stem}</stem>` : ''}`;
+  const typeAndDots = `${typeXml}${afterDots}`;
   const graceTag = e.grace ? `<grace${e.grace === 'acciaccatura' ? ' slash="yes"' : ''}/>` : '';
   const tupletMarks = `${e.tupletStop ? '<tuplet type="stop" number="1"/>' : ''}${e.tupletStart ? '<tuplet type="start" number="1" bracket="yes"/>' : ''}`;
   if (e.pitches.length === 0) {
@@ -246,7 +324,7 @@ function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = 
   return e.pitches.map((p, i) => {
     const id = i === 0 ? e.id : `${e.id}-c${i}`;
     const alter = p.alter !== 0 ? `<alter>${p.alter}</alter>` : '';
-    const tie = e.tieToNext ? '<tie type="start"/>' : '';
+    const tie = `${tiedFrom[i] ? '<tie type="stop"/>' : ''}${e.tieToNext ? '<tie type="start"/>' : ''}`;
     const arts = i === 0 ? (e.articulations ?? []) : [];
     const orn = e.ornament;
     const tremolo = orn?.startsWith('tremolo') ? Number(orn.slice(-1)) : 0;
@@ -256,7 +334,7 @@ function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = 
     const arpeggioXml = orn === 'arpeggio' && e.pitches.length > 1 ? '<arpeggiate/>' : '';
     const artXml = arts.filter((a) => a !== 'fermata').map((a) => `<${a === 'marcato' ? 'strong-accent' : a === 'breath' ? 'breath-mark' : a}/>`).join('');
     const articulationXml = `${artXml ? `<articulations>${artXml}</articulations>` : ''}${ornamentXml}${arts.includes('fermata') ? '<fermata/>' : ''}${arpeggioXml}`;
-    const marks = [articulationXml, e.tieToNext ? '<tied type="start"/>' : '', i === 0 && e.slurStop ? '<slur type="stop" number="1"/>' : '', i === 0 && e.slur2Stop ? '<slur type="stop" number="2"/>' : '', i === 0 && e.slur2Start ? '<slur type="start" number="2"/>' : '', i === 0 && e.slurStart ? '<slur type="start" number="1"/>' : '', i === 0 ? tupletMarks : '', i === 0 && glissStop ? '<glissando type="stop" number="1"/>' : '', i === 0 && e.gliss ? '<glissando type="start" number="1" line-type="solid"/>' : ''].join('');
+    const marks = [articulationXml, tiedFrom[i] ? '<tied type="stop"/>' : '', e.tieToNext ? '<tied type="start"/>' : '', i === 0 && e.slurStop ? '<slur type="stop" number="1"/>' : '', i === 0 && e.slur2Stop ? '<slur type="stop" number="2"/>' : '', i === 0 && e.slur2Start ? '<slur type="start" number="2"/>' : '', i === 0 && e.slurStart ? '<slur type="start" number="1"/>' : '', i === 0 ? tupletMarks : '', i === 0 && glissStop ? '<glissando type="stop" number="1"/>' : '', i === 0 && e.gliss ? '<glissando type="start" number="1" line-type="solid"/>' : ''].join('');
     const notations = marks ? `<notations>${marks}</notations>` : '';
     const lyrics =
       i === 0
@@ -270,7 +348,7 @@ function writeNotes(e: ScoreEvent, voiceNo: number, staffTag: string, beamXml = 
       const head = d?.notehead ? `<notehead>${d.notehead}</notehead>` : '';
       return `<note id="${escapeXml(id)}">${i === 0 ? graceTag : ''}${i > 0 ? '<chord/>' : ''}<unpitched><display-step>${d?.step ?? 'C'}</display-step><display-octave>${d?.octave ?? 5}</display-octave></unpitched>${common()}${tie}<instrument id="${escapeXml(drum)}-D${n}"/><voice>${voiceNo}</voice>${typeAndDots}${head}${staffTag}${i === 0 ? beamXml : ''}${notations}${lyrics}</note>`;
     }
-    return `<note id="${escapeXml(id)}">${i === 0 ? graceTag : ''}${i > 0 ? '<chord/>' : ''}<pitch><step>${p.step}</step>${alter}<octave>${p.octave}</octave></pitch>${common()}${tie}<voice>${voiceNo}</voice>${typeAndDots}${staffTag}${i === 0 ? beamXml : ''}${notations}${lyrics}</note>`;
+    return `<note id="${escapeXml(id)}">${i === 0 ? graceTag : ''}${i > 0 ? '<chord/>' : ''}<pitch><step>${p.step}</step>${alter}<octave>${p.octave}</octave></pitch>${common()}${tie}<voice>${voiceNo}</voice>${typeXml}${accidentals[i] ? `<accidental>${accidentals[i]}</accidental>` : ''}${afterDots}${staffTag}${i === 0 ? beamXml : ''}${notations}${lyrics}</note>`;
   });
 }
 

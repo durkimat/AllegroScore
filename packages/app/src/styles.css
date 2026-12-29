@@ -99,6 +99,7 @@ main { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidd
 .lyric-editor { position: absolute; z-index: 12; display: flex; gap: 4px; align-items: center; }
 .lyric-editor input { width: 120px; border: 2px solid var(--accent); border-radius: var(--r-m); padding: 4px 8px; font: var(--fs-m) system-ui, sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
 .score[data-tool="lyrics"] .sheet { cursor: text; }
+.score[data-tool="mark"] .sheet { cursor: pointer; }
 
 .palette .tabs { display: flex; flex-direction: column; gap: 3px; width: 100%; align-items: center; flex: none; }
 .palette .tabs button { width: 44px; height: 24px; font-size: var(--fs-xs); font-weight: 600; border: 1px solid var(--line); }
@@ -601,3 +602,5 @@ kbd { font-family: system-ui, sans-serif; }
 .chat-text.reply > :last-child { margin-bottom: 0; }
 .chat-text code { font-family: ui-monospace, Menlo, monospace; font-size: var(--fs-s); }
 .chat [data-testid="chat-retry"] { align-self: flex-start; }
+/* The reminder of what the sign in hand does stays until it is put down. */
+.toast.tool-hint { animation: none; width: max-content; }

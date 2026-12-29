@@ -118,9 +118,14 @@ check('the placed note is selected (highlighted)', (await p.locator('.ev-selecte
 await p.getByTestId('pal-up').click();
 await p.getByTestId('pal-select').click();
 check('up button moves A4 to B4', (await bar3())[0] === 'B4:quarter');
-// Sharp applies to the selected note.
+// Sharp is picked up first, then put on the note with a click; Esc puts it down.
 await p.getByTestId('pal-sharp').click();
-check('sharp button alters the selected note', (await bar3())[0] === 'B#4:quarter', (await bar3())[0]);
+const b1 = await p.locator(`.sheet [id="${await p.evaluate(() => __model.doc.score.measures[2].voices['S1:0:1'][0].id)}"] .notehead`).boundingBox();
+await p.mouse.click(b1.x + b1.width / 2, b1.y + b1.height / 2);
+await p.waitForFunction(() => __model.doc.score.measures[2].voices['S1:0:1'][0].pitches[0].alter === 1).catch(() => {});
+check('the Sharp tool sharpens the note clicked, and says what it does', (await bar3())[0] === 'B#4:quarter' && /Sharp: click a note/.test(await p.getByTestId('mark-hint').textContent()), (await bar3())[0]);
+await p.keyboard.press('Escape');
+check('Esc puts the sign down', (await p.getByTestId('mark-hint').count()) === 0 && (await p.evaluate(() => __model.tool)) === 'select');
 // Longer duration overwrites the following rest.
 await p.getByTestId('pal-half').click();
 check('half button lengthens the note over the rest', (await bar3()).join(',') === ['B#4:half', original[1]].join(','), (await bar3()).join(','));
@@ -210,14 +215,17 @@ await p.getByTestId('pal-select').click();
 await clickAt(await onEvent(notes[1].id, 0, true));
 await p.getByTestId('pal-tab-marks').click();
 await p.getByTestId('pal-dyn-mf').click();
-await p.getByTestId('pal-slur').click();
 await p.getByTestId('pal-art-staccato').click();
+await p.getByTestId('pal-slur').click();
+await clickAt(await onEvent(notes[1].id, 0, true));
+await clickAt(await onEvent(notes[2].id, 0, true));
 const marked = await voiceEvents(8);
 const nb = marked.filter((e) => e.pitches.length > 0);
 check('dynamic, slur and staccato applied to the selected note', nb[1].dyn === 'mf' && nb[1].slur[0] === true && nb[2].slur[1] === true && nb[1].art?.includes('staccato'), JSON.stringify(nb[1]));
 
 // Tie button: B4 -> next note is a different pitch, so it is refused with a reason
 await p.getByTestId('pal-tie').click();
+await clickAt(await onEvent(notes[1].id, 0, true));
 check('tie to a different pitch is refused with a reason', (await p.getByTestId('notice').textContent()).includes('same pitch'));
 
 // Tuplet: eighth triplet created over the quarter rest in bar 10
@@ -1510,6 +1518,72 @@ check('the engine offers three contrasting style ideas for the melody, each with
 await tx.getByTestId('style-ask').first().click();
 await tx.waitForFunction(() => document.querySelector('[data-testid="prof-input"]')?.value !== '').catch(() => {});
 check('"Ask Prof for this" puts the request in the prompt box for the composer to send', (await tx.getByTestId('prof-input').inputValue()).startsWith('Write this in the style of '));
+
+// Entering notes with the mouse: heard before they are placed, sharps and flats with a held key, and the signs drawn.
+await tx.evaluate(() => __model.newScore('satb', { title: 'Mouse entry', bars: 4, time: { beats: 4, beatType: 4 }, key: { fifths: 0, mode: 'major' } }));
+await tx.waitForTimeout(1500);
+await tx.getByTestId('pal-note').click();
+const top = await tx.locator('.sheet svg g.staff').first().boundingBox();
+const spot = { x: top.x + top.width * 0.4, y: top.y + top.height * 0.6 };
+const ghost = () => tx.evaluate(() => document.querySelector('#ghost-layer text')?.textContent);
+const heard = () => tx.evaluate(() => __model.lastPreview?.midi[0]);
+await tx.mouse.move(spot.x, spot.y);
+await tx.waitForTimeout(900);
+const plain = await heard();
+check('the note under the pointer is shown and heard, and stays shown', plain !== undefined && (await ghost()) !== undefined);
+await tx.keyboard.down('Shift');
+await tx.waitForTimeout(200);
+check('holding Shift over a still pointer makes it a sharp', (await heard()) === plain + 1 && (await ghost()).includes('#'), await ghost());
+await tx.keyboard.up('Shift');
+await tx.keyboard.down('Control');
+await tx.waitForTimeout(200);
+check('holding Ctrl makes it a flat', (await heard()) === plain - 1);
+await tx.keyboard.up('Control');
+await tx.keyboard.down('Shift');
+await tx.mouse.click(spot.x, spot.y);
+await tx.keyboard.up('Shift');
+await tx.waitForTimeout(1200);
+const picked = () => tx.evaluate(() => __model.selectedEvent?.pitches[0]?.alter);
+const drawn = () => tx.locator('.sheet g.accid use').count();
+check('Shift+click writes a sharp, and its sign is drawn', (await picked()) === 1 && (await drawn()) === 1);
+const onSelected = async () => { const b = await tx.locator(`.sheet [id="${await tx.evaluate(() => __model.doc.score.measures[0].voices['S:0:1'][0].id)}"] .notehead`).boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+await tx.getByTestId('pal-flat').click();
+const head = await onSelected();
+await tx.mouse.click(head.x, head.y);
+await tx.waitForTimeout(1200);
+check('the Flat tool, picked first, changes the note clicked', (await picked()) === -1 && (await drawn()) === 1);
+await tx.mouse.click((await onSelected()).x, (await onSelected()).y);
+await tx.waitForTimeout(1200);
+check('clicking it again returns the note to the key', (await picked()) === 0 && (await drawn()) === 0);
+
+// Ties: picked first, clicked on, and drawn.
+await tx.getByTestId('pal-note').click();
+await tx.getByTestId('pal-quarter').click();
+await tx.keyboard.type('gg');
+await tx.waitForTimeout(1200);
+const pair = await tx.evaluate(() => __model.doc.score.measures.flatMap((m) => m.voices['S:0:1'] ?? []).filter((e) => e.pitches[0]?.step === 'G').map((e) => e.id));
+await tx.getByTestId('pal-tab-marks').click();
+await tx.getByTestId('pal-tie').click();
+const g = await tx.locator(`.sheet [id="${pair[0]}"] .notehead`).boundingBox();
+await tx.mouse.click(g.x + g.width / 2, g.y + g.height / 2);
+await tx.waitForTimeout(1200);
+check('the Tie tool ties the note clicked to the next, and the tie is drawn', (await tx.evaluate((id) => __core.locateEvent(__model.doc.score, id).event.tieToNext, pair[0])) && (await tx.locator('.sheet g.tie path').count()) === 1);
+
+// Dots: a quaver followed by another takes its dot's time from that one.
+await tx.keyboard.press('Escape');
+await tx.getByTestId('pal-tab-notes').click();
+await tx.evaluate(() => __model.newScore('satb', { title: 'Dots', bars: 2, time: { beats: 4, beatType: 4 }, key: { fifths: 0, mode: 'major' } }));
+await tx.waitForTimeout(1200);
+await tx.getByTestId('pal-note').click();
+await tx.getByTestId('pal-eighth').click();
+await tx.keyboard.type('cd');
+await tx.waitForTimeout(1200);
+await tx.getByTestId('pal-select').click();
+await tx.getByTestId('pal-dot').click();
+const q = await tx.locator(`.sheet [id="${await tx.evaluate(() => __model.doc.score.measures[0].voices['S:0:1'][0].id)}"] .notehead`).boundingBox();
+await tx.mouse.click(q.x + q.width / 2, q.y + q.height / 2);
+await tx.waitForTimeout(1200);
+check('the Dot tool dots a quaver, and the next one becomes a semiquaver', (await tx.evaluate(() => __model.doc.score.measures[0].voices['S:0:1'].slice(0, 2).map((e) => e.duration.base + e.duration.dots).join(' '))) === 'eighth1 16th0');
 
 console.log('browser errors:', errs.length ? errs : 'none');
 await b.close();

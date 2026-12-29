@@ -1,3 +1,4 @@
+import { looseSlurs } from './slurs';
 import { CommandError } from './commands';
 import type { Command } from './commands';
 import { eventTicks, locateEvent, parseVoiceKey, ARTICULATIONS } from './model';
@@ -157,6 +158,18 @@ export function toggleSlur(score: Score, fromId: string, toId: string, level: 1 
   if (first[start] && last[stop]) {
     return { type: 'batch', label: `Remove ${what}`, commands: [updateEvent(score, first.id, { [start]: undefined }), updateEvent(score, last.id, { [stop]: undefined })] };
   }
+  // two slurs of one kind cannot overlap: the signs in the file could not be told apart
+  const loose = looseSlurs(score);
+  const has = (e: ScoreEvent, field: typeof start | typeof stop) => Boolean(e[field]) && !loose.has(`${e.id}:${field}`);
+  const voice = locateEvent(score, first.id)!.voice;
+  let under = false;
+  for (const e of score.measures.flatMap((m) => m.voices[voice] ?? [])) {
+    if (e.id === first.id) break;
+    if (has(e, stop)) under = false;
+    if (has(e, start)) under = true;
+  }
+  if (has(first, stop)) under = false;
+  if (under || span.some((e) => (e !== last && has(e, start)) || (e !== first && has(e, stop)))) throw new CommandError(`There is already a ${what} over some of these notes. Remove it first${level === 1 ? ', or use the phrase slur for one that goes round it' : ''}.`);
   return { type: 'batch', label: `Add ${what}`, commands: [updateEvent(score, first.id, { [start]: true }), updateEvent(score, last.id, { [stop]: true })] };
 }
 

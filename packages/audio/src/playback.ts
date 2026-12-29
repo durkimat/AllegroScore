@@ -1,4 +1,4 @@
-import { TICKS_PER_QUARTER, eventTicks, keyAt, measureLength, parseVoiceKey, soundOf, stepPitch, tempoAt, toMidi } from '@allegroscore/core';
+import { TICKS_PER_QUARTER, eventTicks, keyAt, looseSlurs, measureLength, parseVoiceKey, soundOf, stepPitch, tempoAt, toMidi } from '@allegroscore/core';
 import type { Pitch, Measure, Score, ScoreEvent } from '@allegroscore/core';
 import { vowelOf } from './vowels';
 import type { Vowel } from './vowels';
@@ -328,6 +328,7 @@ export function buildPlayback(score: Score, options: PlaybackOptions = {}): Play
     return on ? other : sound;
   };
 
+  const loose = looseSlurs(score);
   const velocityOf = new Map<string, (tick: number) => number>();
   for (const [staffId, marks] of marksByStaff) velocityOf.set(staffId, buildVelocity(marks));
 
@@ -359,7 +360,7 @@ export function buildPlayback(score: Score, options: PlaybackOptions = {}): Play
       const e = it.e;
       if (consumed.has(idx)) return;
       const wasSlurred = slurred;
-      if (e.slurStart) slurred = true;
+      if (e.slurStart && !loose.has(`${e.id}:slurStart`)) slurred = true;
       if (options.vowels) {
         const verse = Math.min(...Object.keys(e.lyrics).map(Number));
         const text = e.lyrics[verse]?.text;
