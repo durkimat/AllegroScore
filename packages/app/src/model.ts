@@ -1473,7 +1473,7 @@ export class AppModel {
   /** Plays a proposal's range (with a bar of lead-in) so options can be compared by ear. */
   async hearProposal(id: string): Promise<void> {
     const p = this.proposals.get(id);
-    await this.hearBars(p.preview, p.range.fromMeasure, p.range.toMeasure);
+    await this.hearBars(this.proposals.previewScore(id), p.range.fromMeasure, p.range.toMeasure);
   }
   /** Plays some bars of a version of the score that is not on the sheet, with a bar of context either side. */
   async hearBars(score: Score, fromMeasure: number, toMeasure: number): Promise<void> {
@@ -1815,7 +1815,7 @@ export class AppModel {
   /** The score the user is looking at: the visible proposal's preview if one is shown, else the real score. */
   get displayed(): Score {
     const shown = this.proposals.visible[0];
-    return shown ? shown.preview : this.doc.score;
+    return shown ? this.proposals.previewScore(shown.id) : this.doc.score;
   }
 
   select(sel: Selection): void {

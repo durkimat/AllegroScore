@@ -124,9 +124,20 @@ export class ProposalStore {
     this.#emit();
   }
 
-  /** The score as it would look with this proposal applied. */
+  #now = new WeakMap<Proposal, { on: Score; result: Score }>();
+
+  /**
+   * The score as it would look if this proposal were accepted now, so that what has changed since it arrived (an instrument, a name, bars elsewhere) is seen
+   * and heard. A proposal that can no longer be accepted shows as it was made.
+   */
   previewScore(id: string): Score {
-    return this.get(id).preview;
+    const p = this.get(id);
+    const on = this.doc.score;
+    const cached = this.#now.get(p);
+    if (cached?.on === on) return cached.result;
+    const result = this.status(id) === 'fresh' ? applyCommand(on, { type: 'batch', commands: p.commands }) : p.preview;
+    this.#now.set(p, { on, result });
+    return result;
   }
 
   /**

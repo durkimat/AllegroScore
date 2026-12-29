@@ -85,6 +85,21 @@ describe('ProposalStore', () => {
     expect(doc.score.measures[4]!.voices[S1]![0]!.pitches[0]!.step).toBe('E');
   });
 
+  it('previews with the instrument chosen after the idea arrived, until the idea no longer fits', () => {
+    const doc = new ScoreDocument(choir());
+    const store = new ProposalStore(doc);
+    const p = store.add(proposalFrom(doc.score, 'A', rework(doc.score, 'D5h{-} F#5h{-ri}')));
+    const part = doc.score.parts[0]!.id;
+    doc.execute({ type: 'setPartInstrument', partId: part, instrument: 'clarinet' });
+    const now = store.previewScore('A');
+    expect(now.parts[0]!.sound).toBe(doc.score.parts[0]!.sound);
+    expect(now.parts[0]!.sound).not.toBe(p.preview.parts[0]!.sound);
+    expect(now.measures[4]!.voices[S1]).toEqual(p.preview.measures[4]!.voices[S1]);
+    expect(store.previewScore('A')).toBe(now);
+    store.accept('A');
+    expect(doc.score.measures[4]!.voices[S1]).toEqual(now.measures[4]!.voices[S1]);
+  });
+
   it('rejects, clears, notifies, and refuses duplicates or invalid commands', () => {
     const doc = new ScoreDocument(choir());
     const store = new ProposalStore(doc);
