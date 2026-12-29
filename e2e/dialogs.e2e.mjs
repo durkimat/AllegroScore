@@ -1,5 +1,5 @@
 // Dialogs work from the keyboard, Score setup shows every part in full, nothing spills out of the palette, and idea cards read well.
-import { chromium } from './browser.mjs';
+import { chromium, tools } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };
 const b = await chromium.launch();
@@ -47,7 +47,7 @@ await p.keyboard.press('n');
 check('keys do not reach the score while a dialog is open', (await p.evaluate(() => __model.tool)) === tool);
 await p.keyboard.press('Escape');
 
-await p.getByTestId('pal-tab-marks').click();
+await tools(p, 'marks');
 const spill = await p.locator('.palette button').evaluateAll((els) => els.filter((el) => el.getClientRects().length && el.scrollWidth > el.clientWidth + 1).map((el) => el.dataset.testid));
 check('no palette mark spills out of its button', spill.length === 0, spill.join(' '));
 const spans = await p.locator('.palette button > .glyph').evaluateAll((els) => els.filter((el) => el.getClientRects().length && el.scrollWidth > el.clientWidth + 1).map((el) => `${el.parentElement.dataset.testid}:${el.scrollWidth}>${el.clientWidth}`));
@@ -75,14 +75,14 @@ check('More shows the others', (await shown()).includes('Check for problems'));
 await d.getByTestId('file-menu').click();
 check('appearance is set in Settings only', (await d.getByTestId('theme-dark').count()) === 0);
 await d.keyboard.press('Escape');
-for (const tab of ['notes', 'marks', 'edit']) {
-  await d.getByTestId(`pal-tab-${tab}`).click();
-  const unnamed = await d.locator('.palette button[data-testid^="pal-"]:not([role="tab"])').evaluateAll((els) => els.filter((el) => !el.querySelector('.t')?.getClientRects().length).map((el) => el.dataset.testid));
-  check(`every tool on the ${tab} tab shows its name`, unnamed.length === 0, unnamed.join(' '));
+for (const tab of ['marks', 'edit']) {
+  await tools(d, tab);
+  const unnamed = await d.locator('.palette button[data-testid^="pal-"]:not(.more)').evaluateAll((els) => els.filter((el) => !el.querySelector('.t')?.getClientRects().length).map((el) => el.dataset.testid));
+  check(`every tool with the ${tab} section open shows its name`, unnamed.length === 0, unnamed.join(' '));
 }
 
 // help: the words are explained, and a dialog whose changes apply at once has no Cancel
-await d.getByTestId('pal-tab-notes').click();
+
 await d.getByTestId('help-open').click();
 await d.getByTestId('glossary-find').fill('leading');
 check('Help explains a theory word', /7th note/.test(await d.getByTestId('glossary').textContent()));
@@ -142,14 +142,14 @@ check('edit playback settings explain each choice', await k.getByText('Just the 
 await k.keyboard.press('Escape');
 await k.keyboard.press('Shift'); await k.getByTestId('prof-tab-prof').focus(); await k.keyboard.press('ArrowRight');
 check('arrows move along the panel tabs', (await focused()) === 'prof-tab-problems' && (await k.getByTestId('problems').count()) === 1);
-await k.getByTestId('pal-tab-notes').focus(); await k.keyboard.press('ArrowLeft');
-check('and along the tool tabs', (await focused()) === 'pal-tab-edit');
+await k.getByTestId('pal-tab-edit').focus(); await k.keyboard.press('Enter');
+check('a section of the toolbar opens from the keyboard', (await k.getByTestId('pal-tab-edit').getAttribute('aria-expanded')) === 'true' && (await focused()) === 'pal-tab-edit');
 await k.evaluate((id) => __model.selectEvent(id), note);
 await k.getByTestId('file-menu').focus();
 await k.keyboard.press('Tab');
 check('Tab leaves a button reached from the keyboard', (await focused()) !== 'file-menu' && (await k.evaluate(() => __model.selectedEventId)) === note, await focused());
-await k.getByTestId('pal-tab-notes').click(); await k.keyboard.press('ArrowRight');
-check('after clicking a tab, the arrows still move about the score', (await k.evaluate(() => __model.selectedEventId)) !== note && (await focused()) === 'pal-tab-notes', await focused());
+await k.getByTestId('pal-tab-edit').click(); await k.keyboard.press('ArrowRight');
+check('after opening a section, the arrows still move about the score', (await k.evaluate(() => __model.selectedEventId)) !== note && (await focused()) === 'pal-tab-edit', await focused());
 
 // a long score stays quick because selecting does not draw it again
 await k.evaluate(() => { window.__drawn = document.querySelector('.sheet svg'); __model.selectEvent(null); });
@@ -160,7 +160,7 @@ check('and takes the mark off again', (await k.locator('.sheet .ev-selected').co
 
 // the highlighted bar goes with the note that was written
 const followed = () => k.evaluate(() => { const at = __core.locateEvent(__model.doc.score, __model.selectedEventId); const s = __model.selection; return s.staves.length === 1 && s.staves[0].part === __core.parseVoiceKey(at.voice).part && s.fromMeasure === at.measureIndex && s.toMeasure === at.measureIndex; });
-await k.evaluate(() => { __model.select({ staves: [{ part: __model.doc.score.parts[0].id, staff: 0 }], fromMeasure: 0, toMeasure: 0 }); __model.setTool('note'); __model.placeAt({ part: __model.doc.score.parts[1].id, staff: 0, measure: 2, startTicks: 0, halfSpaces: 4 }); });
+await k.evaluate(() => { __model.select({ staves: [{ part: __model.doc.score.parts[0].id, staff: 0 }], fromMeasure: 0, toMeasure: 0 }); __model.setTool('select'); __model.placeAt({ part: __model.doc.score.parts[1].id, staff: 0, measure: 2, startTicks: 0, halfSpaces: 4 }); });
 check('after placing a note, its bar and part are highlighted', await followed());
 await k.evaluate(() => __model.select({ staves: [{ part: __model.doc.score.parts[0].id, staff: 0 }], fromMeasure: 0, toMeasure: 0 }));
 await k.keyboard.press('c');

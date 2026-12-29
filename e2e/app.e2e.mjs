@@ -1,4 +1,4 @@
-import { chromium } from './browser.mjs';
+import { chromium, tools } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const b = await chromium.launch();
 const errs = [];
@@ -93,15 +93,15 @@ const bar3 = () => p.evaluate(() => __model.doc.score.measures[2].voices['S1:0:1
 const original = await bar3();
 
 // Select a note with the select tool, delete it: it becomes a rest and the bar stays full.
-let pos = await at(2, 0, 4, 'm3-S1-1');
+let pos = await at(2, 0, 6, 'm3-S1-1');
 await p.mouse.click(pos.x, pos.y);
 await p.waitForFunction(() => document.querySelectorAll('.ev-selected').length > 0);
 check('select tool: clicking a note selects it (highlighted)', true);
-await p.getByTestId('pal-delete').click();
+await tools(p, 'marks'); await p.getByTestId('pal-delete').click();
 check('delete turns the note into a rest of the same length', JSON.stringify(await bar3()) === JSON.stringify(['R:half', original[1]]), JSON.stringify(await bar3()));
 
 // Note tool: hover shows a ghost with the pitch name; click places a quarter note on the A space.
-await p.getByTestId('pal-note').click();
+await p.evaluate(() => __model.setTool('select')); 
 await p.getByTestId('pal-quarter').click();
 pos = await at(2, 0, 3, 'm3-S1-1');
 // picking a note plays it, and the score redraws when that ends, which clears the ghost: nudge the mouse until it shows
@@ -115,11 +115,12 @@ await p.waitForSelector('.ev-selected');
 check('the placed note is selected (highlighted)', (await p.locator('.ev-selected').count()) > 0);
 
 // Up arrow moves the selected note one step. Duration and accidental buttons edit the selection only in the Select tool.
-await p.getByTestId('pal-up').click();
-await p.getByTestId('pal-select').click();
+await tools(p, 'marks'); await p.getByTestId('pal-up').click();
+await p.evaluate(() => __model.setTool('select')); 
 check('up button moves A4 to B4', (await bar3())[0] === 'B4:quarter');
 // Sharp is picked up first, then put on the note with a click; Esc puts it down.
 await p.getByTestId('pal-sharp').click();
+await p.waitForTimeout(1000); // the score is redrawn after the move
 const b1 = await p.locator(`.sheet [id="${await p.evaluate(() => __model.doc.score.measures[2].voices['S1:0:1'][0].id)}"] .notehead`).boundingBox();
 await p.mouse.click(b1.x + b1.width / 2, b1.y + b1.height / 2);
 await p.waitForFunction(() => __model.doc.score.measures[2].voices['S1:0:1'][0].pitches[0].alter === 1).catch(() => {});
@@ -130,13 +131,14 @@ check('Esc puts the sign down', (await p.getByTestId('mark-hint').count()) === 0
 await p.getByTestId('pal-half').click();
 check('half button lengthens the note over the rest', (await bar3()).join(',') === ['B#4:half', original[1]].join(','), (await bar3()).join(','));
 
-// Refuses to cut through an existing note, and says why.
-await p.getByTestId('pal-note').click();
+// A note of another length written on a note joins it as a second voice: nothing is cut.
+await p.evaluate(() => __model.setTool('select')); 
 await p.getByTestId('pal-quarter').click();
 pos = await at(2, 0, 4, 'm3-S1-2');
+const upper = await bar3();
 await p.mouse.click(pos.x, pos.y);
-await p.waitForSelector('[data-testid="notice"]');
-check('placing over an existing note is refused with a reason', (await p.getByTestId('notice').textContent()).includes('cut through an existing note'));
+await p.waitForFunction(() => (__model.doc.score.measures[2].voices['S1:0:2']?.length ?? 0) > 0);
+check('a note of another length written on a note goes into a second voice', JSON.stringify(await bar3()) === JSON.stringify(upper), JSON.stringify([upper, await bar3()]));
 
 // Undo everything: back to the original bar in as many steps as edits.
 let steps = 0;
@@ -171,9 +173,9 @@ const voiceEvents = (bar, key = 'S1:0:1') => p.evaluate(({ bar, key }) => (__mod
 const clickAt = async (pt) => { await p.mouse.move(pt.x, pt.y); await p.mouse.click(pt.x, pt.y); await waitIdle(); };
 
 // Add bars
-await p.getByTestId('pal-addbar').click(); await p.getByTestId('pal-addbar').click(); await waitIdle();
+await tools(p, 'edit'); await p.getByTestId('pal-addbar').click(); await tools(p, 'edit'); await p.getByTestId('pal-addbar').click(); await waitIdle();
 check('add bar twice gives 10 bars', (await p.evaluate(() => __model.doc.score.measures.length)) === 10);
-await p.getByTestId('pal-note').click(); await p.getByTestId('pal-quarter').click();
+await p.evaluate(() => __model.setTool('select')); await p.getByTestId('pal-quarter').click();
 await clickAt(await inBar(8, 0, 3));                                   // A4 at the start of bar 9
 let ev = await voiceEvents(8); await clickAt(await onEvent(ev[1].id, 4)); // B4 on the first rest
 ev = await voiceEvents(8); await clickAt(await onEvent(ev[2].id, 5));     // C5
@@ -185,20 +187,19 @@ ev = await voiceEvents(8); await clickAt(await onEvent(ev[3].id, 6));
 const b9 = await voiceEvents(8), b10 = await voiceEvents(9);
 check('note across the barline becomes two tied notes', b9.at(-1).tie === true && b9.at(-1).pitches.join('') === 'D5' && b10[0].pitches.join('') === 'D5' && b10[0].tie === false, JSON.stringify([b9.at(-1), b10[0]]));
 
-// Chord: shift-free chord mode adds a pitch to the first note
-await p.getByTestId('pal-quarter').click(); await p.getByTestId('pal-chord').click();
+// Chord: shift-free writing above a note of the same length adds a pitch to the first note
+await p.getByTestId('pal-quarter').click();
 await clickAt(await onEvent((await voiceEvents(8))[0].id, 5));
-check('chord mode adds a pitch to the existing note', (await voiceEvents(8))[0].pitches.join(',') === 'A4,C5');
-await p.getByTestId('pal-chord').click();
+check('writing above a note of the same length adds a pitch to the existing note', (await voiceEvents(8))[0].pitches.join(',') === 'A4,C5');
 
 // Second voice
-await p.getByTestId('pal-voice2').click();
+await tools(p, 'marks'); await p.getByTestId('pal-voice2').click();
 await clickAt(await inBar(8, 0, 0));
 check('voice 2 gets its own notes in the same staff', (await voiceEvents(8, 'S1:0:2')).length >= 2 && (await voiceEvents(8, 'S1:0:2'))[0].pitches.join('') === 'E4');
-await p.getByTestId('pal-voice1').click();
+await tools(p, 'marks'); await p.getByTestId('pal-voice1').click();
 
 // Lyrics typed from the keyboard
-await p.getByTestId('pal-lyrics').click();
+await tools(p, 'marks'); await p.getByTestId('pal-lyrics').click();
 const notes = (await voiceEvents(8)).filter((e) => e.pitches.length > 0);
 await clickAt(await onEvent(notes[0].id, 0, true));
 await p.waitForSelector('[data-testid="lyric-input"]');
@@ -211,11 +212,11 @@ check('typing "Glo- ri- a in" sets begin/middle/end/single and advances', sy.joi
 check('lyric editor closes after Enter', (await p.getByTestId('lyric-input').count()) === 0);
 
 // Marks on a selected note: dynamic, slur to next, staccato
-await p.getByTestId('pal-select').click();
+await p.evaluate(() => __model.setTool('select')); 
 await clickAt(await onEvent(notes[1].id, 0, true));
-await p.getByTestId('pal-tab-marks').click();
-await p.getByTestId('pal-dyn-mf').click();
-await p.getByTestId('pal-art-staccato').click();
+await tools(p, 'marks');
+await tools(p, 'marks'); await p.getByTestId('pal-dyn-mf').click();
+await tools(p, 'marks'); await p.getByTestId('pal-art-staccato').click();
 await p.getByTestId('pal-slur').click();
 await clickAt(await onEvent(notes[1].id, 0, true));
 await clickAt(await onEvent(notes[2].id, 0, true));
@@ -229,13 +230,13 @@ await clickAt(await onEvent(notes[1].id, 0, true));
 check('tie to a different pitch is refused with a reason', (await p.getByTestId('notice').textContent()).includes('same pitch'));
 
 // Tuplet: eighth triplet created over the quarter rest in bar 10
-await p.getByTestId('pal-tab-notes').click();
-await p.getByTestId('pal-note').click(); await p.getByTestId('pal-eighth').click(); await p.getByTestId('pal-tuplet3').click();
+
+await p.evaluate(() => __model.setTool('select')); await p.getByTestId('pal-eighth').click(); await tools(p, 'marks'); await p.getByTestId('pal-tuplet3').click();
 const bar10 = await voiceEvents(9);
 await clickAt(await onEvent(bar10[1].id, 3));
 const tup = (await voiceEvents(9)).filter((e) => e.tuplet);
 check('tuplet creates a group of three with the first slot filled', tup.length === 3 && tup[0].pitches.length === 1 && tup[1].pitches.length === 0, JSON.stringify(tup));
-await p.getByTestId('pal-tuplet3').click();
+await tools(p, 'marks'); await p.getByTestId('pal-tuplet3').click();
 await clickAt(await onEvent(tup[1].id, 4));
 check('clicking a tuplet slot fills it', (await voiceEvents(9)).filter((e) => e.tuplet)[1].pitches.join('') === 'B4');
 
@@ -248,14 +249,15 @@ console.log('browser errors (composition):', errs.length ? errs : 'none');
 const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const midiOf = (q) => 12 * (q.octave + 1) + SEMI[q.step] + q.alter;
 const firstMidi = (bar, key) => p.evaluate(({ bar, key, SEMI }) => { const q = __model.doc.score.measures[bar].voices[key][0].pitches[0]; return 12 * (q.octave + 1) + SEMI[q.step] + q.alter; }, { bar, key, SEMI });
-const selectBar = async (bar, staff) => { await p.getByTestId('pal-tab-notes').click(); await p.getByTestId('pal-select').click(); await clickAt(await inBar(bar, staff, 6)); };
-const editTab = () => p.getByTestId('pal-tab-edit').click();
+// a sweep along the staff selects the bar (a click there would write a note)
+const selectBar = async (bar, staff) => { await p.evaluate(() => __model.setTool('select')); const at = await inBar(bar, staff, 6); await p.mouse.move(at.x - 30, at.y); await p.mouse.down(); await p.mouse.move(at.x + 30, at.y, { steps: 6 }); await p.mouse.up(); await waitIdle(); };
+const editTab = () => tools(p, 'edit');
 
 // Copy S1 bar 1 -> paste onto B2 bar 8 using the buttons
 await selectBar(0, 0);
 const src = await p.evaluate(() => JSON.stringify(__model.doc.score.measures[0].voices['S1:0:1'].map((e) => e.pitches)));
-await editTab(); await p.getByTestId('pal-copy').click();
-await selectBar(7, 7); await editTab(); await p.getByTestId('pal-paste').click(); await waitIdle();
+await editTab(); await tools(p, 'edit'); await p.getByTestId('pal-copy').click();
+await selectBar(7, 7); await editTab(); await tools(p, 'edit'); await p.getByTestId('pal-paste').click(); await waitIdle();
 const dst = await p.evaluate(() => JSON.stringify(__model.doc.score.measures[7].voices['B2:0:1'].map((e) => e.pitches)));
 check('copy then paste puts the same notes on another staff and bar', src === dst);
 check('pasted notes have new IDs', await p.evaluate(() => { const a = __model.doc.score.measures[0].voices['S1:0:1'][0].id; const b = __model.doc.score.measures[7].voices['B2:0:1'][0].id; return a !== b; }));
@@ -272,17 +274,17 @@ check('Ctrl+Z undoes the paste', await p.evaluate(() => __model.doc.undoLabel !=
 // Transpose the selected bar up a major second
 await selectBar(3, 1);
 const before = await firstMidi(3, 'S2:0:1');
-await editTab(); await p.getByTestId('pal-transpose').click();
+await editTab(); await tools(p, 'edit'); await p.getByTestId('pal-transpose').click();
 await p.getByTestId('tr-interval').selectOption('major 2nd'); await p.getByTestId('dialog-ok').click(); await waitIdle();
 check('transpose up a major second raises the notes by 2 semitones', (await firstMidi(3, 'S2:0:1')) === before + 2);
 // whole score up a perfect 4th changes the key signature too
-await editTab(); await p.getByTestId('pal-transpose').click();
+await editTab(); await tools(p, 'edit'); await p.getByTestId('pal-transpose').click();
 await p.getByTestId('tr-interval').selectOption('perfect 4th'); await p.getByTestId('tr-score').check(); await p.getByTestId('dialog-ok').click(); await waitIdle();
 check('whole-score transpose changes the key (D major -> G major)', await p.evaluate(() => __model.doc.score.measures[0].key.fifths === 1));
 
 // Bar properties: rehearsal mark, repeat start, and a bass clef on S1 in bar 5, rendered by Verovio
 await selectBar(4, 0);
-await editTab(); await p.getByTestId('pal-barprops').click();
+await editTab(); await tools(p, 'edit'); await p.getByTestId('pal-barprops').click();
 await p.getByTestId('bar-rehearsal').fill('A'); await p.getByTestId('bar-repeat-start').check(); await p.getByTestId('bar-clef').selectOption('bass');
 await p.getByTestId('dialog-ok').click(); await waitIdle();
 const bar5 = await p.evaluate(() => { const m = __model.doc.score.measures[4]; return { reh: m.rehearsal, rs: m.repeatStart, clef: m.clefs?.['S1:0'], time: m.time ?? null, key: m.key ?? null }; });
@@ -293,18 +295,18 @@ check('Verovio draws the rehearsal mark', true);
 // Insert a bar before bar 2 and delete it again
 await selectBar(1, 0);
 const idAt2 = await p.evaluate(() => __model.doc.score.measures[1].id);
-await editTab(); await p.getByTestId('pal-insbar-before').click(); await waitIdle();
+await editTab(); await tools(p, 'edit'); await p.getByTestId('pal-insbar-before').click(); await waitIdle();
 check('insert bar before: 9 bars, new empty bar at position 2', await p.evaluate((id) => __model.doc.score.measures.length === 9 && Object.keys(__model.doc.score.measures[1].voices).length === 0 && __model.doc.score.measures[2].id === id, idAt2));
-await editTab(); await p.getByTestId('pal-delbar').click(); await waitIdle();
+await editTab(); await tools(p, 'edit'); await p.getByTestId('pal-delbar').click(); await waitIdle();
 check('delete bar: back to 8 bars with the original bar restored in place', await p.evaluate((id) => __model.doc.score.measures.length === 8 && __model.doc.score.measures[1].id === id, idAt2));
 
 // Text and pedal on a note
-await p.getByTestId('pal-tab-notes').click(); await p.getByTestId('pal-select').click();
+await p.evaluate(() => __model.setTool('select')); 
 const firstNote = (await voiceEvents(5))[0];
 await clickAt(await onEvent(firstNote.id, 0, true));
-await p.getByTestId('pal-tab-marks').click();
-await p.getByTestId('pal-text').click(); await p.getByTestId('text-input').fill('dolce'); await p.getByTestId('dialog-ok').click(); await waitIdle();
-await p.getByTestId('pal-ped').click(); await waitIdle();
+await tools(p, 'marks');
+await tools(p, 'marks'); await p.getByTestId('pal-text').click(); await p.getByTestId('text-input').fill('dolce'); await p.getByTestId('dialog-ok').click(); await waitIdle();
+await tools(p, 'marks'); await p.getByTestId('pal-ped').click(); await waitIdle();
 check('text and pedal are set on the selected note', await p.evaluate((id) => { const e = __model.doc.score.measures[5].voices['S1:0:1'].find((x) => x.id === id); return e.text === 'dolce' && e.pedal === 'start'; }, firstNote.id));
 await p.waitForFunction(() => document.querySelectorAll('.sheet .pedal').length > 0 && document.querySelectorAll('.sheet .dir').length > 0, null, { timeout: 15000 });
 check('Verovio draws the text and pedal marks', true);
@@ -367,7 +369,7 @@ check('New creates the chosen instruments, bars, title and key', await p.evaluat
 await p.waitForSelector('.sheet svg'); await waitIdle();
 check('an empty new score shows rests in every staff', (await p.locator('.sheet .mRest').count()) >= 6 * 6);
 // write a note so there is something to restore
-await p.getByTestId('pal-tab-notes').click(); await p.getByTestId('pal-note').click(); await p.getByTestId('pal-quarter').click();
+await p.evaluate(() => __model.setTool('select')); await p.getByTestId('pal-quarter').click();
 await clickAt(await inBar(0, 0, 3));
 await p.waitForTimeout(1200);
 check('autosave stores the score in the browser', await p.evaluate(() => (localStorage.getItem('allegroscore:autosave') ?? '').includes('<work-title>My motet</work-title>')));
@@ -389,46 +391,46 @@ console.log('browser errors (files):', errs.length ? errs : 'none');
 // ---------- Pick-up bar, voices 3, verses, ornaments, grace notes ----------
 await menu('file-new'); await p.getByTestId('new-title').fill('Tune'); await p.getByTestId('new-template').selectOption('melody'); await p.getByTestId('new-bars').fill('4'); await p.getByTestId('dialog-ok').click(); await waitIdle();
 await p.waitForSelector('.sheet svg'); await waitIdle();
-await editTab(); await p.getByTestId('pal-barprops').click();
+await editTab(); await tools(p, 'edit'); await p.getByTestId('pal-barprops').click();
 await p.getByTestId('bar-length').fill('1'); await p.getByTestId('dialog-ok').click(); await waitIdle();
 check('bar dialog makes bar 1 a one-beat pick-up bar', await p.evaluate(() => __model.doc.score.measures[0].length === 960));
-await p.getByTestId('pal-tab-notes').click(); await p.getByTestId('pal-note').click(); await p.getByTestId('pal-quarter').click();
+await p.evaluate(() => __model.setTool('select')); await p.getByTestId('pal-quarter').click();
 await clickAt(await inBar(0, 0, 3));
 check('one quarter note completes the pick-up bar (no rests added)', (await voiceEvents(0, 'Mel:0:1')).length === 1);
 await clickAt(await inBar(1, 0, 3));
 check('the next bar is a normal 4-beat bar', (await voiceEvents(1, 'Mel:0:1')).length === 3);
 
 // Voice 3
-await p.getByTestId('pal-voice3').click();
+await tools(p, 'marks'); await p.getByTestId('pal-voice3').click();
 await clickAt(await inBar(1, 0, 0));
 check('voice 3 is available and gets its own notes', (await voiceEvents(1, 'Mel:0:3')).length >= 2);
-await p.getByTestId('pal-voice1').click();
+await tools(p, 'marks'); await p.getByTestId('pal-voice1').click();
 
 // Verse 2 lyrics
-await p.getByTestId('pal-lyrics').click(); await p.getByTestId('pal-verse2').click();
+await tools(p, 'marks'); await p.getByTestId('pal-lyrics').click(); await tools(p, 'marks'); await p.getByTestId('pal-verse2').click();
 await clickAt(await onEvent((await voiceEvents(0, 'Mel:0:1'))[0].id, 0, true));
 await p.waitForSelector('[data-testid="lyric-input"]');
 await p.keyboard.type('Lux'); await p.keyboard.press('Enter'); await waitIdle();
 check('lyrics typed with verse 2 selected go to verse 2', await p.evaluate(() => { const l = __model.doc.score.measures[0].voices['Mel:0:1'][0].lyrics; return l[2]?.text === 'Lux' && l[1] === undefined; }));
 
 // Ornament
-await p.getByTestId('pal-select').click();
+await p.evaluate(() => __model.setTool('select')); 
 const bar2 = (await voiceEvents(1, 'Mel:0:1'))[0];
 await clickAt(await onEvent(bar2.id, 0, true));
-await p.getByTestId('pal-tab-marks').click(); await p.getByTestId('pal-orn-trill').click(); await waitIdle();
+await tools(p, 'marks'); await tools(p, 'marks'); await p.getByTestId('pal-orn-trill').click(); await waitIdle();
 check('trill is set on the selected note and drawn', (await p.evaluate((id) => __model.doc.score.measures[1].voices['Mel:0:1'].find((e) => e.id === id).ornament, bar2.id)) === 'trill');
 await p.waitForFunction(() => document.querySelectorAll('.sheet .trill').length > 0, null, { timeout: 15000 });
 check('Verovio draws the trill', true);
 
 // Grace note before a note
-await p.getByTestId('pal-tab-notes').click(); await p.getByTestId('pal-note').click(); await p.getByTestId('pal-grace-acc').click();
+await p.evaluate(() => __model.setTool('select')); await tools(p, 'marks'); await p.getByTestId('pal-grace-acc').click();
 const noteCount = () => p.evaluate(() => document.querySelectorAll('.sheet g.note').length);
 const notesBefore = await noteCount();
 await clickAt(await onEvent(bar2.id, 6));
 check('a grace note is added before the note and takes no time', await p.evaluate((id) => { const e = __model.doc.score.measures[1].voices['Mel:0:1']; return e[0].grace === 'acciaccatura' && e[1].id === id; }, bar2.id));
 await p.waitForFunction((n) => document.querySelectorAll('.sheet g.note').length === n + 1, notesBefore, { timeout: 15000 });
 check('Verovio draws the grace note', true);
-await p.getByTestId('pal-grace-acc').click();
+await tools(p, 'marks'); await p.getByTestId('pal-grace-acc').click();
 console.log('browser errors (more entry):', errs.length ? errs : 'none');
 
 // ---------- Playback: pitch and timing of every instrument (offline render), then the live transport ----------
@@ -487,7 +489,7 @@ const scale = await p.evaluate(async () => {
 check('a C major scale: each half-second window is dominated by its own note, in order', scale.every((s) => s.best === s.i && Math.abs(s.startSec - s.i * 0.5) < 1e-6), JSON.stringify(scale.map((s) => s.best)));
 
 // Live transport on the current score
-await p.getByTestId('pal-tab-notes').click();
+
 await p.getByTestId('play').click();
 await p.waitForFunction(() => __model.player.state === 'playing' && __model.player.voicesStarted > 0, null, { timeout: 10000 });
 check('Play starts the transport and schedules voices', true);
@@ -696,16 +698,16 @@ await xs.waitForSelector('.sheet svg', { timeout: 30000 });
 const pianoId = await xs.evaluate(() => { const v = Object.entries(__model.doc.score.measures[0].voices).find(([k, e]) => k.startsWith('PNO:0') && e.some((x) => x.pitches.length > 0)); return v[1].find((x) => x.pitches.length > 0).id; });
 const choirId = await xs.evaluate(() => __model.doc.score.measures[0].voices['S1:0:1'].find((x) => x.pitches.length > 0).id);
 await xs.evaluate((id) => __model.selectEvent(id), choirId);
-await xs.getByTestId('pal-tab-marks').click();
+await tools(xs, 'marks');
 check('the cross-staff button is disabled for a one-staff instrument', await xs.getByTestId('pal-cross-staff').isDisabled());
 await xs.evaluate((id) => __model.selectEvent(id), pianoId);
 check('and enabled for a piano note', await xs.getByTestId('pal-cross-staff').isEnabled());
 const yOf = (id) => xs.evaluate((i) => { const el = document.querySelector(`[id="${i}"] .notehead use`); return el ? el.getAttribute('transform') : null; }, id);
 const xsBefore = await yOf(pianoId);
-await xs.getByTestId('pal-cross-staff').click();
+await tools(xs, 'marks'); await xs.getByTestId('pal-cross-staff').click();
 await xs.waitForFunction(([id, b]) => { const el = document.querySelector(`[id="${id}"] .notehead use`); return el && el.getAttribute('transform') !== b; }, [pianoId, xsBefore], { timeout: 15000 });
 check('the note is moved to the other staff in the score and redrawn', await xs.evaluate((id) => Object.values(__model.doc.score.measures[0].voices).flat().find((e) => e.id === id).crossStaff === 1, pianoId));
-await xs.getByTestId('pal-cross-staff').click();
+await tools(xs, 'marks'); await xs.getByTestId('pal-cross-staff').click();
 check('pressing it again puts the note back', await xs.evaluate((id) => Object.values(__model.doc.score.measures[0].voices).flat().find((e) => e.id === id).crossStaff === undefined, pianoId));
 console.log('browser errors (cross-staff):', errs.length ? errs : 'none');
 
@@ -847,7 +849,7 @@ console.log('browser errors (harmonise):', errs.length ? errs : 'none');
 // ---------- Note entry (phone) ----------
 p = await open({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await p.waitForSelector('.sheet svg', { timeout: 30000 });
-check('phone: palette visible at the bottom', await p.getByTestId('pal-note').isVisible());
+check('phone: palette visible at the bottom', await p.getByTestId('pal-quarter').isVisible());
 await p.getByTestId('pal-rest').tap();
 const rect = await p.evaluate(() => { const r = document.querySelector('.sel-rect').getBoundingClientRect(); return { x: r.x + r.width * 0.8, y: r.y + r.height * 0.3 }; });
 await p.touchscreen.tap(rect.x, rect.y);
@@ -980,16 +982,8 @@ check('and expands again', await lay.getByTestId('file-menu').isVisible());
 await lay.getByTestId('stop').click();
 check('Stop ends the live loop', await lay.evaluate(() => __model.loopEdit === null && __model.player.state === 'stopped'));
 check('and picking a note is heard again afterwards', await lay.evaluate((id) => { __model.selectEvent(id, true); return __model.lastAudition !== null; }, firstId));
-// ---- Select / Write mode, drag-select, several regions ----
+// ---- drag-select and several regions ----
 await lay.evaluate(() => { __model.selectEvent(null); __model.setTool('select'); });
-await lay.getByTestId('pal-note').click();
-check('the Notes tool switches to note entry', await lay.evaluate(() => __model.tool === 'note'));
-await lay.keyboard.press('Escape');
-check('Esc returns to Select mode', await lay.evaluate(() => __model.tool === 'select'));
-await lay.keyboard.press('n');
-check('N switches to Write', await lay.evaluate(() => __model.tool === 'note'));
-await lay.keyboard.press('n');
-check('and back to Select', await lay.evaluate(() => __model.tool === 'select'));
 const staffRect = (bar, staff) => lay.evaluate(({ bar, staff }) => { const st = document.querySelectorAll('.sheet g.measure')[bar].querySelectorAll(':scope > g.staff')[staff]; const r = st.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; }, { bar, staff });
 const drag = async (a, b, ctrl = false) => { if (ctrl) await lay.keyboard.down('Control'); await lay.mouse.move(a.x, a.y); await lay.mouse.down(); await lay.mouse.move((a.x + b.x) / 2, (a.y + b.y) / 2, { steps: 4 }); await lay.mouse.move(b.x, b.y, { steps: 4 }); await lay.mouse.up(); if (ctrl) await lay.keyboard.up('Control'); };
 const r23a = await staffRect(1, 0), r23b = await staffRect(2, 1);
@@ -1008,16 +1002,16 @@ await lay.keyboard.down('Control'); await lay.mouse.click((r2.l + r2.r) / 2, r2.
 check('Ctrl-click adds a bar and staff as a third region', await lay.evaluate(() => __model.regions.length === 3));
 await lay.evaluate(() => document.querySelector('.score').scrollTo(0, 0));
 await lay.waitForTimeout(200);
-const r7 = await staffRect(5, 4);
-await lay.mouse.click(r7.r - 4, r7.t + 2);
-check('a plain click on a bar that is not selected goes back to a single selection', await lay.evaluate(() => __model.regions.length === 1 && __model.selection.fromMeasure === 5 && __model.selection.staves[0].part === 'T1'));
-await lay.mouse.click(r7.r - 4, r7.t + 2);
-check('clicking on the selected bar (not on a note) deselects it', await lay.evaluate(() => __model.regions.length === 0 && __model.deselected));
+// a click on the paper beside the music deselects (a click on a staff writes there)
+const paper = await lay.locator('.sheet').boundingBox();
+await lay.mouse.click(paper.x + 3, paper.y + 3);
+check('clicking the paper away from the staves deselects', await lay.evaluate(() => __model.regions.length === 0 && __model.deselected));
 await lay.waitForTimeout(100);
 check('and no selection box is drawn, and the Prof panel says nothing is selected', (await lay.locator('.sel-rect').count()) === 0 && (await lay.getByTestId('selection-note').textContent()).includes('Nothing selected'));
 await lay.getByRole('button', { name: 'Explain' }).isDisabled().then((d) => check('Prof actions are off until something is selected', d));
-await lay.mouse.click(r7.r - 4, r7.t + 2);
-check('clicking a bar selects it again', await lay.evaluate(() => __model.regions.length === 1 && !__model.deselected));
+const r7 = await staffRect(5, 4);
+await lay.mouse.move(r7.l + 8, (r7.t + r7.b) / 2); await lay.mouse.down(); await lay.mouse.move(r7.r - 8, (r7.t + r7.b) / 2, { steps: 6 }); await lay.mouse.up();
+check('a sweep along a bar selects it', await lay.evaluate(() => __model.regions.length === 1 && !__model.deselected && __model.selection.fromMeasure === 5 && __model.selection.staves[0].part === 'T1'));
 await lay.keyboard.press('Escape');
 check('Esc deselects', await lay.evaluate(() => __model.regions.length === 0));
 await lay.mouse.click(r7.r - 4, r7.t + 2);
@@ -1522,30 +1516,30 @@ check('"Ask Prof for this" puts the request in the prompt box for the composer t
 // Entering notes with the mouse: heard before they are placed, sharps and flats with a held key, and the signs drawn.
 await tx.evaluate(() => __model.newScore('satb', { title: 'Mouse entry', bars: 4, time: { beats: 4, beatType: 4 }, key: { fifths: 0, mode: 'major' } }));
 await tx.waitForTimeout(1500);
-await tx.getByTestId('pal-note').click();
+await tx.evaluate(() => __model.setTool('select')); 
 const top = await tx.locator('.sheet svg g.staff').first().boundingBox();
 const spot = { x: top.x + top.width * 0.4, y: top.y + top.height * 0.6 };
 const ghost = () => tx.evaluate(() => document.querySelector('#ghost-layer text')?.textContent);
 const heard = () => tx.evaluate(() => __model.lastPreview?.midi[0]);
-await tx.mouse.move(spot.x, spot.y);
-await tx.waitForTimeout(900);
-const plain = await heard();
-check('the note under the pointer is shown and heard, and stays shown', plain !== undefined && (await ghost()) !== undefined);
-await tx.keyboard.down('Shift');
-await tx.waitForTimeout(200);
-check('holding Shift over a still pointer makes it a sharp', (await heard()) === plain + 1 && (await ghost()).includes('#'), await ghost());
-await tx.keyboard.up('Shift');
-await tx.keyboard.down('Control');
-await tx.waitForTimeout(200);
-check('holding Ctrl makes it a flat', (await heard()) === plain - 1);
-await tx.keyboard.up('Control');
-await tx.keyboard.down('Shift');
-await tx.mouse.click(spot.x, spot.y);
-await tx.keyboard.up('Shift');
-await tx.waitForTimeout(1200);
 const picked = () => tx.evaluate(() => __model.selectedEvent?.pitches[0]?.alter);
 const drawn = () => tx.locator('.sheet g.accid use').count();
-check('Shift+click writes a sharp, and its sign is drawn', (await picked()) === 1 && (await drawn()) === 1);
+await tx.mouse.move(spot.x, spot.y);
+await tx.waitForTimeout(900);
+check('the note under the pointer is shown, silently', (await ghost()) !== undefined && (await heard()) === undefined);
+await tx.mouse.down();
+await tx.waitForTimeout(300);
+const plain = await heard();
+check('and heard as soon as the button is pressed', plain !== undefined && (await ghost()) !== undefined);
+// hold Shift and slide up one line or space: a semitone
+const gap = await tx.locator('.sheet svg g.staff').first().evaluate((staff) => { const ys = [...staff.querySelectorAll(':scope > path')].slice(0, 5).map((l) => l.getBoundingClientRect().y); return (Math.max(...ys) - Math.min(...ys)) / 8; });
+await tx.keyboard.down('Shift');
+await tx.mouse.move(spot.x, spot.y - gap, { steps: 3 });
+await tx.waitForTimeout(300);
+check('holding Shift and sliding up moves by a semitone', (await heard()) === plain + 1 && (await ghost()).includes('#'), `${plain} ${await heard()} ${await ghost()}`);
+await tx.mouse.up();
+await tx.keyboard.up('Shift');
+await tx.waitForTimeout(1200);
+check('letting go writes the sharp, and its sign is drawn', (await picked()) === 1 && (await drawn()) === 1);
 const onSelected = async () => { const b = await tx.locator(`.sheet [id="${await tx.evaluate(() => __model.doc.score.measures[0].voices['S:0:1'][0].id)}"] .notehead`).boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
 await tx.getByTestId('pal-flat').click();
 const head = await onSelected();
@@ -1557,12 +1551,12 @@ await tx.waitForTimeout(1200);
 check('clicking it again returns the note to the key', (await picked()) === 0 && (await drawn()) === 0);
 
 // Ties: picked first, clicked on, and drawn.
-await tx.getByTestId('pal-note').click();
+await tx.evaluate(() => __model.setTool('select')); 
 await tx.getByTestId('pal-quarter').click();
 await tx.keyboard.type('gg');
 await tx.waitForTimeout(1200);
 const pair = await tx.evaluate(() => __model.doc.score.measures.flatMap((m) => m.voices['S:0:1'] ?? []).filter((e) => e.pitches[0]?.step === 'G').map((e) => e.id));
-await tx.getByTestId('pal-tab-marks').click();
+await tools(tx, 'marks');
 await tx.getByTestId('pal-tie').click();
 const g = await tx.locator(`.sheet [id="${pair[0]}"] .notehead`).boundingBox();
 await tx.mouse.click(g.x + g.width / 2, g.y + g.height / 2);
@@ -1571,14 +1565,14 @@ check('the Tie tool ties the note clicked to the next, and the tie is drawn', (a
 
 // Dots: a quaver followed by another takes its dot's time from that one.
 await tx.keyboard.press('Escape');
-await tx.getByTestId('pal-tab-notes').click();
+
 await tx.evaluate(() => __model.newScore('satb', { title: 'Dots', bars: 2, time: { beats: 4, beatType: 4 }, key: { fifths: 0, mode: 'major' } }));
 await tx.waitForTimeout(1200);
-await tx.getByTestId('pal-note').click();
+await tx.evaluate(() => __model.setTool('select')); 
 await tx.getByTestId('pal-eighth').click();
 await tx.keyboard.type('cd');
 await tx.waitForTimeout(1200);
-await tx.getByTestId('pal-select').click();
+await tx.evaluate(() => __model.setTool('select')); 
 await tx.getByTestId('pal-dot').click();
 const q = await tx.locator(`.sheet [id="${await tx.evaluate(() => __model.doc.score.measures[0].voices['S:0:1'][0].id)}"] .notehead`).boundingBox();
 await tx.mouse.click(q.x + q.width / 2, q.y + q.height / 2);

@@ -1,5 +1,5 @@
 // Chord symbols: the Chords dialog, drawing above the staff, transposition, and the choir recipe following them (pad texture).
-import { chromium } from './browser.mjs';
+import { chromium, tools } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const b = await chromium.launch();
 const errs = [];
@@ -20,8 +20,8 @@ await p.evaluate(() => {
 });
 // select the four bars through the model so the dialog acts on them
 await p.evaluate(() => { const part = __model.doc.score.parts[0].id; __model.selection = { staves: [{ part, staff: 0 }], fromMeasure: 0, toMeasure: 3 }; });
-await p.getByTestId('pal-tab-edit').click();
-await p.getByTestId('pal-chords').click();
+await tools(p, 'edit');
+await tools(p, 'edit'); await p.getByTestId('pal-chords').click();
 await p.getByTestId('chords-text').fill('C | G7 C | C Am | G C');
 await p.getByTestId('dialog-ok').click();
 check('the chords are stored per bar', await p.evaluate(() => JSON.stringify(__model.doc.score.measures.map((m) => (m.harmony ?? []).map((h) => h.symbol))) === '[["C"],["G7","C"],["C","Am"],["G","C"]]'));
@@ -30,7 +30,7 @@ check('they are drawn above the staff', await p.evaluate(() => /G7/.test(documen
 await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/chords-1-score.png' });
 
 // a bad entry is explained and nothing changes
-await p.getByTestId('pal-chords').click();
+await tools(p, 'edit'); await p.getByTestId('pal-chords').click();
 check('the dialog is prefilled from the score', (await p.getByTestId('chords-text').inputValue()) === 'C | G7 C | C Am | G C');
 await p.getByTestId('chords-text').fill('C | Zz');
 await p.getByTestId('dialog-ok').click();

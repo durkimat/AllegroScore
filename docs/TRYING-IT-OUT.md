@@ -42,7 +42,7 @@ Nothing to install. In the app, click the model name under **Prof** (it says *De
 1. Select Soprano 1, bars 5-6 and press **Rework this**; compare the options on the score, hear them, accept one, undo it.
 2. Select empty bars on one staff and press **Fill empty bars**; try **Harmonise** over a melody.
 3. Mark a passage (Prof panel ▸ *Mark selection as passage*), give it its own style, add a note, then ask Prof again and read the journal.
-4. Try touch entry (Notes tab), lyrics, tuplets, ties, cross-staff piano notes (Marks tab).
+4. Try touch entry, lyrics, tuplets and cross-staff piano notes (under More), ties.
 5. File ▸ **Print and parts…**: pick one instrument and print or save a PDF.
 6. File ▸ **Save project** (keeps passages) versus **Export standard MusicXML** (plain file for other programs).
 

@@ -67,6 +67,8 @@ export interface PlaceOptions {
   reuseId?: string;
   /** Tie the new event to whatever follows it (used when a note is split across a barline). */
   tieToNext?: boolean;
+  /** Shorten or replace notes that are in the way, instead of refusing. Tuplets are still refused. */
+  overwrite?: boolean;
 }
 
 interface Segment {
@@ -94,7 +96,7 @@ const restEvent = (d: Duration, nextId: IdGenerator): ScoreEvent => ({ id: nextI
 /** Replaces the span [start, end) of one voice in one bar with `events` (rests fill whatever they do not cover). See `placeEvent`. */
 export function replaceSpan(
   score: Score,
-  span: { measureId: string; voice: VoiceRef; start: number; end: number; events: ScoreEvent[]; reuseId?: string; overwriteTuplets?: boolean },
+  span: { measureId: string; voice: VoiceRef; start: number; end: number; events: ScoreEvent[]; reuseId?: string; overwriteTuplets?: boolean; overwrite?: boolean },
   nextId: IdGenerator,
   label: string,
 ): Command {
@@ -120,26 +122,45 @@ export function replaceSpan(
     }
   };
 
+  /** What is left of a note that was in the way, outside the new span: the same pitches, tied if it takes more than one value. */
+  const addRemainder = (note: ScoreEvent, from: number, len: number, keepId: boolean, tieOn: boolean) => {
+    const plain = plainDurations().find((d) => durationTicks(d) === len);
+    const durations = plain ? [plain] : restDurationsFor(len, from, beat, barLen);
+    durations.forEach((duration, i) => {
+      const first = i === 0 && keepId;
+      const piece: ScoreEvent = { ...(first ? note : { pitches: note.pitches, lyrics: {} }), id: first ? note.id : nextId('note'), duration, tieToNext: i < durations.length - 1 || tieOn };
+      isNew.add(piece);
+      final.push(piece);
+    });
+  };
+
   for (const s of segs) {
     const overlaps = s.start < end && s.end > start;
     if (!overlaps) {
       if (s.event) final.push(s.event);
       continue;
     }
-    if (s.event && s.event.pitches.length > 0 && s.event.id !== span.reuseId && (s.start < start || s.end > end)) {
+    if (s.event && s.event.pitches.length > 0 && s.event.id !== span.reuseId && !span.overwrite && (s.start < start || s.end > end)) {
       throw new CommandError('That would cut through an existing note. Delete it first, or choose a position and duration that cover whole notes.');
     }
     if (s.event?.tuplet && !span.overwriteTuplets) throw new CommandError('That would cut through a tuplet. Delete the tuplet notes first.');
     if (s.event) commands.push({ type: 'deleteEvent', eventId: s.event.id });
     if (s === overlapped[0]) {
-      if (s.start < start) addRests(s.start, start - s.start);
+      if (s.start < start) {
+        if (s.event && s.event.pitches.length > 0 && s.event.id !== span.reuseId) addRemainder(s.event, s.start, start - s.start, true, false);
+        else addRests(s.start, start - s.start);
+      }
       for (const e of span.events) {
         isNew.add(e);
         final.push(e);
       }
       if (span.events.length === 0) addRests(start, end - start);
     }
-    if (s === overlapped.at(-1) && s.end > end) addRests(end, s.end - end);
+    if (s === overlapped.at(-1) && s.end > end) {
+      // a note cut in two keeps its id on the part before
+      if (s.event && s.event.pitches.length > 0 && s.event.id !== span.reuseId) addRemainder(s.event, end, s.end - end, s.start >= start, s.event.tieToNext);
+      else addRests(end, s.end - end);
+    }
   }
 
   // Inserts in ascending order of final index (deleted events are gone, kept events keep their relative order).
@@ -164,7 +185,7 @@ export function placeEvent(score: Score, opts: PlaceOptions, nextId: IdGenerator
   };
   return replaceSpan(
     score,
-    { measureId: opts.measureId, voice: opts.voice, start: opts.startTicks, end: opts.startTicks + len, events: [created], ...(opts.reuseId ? { reuseId: opts.reuseId } : {}) },
+    { measureId: opts.measureId, voice: opts.voice, start: opts.startTicks, end: opts.startTicks + len, events: [created], ...(opts.reuseId ? { reuseId: opts.reuseId } : {}), ...(opts.overwrite ? { overwrite: true } : {}) },
     nextId,
     opts.pitches.length === 0 ? 'Enter rest' : 'Enter note',
   );
@@ -343,7 +364,7 @@ export function placeEventAcross(score: Score, opts: PlaceAcrossOptions, nextId:
   flat.forEach((piece, i) => {
     const cmd = placeEvent(
       working,
-      { measureId: working.measures[piece.barIndex]!.id, voice: opts.voice, startTicks: piece.at, duration: piece.duration, pitches: opts.pitches, tieToNext: i < flat.length - 1 },
+      { measureId: working.measures[piece.barIndex]!.id, voice: opts.voice, startTicks: piece.at, duration: piece.duration, pitches: opts.pitches, tieToNext: i < flat.length - 1, ...(opts.overwrite ? { overwrite: true } : {}) },
       nextId,
     );
     working = applyCommand(working, cmd);

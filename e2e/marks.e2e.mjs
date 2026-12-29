@@ -37,7 +37,7 @@ await p.screenshot({ path: (process.env.SHOT_DIR ?? '/tmp') + '/marks-1.png' });
 // under the 8va, clicking where the note is drawn gives the pitch that sounds, an octave up
 const before = await p.evaluate((i) => __core.toMidi(__core.locateEvent(__model.doc.score, i).event.pitches[0]), ids[5]);
 const at = await p.locator(`[id="${ids[5]}"] .notehead`).boundingBox();
-await p.evaluate(() => { __model.setTool('note'); __model.setEntryDuration('half'); });
+await p.evaluate(() => { __model.setTool('select'); __model.setEntryDuration('half'); });
 await p.mouse.click(at.x + at.width / 2, at.y + at.height / 2);
 await p.waitForTimeout(600);
 const after = await p.evaluate(() => __core.toMidi(Object.values(__model.doc.score.measures[1].voices)[0][0].pitches[0]));

@@ -22,3 +22,6 @@ export const chromium = {
     return browser;
   },
 };
+
+/** Opens a section of the toolbar ('marks' is More, 'edit' is Bars), if it is not open already. */
+export const tools = (page, id) => page.evaluate((id) => { const t = document.querySelector(`[data-testid="pal-tab-${id}"]`); if (t?.getAttribute('aria-expanded') === 'false') t.click(); }, id);

@@ -100,13 +100,12 @@ export function App({ model }: { model: AppModel }) {
       else if (!mod && e.key === 'Escape' && model.tool !== 'select') model.setTool('select');
       else if (!mod && model.selectedEventId && e.key === 'Escape') model.selectEvent(null);
       else if (!mod && e.key === 'Escape' && !model.deselected) model.clearSelection();
-      else if (!mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'n' && model.tool !== 'lyrics') model.setTool(model.tool === 'select' ? 'note' : 'select');
       else if (mod && k === 'v') model.paste();
       else if (mod && k === 'z' && !e.shiftKey) model.undo();
       else if (mod && (k === 'y' || (k === 'z' && e.shiftKey))) model.redo();
       // Typing notes: A to G (R or 0 for a rest), 2 to 7 for the length (5 is a quarter), "." for a dot.
-      else if (!mod && !e.altKey && /^[a-g]$/.test(k) && (model.tool === 'note' || model.tool === 'rest' || model.selectedEventId)) model.typeNote(k.toUpperCase() as 'C', e.shiftKey ? 1 : 0);
-      else if (!mod && !e.altKey && (k === 'r' || k === '0') && (model.tool === 'note' || model.tool === 'rest' || model.selectedEventId)) model.typeNote(null);
+      else if (!mod && !e.altKey && /^[a-g]$/.test(k) && (model.tool === 'rest' || (model.tool === 'select' && model.canType))) model.typeNote(k.toUpperCase() as 'C', e.shiftKey ? 1 : 0);
+      else if (!mod && !e.altKey && (k === 'r' || k === '0') && (model.tool === 'rest' || (model.tool === 'select' && model.canType))) model.typeNote(null);
       else if (!mod && !e.altKey && LENGTH_KEYS[k] && model.tool !== 'lyrics') model.setEntryDuration(LENGTH_KEYS[k]!);
       else if (!mod && !e.altKey && k === '.' && model.tool !== 'lyrics') model.toggleDot();
       else if (e.key === ' ' && !mod) model.togglePlay();

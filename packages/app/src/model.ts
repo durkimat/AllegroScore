@@ -13,7 +13,7 @@ import type { ProfProvider, RejectedOption } from '@allegroscore/ai';
 import {
   DEFAULT_REGISTRY, DEFAULT_RULE_SETTINGS, gradeProblems, DEFAULT_STYLE, INTERVALS, SOUNDS, resolveRules, addGraceNote, setOrnament, ProposalStore, addPartFromPreset, createScoreFromTemplate, parseScoreFile, isMidiFile, writeMusicXml, writeMxl, ScoreDocument, appendMeasures, clearRegion, clefAt, copyRegion, createRandomIds, deleteBarsAt, insertBarsAt, invertDirection, keyAt as keyAtBar, pasteClip, setEventText, setPedal, staffList, timeAt, transposeRegion, transposeScore, validateScore, createSequentialIds, deleteToRest, enterLyric, eventTicks, eventsBetween, keyAlter, keyAt,
   CERTAINTY_LEVELS, findPassageFor, journalToMarkdown, newPassage, passageToMarkdown, passagesAt, styleInfo, resolvePassage, scoreWithSnapshot, serializeNotation, styleAt,
-  extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, removeTuplet, setDynamic, setDots, setEventDuration, setHairpin,
+  extractParts, locateEvent, moveEvent, resizeEvent, shiftSemitone, neighbourNote, barNeighbourNote, noteOnNeighbouringStaff, staffOrder, parseVoiceKey, setCrossStaff, normalizeSelection, nextSingableEvent, parseMusicXml, pitchAtStaffPosition, placeEventAcross, placeTuplet, dropEvent, notesDisturbed, eventPosition, removeTuplet, setDynamic, setDots, setEventDuration, setHairpin,
   setTupletSlot, stepPitch, applyCommand, checkScoreRules, tidyScore, uncheckedLines, independenceFacts, textureNotes, rhythmMap, melodyProfile, suggestStyles, reportSegments, toggleArticulation, setStem, setBeam, toggleGlissando, toggleCue, toggleOttava, octaveLineAt, toggleChordPitch, toggleSlur, toggleTie, voiceKey,
 } from '@allegroscore/core';
 import type { Part, PartMix, Pitch, Step } from '@allegroscore/core';
@@ -30,8 +30,11 @@ export type ViewMode = 'full' | 'focus';
 export type Level = 'learn' | 'compose';
 /** What an edit plays: the note alone, the note with chosen parts, or the note with every sounding part. */
 export type AuditionScope = 'single' | 'selected' | 'all';
-export type Tool = 'select' | 'note' | 'rest' | 'lyrics' | 'mark';
+/** `select` is the ordinary pointer: it writes on empty staff and selects and drags what is there. */
+export type Tool = 'select' | 'rest' | 'lyrics' | 'mark';
 /** A sign that is picked first and then put on the score with a click. */
+/** What a toolbar button carries when it is dragged onto the score. */
+export const TOOL_DRAG = 'application/x-allegroscore';
 export type Mark = 'dot' | 'tie' | 'slur' | 'slur2' | 'sharp' | 'flat' | 'natural';
 const MARK_ALTER = { sharp: 1, flat: -1, natural: 0 } as const;
 export type TupletChoice = 3 | 5 | 6;
@@ -112,6 +115,8 @@ export interface EntryTarget {
   halfSpaces: number;
   /** A held key raises (1) or lowers (-1) the pitch of that line or space by a semitone. */
   semitone?: number;
+  /** The written pitch, when it is not simply the one at `halfSpaces` (a chromatic slide). */
+  pitch?: Pitch;
 }
 
 export interface ProfLog {
@@ -289,7 +294,10 @@ export class AppModel {
   rangeEndId: string | null = null;
   voice = 1;
   /** In the Note tool, clicking a note adds/removes a pitch in its chord instead of replacing it. */
-  chordMode = false;
+  /** The selected note was just written, not picked: a length or dot chosen now is for the next note. */
+  #justWritten = false;
+  /** A copied note (or rest); the other clipboard, `clip`, holds bars. */
+  noteClip: Pick<ScoreEvent, 'duration' | 'pitches' | 'articulations' | 'ornament'> | null = null;
   /** In the Note/Rest tools, clicking creates a tuplet group of this many notes. */
   tuplet: TupletChoice | null = null;
   lyricVerse = 1;
@@ -2051,11 +2059,7 @@ export class AppModel {
   #enterAtCursor(input: Step | null | { midi: number }, semitone = 0): void {
     const letter = typeof input === 'string' ? input : null;
     const played = input && typeof input === 'object' ? input.midi : undefined;
-    if (this.tool !== 'note' && this.tool !== 'rest') {
-      const from = this.#cursorFromSelection();
-      this.setTool('note');
-      this.entryCursor = from;
-    }
+    if (this.tool !== 'select' && this.tool !== 'rest') this.setTool('select');
     const cursor = this.entryCursor ?? this.#cursorFromSelection();
     if (!cursor) return;
     const before = this.doc.score;
@@ -2109,16 +2113,28 @@ export class AppModel {
       this.selectedEventId = this.#eventAt(this.doc.score, at.measure, key, at.ticks)?.id ?? null;
       this.rangeEndId = null;
       this.entryCursor = this.#advance(at, length);
+      this.#justWritten = true;
       this.revealSeq++;
     });
     if (this.doc.score !== before) this.#highlightEntry();
     if (input !== null && this.auditionOn && this.selectedEventId) void this.audition();
   }
 
+  /** Whether typing a letter has somewhere to write: after the selected note, or into a selected bar that is still empty. */
+  get canType(): boolean {
+    if (this.selectedEventId) return true;
+    const { staves, fromMeasure, toMeasure } = this.selection;
+    const bar = this.doc.score.measures[fromMeasure];
+    if (this.deselected || !bar || staves.length !== 1 || toMeasure !== fromMeasure) return false;
+    return Object.entries(bar.voices).every(([key, events]) => {
+      const v = parseVoiceKey(key);
+      return v.part !== staves[0]!.part || v.staff !== staves[0]!.staff || events.every((e) => e.pitches.length === 0);
+    });
+  }
   setTool(tool: Tool): void {
     this.tool = tool;
     if (tool !== 'mark') this.mark = this.slurFrom = null;
-    if (tool === 'note' || tool === 'rest') {
+    if (tool === 'rest') {
       this.entryCursor = this.#cursorFromSelection();
       this.selectedEventId = null;
       this.rangeEndId = null;
@@ -2130,6 +2146,8 @@ export class AppModel {
   selectEvent(id: string | null, audition = false): void {
     this.rangeEndId = null;
     this.selectedEventId = id && locateEvent(this.doc.score, id) ? id : null;
+    this.entryCursor = null;
+    this.#justWritten = false;
     if (this.selectedEventId) this.deselected = false;
     this.#bump();
     if (audition && this.auditionOn && this.selectedEventId) void this.audition();
@@ -2144,14 +2162,25 @@ export class AppModel {
   }
 
   setEntryDuration(base: DurationBase): void {
+    // choosing a length means writing again: whatever sign was in hand is put down
+    if (this.tool === 'mark') this.setTool('select');
     this.entryDuration = base;
-    const id = this.tool === 'select' ? this.selectedEventId : null;
+    const id = this.#picked;
     if (id) this.#edit(() => { this.#guardPreview(); this.doc.execute(setEventDuration(this.doc.score, id, { base, dots: this.entryDots }, this.nextId)); });
     else this.#bump();
   }
-  /** The Dot button and the "." key: on the selected note in the Select tool, otherwise for the notes about to be entered. */
+  /** The note the composer picked out, as opposed to one that is selected only because it was just written. */
+  get #picked(): string | null {
+    return this.tool === 'select' && !this.#justWritten ? this.selectedEventId : null;
+  }
+  /** The length and dot for the next note, leaving any selected note as it is (a length dragged from the toolbar). */
+  setNextDuration(base: DurationBase): void {
+    this.entryDuration = base;
+    this.#bump();
+  }
+  /** The Dot button and the "." key: on a picked note, otherwise for the notes about to be written. */
   toggleDot(): void {
-    const id = this.tool === 'select' ? this.selectedEventId : null;
+    const id = this.#picked;
     if (!id) {
       this.entryDots = this.entryDots === 0 ? 1 : 0;
       this.#bump();
@@ -2175,13 +2204,19 @@ export class AppModel {
     this.notice = null;
     this.#bump();
   }
+  /** A sign dragged from the toolbar onto a note. A slur then waits for its other end; anything else is done. */
+  dropMark(mark: Mark, eventId: string, at?: { step: Step; octave: number }): void {
+    if (!(this.tool === 'mark' && this.mark === mark)) this.pickMark(mark);
+    this.applyMark(eventId, at);
+    if (!this.slurFrom) this.setTool('select');
+  }
   /** What to do next with the sign in hand. */
   get markHint(): string | null {
     if (this.tool !== 'mark' || !this.mark) return null;
     if (this.mark === 'dot') return 'Dot: click a note to add or remove its dot. A note straight after gives up the time. Esc to finish.';
     if (this.mark === 'tie') return 'Tie: click the first of two notes of the same pitch. Click it again to remove the tie. Esc to finish.';
     if (this.mark === 'slur' || this.mark === 'slur2') return `${this.mark === 'slur' ? 'Slur' : 'Phrase slur'}: click the ${this.slurFrom ? 'last' : 'first'} note. Esc to finish.`;
-    return `${this.mark[0]!.toUpperCase()}${this.mark.slice(1)}: click a note to put it on, or to take it off. To write a new sharp or flat, use Notes and hold Shift or Ctrl. Esc to finish.`;
+    return `${this.mark[0]!.toUpperCase()}${this.mark.slice(1)}: click a note to put it on, or to take it off. To write a new sharp or flat, hold Shift while you slide the note up or down. Esc to finish.`;
   }
   /** Puts the sign in hand on a note. `at` is the line or space clicked, as written, which picks one note of a chord. */
   applyMark(eventId: string, at?: { step: Step; octave: number }): void {
@@ -2313,33 +2348,50 @@ export class AppModel {
   }
 
   /**
-   * Dragging a note with the mouse: `pitchSteps` is how many steps in the key it moved up (negative: down; the note, or every note of a chord, moves
-   * together) and `steps` how many move steps it shifted in time. One undo step; nothing changes if any part of it is refused (a note in the way).
+   * A note dragged with the mouse: given new pitches, a new place, or both. Whatever is in the way where it lands is shortened or replaced
+   * (or joined, when it lands on a note); the composer is told and one undo puts everything back.
    */
-  dragNote(id: string, change: { pitchSteps?: number; steps?: number; semitone?: number }): void {
+  moveNote(id: string, change: { pitches?: Pitch[]; to?: { part: string; staff: number; measure: number; startTicks: number } }): void {
+    const before = this.doc.score;
+    let landed = id;
     const ok = this.#edit(() => {
       this.#guardPreview();
-      let working = this.doc.score;
-      const commands: Command[] = [];
-      const steps = change.steps ?? 0;
-      for (let i = 0; i < Math.abs(steps); i++) {
-        const cmd = moveEvent(working, id, steps > 0 ? 1 : -1, this.nextId);
-        working = applyCommand(working, cmd);
-        commands.push(cmd);
+      const score = this.doc.score;
+      const loc = locateEvent(score, id);
+      if (!loc) return;
+      const from = eventPosition(score, id);
+      const pitches = change.pitches ?? loc.event.pitches;
+      const samePitch = pitches.length === loc.event.pitches.length && pitches.every((p, i) => toMidi(p) === toMidi(loc.event.pitches[i]!) && p.step === loc.event.pitches[i]!.step);
+      const to = change.to;
+      const moved = to && (to.measure !== loc.measureIndex || to.startTicks !== from.startTicks || to.part !== from.voice.part || to.staff !== from.voice.staff);
+      if (!moved) {
+        if (!samePitch) this.doc.execute({ type: 'setPitches', eventId: id, pitches }, 'Change pitch');
+        return;
       }
-      const loc = locateEvent(working, id);
-      const delta = change.pitchSteps ?? 0;
-      const semitone = change.semitone ?? 0;
-      if ((delta !== 0 || semitone !== 0) && loc && loc.event.pitches.length > 0) {
-        const key = keyAt(working, loc.measureIndex);
-        commands.push({ type: 'setPitches', eventId: id, pitches: loc.event.pitches.map((p) => nudgePitch(delta === 0 ? p : stepPitch(p, delta, key), semitone)) });
-      }
-      if (commands.length > 0) this.doc.execute({ type: 'batch', commands }, steps !== 0 && (delta !== 0 || semitone !== 0) ? 'Drag note' : steps !== 0 ? 'Move note' : 'Change pitch');
+      if (loc.event.tuplet || loc.event.grace) throw new Error('Tuplet and grace notes can only change pitch. Delete and write them again to move them.');
+      // a rest is left where it was; the moved note keeps its id, which passages and the like may refer to
+      const left: ScoreEvent = { id: this.nextId('rest'), duration: loc.event.duration, pitches: [], tieToNext: false, lyrics: {} };
+      const remove: Command = { type: 'batch', commands: [{ type: 'deleteEvent', eventId: id }, { type: 'insertEvent', measureId: from.measureId, voice: from.voice, event: left, index: loc.index }] };
+      const without = applyCommand(score, remove);
+      // it leaves its ties and slurs behind: they were with the notes where it was
+      const kept: Omit<ScoreEvent, 'id'> & { id?: string } = { ...loc.event };
+      for (const key of ['id', 'slurStart', 'slurStop', 'slur2Start', 'slur2Stop'] as const) delete kept[key];
+      const voice = { part: to.part, staff: to.staff, voice: from.voice.voice };
+      const dropped = dropEvent(without, { measureId: score.measures[to.measure]!.id, voice, startTicks: to.startTicks, stack: true, id, event: { ...kept, pitches, tieToNext: false } }, this.nextId);
+      this.doc.execute({ type: 'batch', commands: [remove, dropped.command] }, 'Move note');
+      landed = this.#eventAt(this.doc.score, to.measure, voiceKey(dropped.voice), to.startTicks)?.id ?? id;
     });
-    if (ok) {
-      this.selectEvent(id);
-      if (this.auditionOn) void this.audition();
-    }
+    if (!ok || this.doc.score === before) return;
+    this.selectEvent(landed);
+    this.#highlightEntry();
+    this.#warnDisturbed(before, id);
+    if (this.auditionOn) void this.audition();
+  }
+  /** Says so when writing or moving a note cost other notes their place or length. */
+  #warnDisturbed(before: Score, except?: string): void {
+    if (!notesDisturbed(before, this.doc.score, except)) return;
+    this.#flash('Shortened or replaced what was in the way. Ctrl+Z puts it back.');
+    this.#bump();
   }
   /** Ctrl and left or right: the selected note moves a step earlier or later in its bar, leaving a rest. */
   moveSelected(direction: 1 | -1): void {
@@ -2367,10 +2419,6 @@ export class AppModel {
 
   setVoice(v: number): void {
     this.voice = v;
-    this.#bump();
-  }
-  toggleChordMode(): void {
-    this.chordMode = !this.chordMode;
     this.#bump();
   }
   setVerse(n: number): void {
@@ -2417,11 +2465,12 @@ export class AppModel {
   }
 
   /**
-   * Handles a click/tap in the Note or Rest tool:
-   * on a tuplet slot it fills the slot; with chord mode on a note it adds/removes a chord pitch; with a tuplet chosen it creates a tuplet group;
-   * otherwise it places a note/rest (splitting at barlines with ties, adding bars as needed). The result is selected so it can be nudged.
+   * Writes at a place on the staff (a note, or a rest with the Rest sign): on a tuplet slot it fills the slot; with a tuplet chosen it
+   * creates a tuplet group; on a note it makes a chord (same length) or a second voice (another length); otherwise it takes the place of
+   * what is there, splitting at barlines with ties and adding bars as needed. The result is selected so it can be nudged.
+   * `quiet`: the note has already been heard while the button was held.
    */
-  placeAt(t: EntryTarget): void {
+  placeAt(t: EntryTarget, options: { quiet?: boolean } = {}): void {
     const before = this.doc.score;
     const ok = this.#edit(() => {
       this.#guardPreview();
@@ -2429,7 +2478,7 @@ export class AppModel {
       const part = score.parts.find((p) => p.id === t.part)!;
       const clef = part.staves[t.staff]!.clef;
       // What is clicked is the written pitch; the score holds what sounds.
-      let pitch = this.tool === 'rest' ? undefined : soundingPitch(pitchAtStaffPosition(clef, t.halfSpaces, writtenKeyAt(score, part, t.measure)), part);
+      let pitch = this.tool === 'rest' ? undefined : soundingPitch(t.pitch ?? pitchAtStaffPosition(clef, t.halfSpaces, writtenKeyAt(score, part, t.measure)), part);
       if (pitch) pitch = nudgePitch(pitch, t.semitone ?? 0);
       // under an octave line a position on the staff sounds an octave away from where it is written
       if (pitch) pitch = { ...pitch, octave: pitch.octave + octaveLineAt(score, t.part, t.staff, t.measure, t.startTicks) };
@@ -2450,25 +2499,27 @@ export class AppModel {
         this.selectedEventId = hit.id;
         return;
       }
-      if (this.chordMode && pitch && hit && hit.pitches.length > 0) {
-        this.doc.execute(toggleChordPitch(score, hit.id, pitch));
-        this.selectedEventId = hit.id;
-        return;
-      }
       let cmd: Command;
+      let into = key;
       if (this.tuplet) {
         cmd = placeTuplet(score, { measureId, voice, startTicks: t.startTicks, written: { base: this.entryDuration, dots: 0 }, ratio: TUPLET_RATIO[this.tuplet], firstPitches: pitch ? [pitch] : [] }, this.nextId);
       } else {
-        cmd = placeEventAcross(score, { measureId, voice, startTicks: t.startTicks, duration: { base: this.entryDuration, dots: this.entryDots }, pitches: pitch ? [pitch] : [], extendScore: true }, this.nextId);
+        const dropped = dropEvent(score, { measureId, voice, startTicks: t.startTicks, stack: true, event: { duration: { base: this.entryDuration, dots: this.entryDots }, pitches: pitch ? [pitch] : [], tieToNext: false, lyrics: {} } }, this.nextId);
+        cmd = dropped.command;
+        into = voiceKey(dropped.voice);
       }
-      this.doc.execute(cmd);
-      this.selectedEventId = this.#eventAt(this.doc.score, t.measure, key, t.startTicks)?.id ?? null;
+      this.doc.execute(cmd, pitch ? 'Enter note' : 'Enter rest');
+      const placed = this.#eventAt(this.doc.score, t.measure, into, t.startTicks);
+      this.selectedEventId = placed?.id ?? null;
       this.rangeEndId = null;
-      const placed = this.#eventAt(this.doc.score, t.measure, key, t.startTicks);
+      this.#justWritten = true;
       if (placed) this.entryCursor = this.#advance({ part: t.part, staff: t.staff, measure: t.measure, ticks: t.startTicks }, eventTicks(placed));
     });
-    if (this.doc.score !== before) this.#highlightEntry();
-    if (ok && this.tool !== 'rest' && this.auditionOn) void this.audition();
+    if (this.doc.score !== before) {
+      this.#highlightEntry();
+      this.#warnDisturbed(before);
+    }
+    if (ok && !options.quiet && this.tool !== 'rest' && this.auditionOn) void this.audition();
   }
 
   /** The highlighted bar follows the note just written, so that what is said about the selection (and asked of Prof) is about that part. */
@@ -2636,7 +2687,17 @@ export class AppModel {
     this.noticeSeq++;
   }
 
+  /** Ctrl+C: the selected note if there is one, otherwise the selected bars. */
   copy(): void {
+    const event = this.rangeEndId ? undefined : this.selectedEvent;
+    if (!event) return this.copyBars();
+    const { duration, pitches, articulations, ornament } = event;
+    this.noteClip = { duration, pitches, ...(articulations ? { articulations } : {}), ...(ornament ? { ornament } : {}) };
+    this.clip = null;
+    this.#flash(`Copied the ${pitches.length === 0 ? 'rest' : pitches.length > 1 ? 'chord' : 'note'}. Ctrl+V puts it after the selected note.`);
+    this.#bump();
+  }
+  copyBars(): void {
     if (this.regions.length > 1) {
       this.#flash('Copy and cut work on one region at a time. Select a single box first.');
       this.#bump();
@@ -2644,6 +2705,7 @@ export class AppModel {
     }
     try {
       this.clip = copyRegion(this.doc.score, this.selection);
+      this.noteClip = null;
       this.#flash(`Copied ${this.clip.barLengths.length} bar${this.clip.barLengths.length > 1 ? 's' : ''} of ${this.clip.staves.length} staff${this.clip.staves.length > 1 ? 'es' : ''}.`);
     } catch (e) {
       this.#flash((e as Error).message);
@@ -2651,7 +2713,15 @@ export class AppModel {
     this.#bump();
   }
   cut(): void {
-    this.copy();
+    if (this.selectedEventId && !this.rangeEndId) {
+      this.copy();
+      this.deleteSelected();
+      return;
+    }
+    this.cutBars();
+  }
+  cutBars(): void {
+    this.copyBars();
     if (this.clip) this.#edit(() => { this.#guardPreview(); this.doc.execute(clearRegion(this.doc.score, this.selection), 'Cut'); });
   }
   /** Clears every selected region (clearing twice is harmless, so overlapping regions are fine). */
@@ -2665,6 +2735,7 @@ export class AppModel {
   }
   /** Pastes at the first selected staff and bar. The selection then covers what was pasted. */
   paste(): void {
+    if (this.noteClip) return this.#pasteNote();
     const clip = this.clip;
     if (!clip) {
       this.#flash('Nothing copied yet.');
@@ -2685,6 +2756,45 @@ export class AppModel {
       this.deselected = false;
       this.selectedEventId = null;
     });
+  }
+
+  /** A copied note goes straight after the selected one and is selected, so that Ctrl+V again lays down the next. */
+  #pasteNote(): void {
+    const clip = this.noteClip!;
+    const score = this.doc.score;
+    const selected = this.selectedEventId ? locateEvent(score, this.selectedEventId) : undefined;
+    let at: { part: string; staff: number; measure: number; ticks: number } | null;
+    let voice = this.voice;
+    if (selected) {
+      const pos = eventPosition(score, selected.event.id);
+      voice = pos.voice.voice;
+      let measure = selected.measureIndex;
+      let ticks = pos.startTicks + eventTicks(selected.event);
+      if (ticks >= measureLength(score, measure)) { measure++; ticks = 0; }
+      at = { part: pos.voice.part, staff: pos.voice.staff, measure, ticks };
+    } else at = this.#cursorFromSelection();
+    if (!at) {
+      this.#flash('Select a note or a bar to paste after.');
+      this.#bump();
+      return;
+    }
+    let landed: string | null = null;
+    const ok = this.#edit(() => {
+      this.#guardPreview();
+      if (at.measure >= this.doc.score.measures.length) this.doc.execute(appendMeasures(1, this.nextId), 'Add bar');
+      const now = this.doc.score;
+      const target = { part: at.part, staff: at.staff, voice };
+      const dropped = dropEvent(now, { measureId: now.measures[at.measure]!.id, voice: target, startTicks: at.ticks, stack: false, event: { ...clip, tieToNext: false, lyrics: {} } }, this.nextId);
+      this.doc.execute(dropped.command, 'Paste note');
+      landed = this.#eventAt(this.doc.score, at.measure, voiceKey(target), at.ticks)?.id ?? null;
+    });
+    if (!ok || !landed) return;
+    this.selectEvent(landed);
+    this.#highlightEntry();
+    this.revealSeq++;
+    this.#warnDisturbed(score);
+    this.#bump();
+    if (this.auditionOn) void this.audition();
   }
 
   /** Transposes the selection or the whole score by an interval (named, up or down). */

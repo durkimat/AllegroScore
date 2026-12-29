@@ -12,7 +12,6 @@ await p.waitForSelector('.sheet svg', { timeout: 30000 });
 await p.evaluate(() => { __model.newScore('melody', { title: 'Typed', bars: 2, time: { beats: 4, beatType: 4 }, key: { fifths: 1, mode: 'major' } }); });
 await p.waitForTimeout(800);
 const read = () => p.evaluate(() => __model.doc.score.measures.map((m) => Object.values(m.voices).flat().map((e) => (e.pitches.length ? e.pitches.map((x) => x.step + (x.alter === 1 ? '#' : '') + x.octave).join('+') : 'r') + ':' + e.duration.base + '.'.repeat(e.duration.dots)).join(' ')).join(' | '));
-await p.locator('body').press('n');
 for (const k of ['g', 'a', 'b', 'f']) await p.keyboard.press(k);
 check('letters type quarters, the octave nearest the note before, sharpened by the key', (await read()).startsWith('G4:quarter A4:quarter B4:quarter F#4:quarter') || (await read()).startsWith('G4:quarter A4:quarter B4:quarter F#5:quarter'), await read());
 await p.keyboard.press('4'); await p.keyboard.press('c'); await p.keyboard.press('d');

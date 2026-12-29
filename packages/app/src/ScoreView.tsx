@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { writtenKeyAt } from '@allegroscore/core';
-import { durationTicks, eventTicks, eventsBetween, keyAt, lyricToInput, locateEvent, measureLength, moveStep, parseVoiceKey, nudgePitch, octaveLineAt, pitchAtStaffPosition, pitchToString, resolvePassage, soundingPitch, sliceScore, stepPitch, styleInfo } from '@allegroscore/core';
-import type { Score, Selection, StaffRef } from '@allegroscore/core';
+import { durationTicks, eventTicks, eventsBetween, keyAt, lyricToInput, locateEvent, measureLength, moveStep, parseVoiceKey, octaveLineAt, shiftSemitone, pitchAtStaffPosition, pitchToString, resolvePassage, soundingPitch, sliceScore, stepPitch, styleInfo } from '@allegroscore/core';
+import type { DurationBase, Pitch, Score, Selection, StaffRef, Step } from '@allegroscore/core';
 import { DEFAULT_RENDER_OPTIONS, FOCUS_RENDER_OPTIONS, lineKey, lineScore, replan, spans } from '@allegroscore/render';
 import type { DrawnLine, PlannedLine, ScoreRenderer } from '@allegroscore/render';
-import type { AppModel, EntryTarget } from './model';
+import { TOOL_DRAG } from './model';
+import type { AppModel, EntryTarget, Mark } from './model';
 import { linePicture, readEngraving, roomIn } from './sheet';
 import type { Room } from './sheet';
 import { followLine } from './follow';
@@ -28,9 +29,6 @@ interface PointerAt {
   clientX: number;
   clientY: number;
   shiftKey: boolean;
-  ctrlKey: boolean;
-  altKey: boolean;
-  metaKey: boolean;
 }
 
 interface Cell {
@@ -611,14 +609,13 @@ export function ScoreView({ model }: { model: AppModel }) {
   }
 
   const lastPointer = useRef<PointerAt | null>(null);
-  // Pressing or releasing Shift, Ctrl or Alt changes the note under a pointer that is holding still.
+  // Pressing or releasing Shift changes the note being slid by a pointer that is holding still.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const at = lastPointer.current;
-      if (!at || model.tool !== 'note' || !['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
-      if (e.key === 'Alt') e.preventDefault(); // some browsers would jump to their menu bar
-      lastPointer.current = { ...at, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey };
-      hover(lastPointer.current);
+      if (!at || e.key !== 'Shift' || !(placing.current || noteDrag.current?.active)) return;
+      lastPointer.current = { ...at, shiftKey: e.shiftKey };
+      slide(lastPointer.current);
     };
     window.addEventListener('keydown', onKey);
     window.addEventListener('keyup', onKey);
@@ -627,52 +624,46 @@ export function ScoreView({ model }: { model: AppModel }) {
       window.removeEventListener('keyup', onKey);
     };
   });
-  /** Shift raises the note under the pointer by a semitone; Ctrl or Alt lowers it. */
-  const heldSemitone = (e: { shiftKey: boolean; ctrlKey: boolean; altKey: boolean; metaKey: boolean }): number => (e.shiftKey ? 1 : e.ctrlKey || e.altKey || e.metaKey ? -1 : 0);
-
   function leaveScore() {
     lastPointer.current = null;
     model.forgetPreview();
     clearGhost();
   }
 
-  /** Hover preview of the note about to be placed: a faint notehead snapped to the staff, with its pitch name. */
+  /** A faint notehead where a click would write, snapped to the staff, with its pitch name. Silent until the button is pressed. */
   function onMove(e: React.MouseEvent) {
-    lastPointer.current = { clientX: e.clientX, clientY: e.clientY, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey };
-    hover(lastPointer.current);
-  }
-  function hover(e: PointerAt) {
-    if (noteDrag.current?.active) return; // the drag draws its own ghost
-    if (model.tool !== 'note') return clearGhost();
+    lastPointer.current = { clientX: e.clientX, clientY: e.clientY, shiftKey: e.shiftKey };
+    if (placing.current || noteDrag.current?.active || drag.current?.active) return; // a press draws its own
+    if (model.tool !== 'select' || e.shiftKey || e.ctrlKey || e.metaKey || headUnder(e) || (e.target as Element).closest?.('g.part-label')) return clearGhost();
     const t = entryTarget(e);
     const hit = locate(e);
     if (!t || !hit) return clearGhost();
-    const { cell } = hit;
-    const ev = cell.events.find((x) => x.start === t.startTicks);
-    const cx = ev ? ev.cx : cell.x + cell.w * 0.3;
-    const cy = cell.bottomLine - (t.halfSpaces * cell.spacing) / 2;
-    const entryPart = model.doc.score.parts.find((p) => p.id === t.part)!;
-    const clef = entryPart.staves[t.staff]!.clef;
-    // The ghost shows the pitch as it is written on this staff (a clarinet's staff reads a tone above what sounds).
-    const pitch = nudgePitch(pitchAtStaffPosition(clef, t.halfSpaces, writtenKeyAt(model.doc.score, entryPart, t.measure)), heldSemitone(e));
-    if (model.tool === 'note') {
-      const heard = soundingPitch(pitch, entryPart);
-      void model.previewPitches(t.part, [{ ...heard, octave: heard.octave + octaveLineAt(model.doc.score, t.part, t.staff, t.measure, t.startTicks) }]);
-    }
+    const pitch = writtenAt(t.part, t.staff, t.measure, t.halfSpaces);
+    const cx = columnX(hit.cell, t.startTicks);
     // Redrawing anything costs a fresh layout of the line, so the ghost is only redrawn when it would look different.
-    const key = `${cx},${cy},${pitchToString(pitch)}`;
+    const key = `${cx},${t.halfSpaces},${pitchToString(pitch)}`;
     const shown = layers.current.get('ghost-layer')?.[0];
     if (shown?.isConnected && shown.getAttribute('data-key') === key) return;
-    clearGhost();
-    const g = layer('ghost-layer', cell.system, true);
-    if (!g) return;
-    g.setAttribute('data-key', key);
-    const head = document.createElementNS(NS, 'ellipse');
-    Object.entries({ cx, cy, rx: cell.spacing * 0.7, ry: cell.spacing * 0.5, class: 'ghost-head' }).forEach(([k, v]) => head.setAttribute(k, String(v)));
-    const label = document.createElementNS(NS, 'text');
-    Object.entries({ x: cx + cell.spacing * 1.2, y: cy + cell.spacing * 0.4, class: 'ghost-label', 'font-size': cell.spacing * 1.3 }).forEach(([k, v]) => label.setAttribute(k, String(v)));
-    label.textContent = pitchToString(pitch);
-    g.append(head, label);
+    drawGhost(hit.cell, cx, t.halfSpaces, pitchToString(pitch));
+    layers.current.get('ghost-layer')?.[0]?.setAttribute('data-key', key);
+  }
+  /** The written pitch at a line or space of a staff. */
+  function writtenAt(partId: string, staff: number, measure: number, halfSpaces: number): Pitch {
+    const part = model.doc.score.parts.find((p) => p.id === partId)!;
+    return pitchAtStaffPosition(part.staves[staff]!.clef, halfSpaces, writtenKeyAt(model.doc.score, part, measure));
+  }
+  function columnX(cell: Cell, ticks: number): number {
+    return cell.events.find((x) => x.start === ticks)?.cx ?? cell.x + cell.w * 0.3;
+  }
+  /** Plays a written pitch as this instrument would sound it there. */
+  function hear(partId: string, staff: number, measure: number, ticks: number, written: Pitch) {
+    const heard = soundingPitch(written, model.doc.score.parts.find((p) => p.id === partId)!);
+    void model.previewPitches(partId, [{ ...heard, octave: heard.octave + octaveLineAt(model.doc.score, partId, staff, measure, ticks) }]);
+  }
+  /** Shift turns each line or space moved into a semitone, sharps going up and flats going down. */
+  function semitones(p: Pitch, n: number): Pitch {
+    for (let i = 0; i < Math.abs(n); i++) p = shiftSemitone(p, n > 0 ? 1 : -1);
+    return p;
   }
 
   /** Right-click or long-press: select what is under the pointer (unless it is already in the selection), then offer what can be done with it. */
@@ -727,13 +718,10 @@ export function ScoreView({ model }: { model: AppModel }) {
       model.openPartMenu(label.getAttribute('data-part')!, e.clientX + 8, e.clientY - 8);
       return;
     }
-    if (model.tool === 'note' || model.tool === 'rest') {
+    if (model.tool === 'rest' || (model.tool === 'select' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !headUnder(e))) {
       const t = entryTarget(e);
-      if (t) model.placeAt({ ...t, semitone: heldSemitone(e) });
-      // placing plays the note, so the pointer resting on it must not play it again
-      const placed = model.selectedEventId ? locateEvent(model.doc.score, model.selectedEventId) : undefined;
-      if (t && placed) model.forgetPreview(t.part, placed.event.pitches);
-      return;
+      if (t) return write(t);
+      if (model.tool === 'rest') return;
     }
     if (model.tool === 'mark') {
       const n = noteUnder(e);
@@ -751,7 +739,7 @@ export function ScoreView({ model }: { model: AppModel }) {
       model.startLyric(near?.id ?? null);
       return;
     }
-    // Select tool: pick the event under the pointer (walk up from the click target to an element whose id is an event), and the bar.
+    // Anything else is about the selection: pick the event under the pointer (walk up from the click target to an element whose id is an event), and the bar.
     // A click directly on a note's own graphic always selects it, even if the note is far above or below its staff (many ledger lines).
     const owner = new Map<string, Cell>();
     for (const cell of cells.current) for (const ev of cell.events) owner.set(ev.id, cell);
@@ -770,13 +758,6 @@ export function ScoreView({ model }: { model: AppModel }) {
     if (!hit) {
       if (!e.shiftKey && !e.ctrlKey && !e.metaKey) model.clearSelection(); // clicking empty paper deselects, as everywhere else
       return;
-    }
-    if (!picked && !e.shiftKey && !e.ctrlKey && !e.metaKey && model.regions.some((r) => hit.cell.measure >= r.fromMeasure && hit.cell.measure <= r.toMeasure && r.staves.some((x) => x.part === hit.cell.staff.part && x.staff === hit.cell.staff.staff))) {
-      const near = hit.cell.events.filter((x) => Math.abs(x.cx - hit.p.x) <= x.halfW && hit.p.y >= x.y0 - hit.cell.spacing * 0.5 && hit.p.y <= x.y1 + hit.cell.spacing * 0.5)[0];
-      if (!near) {
-        model.clearSelection(); // clicking inside what is already selected, not on a note, deselects it
-        return;
-      }
     }
     if (!picked && hit.p) {
       // Not exactly on a glyph (e.g. on the stem or just beside the note): take the event whose extent contains the click.
@@ -849,6 +830,15 @@ export function ScoreView({ model }: { model: AppModel }) {
     const staves = rendered.frame.staves.filter((o) => hit.some((c) => c.staff.part === o.part && c.staff.staff === o.staff));
     return { staves, fromMeasure: Math.min(...hit.map((c) => c.measure)), toMeasure: Math.max(...hit.map((c) => c.measure)) };
   }
+  function regionForDrag(d: { x: number; y: number; from?: Cell }, to: { clientX: number; clientY: number }): Selection | undefined {
+    const box = regionForBox({ clientX: d.x, clientY: d.y }, to);
+    if (!d.from || !rendered) return box;
+    // (a box that covers staves says which; one too flat to cover any goes by where the pointer is)
+    const ends = [d.from, box ? undefined : locate(to)?.cell].filter((c): c is Cell => c !== undefined);
+    const bars = [...ends.map((c) => c.measure), ...(box ? [box.fromMeasure, box.toMeasure] : [])];
+    const staves = rendered.frame.staves.filter((o) => [...ends.map((c) => c.staff), ...(box?.staves ?? [])].some((x) => x.part === o.part && x.staff === o.staff));
+    return { staves, fromMeasure: Math.min(...bars), toMeasure: Math.max(...bars) };
+  }
   /** Shows what the dragged box would select while it is still being dragged. */
   function drawPreview(region: Selection | undefined) {
     removeLayers('preview-layer');
@@ -862,7 +852,8 @@ export function ScoreView({ model }: { model: AppModel }) {
   }
 
   // Drag a box on empty paper to select what it touches; Ctrl-drag adds another region. (Starting on a note does not start a box.)
-  const drag = useRef<{ x: number; y: number; ctrl: boolean; active: boolean } | null>(null);
+  /** `from`: set when the box began as a sweep along a staff, which takes in the bar it started in however flat the sweep is. */
+  const drag = useRef<{ x: number; y: number; ctrl: boolean; active: boolean; from?: Cell } | null>(null);
   const justDragged = useRef(false);
   // The drag box is updated directly, not through React state: a re-render rebuilds the score and would wipe the live preview while dragging.
   const marqueeRef = useRef<HTMLDivElement>(null);
@@ -883,6 +874,9 @@ export function ScoreView({ model }: { model: AppModel }) {
       height: Math.abs(e.clientY - d.y),
     };
   }
+  // A press on empty staff: the note to be written, slid up or down before letting go.
+  const placing = useRef<{ x: number; y: number; x0: number; target: EntryTarget; cell: Cell; active: boolean; to?: { halfSpaces: number; pitch: Pitch } } | null>(null);
+  const pressed = useRef(false); // the press was heard
   // Drag a note: up and down changes its pitch, left and right moves it in time (one undo step, heard once when you let go).
   const noteDrag = useRef<{ id: string; x: number; y: number; p0: DOMPoint | undefined; active: boolean; cell: Cell; cx: number } | null>(null);
   /** The event under the pointer: the one whose graphic was hit, else (hollow noteheads let the pointer through to the staff) the one whose width holds the pointer. */
@@ -893,6 +887,27 @@ export function ScoreView({ model }: { model: AppModel }) {
     const hit = locate(e);
     const near = hit?.cell.events.filter((x) => Math.abs(x.cx - hit.p.x) <= x.halfW && hit.p.y >= x.y0 - hit.cell.spacing * 0.5 && hit.p.y <= x.y1 + hit.cell.spacing * 0.5).sort((a, b) => Math.abs(a.cx - hit.p.x) - Math.abs(b.cx - hit.p.x))[0];
     return hit && near ? { id: near.id, cell: hit.cell } : undefined;
+  }
+  /**
+   * The note the pointer is really on: its own graphic, or the box of one of its noteheads (hollow ones let the pointer through). Anywhere
+   * else, such as just above a note, is a place to write.
+   */
+  function headUnder(e: { target: EventTarget | null; clientX: number; clientY: number }): { id: string; cell: Cell } | undefined {
+    const owner = new Map<string, Cell>();
+    for (const cell of cells.current) for (const ev of cell.events) owner.set(ev.id, cell);
+    const pitched = (id: string) => (locateEvent(displayed, id)?.event.pitches.length ?? 0) > 0;
+    for (let el = e.target as Element | null; el && el !== sheetRef.current; el = el.parentElement) if (el.id && owner.has(el.id) && pitched(el.id)) return { id: el.id, cell: owner.get(el.id)! };
+    const hit = locate(e);
+    if (!hit) return undefined;
+    for (const ev of hit.cell.events) {
+      if (Math.abs(ev.cx - hit.p.x) > ev.halfW + hit.cell.spacing || !pitched(ev.id)) continue;
+      const heads = sheetRef.current?.querySelector(`[id="${CSS.escape(ev.id)}"]`)?.querySelectorAll('g.notehead') ?? [];
+      for (const head of heads) {
+        const r = head.getBoundingClientRect();
+        if (e.clientX >= r.left - 2 && e.clientX <= r.right + 2 && e.clientY >= r.top - 1 && e.clientY <= r.bottom + 1) return { id: ev.id, cell: hit.cell };
+      }
+    }
+    return undefined;
   }
   /** The staff position (in half spaces above the bottom line) under a point: one half space is one step in the key. */
   function halfSpacesAt(cell: Cell, p: DOMPoint): number {
@@ -919,40 +934,124 @@ export function ScoreView({ model }: { model: AppModel }) {
       const at = { target: e.target, clientX: e.clientX, clientY: e.clientY };
       longPress.current = { x: e.clientX, y: e.clientY, timer: window.setTimeout(() => { longPress.current = null; longPressed.current = true; openMenuAt(at); }, 550) };
     }
-    if (model.tool === 'select' && e.button === 0 && e.isPrimary && e.pointerType !== 'touch') {
-      const n = noteUnder(e);
-      if (n && (locateEvent(displayed, n.id)?.event.pitches.length ?? 0) > 0) {
-        const box = n.cell.events.find((x) => x.id === n.id)!;
-        noteDrag.current = { id: n.id, x: e.clientX, y: e.clientY, p0: pointIn(n.cell.system, e), active: false, cell: n.cell, cx: box.cx };
-        return;
+    pressed.current = false;
+    if (e.button !== 0 || !e.isPrimary || e.pointerType === 'touch' || (model.tool !== 'select' && model.tool !== 'rest') || (e.target as Element).closest?.('g.part-label')) return;
+    const modified = e.shiftKey || e.ctrlKey || e.metaKey;
+    const n = headUnder(e);
+    if (n && model.tool === 'select') {
+      if (modified) return; // Shift-click and Ctrl-click extend the selection
+      const box = n.cell.events.find((x) => x.id === n.id)!;
+      noteDrag.current = { id: n.id, x: e.clientX, y: e.clientY, p0: pointIn(n.cell.system, e), active: false, cell: n.cell, cx: box.cx };
+      return;
+    }
+    const hit = locate(e);
+    const t = entryTarget(e);
+    if (!modified && hit && t) {
+      placing.current = { x: e.clientX, y: e.clientY, target: t, cell: hit.cell, x0: hit.p.x, active: false };
+      // heard straight away, and followed as it is slid
+      if (model.tool === 'select') {
+        const written = writtenAt(t.part, t.staff, t.measure, t.halfSpaces);
+        drawGhost(hit.cell, columnX(hit.cell, t.startTicks), t.halfSpaces, pitchToString(written));
+        model.forgetPreview();
+        hear(t.part, t.staff, t.measure, t.startTicks, written);
+        pressed.current = true;
+      }
+      return;
+    }
+    drag.current = { x: e.clientX, y: e.clientY, ctrl: e.ctrlKey || e.metaKey, active: false };
+  }
+  /** What the note being written or dragged would be with the pointer here; draws it and lets it be heard. */
+  function slide(e: PointerAt) {
+    const pl = placing.current;
+    if (pl) {
+      const p = pointIn(pl.cell.system, e);
+      if (!p) return;
+      const hs = halfSpacesAt(pl.cell, p);
+      const t = pl.target;
+      const written = e.shiftKey ? semitones(writtenAt(t.part, t.staff, t.measure, t.halfSpaces), hs - t.halfSpaces) : writtenAt(t.part, t.staff, t.measure, hs);
+      pl.to = { halfSpaces: hs, pitch: written };
+      if (model.tool !== 'select') return;
+      drawGhost(pl.cell, columnX(pl.cell, t.startTicks), hs, pitchToString(written));
+      hear(t.part, t.staff, t.measure, t.startTicks, written);
+      return;
+    }
+    const nd = noteDrag.current;
+    if (!nd?.active) return;
+    const moved = dragged(nd, e);
+    if (!moved) return;
+    void model.previewPitches(moved.partId, moved.pitches);
+    drawGhost(moved.cell, moved.x, moved.halfSpaces, pitchToString(moved.pitches[0]!));
+  }
+  /** Where a dragged note would land: its new pitches, and its new bar and position if it has been moved sideways. */
+  function dragged(nd: NonNullable<typeof noteDrag.current>, e: PointerAt) {
+    const loc = locateEvent(model.doc.score, nd.id);
+    if (!loc || !nd.p0) return undefined;
+    const ref = parseVoiceKey(loc.voice);
+    // past the ends of its own bar the note goes where the pointer is, on whatever staff is there
+    const own = pointIn(nd.cell.system, e);
+    const elsewhere = own && own.x >= nd.cell.x && own.x <= nd.cell.x + nd.cell.w && systemAt(e.clientY) === nd.cell.system ? undefined : locate(e);
+    const cell = elsewhere && elsewhere.cell.staff.part === ref.part ? elsewhere.cell : nd.cell;
+    const p = pointIn(cell.system, e);
+    if (!p) return undefined;
+    const halfSpaces = halfSpacesAt(cell, p);
+    const delta = halfSpaces - halfSpacesAt(nd.cell, nd.p0);
+    const key = keyAt(model.doc.score, cell.measure);
+    const pitches = loc.event.pitches.map((pitch) => (e.shiftKey ? semitones(pitch, delta) : delta === 0 ? pitch : stepPitch(pitch, delta, key)));
+
+    let to: { part: string; staff: number; measure: number; startTicks: number } | undefined;
+    let x = nd.cx + (p.x - nd.p0.x);
+    if (cell === nd.cell) {
+      const events = model.doc.score.measures[loc.measureIndex]!.voices[loc.voice]!;
+      const start = events.slice(0, loc.index).reduce((sum, ev) => sum + eventTicks(ev), 0);
+      const step = durationTicks(moveStep(loc.event));
+      const length = measureLength(model.doc.score, loc.measureIndex);
+      const steps = Math.trunc((p.x - nd.p0.x) / Math.max(cell.spacing * 1.5, (cell.w * step) / length));
+      const at = Math.max(0, Math.min(length - eventTicks(loc.event), start + steps * step));
+      if (steps !== 0 && at !== start) to = { part: ref.part, staff: ref.staff, measure: loc.measureIndex, startTicks: at };
+    } else {
+      const t = entryTarget(e);
+      if (t) {
+        to = { part: t.part, staff: t.staff, measure: t.measure, startTicks: t.startTicks };
+        x = columnX(cell, t.startTicks);
       }
     }
-    if (model.tool !== 'select' || e.button !== 0 || !e.isPrimary || e.pointerType === 'touch' || (e.target as Element).closest?.('g.part-label') || noteUnder(e)) return;
-    drag.current = { x: e.clientX, y: e.clientY, ctrl: e.ctrlKey || e.metaKey, active: false };
+    return { cell, x, halfSpaces, pitches, to, partId: ref.part };
   }
   function onPointerMove(e: React.PointerEvent) {
     if (longPress.current && Math.hypot(e.clientX - longPress.current.x, e.clientY - longPress.current.y) > 10) cancelLongPress(); // that is a scroll
+    const at = { clientX: e.clientX, clientY: e.clientY, shiftKey: e.shiftKey };
+    lastPointer.current = at;
+    const pl = placing.current;
+    if (pl) {
+      if (!pl.active) {
+        if (Math.hypot(e.clientX - pl.x, e.clientY - pl.y) < 2) return; // a line to the next space is only a few pixels
+        pl.active = true;
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }
+      // a sweep sideways is selecting, not choosing a pitch
+      const p = pointIn(pl.cell.system, e);
+      if (p && Math.abs(p.x - pl.x0) > 4 * pl.cell.spacing && Math.abs(e.clientX - pl.x) > 1.5 * Math.abs(e.clientY - pl.y)) {
+        placing.current = null;
+        pressed.current = false;
+        clearGhost();
+        model.forgetPreview();
+        drag.current = { x: pl.x, y: pl.y, ctrl: false, active: true, from: pl.cell };
+      } else {
+        slide(at);
+        return;
+      }
+    }
     const nd = noteDrag.current;
     if (nd) {
       if (!nd.active) {
-        if (Math.hypot(e.clientX - nd.x, e.clientY - nd.y) < 5) return;
+        if (Math.hypot(e.clientX - nd.x, e.clientY - nd.y) < 3) return;
         nd.active = true;
         e.currentTarget.setPointerCapture(e.pointerId);
         model.selectEvent(nd.id, false);
-        const at = locateEvent(model.doc.score, nd.id);
-        if (at) model.forgetPreview(parseVoiceKey(at.voice).part, at.event.pitches); // silent until the pitch changes
+        const found = locateEvent(model.doc.score, nd.id);
+        if (found) model.forgetPreview(parseVoiceKey(found.voice).part, found.event.pitches); // silent until the pitch changes
       }
-      const p = pointIn(nd.cell.system, e);
-      const loc = locateEvent(model.doc.score, nd.id);
-      if (p && nd.p0 && loc) {
-        const hs = halfSpacesAt(nd.cell, p);
-        const delta = hs - halfSpacesAt(nd.cell, nd.p0);
-        const key = keyAt(model.doc.score, nd.cell.measure);
-        const targets = loc.event.pitches.map((pitch) => nudgePitch(delta === 0 ? pitch : stepPitch(pitch, delta, key), heldSemitone(e)));
-        const target = targets[0]!;
-        void model.previewPitches(parseVoiceKey(loc.voice).part, targets);
-        drawGhost(nd.cell, nd.cx + (p.x - nd.p0.x), hs, pitchToString(target));
-      }
+      slide(at);
       return;
     }
     const d = drag.current;
@@ -963,33 +1062,48 @@ export function ScoreView({ model }: { model: AppModel }) {
       e.currentTarget.setPointerCapture(e.pointerId);
     }
     setBox(boxFrom(e, d));
-    drawPreview(regionForBox({ clientX: d.x, clientY: d.y }, e));
+    drawPreview(regionForDrag(d, e));
+  }
+  /** The click that follows the end of a drag is not a click on the score. */
+  function swallowClick() {
+    justDragged.current = true;
+    setTimeout(() => { justDragged.current = false; }, 0);
   }
   function onPointerUp(e: React.PointerEvent) {
     cancelLongPress();
+    const at = { clientX: e.clientX, clientY: e.clientY, shiftKey: e.shiftKey };
+    const pl = placing.current;
+    if (pl) {
+      // a press that did not move is an ordinary click
+      if (!pl.active) { placing.current = null; return; }
+      slide(at);
+      placing.current = null;
+      clearGhost();
+      swallowClick();
+      if (pl.to) write({ ...pl.target, halfSpaces: pl.to.halfSpaces, pitch: pl.to.pitch });
+      return;
+    }
     const nd = noteDrag.current;
     noteDrag.current = null;
     if (nd?.active) {
       clearGhost();
-      justDragged.current = true;
-      setTimeout(() => { justDragged.current = false; }, 0);
-      const p = pointIn(nd.cell.system, e);
-      const loc = locateEvent(model.doc.score, nd.id);
-      if (p && nd.p0 && loc) {
-        const stepW = Math.max(nd.cell.spacing * 1.5, (nd.cell.w * durationTicks(moveStep(loc.event))) / measureLength(model.doc.score, loc.measureIndex));
-        const steps = Math.trunc((p.x - nd.p0.x) / stepW);
-        model.dragNote(nd.id, { pitchSteps: halfSpacesAt(nd.cell, p) - halfSpacesAt(nd.cell, nd.p0), steps, semitone: heldSemitone(e) });
+      swallowClick();
+      // back on the toolbar: taken off the score
+      if (document.elementFromPoint(e.clientX, e.clientY)?.closest('.palette')) {
+        model.deleteSelected();
+        return;
       }
+      const moved = dragged(nd, at);
+      if (moved) model.moveNote(nd.id, { pitches: moved.pitches, ...(moved.to ? { to: moved.to } : {}) });
       return;
     }
     const d = drag.current;
     drag.current = null;
     if (!d?.active || !rendered) return;
     setBox(null);
-    justDragged.current = true;
-    setTimeout(() => { justDragged.current = false; }, 0); // the click that follows this release is not a click on the score
+    swallowClick();
     removeLayers('preview-layer');
-    const region = regionForBox({ clientX: d.x, clientY: d.y }, e);
+    const region = regionForDrag(d, e);
     if (!region) {
       if (!d.ctrl) model.clearSelection(); // a box that covers no staff selects nothing
       return;
@@ -999,6 +1113,57 @@ export function ScoreView({ model }: { model: AppModel }) {
       model.selectEvent(null);
       model.select(region);
     }
+  }
+  function onPointerCancel() {
+    cancelLongPress();
+    placing.current = noteDrag.current = drag.current = null;
+    clearGhost();
+    setBox(null);
+    removeLayers('preview-layer');
+  }
+  /** Writes at a place on the staff; what was heard while the button was held is not played again. */
+  function write(t: EntryTarget) {
+    model.placeAt(t, { quiet: pressed.current });
+    // the pointer is resting on the new note, so it must not be heard again from there
+    const placed = model.selectedEventId ? locateEvent(model.doc.score, model.selectedEventId) : undefined;
+    if (placed) model.forgetPreview(t.part, placed.event.pitches);
+    pressed.current = false;
+  }
+
+  // Things dragged from the toolbar: a note length or a rest onto the staff, a sign onto a note.
+  function onDragOver(e: React.DragEvent) {
+    if (!e.dataTransfer.types.includes(TOOL_DRAG)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    const hit = locate(e);
+    const t = entryTarget(e);
+    if (!hit || !t || e.dataTransfer.types.includes(`${TOOL_DRAG}-mark`)) return clearGhost();
+    drawGhost(hit.cell, columnX(hit.cell, t.startTicks), t.halfSpaces, pitchToString(writtenAt(t.part, t.staff, t.measure, t.halfSpaces)));
+  }
+  function onDrop(e: React.DragEvent) {
+    const data = e.dataTransfer.getData(TOOL_DRAG);
+    if (!data) return;
+    e.preventDefault();
+    clearGhost();
+    const what = JSON.parse(data) as { length?: DurationBase; mark?: Mark; rest?: boolean };
+    if (what.mark) {
+      const n = headUnder(e) ?? noteUnder(e);
+      if (n) model.dropMark(what.mark, n.id, clickedStep(n, e));
+      return;
+    }
+    const t = entryTarget(e);
+    if (!t) return;
+    const was = model.tool;
+    if (what.length) model.setNextDuration(what.length);
+    model.setTool(what.rest ? 'rest' : 'select');
+    model.placeAt(t);
+    model.setTool(was === 'rest' && !what.rest ? 'select' : was);
+  }
+  /** The line or space clicked, as written: it picks one note of a chord. */
+  function clickedStep(n: { id: string; cell: Cell }, e: { clientX: number; clientY: number }): { step: Step; octave: number } | undefined {
+    const p = pointIn(n.cell.system, e);
+    const loc = locateEvent(model.doc.score, n.id);
+    return p && loc ? writtenAt(n.cell.staff.part, n.cell.staff.staff, loc.measureIndex, halfSpacesAt(n.cell, p)) : undefined;
   }
 
   // Lyric editor: an input placed just under the note being edited, inside the scrolling area so it moves with the score.
@@ -1037,7 +1202,7 @@ export function ScoreView({ model }: { model: AppModel }) {
           <div className="paper-title">{model.doc.score.title}</div>
           {model.doc.score.composer && <div className="paper-composer">{model.doc.score.composer}</div>}
         </div>
-        <div className="sheet" ref={sheetRef} onDragStart={(e) => e.preventDefault()} onClick={onClick} onContextMenu={onContextMenu} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={cancelLongPress} onMouseMove={onMove} onMouseLeave={leaveScore} data-view={view} />
+        <div className="sheet" ref={sheetRef} onDragStart={(e) => e.preventDefault()} onClick={onClick} onContextMenu={onContextMenu} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel} onDragOver={onDragOver} onDragLeave={clearGhost} onDrop={onDrop} onMouseMove={onMove} onMouseLeave={leaveScore} data-view={view} />
       </div>
       <div className="marquee" data-testid="marquee" ref={marqueeRef} style={{ display: 'none' }} />
       {lyricBox && (

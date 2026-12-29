@@ -1,5 +1,5 @@
 // Playing notes in from a MIDI keyboard (the browser's MIDI access is replaced by a pretend keyboard).
-import { chromium } from './browser.mjs';
+import { chromium, tools } from './browser.mjs';
 const url = process.env.APP_URL ?? 'http://localhost:4173/';
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? '  ' + extra : ''}`); if (!ok) process.exitCode = 1; };
 const b = await chromium.launch();
@@ -15,6 +15,7 @@ p.on('console', (m) => m.type() === 'error' && errs.push('console: ' + m.text())
 await p.goto(url);
 await p.waitForSelector('.sheet svg', { timeout: 30000 });
 await p.evaluate(() => { __model.newScore('melody', { title: 'Played', bars: 2, time: { beats: 4, beatType: 4 }, key: { fifths: -1, mode: 'major' } }); });
+await tools(p, 'marks');
 await p.getByRole('button', { name: /Use a MIDI keyboard/ }).click();
 await p.waitForFunction(() => __model.midiInputOn);
 await p.evaluate(() => { __keys([65], 1000); __keys([70], 2000); __keys([60, 64, 67], 3000); });

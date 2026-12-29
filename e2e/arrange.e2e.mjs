@@ -58,7 +58,7 @@ const placed = await p.evaluate(() => {
   __model.doc.execute(__core.appendMeasures(1, __model.nextId));
   const mi = __model.doc.score.measures.findIndex((m) => (m.voices[`${part.id}:0:1`] ?? []).length === 0);
   if (mi < 0) return 'no empty bar';
-  __model.setTool('note');
+  __model.setTool('select');
   __model.placeAt({ part: part.id, staff: 0, measure: mi, startTicks: 0, halfSpaces: 4 /* the staff's middle line: B4 written in treble clef */ });
   const e = Object.values(__model.doc.score.measures[mi].voices).flat()[0];
   const q = e.pitches[0];

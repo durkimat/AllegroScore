@@ -63,12 +63,12 @@ check('and dragged to another pitch', (await pitchOf(other)) > lower);
 // the note tool, far down the score
 const far = await noteAt(starts.at(-2) + 1, 2, 3);
 await p.evaluate((id) => document.getElementById(id).scrollIntoView({ block: 'center' }), far);
-await p.getByTestId('pal-note').click();
+await p.evaluate(() => __model.setTool('select')); 
 at = await centre(far);
 await p.mouse.move(at.x, at.y - 12);
 await p.waitForSelector('#ghost-layer .ghost-label');
 check('the note tool shows where it would write, far down the score', await p.evaluate(({ x, y }) => { const r = document.querySelector('#ghost-layer ellipse').getBoundingClientRect(); return Math.abs(r.x + r.width / 2 - x) < 20 && Math.abs(r.y + r.height / 2 - (y - 12)) < 10; }, at));
-await p.getByTestId('pal-select').click();
+await p.evaluate(() => __model.setTool('select')); 
 
 // a slur from one line to the next is drawn on both
 const from = await noteAt(starts[6] - 1, 0, 2);
