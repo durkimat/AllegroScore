@@ -7,6 +7,8 @@ import type { DrawnLine, PlannedLine, ScoreRenderer } from '@allegroscore/render
 import type { AppModel, EntryTarget } from './model';
 import { linePicture, readEngraving, roomIn } from './sheet';
 import type { Room } from './sheet';
+import { followLine } from './follow';
+import type { Line } from './follow';
 
 interface EventBox {
   id: string;
@@ -469,26 +471,49 @@ export function ScoreView({ model }: { model: AppModel }) {
     }
     let raf = 0;
     let lastKey = '';
+    let line = -1;
+    const lines = () => [...host.children];
+    const lineAt = (el: Element, sc: Element): Line => {
+      const r = el.getBoundingClientRect();
+      return { top: r.top - sc.getBoundingClientRect().top + sc.scrollTop, height: r.height };
+    };
+    /** The line taking up most of the window: what the composer is looking at when playback starts. */
+    const viewed = (sc: Element): number => {
+      const c = sc.getBoundingClientRect();
+      const seen = lines().map((el) => { const r = el.getBoundingClientRect(); return Math.min(r.bottom, c.bottom) - Math.max(r.top, c.top); });
+      return seen.indexOf(Math.max(...seen));
+    };
     const frame = () => {
       const ids = [...new Set(model.player.activeNotes().map((n) => n.eventId))];
       const key = ids.join(',');
       if (key !== lastKey) {
         lastKey = key;
         host.querySelectorAll('.ev-playing').forEach((el) => el.classList.remove('ev-playing'));
-        let first: Element | null = null;
+        const sounding: { el: Element; line: number }[] = [];
         for (const id of ids) {
           const el = host.querySelector(`[id="${CSS.escape(id)}"]`);
           if (el) {
             el.classList.add('ev-playing');
-            first ??= el;
+            sounding.push({ el, line: lines().findIndex((l) => l.contains(el)) });
           }
         }
         const sc = scoreRef.current;
+        // the furthest line on: a note held over from the line before must not pull the view back
+        const now = Math.max(-1, ...sounding.map((n) => n.line));
+        const first = sounding.find((n) => n.line === now)?.el;
         if (first && sc) {
           const r = first.getBoundingClientRect();
           const c = sc.getBoundingClientRect();
-          if (r.right > c.right - 30 || r.left < c.left + 30 || r.bottom > c.bottom - 30 || r.top < c.top + 30) {
-            sc.scrollTo({ left: Math.max(0, r.left - c.left + sc.scrollLeft - c.width / 3), top: Math.max(0, r.top - c.top + sc.scrollTop - c.height / 3), behavior: 'smooth' });
+          const across = r.right > c.right - 30 || r.left < c.left + 30;
+          let top: number | undefined;
+          // up and down only on reaching another line: within one, the parts sounding change all the time
+          if (now !== line) {
+            const from = lines()[line < 0 ? viewed(sc) : line];
+            top = followLine({ scrollTop: sc.scrollTop, viewHeight: sc.clientHeight, from: from && lineAt(from, sc), to: lineAt(lines()[now]!, sc) });
+            line = now;
+          }
+          if (across || top !== undefined) {
+            sc.scrollTo({ left: across ? Math.max(0, r.left - c.left + sc.scrollLeft - c.width / 3) : sc.scrollLeft, top: top ?? sc.scrollTop, behavior: 'smooth' });
           }
         }
       }

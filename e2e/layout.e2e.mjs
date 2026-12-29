@@ -115,5 +115,35 @@ await p.waitForTimeout(500);
 check('upright tablet: Prof comes up as a sheet from the bottom', (await box(p, '.prof-wrap')).w > 800 && (await box(p, '.prof-wrap')).y > 400);
 await p.screenshot({ path: `${shots}/layout-3-upright.png` });
 
+// ---- following playback when a line of music is taller than the window ----
+p = await open({ viewport: { width: 1280, height: 520 } });
+const where = () => p.evaluate(() => {
+  const sc = document.querySelector('.score');
+  const top = sc.getBoundingClientRect().top;
+  return { scroll: sc.scrollTop, view: sc.clientHeight, lines: [...document.querySelector('.sheet').children].map((l) => { const r = l.getBoundingClientRect(); return { top: r.top - top + sc.scrollTop, height: r.height }; }), playing: [...document.querySelectorAll('.sheet .ev-playing')].map((n) => [...document.querySelector('.sheet').children].findIndex((l) => l.contains(n))) };
+});
+let at = await where();
+const tall = at.lines.length > 1 && at.lines[0].height > at.view;
+check('follow: the sample has lines taller than this window', tall, JSON.stringify([at.view, at.lines.map((l) => Math.round(l.height))]));
+if (tall) {
+  // reading the lower parts
+  const chosen = at.lines[0].top + Math.min(200, at.lines[0].height - at.view);
+  await p.evaluate((y) => { document.querySelector('.score').scrollTop = y; }, chosen);
+  await p.evaluate(() => __model.play('start'));
+  const seen = [];
+  let moved;
+  for (let i = 0; i < 200 && !moved; i++) {
+    await p.waitForTimeout(150);
+    at = await where();
+    if (at.playing.length > 0 && Math.max(...at.playing) === 0) seen.push(at.scroll);
+    if (at.playing.length > 0 && Math.max(...at.playing) === 1) { await p.waitForTimeout(900); moved = await where(); }
+  }
+  check('follow: the view does not jump up and down within a line', seen.length > 3 && seen.every((s) => Math.abs(s - seen[0]) < 2), JSON.stringify([...new Set(seen.map(Math.round))]));
+  const offset = seen[0] - at.lines[0].top;
+  const expected = moved && moved.lines[1].top + Math.min(offset, moved.lines[1].height - moved.view + 20);
+  check('follow: on the next line the same parts stay in view', !!moved && Math.abs(moved.scroll - expected) < 4, JSON.stringify([moved?.scroll, expected]));
+  await p.evaluate(() => __model.player.stop());
+}
+
 check('no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
 await b.close();
