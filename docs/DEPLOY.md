@@ -8,6 +8,7 @@ One command publishes the site and checks it. The steps before it are things onl
 
 1. Go to <https://dash.cloudflare.com/sign-up> and create the new account. Turn on two-step sign-in in your profile.
 2. In the left menu open **R2 Object Storage** and turn it on. It may ask for a payment card.
+3. Open **Workers & Pages**. If it asks you to choose a `workers.dev` name, choose one: it becomes part of your site's address.
 
 ## 2. Publish
 

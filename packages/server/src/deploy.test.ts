@@ -6,7 +6,7 @@ import { configFor, deploy } from '../../../tools/deploy.mjs';
 const template = JSON.parse(readFileSync(new URL('../wrangler.json', import.meta.url), 'utf8'));
 
 /** A pretend Cloudflare account that remembers what was created in it. */
-function account(start: { loggedIn?: boolean; r2?: boolean; confirm?: string } = {}) {
+function account(start: { loggedIn?: boolean; r2?: boolean; confirm?: string; noAddress?: boolean } = {}) {
   const made = { loggedIn: start.loggedIn ?? false, database: false, store: false, bucket: false, bank: false, deployed: 0, secrets: new Map<string, string>() };
   const said: string[] = [];
   const calls: string[] = [];
@@ -27,6 +27,7 @@ function account(start: { loggedIn?: boolean; r2?: boolean; confirm?: string } =
       return ((made.bucket = true), ok());
     }
     if (args[0] === 'r2') return ((made.bank = true), ok());
+    if (cmd === 'deploy' && start.noAddress) return { ok: false, out: 'register a workers.dev subdomain here:\n\n  https://dash.cloudflare.com/abc123/workers/onboarding\n' };
     if (cmd === 'deploy') return (made.deployed++, ok('Published\n  https://allegroscore-test.someone.workers.dev\n'));
     if (args[1] === 'list') return ok(JSON.stringify([...made.secrets.keys()].map((name) => ({ name }))));
     if (args[1] === 'put') return (made.secrets.set(args[2]!, options.input!), ok());
@@ -74,6 +75,10 @@ describe('deploy', () => {
 
   it('says how to turn file storage on', async () => {
     await expect(account({ r2: false }).run(ALL)).rejects.toThrow(/turn it on/);
+  });
+
+  it('says where to choose a web address on a new account', async () => {
+    await expect(account({ noAddress: true }).run(ALL)).rejects.toThrow(/choose a name[\s\S]*https:\/\/dash\.cloudflare\.com\/abc123\/workers\/onboarding/);
   });
 
   it('keeps the test and live copies apart', () => {

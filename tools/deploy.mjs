@@ -96,7 +96,13 @@ export async function deploy({ stage, wrangler, ask, say, get, build, haveBank, 
 
   say('5. Preparing the database and publishing');
   must(['d1', 'migrations', 'apply', 'DB', '--remote'], 'The database could not be prepared.');
-  const published = must(['deploy'], 'Publishing failed.');
+  const publish = wrangler(['deploy']);
+  if (!publish.ok) {
+    const onboarding = /https:\/\/dash\.cloudflare\.com\/\S+\/workers\/onboarding/.exec(publish.out)?.[0];
+    if (onboarding) throw new Stop(`One thing to do first: a new Cloudflare account has to choose the middle part of its web address (yourname.workers.dev).\nOpen this page, choose a name, then run the same command again. Nothing done so far is lost.\n\n  ${onboarding}`);
+    throw new Stop(`Publishing failed.\n\nCloudflare's tool said:\n${publish.out.trim().split('\n').slice(-6).join('\n')}`);
+  }
+  const published = publish.out;
   const site = /https:\/\/[^\s]+\.workers\.dev/.exec(published)?.[0];
   if (!site) throw new Stop('The site was published, but its address could not be read. Find it in the Cloudflare website under "Workers & Pages".');
 
