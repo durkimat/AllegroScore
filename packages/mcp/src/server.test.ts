@@ -258,6 +258,8 @@ describe('the live link, as an assistant uses it', () => {
     const pulled = await call('pull_live_score');
     expect(pulled.text).toContain('4 bars');
     expect(pulled.text).toContain('From file: live from AllegroScore');
+    expect(pulled.text).toContain('Theory rules from the library in force here'); // the assistant gets the rules without asking
+    expect(pulled.text).not.toContain('Piano:'); // no keyboard part, so no piano rules or guide
     expect((await call('get_notation', { from_bar: 1, to_bar: 1 })).error).toBe(false); // the pulled score is the working score now
     const sent = await call('propose_to_app', { notation: '#allegro 0.2\nm2\nA: D4w', title: 'Held alto', explanation: 'A pedal.', technique_ids: ['harmony.pedal-point', 'nonsense.id'], parts: ['A'] });
     expect(sent.error).toBe(false);

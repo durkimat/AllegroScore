@@ -1,10 +1,15 @@
 import { certaintyLevel } from '../knowledge';
 import type { CertaintyLevel } from '../knowledge';
-import { BUILTIN_CHECKS } from './builtin';
+import { BUILTIN_CHECKS, BUILTIN_NEEDS } from './builtin';
 import doubledLeadingTone from './meta/doubled-leading-tone.json';
 import hiddenPerfects from './meta/hidden-perfects.json';
 import leadingTone from './meta/leading-tone.json';
 import melodicLeap from './meta/melodic-leap.json';
+import pianoHandCollision from './meta/piano-hand-collision.json';
+import pianoHandJump from './meta/piano-hand-jump.json';
+import pianoHandStretch from './meta/piano-hand-stretch.json';
+import pianoNotesPerHand from './meta/piano-notes-per-hand.json';
+import pianoRepeatedNotes from './meta/piano-repeated-notes.json';
 import parallelPerfects from './meta/parallel-perfects.json';
 import staticLine from './meta/static-line.json';
 import suspensionResolution from './meta/suspension-resolution.json';
@@ -65,7 +70,7 @@ export class RuleRegistry {
   }
 }
 
-const BUILTIN_META = [parallelPerfects, hiddenPerfects, voiceRange, melodicLeap, voiceSpacing, voiceCrossing, staticLine, leadingTone, doubledLeadingTone, suspensionResolution] as unknown as RuleMeta[];
+const BUILTIN_META = [parallelPerfects, hiddenPerfects, voiceRange, melodicLeap, voiceSpacing, voiceCrossing, staticLine, leadingTone, doubledLeadingTone, suspensionResolution, pianoHandStretch, pianoNotesPerHand, pianoHandJump, pianoRepeatedNotes, pianoHandCollision] as unknown as RuleMeta[];
 
 /** A registry of the built-in rules. Extra rules can be registered on a copy: `new RuleRegistry([...DEFAULT_REGISTRY.list(), mine])`. */
 export function createDefaultRegistry(): RuleRegistry {
@@ -75,7 +80,8 @@ export function createDefaultRegistry(): RuleRegistry {
     BUILTIN_META.map((meta) => {
       const check = BUILTIN_CHECKS[meta.id];
       if (!check) throw new Error(`Rule '${meta.id}' has metadata but no code`);
-      return { meta, check };
+      const needs = BUILTIN_NEEDS[meta.id];
+      return { meta, check, ...(needs ? { needs } : {}) };
     }),
   );
 }

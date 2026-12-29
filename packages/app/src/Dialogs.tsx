@@ -543,6 +543,15 @@ export function ChecksBody({ model }: { model: AppModel }) {
             </div>
             <div className="muted">{s.summary}</div>
             <div className="muted">{s.reason}</div>
+            {s.id === 'piano-hand-stretch' && (
+              <label className="override">Comfortable reach
+                <select data-testid="hand-stretch" value={(model.ruleSettings.params?.['piano-hand-stretch']?.comfortable as number | undefined) ?? 12} onChange={(e) => model.setHandStretch(Number(e.target.value))}>
+                  <option value={12}>An octave (most players)</option>
+                  <option value={14}>A ninth (larger hands)</option>
+                  <option value={16}>A tenth (very large hands)</option>
+                </select>
+              </label>
+            )}
             <label className="override">Your choice
               <select data-testid={`override-${s.id}`} value={model.ruleSettings.overrides[s.id] ?? 'default'} onChange={(e) => model.setRuleOverride(s.id, e.target.value as 'default' | 'off' | Severity)}>
                 <option value="default">Follow style and trust level</option>

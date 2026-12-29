@@ -58,6 +58,10 @@ describe('suspension resolution', () => {
     const up = choir(`m1\nS: C5w\nA: Rw\nT: Rw\nB: C3h D3h\n${bar2.replace('BBB', 'D5w')}`);
     expect(msgs(up, 'suspension-resolution')).toEqual(['m1 S: C5 is held into a dissonance with D3 but then goes to D5; a suspension should resolve down by step']);
   });
+  it('reports a held note once, naming everything it clashes with', () => {
+    const s = choir(`m1\nS: C5w\nA: A4h B4h\nT: Rw\nB: C3h D3h\n${bar2.replace('BBB', 'D5w')}`);
+    expect(msgs(s, 'suspension-resolution')).toEqual(['m1 S: C5 is held into a dissonance with D3 and B4 but then goes to D5; a suspension should resolve down by step']);
+  });
   it('ignores dissonance on weak beats, consonances, and notes that are not held', () => {
     const weak = choir(`m1\nS: C5w\nA: Rw\nT: Rw\nB: C3q D3q C3q C3q\n${bar2.replace('BBB', 'D5w')}`);
     expect(msgs(weak, 'suspension-resolution')).toEqual([]);

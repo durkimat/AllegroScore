@@ -34,7 +34,9 @@ export function checkScoreRules(
 ): ScoreRuleCheck {
   const registry = options.registry ?? DEFAULT_REGISTRY;
   const segments: RuleSegment[] = styleSegments(score, range).map((seg) => {
-    const resolved = resolveRules(registry, seg.style, settings);
+    const all = resolveRules(registry, seg.style, settings);
+    const wanted = (id: string) => registry.get(id).needs?.(score) !== false;
+    const resolved: ResolvedRules = { ...all, ruleSet: { ...all.ruleSet, rules: all.ruleSet.rules.filter((r) => wanted(r.rule)) }, status: all.status.filter((s) => wanted(s.id)) };
     const problems = checkRules(score, resolved.ruleSet, { fromMeasure: seg.fromMeasure, toMeasure: seg.toMeasure, ...(range.staves ? { staves: range.staves } : {}) }, { registry });
     return { ...seg, resolved, problems };
   });
@@ -59,7 +61,7 @@ export function reportSegments(segments: RuleSegment[], problems: Problem[], opt
       }
     }
   }
-  return order.map((rule) => {
+  const reports: RuleReport[] = order.map((rule) => {
     const meta = registry.get(rule).meta;
     const mine = problems.filter((p) => p.code === rule);
     const worst = mine.reduce<keyof typeof SEVERITY_RANK>((w, p) => (SEVERITY_RANK[p.severity] > SEVERITY_RANK[w] ? p.severity : w), 'pass');
@@ -73,6 +75,10 @@ export function reportSegments(segments: RuleSegment[], problems: Problem[], opt
       ...(extra.strength ? { strength: extra.strength as 'rule' | 'guideline' | 'tendency' } : {}),
     };
   });
+  // Several piano checks that all pass say one thing, not five.
+  const quiet = reports.filter((r) => r.rule.startsWith('piano-') && r.status === 'pass');
+  if (quiet.length < 2) return reports;
+  return reports.flatMap((r) => (r === quiet[0] ? [{ ...r, label: (quiet.length === reports.filter((x) => x.rule.startsWith('piano-')).length ? 'No piano playability problems found' : 'No other piano playability problems found') }] : quiet.includes(r) ? [] : [r]));
 }
 
 /** What a model should be told about the checks: one block of lines if the style is the same throughout, otherwise one block per stretch. */

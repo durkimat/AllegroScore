@@ -1,7 +1,8 @@
 import { keyAt, measureLength } from '../model';
 import type { Score } from '../model';
+import { handCollision, handJump, handStretch, hasKeyboardHands, notesPerHand, repeatedNotes } from './piano';
 import { TYPE_ORDER, VOICE_RANGES, barStarts, noteName } from './context';
-import type { LinePair, ParamValue, RuleCheck, RuleConfig, Severity } from './types';
+import type { LineNote, LinePair, ParamValue, RuleCheck, RuleConfig, Severity } from './types';
 
 const num = (cfg: RuleConfig, key: string, fallback: number): number => {
   const v: ParamValue | undefined = cfg.params?.[key];
@@ -222,6 +223,8 @@ const suspensionResolution: RuleCheck = (ctx, cfg) => {
     const into = t - starts[bar]!;
     return into === 0 || (len % 1920 === 0 && into % (len / 2) === 0);
   };
+  // One finding for each held note, naming everything it clashes with: not one for every other part.
+  const found = new Map<string, { bar: number; keys: Set<string>; part: string; held: LineNote; next: LineNote; against: number[] }>();
   for (const pair of ctx.pairs()) {
     const lowest = ctx.outer.at(-1) ?? ctx.usable.at(-1);
     for (const m of pair.moments) {
@@ -241,9 +244,18 @@ const suspensionResolution: RuleCheck = (ctx, cfg) => {
       if (!next) continue; // the line ends or rests: nothing to judge
       const step = next.midi - held.midi;
       if (step < -2 || step > -1) {
-        ctx.report(cfg, bar, [pair.upper.key, pair.lower.key], `m${bar + 1} ${line.part}: ${noteName(held.midi)} is held into a dissonance with ${noteName(heldUpper ? m.b.midi : m.a.midi)} but then goes to ${noteName(next.midi)}; a suspension should resolve down by step`, [held.eventId, next.eventId]);
+        const id = `${line.key}|${held.start}|${held.midi}`;
+        const f = found.get(id) ?? { bar, keys: new Set<string>(), part: line.part, held, next, against: [] };
+        f.keys.add(pair.upper.key).add(pair.lower.key);
+        const other = heldUpper ? m.b.midi : m.a.midi;
+        if (!f.against.includes(other)) f.against.push(other);
+        found.set(id, f);
       }
     }
+  }
+  for (const f of found.values()) {
+    const against = f.against.sort((a, b) => a - b).map(noteName).join(' and ');
+    ctx.report(cfg, f.bar, [...f.keys], `m${f.bar + 1} ${f.part}: ${noteName(f.held.midi)} is held into a dissonance with ${against} but then goes to ${noteName(f.next.midi)}; a suspension should resolve down by step`, [f.held.eventId, f.next.eventId]);
   }
 };
 
@@ -258,4 +270,14 @@ export const BUILTIN_CHECKS: Record<string, RuleCheck> = {
   'leading-tone': leadingToneResolution,
   'doubled-leading-tone': doubledLeadingTone,
   'suspension-resolution': suspensionResolution,
+  'piano-hand-stretch': handStretch,
+  'piano-notes-per-hand': notesPerHand,
+  'piano-hand-jump': handJump,
+  'piano-repeated-notes': repeatedNotes,
+  'piano-hand-collision': handCollision,
 };
+
+/** Rules that are only worth mentioning when the score has something for them to look at. */
+export const BUILTIN_NEEDS: Record<string, (score: Score) => boolean> = Object.fromEntries(
+  ['piano-hand-stretch', 'piano-notes-per-hand', 'piano-hand-jump', 'piano-repeated-notes', 'piano-hand-collision'].map((id) => [id, hasKeyboardHands]),
+);

@@ -123,6 +123,8 @@ export type RuleCheck = (ctx: RuleContext, cfg: RuleConfig) => void;
 export interface RuleDefinition {
   meta: RuleMeta;
   check: RuleCheck;
+  /** When false for a score, the rule is left out of its checks and reports altogether (the piano rules on a score without a piano). */
+  needs?: (score: Score) => boolean;
 }
 
 export type { Problem };

@@ -1,0 +1,47 @@
+{
+  "id": "piano-hand-jump",
+  "name": "Piano: fast jumps",
+  "passed": "No hand has to jump far with very little time",
+  "summary": "Give a hand time to travel when it moves more than an octave; octaves stepping along are fine.",
+  "description": "Pianists play large skips well with practice, but a long move with almost no time is easy to miss. The limits used (more than an octave in under a quarter of a second, or more than two octaves in under half a second) are AllegroScore's own estimate, waiting for a pianist to tune them. The score's tempo is used, or 100 beats a minute if it has none.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "original",
+        "citation": "AllegroScore draft. That large fast leaps are harder is common playing knowledge; the numbers are our own estimate and not reviewed by a pianist.",
+        "licence": "original",
+        "use": "content"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "any",
+      "strength": "guideline"
+    },
+    {
+      "style": "free",
+      "strength": "guideline"
+    }
+  ],
+  "params": [
+    {
+      "key": "jump",
+      "label": "Distance that counts as a jump (semitones)",
+      "type": "number",
+      "default": 12,
+      "min": 7,
+      "max": 36
+    },
+    {
+      "key": "seconds",
+      "label": "Least time for it (seconds)",
+      "type": "number",
+      "default": 0.25,
+      "min": 0.05,
+      "max": 2
+    }
+  ]
+}

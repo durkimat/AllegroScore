@@ -1,0 +1,40 @@
+{
+  "id": "piano-notes-per-hand",
+  "name": "Piano: notes per hand",
+  "passed": "No hand has more notes than fingers",
+  "summary": "One hand plays at most five notes at once; five uses every finger.",
+  "description": "A hand has five fingers. The thumb can sometimes take two neighbouring keys, which this check does not allow for.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "expert",
+        "citation": "Paul T. Sanchez, 'Writing for the piano: an introduction' (web article, read 2026).",
+        "url": "https://www.paultsanchez.com/post/writing-for-the-piano-an-introduction",
+        "licence": "unknown",
+        "use": "reference"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "any",
+      "strength": "rule"
+    },
+    {
+      "style": "free",
+      "strength": "rule"
+    }
+  ],
+  "params": [
+    {
+      "key": "most",
+      "label": "Most notes one hand takes",
+      "type": "number",
+      "default": 5,
+      "min": 3,
+      "max": 6
+    }
+  ]
+}

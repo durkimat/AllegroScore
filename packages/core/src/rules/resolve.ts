@@ -9,6 +9,8 @@ export interface RuleSettings {
   minLevel: CertaintyLevel;
   /** `default` follows the style (rule = error, guideline = warning, tendency = info). `off` disables. Anything else forces that severity. */
   overrides: Record<string, 'default' | 'off' | Severity>;
+  /** The user's own numbers for a rule, over the style's and the rule's defaults (for example a wider hand stretch). */
+  params?: Record<string, Record<string, ParamValue>>;
 }
 
 /** Recognised theory (level 1) and above: everything that is documented standard theory, but not our experimental heuristics. */
@@ -81,7 +83,7 @@ export function resolveRules(registry: RuleRegistry, style: string, settings: Ru
     }
     status.push({ ...base, state, severity, reason, overridden: override !== 'default' });
     if (state === 'active' && severity) {
-      rules.push({ rule: meta.id, severity, params: { ...defaults, ...(applic?.params ?? {}) }, level, ...(applic ? { strength: applic.strength } : {}) });
+      rules.push({ rule: meta.id, severity, params: { ...defaults, ...(applic?.params ?? {}), ...(settings.params?.[meta.id] ?? {}) }, level, ...(applic ? { strength: applic.strength } : {}) });
     }
   }
   return { style, ruleSet: { id: `resolved:${style}:L${settings.minLevel}`, name: `${styleName} checks`, rules }, status };

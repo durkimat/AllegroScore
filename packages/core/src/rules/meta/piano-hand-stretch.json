@@ -1,0 +1,55 @@
+{
+  "id": "piano-hand-stretch",
+  "name": "Piano: hand stretch",
+  "passed": "Every chord is within reach of one hand",
+  "summary": "Keep what one hand holds at once within an octave; a ninth or tenth needs large hands, and wider must be rolled or shared between the hands.",
+  "description": "An octave is safe for most adult players. Ninths and tenths are comfortable only for larger hands, and anything wider cannot be held by most people. Notes still held are counted with the new ones. A rolled chord is judged more leniently. The pedal can often let a hand move on, so check the held notes are really meant to be held.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "expert",
+        "citation": "Paul T. Sanchez, 'Writing for the piano: an introduction' (web article, read 2026).",
+        "url": "https://www.paultsanchez.com/post/writing-for-the-piano-an-introduction",
+        "licence": "unknown",
+        "use": "reference"
+      },
+      {
+        "kind": "study",
+        "citation": "PASK (Pianists for Alternatively Sized Keyboards), 'Hand span versus interval reach' (web page, read 2026).",
+        "url": "https://paskpiano.org/hand-span-versus-interval-reach/",
+        "licence": "unknown",
+        "use": "reference"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "any",
+      "strength": "rule"
+    },
+    {
+      "style": "free",
+      "strength": "rule"
+    }
+  ],
+  "params": [
+    {
+      "key": "comfortable",
+      "label": "Widest comfortable stretch (semitones)",
+      "type": "number",
+      "default": 12,
+      "min": 7,
+      "max": 19
+    },
+    {
+      "key": "maximum",
+      "label": "Widest reachable stretch (semitones)",
+      "type": "number",
+      "default": 16,
+      "min": 12,
+      "max": 21
+    }
+  ]
+}

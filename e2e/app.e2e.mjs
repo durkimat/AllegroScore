@@ -25,7 +25,7 @@ check('three proposal cards appear', (await p.locator('[data-testid^="card-"]').
 await p.waitForFunction(() => document.querySelectorAll('.prop-0').length > 0, null, { timeout: 15000 });
 check('option A previewed in colour (prop-0 notes)', (await p.locator('.prop-0').count()) > 0);
 const checkLines = await p.locator('[data-testid="checks-A"] li').allTextContents();
-check('each option shows computed rule checks (one line per rule)', checkLines.length === 9 && checkLines.every((l) => /^[✓ℹ⚠✗]/.test(l)), JSON.stringify(checkLines));
+check('each option shows computed rule checks (one line per rule)', checkLines.length === 10 && checkLines.some((l) => l.includes('No piano playability problems found')) && checkLines.every((l) => /^[✓ℹ⚠✗]/.test(l)), JSON.stringify(checkLines));
 check('an option that cites the library says so, with the library entry beneath the explanation', (await p.getByTestId('lib-A-melody.passing-tones').textContent()).includes('From the library: Passing tones'));
 check('cited techniques come from the library and show their draft status', (await p.getByTestId('tech-melody.passing-tones').getAttribute('title')).includes('Passing tones (draft: not yet reviewed'));
 check('real score untouched while previewing', await p.evaluate(() => __model.doc.score.measures[4].voices['S1:0:1'].length === 2));
@@ -528,8 +528,11 @@ await openSettings(cp, 'checks');
 await cp.waitForSelector('[data-testid="rules-list"]');
 const itemCount = await cp.locator('[data-testid="rules-list"] li').count();
 const stateOf = (id) => cp.getByTestId(`rule-${id}`).locator('.badge.state').textContent();
-check('the Checks dialog lists every rule with its trust level and whether it is in use', itemCount === 10 && (await stateOf('parallel-perfects')).startsWith('In use (error)') && (await cp.getByTestId('rule-parallel-perfects').textContent()).includes('Level 1: Recognised theory (draft)'));
+check('the Checks dialog lists every rule with its trust level and whether it is in use', itemCount === 15 && (await stateOf('parallel-perfects')).startsWith('In use (error)') && (await cp.getByTestId('rule-parallel-perfects').textContent()).includes('Level 1: Recognised theory (draft)'));
 check('the experimental rule is held back by default', (await stateOf('static-line')).startsWith('Held back'));
+await cp.getByTestId('hand-stretch').selectOption('14');
+check('a larger reach can be chosen for the piano checks', await cp.evaluate(() => __model.ruleSettings.params['piano-hand-stretch'].comfortable === 14));
+await cp.getByTestId('hand-stretch').selectOption('12');
 await cp.getByTestId('checks-level').selectOption('0');
 check('lowering the trust threshold brings the experimental rule in', (await stateOf('static-line')).startsWith('In use'));
 await cp.getByTestId('checks-level').selectOption('3');
@@ -546,7 +549,7 @@ check('the style is stored in the score', await cp.evaluate(() => __model.doc.sc
 await cp.getByRole('button', { name: 'Rework this' }).click();
 await cp.waitForSelector('[data-testid="card-A"]', { timeout: 15000 }).catch(() => {});
 const jazzChecks = await cp.locator('[data-testid="checks-A"] li').allTextContents();
-check('in jazz only the rule the user forced on is applied to Prof\'s options', jazzChecks.length <= 2 && jazzChecks[0].includes('cross') && jazzChecks.slice(1).every((l) => l.startsWith('✓ Technique:') || l.startsWith('⚠ Technique:') || l.startsWith('ℹ Technique:')), JSON.stringify(jazzChecks));
+check('in jazz only the rule the user forced on is applied to Prof\'s options', jazzChecks.length <= 3 && jazzChecks[0].includes('cross') && jazzChecks.slice(1).filter((l) => !l.includes('piano')).every((l) => l.startsWith('✓ Technique:') || l.startsWith('⚠ Technique:') || l.startsWith('ℹ Technique:')), JSON.stringify(jazzChecks));
 // settings survive a reload; the score style survives too (autosave)
 await cp.waitForTimeout(1200);
 await cp.reload(); await cp.waitForSelector('.sheet svg', { timeout: 30000 });
@@ -560,7 +563,7 @@ await cp.getByTestId('settings-close').click();
 await cp.getByRole('button', { name: 'Rework this' }).click();
 await cp.waitForSelector('[data-testid="card-A"]', { timeout: 15000 });
 const baroqueChecks = await cp.locator('[data-testid="checks-A"] li').allTextContents();
-check('and Prof checks its options against them again', baroqueChecks.some((l) => /parallel fifths/i.test(l)) && baroqueChecks.length === 9, JSON.stringify(baroqueChecks));
+check('and Prof checks its options against them again', baroqueChecks.some((l) => /parallel fifths/i.test(l)) && baroqueChecks.length === 10, JSON.stringify(baroqueChecks));
 check('each check line carries its trust level and strength as a tooltip', (await cp.locator('[data-testid="checks-A"] li').first().getAttribute('title')).includes('Trust: Recognised theory (draft)'));
 console.log('browser errors (rules):', errs.length ? errs : 'none');
 

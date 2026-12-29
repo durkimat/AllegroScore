@@ -2812,7 +2812,7 @@ export class AppModel {
       if (!raw) return DEFAULT_RULE_SETTINGS;
       const v = JSON.parse(raw) as Partial<RuleSettings>;
       const min = v.minLevel;
-      return { minLevel: min === 0 || min === 1 || min === 2 || min === 3 || min === 4 ? min : DEFAULT_RULE_SETTINGS.minLevel, overrides: typeof v.overrides === 'object' && v.overrides ? v.overrides : {} };
+      return { minLevel: min === 0 || min === 1 || min === 2 || min === 3 || min === 4 ? min : DEFAULT_RULE_SETTINGS.minLevel, overrides: typeof v.overrides === 'object' && v.overrides ? v.overrides : {}, ...(typeof v.params === 'object' && v.params ? { params: v.params } : {}) };
     } catch {
       return DEFAULT_RULE_SETTINGS; // damaged settings must never stop the app starting
     }
@@ -2834,6 +2834,15 @@ export class AppModel {
     if (value === 'default') delete overrides[rule];
     else overrides[rule] = value;
     this.ruleSettings = { ...this.ruleSettings, overrides };
+    this.#saveRuleSettings();
+    this.#bump();
+  }
+  /** The widest stretch, in semitones, this pianist's hand reaches comfortably (the piano check assumes an octave). */
+  setHandStretch(comfortable: number): void {
+    const params = { ...this.ruleSettings.params };
+    if (comfortable === 12) delete params['piano-hand-stretch'];
+    else params['piano-hand-stretch'] = { comfortable, maximum: comfortable + 4 };
+    this.ruleSettings = { ...this.ruleSettings, params };
     this.#saveRuleSettings();
     this.#bump();
   }

@@ -42,7 +42,15 @@ Voice-leading and range: parallel fifths/octaves, hidden fifths/octaves (outer v
 Tonal behaviour (added with the key in force at each bar):
 - **Leading tone**: a leading tone that leaps away is flagged. Allowed: up to the tonic, stepping down (passing), ending on it, or an inner voice dropping a third to the dominant. Not applied in modal (Renaissance) music.
 - **Doubled leading tone**: two voices on the leading tone together.
-- **Suspension resolution**: a note held or tied over a change in another voice on a strong beat that clashes with it must then resolve down by step. Weak-beat dissonance (passing and neighbour notes) is not judged. This is a heuristic with no chord analysis, so a held pedal note that is meant to move elsewhere can be flagged; it is a guideline, not a rule.
+- **Suspension resolution** (reported once for each held note, naming everything it clashes with): a note held or tied over a change in another voice on a strong beat that clashes with it must then resolve down by step. Weak-beat dissonance (passing and neighbour notes) is not judged. This is a heuristic with no chord analysis, so a held pedal note that is meant to move elsewhere can be flagged; it is a guideline, not a rule.
+
+Piano playability (only for two-stave piano, electric piano, harpsichord and celesta parts, in every style; a score without one does not list them):
+- **Hand stretch**: up to an octave is fine, including lines of octaves. A ninth or tenth is a note; wider is an error. Notes still held count; rolled chords are judged more leniently. The comfortable reach can be raised in the Checks dialog.
+- **Notes per hand**: five is a note, six is an error.
+- **Fast jumps**: more than an octave in under 0.25 s, or two octaves in under 0.5 s (our estimate).
+- **Fast repeated notes**: eight or more strikes in a row faster than 8 a second (single notes) or 6 a second (chords) (our estimate).
+- **Hands in each other's way**: both hands on one key is a warning; crossing is a note.
+The limits for jumps and repeats have not been reviewed by a pianist. Not checked: pedalling, fingering, black-key shapes, how hard a passage is overall.
 
 Not yet: seventh-chord resolution, unprepared accented dissonance, cadence detection and chord analysis. Those need harmonic analysis, which is the next engine step.
 

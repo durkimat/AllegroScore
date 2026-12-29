@@ -1,0 +1,31 @@
+{
+  "id": "piano-hand-collision",
+  "name": "Piano: hands in each other's way",
+  "passed": "The two hands stay out of each other's way",
+  "summary": "The two hands should not need the same key at once; crossing them is possible but should be on purpose.",
+  "description": "Both hands cannot strike one key at the same moment. Crossing or overlapping hands is a real technique but is harder, so it is mentioned as a note for the composer to decide on.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "expert",
+        "citation": "Paul T. Sanchez, 'Writing for the piano: an introduction' (web article, read 2026).",
+        "url": "https://www.paultsanchez.com/post/writing-for-the-piano-an-introduction",
+        "licence": "unknown",
+        "use": "reference"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "any",
+      "strength": "guideline"
+    },
+    {
+      "style": "free",
+      "strength": "guideline"
+    }
+  ],
+  "params": []
+}

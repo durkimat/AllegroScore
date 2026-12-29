@@ -1,0 +1,56 @@
+{
+  "id": "piano-repeated-notes",
+  "name": "Piano: fast repeated notes",
+  "passed": "No long, very fast repeated notes",
+  "summary": "Avoid striking the same note or chord very fast many times in a row with one hand.",
+  "description": "Repeating one note or chord quickly with one hand is among the more demanding things to ask of a pianist. Alternating between the hands or using a tremolo is much easier. The speed and length limits are AllegroScore's own estimate.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "expert",
+        "citation": "Paul T. Sanchez, 'Writing for the piano: an introduction' (web article, read 2026).",
+        "url": "https://www.paultsanchez.com/post/writing-for-the-piano-an-introduction",
+        "licence": "unknown",
+        "use": "reference"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    {
+      "style": "any",
+      "strength": "guideline"
+    },
+    {
+      "style": "free",
+      "strength": "guideline"
+    }
+  ],
+  "params": [
+    {
+      "key": "run",
+      "label": "Strikes in a row before it counts",
+      "type": "number",
+      "default": 8,
+      "min": 3,
+      "max": 32
+    },
+    {
+      "key": "singlePerSecond",
+      "label": "Single note: strikes a second",
+      "type": "number",
+      "default": 8,
+      "min": 4,
+      "max": 16
+    },
+    {
+      "key": "chordPerSecond",
+      "label": "Chord or octave: strikes a second",
+      "type": "number",
+      "default": 6,
+      "min": 3,
+      "max": 16
+    }
+  ]
+}
