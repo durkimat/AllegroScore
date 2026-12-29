@@ -77,6 +77,8 @@ export interface ProposeReply {
   warnings: number;
   lines: string[];
   note?: string;
+  /** Problems the bars already had that the option does not cure. Optional: an app loaded before this was added does not send it. */
+  remaining?: string[];
 }
 
 /**

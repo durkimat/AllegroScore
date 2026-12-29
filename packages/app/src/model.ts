@@ -1115,7 +1115,7 @@ export class AppModel {
     if (this.chatBusy) this.chatLog = [...this.chatLog, { kind: 'idea', text: id }];
     this.#flash(this.chatBusy ? `Prof sent an idea: ${title}.` : `Your assistant sent option ${id}: ${title}.`);
     this.#bump();
-    return { optionId: id, errors: prepared.added.filter((p) => p.severity === 'error').length, warnings: prepared.added.filter((p) => p.severity === 'warning').length, lines: prepared.added.map((p) => `${p.severity}: ${p.message}`), ...(prepared.note ? { note: prepared.note } : {}) };
+    return { optionId: id, errors: prepared.added.filter((p) => p.severity === 'error').length, warnings: prepared.added.filter((p) => p.severity === 'warning').length, lines: prepared.added.map((p) => `${p.severity}: ${p.message}`), remaining: prepared.remaining.map((p) => `bar ${p.measureNumber}: ${p.message}`), ...(prepared.note ? { note: prepared.note } : {}) };
   }
 
   #settleAssistant(id: string, status: 'accepted' | 'rejected'): void {

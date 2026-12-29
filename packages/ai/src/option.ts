@@ -17,7 +17,7 @@ export interface PrepareOptionInput {
 }
 
 export type PreparedOption =
-  | { ok: true; commands: Command[]; preview: Score; diff: EventDiff; note: string; added: Problem[]; report: RuleReport[] }
+  | { ok: true; commands: Command[]; preview: Score; diff: EventDiff; note: string; added: Problem[]; /** Errors and warnings that were there before and still are. */ remaining: Problem[]; report: RuleReport[] }
   | { ok: false; errors: string[] };
 
 const key = (p: Problem) => `${p.code}|${p.message}`;
@@ -27,7 +27,8 @@ export function addedProblems(score: Score, preview: Score, range: { fromMeasure
   const before = new Set(checkScoreRules(score, range, settings).problems.map(key));
   const after = checkScoreRules(preview, range, settings);
   const added = after.problems.filter((p) => !before.has(key(p)));
-  return { added, report: reportSegments(after.segments, added) };
+  const remaining = after.problems.filter((p) => before.has(key(p)) && p.severity !== 'info');
+  return { added, remaining, report: reportSegments(after.segments, added) };
 }
 
 export function prepareOption(input: PrepareOptionInput): PreparedOption {
@@ -49,6 +50,6 @@ export function prepareOption(input: PrepareOptionInput): PreparedOption {
   }
   if (applied.errors.length > 0) return { ok: false, errors: annotateDurationErrors(notation, applied.errors) };
   const preview = applyCommand(score, { type: 'batch', commands: applied.commands });
-  const { added, report } = addedProblems(score, preview, { fromMeasure: Math.max(0, range.fromMeasure), toMeasure: range.toMeasure }, settings);
-  return { ok: true, commands: applied.commands, preview, diff: applied.diff, note, added, report };
+  const { added, remaining, report } = addedProblems(score, preview, { fromMeasure: Math.max(0, range.fromMeasure), toMeasure: range.toMeasure }, settings);
+  return { ok: true, commands: applied.commands, preview, diff: applied.diff, note, added, remaining, report };
 }

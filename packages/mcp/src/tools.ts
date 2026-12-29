@@ -403,7 +403,7 @@ export function registerSharedTools(server: McpServer, session: ScoreSession, br
     const written = [...notation.matchAll(/^[ \t]*m(\d+)\b/gim)].map((m) => Number(m[1]));
     if (written.length === 0 && (from_bar === undefined || to_bar === undefined)) throw new Error('The notation has no bars: each bar starts with a line like "m5".');
     const r = await app<ProposeReply>({ op: 'propose', notation, title, ...(explanation ? { explanation } : {}), ...(technique_ids ? { techniques: technique_ids } : {}), ...(from_bar !== undefined ? { fromBar: from_bar } : written.length ? { fromBar: Math.min(...written) } : {}), ...(to_bar !== undefined ? { toBar: to_bar } : written.length ? { toBar: Math.max(...written) } : {}), ...(parts ? { parts } : {}) }, 60_000);
-    return ok([`Sent as option ${r.optionId} in the Prof panel${r.note ? ` (${r.note})` : ''}. Problems it adds: ${r.errors} errors, ${r.warnings} warnings.`, ...r.lines.slice(0, 12).map((l) => `- ${l}`), 'Nothing in the score has changed: the composer decides.'].join('\n'));
+    return ok([`Sent as option ${r.optionId} in the Prof panel${r.note ? ` (${r.note})` : ''}. Problems it adds: ${r.errors} errors, ${r.warnings} warnings.`, ...r.lines.slice(0, 12).map((l) => `- ${l}`), ...(r.remaining?.length ? [`Still there in those bars after this option (${r.remaining.length}); do not tell the composer these are fixed:`, ...r.remaining.slice(0, 20).map((l) => `- ${l}`)] : []), 'Nothing in the score has changed: the composer decides.'].join('\n'));
   }));
 
   server.registerTool('get_decisions', {

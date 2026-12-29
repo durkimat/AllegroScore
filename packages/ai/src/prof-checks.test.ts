@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ProposalStore, RULE_SETS, ScoreDocument, applyCommand, applyNotation, createScore, createSequentialIds, parseMusicXml } from '@allegroscore/core';
+import { DEFAULT_RULE_SETTINGS, ProposalStore, RULE_SETS, ScoreDocument, applyCommand, applyNotation, createScore, createSequentialIds, parseMusicXml } from '@allegroscore/core';
 import type { Score } from '@allegroscore/core';
 import { LIBRARY } from '@allegroscore/techniques';
-import { ScriptedProvider, addProposals, askProf, gloriaDemoProvider } from './index';
+import { ScriptedProvider, addProposals, askProf, gloriaDemoProvider, prepareOption } from './index';
 
 const nextId = createSequentialIds(9000);
 const choirFixture = (): Score => parseMusicXml(readFileSync(new URL('../../core/fixtures/choir-gloria.musicxml', import.meta.url), 'utf8'), createSequentialIds(5000)).score;
@@ -215,5 +215,19 @@ describe('harmonising with the library', () => {
     expect((await askProf({ provider: p2, score: melodyScore(), task: 'Harmonise', range: { ...range, staves: ALL4.slice(2) }, nextId, settings, library: LIBRARY })).proposals).toEqual([]);
     const p3 = new ScriptedProvider(() => ({ message: 'm', options: [] }));
     expect((await askProf({ provider: p3, score: melodyScore(), task: 'Harmonise', range, nextId, settings, library: LIBRARY, grounding: false })).proposals).toEqual([]);
+  });
+});
+
+describe('telling an assistant what its option leaves unfixed', () => {
+  it('lists problems that were there before and still are, and nothing once they are cured', () => {
+    const score = satb(bar1, 'm2\nS: D5w\nA: A4w\nT: B3w\nB: D3w');
+    const range = { fromMeasure: 1, toMeasure: 1, staves: AB };
+    const tried = (notation: string) => {
+      const r = prepareOption({ score, notation: `#allegro 0.2\n${notation}`, range, nextId, settings: DEFAULT_RULE_SETTINGS });
+      if (!r.ok) throw new Error(r.errors.join());
+      return r.remaining.map((p) => p.message);
+    };
+    expect(tried('m2\nA: A4w\nB: D3w').join()).toMatch(/parallel fifths/);
+    expect(tried('m2\nA: B4w\nB: G2w').join()).not.toMatch(/parallel/);
   });
 });
