@@ -1058,7 +1058,9 @@ const headOf = () => lay.evaluate((id) => { const el = document.getElementById(i
 let hd = await headOf();
 const dm0 = await midi();
 await lay.mouse.move(hd.x, hd.y); await lay.mouse.down();
+await lay.evaluate(() => { __model.lastPreview = null; __model.lastAudition = null; });
 await lay.mouse.move(hd.x, hd.y - hd.h, { steps: 4 }); await lay.mouse.move(hd.x, hd.y - 2 * hd.h, { steps: 4 });
+check('a dragged note is silent until it is let go', await lay.evaluate(() => __model.lastPreview === null && __model.lastAudition === null));
 check('while dragging a note a ghost shows the pitch it will land on', (await lay.locator('#ghost-layer .ghost-label').count()) === 1);
 await lay.mouse.up();
 const dm1 = await midi();

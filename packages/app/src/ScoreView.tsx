@@ -960,7 +960,7 @@ export function ScoreView({ model }: { model: AppModel }) {
     }
     drag.current = { x: e.clientX, y: e.clientY, ctrl: e.ctrlKey || e.metaKey, active: false };
   }
-  /** What the note being written or dragged would be with the pointer here; draws it and lets it be heard. */
+  /** What the note being written or dragged would be with the pointer here; draws it. A new note is heard as it is slid, a dragged one when let go. */
   function slide(e: PointerAt) {
     const pl = placing.current;
     if (pl) {
@@ -979,7 +979,6 @@ export function ScoreView({ model }: { model: AppModel }) {
     if (!nd?.active) return;
     const moved = dragged(nd, e);
     if (!moved) return;
-    void model.previewPitches(moved.partId, moved.pitches);
     drawGhost(moved.cell, moved.x, moved.halfSpaces, pitchToString(moved.pitches[0]!));
   }
   /** Where a dragged note would land: its new pitches, and its new bar and position if it has been moved sideways. */
@@ -1015,7 +1014,7 @@ export function ScoreView({ model }: { model: AppModel }) {
         x = columnX(cell, t.startTicks);
       }
     }
-    return { cell, x, halfSpaces, pitches, to, partId: ref.part };
+    return { cell, x, halfSpaces, pitches, to };
   }
   function onPointerMove(e: React.PointerEvent) {
     if (longPress.current && Math.hypot(e.clientX - longPress.current.x, e.clientY - longPress.current.y) > 10) cancelLongPress(); // that is a scroll
@@ -1048,8 +1047,6 @@ export function ScoreView({ model }: { model: AppModel }) {
         nd.active = true;
         e.currentTarget.setPointerCapture(e.pointerId);
         model.selectEvent(nd.id, false);
-        const found = locateEvent(model.doc.score, nd.id);
-        if (found) model.forgetPreview(parseVoiceKey(found.voice).part, found.event.pitches); // silent until the pitch changes
       }
       slide(at);
       return;

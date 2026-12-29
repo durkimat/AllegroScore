@@ -41,7 +41,7 @@ Status: decisions agreed on 2026-11-24; the keyboard scheme is a proposal to agr
 ## One pointer (built)
 - **Write:** click empty staff to write the chosen length. A faint note shows where it would go; press to hear it, slide up or down to choose the pitch, let go. Holding **Shift** while sliding counts semitones (sharps going up, flats going down). A rest glyph is empty staff.
 - **Pick:** click a note head (or its stem). Lengths, dot and marks then act on it; Esc drops it. A note that has only just been written is left alone: a length picked next is for the next note.
-- **Move:** drag a note up or down (Shift: by semitones), sideways in its bar or into another bar. Drag it onto the toolbar to remove it.
+- **Move:** drag a note up or down (Shift: by semitones), sideways in its bar or into another bar. It is heard when picked and when let go, not while it is dragged. Drag it onto the toolbar to remove it.
 - **From the toolbar:** drag a length or the rest onto the staff, or a sign onto a note.
 - **On top of a note:** writing or dropping a note of the same length on a note makes a chord; another length goes into the second voice.
 - **In the way:** a note that does not fit shortens or replaces what is there (tuplets excepted), says so, and one undo puts it back.
