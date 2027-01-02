@@ -1,0 +1,27 @@
+{
+  "id": "piano-fast-run",
+  "name": "Piano: long fast runs",
+  "passed": "No hand has a long run too fast for most players",
+  "summary": "A long unbroken run faster than about ten notes a second asks for an advanced player; in an accompaniment, thin it out or slow the piece.",
+  "description": "Short flourishes are easy to play and long very fast ones are not. The limits used (sixteen notes in a row, more than ten a second) are AllegroScore's own estimate, waiting for a pianist to tune them. The score's tempo is used, or 100 beats a minute if it has none.",
+  "evidence": {
+    "basis": "recognised-theory",
+    "sources": [
+      {
+        "kind": "original",
+        "citation": "AllegroScore draft. That long very fast runs are harder is common playing knowledge. Added after a listener found a 32nd-note accompaniment at 84 beats a minute distracting and doubted it could be played. The numbers are our own estimate and not reviewed by a pianist.",
+        "licence": "original",
+        "use": "content"
+      }
+    ],
+    "reviews": []
+  },
+  "applies": [
+    { "style": "any", "strength": "guideline" },
+    { "style": "free", "strength": "guideline" }
+  ],
+  "params": [
+    { "key": "perSecond", "label": "Fastest comfortable speed (notes a second)", "type": "number", "default": 10, "min": 5, "max": 20 },
+    { "key": "run", "label": "Notes in a row before it counts", "type": "number", "default": 16, "min": 6, "max": 64 }
+  ]
+}

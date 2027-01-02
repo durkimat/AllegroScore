@@ -49,8 +49,11 @@ Piano playability (only for two-stave piano, electric piano, harpsichord and cel
 - **Notes per hand**: five is a note, six is an error.
 - **Fast jumps**: more than an octave in under 0.25 s, or two octaves in under 0.5 s (our estimate).
 - **Fast repeated notes**: eight or more strikes in a row faster than 8 a second (single notes) or 6 a second (chords) (our estimate).
+- **Long fast runs**: sixteen or more notes in a row faster than 10 a second is a warning (our estimate).
 - **Hands in each other's way**: both hands on one key is a warning; crossing is a note.
-The limits for jumps and repeats have not been reviewed by a pianist. Not checked: pedalling, fingering, black-key shapes, how hard a passage is overall.
+The limits for jumps, repeats and runs have not been reviewed by a pianist. Not checked: pedalling, fingering, black-key shapes, how hard a passage is overall.
+
+The advice notes (not rules) also mention a piano hand that repeats one broken-chord pattern (same rhythm and shape) for eight bars or more.
 
 Not yet: seventh-chord resolution, unprepared accented dissonance, cadence detection and chord analysis. Those need harmonic analysis, which is the next engine step.
 

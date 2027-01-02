@@ -161,6 +161,26 @@ export const repeatedNotes: RuleCheck = (ctx, cfg) => {
   }
 };
 
+export const fastRun: RuleCheck = (ctx, cfg) => {
+  const limit = num(cfg, 'perSecond', 10);
+  const run = num(cfg, 'run', 16);
+  for (const h of hands(ctx)) {
+    let from = 0;
+    for (let i = 1; i <= h.onsets.length; i++) {
+      const cur = h.onsets[i];
+      // a hair of tolerance, so a passage written exactly at the limit is not flagged by rounding
+      if (cur && 1 / secondsBetween(ctx.score, h.onsets[i - 1]!, cur) > limit + 0.01) continue;
+      const passage = h.onsets.slice(from, i);
+      from = i;
+      // one note or chord struck over and over belongs to the repeated-notes rule
+      if (passage.length < run || !passage.some((o) => inRange(ctx, o.t)) || new Set(passage.map((o) => distinct(o.struck).join())).size === 1) continue;
+      const first = passage[0]!;
+      const rate = (passage.length - 1) / secondsBetween(ctx.score, first, passage.at(-1)!);
+      ctx.report(cfg, first.bar, [h.key], `${where(h, first.bar)}: ${passage.length} notes in a row at about ${Math.round(rate)} a second; a very fast run, for an advanced player`, passage.flatMap((o) => ids(o.struck)));
+    }
+  }
+};
+
 export const handCollision: RuleCheck = (ctx, cfg) => {
   const all = hands(ctx);
   for (const right of all.filter((h) => h.hand === 0)) {

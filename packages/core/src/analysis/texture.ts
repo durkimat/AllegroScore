@@ -1,17 +1,19 @@
+import { eventTicks, parseVoiceKey } from '../model';
 import type { Score } from '../model';
+import { toMidi } from '../pitch';
 import { eventsFromScore } from '../corpus/fromScore';
 import { soundOf } from '../sounds';
 import { rhythmFacts } from './rhythm';
 
 /**
- * Advice about texture, from the engine alone (no model): are the voices all moving together, all busy at once, all holding long notes, or is the piano only doubling the voices? These are
+ * Advice about texture, from the engine alone (no model): are the voices all moving together, all busy at once, all holding long notes, or is the piano only doubling the voices, or repeating one broken-chord pattern bar after bar? These are
  * observations, not errors: block chords are right for a chorale and wrong for a piece that should sound like independent singers, so each note says what it saw and what could change,
  * and the composer can mark it "intended". The measures are in `rhythmFacts`; the library entries named in each note say how to change it.
  */
 export interface TextureNote {
   /** Stable for the same finding in the same bars, so a composer's "I meant this" can be remembered. */
   id: string;
-  kind: 'lockstep' | 'all-busy' | 'all-static' | 'piano-doubles';
+  kind: 'lockstep' | 'all-busy' | 'all-static' | 'piano-doubles' | 'same-figure';
   /** 0-based bars, inclusive. */
   fromBar: number;
   toBar: number;
@@ -24,6 +26,61 @@ export interface TextureNote {
 }
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+/** Bars in a row of one broken-chord pattern before it is worth mentioning. */
+const SAME_FIGURE_BARS = 8;
+
+/** One bar of a broken chord: its rhythm, and whether the line goes up, down or stays between each note and the next. */
+interface Figure { rhythm: string; shape: number[] }
+/** The same pattern: the same rhythm and nearly the same shape (a chord change may turn one corner). */
+const sameFigure = (a: Figure, b: Figure) => a.rhythm === b.rhythm && a.shape.filter((d, i) => d === b.shape[i]).length >= a.shape.length * 0.85;
+
+/** One hand's bar if it is a broken chord (several notes, mostly moving by leap), else undefined. */
+function figureIn(score: Score, bar: number, part: string, staff: number): Figure | undefined {
+  for (const [key, events] of Object.entries(score.measures[bar]!.voices)) {
+    const v = parseVoiceKey(key);
+    if (v.part !== part || v.staff !== staff) continue;
+    let at = 0;
+    const onsets: string[] = [];
+    const lows: number[] = [];
+    for (const e of events) {
+      const len = eventTicks(e);
+      if (e.grace || len === 0) continue;
+      if (e.pitches.length > 0) {
+        onsets.push(`${at}:${len}`);
+        lows.push(Math.min(...e.pitches.map(toMidi)));
+      }
+      at += len;
+    }
+    const steps = lows.slice(1).map((m, i) => Math.abs(m - lows[i]!));
+    if (onsets.length >= 4 && steps.filter((d) => d >= 3).length > steps.length / 2) return { rhythm: onsets.join(), shape: lows.slice(1).map((m, i) => Math.sign(m - lows[i]!)) };
+  }
+  return undefined;
+}
+
+/** Stretches where a piano hand repeats one broken-chord pattern without a break. */
+function sameFigures(score: Score, from: number, to: number): TextureNote[] {
+  const out: TextureNote[] = [];
+  for (const part of score.parts.filter((p) => soundOf(p) === 'piano')) {
+    part.staves.forEach((_, staff) => {
+      let start = from;
+      let figure = figureIn(score, from, part.id, staff);
+      for (let b = from + 1; b <= to + 1; b++) {
+        const next = b <= to ? figureIn(score, b, part.id, staff) : undefined;
+        // compared with the first bar of the stretch, so a pattern that slowly turns into another one ends it
+        if (next && figure && sameFigure(figure, next)) continue;
+        if (figure !== undefined && b - start >= SAME_FIGURE_BARS) {
+          const hand = part.staves.length === 2 ? `${staff === 0 ? 'right' : 'left'} hand` : 'part';
+          out.push({ id: '', kind: 'same-figure', fromBar: start, toBar: b - 1, parts: [part.id], techniques: ['texture.change-of-texture', 'texture.piano-independent-role', 'texture.piano-bass-patterns'],
+            message: `The piano's ${hand} keeps the same broken-chord pattern for ${b - start} bars. A pattern can carry a piece, but this long without a change may tire the ear: change its shape at a phrase end, let it pause, or pass it to the other hand.` });
+        }
+        start = b;
+        figure = next;
+      }
+    });
+  }
+  return out;
+}
 
 /** Texture notes for the bars (all bars by default), looking at two-bar windows and joining neighbours that say the same thing. */
 export function textureNotes(score: Score, range?: { fromMeasure: number; toMeasure: number }): TextureNote[] {
@@ -76,6 +133,7 @@ export function textureNotes(score: Score, range?: { fromMeasure: number; toMeas
       else out.push({ ...n, id: '', fromBar: w.from, toBar: w.to });
     }
   }
+  if (to >= from) out.push(...sameFigures(score, from, to));
   for (const n of out) n.id = `${n.kind}:${n.fromBar}-${n.toBar}`;
   return out.sort((a, b) => a.fromBar - b.fromBar || a.kind.localeCompare(b.kind));
 }

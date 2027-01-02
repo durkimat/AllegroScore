@@ -44,6 +44,13 @@ describe('piano playability', () => {
     expect(found(piano([['[C4 D4 E4 F4 G4]w', 'C3w']]))).toEqual(['piano-notes-per-hand:info']);
     expect(found(piano([['[C4 D4 E4 F4 G4 A4]w', 'C3w']]))).toEqual(['piano-notes-per-hand:error']);
   });
+  it('flags a long very fast run, not a short one or the same notes slower', () => {
+    const run = 'C4t D4t E4t F4t G4t F4t E4t D4t';
+    const bar: [string, string] = [[run, run, run, run].join(' '), 'C3w'];
+    expect(found(piano([bar], 84))).toEqual(['piano-fast-run:warning']);
+    expect(found(piano([bar], 60))).toEqual([]);
+    expect(found(piano([[`${run} Rq Rh`, 'C3w']], 84))).toEqual([]);
+  });
   it('flags a long jump with no time, not the same jump slowly or octaves alternating', () => {
     const bar: [string, string] = ['Rw', 'C2s C4s C2s C3s C2s C3s Re Rq Rq'];
     expect(found(piano([bar], 100))).toEqual(['piano-hand-jump:warning', 'piano-hand-jump:warning']);
@@ -60,7 +67,7 @@ describe('piano playability', () => {
   });
   it('is active by default in every style, and left out of scores with no keyboard', () => {
     for (const style of ['common-practice', 'jazz', 'free', 'renaissance']) {
-      expect(resolveRules(DEFAULT_REGISTRY, style).ruleSet.rules.filter((r) => r.rule.startsWith('piano-'))).toHaveLength(5);
+      expect(resolveRules(DEFAULT_REGISTRY, style).ruleSet.rules.filter((r) => r.rule.startsWith('piano-'))).toHaveLength(6);
     }
     const choir = createScoreFromTemplate('satb', { title: 'T', bars: 1, key: { fifths: 0, mode: 'major' } }, createSequentialIds(1));
     const check = checkScoreRules(choir, { fromMeasure: 0, toMeasure: 0 }, DEFAULT_RULE_SETTINGS);

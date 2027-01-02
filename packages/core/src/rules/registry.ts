@@ -5,6 +5,7 @@ import doubledLeadingTone from './meta/doubled-leading-tone.json';
 import hiddenPerfects from './meta/hidden-perfects.json';
 import leadingTone from './meta/leading-tone.json';
 import melodicLeap from './meta/melodic-leap.json';
+import pianoFastRun from './meta/piano-fast-run.json';
 import pianoHandCollision from './meta/piano-hand-collision.json';
 import pianoHandJump from './meta/piano-hand-jump.json';
 import pianoHandStretch from './meta/piano-hand-stretch.json';
@@ -70,7 +71,7 @@ export class RuleRegistry {
   }
 }
 
-const BUILTIN_META = [parallelPerfects, hiddenPerfects, voiceRange, melodicLeap, voiceSpacing, voiceCrossing, staticLine, leadingTone, doubledLeadingTone, suspensionResolution, pianoHandStretch, pianoNotesPerHand, pianoHandJump, pianoRepeatedNotes, pianoHandCollision] as unknown as RuleMeta[];
+const BUILTIN_META = [parallelPerfects, hiddenPerfects, voiceRange, melodicLeap, voiceSpacing, voiceCrossing, staticLine, leadingTone, doubledLeadingTone, suspensionResolution, pianoHandStretch, pianoNotesPerHand, pianoHandJump, pianoRepeatedNotes, pianoHandCollision, pianoFastRun] as unknown as RuleMeta[];
 
 /** A registry of the built-in rules. Extra rules can be registered on a copy: `new RuleRegistry([...DEFAULT_REGISTRY.list(), mine])`. */
 export function createDefaultRegistry(): RuleRegistry {

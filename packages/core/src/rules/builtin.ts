@@ -1,6 +1,6 @@
 import { keyAt, measureLength } from '../model';
 import type { Score } from '../model';
-import { handCollision, handJump, handStretch, hasKeyboardHands, notesPerHand, repeatedNotes } from './piano';
+import { fastRun, handCollision, handJump, handStretch, hasKeyboardHands, notesPerHand, repeatedNotes } from './piano';
 import { TYPE_ORDER, VOICE_RANGES, barStarts, noteName } from './context';
 import type { LineNote, LinePair, ParamValue, RuleCheck, RuleConfig, Severity } from './types';
 
@@ -275,9 +275,10 @@ export const BUILTIN_CHECKS: Record<string, RuleCheck> = {
   'piano-hand-jump': handJump,
   'piano-repeated-notes': repeatedNotes,
   'piano-hand-collision': handCollision,
+  'piano-fast-run': fastRun,
 };
 
 /** Rules that are only worth mentioning when the score has something for them to look at. */
 export const BUILTIN_NEEDS: Record<string, (score: Score) => boolean> = Object.fromEntries(
-  ['piano-hand-stretch', 'piano-notes-per-hand', 'piano-hand-jump', 'piano-repeated-notes', 'piano-hand-collision'].map((id) => [id, hasKeyboardHands]),
+  ['piano-hand-stretch', 'piano-notes-per-hand', 'piano-hand-jump', 'piano-repeated-notes', 'piano-hand-collision', 'piano-fast-run'].map((id) => [id, hasKeyboardHands]),
 );

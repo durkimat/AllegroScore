@@ -35,6 +35,18 @@ describe('texture notes', () => {
     const s = score([withPiano, withPiano], [...CHOIR.slice(0, 3), { id: 'P', sound: 'piano' }]);
     expect(textureNotes(s).map((n) => n.kind)).toContain('piano-doubles');
   });
+  it('notices one broken-chord pattern carried on for eight bars, not a shorter one or a scale', () => {
+    const piano = [{ id: 'P', sound: 'piano' }];
+    const broken = 'P: C4e E4e G4e E4e C4e E4e G4e E4e';
+    const scale = 'P: C4e D4e E4e F4e G4e A4e B4e C5e';
+    const figures = (bars: string[]) => textureNotes(score(bars, piano)).filter((n) => n.kind === 'same-figure');
+    expect(figures(Array(8).fill(broken))).toMatchObject([{ fromBar: 0, toBar: 7 }]);
+    expect(figures([...Array(4).fill(broken), 'P: C4w', ...Array(4).fill(broken)])).toEqual([]);
+    expect(figures(Array(8).fill(scale))).toEqual([]);
+    // the same rhythm with a shape that keeps changing is not one pattern
+    const other = 'P: C4e G4e E4e C5e G4e E4e G4e C4e';
+    expect(figures([broken, other, broken, other, broken, other, broken, other])).toEqual([]);
+  });
   it('builds a rhythm map with the moments where the voices start together', () => {
     const m = rhythmMap(score([block, mixed], CHOIR), { fromMeasure: 0, toMeasure: 1 });
     expect(m.rows).toHaveLength(4);
