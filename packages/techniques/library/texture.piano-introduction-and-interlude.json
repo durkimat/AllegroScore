@@ -1,0 +1,85 @@
+{
+  "id": "texture.piano-introduction-and-interlude",
+  "version": 1,
+  "name": "Piano introductions, interludes and endings",
+  "category": "texture",
+  "summary": "Let the piano set up the song, fill the gaps between verses and round it off.",
+  "description": "Passages where the accompaniment plays alone give the singer rest, let the words sink in and make the shape of the piece clear. An introduction can use part of the tune so the singer hears where to start. Interludes are needed now and then but should not be frequent or long. An ending can carry on the mood after the words stop.",
+  "whenToUse": "When a song or choral piece starts cold, runs verse into verse, or stops as soon as the words do.",
+  "howToApply": [
+    "Build the introduction from a scrap of the tune or the accompaniment figure.",
+    "End it so the entry is obvious, usually on the dominant.",
+    "Put a short interlude where the text turns.",
+    "Let the ending settle the harmony and the figure."
+  ],
+  "impact": "The singer breathes and the form is heard.",
+  "constraints": [],
+  "examples": [
+    {
+      "title": "An introduction bar ending on the dominant",
+      "kind": "good",
+      "notation": "P: [C4 E4 G4]h [B3 D4 G4]h\nB: C3h G2h",
+      "commentary": "The piano moves from tonic to dominant, so the voice can enter on the tonic.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "classical",
+    "romantic",
+    "common-practice",
+    "popular",
+    "folk"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "texture.voice-and-piano",
+    "form.introduction-retransition"
+  ],
+  "tags": [
+    "piano",
+    "introduction",
+    "interlude",
+    "postlude",
+    "prelude",
+    "ending",
+    "accompaniment"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft in our own words, written from the passages cited below on 2027-01-02 and machine-checked. Where a point is not in them it is our own. Not reviewed by a pianist, organist or music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "treatise",
+      "citation": "Goetschius, The Homophonic Forms of Musical Composition (1898), passage on song accompaniment and the start of the section on harmonising a phrase.",
+      "url": "https://archive.org/details/homformsmusicalc00goetiala",
+      "licence": "public-domain",
+      "use": "reference"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Baylor University open textbook on class piano, chapter \"Accompaniment Project\".",
+      "url": "https://openbooks.library.baylor.edu/pianobasics/chapter/accompaniment-project/",
+      "licence": "cc-by-nc-sa",
+      "use": "reference",
+      "note": "Non-commercial licence: cited as a reference only, wording not copied."
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2027-01-02",
+  "updatedAt": "2027-01-02"
+}

@@ -1,0 +1,89 @@
+{
+  "id": "texture.organ-writing",
+  "version": 1,
+  "name": "Writing for organ",
+  "category": "texture",
+  "summary": "Hold what must sound, write for one loudness per keyboard, and adapt piano figures.",
+  "description": "The organ has no sustaining pedal: a note lasts only while a finger or foot holds it. One keyboard gives one loudness at a time, so two levels need two keyboards. Keyboards usually run from C two octaves below middle C to C three octaves above (some shorter); pedals from that low C to the G above middle C (some to F). Pedals usually carry the bass; chords wider than a third are not possible there and even narrow ones sound unclear. Piano habits often fail: rapidly repeated chords (keep some notes held and repeat only a few), bare arpeggios (hold the chord on another keyboard or keep some notes down), leaps between extremes (hold the lower chord while the other hand plays above), very wide gaps between the hands (fill the middle) and thick low chords (move them up).",
+  "whenToUse": "When writing an organ part or adapting a piano part for organ.",
+  "howToApply": [
+    "Write long notes as long as they must sound.",
+    "Keep the bass on a single pedal line.",
+    "Tie some repeated inner notes, but repeat the notes of the tune.",
+    "Put a solo line and its accompaniment on separate keyboards.",
+    "Avoid runs and fill-in nobody asked for when accompanying a congregation or choir."
+  ],
+  "impact": "A smooth, full sound that suits the instrument.",
+  "constraints": [],
+  "examples": [
+    {
+      "title": "Held chords over a single pedal bass",
+      "kind": "good",
+      "notation": "P: [C4 E4 G4]h [C4 F4 A4]h\nB: C3h F2h",
+      "commentary": "The common C is a natural note to tie; the bass is one line.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "classical",
+    "romantic",
+    "common-practice"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "texture.keyboard-low-spacing"
+  ],
+  "tags": [
+    "organ",
+    "pedals",
+    "manuals",
+    "sustain",
+    "keyboard",
+    "arranging"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft in our own words, written from the passages cited below on 2027-01-02 and machine-checked. Where a point is not in them it is our own. Not reviewed by a pianist, organist or music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Bowyer, Writing for the Organ (ed. Po), two-page guide.",
+      "url": "https://vancouverpromusica.ca/files/2020/11/Writing-for-the-organ.pdf",
+      "licence": "unknown",
+      "use": "reference"
+    },
+    {
+      "kind": "treatise",
+      "citation": "Dickinson, The Technique and Art of Organ Playing (1922), chapter VI, adapting piano accompaniments to the organ.",
+      "url": "https://archive.org/details/techniqueartofor00dickuoft",
+      "licence": "public-domain",
+      "use": "reference"
+    },
+    {
+      "kind": "treatise",
+      "citation": "Richards, The Organ Accompaniment of the Church Services (1911), passages on repeated notes, doubling, low chords and broken chords.",
+      "url": "https://archive.org/details/churchorganaccomp00richuoft",
+      "licence": "public-domain",
+      "use": "reference"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2027-01-02",
+  "updatedAt": "2027-01-02"
+}

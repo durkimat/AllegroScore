@@ -295,6 +295,12 @@ import e_textureImitation from '../library/texture.imitation.json';
 import e_textureOstinato from '../library/texture.ostinato.json';
 import e_texturePianoArpeggiatedAccompaniment from '../library/texture.piano-arpeggiated-accompaniment.json';
 import e_texturePianoBassPatterns from '../library/texture.piano-bass-patterns.json';
+import e_textureHarpsichordWriting from '../library/texture.harpsichord-writing.json';
+import e_textureKeyboardLowSpacing from '../library/texture.keyboard-low-spacing.json';
+import e_textureOrganWriting from '../library/texture.organ-writing.json';
+import e_texturePianoIntroductionAndInterlude from '../library/texture.piano-introduction-and-interlude.json';
+import e_texturePianoPedalling from '../library/texture.piano-pedalling.json';
+import e_texturePopKeyboardRole from '../library/texture.pop-keyboard-role.json';
 import e_texturePianoIndependentRole from '../library/texture.piano-independent-role.json';
 import e_texturePianoTripletAccompaniment from '../library/texture.piano-triplet-accompaniment.json';
 import e_textureRhythmicIndependence from '../library/texture.rhythmic-independence.json';
@@ -608,6 +614,12 @@ export const LIBRARY: Technique[] = [
   e_textureOstinato,
   e_texturePianoArpeggiatedAccompaniment,
   e_texturePianoBassPatterns,
+  e_textureHarpsichordWriting,
+  e_textureKeyboardLowSpacing,
+  e_textureOrganWriting,
+  e_texturePianoIntroductionAndInterlude,
+  e_texturePianoPedalling,
+  e_texturePopKeyboardRole,
   e_texturePianoIndependentRole,
   e_texturePianoTripletAccompaniment,
   e_textureRhythmicIndependence,

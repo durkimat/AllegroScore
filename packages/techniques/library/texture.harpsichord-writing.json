@@ -1,0 +1,81 @@
+{
+  "id": "texture.harpsichord-writing",
+  "version": 1,
+  "name": "Writing for harpsichord",
+  "category": "texture",
+  "summary": "Keep the sound moving, and make loud and soft with the number of notes and stops.",
+  "description": "Harpsichord strings are plucked: touch hardly changes the volume and notes die away quickly, most of all at the top. Broken chords, running figures and repeated notes keep the sound alive better than long chords. Loudness comes from the number of notes, octave doublings and changes of stop or keyboard, so crescendos and hairpins mean little. There is no sustaining pedal. Big jumps are harder and more exposed than on a piano, and stretches over an octave are uncomfortable. Ask which instrument will be used; if unsure, stay within C2 to D6 and assume one keyboard.",
+  "whenToUse": "When writing or arranging for harpsichord, including continuo parts.",
+  "howToApply": [
+    "Use figures and broken chords rather than long held chords.",
+    "Thicken the texture for loud passages and thin it for soft ones.",
+    "Leave out hairpins and pedal marks.",
+    "Keep each hand within an octave and avoid wide leaps.",
+    "Keep accompanying instruments light: a harpsichord is quiet."
+  ],
+  "impact": "A bright, clear part that sounds like the instrument.",
+  "constraints": [],
+  "examples": [
+    {
+      "title": "A moving figure instead of held chords",
+      "kind": "good",
+      "notation": "P: C4e E4e G4e C5e B4e G4e D4e B3e\nB: C3h G2h",
+      "commentary": "The right hand keeps the sound going over a simple bass.",
+      "key": "C major"
+    }
+  ],
+  "styles": [
+    "baroque",
+    "classical",
+    "common-practice",
+    "modern"
+  ],
+  "levels": [
+    {
+      "curriculum": "allegroscore",
+      "level": "intermediate",
+      "role": "introduced",
+      "skills": []
+    }
+  ],
+  "prerequisites": [],
+  "related": [
+    "harmony.figured-bass"
+  ],
+  "tags": [
+    "harpsichord",
+    "clavecin",
+    "cembalo",
+    "continuo",
+    "keyboard"
+  ],
+  "sources": [
+    {
+      "kind": "original",
+      "citation": "AllegroScore draft in our own words, written from the passages cited below on 2027-01-02 and machine-checked. Where a point is not in them it is our own. Not reviewed by a pianist, organist or music theorist.",
+      "licence": "original",
+      "use": "content"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Awakened Soul Productions, Harpsichord: A Complete Guide for Composers and Producers (website, authority unknown).",
+      "url": "https://awakenedsoulproductions.com/resources/musical-instruments/harpsichord/",
+      "licence": "unknown",
+      "use": "reference"
+    },
+    {
+      "kind": "textbook",
+      "citation": "Watkins, Some thoughts on writing for harpsichord (a composer's blog, 2015).",
+      "url": "https://colchesternewmusic.wordpress.com/2015/11/14/some-thoughts-on-writing-for-harpsichord-in-contemporary-and-non-traditional-styles-by-stephen-watkins/",
+      "licence": "unknown",
+      "use": "reference"
+    }
+  ],
+  "status": "draft",
+  "authors": [
+    "AllegroScore (model-assisted draft)"
+  ],
+  "reviews": [],
+  "createdAt": "2027-01-02",
+  "updatedAt": "2027-01-02"
+}

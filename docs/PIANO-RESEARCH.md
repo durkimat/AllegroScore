@@ -26,9 +26,25 @@ Passages only, as above.
 | Watkins, [writing for harpsichord](https://colchesternewmusic.wordpress.com/2015/11/14/some-thoughts-on-writing-for-harpsichord-in-contemporary-and-non-traditional-styles-by-stephen-watkins/) (a composer's blog) | No sustaining pedal; big jumps are hard and exposed; large stretches are harder than on a piano; frequent shaded dynamics are a sign of the wrong instrument. |
 | Open Music Theory, jazz voicings (CC BY-SA) | Keep root and seventh; the fifth can go; leave the root out if a bass player has it. |
 
-Downloaded but not yet read: Hull (organ playing, beyond one passage on touch), Dickinson and Truette (organ), Bridge (choral accompaniment), Faelten (keyboard harmony), Kollmann (thorough bass; the scan's text is unreadable). Found but not downloaded: C. P. E. Bach's *Versuch* (German), Couperin (French), Dolmetsch.
+Downloaded but not yet read: Hull (organ playing, beyond two short passages), Truette (organ), Bridge (choral accompaniment), Faelten (keyboard harmony), Kollmann (thorough bass; the scan's text is unreadable). Found but not downloaded: C. P. E. Bach's *Versuch* (German), Couperin (French), Dolmetsch.
 
 Possible checks from this pass: pedal marks on an organ or harpsichord part; dynamics or hairpins a harpsichord cannot make; different dynamics for two hands on one organ keyboard; organ ranges and pedal chords; close chords low down (now has two sources).
+
+## Third pass: early treatise and pop sources
+
+| Source | Points |
+|---|---|
+| Dickinson, *The Technique and Art of Organ Playing* (1922), ch. VI | Adapting piano parts for organ: thin repeated chords, hold notes under arpeggios, hold the lower chord across wide skips, fill very wide gaps, move thick low chords up. |
+| C. P. E. Bach, *Versuch*, part 2 (1762; 1906 edition), a passage | Leave out chords, playing the bass alone or in octaves, for unison passages, brilliant bass figures and low melodies. |
+| Open Music Theory, "Texture in Pop Music" (CC BY-SA) | Pop texture as layers: beat, bass, harmonic filler, melody, novelty. |
+| Baylor class piano textbook (CC BY-NC-SA, reference only) | Waltz bass, Alberti bass, broken chords; keyboard style; close low triads are muddy; legato pedalling. |
+| Kasdorf, audition pianist's guide (excerpt) | Published theatre reductions vary from unplayably full to very thin. Not used in an entry. |
+
+Couperin, *L'art de toucher le clavecin*: only the music of the preludes was found, not the text. Not read.
+
+## Library entries (2027-01-02)
+
+Rewritten with sources: Alberti bass, arpeggiated accompaniment, bass patterns, independent piano part, voice and piano. New: introductions and interludes, pedalling, low spacing, organ writing, harpsichord writing, the keyboard's job in pop. The triplet entry is unchanged (no new source). All remain drafts.
 
 ## Research papers
 
