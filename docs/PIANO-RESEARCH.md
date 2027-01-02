@@ -13,6 +13,23 @@ What was read, what it says (in our words) and what it suggests for AllegroScore
 
 Not obtained: Czerny, *School of Practical Composition* Op. 600 (no full text found on the Internet Archive; IMSLP lists a scan).
 
+## Second pass: organ, harpsichord and pedalling
+
+Passages only, as above.
+
+| Source | Points |
+|---|---|
+| Richards, *The Organ Accompaniment of the Church Services* (1911, public domain) | Chords low on the bass staff should seldom be closely spaced. In hymns, tie some repeated inner notes to steady the tone but keep the tune's repeated notes. Under fast broken chords one hand can hold the chord. Avoid runs and fill-in that the music did not ask for. |
+| Schmitt, *The Pedals of the Piano-forte* (1893, public domain) | Change the pedal with each melody note except short ones; it can change more often in slow music. Low, closely spaced chords sound harsh on their own, less so under fuller chords higher up, and may be wanted for effect. |
+| Bowyer, [*Writing for the Organ*](https://vancouverpromusica.ca/files/2020/11/Writing-for-the-organ.pdf) (2 pages, free to read) | No sustaining pedal: every held note needs a finger or foot. One keyboard gives one dynamic at a time. Keyboards are usually C2-C7 (some shorter), pedals C2-G4 (some to F4). Pedal chords wider than a third are not possible, and even narrow ones sound unclear. |
+| [Awakened Soul harpsichord guide](https://awakenedsoulproductions.com/resources/musical-instruments/harpsichord/) (a website, authority unknown) | Notes die quickly, so broken chords and repeated notes keep the sound going. Loudness comes from the number of notes and the stops, not touch. Stretches over an octave are uncomfortable. |
+| Watkins, [writing for harpsichord](https://colchesternewmusic.wordpress.com/2015/11/14/some-thoughts-on-writing-for-harpsichord-in-contemporary-and-non-traditional-styles-by-stephen-watkins/) (a composer's blog) | No sustaining pedal; big jumps are hard and exposed; large stretches are harder than on a piano; frequent shaded dynamics are a sign of the wrong instrument. |
+| Open Music Theory, jazz voicings (CC BY-SA) | Keep root and seventh; the fifth can go; leave the root out if a bass player has it. |
+
+Downloaded but not yet read: Hull (organ playing, beyond one passage on touch), Dickinson and Truette (organ), Bridge (choral accompaniment), Faelten (keyboard harmony), Kollmann (thorough bass; the scan's text is unreadable). Found but not downloaded: C. P. E. Bach's *Versuch* (German), Couperin (French), Dolmetsch.
+
+Possible checks from this pass: pedal marks on an organ or harpsichord part; dynamics or hairpins a harpsichord cannot make; different dynamics for two hands on one organ keyboard; organ ranges and pedal chords; close chords low down (now has two sources).
+
 ## Research papers
 
 - Ramoneda et al. 2024 (arXiv 2408.00473, pages 1-5): on a 9-level piano set, variety of pitches, how little the material repeats, and range followed difficulty far better (rank correlation about 0.55-0.58) than hand movement or note speed (about 0.2-0.3). The best result named the exact level only 41% of the time.
@@ -30,10 +47,10 @@ Not obtained: Czerny, *School of Practical Composition* Op. 600 (no full text fo
 
 1. Rewrite the six piano library entries from the books above, citing them, and add entries for supporting versus complementing a voice and for preludes and interludes.
 2. Add a check for a pedal held across a change of chord (scores already store pedal marks).
-3. Consider a note for close chords low down. Only common knowledge and an uncited guide support it so far.
+3. Add a note for close chords low down (Richards and Schmitt).
 4. Try PianoPlayer against passages a pianist has judged before relying on it for difficulty.
 5. Offer "make this part easier" through Prof, keeping melody and harmony.
 
 ## Still thin
 
-Organ and harpsichord writing (organ has no playability checks; harpsichord borrows the piano's), pop and jazz keyboard styles from a citable source, and a pianist's review of any of the limits.
+Pop, rock and musical-theatre keyboard accompaniment (no citable source found; one search for open textbooks found none), jazz comping rhythm, 20th-century and later piano writing, and a pianist's review of any of the limits.
